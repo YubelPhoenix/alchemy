@@ -1,0 +1,9 @@
+{
+  "frames": 76,
+  "reference_matches": {
+    "wrong-cast-hint": true,
+    "counterweight-before": true,
+    "counterweight-after": true
+  },
+  "rom_sha256": "a85e197104b320944696e9de861cad1980932268297b467d3f4d1678b6178630"
+}

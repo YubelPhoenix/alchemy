@@ -1,0 +1,629 @@
+{
+  "id": "caer_vareth",
+  "note": "Local capital civic quarter; isolated diagnostic access pending Claude geography coordination.",
+  "maps": [
+    "caer_vareth.json",
+    "caer_vareth_in01.json",
+    "caer_vareth_in02.json",
+    "caer_vareth_in03.json",
+    "caer_vareth_in04.json",
+    "caer_vareth_in05.json",
+    "caer_vareth_in06.json",
+    "caer_vareth_in07.json",
+    "caer_vareth_in08.json",
+    "caer_vareth_in09.json"
+  ],
+  "scenes": {
+    "id": "caer_vareth",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "caer_vareth_residential_0": "My daughter leaves flowers at the palace gate. I have not the heart to tell her why it stays shut.",
+      "caer_vareth_residential_1": "The captain took my son to Dunrath. He was only carrying bread.",
+      "caer_vareth_residential_2": "The palace servants still polish the empty throne. No one dares tell them to stop.",
+      "caer_vareth_residential_3": "We once sang to the river on coronation day. Now a song can get you arrested.",
+      "caer_vareth_commercial_4": "My neighbor came from Eldermere. She sleeps beside my stove.",
+      "caer_vareth_commercial_5": "The north gate closes at dusk. They call it protection.",
+      "caer_vareth_commercial_6": "A soldier paid me with a coin bearing half a crown. It bought half a loaf.",
+      "caer_vareth_commercial_7": "A lord's child gets a tutor. Mine gets a spear.",
+      "caer_vareth_maritime_8": "When the river floods, we put candles on the steps. My father said the first king did the same.",
+      "caer_vareth_maritime_9": "I heard two bells at the old palace. The second rang before the first.",
+      "caer_vareth_maritime_10": "The crown was not broken in battle. My grandmother saw it carried from the crypt in pieces.",
+      "caer_vareth_maritime_11": "Petitions go to the hearing house. If you have word from the villages, speak to the registrar.",
+      "caer_vareth_in01": "My brother wears the western seal. My husband wears the eastern one. I set a place for both.",
+      "caer_vareth_in02": "The old king promised that no child would be taken for debt. I remember.",
+      "caer_vareth_in03": "A bundle arrived from Dunrath with no letter. It was my son's coat.",
+      "caer_vareth_in04": "I mend the coronation banners. They have asked me to cut the crown in two.",
+      "caer_vareth_in05": "The palace well dried up on the night the stars changed.",
+      "caer_vareth_in06": "Sit down. There is stew enough for one more.",
+      "caer_vareth_in07": "I sell needles and thread, not allegiance.",
+      "caer_vareth_in08": "The registrar keeps a chair for anyone who brings a village petition.",
+      "caer_vareth_in09": "They sealed the old tombs after the bells rang out of order."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadCaerVareth",
+        "map": "caer_vareth",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 584,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 104,
+            "z": 328,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 3,
+            "x": 248,
+            "z": 328,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 4,
+            "x": 472,
+            "z": 328,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 5,
+            "x": 584,
+            "z": 328,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 6,
+            "x": 744,
+            "z": 296,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 7,
+            "x": 40,
+            "z": 552,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 8,
+            "x": 248,
+            "z": 536,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 9,
+            "x": 472,
+            "z": 552,
+            "facing": "SOUTH"
+          },
+          {
+            "id": 10,
+            "x": 744,
+            "z": 520,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 2,
+            "to": "NorthroadCaerVarethIn01",
+            "entrance": 1
+          },
+          {
+            "id": 3,
+            "to": "NorthroadCaerVarethIn02",
+            "entrance": 1
+          },
+          {
+            "id": 4,
+            "to": "NorthroadCaerVarethIn03",
+            "entrance": 1
+          },
+          {
+            "id": 5,
+            "to": "NorthroadCaerVarethIn04",
+            "entrance": 1
+          },
+          {
+            "id": 6,
+            "to": "NorthroadCaerVarethIn05",
+            "entrance": 1
+          },
+          {
+            "id": 7,
+            "to": "NorthroadCaerVarethIn06",
+            "entrance": 1
+          },
+          {
+            "id": 8,
+            "to": "NorthroadCaerVarethIn07",
+            "entrance": 1
+          },
+          {
+            "id": 9,
+            "to": "NorthroadCaerVarethIn08",
+            "entrance": 1
+          },
+          {
+            "id": 10,
+            "to": "NorthroadCaerVarethIn09",
+            "entrance": 1
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 200,
+            "z": 344,
+            "say": "caer_vareth_residential_0"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 728,
+            "z": 344,
+            "say": "caer_vareth_residential_1"
+          },
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 408,
+            "z": 344,
+            "say": "caer_vareth_residential_2"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 296,
+            "z": 344,
+            "say": "caer_vareth_residential_3"
+          },
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 568,
+            "z": 568,
+            "say": "caer_vareth_commercial_4"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 424,
+            "z": 568,
+            "say": "caer_vareth_commercial_5"
+          },
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 216,
+            "z": 568,
+            "say": "caer_vareth_commercial_6"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 360,
+            "z": 568,
+            "say": "caer_vareth_commercial_7"
+          },
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 200,
+            "z": 120,
+            "say": "caer_vareth_maritime_8"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 296,
+            "z": 120,
+            "say": "caer_vareth_maritime_9"
+          },
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 552,
+            "z": 120,
+            "say": "caer_vareth_maritime_10"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 648,
+            "z": 120,
+            "say": "caer_vareth_maritime_11"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn01",
+        "map": "caer_vareth_in01",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 2
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 120,
+            "z": 88,
+            "say": "caer_vareth_in01"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn02",
+        "map": "caer_vareth_in02",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 152,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 3
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 120,
+            "z": 88,
+            "say": "caer_vareth_in02"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn03",
+        "map": "caer_vareth_in03",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 4
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 104,
+            "z": 104,
+            "say": "caer_vareth_in03"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn04",
+        "map": "caer_vareth_in04",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 152,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 5
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 88,
+            "z": 88,
+            "say": "caer_vareth_in04"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn05",
+        "map": "caer_vareth_in05",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 6
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 120,
+            "z": 88,
+            "say": "caer_vareth_in05"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn06",
+        "map": "caer_vareth_in06",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 120,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 7
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 72,
+            "z": 88,
+            "say": "caer_vareth_in06"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn07",
+        "map": "caer_vareth_in07",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 152,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 8
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 136,
+            "z": 88,
+            "say": "caer_vareth_in07"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn08",
+        "map": "caer_vareth_in08",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 152,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 9
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 120,
+            "z": 88,
+            "say": "caer_vareth_in08"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadCaerVarethIn09",
+        "map": "caer_vareth_in09",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 216,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadCaerVareth",
+            "entrance": 10
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 104,
+            "z": 104,
+            "say": "caer_vareth_in09"
+          }
+        ]
+      }
+    ]
+  },
+  "owner": "gpt",
+  "quest": {
+    "id": "varethia_hearing",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "include_after": "quest_eldermere_levy.inc",
+    "flags": [
+      "filed",
+      "archive",
+      "admitted"
+    ],
+    "messages": {
+      "no_petition": "The hearing is for those who have lost grain to both seals. Bring word from Eldermere.",
+      "named": "Two names, freely given. The miller and his neighbor may testify. I will not send their names to the garrison.",
+      "sealed": "An unsigned petition? The court will want proof beyond the copy. Ask the keeper of the royal tomb rolls.",
+      "filed": "The hearing is still open. The old tomb rolls may prove which seal came first.",
+      "archive_locked": "The old rolls are not for idle eyes. Speak to the registrar first.",
+      "archive": "Here is the coronation roll. The king named no successor. This seal was made after his burial.",
+      "archive_again": "The wax bears the wrong year. Keep that in mind when you reach Dunrath.",
+      "admit_named": "The miller spoke truly. The roll proves it. I grant a writ for the records at Dunrath.",
+      "admit_sealed": "The dates prove enough. We can challenge the levy without exposing the miller. Take a writ for Dunrath.",
+      "after": "The writ stands. Find the old royal records at Dunrath. Do not let the captain take the roll."
+    },
+    "npcs": [
+      {
+        "name": "registrar",
+        "table": "sNorthroadCaerVarethIn08Triggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "admitted"
+            },
+            "script": [
+              {
+                "say": "after"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "filed"
+                },
+                {
+                  "flag": "archive"
+                }
+              ]
+            },
+            "script": [
+              {
+                "if": {
+                  "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+                },
+                "then": [
+                  {
+                    "say": "admit_named"
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "admit_sealed"
+                  }
+                ]
+              },
+              {
+                "set": "admitted"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "filed"
+            },
+            "script": [
+              {
+                "say": "filed"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "FLAG_ELDERMERE_LEVY_RESOLVED"
+            },
+            "script": [
+              {
+                "if": {
+                  "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+                },
+                "then": [
+                  {
+                    "say": "named"
+                  }
+                ],
+                "else": [
+                  {
+                    "say": "sealed"
+                  }
+                ]
+              },
+              {
+                "set": "filed"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "say": "no_petition"
+          }
+        ]
+      },
+      {
+        "name": "rollkeeper",
+        "table": "sNorthroadCaerVarethIn09Triggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "archive"
+            },
+            "script": [
+              {
+                "say": "archive_again"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "filed"
+            },
+            "script": [
+              {
+                "say": "archive"
+              },
+              {
+                "set": "archive"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "say": "archive_locked"
+          }
+        ]
+      }
+    ]
+  }
+}

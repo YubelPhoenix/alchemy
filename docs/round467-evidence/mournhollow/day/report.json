@@ -1,0 +1,813 @@
+{
+  "scenario": "lighting-coverage-mournhollow-day",
+  "rom_sha256": "3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d",
+  "elf_sha256": "d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01",
+  "scenario_sha256": "2003e450944f6f62a819b74f631438f89065aee7497e48ddb8775271114fc1ee",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      504,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Mournhollow"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1601,
+        "x": 504.0,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "south-lane"
+      },
+      "file": "south-lane.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          504,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Mournhollow",
+        "map": "map_editor_mournhollow"
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            504,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1838,
+        "x": 504.0,
+        "y": 0.0,
+        "z": 139.70936584472656,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          240,
+          504,
+          296
+        ],
+        [
+          240,
+          504,
+          261
+        ],
+        [
+          240,
+          504,
+          227
+        ],
+        [
+          240,
+          504,
+          192
+        ],
+        [
+          240,
+          504,
+          158
+        ],
+        [
+          240,
+          504,
+          143
+        ],
+        [
+          240,
+          504,
+          140
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          552,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Mournhollow",
+        "map": "map_editor_mournhollow"
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            552,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1908,
+        "x": 547.0686950683594,
+        "y": 0.0,
+        "z": 139.70936584472656,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          240,
+          504,
+          140
+        ],
+        [
+          240,
+          539,
+          140
+        ],
+        [
+          240,
+          547,
+          140
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "east-lane"
+      },
+      "file": "east-lane.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "UP",
+        "hold": 0.35,
+        "wait": 2
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": "SceneId_MournhollowEastHome",
+          "near": [
+            152,
+            216,
+            12
+          ],
+          "flags": {
+            "0xadd": 0,
+            "0xade": 0,
+            "0xadf": 0,
+            "0xae0": 0,
+            "0xae1": 0,
+            "0xae2": 0,
+            "0xae3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        },
+        "scene": 262,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2029,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "east-home"
+      },
+      "file": "east-home.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          168,
+          152
+        ],
+        "tol": 5,
+        "budget": 35,
+        "expect_scene": "SceneId_MournhollowEastHome",
+        "map": "map_editor_mournholloweasthome"
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            168,
+            216
+          ],
+          [
+            168,
+            152
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 262,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2830,
+        "x": 164.9770965576172,
+        "y": 0.0,
+        "z": 155.40835571289062,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          262,
+          152,
+          216
+        ],
+        [
+          262,
+          163,
+          216
+        ],
+        [
+          262,
+          163,
+          216
+        ],
+        [
+          262,
+          163,
+          181
+        ],
+        [
+          262,
+          163,
+          161
+        ],
+        [
+          262,
+          163,
+          155
+        ],
+        [
+          262,
+          165,
+          155
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "table-approach"
+      },
+      "file": "table-approach.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          152,
+          216
+        ],
+        "tol": 5,
+        "budget": 35,
+        "expect_scene": "SceneId_MournhollowEastHome"
+      },
+      "end": {
+        "flags": {},
+        "scene": 262,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2950,
+        "x": 156.48233032226562,
+        "y": 0.0,
+        "z": 212.9900360107422,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          262,
+          165,
+          155
+        ],
+        [
+          262,
+          165,
+          190
+        ],
+        [
+          262,
+          165,
+          209
+        ],
+        [
+          262,
+          156,
+          209
+        ],
+        [
+          262,
+          156,
+          213
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "press": "DOWN",
+        "hold": 1.15,
+        "wait": 2
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Mournhollow",
+          "flags": {
+            "0xadd": 0,
+            "0xade": 0,
+            "0xadf": 0,
+            "0xae0": 0,
+            "0xae1": 0,
+            "0xae2": 0,
+            "0xae3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        },
+        "scene": 240,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 3117,
+        "x": 552.0,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "east-return"
+      },
+      "file": "east-return.png"
+    },
+    {
+      "i": 14,
+      "step": {
+        "walk_to": [
+          504,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Mournhollow",
+        "map": "map_editor_mournhollow"
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            504,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 3187,
+        "x": 508.93072509765625,
+        "y": 0.0,
+        "z": 136.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          240,
+          552,
+          136
+        ],
+        [
+          240,
+          517,
+          136
+        ],
+        [
+          240,
+          509,
+          136
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          504,
+          296
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Mournhollow",
+        "map": "map_editor_mournhollow"
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            504,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 240,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 3424,
+        "x": 508.93072509765625,
+        "y": 0.0,
+        "z": 292.2884826660156,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          240,
+          509,
+          136
+        ],
+        [
+          240,
+          509,
+          171
+        ],
+        [
+          240,
+          509,
+          205
+        ],
+        [
+          240,
+          509,
+          240
+        ],
+        [
+          240,
+          509,
+          274
+        ],
+        [
+          240,
+          509,
+          289
+        ],
+        [
+          240,
+          509,
+          292
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "expect": {
+          "near": [
+            504,
+            296,
+            7
+          ],
+          "flags": {
+            "0xadd": 0,
+            "0xade": 0,
+            "0xadf": 0,
+            "0xae0": 0,
+            "0xae1": 0,
+            "0xae2": 0,
+            "0xae3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        },
+        "scene": 240,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 3424,
+        "x": 508.93072509765625,
+        "y": 0.0,
+        "z": 292.2884826660156,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "shot": "south-return"
+      },
+      "file": "south-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "seed_phase": 30000,
+  "route_sha256": "f9579dfe33ee3ac814d3ee77c468f472ca0a504df286c4f759a05b4c39dacbfe",
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 240,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 504.0,
+    "y": 0.0,
+    "z": 296.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "exterior": {
+    "engine": 600,
+    "clock": 600,
+    "emulated": 600,
+    "bad_intervals": [],
+    "palettes": {
+      "ambient_bg": 1,
+      "reserved_bg": 1,
+      "actor_obj": 1,
+      "reserved_obj": 1
+    },
+    "start_phase": 30122,
+    "end_phase": 30722,
+    "scene_constant": true,
+    "position_constant": true,
+    "first_palette": {
+      "ambient_bg": "de94b30a4a61505d66f3ad2b8707cde807a04f5fb6bc204a1d3a609bd64ebd73",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "last_palette": {
+      "ambient_bg": "de94b30a4a61505d66f3ad2b8707cde807a04f5fb6bc204a1d3a609bd64ebd73",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "strict_pass": true
+  },
+  "menu_paused": true,
+  "interior": {
+    "engine": 600,
+    "clock": 600,
+    "emulated": 600,
+    "bad_intervals": [],
+    "palettes": {
+      "ambient_bg": 1,
+      "reserved_bg": 1,
+      "actor_obj": 1,
+      "reserved_obj": 1
+    },
+    "start_phase": 31281,
+    "end_phase": 31881,
+    "scene_constant": true,
+    "position_constant": true,
+    "first_palette": {
+      "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "last_palette": {
+      "ambient_bg": "36ed78a02d6bf30ed8d04f0ebafc012fb607ebab260332117629ed78882d0b40",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    },
+    "strict_pass": true
+  },
+  "returned": {
+    "label": "returned",
+    "frame": 3641,
+    "engine": 3530,
+    "phase": 32651,
+    "scene": 240,
+    "xz": [
+      508.93072509765625,
+      292.2884826660156
+    ],
+    "palette": {
+      "ambient_bg": "de94b30a4a61505d66f3ad2b8707cde807a04f5fb6bc204a1d3a609bd64ebd73",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  "return_palette_same": true,
+  "timing_pass": true,
+  "transition_observed": null,
+  "protected_banks_stable": true,
+  "status": "passed"
+}

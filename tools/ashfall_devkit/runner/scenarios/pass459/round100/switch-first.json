@@ -1,0 +1,106 @@
+{
+  "name": "Round100 Vault Cave switch-first",
+  "note": "Diagnostic puzzle state; not natural progression. No memory writes after startup.",
+  "requires_symbols": [
+    "MsgVaultCavePillarExtinguished",
+    "MsgVaultCavePillarWaterClue",
+    "MsgVaultCaveSwitchAlreadySet"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VaultCavePassage",
+    "entrance": 5,
+    "xz": [
+      456,
+      488
+    ],
+    "flags": [],
+    "clear": [
+      "0x9a8"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VaultCavePassage",
+        "flags": {
+          "0x9a8": 0
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "feedback"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "wait": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VaultCavePassage",
+        "flags": {
+          "0x9a8": 1
+        }
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "repeat-after-first"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x9a8": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x9a8": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"scene": "AqueductRegulator", "prefix": "Aqueduct", "sound": "SE_SWITCH",
+ "note": "The regulator's gauge and drain wheel as gaol.c has them (AqueductGauge/Drain).",
+ "steps": [
+  {"name": "Gauge", "trigger": 50, "flag": "FLAG_AQUEDUCT_GAUGE", "requires": [], "strip": null,
+   "done": "MsgWeyardAqueductGauge", "doc": "read the gauge"},
+  {"name": "Drain", "trigger": 51, "flag": "FLAG_AQUEDUCT_DRAINED", "requires": ["Gauge"], "strip": "sAqueductRegulator",
+   "done": "MsgWeyardAqueductDrain", "need": "MsgWeyardAqueductNeedGauge", "repeat": "MsgWeyardAqueductRepeat",
+   "doc": "turn the drain wheel"}]}

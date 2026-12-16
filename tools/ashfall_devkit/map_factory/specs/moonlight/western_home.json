@@ -1,0 +1,61 @@
+{
+  "id": "moonlight_western_home",
+  "label": "MoonlightWestHome",
+  "library": "harbor_interior",
+  "size": [
+    13,
+    12
+  ],
+  "seed": 457,
+  "note": "Moonlit village candidate: western resident\u2019s home; unregistered interior.",
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        11,
+        10
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "room_09",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 8,
+      "y": 9
+    }
+  ],
+  "npcs": [
+    {
+      "x": 5,
+      "y": 5
+    }
+  ],
+  "intended_unreachable": [
+    [
+      4,
+      3
+    ]
+  ]
+}

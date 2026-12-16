@@ -1,0 +1,84 @@
+{
+  "name": "heart-suhalla-entry",
+  "note": "Diagnostic copied four-member Altin fixture; ordinary field input to existing Suhalla encounter. Not natural progression or realistic late-game balance evidence.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      424,
+      1204
+    ],
+    "flags": [
+      "0x950"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x950": 1,
+          "0xa00": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          424,
+          1198,
+          8
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.8
+    },
+    {
+      "shot": "heart-confrontation"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa0e": 1
+        },
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.55,
+      "max": 65
+    },
+    {
+      "wait": 3
+    },
+    {
+      "battle_checkpoint": "heart-formation"
+    },
+    {
+      "checkpoint": "battle-start",
+      "conditions": {
+        "scene": 510
+      }
+    }
+  ]
+}

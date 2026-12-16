@@ -1,0 +1,16 @@
+........................................................................ [ 68%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_multilayer_feature.py: 1 warning
+tools/ashfall_devkit/map_factory/test_palette_budget.py: 3 warnings
+tools/ashfall_devkit/test_environment_landscape.py: 29 warnings
+tools/ashfall_devkit/map_factory/test_composite_blend.py: 2 warnings
+  /tmp/ashfall/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+tools/ashfall_devkit/map_factory/test_composite_blend.py: 2738 warnings
+  /tmp/ashfall/tools/ashfall_devkit/map_factory/cavern.py:55: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    px = list(source_render(src).crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+105 passed, 2773 warnings in 17.01s

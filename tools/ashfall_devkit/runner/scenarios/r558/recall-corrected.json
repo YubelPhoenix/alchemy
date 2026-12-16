@@ -1,0 +1,142 @@
+{
+  "name": "R558 recall corrected",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BilibinCaveEntrance",
+    "entrance": 1,
+    "xz": [
+      99,
+      447
+    ],
+    "clear": [
+      "0x881",
+      "0x109",
+      "0xbdc",
+      "0x8e0",
+      "0xa05",
+      "0x3"
+    ],
+    "flags": [
+      "0xa20"
+    ]
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.4
+    },
+    {
+      "shot": "world-exit"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.0
+    },
+    {
+      "shot": "reentry"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BilibinCaveEntrance"
+      }
+    },
+    {
+      "wait": 2.8
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "flags": {
+          "0xbdc": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "ash-jenna-entry"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_BilibinCaveEntrance",
+        "flags": {
+          "0xbdc": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BilibinCaveEntrance",
+        "flags": {
+          "0xbdc": 1,
+          "0xa20": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "victory-aftermath"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbdc",
+          "0xa20"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BilibinCaveEntrance",
+        "flags": {
+          "0xbdc": 1,
+          "0xa20": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "requires_symbols": [
+    "MsgAshBilibinThreat",
+    "MsgAshBilibinAfter",
+    "SceneId_BilibinCaveEntrance"
+  ]
+}

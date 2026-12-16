@@ -1,0 +1,6 @@
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a8.elf
+ADVISORY resource_3a8.elf: 30712/32768 bytes, 2056 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a8.bin
+ADVISORY resource_3a8.elf: 30712/32768 bytes, 2056 bytes free
+ADVISORY resource_3a8.elf     used=30712 free= 2056 growth=+5024 B
+7adce35d87d689fd44ead411b1726cb5f3a227ba0ce99c79532e0ea701626f3e  out/tbs-en/tbs-en.gba

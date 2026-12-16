@@ -1,0 +1,41 @@
+{
+  "id": "herb_run",
+  "scene_file": "games/tbs/src/scene/alderwatch.c",
+  "include_after": "alderwatch_services.inc",
+  "flags": ["accepted", "delivered", "done"],
+  "messages": {
+    "offer": "Could you carry this herb to the elder? Her cough has not eased. Will you go?",
+    "accepted": "Thank you. Take it straight to her.",
+    "declined": "I understand. The offer stands.",
+    "bag_full": "Your hands are full. Come back when you can carry a herb.",
+    "remind": "The herb is for the elder. She is in the hall.",
+    "elder_receive": "This is the herb I asked for? Thank you. Tell the herbalist I am grateful.",
+    "elder_missing": "The herbalist said she would send something. I do not have it yet.",
+    "thanks": "She sent word. That is kind of you. Please take this for your trouble.",
+    "after": "Thank you again for the herb."
+  },
+  "npcs": [
+    {
+      "name": "herbalist", "table": "sAlderwatchItemShopTriggers", "actor": 9,
+      "when": [
+        {"if": {"flag": "done"}, "script": [{"say": "after"}]},
+        {"if": {"flag": "delivered"}, "script": [{"say": "thanks"}, {"give_coins": 50, "once_flag": "done"}]},
+        {"if": {"flag": "accepted"}, "script": [{"say": "remind"}]}
+      ],
+      "chain_first": true,
+      "script": [
+        {"ask": "offer",
+         "yes": [{"give_item": "ITEM_HERB", "once_flag": "accepted", "full_say": "bag_full"}, {"if": {"flag": "accepted"}, "then": [{"say": "accepted"}]}],
+         "no": [{"say": "declined"}]}
+      ]
+    },
+    {
+      "name": "elder", "table": "sAlderwatchHallTriggers", "actor": 8,
+      "when": [
+        {"if": {"all": [{"flag": "accepted"}, {"not_flag": "delivered"}, {"has_item": "ITEM_HERB"}]},
+         "script": [{"take_item": "ITEM_HERB"}, {"say": "elder_receive"}, {"set": "delivered"}]},
+        {"if": {"all": [{"flag": "accepted"}, {"not_flag": "delivered"}]}, "script": [{"say": "elder_missing"}]}
+      ]
+    }
+  ]
+}

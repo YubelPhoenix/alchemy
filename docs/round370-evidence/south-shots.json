@@ -1,0 +1,354 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "1",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -44,
+          -8,
+          -15
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        168,
+        320
+      ],
+      "world_envelopes": {
+        "ACTOR_PARTY_LEADER": [
+          120,
+          276,
+          160,
+          305
+        ]
+      }
+    },
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -18
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        168,
+        320
+      ],
+      "world_envelopes": {
+        "ACTOR_PARTY_LEADER": [
+          120,
+          272,
+          136,
+          302
+        ]
+      }
+    },
+    {
+      "beat": "3",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -72,
+          40,
+          -38
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        168,
+        320
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          192,
+          248,
+          208,
+          282
+        ]
+      }
+    },
+    {
+      "beat": "5",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "7",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "9",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "11",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "13",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "15",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "17",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          -24,
+          -48,
+          -8,
+          -22
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -64,
+          40,
+          -38
+        ]
+      }
+    },
+    {
+      "beat": "18",
+      "branch": [],
+      "camera": [
+        168,
+        320
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          24,
+          -72,
+          40,
+          -38
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        168,
+        320
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          192,
+          248,
+          208,
+          282
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 101,
+      "unmodeled": [
+        "11: player dialogue time",
+        "13: player dialogue time",
+        "15: player dialogue time",
+        "17: player dialogue time",
+        "5: player dialogue time",
+        "7: player dialogue time",
+        "9: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          200,
+          272
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          152,
+          296
+        ],
+        "ACTOR_PARTY_LEADER": [
+          128,
+          296
+        ],
+        "ACTOR_MAN_WATERS_SUBSIDED": [
+          176,
+          296
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

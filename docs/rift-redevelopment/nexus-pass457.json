@@ -1,0 +1,583 @@
+{
+  "id": "rift_nexus",
+  "label": "RiftNexus",
+  "library": "rift_nexus",
+  "size": [
+    40,
+    42
+  ],
+  "seed": 457,
+  "note": "Convergence Nexus: two contrasting fragments, local Reveal anchors, gate to Beacon; map rows and existing rooms preserved.",
+  "sections": [
+    {
+      "name": "nexus",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              16,
+              32,
+              8,
+              7
+            ],
+            [
+              19,
+              39,
+              3,
+              3
+            ],
+            [
+              18,
+              26,
+              4,
+              6
+            ],
+            [
+              4,
+              15,
+              12,
+              11
+            ],
+            [
+              24,
+              15,
+              12,
+              11
+            ],
+            [
+              12,
+              24,
+              16,
+              3
+            ],
+            [
+              7,
+              10,
+              5,
+              5
+            ],
+            [
+              28,
+              10,
+              5,
+              5
+            ],
+            [
+              7,
+              6,
+              9,
+              5
+            ],
+            [
+              24,
+              6,
+              9,
+              5
+            ],
+            [
+              14,
+              8,
+              12,
+              3
+            ],
+            [
+              17,
+              3,
+              6,
+              5
+            ],
+            [
+              19,
+              1,
+              3,
+              2
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            5,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            8,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            11,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            5,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            8,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            11,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            5,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            8,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            11,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            8,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "street",
+          "at": [
+            11,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            25,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            25,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            25,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            27,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            27,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            27,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            29,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            29,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            29,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            31,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            31,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            31,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            33,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            33,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            33,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            25,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            27,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "timber",
+          "at": [
+            29,
+            7
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            16,
+            33
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            23,
+            33
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            4,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            15,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            24,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            35,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            7,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            15,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            24,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            32,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            17,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            22,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            7,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            11,
+            22
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            27,
+            22
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            31,
+            20
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            13,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            26,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            18,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            21,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "goldseal",
+          "at": [
+            18,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "facade",
+          "at": [
+            4,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "mooring",
+          "at": [
+            33,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo",
+          "at": [
+            33,
+            23
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo",
+          "at": [
+            25,
+            15
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            19,
+            41,
+            3,
+            1
+          ]
+        },
+        {
+          "op": "event",
+          "behavior": 37,
+          "at": [
+            20,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 20,
+      "y": 39
+    },
+    {
+      "id": 2,
+      "x": 20,
+      "y": 8
+    }
+  ],
+  "targets": [
+    {
+      "x": 9,
+      "y": 23
+    },
+    {
+      "x": 30,
+      "y": 23
+    },
+    {
+      "x": 20,
+      "y": 5
+    }
+  ]
+}

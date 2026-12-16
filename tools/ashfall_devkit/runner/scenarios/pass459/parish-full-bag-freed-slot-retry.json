@@ -1,0 +1,547 @@
+{
+  "name": "Pass459 Parish full bag hearing, discard Herb and retry reward in one visit",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "xz": [
+      200,
+      288
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xae7",
+      "0xae8",
+      "0xae9",
+      "0xaea"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "flags": {
+          "0xae7": 0,
+          "0xae8": 0,
+          "0xae9": 0,
+          "0xaea": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xb6"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "witness"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae7": 1,
+          "0xae8": 0,
+          "0xae9": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        288
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        280,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParishHall"
+      }
+    },
+    {
+      "walk_to": [
+        248,
+        224
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        232,
+        224
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        232,
+        208
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "petition"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae7": 1,
+          "0xae8": 1,
+          "0xae9": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        248,
+        208
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        248,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        176,
+        136
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "isaac"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "keeper-intro"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "refused"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae7": 1,
+          "0xae8": 1,
+          "0xae9": 0,
+          "0xaea": 0
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "choice-again"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "decision"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae7": 1,
+          "0xae8": 1,
+          "0xae9": 1,
+          "0xaea": 0
+        },
+        "item_delta": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "shot": "hearing-done"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae9": 1,
+          "0xaea": 0
+        },
+        "item_delta": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "walk_to": [
+        176,
+        136
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "reward-retry"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xae9": 1,
+          "0xaea": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xae9": 1,
+          "0xaea": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xae7",
+          "0xae8",
+          "0xae9",
+          "0xaea"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ForsakenParishHall",
+        "flags": {
+          "0xae9": 1,
+          "0xaea": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-persisted"
+    }
+  ],
+  "note": "Diagnostic entry only. Same-session hearing refusal/accept, full bag unclaimed, ordinary field item menu discards exactly one Herb, retry grants one Vial, no duplicate, native Save/Continue. No inventory or flag writes after diagnostic startup."
+}

@@ -1,0 +1,1515 @@
+{
+  "schema": 1,
+  "name": "R271 independent current-tool regressions",
+  "static_status": "failed",
+  "source_before": {
+    "head": "3bea53155e63b983e8e7d7cbd1fe176a3659fa30",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {}
+  },
+  "source_after": {
+    "head": "3bea53155e63b983e8e7d7cbd1fe176a3659fa30",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {}
+  },
+  "missing_check_kinds": [],
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "capital-detached",
+      "kind": "map",
+      "status": "failed",
+      "coverage": "Recipe QA and actual disk grid; artwork review, editor registration and native movement outstanding.",
+      "inputs": {
+        "/tmp/ashfall-r266-recovered/docs/round268-toolchain/capital-review.json": "e86cfa70c75ef78af30285066b8f84b0b9c4eb6df17ad8dceb2721f4003499fd",
+        "/tmp/r267-final/map/map.s": "1857fb517525c7b2bfcce50b3df40ffb04ee8a498527dfac0e74e61328fdc7bd",
+        "/tmp/r267-final/map/map.txt": "5a272bc072491bdfe7a5b2a702657b8fec186b842de9644d47ee6a7b0a47748f",
+        "/tmp/r267-final/map/metatiles.tsv": "23a81e8c45a58901d3b18ef6a25c54b19ec6f0c1116683dfb443fa4e6cb3dcb9",
+        "/tmp/r267-final/map/palette.png": "a4d55db804d4fd6f3c375e32ff79b16d012c833b23682c8c242e00d68e78f208",
+        "/tmp/r267-final/map/shapes.tsv": "bb0e93146f8d034367609f0544ad0c61ba1542b62f8b25c9613e2be28d51f264",
+        "/tmp/r267-final/map/tiles_a.png": "4b18b78b2e47c4bfda57a3fd9a449fa697302e5e7cd3135ce446794cd7e8327f",
+        "/tmp/r267-final/map/tiles_b.png": "623cf2a187ed448e517be14103feb8e39d2776ddaed75335132f54068731ef91",
+        "/tmp/r267-final/map/tiles_c.png": "623cf2a187ed448e517be14103feb8e39d2776ddaed75335132f54068731ef91",
+        "/tmp/r267-final/map/tiles_d.png": "824899b162485678532ac8a22a64957ed739f9e91b3921efee4c790ba0d59bb0",
+        "/tmp/r267-final/map/tileset_anims.tsv": "eca4d87459384364854add614f0ef2fdaec5fd0e6c1ace9c9383c3905ada27ac"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/forge_qa.py",
+            "/tmp/ashfall-r266-recovered/docs/round268-toolchain/capital-review.json",
+            "--maps-only",
+            "--json",
+            "/tmp/forge-review-pwa1lgds/0/qa.json"
+          ],
+          "exit_code": 1,
+          "stdout": "{\n \"status\": \"failed\",\n \"summary\": {\n  \"caer_vareth\": [\n   \"incomplete_buildings\",\n   \"reachability\",\n   \"settlement_composition\",\n   \"islands\"\n  ]\n },\n \"flags\": \"not_applicable\"\n}\n",
+          "stderr": "",
+          "report": {
+            "status": "failed",
+            "evidence": "STATIC (collision model, tables, composite limits); native play is the runner scenario",
+            "maps": [
+              {
+                "spec": "caer_vareth",
+                "status": "failed",
+                "checks": {
+                  "incomplete_buildings": {
+                    "status": "failed",
+                    "found": [
+                      {
+                        "prefab": "tolbi_dome",
+                        "at": [
+                          13,
+                          4
+                        ],
+                        "cells_lost": 1
+                      }
+                    ]
+                  },
+                  "water_edges": {
+                    "status": "passed",
+                    "cells": [],
+                    "count": 0
+                  },
+                  "entrances": {
+                    "status": "passed",
+                    "unreachable_or_blocked": [],
+                    "entrances": 10
+                  },
+                  "reachability": {
+                    "status": "failed",
+                    "unreachable_triggers": [],
+                    "unreachable_targets": [],
+                    "intended_unreachable": [],
+                    "reachable_cells": 898,
+                    "settlement": {
+                      "entry_id": 1,
+                      "unreachable_entrances": [],
+                      "invalid_actor_anchors": [
+                        {
+                          "cell": [
+                            15,
+                            26
+                          ],
+                          "reason": "blocked, outside or isolated"
+                        }
+                      ],
+                      "undeclared_open_edges": [],
+                      "invalid_declared_exits": [],
+                      "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+                    }
+                  },
+                  "settlement_composition": {
+                    "status": "review-required",
+                    "flags": [
+                      {
+                        "metric": "max_open_square",
+                        "observed": 8,
+                        "threshold": 5
+                      },
+                      {
+                        "metric": "max_aligned_fronts",
+                        "observed": 3,
+                        "threshold": 2
+                      }
+                    ],
+                    "occupied_share": 0.278,
+                    "largest_open_square": 8,
+                    "aligned_fronts": 3,
+                    "front_rows": {
+                      "10": 3,
+                      "11": 1,
+                      "21": 1,
+                      "26": 1,
+                      "29": 1,
+                      "30": 1,
+                      "31": 1
+                    },
+                    "note": "Thresholds are review aids; visual approval and native movement remain independent."
+                  },
+                  "islands": {
+                    "status": "warning",
+                    "found": [
+                      {
+                        "cells": 9,
+                        "at": [
+                          11,
+                          24
+                        ]
+                      },
+                      {
+                        "cells": 6,
+                        "at": [
+                          14,
+                          7
+                        ]
+                      },
+                      {
+                        "cells": 6,
+                        "at": [
+                          21,
+                          27
+                        ]
+                      },
+                      {
+                        "cells": 6,
+                        "at": [
+                          33,
+                          6
+                        ]
+                      }
+                    ]
+                  },
+                  "repetition": {
+                    "status": "passed",
+                    "building_use": {
+                      "tolbi_dome": 3,
+                      "tolbi_house_b": 2,
+                      "tolbi_house": 1,
+                      "tolbi_cottage": 1,
+                      "tolbi_inn": 1,
+                      "tolbi_shop": 1
+                    },
+                    "dominant": [],
+                    "side_by_side": [],
+                    "composition": {
+                      "mirror_symmetry": 0.457,
+                      "occupied_share": 0.326,
+                      "largest_open_square": 6,
+                      "placements": 156,
+                      "prefab_use": {
+                        "tolbi_dome": 3,
+                        "tolbi_house_b": 2,
+                        "tolbi_house": 1,
+                        "tolbi_cottage": 1,
+                        "tolbi_inn": 1,
+                        "tolbi_shop": 1,
+                        "fountain": 1,
+                        "market_produce": 1,
+                        "market_crockery": 1,
+                        "jar_pair": 1,
+                        "bank_face_a": 36,
+                        "bank_face_b": 36,
+                        "bank_face_c": 35,
+                        "bank_face_d": 35,
+                        "gate_arch": 1
+                      },
+                      "mean_nearest_neighbour": 1.33,
+                      "same_prefab_touching_across_ops": 2,
+                      "notes": [
+                        "mirror_symmetry above ~0.6 reads as artificial",
+                        "largest_open_square under 3 reads as cluttered",
+                        "composition numbers inform review; they do not approve a map"
+                      ]
+                    }
+                  },
+                  "assets": {
+                    "status": "passed",
+                    "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+                  },
+                  "limits": {
+                    "status": "passed",
+                    "over": [],
+                    "size": [
+                      40,
+                      34
+                    ],
+                    "metatiles": 318,
+                    "metatile_limit": 4095,
+                    "shapes": 25,
+                    "shape_limit": 256,
+                    "actors": 12,
+                    "actor_limit": 24,
+                    "composite": {
+                      "tiles": 497,
+                      "tile_limit": 1024,
+                      "palette_rows": 13,
+                      "palette_limit": 14,
+                      "source_rows": 19,
+                      "colour_merge_steps": 0,
+                      "sources": [
+                        "alderwatch/exterior",
+                        "map_031",
+                        "map_093",
+                        "map_119"
+                      ],
+                      "animated_tiles": 27,
+                      "animation_frames_in_sheet_d": 0,
+                      "unresolved_tile_words": 0,
+                      "rows_beyond_map_palette": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "flags": {
+              "status": "not_applicable",
+              "note": "global flags not audited"
+            },
+            "summary": {
+              "caer_vareth": [
+                "incomplete_buildings",
+                "reachability",
+                "settlement_composition",
+                "islands"
+              ]
+            }
+          },
+          "status": "failed"
+        },
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py",
+            "check",
+            "/tmp/ashfall-r266-recovered/docs/round268-toolchain/capital-review.json",
+            "--out",
+            "/tmp/r267-final/map"
+          ],
+          "exit_code": 1,
+          "stdout": "{\n \"spec\": \"caer_vareth\",\n \"out\": \"/tmp/r267-final/map\",\n \"evidence\": \"STATIC\",\n \"status\": \"failed\",\n \"structural\": [],\n \"prefab_damage\": [],\n \"manual_edits\": [],\n \"reachability\": {\n  \"status\": \"failed\",\n  \"evidence\": \"STATIC\",\n  \"reachable_cells\": 898,\n  \"intended_unreachable\": [],\n  \"unreachable_triggers\": [],\n  \"unreachable_targets\": [],\n  \"targets\": 26,\n  \"settlement\": {\n   \"entry_id\": 1,\n   \"unreachable_entrances\": [],\n   \"invalid_actor_anchors\": [\n    {\n     \"cell\": [\n      15,\n      26\n     ],\n     \"reason\": \"blocked, outside or isolated\"\n    }\n   ],\n   \"undeclared_open_edges\": [],\n   \"invalid_declared_exits\": [],\n   \"note\": \"Static terrain only; scene and reciprocal world routing still require native verification.\"\n  }\n },\n \"composition\": {\n  \"mirror_symmetry\": 0.457,\n  \"occupied_share\": 0.326,\n  \"largest_open_square\": 6,\n  \"placements\": 156,\n  \"prefab_use\": {\n   \"tolbi_dome\": 3,\n   \"tolbi_house_b\": 2,\n   \"tolbi_house\": 1,\n   \"tolbi_cottage\": 1,\n   \"tolbi_inn\": 1,\n   \"tolbi_shop\": 1,\n   \"fountain\": 1,\n   \"market_produce\": 1,\n   \"market_crockery\": 1,\n   \"jar_pair\": 1,\n   \"bank_face_a\": 36,\n   \"bank_face_b\": 36,\n   \"bank_face_c\": 35,\n   \"bank_face_d\": 35,\n   \"gate_arch\": 1\n  },\n  \"mean_nearest_neighbour\": 1.33,\n  \"same_prefab_touching_across_ops\": 2,\n  \"notes\": [\n   \"mirror_symmetry above ~0.6 reads as artificial\",\n   \"largest_open_square under 3 reads as cluttered\",\n   \"composition numbers inform review; they do not approve a map\"\n  ]\n },\n \"budget\": {\n  \"status\": \"passed\",\n  \"evidence\": \"encoded with tools/out/ags-graphics\",\n  \"bytes\": {\n   \"map.grid.lz\": 3268,\n   \"metatiles.delta1.lz\": 1614,\n   \"shapes.table.lz\": 58,\n   \"tileset_anims.script.lz\": 386,\n   \"palette.gbapal.lz\": 410,\n   \"tiles_a.4bpp.mtf\": 10363,\n   \"tiles_b.4bpp.mtf\": 319,\n   \"tiles_c.4bpp.mtf\": 319,\n   \"tiles_d.4bpp.mtf\": 1582\n  },\n  \"total\": 18319,\n  \"new_resources\": 6,\n  \"note\": \"composite: its own palette and four tile sheets (resources counted in total)\"\n },\n \"warnings\": [],\n \"settlement_composition\": {\n  \"status\": \"review-required\",\n  \"flags\": [\n   {\n    \"metric\": \"max_open_square\",\n    \"observed\": 8,\n    \"threshold\": 5\n   },\n   {\n    \"metric\": \"max_aligned_fronts\",\n    \"observed\": 3,\n    \"threshold\": 2\n   }\n  ],\n  \"occupied_share\": 0.278,\n  \"largest_open_square\": 8,\n  \"aligned_fronts\": 3,\n  \"front_rows\": {\n   \"10\": 3,\n   \"11\": 1,\n   \"21\": 1,\n   \"26\": 1,\n   \"29\": 1,\n   \"30\": 1,\n   \"31\": 1\n  },\n  \"note\": \"Thresholds are review aids; visual approval and native movement remain independent.\"\n },\n \"summary\": \"failed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability failed\"\n}\n",
+          "stderr": "",
+          "report": {
+            "spec": "caer_vareth",
+            "out": "/tmp/r267-final/map",
+            "evidence": "STATIC",
+            "status": "failed",
+            "structural": [],
+            "prefab_damage": [],
+            "manual_edits": [],
+            "reachability": {
+              "status": "failed",
+              "evidence": "STATIC",
+              "reachable_cells": 898,
+              "intended_unreachable": [],
+              "unreachable_triggers": [],
+              "unreachable_targets": [],
+              "targets": 26,
+              "settlement": {
+                "entry_id": 1,
+                "unreachable_entrances": [],
+                "invalid_actor_anchors": [
+                  {
+                    "cell": [
+                      15,
+                      26
+                    ],
+                    "reason": "blocked, outside or isolated"
+                  }
+                ],
+                "undeclared_open_edges": [],
+                "invalid_declared_exits": [],
+                "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+              }
+            },
+            "composition": {
+              "mirror_symmetry": 0.457,
+              "occupied_share": 0.326,
+              "largest_open_square": 6,
+              "placements": 156,
+              "prefab_use": {
+                "tolbi_dome": 3,
+                "tolbi_house_b": 2,
+                "tolbi_house": 1,
+                "tolbi_cottage": 1,
+                "tolbi_inn": 1,
+                "tolbi_shop": 1,
+                "fountain": 1,
+                "market_produce": 1,
+                "market_crockery": 1,
+                "jar_pair": 1,
+                "bank_face_a": 36,
+                "bank_face_b": 36,
+                "bank_face_c": 35,
+                "bank_face_d": 35,
+                "gate_arch": 1
+              },
+              "mean_nearest_neighbour": 1.33,
+              "same_prefab_touching_across_ops": 2,
+              "notes": [
+                "mirror_symmetry above ~0.6 reads as artificial",
+                "largest_open_square under 3 reads as cluttered",
+                "composition numbers inform review; they do not approve a map"
+              ]
+            },
+            "budget": {
+              "status": "passed",
+              "evidence": "encoded with tools/out/ags-graphics",
+              "bytes": {
+                "map.grid.lz": 3268,
+                "metatiles.delta1.lz": 1614,
+                "shapes.table.lz": 58,
+                "tileset_anims.script.lz": 386,
+                "palette.gbapal.lz": 410,
+                "tiles_a.4bpp.mtf": 10363,
+                "tiles_b.4bpp.mtf": 319,
+                "tiles_c.4bpp.mtf": 319,
+                "tiles_d.4bpp.mtf": 1582
+              },
+              "total": 18319,
+              "new_resources": 6,
+              "note": "composite: its own palette and four tile sheets (resources counted in total)"
+            },
+            "warnings": [],
+            "settlement_composition": {
+              "status": "review-required",
+              "flags": [
+                {
+                  "metric": "max_open_square",
+                  "observed": 8,
+                  "threshold": 5
+                },
+                {
+                  "metric": "max_aligned_fronts",
+                  "observed": 3,
+                  "threshold": 2
+                }
+              ],
+              "occupied_share": 0.278,
+              "largest_open_square": 8,
+              "aligned_fronts": 3,
+              "front_rows": {
+                "10": 3,
+                "11": 1,
+                "21": 1,
+                "26": 1,
+                "29": 1,
+                "30": 1,
+                "31": 1
+              },
+              "note": "Thresholds are review aids; visual approval and native movement remain independent."
+            },
+            "summary": "failed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability failed"
+          },
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "id": "hollow-crown-puzzle",
+      "kind": "quest",
+      "status": "static_pass",
+      "coverage": "One-use static puzzle solution; clue quality, recovery and native progression outstanding.",
+      "inputs": {
+        "/tmp/ashfall-r266-recovered/docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_solve.json": "e00e96cfc5fc4be82e8bffafec0fbd7489a3b54d4334fcf98c131a5f97209580",
+        "/tmp/ashfall-r266-recovered/docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_f1.json": "da9f1a3ab02339828c37bc49a0ffc7b06d8f97b5fbbef88cb9b0c62e80ea91fb",
+        "/tmp/ashfall-r266-recovered/docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_f2.json": "3b6984e00c1f2eb480b012c46287706a15ce6a7c77328ed189861190391bb791"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/quest/solve.py",
+            "/tmp/ashfall-r266-recovered/docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_solve.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\n \"solvable\": true,\n \"order\": [\n  \"learned\",\n  \"inscription\",\n  \"seal_open\"\n ],\n \"unreachable\": [],\n \"cast_positions\": [\n  [\n   \"f1\",\n   38,\n   27\n  ],\n  [\n   \"f1\",\n   15,\n   22\n  ],\n  [\n   \"f1\",\n   6,\n   7\n  ]\n ],\n \"states\": 4,\n \"evidence\": \"STATIC (collision model; heights not modelled)\"\n}\n",
+          "stderr": "",
+          "report": {
+            "solvable": true,
+            "order": [
+              "learned",
+              "inscription",
+              "seal_open"
+            ],
+            "unreachable": [],
+            "cast_positions": [
+              [
+                "f1",
+                38,
+                27
+              ],
+              [
+                "f1",
+                15,
+                22
+              ],
+              [
+                "f1",
+                6,
+                7
+              ]
+            ],
+            "states": 4,
+            "evidence": "STATIC (collision model; heights not modelled)"
+          },
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "aja-docks-event",
+      "kind": "event",
+      "status": "static_pass",
+      "coverage": "Eventforge authored beat checks; native choreography and visibility outstanding.",
+      "inputs": {
+        "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/scene/plans/round260-aja-ash-docks.json": "8ab7494cd1dba8e6721784135cb8b1d3f7ec7ae937813d7345c9eccfc1ab1549"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/scene/eventforge.py",
+            "check",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/scene/plans/round260-aja-ash-docks.json"
+          ],
+          "exit_code": 0,
+          "stdout": "   0.0s  camera pans to [168, 296]\n   0.0s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_DOCKS_MERCHANT frames=8\n   0.0s  face ACTOR_DOCKS_MERCHANT toward=ACTOR_DOCKS_ASH_DECOY frames=8\n   0.0s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockBait\n   2.5s  wait 8 frames\n   2.6s  ACTOR_DOCKS_AJA walks to [160, 264] (start unknown: not timed)\n   2.6s  face ACTOR_DOCKS_AJA toward=ACTOR_DOCKS_ASH_DECOY frames=8\n   2.6s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_DOCKS_AJA frames=8\n   2.6s  ACTOR_DOCKS_AJA says MsgAjaAshDockAjaRefusal\n   5.1s  wait 8 frames\n   5.3s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockAshThreat\n   7.8s  ACTOR_DOCKS_AJA says MsgAjaAshDockAjaAnswer\n  10.3s  face ACTOR_PARTY_LEADER toward=ACTOR_DOCKS_ASH_DECOY frames=8\n  10.3s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_PARTY_LEADER frames=8\n  10.3s  ACTOR_PARTY_LEADER says MsgAjaAshDockIsaac\n  12.8s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockAshExit\n  15.3s  wait 12 frames\n  15.5s  face ACTOR_DOCKS_MERCHANT toward=ACTOR_DOCKS_AJA frames=8\n  15.5s  face ACTOR_DOCKS_AJA toward=ACTOR_DOCKS_MERCHANT frames=8\n  15.5s  ACTOR_DOCKS_MERCHANT says MsgAjaAshDockMerchant\n  18.0s  anim ACTOR_DOCKS_MERCHANT name=NOD\n  18.0s  ACTOR_DOCKS_AJA walks to [160, 248]\nabout 18.1 s; ok\n",
+          "stderr": "",
+          "report": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "battle-allocation",
+      "kind": "battle",
+      "status": "static_pass",
+      "coverage": "Enemy and formation allocation; AI and tactical balance outstanding.",
+      "inputs": {},
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/battleforge/battleforge.py",
+            "allocate"
+          ],
+          "exit_code": 0,
+          "stdout": "{\n \"formations\": 419,\n \"next_formation\": 419,\n \"enemy_rows\": 183,\n \"next_enemy_row\": 183,\n \"ashfall_formations\": {\n  \"380\": \"Mia's first interlude near Imil: three hired thieves.\",\n  \"381\": \"Mia's first interlude near Imil: the Thief Chief and a hired thief.\",\n  \"382\": \"Mia alone against Menardi on the Mercury Lighthouse.\",\n  \"383\": \"Isaac alone against Mia on the Mercury Lighthouse.\",\n  \"384\": \"Kegare, the Mia-mimicking Water Adept, in Tolbi.\",\n  \"385\": \"Heart (Chalice), in Kolima.\",\n  \"386\": \"Ash Jenna, the optional super boss in Vale.\",\n  \"387\": \"Ash Jenna, at Suhalla Gate.\",\n  \"388\": \"\\\"???\\\", the Jupiter commander in Vale.\",\n  \"389\": \"Umbral Rift: \\\"???\\\" at full strength with Heart at her side.\",\n  \"390\": \"390, Umbral Rift: the Vengeful Wraith (Dark Dawn's Karis), alone.\",\n  \"391\": \"391: Menardi Atropos alone, independent of all existing encounters.\",\n  \"392\": \"392: Aja alone, diagnostic only; not assigned to a scene or zone.\",\n  \"393\": \"393: Suhalla campaign Heart; keep original formation 385 unchanged.\",\n  \"394\": \"394: Lalivero campaign Kegare, original formation 384 preserved.\",\n  \"395\": \"395: road to Babi campaign solo test; original formation 388 retained.\",\n  \"396\": \"396: Rift Golem, the Survey Cavern sanctuary guardian.\",\n  \"397\": \"397: Ash Jenna's barricade hirelings. Existing early-game records.\",\n  \"398\": \"398: a Living Statue and a Calamar, guarding the Lifting Gem.\",\n  \"399\": \"399: desert scavengers guarding the exposed trail (scripted only).\",\n  \"400\": \"400: three independent cargo looters at the eastern bridge. Early-game thieves: \",\n  \"401\": \"401: a Cave Troll and two Calamar in the Survey Cavern alcove.\",\n  \"402\": \"402: fixed Gnome pair and Mauler for Tret's weakened roots.\",\n  \"403\": \"403: third water beast with a Calamar in the flooded gallery.\",\n  \"404\": \"404: Dune Sentinel, preview-only solo encounter.\",\n  \"405\": \"405: Ossuary guardian, Lich with independent defensive/disruptive escorts.\",\n  \"406\": \"406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.\",\n  \"407\": \"407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.\",\n  \"408\": \"408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.\",\n  \"409\": \"409: OBSERVATORY_GUARDIAN, explicit encounter only.\",\n  \"410\": \"410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.\",\n  \"411\": \"411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.\",\n  \"412\": \"412: Mercury: Cuttle and two Oozes; fixed low-floor group\",\n  \"413\": \"413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group\",\n  \"414\": \"414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group\",\n  \"415\": \"415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group\",\n  \"416\": \"416: Tret's branches: a Gnome and two Wild Mushrooms.\",\n  \"417\": \"417: Fuchin's cave: Death Head and two Spirits.\",\n  \"418\": \"418: Nythera receiver defenses, scripted only. Existing enemy rows.\"\n },\n \"ashfall_enemy_rows\": {\n  \"164\": \"(no name message) ???, Heart's Dark Adept leader: Vale's last optional super bos\",\n  \"165\": \"Row 165: Heart at \\\"???\\\"'s side in the Umbral Rift (Golden Sun: Ashfall). Same ab\",\n  \"166\": \"Row 166 (ENEMY_ROW_VENGEFUL_WRAITH): the Vengeful Wraith, Golden Sun: Dark Dawn'\",\n  \"167\": \"Row 167: Menardi Atropos, optional Harmel superboss.\",\n  \"168\": \"Row 168: Aja, first encounter restrained balance trial. Not approved or release-\",\n  \"169\": \"Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.\",\n  \"170\": \"Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.\",\n  \"171\": \"Row 171: campaign solo test, retain all eight scripted ability slots.\",\n  \"172\": \"Row 172: Rift Golem, Survey Cavern sanctuary guardian.\",\n  \"173\": \"Row 173: Dune Sentinel, experimental desert survey guardian.\",\n  \"174\": \"Row 174: Blightcap, dungeon combat candidate; no equipment drops.\",\n  \"175\": \"Row 175: Rot Creeper, dungeon combat candidate; no equipment drops.\",\n  \"176\": \"Row 176: Root Warden, dungeon combat candidate; no equipment drops.\",\n  \"177\": \"Row 177: Lens Sentinel, dungeon combat candidate; no equipment drops.\",\n  \"178\": \"Row 178: Rite Warden, dungeon combat candidate; no equipment drops.\",\n  \"179\": \"Row 179: Aja's Altin hired thief; no changes to Vault/Goma thieves.\",\n  \"180\": \"Row 180: paid crew leader; limited supplies, no rare equipment drop.\",\n  \"181\": \"Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers. \",\n  \"182\": \"Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks.\"\n },\n \"claims\": {\n  \"402\": \"Tret root defense\",\n  \"406\": \"Hollow Roots\",\n  \"407\": \"Hollow Roots\",\n  \"408\": \"Hollow Roots\",\n  \"409\": \"Buried Observatory\",\n  \"410\": \"Forbidden Sanctum\",\n  \"412\": \"Mercury Cuttle group\",\n  \"413\": \"Mercury Spirit group\",\n  \"414\": \"Venus ward group\",\n  \"415\": \"Venus golem group\",\n  \"416\": \"Tret branch infestation\",\n  \"417\": \"Fuchin spirit group\"\n },\n \"flag_ranges\": {\n  \"GPT\": [\n   \"0xb13\",\n   \"0xcff\"\n  ],\n  \"Claude\": [\n   \"0xd00\",\n   \"0xebf\"\n  ]\n },\n \"problems\": []\n}\n",
+          "stderr": "",
+          "report": {
+            "formations": 419,
+            "next_formation": 419,
+            "enemy_rows": 183,
+            "next_enemy_row": 183,
+            "ashfall_formations": {
+              "380": "Mia's first interlude near Imil: three hired thieves.",
+              "381": "Mia's first interlude near Imil: the Thief Chief and a hired thief.",
+              "382": "Mia alone against Menardi on the Mercury Lighthouse.",
+              "383": "Isaac alone against Mia on the Mercury Lighthouse.",
+              "384": "Kegare, the Mia-mimicking Water Adept, in Tolbi.",
+              "385": "Heart (Chalice), in Kolima.",
+              "386": "Ash Jenna, the optional super boss in Vale.",
+              "387": "Ash Jenna, at Suhalla Gate.",
+              "388": "\"???\", the Jupiter commander in Vale.",
+              "389": "Umbral Rift: \"???\" at full strength with Heart at her side.",
+              "390": "390, Umbral Rift: the Vengeful Wraith (Dark Dawn's Karis), alone.",
+              "391": "391: Menardi Atropos alone, independent of all existing encounters.",
+              "392": "392: Aja alone, diagnostic only; not assigned to a scene or zone.",
+              "393": "393: Suhalla campaign Heart; keep original formation 385 unchanged.",
+              "394": "394: Lalivero campaign Kegare, original formation 384 preserved.",
+              "395": "395: road to Babi campaign solo test; original formation 388 retained.",
+              "396": "396: Rift Golem, the Survey Cavern sanctuary guardian.",
+              "397": "397: Ash Jenna's barricade hirelings. Existing early-game records.",
+              "398": "398: a Living Statue and a Calamar, guarding the Lifting Gem.",
+              "399": "399: desert scavengers guarding the exposed trail (scripted only).",
+              "400": "400: three independent cargo looters at the eastern bridge. Early-game thieves: ",
+              "401": "401: a Cave Troll and two Calamar in the Survey Cavern alcove.",
+              "402": "402: fixed Gnome pair and Mauler for Tret's weakened roots.",
+              "403": "403: third water beast with a Calamar in the flooded gallery.",
+              "404": "404: Dune Sentinel, preview-only solo encounter.",
+              "405": "405: Ossuary guardian, Lich with independent defensive/disruptive escorts.",
+              "406": "406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.",
+              "407": "407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.",
+              "408": "408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.",
+              "409": "409: OBSERVATORY_GUARDIAN, explicit encounter only.",
+              "410": "410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.",
+              "411": "411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.",
+              "412": "412: Mercury: Cuttle and two Oozes; fixed low-floor group",
+              "413": "413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group",
+              "414": "414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group",
+              "415": "415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group",
+              "416": "416: Tret's branches: a Gnome and two Wild Mushrooms.",
+              "417": "417: Fuchin's cave: Death Head and two Spirits.",
+              "418": "418: Nythera receiver defenses, scripted only. Existing enemy rows."
+            },
+            "ashfall_enemy_rows": {
+              "164": "(no name message) ???, Heart's Dark Adept leader: Vale's last optional super bos",
+              "165": "Row 165: Heart at \"???\"'s side in the Umbral Rift (Golden Sun: Ashfall). Same ab",
+              "166": "Row 166 (ENEMY_ROW_VENGEFUL_WRAITH): the Vengeful Wraith, Golden Sun: Dark Dawn'",
+              "167": "Row 167: Menardi Atropos, optional Harmel superboss.",
+              "168": "Row 168: Aja, first encounter restrained balance trial. Not approved or release-",
+              "169": "Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.",
+              "170": "Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.",
+              "171": "Row 171: campaign solo test, retain all eight scripted ability slots.",
+              "172": "Row 172: Rift Golem, Survey Cavern sanctuary guardian.",
+              "173": "Row 173: Dune Sentinel, experimental desert survey guardian.",
+              "174": "Row 174: Blightcap, dungeon combat candidate; no equipment drops.",
+              "175": "Row 175: Rot Creeper, dungeon combat candidate; no equipment drops.",
+              "176": "Row 176: Root Warden, dungeon combat candidate; no equipment drops.",
+              "177": "Row 177: Lens Sentinel, dungeon combat candidate; no equipment drops.",
+              "178": "Row 178: Rite Warden, dungeon combat candidate; no equipment drops.",
+              "179": "Row 179: Aja's Altin hired thief; no changes to Vault/Goma thieves.",
+              "180": "Row 180: paid crew leader; limited supplies, no rare equipment drop.",
+              "181": "Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers. ",
+              "182": "Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks."
+            },
+            "claims": {
+              "402": "Tret root defense",
+              "406": "Hollow Roots",
+              "407": "Hollow Roots",
+              "408": "Hollow Roots",
+              "409": "Buried Observatory",
+              "410": "Forbidden Sanctum",
+              "412": "Mercury Cuttle group",
+              "413": "Mercury Spirit group",
+              "414": "Venus ward group",
+              "415": "Venus golem group",
+              "416": "Tret branch infestation",
+              "417": "Fuchin spirit group"
+            },
+            "flag_ranges": {
+              "GPT": [
+                "0xb13",
+                "0xcff"
+              ],
+              "Claude": [
+                "0xd00",
+                "0xebf"
+              ]
+            },
+            "problems": []
+          },
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "varethia-sites",
+      "kind": "world",
+      "status": "static_pass",
+      "coverage": "Proposed terrain connectivity and icon review; registration and native reciprocal travel outstanding.",
+      "inputs": {
+        "/tmp/ashfall-r266-recovered/docs/round261-evidence/overworld-sites.json": "0d4530f807e96bb5b4e110b4fa5554ca0b7861957830b9de967b83e226acb710"
+      },
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/worldforge/worldforge.py",
+            "sites",
+            "/tmp/ashfall-r266-recovered/docs/round261-evidence/overworld-sites.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\n  \"status\": \"static_pass\",\n  \"problems\": [],\n  \"sites\": [\n    {\n      \"slug\": \"eldermere\",\n      \"icon_component\": 1,\n      \"return_component\": 1,\n      \"problems\": [],\n      \"installation\": \"unverified\",\n      \"native_verified\": false\n    },\n    {\n      \"slug\": \"caer-vareth\",\n      \"icon_component\": 1,\n      \"return_component\": 1,\n      \"problems\": [],\n      \"installation\": \"unverified\",\n      \"native_verified\": false\n    },\n    {\n      \"slug\": \"dunrath-citadel\",\n      \"icon_component\": 1,\n      \"return_component\": 1,\n      \"problems\": [],\n      \"installation\": \"unverified\",\n      \"native_verified\": false\n    },\n    {\n      \"slug\": \"hollow-crown\",\n      \"icon_component\": 1,\n      \"return_component\": 1,\n      \"problems\": [],\n      \"installation\": \"unverified\",\n      \"native_verified\": false\n    },\n    {\n      \"slug\": \"sepulcher-of-kings\",\n      \"icon_component\": 1,\n      \"return_component\": 1,\n      \"problems\": [],\n      \"installation\": \"unverified\",\n      \"native_verified\": false\n    }\n  ],\n  \"source_table_sha256\": \"9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f\",\n  \"clearance_px\": 8,\n  \"omitted_samples\": 0,\n  \"resource_hashes\": {\n    \"games/tbs/src/map/world/blocks.tsv\": \"9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f\",\n    \"games/tbs/src/map/default/metatiles.tsv\": \"3c3715686650e67f78c9a48231e705c06bdd93a39ae8d1abe66ae3c1ab28a262\",\n    \"games/tbs/src/map/default/collision.txt\": \"f2c7656a6349395c7a5ffdc1d81aed1c96736fdb5d3ab747e25071132b85bd5c\"\n  },\n  \"port_component\": 1,\n  \"native_verified\": false,\n  \"pending\": [\n    \"Claude geography approval\",\n    \"actor/sprite allocation\",\n    \"trigger extents and safe return\",\n    \"reciprocal scene exit\",\n    \"pause marker and visited flags\",\n    \"native traversal and save/continue\"\n  ]\n}\n",
+          "stderr": "",
+          "report": {
+            "status": "static_pass",
+            "problems": [],
+            "sites": [
+              {
+                "slug": "eldermere",
+                "icon_component": 1,
+                "return_component": 1,
+                "problems": [],
+                "installation": "unverified",
+                "native_verified": false
+              },
+              {
+                "slug": "caer-vareth",
+                "icon_component": 1,
+                "return_component": 1,
+                "problems": [],
+                "installation": "unverified",
+                "native_verified": false
+              },
+              {
+                "slug": "dunrath-citadel",
+                "icon_component": 1,
+                "return_component": 1,
+                "problems": [],
+                "installation": "unverified",
+                "native_verified": false
+              },
+              {
+                "slug": "hollow-crown",
+                "icon_component": 1,
+                "return_component": 1,
+                "problems": [],
+                "installation": "unverified",
+                "native_verified": false
+              },
+              {
+                "slug": "sepulcher-of-kings",
+                "icon_component": 1,
+                "return_component": 1,
+                "problems": [],
+                "installation": "unverified",
+                "native_verified": false
+              }
+            ],
+            "source_table_sha256": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+            "clearance_px": 8,
+            "omitted_samples": 0,
+            "resource_hashes": {
+              "games/tbs/src/map/world/blocks.tsv": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+              "games/tbs/src/map/default/metatiles.tsv": "3c3715686650e67f78c9a48231e705c06bdd93a39ae8d1abe66ae3c1ab28a262",
+              "games/tbs/src/map/default/collision.txt": "f2c7656a6349395c7a5ffdc1d81aed1c96736fdb5d3ab747e25071132b85bd5c"
+            },
+            "port_component": 1,
+            "native_verified": false,
+            "pending": [
+              "Claude geography approval",
+              "actor/sprite allocation",
+              "trigger extents and safe return",
+              "reciprocal scene exit",
+              "pause marker and visited flags",
+              "native traversal and save/continue"
+            ]
+          },
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "alderwatch-static-audit",
+      "kind": "collision",
+      "status": "unverified",
+      "coverage": "Static artwork/collision findings; native directional reconciliation outstanding.",
+      "inputs": {},
+      "results": [
+        {
+          "command": [
+            "/opt/pyvenv/bin/python",
+            "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/../qa/collision/ashcol.py",
+            "audit",
+            "alderwatch/exterior",
+            "--json",
+            "/tmp/forge-review-pwa1lgds/5/ashcol.json"
+          ],
+          "exit_code": 0,
+          "stdout": "Field_Alderwatch_Exterior: 86 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(7,34)  blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(30,7)  blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(32,14)  blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(30,35)  blocked cell art matches an adjacent walkable cell (84%); 3 walkable neighbours\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(32,16)  blocked cell art matches an adjacent walkable cell (82%); 2 walkable neighbours\n  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(33,36)  blocked cell art matches an adjacent walkable cell (80%); 3 walkable neighbours\n  [probable ] H4_invisible_straight_barrier                cell=(28,3)  4 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H4_invisible_straight_barrier                cell=(29,3)  5 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H4_invisible_straight_barrier                cell=(1,7)  3 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H4_invisible_straight_barrier                cell=(24,7)  4 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H1_blocked_but_same_art_walkable             cell=(32,7)  metatile 23 is walkable in 77/115 placements but blocked here\n  [probable ] H4_invisible_straight_barrier                cell=(3,8)  6 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H1_blocked_but_same_art_walkable             cell=(33,8)  metatile 115 is walkable in 18/24 placements but blocked here\n  [probable ] H4_invisible_straight_barrier                cell=(24,9)  3 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H4_invisible_straight_barrier                cell=(1,10)  3 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H4_invisible_straight_barrier                cell=(23,10)  3 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H1_blocked_but_same_art_walkable             cell=(32,11)  metatile 113 is walkable in 14/23 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(3,14)  metatile 35 is walkable in 15/29 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(6,14)  metatile 23 is walkable in 77/115 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(5,15)  metatile 99 is walkable in 11/21 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(8,17)  metatile 113 is walkable in 14/23 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(14,17)  metatile 35 is walkable in 15/29 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(7,18)  metatile 99 is walkable in 11/21 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(9,19)  metatile 66 is walkable in 11/17 placements but blocked here\n  [probable ] H4_invisible_straight_barrier                cell=(11,19)  3 collinear blocked cells whose art is walkable elsewhere\n  [probable ] H1_blocked_but_same_art_walkable             cell=(8,28)  metatile 35 is walkable in 15/29 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(33,28)  metatile 99 is walkable in 11/21 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(16,29)  metatile 104 is walkable in 16/26 placements but blocked here\n  [probable ] H1_blocked_but_same_art_walkable             cell=(10,35)  metatile 113 is walkable in 14/23 placements but blocked here\n  [heuristic] H7_barrier_continuation                      cell=(10,36)  blocked cell collinear with flagged cell (10,35); art 93% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(3,13)  blocked cell collinear with flagged cell (3,14); art 84% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(32,12)  blocked cell collinear with flagged cell (32,11); art 81% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(9,20)  blocked cell collinear with flagged cell (9,19); art 80% like an open neighbour\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(8,33)  blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours\n  [heuristic] H7_barrier_continuation                      cell=(10,19)  blocked cell collinear with flagged cell (9,19); art 78% like an open neighbour\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(31,36)  blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(11,27)  blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(25,24)  blocked cell art matches an adjacent walkable cell (73%); 4 walkable neighbours\n  [heuristic] H7_barrier_continuation                      cell=(3,16)  blocked cell collinear with flagged cell (4,16); art 73% like an open neighbour\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(4,16)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H7_barrier_continuation                      cell=(5,16)  blocked cell collinear with flagged cell (5,15); art 73% like an open neighbour\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(10,17)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(17,25)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(5,27)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H7_barrier_continuation                      cell=(9,33)  blocked cell collinear with flagged cell (8,33); art 73% like an open neighbour\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(11,36)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(12,36)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(13,36)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(14,36)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(15,36)  blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(23,36)  blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(25,36)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(23,31)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(24,36)  blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours\n  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(32,34)  blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours\n  [heuristic] H7_barrier_continuation                      cell=(13,17)  blocked cell collinear with flagged cell (14,17); art 67% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(26,36)  blocked cell collinear with flagged cell (25,36); art 65% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(31,16)  blocked cell collinear with flagged cell (32,16); art 65% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(4,27)  blocked cell collinear with flagged cell (5,27); art 64% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(24,31)  blocked cell collinear with flagged cell (23,31); art 61% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(29,7)  blocked cell collinear with flagged cell (30,7); art 56% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(33,7)  blocked cell collinear with flagged cell (32,7); art 56% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(9,17)  blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(8,18)  blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(30,36)  blocked cell collinear with flagged cell (30,35); art 55% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(31,37)  blocked cell collinear with flagged cell (31,36); art 55% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(33,35)  blocked cell collinear with flagged cell (33,36); art 54% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(16,25)  blocked cell collinear with flagged cell (17,25); art 39% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(6,27)  blocked cell collinear with flagged cell (5,27); art 36% like an open neighbour\n  [heuristic] H7_barrier_continuation                      cell=(11,17)  blocked cell collinear with flagged cell (10,17); art 32% like an open neighbour\n  [heuristic] H5_isolated_walkable_island                  cell=(3,15)  5-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(9,18)  2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(8,19)  2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(12,19)  2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(31,19)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(2,22)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(11,22)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(1,26)  4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(5,28)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(34,28)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H2_walkable_but_same_art_blocked             cell=(15,31)  metatile 309 is blocked in 4/5 placements but walkable here\n  [heuristic] H5_isolated_walkable_island                  cell=(6,32)  4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(8,32)  2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(34,32)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H2_walkable_but_same_art_blocked             cell=(19,38)  metatile 0 is blocked in 214/216 placements but walkable here\n  [heuristic] H2_walkable_but_same_art_blocked             cell=(20,38)  metatile 0 is blocked in 214/216 placements but walkable here\n",
+          "stderr": "",
+          "report": {
+            "map": "Field_Alderwatch_Exterior",
+            "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+            "findings": [
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 7,
+                "gz": 34,
+                "metatile": 195,
+                "similarity": 0.914,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 30,
+                "gz": 7,
+                "metatile": 116,
+                "similarity": 0.91,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 32,
+                "gz": 14,
+                "metatile": 116,
+                "similarity": 0.887,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 30,
+                "gz": 35,
+                "metatile": 618,
+                "similarity": 0.836,
+                "walkable_neighbours": 3,
+                "why": "blocked cell art matches an adjacent walkable cell (84%); 3 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 32,
+                "gz": 16,
+                "metatile": 128,
+                "similarity": 0.824,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (82%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "probable",
+                "gx": 33,
+                "gz": 36,
+                "metatile": 532,
+                "similarity": 0.801,
+                "walkable_neighbours": 3,
+                "why": "blocked cell art matches an adjacent walkable cell (80%); 3 walkable neighbours"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 28,
+                "gz": 3,
+                "run": 4,
+                "axis": "z",
+                "why": "4 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 29,
+                "gz": 3,
+                "run": 5,
+                "axis": "z",
+                "why": "5 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 1,
+                "gz": 7,
+                "run": 3,
+                "axis": "x",
+                "why": "3 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 24,
+                "gz": 7,
+                "run": 4,
+                "axis": "x",
+                "why": "4 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 32,
+                "gz": 7,
+                "metatile": 23,
+                "why": "metatile 23 is walkable in 77/115 placements but blocked here",
+                "walkable_neighbours": 2
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 3,
+                "gz": 8,
+                "run": 6,
+                "axis": "x",
+                "why": "6 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 33,
+                "gz": 8,
+                "metatile": 115,
+                "why": "metatile 115 is walkable in 18/24 placements but blocked here",
+                "walkable_neighbours": 3
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 24,
+                "gz": 9,
+                "run": 3,
+                "axis": "z",
+                "why": "3 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 1,
+                "gz": 10,
+                "run": 3,
+                "axis": "z",
+                "why": "3 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 23,
+                "gz": 10,
+                "run": 3,
+                "axis": "x",
+                "why": "3 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 32,
+                "gz": 11,
+                "metatile": 113,
+                "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 3,
+                "gz": 14,
+                "metatile": 35,
+                "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 6,
+                "gz": 14,
+                "metatile": 23,
+                "why": "metatile 23 is walkable in 77/115 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 5,
+                "gz": 15,
+                "metatile": 99,
+                "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+                "walkable_neighbours": 3,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 8,
+                "gz": 17,
+                "metatile": 113,
+                "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+                "walkable_neighbours": 2
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 14,
+                "gz": 17,
+                "metatile": 35,
+                "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+                "walkable_neighbours": 2
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 7,
+                "gz": 18,
+                "metatile": 99,
+                "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+                "walkable_neighbours": 2
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 9,
+                "gz": 19,
+                "metatile": 66,
+                "why": "metatile 66 is walkable in 11/17 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H4_invisible_straight_barrier",
+                "cls": "probable",
+                "gx": 11,
+                "gz": 19,
+                "run": 3,
+                "axis": "z",
+                "why": "3 collinear blocked cells whose art is walkable elsewhere"
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 8,
+                "gz": 28,
+                "metatile": 35,
+                "why": "metatile 35 is walkable in 15/29 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 33,
+                "gz": 28,
+                "metatile": 99,
+                "why": "metatile 99 is walkable in 11/21 placements but blocked here",
+                "walkable_neighbours": 3,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 16,
+                "gz": 29,
+                "metatile": 104,
+                "why": "metatile 104 is walkable in 16/26 placements but blocked here",
+                "walkable_neighbours": 4,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H1_blocked_but_same_art_walkable",
+                "cls": "probable",
+                "gx": 10,
+                "gz": 35,
+                "metatile": 113,
+                "why": "metatile 113 is walkable in 14/23 placements but blocked here",
+                "walkable_neighbours": 2,
+                "also": [
+                  "H6_blocked_but_art_matches_open_neighbour"
+                ]
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 10,
+                "gz": 36,
+                "metatile": 66,
+                "similarity": 0.926,
+                "why": "blocked cell collinear with flagged cell (10,35); art 93% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 3,
+                "gz": 13,
+                "metatile": 106,
+                "similarity": 0.836,
+                "why": "blocked cell collinear with flagged cell (3,14); art 84% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 32,
+                "gz": 12,
+                "metatile": 116,
+                "similarity": 0.809,
+                "why": "blocked cell collinear with flagged cell (32,11); art 81% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 9,
+                "gz": 20,
+                "metatile": 195,
+                "similarity": 0.801,
+                "why": "blocked cell collinear with flagged cell (9,19); art 80% like an open neighbour"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 8,
+                "gz": 33,
+                "metatile": 378,
+                "similarity": 0.785,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 10,
+                "gz": 19,
+                "metatile": 316,
+                "similarity": 0.781,
+                "why": "blocked cell collinear with flagged cell (9,19); art 78% like an open neighbour"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 31,
+                "gz": 36,
+                "metatile": 548,
+                "similarity": 0.777,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (78%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 11,
+                "gz": 27,
+                "metatile": 128,
+                "similarity": 0.766,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 25,
+                "gz": 24,
+                "metatile": 415,
+                "similarity": 0.734,
+                "walkable_neighbours": 4,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 4 walkable neighbours"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 3,
+                "gz": 16,
+                "metatile": 263,
+                "similarity": 0.73,
+                "why": "blocked cell collinear with flagged cell (4,16); art 73% like an open neighbour"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 4,
+                "gz": 16,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 5,
+                "gz": 16,
+                "metatile": 263,
+                "similarity": 0.73,
+                "why": "blocked cell collinear with flagged cell (5,15); art 73% like an open neighbour"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 10,
+                "gz": 17,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 17,
+                "gz": 25,
+                "metatile": 434,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 5,
+                "gz": 27,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 9,
+                "gz": 33,
+                "metatile": 263,
+                "similarity": 0.73,
+                "why": "blocked cell collinear with flagged cell (8,33); art 73% like an open neighbour"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 11,
+                "gz": 36,
+                "metatile": 532,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 12,
+                "gz": 36,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 13,
+                "gz": 36,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 14,
+                "gz": 36,
+                "metatile": 434,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 15,
+                "gz": 36,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 3,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 23,
+                "gz": 36,
+                "metatile": 263,
+                "similarity": 0.73,
+                "walkable_neighbours": 3,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 25,
+                "gz": 36,
+                "metatile": 206,
+                "similarity": 0.73,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 23,
+                "gz": 31,
+                "metatile": 532,
+                "similarity": 0.727,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 24,
+                "gz": 36,
+                "metatile": 492,
+                "similarity": 0.723,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H6_blocked_but_art_matches_open_neighbour",
+                "cls": "heuristic",
+                "gx": 32,
+                "gz": 34,
+                "metatile": 309,
+                "similarity": 0.719,
+                "walkable_neighbours": 2,
+                "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 13,
+                "gz": 17,
+                "metatile": 263,
+                "similarity": 0.672,
+                "why": "blocked cell collinear with flagged cell (14,17); art 67% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 26,
+                "gz": 36,
+                "metatile": 100,
+                "similarity": 0.652,
+                "why": "blocked cell collinear with flagged cell (25,36); art 65% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 31,
+                "gz": 16,
+                "metatile": 100,
+                "similarity": 0.648,
+                "why": "blocked cell collinear with flagged cell (32,16); art 65% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 4,
+                "gz": 27,
+                "metatile": 206,
+                "similarity": 0.645,
+                "why": "blocked cell collinear with flagged cell (5,27); art 64% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 24,
+                "gz": 31,
+                "metatile": 532,
+                "similarity": 0.605,
+                "why": "blocked cell collinear with flagged cell (23,31); art 61% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 29,
+                "gz": 7,
+                "metatile": 115,
+                "similarity": 0.559,
+                "why": "blocked cell collinear with flagged cell (30,7); art 56% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 33,
+                "gz": 7,
+                "metatile": 117,
+                "similarity": 0.559,
+                "why": "blocked cell collinear with flagged cell (32,7); art 56% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 9,
+                "gz": 17,
+                "metatile": 117,
+                "similarity": 0.559,
+                "why": "blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 8,
+                "gz": 18,
+                "metatile": 117,
+                "similarity": 0.559,
+                "why": "blocked cell collinear with flagged cell (8,17); art 56% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 30,
+                "gz": 36,
+                "metatile": 622,
+                "similarity": 0.551,
+                "why": "blocked cell collinear with flagged cell (30,35); art 55% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 31,
+                "gz": 37,
+                "metatile": 623,
+                "similarity": 0.551,
+                "why": "blocked cell collinear with flagged cell (31,36); art 55% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 33,
+                "gz": 35,
+                "metatile": 138,
+                "similarity": 0.539,
+                "why": "blocked cell collinear with flagged cell (33,36); art 54% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 16,
+                "gz": 25,
+                "metatile": 433,
+                "similarity": 0.387,
+                "why": "blocked cell collinear with flagged cell (17,25); art 39% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 6,
+                "gz": 27,
+                "metatile": 466,
+                "similarity": 0.359,
+                "why": "blocked cell collinear with flagged cell (5,27); art 36% like an open neighbour"
+              },
+              {
+                "kind": "H7_barrier_continuation",
+                "cls": "heuristic",
+                "gx": 11,
+                "gz": 17,
+                "metatile": 101,
+                "similarity": 0.324,
+                "why": "blocked cell collinear with flagged cell (10,17); art 32% like an open neighbour"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 3,
+                "gz": 15,
+                "cells": 5,
+                "why": "5-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 9,
+                "gz": 18,
+                "cells": 2,
+                "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 8,
+                "gz": 19,
+                "cells": 2,
+                "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 12,
+                "gz": 19,
+                "cells": 2,
+                "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 31,
+                "gz": 19,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 2,
+                "gz": 22,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 11,
+                "gz": 22,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 1,
+                "gz": 26,
+                "cells": 4,
+                "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 5,
+                "gz": 28,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 34,
+                "gz": 28,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H2_walkable_but_same_art_blocked",
+                "cls": "heuristic",
+                "gx": 15,
+                "gz": 31,
+                "metatile": 309,
+                "why": "metatile 309 is blocked in 4/5 placements but walkable here",
+                "walkable_neighbours": 3
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 6,
+                "gz": 32,
+                "cells": 4,
+                "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 8,
+                "gz": 32,
+                "cells": 2,
+                "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H5_isolated_walkable_island",
+                "cls": "heuristic",
+                "gx": 34,
+                "gz": 32,
+                "cells": 1,
+                "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+              },
+              {
+                "kind": "H2_walkable_but_same_art_blocked",
+                "cls": "heuristic",
+                "gx": 19,
+                "gz": 38,
+                "metatile": 0,
+                "why": "metatile 0 is blocked in 214/216 placements but walkable here",
+                "walkable_neighbours": 3
+              },
+              {
+                "kind": "H2_walkable_but_same_art_blocked",
+                "cls": "heuristic",
+                "gx": 20,
+                "gz": 38,
+                "metatile": 0,
+                "why": "metatile 0 is blocked in 214/216 placements but walkable here",
+                "walkable_neighbours": 3
+              }
+            ],
+            "missed_known": []
+          },
+          "status": "unverified"
+        }
+      ]
+    }
+  ],
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "note": "Independent regression samples, not proof of linked feature integration. No native, visual or natural acceptance.",
+  "manifest_sha256": "89744857d680c97aff90c8febd5127fd5265daf674cab45e8f0d02b882cc4c04"
+}

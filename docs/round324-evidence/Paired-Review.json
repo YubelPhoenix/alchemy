@@ -1,0 +1,16 @@
+[
+  {
+    "answer": "yes",
+    "checkpoints": 10,
+    "controller_events": 40,
+    "step_receipts": 2,
+    "identical": true
+  },
+  {
+    "answer": "no",
+    "checkpoints": 10,
+    "controller_events": 40,
+    "step_receipts": 2,
+    "identical": true
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "label": "before",
+    "x": 296.0,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408303,
+    "phase": 10899
+  },
+  {
+    "label": "walk-0",
+    "x": 289.51136779785156,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408311,
+    "phase": 10907
+  },
+  {
+    "label": "walk-1",
+    "x": 281.48683166503906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408319,
+    "phase": 10915
+  },
+  {
+    "label": "walk-2",
+    "x": 273.46229553222656,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408327,
+    "phase": 10923
+  },
+  {
+    "label": "walk-3",
+    "x": 265.43775939941406,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408335,
+    "phase": 10931
+  },
+  {
+    "label": "walk-4",
+    "x": 257.41322326660156,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408343,
+    "phase": 10939
+  },
+  {
+    "label": "walk-5",
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408351,
+    "phase": 10947
+  },
+  {
+    "label": "walking",
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408351,
+    "phase": 10947
+  },
+  {
+    "label": "after-walk",
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408359,
+    "phase": 10955
+  },
+  {
+    "label": "expired",
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 408509,
+    "phase": 11105
+  },
+  {
+    "label": "held",
+    "x": 249.38868713378906,
+    "z": 520.0,
+    "scene": 286,
+    "footprint_enabled": 0,
+    "footprints": [],
+    "engine": 409109,
+    "phase": 11705
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "seed": 292,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 293,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 294,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 295,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 296,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 3/4; enlarge or reduce count"
+  },
+  {
+    "seed": 297,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 298,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 4/4; enlarge or reduce count"
+  },
+  {
+    "seed": 299,
+    "status": "rejected",
+    "reason": "organic layout: district homes cannot fit building 3/4; enlarge or reduce count"
+  },
+  {
+    "seed": 300,
+    "status": "planned"
+  }
+]

@@ -1,0 +1,3 @@
+# Colosseum crowd: genuine vanilla dialogue, existing sequence and conditions unchanged.
+08810	message	He's just a kid!\nDoes Babi even care\nif he gets hurt?{end_wait}
+08811	message	The others fought their\nway through the trials.\nWhy should he skip them?{end_wait}

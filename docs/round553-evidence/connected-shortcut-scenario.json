@@ -1,0 +1,825 @@
+{
+  "name": "R553 connected earned local witnesses, Reveal, procession statue, memorial, Save/Continue and reciprocal return",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 1,
+    "xz": [
+      600,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "shortcut_l": "0x90",
+    "shortcut_r": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 0,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "walk_to": [
+        632,
+        464
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "caretaker"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        632,
+        328
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "east-passage"
+    },
+    {
+      "walk_to": [
+        648,
+        264
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "east-hall"
+    },
+    {
+      "walk_to": [
+        488,
+        264
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "long-gallery"
+    },
+    {
+      "walk_to": [
+        376,
+        200
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "archive-room"
+    },
+    {
+      "walk_to": [
+        264,
+        384
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "stonecarver"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 0,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        312,
+        376
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "stonecarver-chamber"
+    },
+    {
+      "walk_to": [
+        344,
+        376
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "annex-approach"
+    },
+    {
+      "walk_to": [
+        408,
+        392
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "annex-rubble"
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "annex-upper"
+    },
+    {
+      "walk_to": [
+        312,
+        392
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "annex-return"
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "map": "fab_hollow_crown_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "sealed-arch"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "shot": "opened-arch"
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 32
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF2",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        296,
+        600
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "f2-entry"
+    },
+    {
+      "walk_to": [
+        296,
+        488
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "southern-entry"
+    },
+    {
+      "walk_to": [
+        104,
+        456
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "west-archive"
+    },
+    {
+      "walk_to": [
+        200,
+        264
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "west-upper-room"
+    },
+    {
+      "walk_to": [
+        232,
+        200
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 240,
+      "expect_scene": "SceneId_NorthroadHollowCrownF2"
+    },
+    {
+      "shot": "procession-west-approach"
+    },
+    {
+      "walk_to": [
+        296,
+        200
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 240,
+      "expect_scene": "SceneId_NorthroadHollowCrownF2"
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            328,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "shot": "closed-statue"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.5,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "x": {
+          "min": 300,
+          "max": 320
+        },
+        "actor_xz": {
+          "9": [
+            328,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "R",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "native-move-cast"
+    },
+    {
+      "press": "UP",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            328,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "shot": "statue-parked"
+    },
+    {
+      "walk_to": [
+        328,
+        200
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          11
+        ]
+      ],
+      "tol": 4,
+      "budget": 240,
+      "expect_scene": "SceneId_NorthroadHollowCrownF2"
+    },
+    {
+      "shot": "crossing"
+    },
+    {
+      "walk_to": [
+        504,
+        200
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          11
+        ],
+        [
+          30,
+          10
+        ],
+        [
+          37,
+          10
+        ]
+      ],
+      "tol": 4,
+      "budget": 240,
+      "expect_scene": "SceneId_NorthroadHollowCrownF2"
+    },
+    {
+      "shot": "procession-east-approach"
+    },
+    {
+      "walk_to": [
+        552,
+        192
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          11
+        ]
+      ],
+      "tol": 4,
+      "budget": 240,
+      "expect_scene": "SceneId_NorthroadHollowCrownF2"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "memorial"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF2",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "memorial-repeat"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF2",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xba4",
+          "0xba5",
+          "0xba6",
+          "0xba7"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF2",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    },
+    {
+      "walk_to": [
+        296,
+        608
+      ],
+      "map": "fab_hollow_crown_f2",
+      "avoid": [
+        [
+          34,
+          10
+        ],
+        [
+          20,
+          12
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadHollowCrownF1"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 24
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        }
+      }
+    },
+    {
+      "shot": "returned-open-arch"
+    }
+  ]
+}

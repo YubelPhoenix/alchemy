@@ -1,0 +1,17 @@
+# Round 199 — diagnostic spectator facing and front arc
+
+Active runtime remains Round 197, with Round 198 evidence commit `7f75e2edd16f72d017e19ec1e992d8111efe0fc2`. Do not merge the diagnostic branch into active development. Candidate `4103e11d14a41616b822baa8854dd4c31080b803` extends `0439c038c23b8fa04423cb100029157bcb202e99` by two files only. The diagnostic still replaces a formation and boots into a battle rather than running an actual story encounter.
+
+## Implementation
+- The two known kind-44 front sprite sets (477 Ash Jenna, 484 Heart) bypass the ordinary camera-flip/rear-art selection during spectator mode only. Render_PlaceProjectedSprite locates the other actor, projects its current position and chooses horizontal mirroring by comparing screen x; at a tie or missing projection it falls back to the neutral assigned side. Ordinary rendering is unchanged in source outside the guarded path. This is pair-specific, not yet a general duel actor interface or confirmed native-facing table for all poses/characters.
+- Added front-arc camera targets 0x3800 and 0x4800 with 30-frame easing and 45-frame waits before returning to 0x4000; nominal 125% zoom, x=-80, z ±56 unchanged. These are sample settings, not final allowed limits.
+- No new sprite artwork. Mirroring may reverse Ash Jenna's red eye, Heart's asymmetric face or weapons; author approval is explicitly withheld. 489 and 493 native poses not tested. No Battleforge schema merged. No Eventforge scene added.
+
+## Native results
+- Candidate SHA-256 ROM `436df9415d7a8e122e147ffbde2cc7592a4d18b7a455ee07d03bbb6daec69460`, ELF `8a0284853adb184d5de38f0d8bd0b6990e104ac66bcd00835a2417947cc4b155`. Build passed including overlay capacity/growth; initial field build failed due to a missing actor mask constant, fixed using the same low-four-bit mask as actor_camera.c. Raw failure retained.
+- Two independent mGBA 0.10.5 runs with zero controller input and read-only bus sampling every 10 frames, identical JSON traces. HP readback: Heart 6500 -> 6258 (frame 410), Ash Jenna 9999 -> 9858 (frame 830). Dedicated result 1000 and normal mode at frame 1180. Player-unit bytes, party order and coins unchanged across sampled battle/exit frames.
+- 112 samples contain both actor records. 111 samples have opposing matrix signs consistent with the actors' screen ordering (including opening transition); one questionable sample at 770 during Avalanche (Ash Jenna pa positive though on right). Sprite position and matrix are sampled from engine structures, not a proof of every displayed OAM frame. This may be a transient render/matrix reuse artifact; do not claim perfect facing. Reversed layout and every pose need explicit native verification. Visible screenshots at rest and through sampled camera transitions show opposing stances. Large Avalanche effects obscure characters; no HUD visible in sampled captures. Camera framing and visual acceptance remain open.
+- Bank 01 free 704 bytes, bank 07 free 14,336, bank 08 free 516. Additional field-renderer growth is constrained; keep future code scoped and measure. Ordinary battle after spectator exit and Eventforge return not tested. No production ABI, story encounter, general HP floor, final music, or script-driven choreography yet.
+
+## Recovery
+Diagnostic delta requires Round 198 diagnostic commit; active continuation is separate. No runtime merge into active, no remote push or main merge. Source frame sheets are artwork inspection, not gameplay screenshots. Evidence archives omit ROM, ELF and saves.

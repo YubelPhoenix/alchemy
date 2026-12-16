@@ -1,0 +1,108 @@
+{
+  "name": "alderwatch_door_inn",
+  "note": "Independent diagnostic start at exterior return position; actual reciprocal walking transitions and spawn verification, no state writes during play.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      168,
+      264
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "near": [
+          168,
+          264,
+          6
+        ],
+        "dialogue": "closed"
+      },
+      "label": "exterior start"
+    },
+    {
+      "walk_to": [
+        168,
+        244
+      ],
+      "tol": 2,
+      "budget": 12,
+      "expect_scene": "SceneId_AlderwatchInn"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AlderwatchInn",
+        "near": [
+          296,
+          184,
+          10
+        ],
+        "dialogue": "closed"
+      },
+      "label": "correct interior spawn"
+    },
+    {
+      "shot": "entered"
+    },
+    {
+      "walk_to": [
+        296,
+        208
+      ],
+      "tol": 2,
+      "budget": 12,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "near": [
+          168,
+          264,
+          10
+        ],
+        "dialogue": "closed"
+      },
+      "label": "correct exterior return"
+    },
+    {
+      "shot": "returned"
+    },
+    {
+      "walk_to": [
+        184,
+        264
+      ],
+      "tol": 5,
+      "budget": 12,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "near": [
+          184,
+          264,
+          6
+        ],
+        "dialogue": "closed"
+      },
+      "label": "ordinary control restored after return"
+    },
+    {
+      "shot": "control-restored"
+    }
+  ]
+}

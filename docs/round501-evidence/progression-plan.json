@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "R501 Xian Aja nominal reward budget; synthetic level 19 party, not route or balance acceptance",
+  "budgets": [
+    {
+      "name": "one Aja Xian victory",
+      "party": {
+        "Isaac": 20000,
+        "Garet": 20000,
+        "Ivan": 20000,
+        "Mia": 20000
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 183,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

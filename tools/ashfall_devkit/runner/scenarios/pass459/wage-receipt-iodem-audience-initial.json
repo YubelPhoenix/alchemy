@@ -1,0 +1,89 @@
+{
+  "name": "wage-receipt-iodem-audience",
+  "note": "Starting from actual wage-retry-accept native-save-9.sav; patch destination and unrelated audience prerequisites only. The wage and witness flags are not seeded. Not natural travel.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalace",
+    "entrance": 33,
+    "xz": [
+      208,
+      840
+    ],
+    "flags": [
+      "0x962"
+    ],
+    "clear": [
+      "0x96f",
+      "0xb77",
+      "0xa8a",
+      "0xb7a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BabiPalace",
+        "flags": {
+          "0xa39": 1,
+          "0xb86": 1,
+          "0xb77": 0,
+          "0xb7a": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa8a": 1
+        }
+      },
+      "max": 250,
+      "hold": 0.16,
+      "wait": 0.9
+    },
+    {
+      "shot": "audience-orders"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb7a": 1
+        }
+      },
+      "max": 30,
+      "hold": 0.16,
+      "wait": 0.9,
+      "shots": true
+    },
+    {
+      "shot": "reserve-order-accepted"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb7a": 1
+        }
+      },
+      "max": 100,
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiPalace",
+        "flags": {
+          "0xa8a": 1,
+          "0xb7a": 1,
+          "0xa39": 1,
+          "0xb86": 1,
+          "0xb77": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "control-returned"
+    }
+  ]
+}

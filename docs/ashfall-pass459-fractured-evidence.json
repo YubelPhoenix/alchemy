@@ -1,0 +1,49 @@
+{
+  "prior_records": 1118,
+  "summary": {
+    "total": 1121,
+    "included_report_bytes": 867,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 817,
+      "failed": 277,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately."
+  },
+  "new_records": [
+    {
+      "index": 1119,
+      "sha256": "6e13b663c8d695448c453014c8297ec8c4ae453e91c40d94b0c60307ad06cac6",
+      "scenario": "Pass459 Fractured Hall west-first bridge traversal and Save/Continue",
+      "historical_status": "passed",
+      "rom_sha256": "93253033eac95e124a8586bb3ee93224f56556bad03c7548897384611412c4f8",
+      "elf_sha256": "164d658f8d824b9c6f8142e323cf2e57723a6caea4418f06576086a1027ebea8",
+      "path": "pass459-evidence/fractured-west-first/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1120,
+      "sha256": "678e302434208ed0e9b23699428975fd0b9e95967d6c3561e5cbd0a1cfc290a7",
+      "scenario": "Pass459 Fractured Hall east-first independent bridge traversal",
+      "historical_status": "passed",
+      "rom_sha256": "93253033eac95e124a8586bb3ee93224f56556bad03c7548897384611412c4f8",
+      "elf_sha256": "164d658f8d824b9c6f8142e323cf2e57723a6caea4418f06576086a1027ebea8",
+      "path": "pass459-evidence/fractured-east-first/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1121,
+      "sha256": "8154dacfa426e2ad5d5eaf9d1dd3c597d96f347ef9f098cf5906bc0121631d0f",
+      "scenario": "rift-fractured-reciprocal-persistence",
+      "historical_status": "passed",
+      "rom_sha256": "93253033eac95e124a8586bb3ee93224f56556bad03c7548897384611412c4f8",
+      "elf_sha256": "164d658f8d824b9c6f8142e323cf2e57723a6caea4418f06576086a1027ebea8",
+      "path": "pass459-evidence/fractured-old-circuit/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

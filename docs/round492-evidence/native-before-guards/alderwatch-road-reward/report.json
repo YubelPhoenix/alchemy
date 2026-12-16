@@ -1,0 +1,225 @@
+{
+  "scenario": "R492 alderwatch-road-reward",
+  "rom_sha256": "51a7db18108e19aef96c833af83271bc4c764ad73022f42ddcc186f6c6d29306",
+  "elf_sha256": "ae090c12760c786225d3b12e10cf34b244dd3deb4ba13833336903f14ad07a68",
+  "scenario_sha256": "ce6846c01a70ce24e824ad2563398ba4dba5a47ebcdf44685fe79d4db2ab0e74",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AlderwatchHall",
+    "entrance": 1,
+    "xz": [
+      120,
+      96
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11",
+      "0xa15",
+      "0xa16",
+      "0xa17",
+      "0xa18"
+    ],
+    "clear": [
+      "0xa19"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa15": 1,
+            "0xa16": 1,
+            "0xa17": 1,
+            "0xa18": 1,
+            "0xa19": 0
+          },
+          "coins": 100
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa15": 1,
+          "0xa16": 1,
+          "0xa17": 1,
+          "0xa18": 1,
+          "0xa19": 0
+        },
+        "scene": 214,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 607,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 96.0,
+        "facing": 49152,
+        "coins": 100,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.45,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "record-keeper"
+      },
+      "file": "record-keeper.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.45,
+        "wait": 1.2,
+        "times": 7
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa19": 1
+          },
+          "coins": 140
+        },
+        "label": "native road reward +40"
+      },
+      "state": {
+        "flags": {
+          "0xa19": 1
+        },
+        "scene": 214,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1473,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 86.50216674804688,
+        "facing": 49152,
+        "coins": 140,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 9,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "after-reward"
+      },
+      "file": "after-reward.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round492/native/alderwatch-road-reward/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 214,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 559,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 96.0,
+    "facing": 49152,
+    "coins": 100,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 214,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1473,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 86.50216674804688,
+      "facing": 49152,
+      "coins": 140,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": 9,
+      "voice_sound": 284,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "084e5edf1de6fba3efa9cda5a578be77c3d53e150b13561d6441a061f060b0f4",
+    "inputs": 48
+  }
+}

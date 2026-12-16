@@ -1,0 +1,61 @@
+{
+  "name": "early-reveal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 1,
+    "xz": [
+      120,
+      136
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "shortcut_l": "0x90"
+  },
+  "steps": [
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "flags": {
+          "0xba4": 0,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        }
+      }
+    },
+    {
+      "shot": "still-sealed"
+    }
+  ]
+}

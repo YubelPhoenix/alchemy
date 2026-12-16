@@ -1,0 +1,293 @@
+{
+  "status": "static diagnostic",
+  "baseline": {
+    "tiles": 358,
+    "tile_limit": 1024,
+    "palette_rows": 14,
+    "palette_limit": 14,
+    "source_rows": 20,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_106",
+      "map_119"
+    ],
+    "animated_tiles": 4,
+    "animation_frames_in_sheet_d": 12,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0,
+    "palette_capacity": {
+      "free_rows": 0,
+      "writable_slots_in_allocated_rows": 17,
+      "source_color_references": 197,
+      "changed_color_references": 0,
+      "max_channel_error": 0,
+      "rows": [
+        {
+          "row": 0,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 1,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 2,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 3,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 4,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 5,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 6,
+          "allocated_slots": 12,
+          "writable_slots": 3,
+          "source_referenced_slots": 12,
+          "fixed": false
+        },
+        {
+          "row": 7,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 8,
+          "allocated_slots": 11,
+          "writable_slots": 4,
+          "source_referenced_slots": 11,
+          "fixed": false
+        },
+        {
+          "row": 9,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 10,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 11,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 12,
+          "allocated_slots": 9,
+          "writable_slots": 6,
+          "source_referenced_slots": 9,
+          "fixed": false
+        },
+        {
+          "row": 13,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        }
+      ],
+      "note": "Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison."
+    }
+  },
+  "candidate": {
+    "tiles": 358,
+    "tile_limit": 1024,
+    "palette_rows": 14,
+    "palette_limit": 14,
+    "source_rows": 20,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_106",
+      "map_119"
+    ],
+    "animated_tiles": 4,
+    "animation_frames_in_sheet_d": 12,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0,
+    "palette_capacity": {
+      "free_rows": 0,
+      "writable_slots_in_allocated_rows": 17,
+      "source_color_references": 197,
+      "changed_color_references": 0,
+      "max_channel_error": 0,
+      "rows": [
+        {
+          "row": 0,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 1,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 2,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 3,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 4,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 5,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 6,
+          "allocated_slots": 12,
+          "writable_slots": 3,
+          "source_referenced_slots": 12,
+          "fixed": false
+        },
+        {
+          "row": 7,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 8,
+          "allocated_slots": 11,
+          "writable_slots": 4,
+          "source_referenced_slots": 11,
+          "fixed": false
+        },
+        {
+          "row": 9,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 10,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 11,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 12,
+          "allocated_slots": 9,
+          "writable_slots": 6,
+          "source_referenced_slots": 9,
+          "fixed": false
+        },
+        {
+          "row": 13,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        }
+      ],
+      "note": "Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison."
+    }
+  },
+  "resource_budget": {
+    "status": "passed",
+    "limits": {
+      "max_palette_rows": 14,
+      "max_tiles": 1024,
+      "max_channel_error": 0
+    },
+    "actual": {
+      "max_palette_rows": 14,
+      "max_tiles": 358,
+      "max_channel_error": 0,
+      "max_animation_frames": 12
+    },
+    "violations": []
+  },
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 820,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 19,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+      "unreachable_required_walk_cells": []
+    }
+  },
+  "ground_behavior_and_shape_preserved": 1152,
+  "upper_layer_pixels_identical": true,
+  "placements_preserved": 11
+}

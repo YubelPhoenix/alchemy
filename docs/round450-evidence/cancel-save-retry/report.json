@@ -1,0 +1,471 @@
+{
+  "scenario": "capital-shop-purchase-cancel",
+  "rom_sha256": "e703db4f3e4186e77cfcd01e76ef627f7dc7994709ab385d8f23873f5193f089",
+  "elf_sha256": "b0235e436a7e970ded38071b68a75b7cb80b139bb6da6c2f20c5f05163e1d95e",
+  "scenario_sha256": "dbda6b435752ba4bcd9a22cfd3f67412f656890224a39bb5ab943b56bf919ee8",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn07",
+    "entrance": 1,
+    "xz": [
+      136,
+      104
+    ],
+    "coins": 100,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [
+    {
+      "i": 100,
+      "step": {
+        "native_save": {}
+      },
+      "file_prompt": "save-prompt-100.png",
+      "file_saved": "save-done-100.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "48cdc4fdd70f561b27c71c43c15f3e22994fa31331a67fed6aa8b950dc3140db",
+        "after_sha256": "c49c2193032d8b85e6e838245f5d40efd6783c856ab4c9566fad79a40bfbd0b8",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              12,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "48cdc4fdd70f561b27c71c43c15f3e22994fa31331a67fed6aa8b950dc3140db"
+        },
+        "file": "native-save-100.sav"
+      },
+      "saved_file": {
+        "scene": 302,
+        "flags": {},
+        "coins": 100
+      }
+    },
+    {
+      "i": 101,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "c49c2193032d8b85e6e838245f5d40efd6783c856ab4c9566fad79a40bfbd0b8",
+      "state": {
+        "flags": {},
+        "scene": 302,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 103.2540283203125,
+        "facing": 49152,
+        "coins": 100,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 302,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 136.0,
+    "y": 0.0,
+    "z": 104.0,
+    "facing": 49152,
+    "coins": 100,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "model": {
+    "plan": {
+      "name": "capital-shop-purchase-cancel",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 100,
+      "initial": {
+        "Isaac": {
+          "xp": 0,
+          "bag": [
+            {
+              "item": 180,
+              "quantity": 3,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "purchase",
+          "requires": [],
+          "steps": [
+            {
+              "shop": 38,
+              "item": 180,
+              "quantity": 2,
+              "recipient": "Isaac"
+            }
+          ],
+          "checkpoints": []
+        }
+      ]
+    },
+    "result": {
+      "name": "capital-shop-purchase-cancel",
+      "initial": {
+        "coins": 100,
+        "levels": {
+          "Isaac": 1
+        },
+        "xp": {
+          "Isaac": 0
+        },
+        "bags": {
+          "Isaac": [
+            {
+              "item": 180,
+              "quantity": 3,
+              "equipped": false
+            }
+          ]
+        },
+        "free_slots": {
+          "Isaac": 14
+        },
+        "raw_equipment": {
+          "Isaac": {
+            "attack": 0,
+            "defense": 0,
+            "effects": []
+          }
+        },
+        "claimed_references": 0
+      },
+      "stages": [
+        {
+          "id": "purchase",
+          "before": {
+            "coins": 100,
+            "levels": {
+              "Isaac": 1
+            },
+            "xp": {
+              "Isaac": 0
+            },
+            "bags": {
+              "Isaac": [
+                {
+                  "item": 180,
+                  "quantity": 3,
+                  "equipped": false
+                }
+              ]
+            },
+            "free_slots": {
+              "Isaac": 14
+            },
+            "raw_equipment": {
+              "Isaac": {
+                "attack": 0,
+                "defense": 0,
+                "effects": []
+              }
+            },
+            "claimed_references": 0
+          },
+          "after": {
+            "coins": 80,
+            "levels": {
+              "Isaac": 1
+            },
+            "xp": {
+              "Isaac": 0
+            },
+            "bags": {
+              "Isaac": [
+                {
+                  "item": 180,
+                  "quantity": 5,
+                  "equipped": false
+                }
+              ]
+            },
+            "free_slots": {
+              "Isaac": 14
+            },
+            "raw_equipment": {
+              "Isaac": {
+                "attack": 0,
+                "defense": 0,
+                "effects": []
+              }
+            },
+            "claimed_references": 0
+          },
+          "events": [
+            {
+              "step": 0,
+              "action": {
+                "shop": 38,
+                "item": 180,
+                "quantity": 2,
+                "recipient": "Isaac"
+              },
+              "ok": true,
+              "error": null,
+              "cost": 20
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "problems": [],
+      "final": {
+        "coins": 80,
+        "levels": {
+          "Isaac": 1
+        },
+        "xp": {
+          "Isaac": 0
+        },
+        "bags": {
+          "Isaac": [
+            {
+              "item": 180,
+              "quantity": 5,
+              "equipped": false
+            }
+          ]
+        },
+        "free_slots": {
+          "Isaac": 14
+        },
+        "raw_equipment": {
+          "Isaac": {
+            "attack": 0,
+            "defense": 0,
+            "effects": []
+          }
+        },
+        "claimed_references": 0
+      },
+      "native_status": "unverified"
+    },
+    "scope": "selected unit bag and coin delta only; XP placeholder not compared"
+  },
+  "checkpoints": {
+    "shop_exit": {
+      "ok": true,
+      "character": "Isaac",
+      "expected_coins": 100,
+      "native_coins": 100,
+      "expected_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatched_slots": [],
+      "scope": "ordinary unbroken inventory and coins only"
+    },
+    "cartridge": {
+      "ok": true,
+      "character": "Isaac",
+      "expected_coins": 100,
+      "native_coins": 100,
+      "expected_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatched_slots": [],
+      "scope": "ordinary unbroken inventory and coins only"
+    },
+    "continued": {
+      "ok": true,
+      "character": "Isaac",
+      "expected_coins": 100,
+      "native_coins": 100,
+      "expected_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_slots": [
+        4276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatched_slots": [],
+      "scope": "ordinary unbroken inventory and coins only"
+    }
+  },
+  "status": "passed"
+}

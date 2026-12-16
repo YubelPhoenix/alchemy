@@ -1,0 +1,11 @@
+{
+  "sampled_frames": 76,
+  "exact_pixel_checkpoints": {
+    "stonecarver-chamber": 3609,
+    "annex-approach": 3682,
+    "annex-rubble": 3822,
+    "annex-upper": 4055,
+    "annex-return": 4264
+  },
+  "source": "recorded native controller timeline"
+}

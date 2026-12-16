@@ -1,0 +1,99 @@
+{
+  "name": "Nythera public facility entrance east and return",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 7,
+    "xz": [
+      216,
+      280
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xcfc",
+      "0xcfd",
+      "0xcff",
+      "0xb41",
+      "0xb42"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "near": [
+          216,
+          280,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraAccess"
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "shot": "return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcfa",
+          "0xcfc",
+          "0xcfd",
+          "0xcff",
+          "0xb41",
+          "0xb42"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "flags": {
+          "0xcfa": 1,
+          "0xcfc": 0,
+          "0xcfd": 0,
+          "0xcff": 0,
+          "0xb41": 0,
+          "0xb42": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    }
+  ]
+}

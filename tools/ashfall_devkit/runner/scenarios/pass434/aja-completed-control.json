@@ -1,0 +1,50 @@
+{
+  "name": "aja-completed-control",
+  "note": "Diagnostic copied save; ordinary controller inputs; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 10,
+    "xz": [
+      344,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11",
+      "0xa4d"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.4,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "no-repeat"
+    }
+  ]
+}

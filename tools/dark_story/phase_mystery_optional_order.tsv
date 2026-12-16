@@ -1,0 +1,6 @@
+# Conditional alternatives. The approved N356-N394 exchange is unchanged.
+N1000	MsgDarkMysteryHeartUnknown	One of my commanders\nis named Heart. To her,\nyou would look familiar.{end_wait}
+N1001	MsgDarkMysteryMatthewUnknown	Familiar?\nWho would she see in me?{end_wait}
+N1002	MsgDarkMysteryHeartExplains	Matthew. He will be\na nuisance to my\ncommanders.{page_break}Heart cared about her\nbeauty more than anything\nelse.{page_break}Matthew ruined her face.\nShe can't bear to look\nat her own reflection.{page_break}I wonder what she\nwould make of you.{end_wait}
+N1003	MsgDarkMysteryOthersUnknown	I wanted to see the\noriginal. I'm curious,\nthat's all.{page_break}There are others here.\nI know them better than\nyou might think.{page_break}Ash Jenna lost everything.\nShe's cruel, but she's\nafraid of being left alone.{page_break}Sarah is searching for\na lost family member.\nShe follows every rumor.{page_break}And Kegare. A demon\nwho borrows other faces.{page_break}She's lonely, too.\nShe wants friends\nand companionship.{page_break}I wonder which of them\nwill find you next.{end_wait}
+N1004	MsgDarkMysteryIsaacUnknown	Are you sending them\nafter me?{end_wait}

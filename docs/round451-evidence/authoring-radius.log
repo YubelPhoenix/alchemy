@@ -1,0 +1,18 @@
+{
+  "map_row": 280,
+  "constants": {
+    "CV_RESIDENT_ID": "ACTOR_FIRST_PLACED",
+    "CV_RESIDENT_HOME": 200,
+    "CV_RESIDENT_DAY": 232,
+    "CV_RESIDENT_Z": 344,
+    "CV_RESIDENT_PERIOD": 512,
+    "CV_RESIDENT_SPEED": 32768,
+    "CV_RESIDENT_CLEARANCE": 24,
+    "CV_RESIDENT_RADIUS": 14
+  },
+  "existing_actor": 8,
+  "original_message": "MsgCaerVarethCaerVarethResidential0",
+  "checked_cells": 3,
+  "header_sha256": "b219ff97665a9f37932fd67c7fe68adcb21b8a02bc0b462eb808581e636e2068",
+  "status": "source_bound; native verification separate"
+}

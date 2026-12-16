@@ -1,0 +1,131 @@
+{
+  "name": "R503 Sepulcher side crypt contacts",
+  "map": "Field_FabSepulcherF2",
+  "start": {
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      328,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ]
+  },
+  "probes": [
+    {
+      "name": "east mouth",
+      "from": [
+        14,
+        31
+      ],
+      "dir": "W",
+      "expect": "pass"
+    },
+    {
+      "name": "east return",
+      "from": [
+        12,
+        31
+      ],
+      "dir": "E",
+      "expect": "pass"
+    },
+    {
+      "name": "north mouth",
+      "from": [
+        10,
+        29
+      ],
+      "dir": "N",
+      "expect": "pass"
+    },
+    {
+      "name": "north return",
+      "from": [
+        10,
+        25
+      ],
+      "dir": "S",
+      "expect": "pass"
+    },
+    {
+      "name": "west wall",
+      "from": [
+        5,
+        33
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "south wall",
+      "from": [
+        8,
+        34
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    },
+    {
+      "name": "pair front",
+      "from": [
+        6,
+        31
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "statue base",
+      "from": [
+        9,
+        33
+      ],
+      "dir": "N",
+      "expect": "blocked"
+    },
+    {
+      "name": "south diagonal aisle",
+      "from": [
+        10,
+        33
+      ],
+      "dir": "SW",
+      "expect": "pass"
+    },
+    {
+      "name": "west diagonal floor",
+      "from": [
+        6,
+        33
+      ],
+      "dir": "NW",
+      "expect": "pass"
+    }
+  ]
+}

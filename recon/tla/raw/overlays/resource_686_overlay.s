@@ -1,0 +1,5150 @@
+	.set ANKOHL_RUINS_ES_IT, 0
+	.ifdef TLA_EDITION_ES
+	.set ANKOHL_RUINS_ES_IT, 1
+	.endif
+	.ifdef TLA_EDITION_IT
+	.set ANKOHL_RUINS_ES_IT, 1
+	.endif
+.syntax unified
+	.thumb
+	.section .text.x0200815a,"ax",%progbits
+	.2byte 0x0000
+	.section .text.x0200815c,"ax",%progbits
+	.global Func_0200015c
+	.thumb_func
+Func_0200015c:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	sub sp, #4
+	str r3, [sp, #0]
+	ldr r3, .L_0200832c
+	mov r8, r2
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r6, r1, #0
+	ldr r1, [sp, #44]
+	adds r3, r3, r2
+	adds r5, r0, #0
+	ldr r0, [r3]
+	mov r10, r1
+	ldr r7, [sp, #48]
+	bl Object_GetById
+	movs r3, #128
+	lsls r3, r3, #13
+	mov r1, r10
+	ands r3, r1
+	mov r9, r0
+	cmp r3, #0
+	beq .L_020081a4
+	cmp r7, #0
+	beq .L_020081a4
+	movs r2, #24
+	ldrsh r0, [r7, r2]
+	adds r1, r5, #0
+	adds r2, r6, #0
+	b .L_020081ac
+.L_020081a4:
+	movs r0, #30
+	adds r2, r6, #0
+	adds r0, #255
+	adds r1, r5, #0
+.L_020081ac:
+	mov r3, r8
+	bl Engine_ObjectCreate
+	adds r6, r0, #0
+	cmp r6, #0
+	bne .L_020081ba
+	b .L_0200831e
+.L_020081ba:
+	ldr r3, [r6, #80]
+	mov r1, r10
+	movs r5, #15
+	adds r1, #1
+	ands r1, r5
+	adds r0, r6, #0
+	mov r8, r3
+	bl Func_02002dd4
+	ldr r2, .L_02008330
+	mov r3, r10
+	ands r3, r5
+	lsls r3, r3, #2
+	ldr r1, [r2, r3]
+	adds r0, r6, #0
+	mov r11, r3
+	bl Func_02002ddc
+	adds r3, r6, #0
+	movs r5, #0
+	adds r3, #85
+	strb r5, [r3]
+	adds r0, r6, #0
+	movs r1, #0
+	bl ObjectDispatch_SetSingleChildFlags
+	ldr r3, .L_02008334
+	mov r1, r9
+	str r3, [r6, #108]
+	ldr r3, [sp, #0]
+	adds r0, r6, #0
+	str r3, [r6, #68]
+	ldr r3, [sp, #36]
+	str r3, [r6, #72]
+	ldr r3, [sp, #40]
+	str r3, [r6, #76]
+	ldr r3, [r1, #80]
+	ldrb r1, [r3, #9]
+	lsls r1, r1, #28
+	lsrs r1, r1, #30
+	bl Object_SetSpritePriority
+	movs r2, #100
+	adds r2, r2, r6
+	mov r9, r2
+	mov r3, r9
+	str r5, [r6, #48]
+	str r5, [r6, #52]
+	strh r5, [r3]
+	ldr r3, .L_02008338
+	mov r1, r10
+	ands r3, r1
+	cmp r3, #0
+	beq .L_0200831e
+	cmp r7, #0
+	beq .L_0200831e
+	movs r3, #128
+	lsls r3, r3, #9
+	ands r3, r1
+	cmp r3, #0
+	beq .L_0200823c
+	ldr r1, [r7, #4]
+	adds r0, r6, #0
+	bl Object_SetPartAttribute
+.L_0200823c:
+	movs r3, #128
+	lsls r3, r3, #10
+	mov r2, r10
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02008274
+	adds r1, r6, #0
+	adds r1, #35
+	ldrb r2, [r1]
+	movs r3, #254
+	ands r3, r2
+	strb r3, [r1]
+	movs r3, #3
+	ldrb r2, [r7]
+	adds r0, r6, #0
+	ands r2, r3
+	mov r3, r8
+	ldrb r1, [r3, #9]
+	movs r3, #13
+	negs r3, r3
+	ands r3, r1
+	lsls r2, r2, #2
+	mov r1, r8
+	orrs r3, r2
+	strb r3, [r1, #9]
+	ldr r1, [r7]
+	bl Object_SetSpritePriority
+.L_02008274:
+	movs r2, #128
+	lsls r2, r2, #12
+	mov r3, r10
+	ands r2, r3
+	cmp r2, #0
+	beq .L_02008288
+	ldr r3, [r7, #8]
+	str r3, [r6, #24]
+	ldr r3, [r7, #12]
+	str r3, [r6, #28]
+.L_02008288:
+	movs r3, #128
+	lsls r3, r3, #11
+	mov r1, r10
+	ands r3, r1
+	cmp r3, #0
+	beq .L_020082ce
+	ldr r3, .L_02008330
+	mov r1, r11
+	ldr r5, [r3, r1]
+	ldr r3, [r7, #16]
+	ldr r1, [r5, #12]
+	cmp r2, #0
+	beq .L_020082b6
+	ldr r0, [r6, #24]
+	subs r0, r3, r0
+	bl __divsi3
+	str r0, [r6, #48]
+	ldr r0, [r7, #20]
+	ldr r3, [r6, #28]
+	ldr r1, [r5, #12]
+	subs r0, r0, r3
+	b .L_020082c8
+.L_020082b6:
+	ldr r2, .L_02008338
+	adds r0, r3, r2
+	bl __divsi3
+	str r0, [r6, #48]
+	ldr r0, [r7, #20]
+	ldr r3, .L_02008338
+	ldr r1, [r5, #12]
+	adds r0, r0, r3
+.L_020082c8:
+	bl __divsi3
+	str r0, [r6, #52]
+.L_020082ce:
+	movs r3, #128
+	lsls r3, r3, #14
+	mov r1, r10
+	ands r3, r1
+	cmp r3, #0
+	beq .L_020082ea
+	adds r0, r6, #0
+	movs r1, #1
+	bl Func_02002dd4
+	ldr r1, [r7, #28]
+	adds r0, r6, #0
+	bl Func_02002ddc
+.L_020082ea:
+	movs r3, #128
+	lsls r3, r3, #15
+	mov r2, r10
+	ands r3, r2
+	cmp r3, #0
+	beq .L_020082fc
+	ldrh r3, [r7, #32]
+	mov r1, r8
+	strh r3, [r1, #18]
+.L_020082fc:
+	movs r3, #128
+	lsls r3, r3, #16
+	mov r2, r10
+	ands r3, r2
+	cmp r3, #0
+	beq .L_0200830e
+	ldrh r3, [r7, #34]
+	mov r1, r9
+	strh r3, [r1]
+.L_0200830e:
+	movs r3, #128
+	lsls r3, r3, #17
+	mov r2, r10
+	ands r3, r2
+	cmp r3, #0
+	beq .L_0200831e
+	ldr r3, [r7, #36]
+	str r3, [r6, #108]
+.L_0200831e:
+	add sp, #4
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+.L_0200832c:
+	.4byte gPartyState
+.L_02008330:
+	.4byte gData_02003040
+.L_02008334:
+	.4byte BattleEffect_UpdateObjectMotionScaleAndLinkedAngle
+.L_02008338:
+	.4byte 0xffff0000
+	.section .text.x02008416,"ax",%progbits
+	.ifdef TLA_EDITION_JA
+	.else
+	.2byte 0x0000
+	.endif
+	.section .text.x02008418,"ax",%progbits
+	.ifdef TLA_EDITION_JA
+	.else
+	.global Func_02000418
+	.thumb_func
+Func_02000418:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r8
+	push {r6, r7}
+	ldr r3, .L_020085ac
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r3, r3, r2
+	ldr r0, [r3]
+	sub sp, #68
+	bl Object_GetById
+	adds r7, r0, #0
+	bl Func_02002e44
+	movs r0, #0
+	bl Func_02002edc
+	movs r0, #1
+	movs r1, #1
+	movs r2, #1
+	negs r1, r1
+	negs r2, r2
+	movs r3, #0
+	negs r0, r0
+	bl Camera_MoveWithinMapBounds
+	bl Func_02002dec
+	movs r0, #1
+	bl WaitFrames
+	movs r3, #130
+	lsls r3, r3, #16
+	str r3, [r7, #12]
+	movs r3, #128
+	lsls r3, r3, #8
+	adds r5, r7, #0
+	str r3, [r7, #72]
+	adds r5, #85
+	movs r3, #0
+	str r3, [r7, #68]
+	strb r3, [r5]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #108]
+	movs r4, #214
+	lsls r4, r4, #1
+	movs r2, #128
+	adds r3, r3, r4
+	lsls r2, r2, #1
+	str r2, [r3]
+	bl Event_StartScreenTransition
+	bl Event_WaitTransitionFrames
+	movs r0, #204
+	bl Func_02002eec
+	movs r3, #3
+	strb r3, [r5]
+	movs r0, #24
+	bl FieldEvent_WaitFrames
+	add r2, sp, #28
+	movs r3, #7
+	str r3, [r2, #4]
+	ldr r3, .L_020085b0
+	mov r8, r2
+	str r3, [r2, #36]
+	movs r3, #163
+	lsls r3, r3, #8
+	adds r3, #215
+	str r3, [r2, #8]
+	str r3, [r2, #12]
+	movs r3, #0
+	mov r10, r3
+.L_020084b2:
+	mov r4, r10
+	lsls r5, r4, #12
+	adds r0, r5, #0
+	bl Math_Cosine
+	add r6, sp, #16
+	movs r3, #0
+	str r0, [r6]
+	adds r0, r5, #0
+	str r3, [r6, #4]
+	bl Math_Sine
+	ldr r3, [r6]
+	str r0, [r6, #8]
+	asrs r2, r3, #1
+	adds r3, r3, r2
+	str r3, [r6]
+	bl Random16Far
+	lsls r3, r0, #1
+	ldr r2, [r6]
+	adds r3, r3, r0
+	lsls r3, r3, #14
+	lsrs r3, r3, #16
+	adds r2, r2, r3
+	ldr r3, .L_020085b4
+	adds r2, r2, r3
+	str r2, [r6]
+	bl Random16Far
+	lsls r3, r0, #1
+	ldr r5, [r6, #8]
+	adds r3, r3, r0
+	ldr r4, .L_020085b8
+	lsls r3, r3, #13
+	lsrs r3, r3, #16
+	adds r5, r5, r3
+	adds r5, r5, r4
+	ldr r4, [r6, #4]
+	str r5, [r6, #8]
+	ldr r2, [r7, #16]
+	ldr r3, [r6]
+	ldr r0, [r7, #8]
+	ldr r1, [r7, #12]
+	str r4, [sp, #0]
+	ldr r4, .L_020085bc
+	str r5, [sp, #4]
+	str r4, [sp, #8]
+	mov r4, r8
+	str r4, [sp, #12]
+	bl Func_0200015c
+	movs r2, #1
+	add r10, r2
+	mov r3, r10
+	cmp r3, #16
+	bls .L_020084b2
+	movs r0, #188
+	bl Func_02002eec
+	ldr r5, .L_020085ac
+	movs r4, #133
+	lsls r4, r4, #2
+	adds r5, r5, r4
+	movs r1, #2
+	ldr r0, [r5]
+	adds r1, #255
+	bl Func_02002e9c
+	ldr r0, [r5]
+	movs r1, #49
+	bl Object_SetModeById
+	movs r0, #160
+	movs r1, #160
+	movs r2, #128
+	lsls r0, r0, #11
+	lsls r1, r1, #11
+	lsls r2, r2, #9
+	bl Func_02002e24
+	movs r2, #230
+	movs r0, #1
+	movs r1, #1
+	lsls r2, r2, #8
+	adds r2, #102
+	negs r0, r0
+	negs r1, r1
+	bl Func_02002e24
+	bl Func_02002e2c
+	movs r1, #128
+	ldr r0, [r5]
+	lsls r1, r1, #1
+	bl Func_02002e9c
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #72]
+	movs r3, #128
+	lsls r3, r3, #7
+	str r3, [r7, #68]
+	movs r0, #10
+	bl FieldEvent_WaitFrames
+	ldr r0, [r5]
+	movs r1, #1
+	bl Object_SetModeById
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #108]
+	movs r2, #214
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	adds r2, #88
+	str r2, [r3]
+	bl Func_02002e4c
+	add sp, #68
+	pop {r3, r5}
+	mov r8, r3
+	mov r10, r5
+	pop {r5, r6, r7, pc}
+.L_020085ac:
+	.4byte gPartyState
+.L_020085b0:
+	.4byte Effect_AdvanceMotion
+.L_020085b4:
+	.4byte 0xffffa000
+.L_020085b8:
+	.4byte 0xffffd000
+.L_020085bc:
+	.4byte 0x01090001
+	.endif
+	.section .text.x02008b78,"ax",%progbits
+	.global Func_02000b78
+	.thumb_func
+Func_02000b78:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	sub sp, #68
+	str r2, [sp, #20]
+	movs r2, #28
+	str r3, [sp, #16]
+	add r2, sp
+	movs r3, #1
+	str r1, [sp, #24]
+	str r3, [r2, #4]
+	movs r3, #192
+	lsls r3, r3, #8
+	str r3, [r2, #8]
+	str r3, [r2, #12]
+	movs r3, #0
+	mov r11, r0
+	mov r9, r3
+	mov r8, r2
+	cmp r9, r11
+	bge .L_02008c16
+	ldr r2, [sp, #100]
+	mov r10, r2
+.L_02008bae:
+	ldr r3, [sp, #104]
+	cmp r3, #0
+	ble .L_02008c04
+	ldr r2, [sp, #20]
+	adds r6, r3, #0
+	lsls r7, r2, #16
+.L_02008bba:
+	bl Random16Far
+	movs r5, #15
+	ands r5, r0
+	bl Random16Far
+	ldr r3, [sp, #16]
+	movs r1, #31
+	ands r1, r0
+	adds r1, r3, r1
+	movs r3, #0
+	str r3, [sp, #0]
+	movs r3, #128
+	lsls r3, r3, #1
+	str r3, [sp, #4]
+	movs r3, #128
+	subs r5, #8
+	lsls r3, r3, #12
+	adds r3, #1
+	lsls r5, r5, #16
+	adds r5, r7, r5
+	str r3, [sp, #8]
+	mov r2, r8
+	mov r3, r10
+	str r2, [sp, #12]
+	lsls r1, r1, #16
+	lsls r2, r3, #16
+	adds r0, r5, #0
+	movs r3, #0
+	bl Func_0200015c
+	movs r2, #128
+	lsls r2, r2, #13
+	subs r6, #1
+	adds r7, r7, r2
+	cmp r6, #0
+	bne .L_02008bba
+.L_02008c04:
+	ldr r0, [sp, #24]
+	bl FieldEvent_WaitFrames
+	movs r2, #1
+	movs r3, #2
+	add r9, r2
+	add r10, r3
+	cmp r9, r11
+	blt .L_02008bae
+.L_02008c16:
+	add sp, #68
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.section .text.x02009264,"ax",%progbits
+	.balign 4
+	.global Func_02001264
+	.thumb_func
+Func_02001264:
+	push {r5, r6, lr}
+	ldr r3, .L_020092b4
+	movs r2, #240
+	lsls r2, r2, #1
+	adds r6, r3, r2
+	movs r3, #0
+	ldrsh r2, [r6, r3]
+	ldr r3, .L_020092b8
+	adds r5, r1, #0
+	cmp r2, r3
+	bne .L_02009286
+	movs r2, #136
+	lsls r2, r2, #4
+	adds r2, #255
+	adds r0, r5, r2
+	bl GameFlag_SetBit
+.L_02009286:
+	movs r3, #0
+	ldrsh r2, [r6, r3]
+	ldr r3, .L_020092bc
+	cmp r2, r3
+	bne .L_0200929c
+	movs r2, #144
+	lsls r2, r2, #4
+	adds r2, #149
+	adds r0, r5, r2
+	bl GameFlag_SetBit
+.L_0200929c:
+	movs r3, #0
+	ldrsh r2, [r6, r3]
+	ldr r3, .L_020092c0
+	cmp r2, r3
+	bne .L_020092b2
+	movs r2, #144
+	lsls r2, r2, #4
+	adds r2, #150
+	adds r0, r5, r2
+	bl GameFlag_SetBit
+.L_020092b2:
+	pop {r5, r6, pc}
+.L_020092b4:
+	.4byte gPartyState
+.L_020092b8:
+	.4byte 0x000000bd
+.L_020092bc:
+	.4byte 0x000000be
+.L_020092c0:
+	.4byte 0x000000c0
+	.section .text.x020092c4,"ax",%progbits
+	.global Func_020012c4
+	.thumb_func
+Func_020012c4:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #32]
+	sub sp, #4
+	mov r8, r3
+	mov r2, r8
+	adds r2, #228
+	ldr r7, [r2]
+	ldr r3, .L_02009408
+	ldr r6, [r2, #4]
+	mov r1, r8
+	ands r7, r3
+	ands r6, r3
+	ldr r3, [r1]
+	ldr r0, .L_0200940c
+	ldr r3, [r3, #4]
+	ldr r2, .L_02009410
+	str r3, [sp, #0]
+	mov r10, r0
+	movs r1, #2
+	ldrsh r3, [r0, r1]
+	movs r0, #131
+	lsls r3, r3, #2
+	adds r3, r3, r2
+	ldrh r3, [r3, #2]
+	lsls r0, r0, #1
+	lsrs r3, r3, #5
+	mov r5, r10
+	adds r0, #255
+	mov r11, r3
+	adds r5, #16
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_020093e8
+	mov r2, r10
+	ldr r3, [r2, #4]
+	movs r0, #128
+	lsls r0, r0, #14
+	cmp r3, r0
+	bge .L_020093e8
+	movs r1, #0
+	mov r9, r1
+.L_02009328:
+	ldr r3, [r5, #12]
+	ldr r1, [r5]
+	ldr r0, [r5, #8]
+	ldr r4, [r5, #4]
+	cmp r3, #4
+	bhi .L_02009388
+	ldr r2, .L_02009414
+	lsls r3, r3, #2
+	ldr r2, [r3, r2]
+	mov r3, r10
+	mov r12, r2
+	ldr r2, [r3, #4]
+	mov pc, r12
+	.2byte 0x0000
+.L_02009344:
+	.4byte .L_02009358
+	.4byte .L_02009366
+	.4byte .L_0200936c
+	.4byte .L_02009372
+	.4byte .L_0200937a
+.L_02009358:
+	movs r3, #128
+	lsls r3, r3, #13
+	subs r1, r1, r2
+.L_0200935e:
+	adds r0, r0, r2
+	cmp r2, r3
+	ble .L_02009388
+	b .L_02009386
+.L_02009366:
+	subs r1, r1, r2
+	adds r0, r0, r2
+	b .L_02009388
+.L_0200936c:
+	adds r1, r1, r2
+	adds r0, r0, r2
+	b .L_02009388
+.L_02009372:
+	movs r3, #128
+	lsls r3, r3, #13
+	adds r1, r1, r2
+	b .L_0200935e
+.L_0200937a:
+	movs r3, #128
+	lsls r3, r3, #13
+	cmp r2, r3
+	bge .L_02009386
+	adds r0, r0, r2
+	b .L_02009388
+.L_02009386:
+	ldr r1, .L_02009418
+.L_02009388:
+	subs r1, r1, r7
+	subs r3, r4, r6
+	subs r2, r3, r0
+	asrs r3, r1, #16
+	movs r0, #167
+	adds r1, r3, #0
+	asrs r2, r2, #16
+	adds r3, #7
+	lsls r0, r0, #1
+	subs r1, #8
+	subs r2, #8
+	cmp r3, r0
+	bhi .L_020093dc
+	movs r3, #15
+	negs r3, r3
+	cmp r2, r3
+	blt .L_020093dc
+	cmp r2, #239
+	bgt .L_020093dc
+	movs r3, #128
+	lsls r3, r3, #1
+	adds r3, #255
+	ands r1, r3
+	movs r3, #255
+	ands r2, r3
+	movs r3, #0
+	str r3, [r5, #16]
+	lsls r3, r1, #16
+	orrs r2, r3
+	ldr r3, .L_0200941c
+	mov r0, r11
+	orrs r2, r3
+	movs r3, #128
+	lsls r3, r3, #3
+	orrs r3, r0
+	adds r0, r5, #0
+	str r2, [r5, #20]
+	str r3, [r5, #24]
+	adds r0, #16
+	movs r1, #255
+	bl Func_02002dac
+.L_020093dc:
+	movs r1, #1
+	add r9, r1
+	mov r2, r9
+	adds r5, #28
+	cmp r2, #7
+	ble .L_02009328
+.L_020093e8:
+	mov r0, r10
+	ldr r2, [r0, #12]
+	ldr r1, [r0, #4]
+	movs r3, #160
+	lsls r3, r3, #1
+	add r3, r8
+	adds r2, r2, r1
+	str r2, [r3, #12]
+	add sp, #4
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_02009408:
+	.4byte 0xffff0000
+.L_0200940c:
+	.4byte Data_02004030
+.L_02009410:
+	.4byte gResourceTableEntries
+.L_02009414:
+	.4byte .L_02009344
+.L_02009418:
+	.4byte 0xfff00000
+.L_0200941c:
+	.4byte 0x40000800
+	.section .text.x02009420,"ax",%progbits
+	.global Func_02001420
+	.thumb_func
+Func_02001420:
+	push {r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	movs r0, #128
+	sub sp, #4
+	ldr r7, .L_020094d4
+	bl MemAlloc
+	adds r6, r0, #0
+	str r6, [sp, #0]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #32]
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, r0, r3
+	mov r8, r0
+	movs r0, #10
+	adds r5, r7, #0
+	adds r0, #255
+	adds r5, #16
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200945c
+	ldr r3, .L_020094d8
+	adds r0, r7, #0
+	movs r1, #240
+	mov lr, r3
+	.2byte 0xf800
+.L_0200945c:
+	movs r2, #31
+.L_0200945e:
+	ldr r0, [sp, #0]
+	ldr r3, .L_020094dc
+	subs r2, #1
+	stmia r0!, {r3}
+	adds r1, r0, #0
+	str r1, [sp, #0]
+	cmp r2, #0
+	bge .L_0200945e
+	bl Resource_FindFreeEntry
+	strh r0, [r7, #2]
+	lsls r0, r0, #16
+	movs r1, #128
+	adds r2, r6, #0
+	asrs r0, r0, #16
+	bl VramCache_Load
+	adds r0, r6, #0
+	bl MemFree
+	mov r1, r8
+	ldr r3, [r1, #8]
+	str r3, [r7, #8]
+	ldr r3, [r1, #12]
+	str r3, [r7, #12]
+	movs r2, #209
+	movs r3, #128
+	lsls r2, r2, #5
+	lsls r3, r3, #19
+	adds r2, #255
+	adds r3, #74
+	strh r2, [r3]
+	movs r1, #128
+	lsls r1, r1, #19
+	ldrh r3, [r1]
+	ldr r2, .L_020094d0
+	ldr r0, .L_020094e0
+	orrs r3, r2
+	strh r3, [r1]
+	movs r1, #144
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	ldr r3, .L_020094e4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r2, r2, r3
+	ldrh r3, [r2]
+	movs r0, #128
+	subs r3, #1
+	lsls r3, r3, #16
+	lsls r0, r0, #9
+	mov r12, r2
+	cmp r3, r0
+	bhi .L_0200953e
+	b .L_020094e8
+	.2byte 0x0000
+.L_020094d0:
+	.4byte 0x00008000
+.L_020094d4:
+	.4byte Data_02004030
+.L_020094d8:
+	.4byte IwramClearWords
+.L_020094dc:
+	.4byte 0x11111111
+.L_020094e0:
+	.4byte Func_020012c4
+.L_020094e4:
+	.4byte gPartyState
+.L_020094e8:
+	movs r3, #160
+	lsls r3, r3, #14
+	movs r2, #240
+	str r3, [r5]
+	movs r1, #0
+	lsls r2, r2, #15
+	movs r0, #1
+	movs r3, #224
+	str r0, [r5, #12]
+	str r1, [r5, #8]
+	str r2, [r5, #4]
+	lsls r3, r3, #14
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #216
+	str r0, [r5, #12]
+	str r1, [r5, #8]
+	str r2, [r5, #4]
+	lsls r3, r3, #16
+	adds r5, #28
+	str r3, [r5]
+	movs r0, #2
+	movs r3, #232
+	str r1, [r5, #8]
+	str r2, [r5, #4]
+	str r0, [r5, #12]
+	lsls r3, r3, #16
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #184
+	str r1, [r5, #8]
+	str r2, [r5, #4]
+	str r0, [r5, #12]
+	lsls r3, r3, #16
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #176
+	lsls r3, r3, #15
+	str r3, [r5, #4]
+	movs r3, #4
+	str r1, [r5, #8]
+	str r3, [r5, #12]
+	adds r5, #28
+.L_0200953e:
+	mov r1, r12
+	ldrh r3, [r1]
+	movs r2, #128
+	subs r3, #3
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_020095a4
+	movs r3, #160
+	lsls r3, r3, #14
+	movs r1, #220
+	str r3, [r5]
+	movs r2, #0
+	lsls r1, r1, #17
+	movs r0, #1
+	movs r3, #224
+	str r1, [r5, #4]
+	str r2, [r5, #8]
+	str r0, [r5, #12]
+	lsls r3, r3, #14
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #216
+	str r1, [r5, #4]
+	str r2, [r5, #8]
+	str r0, [r5, #12]
+	lsls r3, r3, #16
+	adds r5, #28
+	movs r1, #204
+	str r3, [r5]
+	lsls r1, r1, #17
+	movs r3, #232
+	str r2, [r5, #8]
+	str r1, [r5, #4]
+	str r2, [r5, #12]
+	lsls r3, r3, #16
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #144
+	str r2, [r5, #8]
+	str r1, [r5, #4]
+	str r0, [r5, #12]
+	lsls r3, r3, #15
+	adds r5, #28
+	str r3, [r5]
+	movs r3, #188
+	lsls r3, r3, #17
+	str r3, [r5, #4]
+	movs r3, #4
+	str r2, [r5, #8]
+	str r3, [r5, #12]
+.L_020095a4:
+	add sp, #4
+	pop {r3}
+	mov r8, r3
+	pop {r5, r6, r7, pc}
+	.section .text.x0200960c,"ax",%progbits
+	.balign 4
+	.global Func_0200160c
+	.thumb_func
+Func_0200160c:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r5, .L_02009980
+	movs r0, #133
+	lsls r0, r0, #2
+	adds r5, r5, r0
+	ldr r0, [r5]
+	sub sp, #20
+	bl Object_GetById
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #32]
+	ldr r7, .L_02009984
+	adds r6, r0, #0
+	movs r1, #0
+	ldr r0, [r5]
+	mov r9, r3
+	bl Object_SetModeById
+	ldr r3, [r7, #4]
+	movs r1, #85
+	asrs r3, r3, #19
+	adds r1, r1, r6
+	mov r8, r3
+	movs r3, #0
+	strb r3, [r1]
+	mov r10, r1
+	movs r0, #128
+	movs r1, #128
+	movs r2, #128
+	lsls r1, r1, #11
+	lsls r2, r2, #9
+	lsls r0, r0, #11
+	bl Func_02002e24
+	movs r0, #30
+	bl FieldEvent_WaitFrames
+	movs r0, #139
+	lsls r0, r0, #2
+	bl Func_02002eec
+	movs r3, #66
+	str r3, [sp, #4]
+	movs r5, #7
+	movs r0, #22
+	movs r1, #66
+	movs r2, #3
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #1
+	str r3, [sp, #4]
+	movs r2, #3
+	movs r0, #22
+	movs r1, #1
+	movs r3, #5
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r2, #0
+	str r2, [sp, #16]
+.L_02009696:
+	ldr r3, .L_02009988
+	movs r4, #0
+	ldrsh r3, [r3, r4]
+	cmp r3, #0
+	ble .L_020096be
+	movs r5, #128
+	lsls r5, r5, #9
+.L_020096a4:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r2, .L_02009988
+	adds r3, r5, #0
+	movs r1, #0
+	ldrsh r2, [r2, r1]
+	movs r0, #128
+	lsls r0, r0, #9
+	asrs r3, r3, #16
+	adds r5, r5, r0
+	cmp r3, r2
+	blt .L_020096a4
+.L_020096be:
+	ldr r3, .L_0200998c
+	ldr r2, [r7, #4]
+	ldr r0, [r3]
+	movs r3, #212
+	adds r2, r2, r0
+	str r2, [r7, #4]
+	lsls r3, r3, #1
+	add r3, r9
+	ldr r2, [r3]
+	ldr r3, [r6, #8]
+	cmp r3, #0
+	bge .L_020096da
+	ldr r4, .L_02009990
+	adds r3, r3, r4
+.L_020096da:
+	asrs r1, r3, #20
+	ldr r3, [r6, #16]
+	cmp r3, #0
+	bge .L_020096e6
+	ldr r4, .L_02009990
+	adds r3, r3, r4
+.L_020096e6:
+	asrs r3, r3, #20
+	lsls r3, r3, #7
+	adds r3, r1, r3
+	lsls r3, r3, #2
+	adds r2, r2, r3
+	ldrb r3, [r2, #2]
+	cmp r3, #232
+	bne .L_020096fe
+	ldr r3, [r6, #12]
+	adds r3, r3, r0
+	str r3, [r6, #12]
+	str r3, [r6, #20]
+.L_020096fe:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	mov r0, r8
+	cmp r0, #2
+	bne .L_02009748
+	ldr r1, [sp, #16]
+	cmp r1, #0
+	bne .L_02009748
+	movs r3, #69
+	movs r5, #11
+	str r3, [sp, #4]
+	movs r0, #11
+	movs r1, #70
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #68
+	str r3, [sp, #4]
+	movs r0, #10
+	movs r1, #68
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002e04
+	movs r3, #5
+	str r3, [sp, #4]
+	movs r0, #10
+	movs r1, #5
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_02009748:
+	mov r2, r8
+	cmp r2, #1
+	bne .L_02009768
+	ldr r3, [sp, #16]
+	cmp r3, #15
+	bne .L_02009768
+	movs r3, #11
+	movs r2, #68
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #18
+	movs r1, #73
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002e04
+.L_02009768:
+	ldr r3, [sp, #16]
+	adds r3, #1
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	str r3, [sp, #16]
+	cmp r3, #15
+	ble .L_02009696
+	movs r2, #230
+	movs r0, #1
+	movs r1, #1
+	lsls r2, r2, #8
+	negs r0, r0
+	negs r1, r1
+	adds r2, #102
+	bl Func_02002e24
+	movs r0, #5
+	bl FieldEvent_WaitFrames
+	movs r3, #3
+	mov r4, r10
+	strb r3, [r4]
+	ldr r3, [r7, #4]
+	movs r0, #128
+	lsls r0, r0, #14
+	cmp r3, r0
+	bge .L_020097b0
+	ldr r3, .L_02009994
+	movs r2, #0
+	movs r1, #144
+	strh r2, [r3]
+	ldr r0, .L_02009998
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	b .L_020097d4
+.L_020097b0:
+	movs r3, #68
+	movs r2, #5
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #69
+	movs r1, #6
+	movs r2, #1
+	movs r3, #2
+	bl Func_02002e04
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_SetBit
+	movs r0, #126
+	adds r0, #255
+	bl GameFlag_ClearBit
+.L_020097d4:
+	movs r3, #66
+	str r3, [sp, #4]
+	movs r5, #7
+	movs r0, #18
+	movs r1, #66
+	movs r2, #3
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #1
+	str r3, [sp, #4]
+	movs r2, #3
+	movs r3, #5
+	movs r0, #18
+	movs r1, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	ldr r3, [r7, #4]
+	ldr r2, .L_0200999c
+	asrs r3, r3, #19
+	str r3, [sp, #16]
+	ldrb r3, [r2]
+	cmp r3, #99
+	beq .L_020098b4
+	movs r1, #4
+	mov r11, r1
+	movs r7, #0
+.L_0200980e:
+	ldrb r3, [r2, r7]
+	ldr r4, [sp, #16]
+	adds r1, r2, #0
+	cmp r4, r3
+	blt .L_020098a6
+	adds r3, r7, r2
+	ldrb r3, [r3, #2]
+	movs r0, #0
+	mov r8, r0
+	cmp r8, r3
+	bge .L_020098a6
+.L_02009824:
+	str r7, [sp, #12]
+	adds r3, r7, r1
+	ldrb r3, [r3, #1]
+	movs r4, #0
+	mov r9, r1
+	cmp r4, r3
+	bge .L_02009890
+	movs r1, #128
+	lsls r1, r1, #9
+	mov r10, r1
+.L_02009838:
+	ldr r2, [sp, #16]
+	mov r3, r9
+	adds r6, r7, r3
+	mov r0, r9
+	mov r1, r11
+	movs r5, #14
+	ldrb r3, [r6, #3]
+	subs r5, r5, r2
+	ldrb r2, [r0, r1]
+	adds r3, r3, r4
+	add r2, r8
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #21
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r4, [sp, #8]
+	bl Func_02002dfc
+	mov r0, r9
+	mov r1, r11
+	ldrb r3, [r0, r1]
+	ldrb r2, [r6, #3]
+	ldr r4, [sp, #8]
+	add r3, r8
+	adds r2, r2, r4
+	adds r3, #64
+	str r2, [sp, #0]
+	str r3, [sp, #4]
+	movs r2, #1
+	movs r3, #1
+	movs r0, #25
+	adds r1, r5, #0
+	bl Func_02002dfc
+	mov r3, r10
+	asrs r4, r3, #16
+	ldrb r3, [r6, #1]
+	movs r2, #128
+	lsls r2, r2, #9
+	add r10, r2
+	cmp r4, r3
+	blt .L_02009838
+.L_02009890:
+	mov r3, r8
+	adds r3, #1
+	ldr r1, .L_0200999c
+	ldr r4, [sp, #12]
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	mov r8, r3
+	adds r3, r4, r1
+	ldrb r3, [r3, #2]
+	cmp r8, r3
+	blt .L_02009824
+.L_020098a6:
+	ldr r2, .L_0200999c
+	adds r7, #8
+	ldrb r3, [r2, r7]
+	movs r0, #8
+	add r11, r0
+	cmp r3, #99
+	bne .L_0200980e
+.L_020098b4:
+	ldr r1, [sp, #16]
+	movs r5, #14
+	subs r5, r5, r1
+	movs r3, #7
+	str r3, [sp, #4]
+	movs r2, #2
+	mov r8, r3
+	movs r0, #19
+	adds r1, r5, #0
+	movs r3, #1
+	str r2, [sp, #0]
+	mov r11, r2
+	bl Func_02002dfc
+	mov r0, r8
+	str r0, [sp, #4]
+	movs r4, #13
+	movs r0, #22
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	str r4, [sp, #0]
+	mov r9, r4
+	bl Func_02002dfc
+	mov r1, r8
+	str r1, [sp, #0]
+	movs r7, #5
+	movs r0, #18
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r7, [sp, #4]
+	bl Func_02002dfc
+	movs r2, #9
+	str r2, [sp, #0]
+	mov r10, r2
+	movs r0, #24
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r7, [sp, #4]
+	bl Func_02002dfc
+	mov r3, r11
+	str r3, [sp, #0]
+	movs r6, #71
+	movs r0, #19
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	mov r4, r9
+	movs r0, #22
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	str r6, [sp, #4]
+	str r4, [sp, #0]
+	bl Func_02002dfc
+	mov r0, r8
+	str r0, [sp, #0]
+	movs r6, #69
+	movs r0, #26
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	mov r1, r10
+	str r1, [sp, #0]
+	movs r2, #1
+	movs r0, #27
+	adds r1, r5, #0
+	movs r3, #1
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	ldr r2, [sp, #16]
+	cmp r2, #2
+	bne .L_02009972
+	movs r3, #11
+	str r3, [sp, #0]
+	movs r0, #18
+	movs r1, #8
+	movs r2, #1
+	movs r3, #1
+	str r7, [sp, #4]
+	bl Func_02002dfc
+.L_02009972:
+	add sp, #20
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+.L_02009980:
+	.4byte gPartyState
+.L_02009984:
+	.4byte Data_02004030
+.L_02009988:
+	.4byte gData_02003780
+.L_0200998c:
+	.4byte gData_02003788
+.L_02009990:
+	.4byte 0x000fffff
+.L_02009994:
+	.4byte gData_02003782
+.L_02009998:
+	.4byte Func_020015ac
+.L_0200999c:
+	.4byte gData_02002fa8
+	.section .text.x020099a0,"ax",%progbits
+	.global Func_020019a0
+	.thumb_func
+Func_020019a0:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r5, .L_02009d14
+	movs r0, #133
+	lsls r0, r0, #2
+	adds r5, r5, r0
+	ldr r0, [r5]
+	sub sp, #20
+	bl Object_GetById
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r3, [r3, #32]
+	ldr r7, .L_02009d18
+	adds r6, r0, #0
+	movs r1, #0
+	ldr r0, [r5]
+	mov r9, r3
+	bl Object_SetModeById
+	ldr r3, [r7, #4]
+	movs r1, #85
+	asrs r3, r3, #19
+	adds r1, r1, r6
+	mov r8, r3
+	movs r3, #0
+	strb r3, [r1]
+	mov r10, r1
+	movs r0, #160
+	movs r1, #160
+	movs r2, #128
+	lsls r1, r1, #11
+	lsls r2, r2, #9
+	lsls r0, r0, #11
+	bl Func_02002e24
+	movs r0, #30
+	bl FieldEvent_WaitFrames
+	movs r0, #139
+	lsls r0, r0, #2
+	bl Func_02002eec
+	movs r3, #84
+	str r3, [sp, #4]
+	movs r5, #7
+	movs r0, #22
+	movs r1, #66
+	movs r2, #3
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #19
+	str r3, [sp, #4]
+	movs r2, #3
+	movs r0, #22
+	movs r1, #1
+	movs r3, #5
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r2, #0
+	str r2, [sp, #16]
+.L_02009a2a:
+	ldr r3, .L_02009d1c
+	movs r4, #0
+	ldrsh r3, [r3, r4]
+	cmp r3, #0
+	ble .L_02009a52
+	movs r5, #128
+	lsls r5, r5, #9
+.L_02009a38:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r2, .L_02009d1c
+	adds r3, r5, #0
+	movs r1, #0
+	ldrsh r2, [r2, r1]
+	movs r0, #128
+	lsls r0, r0, #9
+	asrs r3, r3, #16
+	adds r5, r5, r0
+	cmp r3, r2
+	blt .L_02009a38
+.L_02009a52:
+	ldr r3, .L_02009d20
+	ldr r2, [r7, #4]
+	ldr r0, [r3]
+	movs r3, #212
+	adds r2, r2, r0
+	str r2, [r7, #4]
+	lsls r3, r3, #1
+	add r3, r9
+	ldr r2, [r3]
+	ldr r3, [r6, #8]
+	cmp r3, #0
+	bge .L_02009a6e
+	ldr r4, .L_02009d24
+	adds r3, r3, r4
+.L_02009a6e:
+	asrs r1, r3, #20
+	ldr r3, [r6, #16]
+	cmp r3, #0
+	bge .L_02009a7a
+	ldr r4, .L_02009d24
+	adds r3, r3, r4
+.L_02009a7a:
+	asrs r3, r3, #20
+	lsls r3, r3, #7
+	adds r3, r1, r3
+	lsls r3, r3, #2
+	adds r2, r2, r3
+	ldrb r3, [r2, #2]
+	cmp r3, #232
+	bne .L_02009a92
+	ldr r3, [r6, #12]
+	adds r3, r3, r0
+	str r3, [r6, #12]
+	str r3, [r6, #20]
+.L_02009a92:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	mov r0, r8
+	cmp r0, #2
+	bne .L_02009ade
+	ldr r1, [sp, #16]
+	cmp r1, #0
+	bne .L_02009ade
+	movs r3, #11
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #11
+	movs r1, #70
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002df4
+	movs r3, #86
+	movs r5, #4
+	str r3, [sp, #4]
+	movs r0, #10
+	movs r1, #68
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002e04
+	movs r3, #23
+	str r3, [sp, #4]
+	movs r0, #4
+	movs r1, #24
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_02009ade:
+	mov r2, r8
+	cmp r2, #1
+	bne .L_02009afe
+	ldr r3, [sp, #16]
+	cmp r3, #15
+	bne .L_02009afe
+	movs r3, #4
+	movs r2, #86
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #18
+	movs r1, #73
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002e04
+.L_02009afe:
+	ldr r3, [sp, #16]
+	adds r3, #1
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	str r3, [sp, #16]
+	cmp r3, #15
+	ble .L_02009a2a
+	movs r2, #230
+	movs r0, #1
+	movs r1, #1
+	lsls r2, r2, #8
+	negs r0, r0
+	negs r1, r1
+	adds r2, #102
+	bl Func_02002e24
+	movs r0, #5
+	bl FieldEvent_WaitFrames
+	movs r3, #3
+	mov r4, r10
+	strb r3, [r4]
+	ldr r3, [r7, #4]
+	movs r0, #128
+	lsls r0, r0, #14
+	cmp r3, r0
+	bge .L_02009b46
+	ldr r3, .L_02009d28
+	movs r2, #0
+	movs r1, #144
+	strh r2, [r3]
+	ldr r0, .L_02009d2c
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	b .L_02009b6a
+.L_02009b46:
+	movs r3, #68
+	movs r2, #23
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #69
+	movs r1, #24
+	movs r2, #1
+	movs r3, #4
+	bl Func_02002e04
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_SetBit
+	movs r0, #126
+	adds r0, #255
+	bl GameFlag_ClearBit
+.L_02009b6a:
+	movs r3, #84
+	str r3, [sp, #4]
+	movs r5, #7
+	movs r0, #18
+	movs r1, #66
+	movs r2, #3
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #19
+	str r3, [sp, #4]
+	movs r2, #3
+	movs r3, #5
+	movs r0, #18
+	movs r1, #1
+	str r5, [sp, #0]
+	bl Func_02002df4
+	ldr r3, [r7, #4]
+	ldr r2, .L_02009d30
+	asrs r3, r3, #19
+	str r3, [sp, #16]
+	ldrb r3, [r2]
+	cmp r3, #99
+	beq .L_02009c4a
+	movs r1, #4
+	mov r11, r1
+	movs r7, #0
+.L_02009ba4:
+	ldrb r3, [r2, r7]
+	ldr r4, [sp, #16]
+	adds r1, r2, #0
+	cmp r4, r3
+	blt .L_02009c3c
+	adds r3, r7, r2
+	ldrb r3, [r3, #2]
+	movs r0, #0
+	mov r8, r0
+	cmp r8, r3
+	bge .L_02009c3c
+.L_02009bba:
+	str r7, [sp, #12]
+	adds r3, r7, r1
+	ldrb r3, [r3, #1]
+	movs r4, #0
+	mov r9, r1
+	cmp r4, r3
+	bge .L_02009c26
+	movs r1, #128
+	lsls r1, r1, #9
+	mov r10, r1
+.L_02009bce:
+	ldr r2, [sp, #16]
+	mov r3, r9
+	adds r6, r7, r3
+	mov r0, r9
+	mov r1, r11
+	movs r5, #14
+	ldrb r3, [r6, #3]
+	subs r5, r5, r2
+	ldrb r2, [r0, r1]
+	adds r3, r3, r4
+	add r2, r8
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #21
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r4, [sp, #8]
+	bl Func_02002dfc
+	mov r0, r9
+	mov r1, r11
+	ldrb r3, [r0, r1]
+	ldrb r2, [r6, #3]
+	ldr r4, [sp, #8]
+	add r3, r8
+	adds r2, r2, r4
+	adds r3, #64
+	str r2, [sp, #0]
+	str r3, [sp, #4]
+	movs r2, #1
+	movs r3, #1
+	movs r0, #25
+	adds r1, r5, #0
+	bl Func_02002dfc
+	mov r3, r10
+	asrs r4, r3, #16
+	ldrb r3, [r6, #1]
+	movs r2, #128
+	lsls r2, r2, #9
+	add r10, r2
+	cmp r4, r3
+	blt .L_02009bce
+.L_02009c26:
+	mov r3, r8
+	adds r3, #1
+	ldr r1, .L_02009d30
+	ldr r4, [sp, #12]
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	mov r8, r3
+	adds r3, r4, r1
+	ldrb r3, [r3, #2]
+	cmp r8, r3
+	blt .L_02009bba
+.L_02009c3c:
+	ldr r2, .L_02009d30
+	adds r7, #8
+	ldrb r3, [r2, r7]
+	movs r0, #8
+	add r11, r0
+	cmp r3, #99
+	bne .L_02009ba4
+.L_02009c4a:
+	ldr r1, [sp, #16]
+	movs r5, #14
+	subs r5, r5, r1
+	movs r3, #27
+	str r3, [sp, #4]
+	movs r2, #2
+	movs r0, #19
+	adds r1, r5, #0
+	movs r3, #1
+	str r2, [sp, #0]
+	mov r9, r2
+	bl Func_02002dfc
+	movs r3, #25
+	str r3, [sp, #4]
+	movs r6, #13
+	movs r0, #19
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	str r6, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #7
+	str r3, [sp, #0]
+	mov r10, r3
+	movs r7, #23
+	movs r0, #18
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r7, [sp, #4]
+	bl Func_02002dfc
+	movs r4, #9
+	movs r0, #24
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	mov r8, r4
+	str r4, [sp, #0]
+	str r7, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #91
+	mov r0, r9
+	str r0, [sp, #0]
+	str r3, [sp, #4]
+	movs r0, #19
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	bl Func_02002dfc
+	movs r3, #89
+	str r3, [sp, #4]
+	movs r0, #19
+	adds r1, r5, #0
+	movs r2, #2
+	movs r3, #1
+	str r6, [sp, #0]
+	bl Func_02002dfc
+	mov r1, r10
+	str r1, [sp, #0]
+	movs r6, #87
+	movs r0, #26
+	adds r1, r5, #0
+	movs r2, #1
+	movs r3, #1
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	mov r2, r8
+	str r2, [sp, #0]
+	movs r3, #1
+	movs r0, #27
+	adds r1, r5, #0
+	movs r2, #1
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	ldr r3, [sp, #16]
+	cmp r3, #2
+	bne .L_02009d06
+	movs r3, #4
+	str r3, [sp, #0]
+	movs r0, #18
+	movs r1, #7
+	movs r2, #1
+	movs r3, #1
+	str r7, [sp, #4]
+	bl Func_02002dfc
+.L_02009d06:
+	add sp, #20
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+.L_02009d14:
+	.4byte gPartyState
+.L_02009d18:
+	.4byte Data_02004030
+.L_02009d1c:
+	.4byte gData_02003780
+.L_02009d20:
+	.4byte gData_02003788
+.L_02009d24:
+	.4byte 0x000fffff
+.L_02009d28:
+	.4byte gData_02003782
+.L_02009d2c:
+	.4byte Func_020015ac
+.L_02009d30:
+	.4byte gData_02002ff0
+	.section .text.x0200a438,"ax",%progbits
+	.ifdef TLA_EDITION_JA
+	.global Func_02002438
+	.thumb_func
+Func_02002438:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r8
+	push {r6, r7}
+	ldr r7, .L_ja_0200a544
+	movs r1, #240
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r1, #0
+	ldrsh r2, [r3, r1]
+	ldr r3, .L_ja_0200a548
+	sub sp, #8
+	cmp r2, r3
+	beq .L_ja_0200a24e
+	b .L_ja_0200a47e
+.L_ja_0200a24e:
+	movs r0, #0
+	bl Func_02002ed4
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #210
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a26c
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a26c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #211
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a284
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a284:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #212
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a29c
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a29c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #213
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a2b4
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a2b4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #214
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a2cc
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a2cc:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #215
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a2e4
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a2e4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #216
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a2fc
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a2fc:
+	movs r0, #153
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a312
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a312:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #145
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a32a
+	movs r0, #18
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a32a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #146
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a342
+	movs r0, #19
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a342:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #147
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a35a
+	movs r0, #20
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a35a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #148
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a372
+	movs r0, #21
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a372:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #149
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a38a
+	movs r0, #22
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a38a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #150
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a3a2
+	movs r0, #23
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a3a2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #151
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a3ba
+	movs r0, #24
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a3ba:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #152
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a3d2
+	movs r0, #25
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a3d2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #153
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a3ea
+	movs r0, #26
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a3ea:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #154
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a402
+	movs r0, #27
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a402:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #155
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a41a
+	movs r0, #28
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a41a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #156
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a432
+	movs r0, #29
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a432:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #157
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a44a
+	movs r0, #30
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a44a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #198
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a45a
+	b .L_ja_0200ab02
+.L_ja_0200a45a:
+	movs r1, #144
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #15
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #2
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #4
+	movs r1, #68
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	b .L_ja_0200ab02
+.L_ja_0200a47e:
+	ldr r3, .L_ja_0200a54c
+	cmp r2, r3
+	bne .L_ja_0200a550
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #158
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a49c
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a49c:
+	movs r0, #138
+	lsls r0, r0, #4
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a4b4
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a4b4:
+	movs r0, #154
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a4ca
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a4ca:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #220
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a4da
+	b .L_ja_0200ab02
+.L_ja_0200a4da:
+	movs r0, #8
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	movs r3, #3
+	adds r2, #85
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #16
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #7
+	str r3, [sp, #4]
+	movs r5, #10
+	movs r0, #35
+	movs r1, #6
+	movs r2, #7
+	movs r3, #16
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r1, #70
+	movs r2, #7
+	movs r3, #16
+	movs r0, #35
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r7, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #6
+	beq .L_ja_0200a536
+	cmp r3, #17
+	beq .L_ja_0200a536
+	cmp r3, #15
+	beq .L_ja_0200a536
+	b .L_ja_0200ab02
+.L_ja_0200a536:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+	b .L_ja_0200ab02
+	.2byte 0x0000
+.L_ja_0200a544:
+	.4byte gPartyState
+.L_ja_0200a548:
+	.4byte 0x000000bd
+.L_ja_0200a54c:
+	.4byte 0x000000be
+.L_ja_0200a550:
+	ldr r3, .L_ja_0200a8b4
+	cmp r2, r3
+	bne .L_ja_0200a5f2
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #199
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a586
+	movs r1, #130
+	movs r2, #208
+	movs r0, #8
+	lsls r1, r1, #18
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #33
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #32
+	movs r1, #69
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_ja_0200a586:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #221
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a5a6
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r0, #9
+	movs r1, #4
+	bl Object_SetModeById
+.L_ja_0200a5a6:
+	movs r0, #129
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a5b6
+	b .L_ja_0200ab02
+.L_ja_0200a5b6:
+	movs r3, #24
+	str r3, [sp, #4]
+	movs r5, #13
+	movs r0, #13
+	movs r1, #30
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #14
+	movs r2, #88
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #14
+	movs r1, #87
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	movs r3, #41
+	str r3, [sp, #4]
+	movs r0, #41
+	movs r1, #48
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	b .L_ja_0200ab02
+.L_ja_0200a5f2:
+	ldr r3, .L_ja_0200a8b8
+	cmp r2, r3
+	beq .L_ja_0200a5fa
+	b .L_ja_0200a8c0
+.L_ja_0200a5fa:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #161
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a612
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a612:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #162
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a62a
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a62a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #163
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a642
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a642:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #164
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a65a
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a65a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #165
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a672
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a672:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #166
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a68a
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a68a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #167
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a6a2
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a6a2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #200
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a6be
+	movs r1, #160
+	movs r2, #194
+	movs r0, #8
+	lsls r1, r1, #14
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_ja_0200a6be:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #201
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a6da
+	movs r1, #158
+	movs r2, #228
+	movs r0, #18
+	lsls r1, r1, #18
+	lsls r2, r2, #17
+	bl Func_02002e6c
+.L_ja_0200a6da:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #202
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a70a
+	movs r1, #154
+	movs r2, #136
+	movs r0, #19
+	lsls r1, r1, #18
+	lsls r2, r2, #16
+	bl Func_02002e6c
+	movs r3, #37
+	movs r2, #71
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #37
+	movs r1, #70
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002df4
+.L_ja_0200a70a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a736
+	movs r0, #9
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #182
+	movs r0, #9
+	lsls r1, r1, #16
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_ja_0200a736:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a764
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #232
+	movs r2, #182
+	adds r5, r0, #0
+	lsls r2, r2, #18
+	movs r0, #10
+	lsls r1, r1, #16
+	bl Func_02002e6c
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	b .L_ja_0200a78c
+.L_ja_0200a764:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a78c
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a78c
+	movs r1, #164
+	movs r2, #190
+	movs r0, #10
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_ja_0200a78c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a7ee
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a7ee
+	ldr r3, .L_ja_0200a8bc
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	ldrh r3, [r3]
+	movs r1, #192
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r1, r1, #10
+	cmp r3, r1
+	bhi .L_ja_0200a7c8
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_ja_0200a7c8:
+	movs r3, #47
+	movs r5, #12
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #27
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #111
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #91
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+.L_ja_0200a7ee:
+	ldr r5, .L_ja_0200a8bc
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r5, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #20
+	bne .L_ja_0200a89a
+	bl Func_02002e44
+	movs r0, #0
+	bl Func_02002edc
+	movs r0, #1
+	movs r1, #1
+	movs r2, #1
+	negs r0, r0
+	negs r1, r1
+	negs r2, r2
+	movs r3, #0
+	bl Camera_MoveWithinMapBounds
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r3, r5, r2
+	ldr r0, [r3]
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r1, #0
+	movs r2, #0
+	movs r0, #10
+	bl Func_02002e6c
+	bl Event_StartScreenTransition
+	movs r0, #15
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #164
+	movs r2, #190
+	adds r5, r0, #0
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	movs r0, #10
+	bl Func_02002e6c
+	ldr r3, [r5, #12]
+	movs r1, #128
+	lsls r1, r1, #16
+	adds r3, r3, r1
+	adds r2, r5, #0
+	str r3, [r5, #12]
+	adds r2, #85
+	movs r3, #3
+	movs r6, #60
+	strb r3, [r2]
+	b .L_ja_0200a86c
+.L_ja_0200a86a:
+	subs r6, #1
+.L_ja_0200a86c:
+	cmp r6, #0
+	beq .L_ja_0200a880
+	movs r0, #1
+	bl WaitFrames
+	ldr r3, [r5, #40]
+	movs r2, #1
+	negs r2, r2
+	cmp r3, r2
+	ble .L_ja_0200a86a
+.L_ja_0200a880:
+	movs r0, #188
+	bl Func_02002eec
+	movs r0, #60
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r0, #20
+	bl Func_02002ebc
+.L_ja_0200a89a:
+	ldr r3, .L_ja_0200a8bc
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r3, r1
+	ldrh r3, [r3]
+	movs r2, #192
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r2, r2, #10
+	cmp r3, r2
+	bls .L_ja_0200a8b2
+	b .L_ja_0200ab02
+.L_ja_0200a8b2:
+	b .L_ja_0200a92c
+.L_ja_0200a8b4:
+	.4byte 0x000000bf
+.L_ja_0200a8b8:
+	.4byte 0x000000c0
+.L_ja_0200a8bc:
+	.4byte gPartyState
+.L_ja_0200a8c0:
+	ldr r3, .L_ja_0200ab10
+	cmp r2, r3
+	bne .L_ja_0200a938
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a8de
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_ja_0200a8de:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #203
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a90e
+	movs r1, #140
+	movs r2, #156
+	movs r0, #8
+	lsls r1, r1, #17
+	lsls r2, r2, #17
+	bl Func_02002e6c
+	movs r3, #18
+	movs r2, #84
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #16
+	movs r1, #84
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_ja_0200a90e:
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r2, #0
+	ldrsh r3, [r3, r2]
+	cmp r3, #1
+	beq .L_ja_0200a922
+	cmp r3, #12
+	beq .L_ja_0200a922
+	b .L_ja_0200ab02
+.L_ja_0200a922:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_ja_0200a92c:
+	movs r1, #144
+	ldr r0, .L_ja_0200ab14
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	b .L_ja_0200ab02
+.L_ja_0200a938:
+	ldr r3, .L_ja_0200ab18
+	cmp r2, r3
+	beq .L_ja_0200a940
+	b .L_ja_0200aadc
+.L_ja_0200a940:
+	movs r3, #241
+	lsls r3, r3, #1
+	adds r3, r3, r7
+	mov r10, r3
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #4
+	bgt .L_ja_0200a954
+	bl Func_02001420
+.L_ja_0200a954:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #226
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a988
+	movs r3, #65
+	movs r5, #14
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #5
+	str r3, [sp, #4]
+	movs r0, #15
+	movs r1, #5
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_ja_0200a988:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #227
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_ja_0200a9bc
+	movs r3, #83
+	movs r5, #2
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #23
+	str r3, [sp, #4]
+	movs r0, #1
+	movs r1, #23
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_ja_0200a9bc:
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a9ca
+	b .L_ja_0200ab02
+.L_ja_0200a9ca:
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_ja_0200a9d8
+	b .L_ja_0200ab02
+.L_ja_0200a9d8:
+	ldr r3, .L_ja_0200ab1c
+	movs r2, #128
+	lsls r2, r2, #14
+	str r2, [r3, #4]
+	mov r1, r10
+	ldrh r3, [r1]
+	mov r8, r2
+	subs r3, #1
+	movs r2, #128
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_ja_0200aa4e
+	movs r5, #4
+	movs r6, #5
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #69
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r5, #1
+	movs r3, #7
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	str r3, [sp, #4]
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #6
+	movs r2, #1
+	movs r3, #2
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_ja_0200aa4e:
+	mov r1, r10
+	ldrh r3, [r1]
+	movs r2, #128
+	subs r3, #3
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_ja_0200aabc
+	movs r5, #4
+	movs r6, #23
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #87
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #25
+	str r3, [sp, #4]
+	movs r5, #1
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #89
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #24
+	movs r2, #1
+	movs r3, #4
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_ja_0200aabc:
+	movs r1, #133
+	lsls r1, r1, #2
+	adds r3, r7, r1
+	ldr r0, [r3]
+	bl Object_GetById
+	mov r2, r8
+	adds r5, r0, #0
+	str r2, [r5, #20]
+	str r2, [r5, #12]
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	bl Func_02002dec
+	b .L_ja_0200ab02
+.L_ja_0200aadc:
+	ldr r3, .L_ja_0200ab20
+	cmp r2, r3
+	bne .L_ja_0200ab02
+	movs r0, #64
+	bl Object_GetById
+	adds r5, r0, #0
+	cmp r5, #0
+	beq .L_ja_0200ab02
+	adds r2, r5, #0
+	movs r3, #0
+	adds r2, #85
+	strb r3, [r2]
+	movs r3, #144
+	lsls r3, r3, #15
+	str r3, [r5, #20]
+	str r3, [r5, #12]
+	ldr r3, .L_ja_0200ab24
+	str r3, [r5, #108]
+.L_ja_0200ab02:
+	movs r0, #0
+	add sp, #8
+	pop {r3, r5}
+	mov r8, r3
+	mov r10, r5
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_ja_0200ab10:
+	.4byte 0x000000c1
+.L_ja_0200ab14:
+	.4byte Func_020010f4
+.L_ja_0200ab18:
+	.4byte 0x000000c2
+.L_ja_0200ab1c:
+	.4byte Data_02004030
+.L_ja_0200ab20:
+	.4byte 0x000000c4
+.L_ja_0200ab24:
+	.4byte Func_020023d0
+	.else
+	.if ANKOHL_RUINS_ES_IT
+	.balign 4
+	.global Func_02002438
+	.thumb_func
+Func_02002438:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r8
+	push {r6, r7}
+	ldr r7, .L_it_0200a74c
+	movs r1, #240
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r1, #0
+	ldrsh r2, [r3, r1]
+	ldr r3, .L_it_0200a750
+	sub sp, #8
+	cmp r2, r3
+	beq .L_it_0200a456
+	b .L_it_0200a686
+.L_it_0200a456:
+	movs r0, #0
+	bl Func_02002ed4
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #210
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a474
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a474:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #211
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a48c
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a48c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #212
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a4a4
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a4a4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #213
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a4bc
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a4bc:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #214
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a4d4
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a4d4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #215
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a4ec
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a4ec:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #216
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a504
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a504:
+	movs r0, #153
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a51a
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a51a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #145
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a532
+	movs r0, #18
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a532:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #146
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a54a
+	movs r0, #19
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a54a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #147
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a562
+	movs r0, #20
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a562:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #148
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a57a
+	movs r0, #21
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a57a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #149
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a592
+	movs r0, #22
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a592:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #150
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a5aa
+	movs r0, #23
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a5aa:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #151
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a5c2
+	movs r0, #24
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a5c2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #152
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a5da
+	movs r0, #25
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a5da:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #153
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a5f2
+	movs r0, #26
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a5f2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #154
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a60a
+	movs r0, #27
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a60a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #155
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a622
+	movs r0, #28
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a622:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #156
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a63a
+	movs r0, #29
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a63a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #157
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a652
+	movs r0, #30
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a652:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #198
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200a662
+	b .L_it_0200ad34
+.L_it_0200a662:
+	movs r1, #144
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #15
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #2
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #4
+	movs r1, #68
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	b .L_it_0200ad34
+.L_it_0200a686:
+	ldr r3, .L_it_0200a754
+	cmp r2, r3
+	bne .L_it_0200a758
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #158
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a6a4
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a6a4:
+	movs r0, #138
+	lsls r0, r0, #4
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a6bc
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a6bc:
+	movs r0, #154
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a6d2
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a6d2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #220
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200a6e2
+	b .L_it_0200ad34
+.L_it_0200a6e2:
+	movs r0, #8
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	movs r3, #3
+	adds r2, #85
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #16
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #7
+	str r3, [sp, #4]
+	movs r5, #10
+	movs r0, #35
+	movs r1, #6
+	movs r2, #7
+	movs r3, #16
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r1, #70
+	movs r2, #7
+	movs r3, #16
+	movs r0, #35
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r7, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #6
+	beq .L_it_0200a73e
+	cmp r3, #17
+	beq .L_it_0200a73e
+	cmp r3, #15
+	beq .L_it_0200a73e
+	b .L_it_0200ad34
+.L_it_0200a73e:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+	b .L_it_0200ad34
+	.2byte 0x0000
+.L_it_0200a74c:
+	.4byte gPartyState
+.L_it_0200a750:
+	.4byte 0x000000bd
+.L_it_0200a754:
+	.4byte 0x000000be
+.L_it_0200a758:
+	ldr r3, .L_it_0200aa9c
+	cmp r2, r3
+	bne .L_it_0200a7fa
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #199
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a78e
+	movs r1, #130
+	movs r2, #208
+	movs r0, #8
+	lsls r1, r1, #18
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #33
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #32
+	movs r1, #69
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_it_0200a78e:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #221
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a7ae
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r0, #9
+	movs r1, #4
+	bl Object_SetModeById
+.L_it_0200a7ae:
+	movs r0, #129
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200a7be
+	b .L_it_0200ad34
+.L_it_0200a7be:
+	movs r3, #24
+	str r3, [sp, #4]
+	movs r5, #13
+	movs r0, #13
+	movs r1, #30
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #14
+	movs r2, #88
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #14
+	movs r1, #87
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	movs r3, #41
+	str r3, [sp, #4]
+	movs r0, #41
+	movs r1, #48
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	b .L_it_0200ad34
+.L_it_0200a7fa:
+	ldr r3, .L_it_0200aaa0
+	cmp r2, r3
+	beq .L_it_0200a802
+	b .L_it_0200aaf2
+.L_it_0200a802:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #161
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a81a
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a81a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #162
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a832
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a832:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #163
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a84a
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a84a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #164
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a862
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a862:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #165
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a87a
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a87a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #166
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a892
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a892:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #167
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a8aa
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200a8aa:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #200
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a8c6
+	movs r1, #160
+	movs r2, #194
+	movs r0, #8
+	lsls r1, r1, #14
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_it_0200a8c6:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #201
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a8e2
+	movs r1, #158
+	movs r2, #228
+	movs r0, #18
+	lsls r1, r1, #18
+	lsls r2, r2, #17
+	bl Func_02002e6c
+.L_it_0200a8e2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #202
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a912
+	movs r1, #154
+	movs r2, #136
+	movs r0, #19
+	lsls r1, r1, #18
+	lsls r2, r2, #16
+	bl Func_02002e6c
+	movs r3, #37
+	movs r2, #71
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #37
+	movs r1, #70
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002df4
+.L_it_0200a912:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a93e
+	movs r0, #9
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #182
+	movs r0, #9
+	lsls r1, r1, #16
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_it_0200a93e:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a96c
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #232
+	movs r2, #182
+	adds r5, r0, #0
+	lsls r2, r2, #18
+	movs r0, #10
+	lsls r1, r1, #16
+	bl Func_02002e6c
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	b .L_it_0200a994
+.L_it_0200a96c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a994
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200a994
+	movs r1, #164
+	movs r2, #190
+	movs r0, #10
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_it_0200a994:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a9f6
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200a9f6
+	ldr r3, .L_it_0200aaa4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	ldrh r3, [r3]
+	movs r1, #128
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r1, r1, #11
+	cmp r3, r1
+	bhi .L_it_0200a9d0
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_it_0200a9d0:
+	movs r3, #47
+	movs r5, #12
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #27
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #111
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #91
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+.L_it_0200a9f6:
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200aa1e
+	ldr r3, .L_it_0200aaa4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #17
+	bne .L_it_0200aa1e
+	bl Func_02000418
+	movs r0, #145
+	lsls r0, r0, #1
+	bl GameFlag_ClearBit
+.L_it_0200aa1e:
+	ldr r5, .L_it_0200aaa4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r5, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #20
+	bne .L_it_0200aad8
+	bl Func_02002e44
+	movs r0, #0
+	bl Func_02002edc
+	movs r0, #1
+	movs r1, #1
+	movs r2, #1
+	negs r0, r0
+	negs r1, r1
+	negs r2, r2
+	movs r3, #0
+	bl Camera_MoveWithinMapBounds
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r3, r5, r2
+	ldr r0, [r3]
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r1, #0
+	movs r2, #0
+	movs r0, #10
+	bl Func_02002e6c
+	bl Event_StartScreenTransition
+	movs r0, #15
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #164
+	movs r2, #190
+	adds r5, r0, #0
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	movs r0, #10
+	bl Func_02002e6c
+	ldr r3, [r5, #12]
+	movs r1, #128
+	lsls r1, r1, #16
+	adds r3, r3, r1
+	adds r2, r5, #0
+	str r3, [r5, #12]
+	adds r2, #85
+	movs r3, #3
+	movs r6, #60
+	strb r3, [r2]
+	b .L_it_0200aaaa
+	.2byte 0x0000
+.L_it_0200aa9c:
+	.4byte 0x000000bf
+.L_it_0200aaa0:
+	.4byte 0x000000c0
+.L_it_0200aaa4:
+	.4byte gPartyState
+.L_it_0200aaa8:
+	subs r6, #1
+.L_it_0200aaaa:
+	cmp r6, #0
+	beq .L_it_0200aabe
+	movs r0, #1
+	bl WaitFrames
+	ldr r3, [r5, #40]
+	movs r2, #1
+	negs r2, r2
+	cmp r3, r2
+	ble .L_it_0200aaa8
+.L_it_0200aabe:
+	movs r0, #188
+	bl Func_02002eec
+	movs r0, #60
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r0, #20
+	bl Func_02002ebc
+.L_it_0200aad8:
+	ldr r3, .L_it_0200ad40
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r3, r1
+	ldrh r3, [r3]
+	movs r2, #192
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r2, r2, #10
+	cmp r3, r2
+	bls .L_it_0200aaf0
+	b .L_it_0200ad34
+.L_it_0200aaf0:
+	b .L_it_0200ab5e
+.L_it_0200aaf2:
+	ldr r3, .L_it_0200ad44
+	cmp r2, r3
+	bne .L_it_0200ab6a
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200ab10
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_it_0200ab10:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #203
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200ab40
+	movs r1, #140
+	movs r2, #156
+	movs r0, #8
+	lsls r1, r1, #17
+	lsls r2, r2, #17
+	bl Func_02002e6c
+	movs r3, #18
+	movs r2, #84
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #16
+	movs r1, #84
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_it_0200ab40:
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r2, #0
+	ldrsh r3, [r3, r2]
+	cmp r3, #1
+	beq .L_it_0200ab54
+	cmp r3, #12
+	beq .L_it_0200ab54
+	b .L_it_0200ad34
+.L_it_0200ab54:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_it_0200ab5e:
+	movs r1, #144
+	ldr r0, .L_it_0200ad48
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	b .L_it_0200ad34
+.L_it_0200ab6a:
+	ldr r3, .L_it_0200ad4c
+	cmp r2, r3
+	beq .L_it_0200ab72
+	b .L_it_0200ad0e
+.L_it_0200ab72:
+	movs r3, #241
+	lsls r3, r3, #1
+	adds r3, r3, r7
+	mov r10, r3
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #4
+	bgt .L_it_0200ab86
+	bl Func_02001420
+.L_it_0200ab86:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #226
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200abba
+	movs r3, #65
+	movs r5, #14
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #5
+	str r3, [sp, #4]
+	movs r0, #15
+	movs r1, #5
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_it_0200abba:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #227
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_it_0200abee
+	movs r3, #83
+	movs r5, #2
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #23
+	str r3, [sp, #4]
+	movs r0, #1
+	movs r1, #23
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_it_0200abee:
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200abfc
+	b .L_it_0200ad34
+.L_it_0200abfc:
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_it_0200ac0a
+	b .L_it_0200ad34
+.L_it_0200ac0a:
+	ldr r3, .L_it_0200ad50
+	movs r2, #128
+	lsls r2, r2, #14
+	str r2, [r3, #4]
+	mov r1, r10
+	ldrh r3, [r1]
+	mov r8, r2
+	subs r3, #1
+	movs r2, #128
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_it_0200ac80
+	movs r5, #4
+	movs r6, #5
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #69
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r5, #1
+	movs r3, #7
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	str r3, [sp, #4]
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #6
+	movs r2, #1
+	movs r3, #2
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_it_0200ac80:
+	mov r1, r10
+	ldrh r3, [r1]
+	movs r2, #128
+	subs r3, #3
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_it_0200acee
+	movs r5, #4
+	movs r6, #23
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #87
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #25
+	str r3, [sp, #4]
+	movs r5, #1
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #89
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #24
+	movs r2, #1
+	movs r3, #4
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_it_0200acee:
+	movs r1, #133
+	lsls r1, r1, #2
+	adds r3, r7, r1
+	ldr r0, [r3]
+	bl Object_GetById
+	mov r2, r8
+	adds r5, r0, #0
+	str r2, [r5, #20]
+	str r2, [r5, #12]
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	bl Func_02002dec
+	b .L_it_0200ad34
+.L_it_0200ad0e:
+	ldr r3, .L_it_0200ad54
+	cmp r2, r3
+	bne .L_it_0200ad34
+	movs r0, #64
+	bl Object_GetById
+	adds r5, r0, #0
+	cmp r5, #0
+	beq .L_it_0200ad34
+	adds r2, r5, #0
+	movs r3, #0
+	adds r2, #85
+	strb r3, [r2]
+	movs r3, #144
+	lsls r3, r3, #15
+	str r3, [r5, #20]
+	str r3, [r5, #12]
+	ldr r3, .L_it_0200ad58
+	str r3, [r5, #108]
+.L_it_0200ad34:
+	movs r0, #0
+	sub sp, #-8
+	pop {r3, r5}
+	mov r8, r3
+	mov r10, r5
+	pop {r5, r6, r7, pc}
+.L_it_0200ad40:
+	.4byte gPartyState
+.L_it_0200ad44:
+	.4byte 0x000000c1
+.L_it_0200ad48:
+	.4byte Func_020010f4
+.L_it_0200ad4c:
+	.4byte 0x000000c2
+.L_it_0200ad50:
+	.4byte Data_02004030
+.L_it_0200ad54:
+	.4byte 0x000000c4
+.L_it_0200ad58:
+	.4byte Func_020023d0
+	.else
+	.balign 4
+	.global Func_02002438
+	.thumb_func
+Func_02002438:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r8
+	push {r6, r7}
+	ldr r7, .L_0200a74c
+	movs r1, #240
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r1, #0
+	ldrsh r2, [r3, r1]
+	ldr r3, .L_0200a750
+	sub sp, #8
+	cmp r2, r3
+	beq .L_0200a456
+	b .L_0200a686
+.L_0200a456:
+	movs r0, #0
+	bl Func_02002ed4
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #210
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a474
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a474:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #211
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a48c
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a48c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #212
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a4a4
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a4a4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #213
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a4bc
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a4bc:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #214
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a4d4
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a4d4:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #215
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a4ec
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a4ec:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #216
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a504
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a504:
+	movs r0, #153
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a51a
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a51a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #145
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a532
+	movs r0, #18
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a532:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #146
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a54a
+	movs r0, #19
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a54a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #147
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a562
+	movs r0, #20
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a562:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #148
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a57a
+	movs r0, #21
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a57a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #149
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a592
+	movs r0, #22
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a592:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #150
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a5aa
+	movs r0, #23
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a5aa:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #151
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a5c2
+	movs r0, #24
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a5c2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #152
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a5da
+	movs r0, #25
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a5da:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #153
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a5f2
+	movs r0, #26
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a5f2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #154
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a60a
+	movs r0, #27
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a60a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #155
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a622
+	movs r0, #28
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a622:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #156
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a63a
+	movs r0, #29
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a63a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #157
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a652
+	movs r0, #30
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a652:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #198
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200a662
+	b .L_0200ad2a
+.L_0200a662:
+	movs r1, #144
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #15
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #2
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #4
+	movs r1, #68
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	b .L_0200ad2a
+.L_0200a686:
+	ldr r3, .L_0200a754
+	cmp r2, r3
+	bne .L_0200a758
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #158
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a6a4
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a6a4:
+	movs r0, #138
+	lsls r0, r0, #4
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a6bc
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a6bc:
+	movs r0, #154
+	lsls r0, r0, #4
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a6d2
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a6d2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #220
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200a6e2
+	b .L_0200ad2a
+.L_0200a6e2:
+	movs r0, #8
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	movs r3, #3
+	adds r2, #85
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #176
+	movs r0, #8
+	lsls r1, r1, #16
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #7
+	str r3, [sp, #4]
+	movs r5, #10
+	movs r0, #35
+	movs r1, #6
+	movs r2, #7
+	movs r3, #16
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r1, #70
+	movs r2, #7
+	movs r3, #16
+	movs r0, #35
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r7, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #6
+	beq .L_0200a73e
+	cmp r3, #17
+	beq .L_0200a73e
+	cmp r3, #15
+	beq .L_0200a73e
+	b .L_0200ad2a
+.L_0200a73e:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+	b .L_0200ad2a
+	.2byte 0x0000
+.L_0200a74c:
+	.4byte gPartyState
+.L_0200a750:
+	.4byte 0x000000bd
+.L_0200a754:
+	.4byte 0x000000be
+.L_0200a758:
+	ldr r3, .L_0200aadc
+	cmp r2, r3
+	bne .L_0200a7fa
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #199
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a78e
+	movs r1, #130
+	movs r2, #208
+	movs r0, #8
+	lsls r1, r1, #18
+	lsls r2, r2, #15
+	bl Func_02002e6c
+	movs r3, #33
+	movs r2, #69
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #32
+	movs r1, #69
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_0200a78e:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #221
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a7ae
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r0, #9
+	movs r1, #4
+	bl Object_SetModeById
+.L_0200a7ae:
+	movs r0, #129
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200a7be
+	b .L_0200ad2a
+.L_0200a7be:
+	movs r3, #24
+	str r3, [sp, #4]
+	movs r5, #13
+	movs r0, #13
+	movs r1, #30
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #14
+	movs r2, #88
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #14
+	movs r1, #87
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+	movs r3, #41
+	str r3, [sp, #4]
+	movs r0, #41
+	movs r1, #48
+	movs r2, #3
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	b .L_0200ad2a
+.L_0200a7fa:
+	ldr r3, .L_0200aae0
+	cmp r2, r3
+	beq .L_0200a802
+	b .L_0200aae8
+.L_0200a802:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #161
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a81a
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a81a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #162
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a832
+	movs r0, #12
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a832:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #163
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a84a
+	movs r0, #13
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a84a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #164
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a862
+	movs r0, #14
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a862:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #165
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a87a
+	movs r0, #15
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a87a:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #166
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a892
+	movs r0, #16
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a892:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #167
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a8aa
+	movs r0, #17
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200a8aa:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #200
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a8c6
+	movs r1, #160
+	movs r2, #194
+	movs r0, #8
+	lsls r1, r1, #14
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_0200a8c6:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #201
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a8e2
+	movs r1, #158
+	movs r2, #228
+	movs r0, #18
+	lsls r1, r1, #18
+	lsls r2, r2, #17
+	bl Func_02002e6c
+.L_0200a8e2:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #202
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a912
+	movs r1, #154
+	movs r2, #136
+	movs r0, #19
+	lsls r1, r1, #18
+	lsls r2, r2, #16
+	bl Func_02002e6c
+	movs r3, #37
+	movs r2, #71
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #37
+	movs r1, #70
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002df4
+.L_0200a912:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a93e
+	movs r0, #9
+	bl Object_GetById
+	adds r5, r0, #0
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	movs r1, #200
+	movs r2, #182
+	movs r0, #9
+	lsls r1, r1, #16
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_0200a93e:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a96c
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #232
+	movs r2, #182
+	adds r5, r0, #0
+	lsls r2, r2, #18
+	movs r0, #10
+	lsls r1, r1, #16
+	bl Func_02002e6c
+	adds r2, r5, #0
+	adds r2, #85
+	movs r3, #3
+	strb r3, [r2]
+	b .L_0200a994
+.L_0200a96c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a994
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200a994
+	movs r1, #164
+	movs r2, #190
+	movs r0, #10
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	bl Func_02002e6c
+.L_0200a994:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #218
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a9f6
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #217
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200a9f6
+	ldr r3, .L_0200aae4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	ldrh r3, [r3]
+	movs r1, #128
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r1, r1, #11
+	cmp r3, r1
+	bhi .L_0200a9d0
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_0200a9d0:
+	movs r3, #47
+	movs r5, #12
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #27
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #111
+	str r3, [sp, #4]
+	movs r0, #16
+	movs r1, #91
+	movs r2, #3
+	movs r3, #13
+	str r5, [sp, #0]
+	bl Func_02002df4
+.L_0200a9f6:
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200aa16
+	ldr r3, .L_0200aae4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r3, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #17
+	bne .L_0200aa16
+	bl Func_02000418
+.L_0200aa16:
+	ldr r5, .L_0200aae4
+	movs r2, #241
+	lsls r2, r2, #1
+	adds r3, r5, r2
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #20
+	bne .L_0200aac2
+	bl Func_02002e44
+	movs r0, #0
+	bl Func_02002edc
+	movs r0, #1
+	movs r1, #1
+	movs r2, #1
+	negs r0, r0
+	negs r1, r1
+	negs r2, r2
+	movs r3, #0
+	bl Camera_MoveWithinMapBounds
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r3, r5, r2
+	ldr r0, [r3]
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+	movs r1, #0
+	movs r2, #0
+	movs r0, #10
+	bl Func_02002e6c
+	bl Event_StartScreenTransition
+	movs r0, #15
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	bl Object_GetById
+	movs r1, #164
+	movs r2, #190
+	adds r5, r0, #0
+	lsls r1, r1, #17
+	lsls r2, r2, #18
+	movs r0, #10
+	bl Func_02002e6c
+	ldr r3, [r5, #12]
+	movs r1, #128
+	lsls r1, r1, #16
+	adds r3, r3, r1
+	adds r2, r5, #0
+	str r3, [r5, #12]
+	adds r2, #85
+	movs r3, #3
+	movs r6, #60
+	strb r3, [r2]
+	b .L_0200aa94
+.L_0200aa92:
+	subs r6, #1
+.L_0200aa94:
+	cmp r6, #0
+	beq .L_0200aaa8
+	movs r0, #1
+	bl WaitFrames
+	ldr r3, [r5, #40]
+	movs r2, #1
+	negs r2, r2
+	cmp r3, r2
+	ble .L_0200aa92
+.L_0200aaa8:
+	movs r0, #188
+	bl Func_02002eec
+	movs r0, #60
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r0, #20
+	bl Func_02002ebc
+.L_0200aac2:
+	ldr r3, .L_0200aae4
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r3, r1
+	ldrh r3, [r3]
+	movs r2, #192
+	subs r3, #13
+	lsls r3, r3, #16
+	lsls r2, r2, #10
+	cmp r3, r2
+	bls .L_0200aada
+	b .L_0200ad2a
+.L_0200aada:
+	b .L_0200ab54
+.L_0200aadc:
+	.4byte 0x000000bf
+.L_0200aae0:
+	.4byte 0x000000c0
+.L_0200aae4:
+	.4byte gPartyState
+.L_0200aae8:
+	ldr r3, .L_0200ad38
+	cmp r2, r3
+	bne .L_0200ab60
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #219
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200ab06
+	movs r0, #9
+	movs r1, #0
+	movs r2, #0
+	bl Func_02002e6c
+.L_0200ab06:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #203
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200ab36
+	movs r1, #140
+	movs r2, #156
+	movs r0, #8
+	lsls r1, r1, #17
+	lsls r2, r2, #17
+	bl Func_02002e6c
+	movs r3, #18
+	movs r2, #84
+	str r3, [sp, #0]
+	str r2, [sp, #4]
+	movs r0, #16
+	movs r1, #84
+	movs r2, #1
+	movs r3, #1
+	bl Func_02002dfc
+.L_0200ab36:
+	movs r1, #241
+	lsls r1, r1, #1
+	adds r3, r7, r1
+	movs r2, #0
+	ldrsh r3, [r3, r2]
+	cmp r3, #1
+	beq .L_0200ab4a
+	cmp r3, #12
+	beq .L_0200ab4a
+	b .L_0200ad2a
+.L_0200ab4a:
+	movs r0, #160
+	lsls r0, r0, #1
+	adds r0, #255
+	bl Func_02002eec
+.L_0200ab54:
+	movs r1, #144
+	ldr r0, .L_0200ad3c
+	lsls r1, r1, #3
+	bl Scheduler_AddOrUpdateCallback
+	b .L_0200ad2a
+.L_0200ab60:
+	ldr r3, .L_0200ad40
+	cmp r2, r3
+	beq .L_0200ab68
+	b .L_0200ad04
+.L_0200ab68:
+	movs r3, #241
+	lsls r3, r3, #1
+	adds r3, r3, r7
+	mov r10, r3
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #4
+	bgt .L_0200ab7c
+	bl Func_02001420
+.L_0200ab7c:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #226
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200abb0
+	movs r3, #65
+	movs r5, #14
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #5
+	str r3, [sp, #4]
+	movs r0, #15
+	movs r1, #5
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_0200abb0:
+	movs r0, #144
+	lsls r0, r0, #4
+	adds r0, #227
+	bl GameFlag_Test
+	cmp r0, #0
+	beq .L_0200abe4
+	movs r3, #83
+	movs r5, #2
+	str r3, [sp, #4]
+	movs r0, #26
+	movs r1, #67
+	movs r2, #1
+	movs r3, #3
+	str r5, [sp, #0]
+	bl Func_02002df4
+	movs r3, #23
+	str r3, [sp, #4]
+	movs r0, #1
+	movs r1, #23
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #0]
+	bl Func_02002dfc
+.L_0200abe4:
+	movs r0, #10
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200abf2
+	b .L_0200ad2a
+.L_0200abf2:
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_0200ac00
+	b .L_0200ad2a
+.L_0200ac00:
+	ldr r3, .L_0200ad44
+	movs r2, #128
+	lsls r2, r2, #14
+	str r2, [r3, #4]
+	mov r1, r10
+	ldrh r3, [r1]
+	mov r8, r2
+	subs r3, #1
+	movs r2, #128
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_0200ac76
+	movs r5, #4
+	movs r6, #5
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #69
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r5, #1
+	movs r3, #7
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	str r3, [sp, #4]
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #71
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #6
+	movs r2, #1
+	movs r3, #2
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_0200ac76:
+	mov r1, r10
+	ldrh r3, [r1]
+	movs r2, #128
+	subs r3, #3
+	lsls r3, r3, #16
+	lsls r2, r2, #9
+	cmp r3, r2
+	bhi .L_0200ace4
+	movs r5, #4
+	movs r6, #23
+	movs r0, #25
+	movs r1, #22
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	str r6, [sp, #4]
+	bl Func_02002dfc
+	movs r3, #87
+	str r3, [sp, #4]
+	movs r0, #25
+	movs r1, #86
+	movs r2, #9
+	movs r3, #2
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #25
+	str r3, [sp, #4]
+	movs r5, #1
+	movs r0, #22
+	movs r1, #24
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #89
+	str r3, [sp, #4]
+	movs r0, #22
+	movs r1, #88
+	movs r2, #15
+	movs r3, #7
+	str r5, [sp, #0]
+	bl Func_02002dfc
+	movs r3, #68
+	str r3, [sp, #0]
+	movs r0, #69
+	movs r1, #24
+	movs r2, #1
+	movs r3, #4
+	str r6, [sp, #4]
+	bl Func_02002e04
+.L_0200ace4:
+	movs r1, #133
+	lsls r1, r1, #2
+	adds r3, r7, r1
+	ldr r0, [r3]
+	bl Object_GetById
+	mov r2, r8
+	adds r5, r0, #0
+	str r2, [r5, #20]
+	str r2, [r5, #12]
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	bl Func_02002dec
+	b .L_0200ad2a
+.L_0200ad04:
+	ldr r3, .L_0200ad48
+	cmp r2, r3
+	bne .L_0200ad2a
+	movs r0, #64
+	bl Object_GetById
+	adds r5, r0, #0
+	cmp r5, #0
+	beq .L_0200ad2a
+	adds r2, r5, #0
+	movs r3, #0
+	adds r2, #85
+	strb r3, [r2]
+	movs r3, #144
+	lsls r3, r3, #15
+	str r3, [r5, #20]
+	str r3, [r5, #12]
+	ldr r3, .L_0200ad4c
+	str r3, [r5, #108]
+.L_0200ad2a:
+	movs r0, #0
+	add sp, #8
+	pop {r3, r5}
+	mov r8, r3
+	mov r10, r5
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_0200ad38:
+	.4byte 0x000000c1
+.L_0200ad3c:
+	.4byte Func_020010f4
+.L_0200ad40:
+	.4byte 0x000000c2
+.L_0200ad44:
+	.4byte Data_02004030
+.L_0200ad48:
+	.4byte 0x000000c4
+.L_0200ad4c:
+	.4byte Func_020023d0
+	.endif
+	.endif
+	.section .bss,"aw",%nobits
+	.balign 16
+	.global Data_02004030
+Data_02004030:

@@ -1,0 +1,34 @@
+[
+  {
+    "scenario": "contact",
+    "samples": 107,
+    "first_dialogue_pixel_match": true,
+    "start": 743,
+    "end": 1265,
+    "rom": "ef8b4bebc434a0cb20492033c1eb3b289117f010eb84df56684a992477158f27"
+  },
+  {
+    "scenario": "contact-west",
+    "samples": 107,
+    "first_dialogue_pixel_match": true,
+    "start": 743,
+    "end": 1265,
+    "rom": "ef8b4bebc434a0cb20492033c1eb3b289117f010eb84df56684a992477158f27"
+  },
+  {
+    "scenario": "contact-north",
+    "samples": 107,
+    "first_dialogue_pixel_match": true,
+    "start": 743,
+    "end": 1265,
+    "rom": "ef8b4bebc434a0cb20492033c1eb3b289117f010eb84df56684a992477158f27"
+  },
+  {
+    "scenario": "contact-south",
+    "samples": 107,
+    "first_dialogue_pixel_match": true,
+    "start": 743,
+    "end": 1265,
+    "rom": "ef8b4bebc434a0cb20492033c1eb3b289117f010eb84df56684a992477158f27"
+  }
+]

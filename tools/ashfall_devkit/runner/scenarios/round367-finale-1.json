@@ -1,0 +1,60 @@
+{
+  "name": "R367 Lamakan finale 1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertManticore",
+    "entrance": 3,
+    "xz": [
+      168,
+      248
+    ],
+    "flags": [
+      "0x881",
+      "0xa20",
+      "0x3",
+      "0x89f",
+      "0x8e2",
+      "0xbc0",
+      "0xbc7",
+      "0x90a",
+      "0x8b9",
+      "0xbc9"
+    ],
+    "clear": [
+      "0xa07",
+      "0xa98"
+    ]
+  },
+  "steps": [
+    {
+      "until": {
+        "flags": {
+          "0xa07": 1
+        }
+      },
+      "max": 65,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa07": 1,
+          "0x90a": 1,
+          "0xbc9": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "complete"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "natural-storm-continue",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0,
+          "0x87b": 1
+        }
+      }
+    },
+    {
+      "shot": "native-continue-storm"
+    }
+  ]
+}

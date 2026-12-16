@@ -1,0 +1,87 @@
+{
+  "name": "R492 alderwatch-well-keeper",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      376,
+      384
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "near": [
+          376,
+          384,
+          5
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "max": 4,
+      "hold": 0.25,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "open",
+        "talk_actor": 9
+      },
+      "label": "well keeper actor ID"
+    },
+    {
+      "shot": "well-keeper-dialogue"
+    },
+    {
+      "free": true,
+      "max": 15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "closed",
+        "talk_actor": null
+      },
+      "label": "interaction released"
+    },
+    {
+      "walk_to": [
+        392,
+        384
+      ],
+      "tol": 5,
+      "budget": 12,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          392,
+          384,
+          6
+        ],
+        "dialogue": "closed"
+      },
+      "label": "player moved east after dialogue"
+    },
+    {
+      "shot": "well-keeper-return"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "hollow-roots-premature-frost",
+  "note": "Diagnostic seeded setup, native inputs; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF2",
+    "entrance": 1,
+    "xz": [
+      488,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ],
+    "shortcut_l": "0x18"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF2"
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            488,
+            280
+          ]
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 6
+    },
+    {
+      "shot": "frost-cast"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf3": 0,
+          "0xcf4": 0,
+          "0xcf5": 0
+        }
+      }
+    },
+    {
+      "shot": "blocked-crossing"
+    }
+  ]
+}

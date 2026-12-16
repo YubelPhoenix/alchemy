@@ -1,0 +1,102 @@
+{
+  "name": "vault-flint-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        5601,
+        1312
+      ],
+      "tol": 4,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x16e": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 100,
+      "wait": 2,
+      "reject_menu": false
+    },
+    {
+      "wait": 3
+    },
+    {
+      "shot": "flint-state"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x30": 1,
+          "0x16e": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x30",
+          "0x16e"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x30": 1,
+          "0x16e": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "error": null,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "phases": [
+    0
+  ],
+  "menu_clock_ticks": 0
+}

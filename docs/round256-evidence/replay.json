@@ -1,0 +1,9 @@
+{
+  "frames": 170,
+  "reference_matches": {
+    "approach": true,
+    "commander-demand": true,
+    "consequence": true
+  },
+  "rom_sha256": "bbca1b088ccfdad439f65b8bdcef0f3b0d3c94b3b7a945e720111cb00abb55a5"
+}

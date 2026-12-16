@@ -1,0 +1,42 @@
+{
+  "name": "Alderwatch garden solid boulder",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      504,
+      568
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.6,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "outside": [
+          480,
+          560,
+          496,
+          576
+        ]
+      }
+    },
+    {
+      "shot": "boulder-blocked"
+    }
+  ]
+}

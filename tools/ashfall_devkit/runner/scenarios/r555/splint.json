@@ -1,0 +1,295 @@
+{
+  "name": "R555 Mogall splint to escort",
+  "note": "Diagnostic post-victory fixture at eastern stump with original cloth already read. Test ordinary A examine and walking to traveler; no natural Killer Ape victory claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      148,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0xafe",
+      "0x160"
+    ],
+    "clear": [
+      "0xa96",
+      "0xaff",
+      "0xb00",
+      "0xb22",
+      "0xb23",
+      "0xb81"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_MogallForestKillerApe",
+    "MsgWeyardMogallSplintFound",
+    "MsgWeyardMogallRescueThanks"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xafe": 1,
+          "0xaff": 0,
+          "0xb00": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4"
+      ]
+    },
+    {
+      "shot": "clearing"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "hold": 0.16,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "expect": {
+        "x": {
+          "min": 144,
+          "max": 159.99
+        },
+        "z": {
+          "min": 448,
+          "max": 463.99
+        },
+        "facing": 0,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "branch"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 1,
+          "0xaff": 1,
+          "0xb00": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        456
+      ],
+      "tol": 7,
+      "budget": 30
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "traveler"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 0,
+          "0xaff": 1,
+          "0xb00": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "rescued"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xb81": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xafe",
+          "0xb00",
+          "0xb22",
+          "0xb23",
+          "0xb81"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        472
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "freight-priority"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xb81": 1
+        }
+      },
+      "max": 15,
+      "hold": 0.15,
+      "wait": 0.7,
+      "shots": true
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xb81": 1
+        }
+      }
+    },
+    {
+      "shot": "escort-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xafe",
+          "0xb00",
+          "0xb22",
+          "0xb23",
+          "0xb81"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xb81": 1
+        }
+      }
+    },
+    {
+      "shot": "escort-continue"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        472
+      ],
+      "tol": 3,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xb00": 1,
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xb81": 1
+        }
+      }
+    },
+    {
+      "shot": "world-exit"
+    }
+  ]
+}

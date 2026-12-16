@@ -1,0 +1,422 @@
+{
+  "scenario": "round242-sanctum-full-bag-retry",
+  "rom_sha256": "69895048508fea28d5cc999c51c592e34540e8807fc3efb03567c339e43d46b4",
+  "elf_sha256": "262859a5489011cc1818dee7bb94d2cb08bcd47815bfbae6a7d56da5ed5a34ab",
+  "scenario_sha256": "a0927b9ba94b727b83da92f44c11808a1c542a376260a332cc6a341db3d845cc",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce5"
+    ],
+    "clear": [
+      "0xce4",
+      "0xce6"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "remember_items": [
+          "0xba",
+          "0xb4"
+        ]
+      },
+      "items": {
+        "0xba": 0,
+        "0xb4": 120
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.7,
+        "reject_menu": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xce5": 1,
+            "0xce6": 0
+          },
+          "item_delta": {
+            "0xba": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 887,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 99.51750183105469,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "full-bag"
+      },
+      "file": "full-bag.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "field-menu"
+      },
+      "file": "field-menu.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "right2"
+      },
+      "file": "right2.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "enter-menu"
+      },
+      "file": "enter-menu.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "select-member"
+      },
+      "file": "select-member.png"
+    },
+    {
+      "i": 14,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "select-item"
+      },
+      "file": "select-item.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "drop-selected"
+      },
+      "file": "drop-selected.png"
+    },
+    {
+      "i": 20,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "shot": "drop-prompt"
+      },
+      "file": "drop-prompt.png"
+    },
+    {
+      "i": 22,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "shot": "drop-left"
+      },
+      "file": "drop-left.png"
+    },
+    {
+      "i": 24,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 25,
+      "step": {
+        "shot": "drop-done"
+      },
+      "file": "drop-done.png"
+    },
+    {
+      "i": 26,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xce5": 1,
+            "0xce6": 0
+          },
+          "item_delta": {
+            "0xb4": -1,
+            "0xba": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 0
+        },
+        "scene": 269,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1376,
+        "x": 386.9710388183594,
+        "y": 0.0,
+        "z": 105.00302124023438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "file": "FAIL-26.png",
+      "bad": [
+        "item 0xb4 changed by 0, wanted -1"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r242-scenarios/retry.json",
+  "status": "failed",
+  "current_step": {
+    "index": 26,
+    "step": {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 0
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 0
+        }
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 269,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1376,
+      "x": 386.9710388183594,
+      "y": 0.0,
+      "z": 105.00302124023438,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 269,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 376.0,
+    "y": 0.0,
+    "z": 104.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 25,
+    "state": {
+      "flags": {},
+      "scene": 269,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1376,
+      "x": 386.9710388183594,
+      "y": 0.0,
+      "z": 105.00302124023438,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: item 0xb4 changed by 0, wanted -1"
+}

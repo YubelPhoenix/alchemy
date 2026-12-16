@@ -1,0 +1,13 @@
+{
+  "changed_resolved_cells": 180,
+  "new_walk": 56,
+  "lost_walk": 0,
+  "locked_unchanged": true,
+  "rite_order": [
+    "east",
+    "west",
+    "descent",
+    "weight"
+  ],
+  "closed_gate_preserved": true
+}

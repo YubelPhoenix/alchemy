@@ -1,0 +1,1836 @@
+{
+  "schema": 1,
+  "name": "R337 actual Nexus lateral alignment",
+  "freeze_base": "c22cd4ba3be93346a66936657c9ce1189edefa69",
+  "source_before": {
+    "head": "482d8ea20899263304fcb361de47d7ae60fbc897",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {},
+    "games_tree": "2bceb0d52352fc4f4e99722d154509a1d76bfc31",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "content_policy": {
+      "mode": "local_content_development",
+      "policy_sha256": "1233b2c12256c34700a839171230eaee8c909d922fc7e078f33f791275e92e71"
+    }
+  },
+  "source_after": {
+    "head": "482d8ea20899263304fcb361de47d7ae60fbc897",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {},
+    "games_tree": "2bceb0d52352fc4f4e99722d154509a1d76bfc31",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "content_policy": {
+      "mode": "local_content_development",
+      "policy_sha256": "1233b2c12256c34700a839171230eaee8c909d922fc7e078f33f791275e92e71"
+    }
+  },
+  "source_changed": false,
+  "preflight_problems": [],
+  "changed_inputs": [],
+  "profile": "legacy",
+  "required_static_kinds": [
+    "battle",
+    "collision",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_static_kinds": [
+    "battle",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_gates": [
+    "editor_registration"
+  ],
+  "static_status": "unverified",
+  "pipeline_status": "unverified",
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "stages": [
+    {
+      "id": "art",
+      "depends_on": [],
+      "kind": "visual_pixels",
+      "status": "unverified",
+      "evidence": {
+        "id": "art",
+        "kind": "visual_pixels",
+        "status": "unverified",
+        "coverage": "Pinned pixel comparison, texture and reference-relative composition heuristics only; no native provenance or author approval.",
+        "inputs": {
+          "/mnt/data/r337-rift/Visual-Plan-corrected.json": "537db5548ad079a39ac48e2a1971ccf3497e461fb6b76d36ec15ab734ecd0d6b",
+          "/mnt/data/r336-rift/Nexus-before.png": "ca726c7bcc1b114824f739f146e144017f5a3295ef222fed332ccf7f4b92aeab",
+          "/mnt/data/r337-rift/Nexus-final.png": "12507bb625c91740e7229b94a28c0c7b14f29b47289c7b3dc2a28bba113ddcf5"
+        },
+        "results": [
+          {
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/visualforge.py",
+              "/mnt/data/r337-rift/Visual-Plan-corrected.json",
+              "--out",
+              "/tmp/forge-director-asevt8wv/0/pixels.json"
+            ],
+            "exit_code": 2,
+            "stdout": "unverified\n",
+            "stderr": "",
+            "report": {
+              "schema": 1,
+              "name": "R337 exact base-state art outside sockets",
+              "status": "unverified",
+              "inputs": {
+                "/mnt/data/r336-rift/Nexus-before.png": "ca726c7bcc1b114824f739f146e144017f5a3295ef222fed332ccf7f4b92aeab",
+                "/mnt/data/r337-rift/Nexus-final.png": "12507bb625c91740e7229b94a28c0c7b14f29b47289c7b3dc2a28bba113ddcf5"
+              },
+              "changed_inputs": [],
+              "checks": [
+                {
+                  "id": "socket-change",
+                  "kind": "map_render",
+                  "context": "Equal-scale source renders; two socket cells are the sole visible base edits, native actor positions reviewed separately.",
+                  "size": [
+                    1280,
+                    1344
+                  ],
+                  "baseline_pixels_sha256": "65b15cb61857e9fccc9efb9ed834ca6e78a4a91ea2c4f00bdafc40ce005aa448",
+                  "candidate_pixels_sha256": "aa83370e94b18c6b3ad42b2581bbcaf5b5c2127550644a5eeae55ce9a15e8bc7",
+                  "comparison": {
+                    "pixels": 1720320,
+                    "changed_pixels": 2559,
+                    "max_channel_delta": 116,
+                    "changed_bbox": [
+                      477,
+                      701,
+                      803,
+                      739
+                    ],
+                    "limits": {
+                      "max_changed_pixels": 4096,
+                      "max_channel_delta": 255
+                    },
+                    "status": "static_pass"
+                  },
+                  "regions": [
+                    {
+                      "id": "north-unchanged",
+                      "rect": [
+                        0,
+                        0,
+                        1280,
+                        696
+                      ],
+                      "pixels": 890880,
+                      "changed_pixels": 0,
+                      "max_channel_delta": 0,
+                      "changed_bbox": null,
+                      "limits": {
+                        "max_changed_pixels": 0,
+                        "max_channel_delta": 0
+                      },
+                      "status": "static_pass"
+                    },
+                    {
+                      "id": "south-unchanged",
+                      "rect": [
+                        0,
+                        744,
+                        1280,
+                        600
+                      ],
+                      "pixels": 768000,
+                      "changed_pixels": 0,
+                      "max_channel_delta": 0,
+                      "changed_bbox": null,
+                      "limits": {
+                        "max_changed_pixels": 0,
+                        "max_channel_delta": 0
+                      },
+                      "status": "static_pass"
+                    }
+                  ],
+                  "status": "static_pass"
+                },
+                {
+                  "id": "western-fragment",
+                  "rect": [
+                    128,
+                    544,
+                    256,
+                    192
+                  ],
+                  "tile_size": 32,
+                  "tiles": 48,
+                  "unique_tiles": 43,
+                  "joins": 82,
+                  "dominant_share": 0.041666666666666664,
+                  "seam_share": 0.975609756097561,
+                  "strong_seams": [
+                    {
+                      "from_cell": [
+                        0,
+                        0
+                      ],
+                      "to_cell": [
+                        1,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 80.969,
+                      "interior_jump": 7.78
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        0
+                      ],
+                      "to_cell": [
+                        0,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 18.922,
+                      "interior_jump": 6.791
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        0
+                      ],
+                      "to_cell": [
+                        2,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.828,
+                      "interior_jump": 4.478
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        0
+                      ],
+                      "to_cell": [
+                        1,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 41.695,
+                      "interior_jump": 4.074
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        0
+                      ],
+                      "to_cell": [
+                        3,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 43.242,
+                      "interior_jump": 3.886
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        0
+                      ],
+                      "to_cell": [
+                        2,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 38.547,
+                      "interior_jump": 4.006
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        0
+                      ],
+                      "to_cell": [
+                        4,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.492,
+                      "interior_jump": 3.775
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        0
+                      ],
+                      "to_cell": [
+                        3,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 37.641,
+                      "interior_jump": 3.962
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        0
+                      ],
+                      "to_cell": [
+                        5,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.773,
+                      "interior_jump": 3.933
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        0
+                      ],
+                      "to_cell": [
+                        4,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 37.648,
+                      "interior_jump": 3.9
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        0
+                      ],
+                      "to_cell": [
+                        6,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 76.711,
+                      "interior_jump": 4.369
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        0
+                      ],
+                      "to_cell": [
+                        5,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 38.547,
+                      "interior_jump": 4.005
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        0
+                      ],
+                      "to_cell": [
+                        7,
+                        0
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.445,
+                      "interior_jump": 4.262
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        0
+                      ],
+                      "to_cell": [
+                        6,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 41.508,
+                      "interior_jump": 4.059
+                    },
+                    {
+                      "from_cell": [
+                        7,
+                        0
+                      ],
+                      "to_cell": [
+                        7,
+                        1
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 37.648,
+                      "interior_jump": 3.92
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        1
+                      ],
+                      "to_cell": [
+                        1,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 95.0,
+                      "interior_jump": 4.86
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        1
+                      ],
+                      "to_cell": [
+                        0,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 26.766,
+                      "interior_jump": 3.789
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        1
+                      ],
+                      "to_cell": [
+                        2,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.852,
+                      "interior_jump": 4.203
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        1
+                      ],
+                      "to_cell": [
+                        1,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 54.062,
+                      "interior_jump": 4.012
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        1
+                      ],
+                      "to_cell": [
+                        3,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 44.938,
+                      "interior_jump": 3.803
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        1
+                      ],
+                      "to_cell": [
+                        2,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 49.141,
+                      "interior_jump": 3.991
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        1
+                      ],
+                      "to_cell": [
+                        4,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.781,
+                      "interior_jump": 3.723
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        1
+                      ],
+                      "to_cell": [
+                        3,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 49.711,
+                      "interior_jump": 4.116
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        1
+                      ],
+                      "to_cell": [
+                        5,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.852,
+                      "interior_jump": 3.712
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        1
+                      ],
+                      "to_cell": [
+                        4,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 50.117,
+                      "interior_jump": 3.881
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        1
+                      ],
+                      "to_cell": [
+                        6,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 74.945,
+                      "interior_jump": 4.323
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        1
+                      ],
+                      "to_cell": [
+                        5,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 49.141,
+                      "interior_jump": 3.989
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        1
+                      ],
+                      "to_cell": [
+                        7,
+                        1
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.781,
+                      "interior_jump": 4.243
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        1
+                      ],
+                      "to_cell": [
+                        6,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 53.578,
+                      "interior_jump": 4.044
+                    },
+                    {
+                      "from_cell": [
+                        7,
+                        1
+                      ],
+                      "to_cell": [
+                        7,
+                        2
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 50.117,
+                      "interior_jump": 3.881
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        2
+                      ],
+                      "to_cell": [
+                        1,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 95.078,
+                      "interior_jump": 4.986
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        2
+                      ],
+                      "to_cell": [
+                        0,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 97.023,
+                      "interior_jump": 4.988
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        2
+                      ],
+                      "to_cell": [
+                        2,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.758,
+                      "interior_jump": 4.456
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        2
+                      ],
+                      "to_cell": [
+                        1,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 82.18,
+                      "interior_jump": 4.661
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        2
+                      ],
+                      "to_cell": [
+                        3,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 43.094,
+                      "interior_jump": 3.885
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        2
+                      ],
+                      "to_cell": [
+                        2,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 85.25,
+                      "interior_jump": 4.76
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        2
+                      ],
+                      "to_cell": [
+                        4,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.227,
+                      "interior_jump": 3.772
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        2
+                      ],
+                      "to_cell": [
+                        3,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 96.805,
+                      "interior_jump": 7.489
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        2
+                      ],
+                      "to_cell": [
+                        5,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.758,
+                      "interior_jump": 3.931
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        2
+                      ],
+                      "to_cell": [
+                        4,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 86.047,
+                      "interior_jump": 4.655
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        2
+                      ],
+                      "to_cell": [
+                        6,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 76.734,
+                      "interior_jump": 4.371
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        2
+                      ],
+                      "to_cell": [
+                        5,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 85.203,
+                      "interior_jump": 4.751
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        2
+                      ],
+                      "to_cell": [
+                        7,
+                        2
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.422,
+                      "interior_jump": 4.26
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        2
+                      ],
+                      "to_cell": [
+                        6,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 82.242,
+                      "interior_jump": 4.696
+                    },
+                    {
+                      "from_cell": [
+                        7,
+                        2
+                      ],
+                      "to_cell": [
+                        7,
+                        3
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 86.102,
+                      "interior_jump": 4.657
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        3
+                      ],
+                      "to_cell": [
+                        1,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 95.117,
+                      "interior_jump": 4.862
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        3
+                      ],
+                      "to_cell": [
+                        0,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 26.766,
+                      "interior_jump": 4.988
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        3
+                      ],
+                      "to_cell": [
+                        2,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.852,
+                      "interior_jump": 4.475
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        3
+                      ],
+                      "to_cell": [
+                        1,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 54.062,
+                      "interior_jump": 4.661
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        3
+                      ],
+                      "to_cell": [
+                        3,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 32.422,
+                      "interior_jump": 6.221
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        3
+                      ],
+                      "to_cell": [
+                        2,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 49.047,
+                      "interior_jump": 4.757
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        3
+                      ],
+                      "to_cell": [
+                        5,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.852,
+                      "interior_jump": 3.79
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        3
+                      ],
+                      "to_cell": [
+                        4,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 50.219,
+                      "interior_jump": 4.655
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        3
+                      ],
+                      "to_cell": [
+                        6,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 74.945,
+                      "interior_jump": 4.323
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        3
+                      ],
+                      "to_cell": [
+                        5,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 49.141,
+                      "interior_jump": 4.751
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        3
+                      ],
+                      "to_cell": [
+                        7,
+                        3
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.781,
+                      "interior_jump": 4.243
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        3
+                      ],
+                      "to_cell": [
+                        6,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 53.578,
+                      "interior_jump": 4.697
+                    },
+                    {
+                      "from_cell": [
+                        7,
+                        3
+                      ],
+                      "to_cell": [
+                        7,
+                        4
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 50.117,
+                      "interior_jump": 4.852
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        4
+                      ],
+                      "to_cell": [
+                        1,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 95.078,
+                      "interior_jump": 4.986
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        4
+                      ],
+                      "to_cell": [
+                        0,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 26.727,
+                      "interior_jump": 3.787
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        4
+                      ],
+                      "to_cell": [
+                        2,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.758,
+                      "interior_jump": 4.457
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        4
+                      ],
+                      "to_cell": [
+                        1,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 41.57,
+                      "interior_jump": 4.136
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        4
+                      ],
+                      "to_cell": [
+                        3,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 43.18,
+                      "interior_jump": 3.891
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        4
+                      ],
+                      "to_cell": [
+                        2,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 38.547,
+                      "interior_jump": 4.107
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        4
+                      ],
+                      "to_cell": [
+                        4,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.523,
+                      "interior_jump": 3.778
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        4
+                      ],
+                      "to_cell": [
+                        3,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 37.641,
+                      "interior_jump": 4.038
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        4
+                      ],
+                      "to_cell": [
+                        5,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 38.758,
+                      "interior_jump": 3.931
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        4
+                      ],
+                      "to_cell": [
+                        4,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 37.648,
+                      "interior_jump": 3.918
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        4
+                      ],
+                      "to_cell": [
+                        6,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 76.734,
+                      "interior_jump": 4.372
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        4
+                      ],
+                      "to_cell": [
+                        5,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 38.547,
+                      "interior_jump": 4.227
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        4
+                      ],
+                      "to_cell": [
+                        7,
+                        4
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 42.367,
+                      "interior_jump": 4.26
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        4
+                      ],
+                      "to_cell": [
+                        6,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 41.469,
+                      "interior_jump": 4.078
+                    },
+                    {
+                      "from_cell": [
+                        7,
+                        4
+                      ],
+                      "to_cell": [
+                        7,
+                        5
+                      ],
+                      "axis": "vertical",
+                      "edge_jump": 26.969,
+                      "interior_jump": 5.566
+                    },
+                    {
+                      "from_cell": [
+                        0,
+                        5
+                      ],
+                      "to_cell": [
+                        1,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 95.125,
+                      "interior_jump": 4.869
+                    },
+                    {
+                      "from_cell": [
+                        1,
+                        5
+                      ],
+                      "to_cell": [
+                        2,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.688,
+                      "interior_jump": 4.215
+                    },
+                    {
+                      "from_cell": [
+                        2,
+                        5
+                      ],
+                      "to_cell": [
+                        3,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 44.812,
+                      "interior_jump": 3.812
+                    },
+                    {
+                      "from_cell": [
+                        3,
+                        5
+                      ],
+                      "to_cell": [
+                        4,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.727,
+                      "interior_jump": 3.728
+                    },
+                    {
+                      "from_cell": [
+                        4,
+                        5
+                      ],
+                      "to_cell": [
+                        5,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 39.773,
+                      "interior_jump": 3.713
+                    },
+                    {
+                      "from_cell": [
+                        5,
+                        5
+                      ],
+                      "to_cell": [
+                        6,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 75.102,
+                      "interior_jump": 4.561
+                    },
+                    {
+                      "from_cell": [
+                        6,
+                        5
+                      ],
+                      "to_cell": [
+                        7,
+                        5
+                      ],
+                      "axis": "horizontal",
+                      "edge_jump": 27.383,
+                      "interior_jump": 6.691
+                    }
+                  ],
+                  "review_reasons": [
+                    "no authored repetition limits"
+                  ],
+                  "status": "unverified"
+                }
+              ],
+              "native_status": "unverified",
+              "visual_acceptance": "not_evaluated",
+              "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+              "manifest_sha256": "537db5548ad079a39ac48e2a1971ccf3497e461fb6b76d36ec15ab734ecd0d6b"
+            },
+            "status": "unverified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "environment",
+      "depends_on": [],
+      "kind": "environment",
+      "status": "unverified",
+      "evidence": {
+        "id": "environment",
+        "kind": "environment",
+        "status": "unverified",
+        "coverage": "Source lighting policy and deterministic animation flow; native effects and visual approval outstanding.",
+        "inputs": {
+          "/mnt/data/r337-rift/Environment-Plan.json": "5eee90f7357f74942c66ba06c3ff2b64324acf386758f17e2cba99181f52a4f7",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/scene_ids.h": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/field/tile_animation.c": "f1bb597485783f0def0c6cdb48242ebdb9e87554fb5bad3981813f32ed093478",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/maps.c": "0037dfbd168143d1d6b1ec49b4029fe16bd2516957ecc74c88056700763a5c23",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/blend.tsv": "5f9888e01cc69cec412bd60618247322b6a08586c54230c6049eafbdf0a0e957",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/map.s": "252558becf3ce17addedb33446cd2c4b6fd4a200d9f9019eb50aebe8aeeeaea6",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/map.txt": "8d679e54ed16f03523a811ca5bae48cdbb3eb69bf577f64132ff7a69a799bff4",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/metatiles.tsv": "65bcae478730980a6d3c34a44e4416ec6c2016e37718d8021828b0c68ff140c2",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/shapes.tsv": "5fb3bcb52a028143fbbad466061905236849297a8c7d8ab8b7b7b5e8f4090c39",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/palette.png": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_a.png": "e289cb7ef846365c7f44d7b5f7acc1734ef1fbf62d711024bb3994f4581e5622",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_b.png": "e2cf7060e3dab4e0603af127b1cbc4a7fd12816303850e60beba256eacf5406e",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_c.png": "e2cf7060e3dab4e0603af127b1cbc4a7fd12816303850e60beba256eacf5406e",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_d.png": "b72fc60a00d03c84e7693372c1d6b97fe5dd9f7e10e7dfeea40452950d4a1d83",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/resource/directory.s": "e6ee8d30bdf915397c4cbffc614631579aea286e7be9b1d76e39da9429492043"
+        },
+        "results": [
+          {
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/environmentforge.py",
+              "/mnt/data/r337-rift/Environment-Plan.json",
+              "--out",
+              "/tmp/forge-director-asevt8wv/1/environment.json"
+            ],
+            "exit_code": 1,
+            "stdout": "unverified\n",
+            "stderr": "",
+            "report": {
+              "name": "R337 Nexus authored interior",
+              "status": "unverified",
+              "default_global_clock_enabled": false,
+              "policy_counts": {
+                "town": 31,
+                "dungeon": 37
+              },
+              "scene_policies": [
+                {
+                  "scene": "UmbralNexus",
+                  "expected": "excluded",
+                  "actual": "excluded",
+                  "status": "static_pass"
+                }
+              ],
+              "maps": [
+                {
+                  "row": 251,
+                  "label": "Field_FabRiftNexus",
+                  "issues": [],
+                  "unresolved": [
+                    "no visible raw animation in requested sample window"
+                  ],
+                  "samples": [
+                    {
+                      "tick": 0,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 0,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 0,
+                        "control": "0x0000",
+                        "effect": "none",
+                        "firstTargets": [],
+                        "secondTargets": [],
+                        "alpha": null,
+                        "brightness": null,
+                        "delayRemaining": 0,
+                        "cursor": 0,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 0
+                      }
+                    },
+                    {
+                      "tick": 1,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 1,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 1,
+                        "control": "0x3f42",
+                        "effect": "alpha",
+                        "firstTargets": [
+                          "BG1"
+                        ],
+                        "secondTargets": [
+                          "BG0",
+                          "BG1",
+                          "BG2",
+                          "BG3",
+                          "OBJ",
+                          "backdrop"
+                        ],
+                        "alpha": 4101,
+                        "brightness": null,
+                        "delayRemaining": 3,
+                        "cursor": 3,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 2
+                      }
+                    },
+                    {
+                      "tick": 6,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 6,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 6,
+                        "control": "0x3f42",
+                        "effect": "alpha",
+                        "firstTargets": [
+                          "BG1"
+                        ],
+                        "secondTargets": [
+                          "BG0",
+                          "BG1",
+                          "BG2",
+                          "BG3",
+                          "OBJ",
+                          "backdrop"
+                        ],
+                        "alpha": 4102,
+                        "brightness": null,
+                        "delayRemaining": 2,
+                        "cursor": 5,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 3
+                      }
+                    },
+                    {
+                      "tick": 16,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 16,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 16,
+                        "control": "0x3f42",
+                        "effect": "alpha",
+                        "firstTargets": [
+                          "BG1"
+                        ],
+                        "secondTargets": [
+                          "BG0",
+                          "BG1",
+                          "BG2",
+                          "BG3",
+                          "OBJ",
+                          "backdrop"
+                        ],
+                        "alpha": 4104,
+                        "brightness": null,
+                        "delayRemaining": 0,
+                        "cursor": 9,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 5
+                      }
+                    },
+                    {
+                      "tick": 31,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 31,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 31,
+                        "control": "0x3f42",
+                        "effect": "alpha",
+                        "firstTargets": [
+                          "BG1"
+                        ],
+                        "secondTargets": [
+                          "BG0",
+                          "BG1",
+                          "BG2",
+                          "BG3",
+                          "OBJ",
+                          "backdrop"
+                        ],
+                        "alpha": 4108,
+                        "brightness": null,
+                        "delayRemaining": 1,
+                        "cursor": 17,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 9
+                      }
+                    },
+                    {
+                      "tick": 61,
+                      "pixel_sha256": "f730de327e2063e10cb32c4052d34c7a8a6ba6b1d7ea667a8dda8e1440ba05a8",
+                      "size": [
+                        640,
+                        672
+                      ],
+                      "animation": {
+                        "ticks": 61,
+                        "channels": 0,
+                        "pausedChannels": [],
+                        "frameCopies": 0,
+                        "writtenTiles": 0,
+                        "changedTiles": 0,
+                        "channelState": []
+                      },
+                      "blend": {
+                        "ticks": 61,
+                        "control": "0x3f42",
+                        "effect": "alpha",
+                        "firstTargets": [
+                          "BG1"
+                        ],
+                        "secondTargets": [
+                          "BG0",
+                          "BG1",
+                          "BG2",
+                          "BG3",
+                          "OBJ",
+                          "backdrop"
+                        ],
+                        "alpha": 4102,
+                        "brightness": null,
+                        "delayRemaining": 3,
+                        "cursor": 5,
+                        "active": true,
+                        "stopped": false,
+                        "registerWrites": 18
+                      }
+                    }
+                  ],
+                  "channels": [],
+                  "blend": {
+                    "termination": "loop",
+                    "commands": 16,
+                    "wait_frames": 56,
+                    "cycle_commands": 16,
+                    "cycle_wait_frames": 56
+                  },
+                  "shared_destinations": {},
+                  "distinct_raw_frames": 1,
+                  "status": "unverified"
+                }
+              ],
+              "inputs": {
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/scene_ids.h": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/field/tile_animation.c": "f1bb597485783f0def0c6cdb48242ebdb9e87554fb5bad3981813f32ed093478",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/maps.c": "0037dfbd168143d1d6b1ec49b4029fe16bd2516957ecc74c88056700763a5c23",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/blend.tsv": "5f9888e01cc69cec412bd60618247322b6a08586c54230c6049eafbdf0a0e957",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/map.s": "252558becf3ce17addedb33446cd2c4b6fd4a200d9f9019eb50aebe8aeeeaea6",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/map.txt": "8d679e54ed16f03523a811ca5bae48cdbb3eb69bf577f64132ff7a69a799bff4",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/metatiles.tsv": "65bcae478730980a6d3c34a44e4416ec6c2016e37718d8021828b0c68ff140c2",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_rift_nexus/shapes.tsv": "5fb3bcb52a028143fbbad466061905236849297a8c7d8ab8b7b7b5e8f4090c39",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/palette.png": "210bdfcfe35e161ed8b7fc96107282cf1083e0b78608401168ba9f205c7f821f",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_a.png": "e289cb7ef846365c7f44d7b5f7acc1734ef1fbf62d711024bb3994f4581e5622",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_b.png": "e2cf7060e3dab4e0603af127b1cbc4a7fd12816303850e60beba256eacf5406e",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_c.png": "e2cf7060e3dab4e0603af127b1cbc4a7fd12816303850e60beba256eacf5406e",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/map_191/tiles_d.png": "b72fc60a00d03c84e7693372c1d6b97fe5dd9f7e10e7dfeea40452950d4a1d83",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/resource/directory.s": "e6ee8d30bdf915397c4cbffc614631579aea286e7be9b1d76e39da9429492043"
+              },
+              "missing_inputs": [],
+              "native_status": "unverified",
+              "visual_acceptance": "not_evaluated",
+              "note": "Source membership and deterministic 4bpp script flows; raw sample pixels exclude scene effects, actors, weather and actual palette ownership. Default macro is not a built ROM configuration."
+            },
+            "status": "unverified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "save",
+      "depends_on": [],
+      "kind": "save",
+      "status": "static_pass",
+      "evidence": {
+        "id": "save",
+        "kind": "save",
+        "status": "static_pass",
+        "coverage": "Read-only cartridge record integrity and scoped persistence comparison; native migration outstanding.",
+        "inputs": {
+          "/mnt/data/r337-rift/Save-Plan-final.json": "de959108612289d62d0d432af0e8a99508345962563a11f9e3f35e2a82bbb771",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/flags.h": "528e4cb32f8ea6b131b9f222f7b0fe122e3b1919e0024b7eeaf455012316b190",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/runtime/runtime/save.c": "1f179c931fbafea80a77f483b8ad64c07ec1c9ced57925747e95a7c8af360cf8",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/window/screens/save.c": "254cb01cd9f461a92f913f38759ac51a16dd20b6f0c0e79c3d8ae7ce5a7eee8c",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/ewram.s": "39bb18a6553c28980c19f23c6f6baee6a611f337dd6b5449a42dfd97295f7487",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b",
+          "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/item_ids.h": "8f793c8ee58924b1760a7658d335f34a5455d2477ecce81581332ed1b99339e8",
+          "/mnt/data/r337-rift/Combined-final/native-save-1.sav": "7e75ef8b63a40a72a2069a6e6bd18a1c57dd18aba45799bb8a02ba99bf538f2b",
+          "/mnt/data/r337-rift/Combined-final/native-save-26.sav": "5adc8149ef63dee6d4d87f2364eb0e899ed9a85237d68714d1fe7cac5825f4f3"
+        },
+        "results": [
+          {
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/saveforge.py",
+              "/mnt/data/r337-rift/Save-Plan-final.json",
+              "--out",
+              "/tmp/forge-director-asevt8wv/2/save.json"
+            ],
+            "exit_code": 0,
+            "stdout": "static_pass\n",
+            "stderr": "",
+            "report": {
+              "schema": 1,
+              "status": "static_pass",
+              "name": "R337 final lateral support persistence",
+              "inputs": {
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/flags.h": "528e4cb32f8ea6b131b9f222f7b0fe122e3b1919e0024b7eeaf455012316b190",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/runtime/runtime/save.c": "1f179c931fbafea80a77f483b8ad64c07ec1c9ced57925747e95a7c8af360cf8",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/window/screens/save.c": "254cb01cd9f461a92f913f38759ac51a16dd20b6f0c0e79c3d8ae7ce5a7eee8c",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/ewram.s": "39bb18a6553c28980c19f23c6f6baee6a611f337dd6b5449a42dfd97295f7487",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b",
+                "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/item_ids.h": "8f793c8ee58924b1760a7658d335f34a5455d2477ecce81581332ed1b99339e8",
+                "/mnt/data/r337-rift/Combined-final/native-save-1.sav": "7e75ef8b63a40a72a2069a6e6bd18a1c57dd18aba45799bb8a02ba99bf538f2b",
+                "/mnt/data/r337-rift/Combined-final/native-save-26.sav": "5adc8149ef63dee6d4d87f2364eb0e899ed9a85237d68714d1fe7cac5825f4f3"
+              },
+              "checks": {
+                "before": {
+                  "sectors": [
+                    {
+                      "sector": 8,
+                      "record": 3,
+                      "counter": 2,
+                      "checksum_valid": true
+                    },
+                    {
+                      "sector": 13,
+                      "record": 0,
+                      "counter": 2,
+                      "checksum_valid": true
+                    }
+                  ],
+                  "files": {
+                    "0": {
+                      "sectors": [
+                        13,
+                        8
+                      ],
+                      "counters": [
+                        2,
+                        2
+                      ],
+                      "play_time": 5143,
+                      "coins": 0,
+                      "build_stamp": 31454,
+                      "scene": 266,
+                      "entrance": 1,
+                      "restart_scene": 8
+                    }
+                  },
+                  "warnings": [],
+                  "errors": []
+                },
+                "after": {
+                  "sectors": [
+                    {
+                      "sector": 5,
+                      "record": 3,
+                      "counter": 3,
+                      "checksum_valid": true
+                    },
+                    {
+                      "sector": 12,
+                      "record": 0,
+                      "counter": 3,
+                      "checksum_valid": true
+                    }
+                  ],
+                  "files": {
+                    "0": {
+                      "sectors": [
+                        12,
+                        5
+                      ],
+                      "counters": [
+                        3,
+                        3
+                      ],
+                      "play_time": 7641,
+                      "coins": 0,
+                      "build_stamp": 31454,
+                      "scene": 266,
+                      "entrance": 1,
+                      "restart_scene": 8
+                    }
+                  },
+                  "warnings": [],
+                  "errors": []
+                }
+              },
+              "errors": [],
+              "contract": {
+                "before_flags": {
+                  "FLAG_RIFT_NEXUS_SUPPORT_WEST": false,
+                  "FLAG_RIFT_NEXUS_SUPPORT_EAST": false
+                },
+                "require_flags": {
+                  "FLAG_RIFT_NEXUS_SUPPORT_WEST": true,
+                  "FLAG_RIFT_NEXUS_SUPPORT_EAST": true
+                },
+                "preserve_coins": true,
+                "preserve_inventory": true
+              },
+              "native_status": "unverified",
+              "migration_acceptance": "not_evaluated",
+              "reward_observations": {
+                "scope": "all eight serialized inventories; packed counts, not active party",
+                "coins": [
+                  0,
+                  0
+                ],
+                "items": {},
+                "flags": {
+                  "FLAG_RIFT_NEXUS_SUPPORT_EAST": [
+                    0,
+                    1
+                  ],
+                  "FLAG_RIFT_NEXUS_SUPPORT_WEST": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            },
+            "status": "static_pass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "collision",
+      "depends_on": [],
+      "kind": "collision",
+      "status": "unverified",
+      "evidence": {
+        "id": "collision",
+        "kind": "collision",
+        "status": "unverified",
+        "coverage": "Static artwork/collision findings; native directional reconciliation outstanding.",
+        "inputs": {},
+        "results": [
+          {
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "/tmp/ashfall-r325-recovered.F3RRC3/tools/ashfall_devkit/../qa/collision/ashcol.py",
+              "audit",
+              "Field_FabRiftNexus",
+              "--json",
+              "/tmp/forge-director-asevt8wv/3/ashcol.json"
+            ],
+            "exit_code": 0,
+            "stdout": "Field_FabRiftNexus: 2 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance\n  [heuristic] H5_isolated_walkable_island                  cell=(24,15)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n  [heuristic] H5_isolated_walkable_island                  cell=(35,15)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)\n",
+            "stderr": "",
+            "report": {
+              "map": "Field_FabRiftNexus",
+              "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+              "findings": [
+                {
+                  "kind": "H5_isolated_walkable_island",
+                  "cls": "heuristic",
+                  "gx": 24,
+                  "gz": 15,
+                  "cells": 1,
+                  "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+                },
+                {
+                  "kind": "H5_isolated_walkable_island",
+                  "cls": "heuristic",
+                  "gx": 35,
+                  "gz": 15,
+                  "cells": 1,
+                  "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+                }
+              ],
+              "missed_known": []
+            },
+            "status": "unverified"
+          }
+        ]
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "art",
+        "environment",
+        "save",
+        "collision"
+      ],
+      "kind": "native",
+      "status": "blocked",
+      "reason": "prerequisite not passed",
+      "blocked_by": [
+        "art",
+        "environment",
+        "collision"
+      ]
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "kind": "visual",
+      "status": "blocked",
+      "reason": "prerequisite not passed",
+      "blocked_by": [
+        "native"
+      ]
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "visual"
+      ],
+      "kind": "author",
+      "status": "blocked",
+      "reason": "prerequisite not passed",
+      "blocked_by": [
+        "visual"
+      ]
+    }
+  ],
+  "artifact_directory": null,
+  "note": "Typed detached generation and live static review only; ordinary dependency links do not establish shared runtime or feature identity.",
+  "manifest_sha256": "462602a9c00bfc240422c3c383ed5d072abad1d0d52714502e9d87a9a7384c38"
+}

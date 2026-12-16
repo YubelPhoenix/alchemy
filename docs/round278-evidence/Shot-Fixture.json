@@ -1,0 +1,154 @@
+{
+  "name": "KalayTolbiDocks_ShotDiagnostic",
+  "doc": "Detached diagnostic only. Uses existing messages and actors; no gameplay insertion. Aja and merchant anchors from actor table; leader anchor and sprite extents authored for this test.",
+  "map": "Field_Map106",
+  "actors": [
+    "ACTOR_DOCKS_AJA",
+    "ACTOR_DOCKS_MERCHANT",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_DOCKS_AJA": [
+        160,
+        248
+      ],
+      "ACTOR_DOCKS_MERCHANT": [
+        136,
+        248
+      ],
+      "ACTOR_PARTY_LEADER": [
+        208,
+        248
+      ]
+    },
+    "speaker_safe_rects": {
+      "1": [
+        100,
+        200,
+        248,
+        300
+      ],
+      "2": [
+        100,
+        200,
+        248,
+        300
+      ],
+      "3": [
+        100,
+        200,
+        248,
+        300
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "actor_bounds": {
+      "ACTOR_DOCKS_AJA": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_DOCKS_MERCHANT": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "visible": [
+          "ACTOR_DOCKS_AJA",
+          "ACTOR_DOCKS_MERCHANT",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "window": "bottom",
+        "safe_rect": [
+          -100,
+          -64,
+          100,
+          32
+        ],
+        "occluders": []
+      },
+      "2": {
+        "visible": [
+          "ACTOR_DOCKS_AJA",
+          "ACTOR_DOCKS_MERCHANT",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "window": "bottom",
+        "safe_rect": [
+          -100,
+          -64,
+          100,
+          32
+        ],
+        "occluders": []
+      },
+      "3": {
+        "visible": [
+          "ACTOR_DOCKS_AJA",
+          "ACTOR_DOCKS_MERCHANT",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "window": "bottom",
+        "safe_rect": [
+          -100,
+          -64,
+          100,
+          32
+        ],
+        "occluders": []
+      }
+    }
+  },
+  "beats": [
+    {
+      "camera": {
+        "follow": "ACTOR_DOCKS_AJA"
+      }
+    },
+    {
+      "say": "ACTOR_DOCKS_AJA",
+      "msg": "MsgAjaAshDockAjaRefusal",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "ask": "ACTOR_DOCKS_MERCHANT",
+      "msg": "MsgAjaAshDockMerchant",
+      "window": "bottom",
+      "yes": [
+        {
+          "walk": "ACTOR_DOCKS_AJA",
+          "to": [
+            160,
+            264
+          ],
+          "speed": 2
+        }
+      ],
+      "no": [
+        {
+          "camera": "leader"
+        }
+      ]
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaAshDockIsaac",
+      "window": "bottom"
+    }
+  ]
+}

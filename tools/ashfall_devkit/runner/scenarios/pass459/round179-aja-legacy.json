@@ -1,0 +1,113 @@
+{
+  "name": "round179-aja-legacy",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      240,
+      416
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xa1a",
+      "0xa1b",
+      "0xa38"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa1d": 0
+        },
+        "actor_xz": {
+          "26": [
+            216,
+            416
+          ],
+          "27": [
+            200,
+            416
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1d": 1
+        }
+      },
+      "max": 65,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1d": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa1d",
+          "0xa1a",
+          "0xa1b",
+          "0xa38"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa1d": 1,
+          "0xa1a": 0,
+          "0xa1b": 0,
+          "0xa38": 0
+        }
+      }
+    },
+    {
+      "shot": "execution-continue"
+    }
+  ]
+}

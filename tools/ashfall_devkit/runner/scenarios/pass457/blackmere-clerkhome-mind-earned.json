@@ -1,0 +1,67 @@
+{
+  "name": "blackmere-clerkhome-mind-earned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereClerkHome",
+    "entrance": 1,
+    "xz": [
+      120,
+      160
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae1",
+      "0xae2"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xae2": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae2": 1
+        }
+      }
+    }
+  ]
+}

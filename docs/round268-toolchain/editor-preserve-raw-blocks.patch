@@ -1,0 +1,55 @@
+--- a/gsmap/project.py
++++ b/gsmap/project.py
+@@ -878,16 +878,19 @@
+         return out
+ 
+     @staticmethod
+-    def encode_placeholders(blocks):
++    def encode_placeholders(blocks, original=None):
+         """Inverse of resolve_placeholders: walking row-major with a counter
+         k, a cell holding block k is written 0xfff (top nibble kept) and k
+         advances; any other cell keeps its explicit number. Exact inverse on
+-        all 182 TBS maps. Returns (cells, placeholder_count)."""
++        all 182 TBS maps. When original is supplied, retain only existing
++        placeholders that still resolve to the right block; explicit cells
++        stay explicit. This preserves Map Factory grids on import.
++        Returns (cells, placeholder_count)."""
+         out, k = [], 0
+-        for row in blocks:
++        for y, row in enumerate(blocks):
+             r = []
+-            for v in row:
+-                if (v & 0xFFF) == k:
++            for x, v in enumerate(row):
++                if (v & 0xFFF) == k and (original is None or (original[y][x] & 0xFFF) == EMPTY):
+                     r.append((v & 0xF000) | EMPTY)
+                     k += 1
+                 else:
+@@ -937,7 +940,7 @@
+         _, t = self.load_markers(info)
+         return [tuple(r[:3]) for r in t.rows if tuple(r[:3]) != (0xFF, 0xFF, 0xFF)]
+ 
+-    def apply_edits(self, info, edits, marker_ops=None, new_shapes=None, shapes_base=None):
++    def apply_edits(self, info, edits, marker_ops=None, new_shapes=None, shapes_base=None, preserve_raw_blocks=False):
+         """Apply cell edits and save the grid TSVs.
+ 
+         edits: [{"plane": "block"|"collision"|"shape", "x": gx, "y": gy,
+@@ -949,6 +952,8 @@
+         each reusing an identical row if the table has one. shapes_base is
+         how many rows the editor had when it numbered them; another save (a
+         place sharing the table, another window) may have added rows since.
++        preserve_raw_blocks: keep explicit block indices explicit, and retain
++        existing legacy placeholders only when their numbering remains valid.
+         Returns {"saved": [paths], "warnings": [...], "shapes": rows,
+         "remap": {editor value: saved value}}. Raises ValueError, with nothing
+         written, when an invariant would break.
+@@ -1061,7 +1066,8 @@
+         if "metatile" in touched:
+             # Fewer placeholders than blocks is fine: a painted cell is written
+             # as its block's number, and the game draws those as they are.
+-            grid.planes["metatile"], _ = self.encode_placeholders(blocks)
++            grid.planes["metatile"], _ = self.encode_placeholders(
++                blocks, planes["metatile"].cells if preserve_raw_blocks else None)
+         saved = list(treasure_saved)
+         if touched - {"markers"}:
+             saved += gridmod.save(grid, info.grid_path())

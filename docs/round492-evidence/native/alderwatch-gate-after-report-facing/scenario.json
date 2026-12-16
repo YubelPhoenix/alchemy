@@ -1,0 +1,40 @@
+{
+  "name": "R492 alderwatch-gate-after-report-facing",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      320,
+      584
+    ],
+    "flags": [
+      "0xa11",
+      "0xa41"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "8": [
+            344,
+            552
+          ],
+          "12": [
+            152,
+            424
+          ]
+        },
+        "actor_facing": {
+          "8": 16384,
+          "12": 32768
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "gate-after-report"
+    }
+  ]
+}

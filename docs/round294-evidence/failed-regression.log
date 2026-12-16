@@ -1,0 +1,46 @@
+...F
+=================================== FAILURES ===================================
+_ test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation _
+
+    def test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation():
+        s=json.loads((ROOT/'docs/round293-evidence/Benchmark-Spec.json').read_text())
+        s['settlement_review']['connected_blocks']=True
+        r=qa.qa_spec(s)['checks']; assert r['islands']['isolated_cells']==51
+        assert r['islands']['prefab_owned_cells']==51 and r['islands']['non_prefab_cells']==0
+        assert r['block_topology']['status']=='review-required'
+        assert len(r['island_provenance']['prefab_cells'])==51
+        # Deliberately enclose a formerly public grass cell. Do not waive it as a roof.
+        s['sections'].append(dict(name='broken_public_ground',ops=[dict(op='stash',at=[x,y],cells=[['wall']]) for x,y in [(19,27),(19,29),(18,28),(20,28)]]))
+>       r=qa.qa_spec(s)['checks']
+          ^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_connected_blocks.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/map_factory/forge_qa.py:32: in qa_spec
+    b = mapfab.Builder(spec, None, None); b.build(); m = b.m; W, H = m.W, m.H; lib = b.lib; res = {}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:478: in __init__
+    self.spec = spec; validate(spec)
+                      ^^^^^^^^^^^^^^
+tools/ashfall_devkit/map_factory/mapfab.py:1220: in validate
+    need(not outdoor_started or op.get('op')=='furnish_outdoor', 'furnish_outdoor must follow all geometry operations')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, msg = 'furnish_outdoor must follow all geometry operations'
+
+    def need(ok, msg):
+        if not ok:
+>           raise FabError(msg)
+E           mapfab.FabError: furnish_outdoor must follow all geometry operations
+
+tools/ashfall_devkit/map_factory/mapfab.py:49: FabError
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_connected_blocks.py::test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation
+  /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/composite.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/map_factory/test_connected_blocks.py::test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation - mapfab.FabError: furnish_outdoor must follow all geometry operations
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 3 passed, 1 warning in 26.50s

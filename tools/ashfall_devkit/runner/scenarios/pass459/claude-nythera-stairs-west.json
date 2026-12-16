@@ -1,0 +1,64 @@
+{
+ "name": "Nythera cliffside exterior: western stair, terrace to high shelf, 64 to 96 px and back",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 1,
+  "xz": [
+   168,
+   328
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "height": [
+     63,
+     67
+    ]
+   }
+  },
+  {
+   "press": "UP",
+   "hold": 1.85,
+   "wait": 0.4
+  },
+  {
+   "expect": {
+    "height": [
+     95,
+     99
+    ]
+   }
+  },
+  {
+   "shot": "terrace"
+  },
+  {
+   "press": "DOWN",
+   "hold": 1.85,
+   "wait": 0.4
+  },
+  {
+   "expect": {
+    "height": [
+     63,
+     67
+    ]
+   }
+  },
+  {
+   "shot": "below"
+  }
+ ]
+}

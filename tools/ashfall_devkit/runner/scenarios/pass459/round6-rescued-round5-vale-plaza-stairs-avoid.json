@@ -1,0 +1,162 @@
+{
+  "name": "Rescued branch: Vale earned plaza stair route avoiding NPCs",
+  "note": "Byte-exact continuation of earned native Felix-to-plaza route, real mayor/strongman/Jenna sequence. No patched state.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValePlaza",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x87f": 1,
+          "0x840": 0,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        752
+      ],
+      "map": "Field_Map003",
+      "tol": 7,
+      "budget": 35,
+      "avoid": [
+        [
+          294,
+          670
+        ],
+        [
+          249,
+          628
+        ],
+        [
+          214,
+          635
+        ],
+        [
+          215,
+          709
+        ],
+        [
+          136,
+          678
+        ]
+      ]
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.35,
+      "wait": 2
+    },
+    {
+      "shot": "plaza-south"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x840": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 75,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 30,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x87f": 1,
+          "0x840": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "plaza-help-earned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83a",
+          "0x87f",
+          "0x840",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x87f": 1,
+          "0x840": 1,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    }
+  ]
+}

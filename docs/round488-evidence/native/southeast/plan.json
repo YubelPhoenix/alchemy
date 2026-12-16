@@ -1,0 +1,29 @@
+{
+  "name": "R488 Eldermere southeast",
+  "map": "Field_FabEldermere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      648,
+      504
+    ]
+  },
+  "probes": [
+    {
+      "name": "southeast",
+      "from": [
+        40,
+        31
+      ],
+      "dir": "SE",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

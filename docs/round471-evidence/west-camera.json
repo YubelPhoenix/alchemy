@@ -1,0 +1,1 @@
+{"name":"UmbralRift_WestReturnCamera","doc":"Frame the new western return bridge during the existing Vale memory.","map":"Field_FabRiftFractured","scene":"SceneId_UmbralFractured","actors":["ACTOR_PARTY_LEADER"],"beats":[{"camera":[176,472]},{"song":"SE_WARP"},{"wait":24}]}

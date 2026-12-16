@@ -1,0 +1,53 @@
+{
+  "name": "Pass455 revised native seasick tourist dialogue",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      216,
+      280
+    ],
+    "flags": [
+      "0x93e",
+      "0x8aa"
+    ],
+    "clear": [
+      "0x950"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 0.1
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "revised-tourist"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

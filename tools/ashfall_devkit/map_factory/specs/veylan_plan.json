@@ -1,0 +1,218 @@
+{
+  "id": "veylan_first_district",
+  "owner": "gpt",
+  "note": "Diagnostic harbor district. No world entrance or public unlock.",
+  "maps": [
+    "port_veylan.json",
+    "veylan_storehouse.json"
+  ],
+  "scenes": {
+    "id": "veylan_first",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "dockhand": "The missing boats have left empty berths. Ask the storekeeper about the register.",
+      "resident": "The ships bring grain. When one fails to return, the price rises before anyone learns why.",
+      "keeper": "We keep the harbor records here."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadPortVeylan",
+        "map": "port_veylan",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 152,
+            "z": 424,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 136,
+            "z": 200,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadVeylanStorehouse",
+            "entrance": 1
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_MAN_IN_BLUE_BANDANA",
+            "x": 200,
+            "z": 264,
+            "say": "dockhand"
+          },
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+            "x": 360,
+            "z": 360,
+            "say": "resident"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadVeylanStorehouse",
+        "map": "veylan_storehouse",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 200,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadPortVeylan",
+            "entrance": 2
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 152,
+            "z": 136,
+            "say": "keeper"
+          }
+        ]
+      }
+    ]
+  },
+  "quest": {
+    "id": "veylan_register",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "include_after": "text/msg_ids.h",
+    "flags": [
+      "accepted",
+      "reported",
+      "rewarded"
+    ],
+    "messages": {
+      "offer": "One boat is overdue. Would you ask the dockhand when it last sailed?",
+      "accepted": "Thank you. He works near the road to the pier.",
+      "declined": "Very well. I must stay with the register.",
+      "waiting": "Has the dockhand told you when the boat sailed?",
+      "report": "Three nights ago. They left before dawn, carrying grain. No one has seen them since.",
+      "repeat_report": "Three nights ago. I wish I had more to tell you.",
+      "reward": "Three nights. I will tell their families what we know. Please take this for your help.",
+      "after": "The families deserve answers, not rumors. Thank you.",
+      "thought_dock": "I watched them go. Why did I not warn them about the weather?",
+      "thought_keeper": "I dread the day I have to cross another name out."
+    },
+    "npcs": [
+      {
+        "name": "keeper",
+        "table": "sNorthroadVeylanStorehouseTriggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "rewarded"
+            },
+            "script": [
+              {
+                "say": "after"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "reported"
+            },
+            "script": [
+              {
+                "say": "reward"
+              },
+              {
+                "give_coins": 20,
+                "once_flag": "rewarded"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "accepted"
+            },
+            "script": [
+              {
+                "say": "waiting"
+              }
+            ]
+          }
+        ],
+        "script": [
+          {
+            "ask": "offer",
+            "yes": [
+              {
+                "set": "accepted"
+              },
+              {
+                "say": "accepted"
+              }
+            ],
+            "no": [
+              {
+                "say": "declined"
+              }
+            ]
+          }
+        ],
+        "mind_read": {
+          "script": [
+            {
+              "say": "thought_keeper"
+            }
+          ]
+        }
+      },
+      {
+        "name": "dockhand",
+        "table": "sNorthroadPortVeylanTriggers",
+        "actor": 8,
+        "when": [
+          {
+            "if": {
+              "flag": "reported"
+            },
+            "script": [
+              {
+                "say": "repeat_report"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "accepted"
+            },
+            "script": [
+              {
+                "say": "report"
+              },
+              {
+                "set": "reported"
+              }
+            ]
+          }
+        ],
+        "mind_read": {
+          "script": [
+            {
+              "say": "thought_dock"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

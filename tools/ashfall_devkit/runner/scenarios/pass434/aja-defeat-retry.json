@@ -1,0 +1,186 @@
+{
+  "name": "aja-defeat-retry",
+  "note": "Diagnostic level-one solo Isaac; deliberately lose by ordinary attack commands, verify no false completion and retry. Not balance acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 10,
+    "xz": [
+      344,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa11",
+      "0xa4d"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 0
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 3
+    },
+    {
+      "shot": "intro"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 50
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 392,
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "aja-entry"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 35,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "entrance": 1,
+        "sequence_result": -1,
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-return"
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "map": "alderwatch/exterior",
+      "avoid": [
+        [
+          360,
+          568
+        ],
+        [
+          376,
+          360
+        ],
+        [
+          120,
+          408
+        ],
+        [
+          392,
+          264
+        ],
+        [
+          280,
+          568
+        ],
+        [
+          456,
+          568
+        ],
+        [
+          488,
+          280
+        ],
+        [
+          360,
+          408
+        ],
+        [
+          152,
+          456
+        ],
+        [
+          312,
+          488
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        20
+      ],
+      "tol": 5,
+      "budget": 100,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 3
+    },
+    {
+      "shot": "retry-intro"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 50
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 392,
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "retry-entry"
+    }
+  ]
+}

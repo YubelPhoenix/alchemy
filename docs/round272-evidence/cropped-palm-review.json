@@ -1,0 +1,82 @@
+{
+  "source": "map_119",
+  "rect": [
+    13,
+    8,
+    2,
+    3
+  ],
+  "sha256": "33bab86b46e33eee70a1690b9d93f7be73da1053633b169620ac556923bf42f3",
+  "art": [
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      1
+    ]
+  ],
+  "blocked": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "overhead": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "edge_contacts": [
+    [
+      2,
+      -1,
+      0
+    ],
+    [
+      2,
+      -1,
+      1
+    ],
+    [
+      2,
+      0,
+      -1
+    ]
+  ],
+  "missing_art_cells": [],
+  "footprint_matches": true,
+  "status": "review-required",
+  "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+}

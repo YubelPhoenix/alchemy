@@ -1,0 +1,490 @@
+{
+  "problems": [
+    "4.yes.0: SDK_PROBE_WATCH intersects reviewed occluder"
+  ],
+  "review": {
+    "problems": [
+      "4.yes.0: SDK_PROBE_WATCH intersects reviewed occluder"
+    ],
+    "unknown": [],
+    "reviewed": [
+      {
+        "beat": "1",
+        "branch": [],
+        "camera": [
+          232,
+          504
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            -8,
+            -40,
+            8,
+            16
+          ],
+          "SDK_PROBE_CLERK": [
+            -24,
+            -24,
+            -8,
+            16
+          ],
+          "SDK_PROBE_WATCH": [
+            -72,
+            -24,
+            -56,
+            16
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          232,
+          520
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            520
+          ],
+          "SDK_PROBE_CLERK": [
+            208,
+            496,
+            224,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            160,
+            496,
+            176,
+            520
+          ]
+        }
+      },
+      {
+        "beat": "3",
+        "branch": [],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -48,
+            32,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -48,
+            -16,
+            -24
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          192,
+          544
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            504
+          ],
+          "SDK_PROBE_CLERK": [
+            192,
+            496,
+            224,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            144,
+            496,
+            176,
+            520
+          ]
+        }
+      },
+      {
+        "beat": "4",
+        "branch": [],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -48,
+            16,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -48,
+            -32,
+            -24
+          ]
+        }
+      },
+      {
+        "beat": "4.yes.0",
+        "branch": [
+          "4.yes"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -80,
+            16,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -80,
+            -32,
+            -24
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          192,
+          544
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            504
+          ],
+          "SDK_PROBE_CLERK": [
+            192,
+            464,
+            208,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            144,
+            464,
+            160,
+            520
+          ]
+        }
+      },
+      {
+        "beat": "4.yes.1",
+        "branch": [
+          "4.yes"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -80,
+            16,
+            -56
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -80,
+            -32,
+            -56
+          ]
+        }
+      },
+      {
+        "beat": "4.yes.2",
+        "branch": [
+          "4.yes"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -80,
+            16,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -80,
+            -32,
+            -24
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          192,
+          544
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            504
+          ],
+          "SDK_PROBE_CLERK": [
+            192,
+            464,
+            208,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            144,
+            464,
+            160,
+            520
+          ]
+        }
+      },
+      {
+        "beat": "4.no.0",
+        "branch": [
+          "4.no"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -48,
+            16,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -48,
+            -32,
+            -24
+          ]
+        }
+      },
+      {
+        "beat": "5",
+        "branch": [
+          "4.yes"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -48,
+            32,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -48,
+            -16,
+            -24
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          192,
+          544
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            504
+          ],
+          "SDK_PROBE_CLERK": [
+            192,
+            496,
+            224,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            144,
+            496,
+            176,
+            520
+          ]
+        }
+      },
+      {
+        "beat": "5",
+        "branch": [
+          "4.no"
+        ],
+        "camera": [
+          192,
+          544
+        ],
+        "boxes": {
+          "ACTOR_PARTY_LEADER": [
+            32,
+            -64,
+            48,
+            -40
+          ],
+          "SDK_PROBE_CLERK": [
+            0,
+            -48,
+            32,
+            -24
+          ],
+          "SDK_PROBE_WATCH": [
+            -48,
+            -48,
+            -16,
+            -24
+          ]
+        },
+        "swept": true,
+        "start_camera": [
+          192,
+          544
+        ],
+        "world_envelopes": {
+          "ACTOR_PARTY_LEADER": [
+            224,
+            480,
+            240,
+            504
+          ],
+          "SDK_PROBE_CLERK": [
+            192,
+            496,
+            224,
+            520
+          ],
+          "SDK_PROBE_WATCH": [
+            144,
+            496,
+            176,
+            520
+          ]
+        }
+      }
+    ],
+    "paths": [
+      {
+        "branch": [
+          "4.yes"
+        ],
+        "modeled_frames": 132,
+        "unmodeled": [
+          "4.yes.1: player dialogue time",
+          "4: player dialogue time",
+          "camera settling"
+        ],
+        "final_camera": "ACTOR_PARTY_LEADER",
+        "final_positions": {
+          "ACTOR_PARTY_LEADER": [
+            232,
+            504
+          ],
+          "SDK_PROBE_WATCH": [
+            168,
+            520
+          ],
+          "SDK_PROBE_CLERK": [
+            216,
+            520
+          ],
+          "SDK_PROBE_RELIEF": [
+            168,
+            568
+          ]
+        }
+      },
+      {
+        "branch": [
+          "4.no"
+        ],
+        "modeled_frames": 68,
+        "unmodeled": [
+          "4.no.0: player dialogue time",
+          "4: player dialogue time",
+          "camera settling"
+        ],
+        "final_camera": "ACTOR_PARTY_LEADER",
+        "final_positions": {
+          "ACTOR_PARTY_LEADER": [
+            232,
+            504
+          ],
+          "SDK_PROBE_WATCH": [
+            168,
+            520
+          ],
+          "SDK_PROBE_CLERK": [
+            216,
+            520
+          ],
+          "SDK_PROBE_RELIEF": [
+            168,
+            568
+          ]
+        }
+      }
+    ],
+    "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+  }
+}

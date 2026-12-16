@@ -1,0 +1,55 @@
+{
+  "name": "Round256 no-supply",
+  "note": "Seeded prior story flags; all interaction uses native controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      208,
+      432
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa22"
+    ],
+    "clear": [
+      "0x96f",
+      "0xbaf",
+      "0x8db",
+      "0x8dc",
+      "0xa1a"
+    ]
+  },
+  "requires_symbols": [
+    "MsgAjaCommanderCommanderDemand",
+    "MsgAjaCommanderQuartermasterAfter"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "10": true
+        },
+        "flags": {
+          "0xbaf": 0
+        },
+        "actor_xz": {
+          "12": [
+            -64,
+            -64
+          ]
+        }
+      }
+    },
+    {
+      "shot": "no-supply"
+    }
+  ]
+}

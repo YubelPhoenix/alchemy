@@ -1,0 +1,92 @@
+{
+  "name": "Port Veylan pier diagnostic walk",
+  "requires_symbols": [
+    "SceneId_NorthroadPortVeylan"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      152,
+      424
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        152,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        336,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        392,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        456,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "pier-arrival"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 0.2
+    },
+    {
+      "shot": "pier-north-walk"
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.0,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "outside": [
+          416,
+          300,
+          448,
+          335
+        ]
+      }
+    },
+    {
+      "shot": "pier-water-boundary"
+    }
+  ]
+}

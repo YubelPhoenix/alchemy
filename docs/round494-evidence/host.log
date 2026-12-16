@@ -1,0 +1,49 @@
+xF.....                                                                  [100%]
+=================================== FAILURES ===================================
+________________________ test_karagol_original_dialogue ________________________
+
+    def test_karagol_original_dialogue():
+     p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());m=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());rows={r['id']:r for r in m['replacements']}
+     for i in ('07590','07603'):
+      row=rows[i];assert old[i]==(row['context'],row['original'])
+      expected=row['revised'].replace('\n',r'\n')
+      # R380 intentionally changed spoken contractions; preserve the historical manifest.
+      if i=='07590': expected=expected.replace('they cannot row',"they can't row").replace('we cannot sail',"we can't sail")
+>     assert new[i]==(row['context'],expected);validate(i,old[i][1],new[i][1]);assert old[i]!=new[i]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     assert ('message', '...l.{end_wait}') == ('message', '...l.{end_wait}')
+E       
+E       At index 1 diff: "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't row,\\nwe can't sail.{end_wait}" != 'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot row,\\nwe cannot sail.{end_wait}'
+E       
+E       Full diff:
+E         (
+E             'message',
+E       -     'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot '
+E       ?     ^                                                                   ^^  ^
+E       +     "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't "
+E       ?     ^                                                                   ^  ^
+E       -     'row,\\nwe cannot sail.{end_wait}',
+E       ?     ^             ^^                 ^
+E       +     "row,\\nwe can't sail.{end_wait}",
+E       ?     ^             ^                 ^
+E         )
+
+tools/qa/test_pass457_blackmere_depot_bay.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_blackmere_depot_bay.py::test_karagol_original_dialogue - assert ('message', '...l.{end_wait}') == ('message', '...l.{end_wait}')
+  
+  At index 1 diff: "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't row,\\nwe can't sail.{end_wait}" != 'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot row,\\nwe cannot sail.{end_wait}'
+  
+  Full diff:
+    (
+        'message',
+  -     'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot '
+  ?     ^                                                                   ^^  ^
+  +     "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't "
+  ?     ^                                                                   ^  ^
+  -     'row,\\nwe cannot sail.{end_wait}',
+  ?     ^             ^^                 ^
+  +     "row,\\nwe can't sail.{end_wait}",
+  ?     ^             ^                 ^
+    )
+1 failed, 5 passed, 1 xfailed in 0.49s

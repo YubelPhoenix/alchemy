@@ -1,0 +1,58 @@
+{
+  "schema": 2,
+  "name": "R352 Jezera/Sarah dispute",
+  "scenes": [
+    "tolbi.c",
+    "babi_palace.c",
+    "suhalla.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "aja-commander-courtyard",
+      "witness_flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "callbacks": [
+        "MsgAjaCommanderSuhallaAsk",
+        "MsgAjaCommanderSuhallaReply"
+      ],
+      "speaker_bindings": {
+        "MsgAjaCommanderSuhallaAsk": [
+          "suhalla.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAjaCommanderSuhallaReply": [
+          "suhalla.c:ACTOR_WEYARD_AJA"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-sarah-tolbi-witness",
+      "encounter": "jezera-sarah-tolbi",
+      "flag": "FLAG_JEZERA_SARAH_TOLBI_MET",
+      "anchors": [
+        "tolbi.c:Tolbi_JezeraSarahExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_SARAH_TOLBI_FOUGHT"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-sarah-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraSarahExchange",
+      "speakers": {
+        "ACTOR_TOLBI_SARAH": "sarah",
+        "ACTOR_TOLBI_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

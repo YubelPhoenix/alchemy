@@ -1,0 +1,332 @@
+{
+  "name": "round86-vigil-claim-equip-remove",
+  "note": "Diagnostic prerequisites; actual claim, native equip and unequip, cartridge stat comparison.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 1,
+    "xz": [
+      104,
+      169
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xad0",
+      "0xad1",
+      "0xb04",
+      "0xb05",
+      "0xb08",
+      "0xb09",
+      "0xad8"
+    ],
+    "clear": [
+      "0xad6",
+      "0xad7",
+      "0xad9",
+      "0xb06",
+      "0xb07",
+      "0xb84"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "facing": 49152,
+        "flags": {
+          "0xad8": 1,
+          "0xb06": 0,
+          "0xb84": 0
+        },
+        "item_count": {
+          "0x0e": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": {
+        "max": 22,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb06": 1,
+          "0xb84": 1,
+          "0xad8": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "shot": "first-interaction"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": {
+        "max": 16,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb84": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        190
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item"
+    },
+    {
+      "shot": "field-menu-right"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "shot": "ring-equipped-save"
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu-remove"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item-remove"
+    },
+    {
+      "shot": "field-menu-right-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped-remove"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "item_count": {
+          "0x0e": 1
+        },
+        "flags": {
+          "0xb84": 1
+        }
+      }
+    },
+    {
+      "shot": "ring-removed-reload"
+    }
+  ],
+  "requires_symbols": [
+    "MsgWeyardOssuaryVigilRing",
+    "MsgWeyardOssuaryVigilFull"
+  ]
+}

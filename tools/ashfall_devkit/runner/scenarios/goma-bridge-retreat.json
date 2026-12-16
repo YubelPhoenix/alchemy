@@ -1,0 +1,92 @@
+{
+  "name": "goma-bridge-retreat",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GomaCaveBridge",
+    "entrance": 2,
+    "xz": [
+      552,
+      312
+    ],
+    "flags": [
+      "0x865",
+      "0xaab"
+    ],
+    "clear": [
+      "0xaac",
+      "0xaad",
+      "0xab5"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveBridge",
+        "flags": {
+          "0xaab": 1,
+          "0xaac": 0,
+          "0xaad": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 1.1
+    },
+    {
+      "shot": "guard-trigger"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "choice-ready"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "no-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "free": true,
+      "wait": 1.2
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveBridge",
+        "near": [
+          552,
+          312,
+          8
+        ],
+        "flags": {
+          "0xaab": 1,
+          "0xaac": 0,
+          "0xaad": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "retreated"
+    }
+  ],
+  "requires_symbols": [
+    "MsgWeyardGomaBridgeGuard",
+    "MsgWeyardGomaBridgeChoice"
+  ]
+}

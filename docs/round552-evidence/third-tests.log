@@ -1,0 +1,45 @@
+........................F..................                              [100%]
+=================================== FAILURES ===================================
+_________________________ test_legacy_recipe_unchanged _________________________
+
+    def test_legacy_recipe_unchanged():
+        t=json.loads((ROOT/'docs/round318-evidence/Town-Input.json').read_text())
+>       assert tf.Plan(t,300).build().exterior_spec()==json.loads((ROOT/'docs/round307-evidence/Benchmark-Spec.json').read_text())
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/map_factory/test_district_regions.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_local.py:548: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/mnt/data/ashfall/docs/round307-evidence/Benchmark-Spec.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/docs/round307-evidence/Benchmark-Spec.json'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed
+  /mnt/data/ashfall/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/map_factory/test_district_regions.py::test_legacy_recipe_unchanged - FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/docs/round307-evidence/Benchmark-Spec.json'
+1 failed, 42 passed, 2 warnings in 8.37s

@@ -1,0 +1,1691 @@
+{
+  "scenario": "round238-veylan-connected-roundtrip",
+  "rom_sha256": "b32b4962b427721f4e9054746c76038f0c316bbd69844234d738eff1be3bf484",
+  "elf_sha256": "4a844696e8cca5c87ca6f5cc22af6e1f595371e3b31bcb5fc26248c9d84c97d9",
+  "scenario_sha256": "eb524ac07582859b512636d39f2282e3648549c06989c82492102d01223e36c5",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      200,
+      284
+    ],
+    "flags": [
+      "0x160",
+      "0x161",
+      "0x111",
+      "0x845",
+      "0x847",
+      "0x89e",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8",
+      "0xb13",
+      "0xb14",
+      "0xb15",
+      "0xb18",
+      "0xb46"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xb8b",
+      "0xb47",
+      "0xb8c",
+      "0xb8d",
+      "0xb8e",
+      "0xb95",
+      "0x9a7",
+      "0x9ba",
+      "0xb40"
+    ],
+    "coins": 100,
+    "clear_inventory": "party"
+  },
+  "ok": true,
+  "status": "passed",
+  "observations": [
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 0,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 663,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 284.0,
+      "facing": 49152,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "01-dispatch-unearned",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1303,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 280.52056884765625,
+      "facing": 49152,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "02-dispatch-accepted",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 2740,
+      "x": 7912.0,
+      "y": 0.0,
+      "z": 3928.0,
+      "facing": 32768,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "03-eastern-mooring",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 2837,
+      "x": 7888.0,
+      "y": 0.0,
+      "z": 3928.0,
+      "facing": 32768,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "04-westbound",
+      "mode": 3,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 4978,
+      "x": 6218.0,
+      "y": 0.0,
+      "z": 3003.0,
+      "facing": 32768,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "05-mainland-water",
+      "mode": 3,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 5075,
+      "x": 6192.0,
+      "y": 0.0,
+      "z": 3000.0,
+      "facing": 32768,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "06-mainland-landed",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 665,
+      "x": 6192.0,
+      "y": 0.0,
+      "z": 3000.0,
+      "facing": 32768,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "07-mainland-continue",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 0,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 178,
+      "entrance": 20,
+      "sequence_result": 0,
+      "frame": 1842,
+      "x": 248.0,
+      "y": 0.0,
+      "z": 416.0,
+      "facing": 49152,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "08-lalivero-arrival",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 0,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 178,
+      "entrance": 20,
+      "sequence_result": 0,
+      "frame": 4206,
+      "x": 74.41464233398438,
+      "y": 0.0,
+      "z": 207.7969512939453,
+      "facing": 48128,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "09-dispatch-received",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 178,
+      "entrance": 20,
+      "sequence_result": 0,
+      "frame": 5226,
+      "x": 74.41464233398438,
+      "y": 0.0,
+      "z": 204.31752014160156,
+      "facing": 47936,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "10-cargo-earned",
+      "mode": 0,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 7183,
+      "x": 5996.0,
+      "y": 0.0,
+      "z": 2930.0,
+      "facing": 16384,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "11-town-exit",
+      "mode": 0,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 8595,
+      "x": 6216.0,
+      "y": 0.0,
+      "z": 3000.0,
+      "facing": 0,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "12-eastbound",
+      "mode": 3,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 8839,
+      "x": 6516.0,
+      "y": 0.0,
+      "z": 3000.0,
+      "facing": 0,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "13-mid-voyage",
+      "mode": 3,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 665,
+      "x": 6516.0,
+      "y": 0.0,
+      "z": 3000.0,
+      "facing": 0,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "14-sea-continue",
+      "mode": 3,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 0,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 2503,
+      "x": 7886.0,
+      "y": 0.0,
+      "z": 3925.0,
+      "facing": 16384,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "15-veylan-water",
+      "mode": 3,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 2599,
+      "x": 7912.0,
+      "y": 0.0,
+      "z": 3928.0,
+      "facing": 0,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "16-veylan-landed",
+      "mode": 0,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 0,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 2968,
+      "x": 152.0,
+      "y": 0.0,
+      "z": 424.0,
+      "facing": 49152,
+      "coins": 100,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "17-veylan-arrival",
+      "mode": 0,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 0,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 3798,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 283.8062438964844,
+      "facing": 50432,
+      "coins": 160,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "18-dispatch-paid",
+      "mode": 0,
+      "vials": 1
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 1,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 4311,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 280.3268127441406,
+      "facing": 50688,
+      "coins": 260,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "19-cargo-delivered",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 1,
+        "0xb95": 0
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 4737,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 278.8387145996094,
+      "facing": 50880,
+      "coins": 260,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "20-rigging-declined",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 1,
+        "0xb95": 1
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 5123,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 278.8387145996094,
+      "facing": 50880,
+      "coins": 220,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "21-rigging-funded",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 1,
+        "0xb95": 1
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 664,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 278.8387145996094,
+      "facing": 50880,
+      "coins": 220,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "22-final-continue",
+      "mode": 0,
+      "vials": 0
+    },
+    {
+      "flags": {
+        "0x160": 1,
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1,
+        "0xb18": 1,
+        "0xb40": 0,
+        "0xb46": 1,
+        "0xb47": 1,
+        "0xb8b": 1,
+        "0xb8c": 1,
+        "0xb8d": 1,
+        "0xb8e": 1,
+        "0xb95": 1
+      },
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1049,
+      "x": 197.54501342773438,
+      "y": 0.0,
+      "z": 278.8387145996094,
+      "facing": 50880,
+      "coins": 220,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "23-repeat",
+      "mode": 0,
+      "vials": 0
+    }
+  ],
+  "sailing": [
+    {
+      "key": "LEFT",
+      "frames": 848,
+      "expected": [
+        6828,
+        3928
+      ],
+      "actual": [
+        6828.0,
+        3928.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 144,
+      "expected": [
+        6828,
+        3748
+      ],
+      "actual": [
+        6828.0,
+        3748.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6818,
+        3748
+      ],
+      "actual": [
+        6818.0,
+        3748.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6818,
+        3738
+      ],
+      "actual": [
+        6818.0,
+        3738.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6808,
+        3738
+      ],
+      "actual": [
+        6808.0,
+        3738.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 16,
+      "expected": [
+        6808,
+        3718
+      ],
+      "actual": [
+        6808.0,
+        3718.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6803,
+        3718
+      ],
+      "actual": [
+        6803.0,
+        3718.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6803,
+        3703
+      ],
+      "actual": [
+        6803.0,
+        3703.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6793,
+        3703
+      ],
+      "actual": [
+        6793.0,
+        3703.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6793,
+        3693
+      ],
+      "actual": [
+        6793.0,
+        3693.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6788,
+        3693
+      ],
+      "actual": [
+        6788.0,
+        3693.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6788,
+        3683
+      ],
+      "actual": [
+        6788.0,
+        3683.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6778,
+        3683
+      ],
+      "actual": [
+        6778.0,
+        3683.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 24,
+      "expected": [
+        6778,
+        3653
+      ],
+      "actual": [
+        6778.0,
+        3653.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6768,
+        3653
+      ],
+      "actual": [
+        6768.0,
+        3653.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6768,
+        3643
+      ],
+      "actual": [
+        6768.0,
+        3643.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6763,
+        3643
+      ],
+      "actual": [
+        6763.0,
+        3643.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6763,
+        3628
+      ],
+      "actual": [
+        6763.0,
+        3628.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6753,
+        3628
+      ],
+      "actual": [
+        6753.0,
+        3628.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 4,
+      "expected": [
+        6753,
+        3623
+      ],
+      "actual": [
+        6753.0,
+        3623.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6748,
+        3623
+      ],
+      "actual": [
+        6748.0,
+        3623.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6748,
+        3613
+      ],
+      "actual": [
+        6748.0,
+        3613.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6738,
+        3613
+      ],
+      "actual": [
+        6738.0,
+        3613.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6738,
+        3603
+      ],
+      "actual": [
+        6738.0,
+        3603.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 20,
+      "expected": [
+        6713,
+        3603
+      ],
+      "actual": [
+        6713.0,
+        3603.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 4,
+      "expected": [
+        6713,
+        3598
+      ],
+      "actual": [
+        6713.0,
+        3598.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6708,
+        3598
+      ],
+      "actual": [
+        6708.0,
+        3598.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6708,
+        3588
+      ],
+      "actual": [
+        6708.0,
+        3588.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6698,
+        3588
+      ],
+      "actual": [
+        6698.0,
+        3588.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 4,
+      "expected": [
+        6698,
+        3583
+      ],
+      "actual": [
+        6698.0,
+        3583.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 12,
+      "expected": [
+        6683,
+        3583
+      ],
+      "actual": [
+        6683.0,
+        3583.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 60,
+      "expected": [
+        6683,
+        3508
+      ],
+      "actual": [
+        6683.0,
+        3508.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6673,
+        3508
+      ],
+      "actual": [
+        6673.0,
+        3508.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6673,
+        3498
+      ],
+      "actual": [
+        6673.0,
+        3498.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6668,
+        3498
+      ],
+      "actual": [
+        6668.0,
+        3498.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6668,
+        3483
+      ],
+      "actual": [
+        6668.0,
+        3483.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6658,
+        3483
+      ],
+      "actual": [
+        6658.0,
+        3483.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 4,
+      "expected": [
+        6658,
+        3478
+      ],
+      "actual": [
+        6658.0,
+        3478.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6648,
+        3478
+      ],
+      "actual": [
+        6648.0,
+        3478.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6648,
+        3463
+      ],
+      "actual": [
+        6648.0,
+        3463.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6643,
+        3463
+      ],
+      "actual": [
+        6643.0,
+        3463.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6643,
+        3448
+      ],
+      "actual": [
+        6643.0,
+        3448.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6633,
+        3448
+      ],
+      "actual": [
+        6633.0,
+        3448.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6633,
+        3438
+      ],
+      "actual": [
+        6633.0,
+        3438.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6628,
+        3438
+      ],
+      "actual": [
+        6628.0,
+        3438.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6628,
+        3428
+      ],
+      "actual": [
+        6628.0,
+        3428.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6618,
+        3428
+      ],
+      "actual": [
+        6618.0,
+        3428.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 36,
+      "expected": [
+        6618,
+        3383
+      ],
+      "actual": [
+        6618.0,
+        3383.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6608,
+        3383
+      ],
+      "actual": [
+        6608.0,
+        3383.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6608,
+        3368
+      ],
+      "actual": [
+        6608.0,
+        3368.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6603,
+        3368
+      ],
+      "actual": [
+        6603.0,
+        3368.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 4,
+      "expected": [
+        6603,
+        3363
+      ],
+      "actual": [
+        6603.0,
+        3363.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 268,
+      "expected": [
+        6268,
+        3363
+      ],
+      "actual": [
+        6268.0,
+        3363.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 240,
+      "expected": [
+        6268,
+        3063
+      ],
+      "actual": [
+        6268.0,
+        3063.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6258,
+        3063
+      ],
+      "actual": [
+        6258.0,
+        3063.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6258,
+        3048
+      ],
+      "actual": [
+        6258.0,
+        3048.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6248,
+        3048
+      ],
+      "actual": [
+        6248.0,
+        3048.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6248,
+        3038
+      ],
+      "actual": [
+        6248.0,
+        3038.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6243,
+        3038
+      ],
+      "actual": [
+        6243.0,
+        3038.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6243,
+        3028
+      ],
+      "actual": [
+        6243.0,
+        3028.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6233,
+        3028
+      ],
+      "actual": [
+        6233.0,
+        3028.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 12,
+      "expected": [
+        6233,
+        3013
+      ],
+      "actual": [
+        6233.0,
+        3013.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 4,
+      "expected": [
+        6228,
+        3013
+      ],
+      "actual": [
+        6228.0,
+        3013.0
+      ]
+    },
+    {
+      "key": "UP",
+      "frames": 8,
+      "expected": [
+        6228,
+        3003
+      ],
+      "actual": [
+        6228.0,
+        3003.0
+      ]
+    },
+    {
+      "key": "LEFT",
+      "frames": 8,
+      "expected": [
+        6218,
+        3003
+      ],
+      "actual": [
+        6218.0,
+        3003.0
+      ]
+    },
+    {
+      "key": "RIGHT",
+      "frames": 240,
+      "actual": [
+        6516.0,
+        3000.0
+      ]
+    },
+    {
+      "key": "RIGHT",
+      "frames": 1096,
+      "expected": null,
+      "actual": [
+        7886.0,
+        3000.0
+      ]
+    },
+    {
+      "key": "DOWN",
+      "frames": 740,
+      "expected": null,
+      "actual": [
+        7886.0,
+        3925.0
+      ]
+    }
+  ],
+  "step_count": 91
+}

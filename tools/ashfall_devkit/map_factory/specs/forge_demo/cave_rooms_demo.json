@@ -1,0 +1,83 @@
+{
+ "id": "cave_rooms_demo",
+ "label": "CaveRoomsDemo",
+ "note": "Generator test piece for ready-made cave rooms: an arena, a treasure alcove, a hidden alcove (rock neck for Reveal or Force) and an outcrop, off a corridor. Not campaign content.",
+ "library": "goma_cave",
+ "tileset": "map_021",
+ "size": [
+  40,
+  30
+ ],
+ "seed": 4,
+ "sections": [
+  {
+   "name": "c",
+   "ops": [
+    {
+     "op": "cavern",
+     "mask": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "      ............................      ",
+      "      ............................      ",
+      "      ............................      "
+     ],
+     "rooms": [
+      {
+       "kind": "arena",
+       "name": "guardian",
+       "at": [
+        29,
+        7
+       ],
+       "r": 4
+      },
+      {
+       "kind": "treasure",
+       "name": "chest_a",
+       "at": [
+        10,
+        13
+       ],
+       "dir": "north"
+      },
+      {
+       "kind": "hidden",
+       "name": "chest_b",
+       "at": [
+        18,
+        15
+       ],
+       "dir": "south",
+       "keep_at": [
+        35,
+        25
+       ]
+      },
+      {
+       "kind": "outcrop",
+       "name": "rock",
+       "at": [
+        22,
+        14
+       ],
+       "w": 2,
+       "h": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

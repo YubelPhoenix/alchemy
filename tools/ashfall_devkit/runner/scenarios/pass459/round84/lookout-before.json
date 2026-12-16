@@ -1,0 +1,106 @@
+{
+  "name": "round84-lookout-before",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 1,
+    "xz": [
+      264,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaeb",
+      "0xaf9",
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd",
+      "0xb33",
+      "0xb34",
+      "0xb35"
+    ],
+    "coins": 20,
+    "injure": {
+      "hp": 8,
+      "pp": 4
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "actor_xz": {
+          "11": [
+            216,
+            392
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        264,
+        392
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        240,
+        392
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "lookout-before"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        264,
+        392
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        264,
+        440
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "shot": "approach-clear"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "altin-pair-world-entry-final",
+  "note": "Seeded initial world entrance; Fuchin contact not earned. Not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 16,
+    "xz": [
+      7008,
+      1624
+    ],
+    "clear": [
+      "0xa22",
+      "0x950",
+      "0xa02",
+      "0x109"
+    ]
+  },
+  "steps": [
+    {
+      "until": {
+        "scene": "SceneId_Altin"
+      },
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Altin",
+        "dialogue": "open",
+        "flags": {
+          "0xa02": 1,
+          "0xa22": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa22": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "max": 50,
+      "shots": true
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Altin",
+        "flags": {
+          "0xa22": 1,
+          "0xa02": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "pair-departed"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "VeilrestProvisioner reciprocal native doors (diagnostic exterior start)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 4,
+    "xz": [
+      104,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          104,
+          360,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "exterior"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestProvisioner",
+        "near": [
+          152,
+          216,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          104,
+          360,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

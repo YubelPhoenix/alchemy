@@ -1,0 +1,22 @@
+{
+  "changed_resolved_cells": 166,
+  "locked_cells_unchanged": true,
+  "added_walk_cells": 47,
+  "lost_walk_cells": 0,
+  "side_crypt_connected": true,
+  "closed_gate_memorial_unreachable": true,
+  "west_crypt_detour_steps": 26,
+  "asset_floor_review": {
+    "source": "map_191",
+    "rect": [
+      6,
+      5,
+      2,
+      2
+    ],
+    "sha256": "207ddedb84eeadfe503b28aff2632d115a97497226d7c72625f8d115f1a0ac35",
+    "rgb_sha256": "ad1704e129b589a179c23a18915b1774f0675829a500141956f673c5eb548707",
+    "status": "review-required",
+    "note": "Native ground-only artwork; inspect recipient joins separately."
+  }
+}

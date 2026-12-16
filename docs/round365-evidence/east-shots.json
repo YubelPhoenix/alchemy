@@ -1,0 +1,367 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "1",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -8,
+          -22
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        408,
+        208
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_ASH_ROAD": [
+          360,
+          160,
+          400,
+          186
+        ]
+      }
+    },
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          72,
+          -22
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        408,
+        208
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_HEART_ROAD": [
+          440,
+          160,
+          480,
+          186
+        ]
+      }
+    },
+    {
+      "beat": "4",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "6",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "8",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "10",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "12",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "14",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          48,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "16",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_HEART_ROAD": [
+          32,
+          -48,
+          72,
+          -22
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        408,
+        208
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_HEART_ROAD": [
+          440,
+          160,
+          480,
+          186
+        ]
+      }
+    },
+    {
+      "beat": "18",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          56,
+          -48,
+          72,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "20",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "22",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -48,
+          16,
+          -22
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 152,
+      "unmodeled": [
+        "10: player dialogue time",
+        "12: player dialogue time",
+        "14: player dialogue time",
+        "18: player dialogue time",
+        "20: player dialogue time",
+        "22: player dialogue time",
+        "4: player dialogue time",
+        "6: player dialogue time",
+        "8: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_WEYARD_ASH_ROAD": [
+          368,
+          184
+        ],
+        "ACTOR_WEYARD_HEART_ROAD": [
+          472,
+          184
+        ],
+        "ACTOR_PARTY_LEADER": [
+          416,
+          184
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

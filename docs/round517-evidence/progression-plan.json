@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "name": "Sarah Vault level-seven reward budget",
+  "budgets": [
+    {
+      "name": "one Vault spar victory",
+      "party": {
+        "Isaac": 873,
+        "Garet": 957
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 135,
+          "sarah_stage": 0,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

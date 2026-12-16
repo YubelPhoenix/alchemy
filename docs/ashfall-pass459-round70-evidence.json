@@ -1,0 +1,63 @@
+{
+  "round": 70,
+  "base": "463962a35c",
+  "reports": {
+    "baseline": {
+      "ok": false,
+      "rom_sha256": "9c4246f77c7753bc92cecaf628ecb9d0bb46ff2897a8b0c1bb8d00de0a9864bd",
+      "elf_sha256": "fd4c6f7693c3c982ea76cb0851b47128e26771f7f04828950eb0982c9c70596a",
+      "error": "region 2 [32, 35, 34, 37]: pressing RIGHT from cell [31, 35] does not reach inside it in the game: pos (521,566) inside [512, 560, 560, 608]",
+      "report_sha256": "1ff8f9ea87c1ee34d0c75d51b5b3a13ead558681a90143ecd8de5a19066856d4",
+      "archive_path": "baseline/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "garden-final": {
+      "ok": true,
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "error": null,
+      "report_sha256": "80371dc00a9c5aa7f42f6270855dc83e37ba2bf047187c5ec6d69c9846a04d41",
+      "archive_path": "garden-final/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "tree": {
+      "ok": true,
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "error": null,
+      "report_sha256": "a3be6f56e216f94e3cc655c1ec465b8ba34cbbc7dd6dd619d2e53a6a40702c8a",
+      "archive_path": "tree/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "boulder": {
+      "ok": true,
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "error": null,
+      "report_sha256": "3ca0df194cda2ea12e5082df215b7dec3dd5b07b134a8c8c601d87c08c6fed44",
+      "archive_path": "boulder/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "cliff": {
+      "ok": true,
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "error": null,
+      "report_sha256": "242a4268f8fe75444990590035dd2b02f82c9ad33634247a3d08f85fc918352b",
+      "archive_path": "cliff/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "guards": {
+      "ok": true,
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "error": null,
+      "report_sha256": "2c6424d68a7ea9a88c5f23cf4001bbc57b692c9787863cb49d487b284e5a8f89",
+      "archive_path": "guards/report.json",
+      "classification": "diagnostic; not natural acceptance"
+    }
+  },
+  "host": "40 collision tests passed",
+  "static": "21/21 required exterior targets reachable; former Area 2 absent from isolated region findings; 9 other findings remain",
+  "scope": "one fern cell changed to grass; existing solid obstacles retained; no natural acceptance"
+}

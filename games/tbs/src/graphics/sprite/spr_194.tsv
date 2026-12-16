@@ -1,0 +1,4 @@
+anim	frame 0 6, hold
+anim	frame 0 28, frame 1 24, frame 2 27, frame 1 25, loop
+anim	frame 0 10, hold
+anim	frame 0 15, hold

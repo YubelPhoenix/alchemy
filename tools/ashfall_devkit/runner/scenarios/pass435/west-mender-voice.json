@@ -1,0 +1,65 @@
+{
+  "name": "alderwatch-west-mender-voice",
+  "note": "Diagnostic fixture; exact actor and native message voice ID; not audible verification.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AlderwatchWestHome",
+    "entrance": 1,
+    "xz": [
+      88,
+      176
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AlderwatchWestHome",
+        "near": [
+          88,
+          176,
+          5
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "talk_actor": 9,
+        "voice_sound": 276,
+        "dialogue": "open",
+        "scene": "SceneId_AlderwatchWestHome"
+      }
+    },
+    {
+      "shot": "west-mender-dialogue"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "talk_actor": null
+      }
+    }
+  ]
+}

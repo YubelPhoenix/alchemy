@@ -1,0 +1,4 @@
+# Preserve original post-Mercury recovery and Mia's reason for leaving; retain compatible Ashfall lines.
+05720	MsgImilMiaWillBeLeavingWithYou	{actor_name:4} is traveling\nwith you now, isn't she?{page_break}Please bring her back\nalive.{end_wait}
+05745	MsgImilMiaGoingOnJourneyWith	{actor_name:4}'s with you now,\nisn't she?{page_break}Sniff... I'll be the\nhealer until she's back.{end_wait}
+05747	MsgImilMiasGoingToDefendTheHonor	{actor_name:4} carries the whole\nMercury Clan on her back.{end_wait}

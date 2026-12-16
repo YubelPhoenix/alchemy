@@ -1,0 +1,103 @@
+{
+  "pass_number": 378,
+  "changes": [
+    {
+      "id": "02382",
+      "context": "message",
+      "before": "It looks like a very hard rock...{end_wait}",
+      "after": "It looks like a very\\nhard rock...{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "02385",
+      "context": "message",
+      "before": "Its thick roots are visible.{end_wait}",
+      "after": "Its thick roots\\nare visible.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "02414",
+      "context": "message",
+      "before": "There's something strange about it.{end_wait}",
+      "after": "There's something\\nstrange about it.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "02441",
+      "context": "MsgLobbyChooseParameters",
+      "before": "Choose your parameters here.{end_wait}",
+      "after": "Choose your\\nparameters here.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "03099",
+      "context": "MsgDebugBodyTornApart",
+      "before": "The body is being torn apart.{end_wait}",
+      "after": "The body is being\\ntorn apart.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "03647",
+      "context": "message",
+      "before": "Really? Well then, I'll give\\nyou the chance to go\\nfirst.{end_wait}",
+      "after": "Really? Well then,\\nI'll give you the chance\\nto go first.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "05030",
+      "context": "message",
+      "before": "When we got here, that\\nboulder fell in a landslide,{page_break}and we couldn't go\\nany further.{end_wait}",
+      "after": "When we got here, that\\nboulder fell in a\\nlandslide,{page_break}and we couldn't go\\nany further.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "05638",
+      "context": "message",
+      "before": "Ah, well... I can't stay the\\nsame Alex you knew\\nforever...{end_wait}",
+      "after": "Ah, well... I can't stay\\nthe same Alex you knew\\nforever...{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "05962",
+      "context": "MsgBilibinTheseCourageousWarriorsDeserveToReceive",
+      "before": "They went where our own men\\nwouldnae go. They deserve a\\nproper reward.{end_wait}",
+      "after": "They went where our own\\nmen wouldnae go. They\\ndeserve a proper reward.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "06836",
+      "context": "message",
+      "before": "Everyone was warned. Anyone\\nlate would be left behind.{end_wait}",
+      "after": "Everyone was warned.\\nAnyone late would be\\nleft behind.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "06869",
+      "context": "MsgKalayLadyLayanaSharedInLord",
+      "before": "Layana worked beside Hammet\\nwhen they built this town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
+      "after": "Layana worked beside\\nHammet when they built\\nthis town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "07376",
+      "context": "MsgVaultItsNearTimeForColosso",
+      "before": "It's near time for Colosso\\nto start in Tolbi, isn't it?{page_break}I'd like to go once\\nmore before I die.{end_wait}",
+      "after": "It's near time for Colosso\\nto start in Tolbi,\\nisn't it?{page_break}I'd like to go once\\nmore before I die.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "07980",
+      "context": "message",
+      "before": "Uh... Tolbi's not an island,\\nis it?{end_wait}",
+      "after": "Uh... Tolbi's not\\nan island, is it?{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    },
+    {
+      "id": "08493",
+      "context": "message",
+      "before": "Um... Yeah. I'll show you...\\nWe're here to win the\\nfinals.{end_wait}",
+      "after": "Um... Yeah. I'll show\\nyou... We're here to win\\nthe finals.{end_wait}",
+      "reason": "same words, controls and page boundaries; reflow only"
+    }
+  ]
+}

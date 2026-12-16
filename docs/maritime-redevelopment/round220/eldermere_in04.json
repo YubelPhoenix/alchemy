@@ -1,0 +1,61 @@
+{
+  "id": "eldermere_in04",
+  "label": "EldermereIn04",
+  "library": "eldermere_services",
+  "size": [
+    20,
+    16
+  ],
+  "seed": 220,
+  "note": "Round220 native furnished service room; intentional replacement of generated placeholder; no prior authored cells.",
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        18,
+        14
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "inn",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 4,
+      "y": 13
+    }
+  ],
+  "npcs": [
+    {
+      "x": 5,
+      "y": 7
+    }
+  ],
+  "intended_unreachable": [
+    [
+      16,
+      1
+    ]
+  ]
+}

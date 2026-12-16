@@ -1,0 +1,46 @@
+{
+  "name": "R362 before-audience",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      240,
+      184
+    ],
+    "flags": [
+      "0x950",
+      "0x87a",
+      "0xa21",
+      "0x3",
+      "0x1",
+      "0x2"
+    ],
+    "clear": [
+      "0x89f",
+      "0x9b8",
+      "0xa0f",
+      "0x8b7",
+      "0x8ea",
+      "0xbc4",
+      "0x8e9",
+      "0x96f"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "19": false
+        },
+        "flags": {
+          "0x96f": 0
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

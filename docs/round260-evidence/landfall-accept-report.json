@@ -1,0 +1,305 @@
+{
+  "scenario": "Round260 landfall-accept (diagnostic)",
+  "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9",
+  "elf_sha256": "152e853631e6985a443b96c98933ba17f8d087c8f04b9c69f8abbc7ec1731d6b",
+  "scenario_sha256": "8325bc8abcbd04d0e739214126a9e97a2d45ccbdc17417142e337a3efd2d47f1",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 1,
+    "xz": [
+      408,
+      296
+    ],
+    "flags": [
+      "0x93e",
+      "0xa07",
+      "0xa8b",
+      "0xa8c",
+      "0xa9a",
+      "0xb80",
+      "0x8a7",
+      "0xacc"
+    ],
+    "clear": [
+      "0x950",
+      "0x8aa",
+      "0xaef",
+      "0xaf0",
+      "0xa5b",
+      "0xb87",
+      "0x8e0",
+      "0xbb0",
+      "0xa39"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 0.6
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "until": {
+          "flags": {
+            "0x8aa": 1
+          },
+          "dialogue": "open"
+        },
+        "press": "LEFT",
+        "hold": 0.2,
+        "wait": 0.8,
+        "max": 12
+      },
+      "presses": 2
+    },
+    {
+      "i": 2,
+      "step": {
+        "until": {
+          "flags": {
+            "0xb87": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.8,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 19
+    },
+    {
+      "i": 3,
+      "step": {
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "choice"
+      },
+      "file": "choice.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "free": true,
+        "max": 25,
+        "wait": 0.7,
+        "reject_menu": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xb87": 1,
+            "0xaef": 1,
+            "0xaf0": 0,
+            "0x8e0": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e0": 0,
+          "0xaef": 1,
+          "0xaf0": 0,
+          "0xb87": 1
+        },
+        "scene": 112,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2223,
+        "x": 391.6334686279297,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 32704,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "control-returned"
+      },
+      "file": "control-returned.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb87",
+            "0xaef",
+            "0xaf0"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-8.png",
+      "file_saved": "save-done-8.png",
+      "saved_file": {
+        "scene": 112,
+        "flags": {
+          "0xb87": 1,
+          "0xaef": 1,
+          "0xaf0": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "reload": {
+          "scene": "SceneId_TolbiDocks",
+          "flags": {
+            "0xb87": 1,
+            "0xaef": 1,
+            "0xaf0": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 112,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 296.0,
+        "facing": 32704,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 264
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "after-continue"
+      },
+      "file": "after-continue.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round260/landfall-accept.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 112,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 408.0,
+    "y": 4.0,
+    "z": 296.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 10,
+    "state": {
+      "flags": {},
+      "scene": 112,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 631,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 296.0,
+      "facing": 32704,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": 264
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "4eca2c6f4d1982bb48d3a092c3f1957e34de50fdefabc99ebcb77a68c7954fd3",
+    "inputs": 128
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "name": "natural-storm-east-ascent",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0,
+          "0x87b": 1
+        }
+      }
+    },
+    {
+      "shot": "resume-south-path"
+    },
+    {
+      "walk_to": [
+        376,
+        905
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "return-to-house-level"
+    },
+    {
+      "walk_to": [
+        424,
+        905
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "east-bend"
+    },
+    {
+      "walk_to": [
+        424,
+        792
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "north-east-path"
+    },
+    {
+      "walk_to": [
+        440,
+        776
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "slope-foot"
+    },
+    {
+      "walk_to": [
+        440,
+        744
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "north-slope"
+    },
+    {
+      "walk_to": [
+        440,
+        648
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "garet-road"
+    },
+    {
+      "walk_to": [
+        414,
+        648
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "near-garet"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87b",
+          "0x834",
+          "0x836",
+          "0x837"
+        ]
+      }
+    }
+  ],
+  "note": "Exact unmodified native save from prior natural storm route. No flags injected. Route trial toward Garet."
+}

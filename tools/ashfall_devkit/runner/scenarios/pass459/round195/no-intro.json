@@ -1,0 +1,68 @@
+{
+  "name": "Round195 Xian no-intro",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      392,
+      328
+    ],
+    "flags": [
+      "0x845",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0xa21",
+      "0x3"
+    ],
+    "clear": [
+      "0xb91",
+      "0x909",
+      "0x895",
+      "0x950",
+      "0xa3f",
+      "0xa0f",
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "actor_present": {
+          "28": false
+        },
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "unavailable"
+    },
+    {
+      "walk_to": [
+        392,
+        304
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "dialogue": "closed",
+        "flags": {
+          "0xb91": 0
+        }
+      }
+    },
+    {
+      "shot": "stock-route"
+    }
+  ]
+}

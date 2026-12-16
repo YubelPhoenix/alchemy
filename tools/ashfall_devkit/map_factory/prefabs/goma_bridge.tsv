@@ -1,0 +1,8 @@
+# Goma Cave's plank bridge (TBS map_024, tileset Set19): west bank, a two-plank span to repeat, east bank. Rows 9-14
+# hold the rail above, the deck and the rail below; the pieces carry their own collision (the deck is walkable).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	water	map_024	30	7	1	1				Goma Cave stream
+terrain	floor	map_024	20	11	1	1				Goma Cave floor
+prefab	bridge_w	map_024	27	9	1	6	bridge		0	west bank end of the plank bridge
+prefab	bridge_span	map_024	28	9	2	6	bridge		0	two planks of the bridge (repeat)
+prefab	bridge_e	map_024	32	9	1	6	bridge		0	east bank end of the plank bridge

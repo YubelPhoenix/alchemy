@@ -1,0 +1,45 @@
+{
+ "id": "fab_demo",
+  "owner": "gpt",
+ "note": "Disposable Map Factory demonstration. Two scenes in the Northroad overlay on generated maps; not campaign content and reached only from a diagnostic save.",
+ "maps": ["demo_yard.json", "demo_cottage.json"],
+ "scenes": {
+  "id": "fab_demo",
+  "family": {"prefix": "Northroad", "scene_file": "games/tbs/src/scene/northroad.c",
+             "tables": "games/tbs/src/scene/northroad_scene_tables.inc", "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"},
+  "messages": {
+   "yard_keeper": "A test clearing. The cottage door leads inside and back out again.",
+   "cottage_keeper": "Nothing here is canon. This room exists to test the Map Factory."
+  },
+  "scenes": [
+   {"name": "NorthroadFabDemoYard", "map": "demo_yard",
+    "entrances": [{"id": 1, "x": 168, "z": 152, "facing": "SOUTH"}],
+    "exits": [{"id": 1, "to": "NorthroadFabDemoCottage", "entrance": 1}],
+    "actors": [{"sprite": "SPRITE_OLD_MAN_IN_BLUE", "x": 200, "z": 200, "say": "yard_keeper"}]},
+   {"name": "NorthroadFabDemoCottage", "map": "demo_cottage",
+    "entrances": [{"id": 1, "x": 88, "z": 200, "facing": "NORTH"}],
+    "exits": [{"id": 1, "to": "NorthroadFabDemoYard", "entrance": 1}],
+    "actors": [{"sprite": "SPRITE_WOMAN_IN_GREEN_DRESS", "x": 152, "z": 136, "say": "cottage_keeper"}]}
+  ]
+ },
+ "quest": {
+  "id": "fab_demo_gift",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "text/msg_ids.h",
+  "flags": ["given"],
+  "messages": {
+   "offer": "Would you take a herb for the road? It is only a test.",
+   "accepted": "There. It will still be yours after you save.",
+   "declined": "Very well.",
+   "bag_full": "Your bag is full.",
+   "after": "You already have the test herb."
+  },
+  "npcs": [
+   {"name": "cottage_keeper", "table": "sNorthroadFabDemoCottageTriggers", "actor": 8,
+    "when": [{"if": {"flag": "given"}, "script": [{"say": "after"}]}],
+    "script": [{"ask": "offer",
+                "yes": [{"give_item": "ITEM_HERB", "once_flag": "given", "full_say": "bag_full"}, {"if": {"flag": "given"}, "then": [{"say": "accepted"}]}],
+                "no": [{"say": "declined"}]}]}
+  ]
+ }
+}

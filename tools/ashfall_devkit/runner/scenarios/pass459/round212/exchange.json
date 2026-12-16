@@ -1,0 +1,177 @@
+{
+  "name": "Round212 exchange",
+  "note": "Diagnostic post-Venus coda, with Sarah present or already departed; real controller inputs, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      128,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x88d"
+    ],
+    "clear": [
+      "0xa0a",
+      "0xa45",
+      "0x8e4",
+      "0x8e2",
+      "0x8e7",
+      "0x8ee"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0x9a7": 1,
+          "0x88d": 1,
+          "0x8e2": 0,
+          "0xa0a": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0x8ee": 0,
+          "0xa0a": 0
+        }
+      }
+    },
+    {
+      "shot": "first-page"
+    },
+    {
+      "until": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 0,
+          "0xa0a": 0
+        }
+      },
+      "max": 5,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "shot": "exchange-2"
+    },
+    {
+      "until": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0xa0a": 0
+        }
+      },
+      "max": 5,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "shot": "exchange-3"
+    },
+    {
+      "until": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 0,
+          "0xa0a": 0
+        }
+      },
+      "max": 5,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "shot": "exchange-4"
+    },
+    {
+      "until": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0xa0a": 0
+        }
+      },
+      "max": 5,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "shot": "exchange-5"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa0a": 1
+        }
+      },
+      "max": 110,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa0a": 1,
+          "0x8e2": 0
+        }
+      }
+    },
+    {
+      "shot": "farewell-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa0a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0a": 1,
+          "0x8ee": 0,
+          "0x8e7": 0
+        }
+      }
+    },
+    {
+      "shot": "reload"
+    }
+  ],
+  "requires_symbols": [
+    "MsgSarahAshQuestion",
+    "MsgAshSarahReply"
+  ]
+}

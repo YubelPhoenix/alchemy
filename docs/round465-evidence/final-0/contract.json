@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "mode": "ordinary_effect_roll",
+  "effect": "CURE_POISON",
+  "distance": 0,
+  "caster_level": 0,
+  "target_level": 0,
+  "weak_effects": [
+    "NONE",
+    "NONE",
+    "NONE",
+    "NONE"
+  ],
+  "target": {
+    "hp": 45,
+    "luck": 3,
+    "poison": 0,
+    "delusion": 0,
+    "confusion": 0,
+    "charm": 0,
+    "stun": 0,
+    "sleep": 0,
+    "psySeal": 0,
+    "haunt": 0,
+    "grimReaper": 0
+  },
+  "seed": 12345
+}

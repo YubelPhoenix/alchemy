@@ -1,0 +1,16 @@
+{
+  "status": "static_pass",
+  "map_row": 255,
+  "relay_cell": [
+    29,
+    19
+  ],
+  "focus_index": 6,
+  "focus_cell": [
+    29,
+    17
+  ],
+  "step_frames": 3,
+  "donors": 16,
+  "assets_modified": false
+}

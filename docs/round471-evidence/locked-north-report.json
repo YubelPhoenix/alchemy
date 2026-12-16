@@ -1,0 +1,169 @@
+{
+  "scenario": "R471 locked-north",
+  "rom_sha256": "af7715eb3e40e69666d690f9a6e3f7f4f704310d656878db94713fead52bd861",
+  "elf_sha256": "98aaa51d1be920c11a23221e3923c40e62d6f95e797d34adca8f233db939e1a5",
+  "scenario_sha256": "a0fe75003665496491608a545561dcdf9b33b880afd2722633468e96f12150c2",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      168,
+      424
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "shot": "before"
+      },
+      "file": "before.png"
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.8,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "z": {
+            "max": 433,
+            "min": 0
+          },
+          "flags": {
+            "0xb70": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 699,
+        "x": 165.68997192382812,
+        "y": 0.0,
+        "z": 424.956787109375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "closed"
+      },
+      "file": "closed.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r471/locked-north.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 267,
+    "entrance": 0,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 168.0,
+    "y": 0.0,
+    "z": 424.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 267,
+      "entrance": 0,
+      "sequence_result": 0,
+      "frame": 699,
+      "x": 165.68997192382812,
+      "y": 0.0,
+      "z": 424.956787109375,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "258b33adb1a47f8067752baeb741180a0b10dca00cc4b36f6bc653e03258087d",
+    "inputs": 34
+  }
+}

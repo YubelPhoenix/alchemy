@@ -1,0 +1,13 @@
+# Native Rift composite: distinct street, harbor and lighthouse fragments.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_191	0	0	1	1	wall		0	void
+terrain	stone	map_191	5	5	1	1	floor		0	flagstone
+autotile	hall	map_191	2	2	15	15	border=2,hcol=3,vrow=5,floor=2:5		0	native stone walls
+prefab	statue	map_191	5	6	1	2	monument		0	memorial
+prefab	spike	map_191	6	10	1	1	obstruction		0	fracture
+prefab	street	map_191	6	8	3	2	fragment		0	street paving
+prefab	timber	map_191	28	8	2	2	fragment		0	broken dock
+prefab	goldseal	map_191	18	6	4	3	fragment		0	Venus seal
+prefab	facade	map_191	6	0	4	5	fragment		0	street facade
+prefab	mooring	map_191	30	0	2	4	fragment		0	harbor pier
+prefab	cargo	map_191	33	2	2	2	fragment		0	crates

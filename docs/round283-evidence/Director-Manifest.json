@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "R283 independent existing-fixture checks and dependency gates (not a single linked gameplay feature)",
+  "stages": [
+    {"id":"capital-map", "depends_on":[], "check":{"kind":"map", "spec":"docs/round268-toolchain/capital-review.json", "built":"/tmp/r267-final/map"}},
+    {"id":"capital-editor", "depends_on":["capital-map"], "gate":"editor_registration"},
+    {"id":"hollow-crown-puzzle", "depends_on":[], "check":{"kind":"quest","plan":"docs/maritime-redevelopment/round239/hollow_crown/hollow_crown_solve.json"}},
+    {"id":"aja-docks-event", "depends_on":[], "check":{"kind":"event","plan":"tools/ashfall_devkit/scene/plans/round260-aja-ash-docks.json"}},
+    {"id":"warden-tactics", "depends_on":[], "check":{"kind":"battle","contract":"docs/round280-evidence/Warden-Contract.json"}},
+    {"id":"varethia-region", "depends_on":[], "check":{"kind":"world","plan":"docs/round281-evidence/Varethia-Regional-Contract.json"}},
+    {"id":"alderwatch-collision", "depends_on":[], "check":{"kind":"collision","map":"alderwatch/exterior"}},
+    {"id":"native-diagnostic", "depends_on":["capital-editor","hollow-crown-puzzle","aja-docks-event","warden-tactics","varethia-region","alderwatch-collision"], "gate":"native"},
+    {"id":"visual-review", "depends_on":["native-diagnostic"], "gate":"visual"},
+    {"id":"author-acceptance", "depends_on":["visual-review"], "gate":"author"}
+  ]
+}

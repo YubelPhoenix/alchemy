@@ -1,0 +1,151 @@
+{
+  "name": "vault-earned-loft-entry-tolerance",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        692,
+        434
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.4,
+      "times": 1
+    },
+    {
+      "remember_items": [
+        "0xe2"
+      ]
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0d": 1
+        }
+      },
+      "press": "A",
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb0d": 1
+        },
+        "item_delta": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "smoke-secured"
+    },
+    {
+      "walk_to": [
+        696,
+        415
+      ],
+      "tol": 8,
+      "budget": 35
+    },
+    {
+      "until": {
+        "entrance": 15
+      },
+      "press": "RIGHT",
+      "max": 12,
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA",
+        "entrance": 15,
+        "flags": {
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    },
+    {
+      "shot": "loft-arrival"
+    },
+    {
+      "walk_to": [
+        800,
+        440
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    }
+  ]
+}

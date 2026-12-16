@@ -1,0 +1,139 @@
+{
+  "name": "sol-menardi-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        296,
+        184
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        296,
+        120
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "battle_checkpoint": "menardi-earned-party"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0x888": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5,
+      "max": 60,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x888": 1,
+          "0xb12": 0
+        }
+      }
+    },
+    {
+      "shot": "menardi-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x888",
+          "0xb12"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x888": 1,
+          "0xb12": 0
+        }
+      }
+    }
+  ]
+}

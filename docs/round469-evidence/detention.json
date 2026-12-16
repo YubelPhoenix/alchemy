@@ -1,0 +1,503 @@
+{
+  "id": "gaol_detention",
+  "label": "GaolDetention",
+  "library": "gaol",
+  "size": [
+    44,
+    40
+  ],
+  "seed": 469,
+  "sections": [
+    {
+      "name": "detention",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              16,
+              30,
+              10,
+              7
+            ],
+            [
+              3,
+              27,
+              10,
+              8
+            ],
+            [
+              29,
+              27,
+              11,
+              8
+            ],
+            [
+              16,
+              16,
+              10,
+              8
+            ],
+            [
+              3,
+              6,
+              11,
+              10
+            ],
+            [
+              29,
+              5,
+              11,
+              12
+            ],
+            [
+              12,
+              31,
+              5,
+              2
+            ],
+            [
+              25,
+              31,
+              5,
+              2
+            ],
+            [
+              20,
+              23,
+              2,
+              8
+            ],
+            [
+              12,
+              15,
+              2,
+              6
+            ],
+            [
+              12,
+              19,
+              5,
+              2
+            ],
+            [
+              25,
+              19,
+              8,
+              2
+            ],
+            [
+              31,
+              16,
+              2,
+              5
+            ],
+            [
+              9,
+              3,
+              2,
+              4
+            ],
+            [
+              9,
+              3,
+              27,
+              2
+            ],
+            [
+              34,
+              3,
+              2,
+              3
+            ],
+            [
+              20,
+              36,
+              2,
+              4
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            6,
+            28
+          ],
+          "replace_upper": true,
+          "triggers": {
+            "50": 50
+          }
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            3,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            10,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            4,
+            33
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            34,
+            28
+          ],
+          "replace_upper": true,
+          "triggers": {
+            "50": 51
+          }
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            30,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            38,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            34,
+            33
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "lever",
+          "at": [
+            19,
+            30
+          ],
+          "replace_upper": true,
+          "triggers": {
+            "56": 52
+          }
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            23,
+            35
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            17,
+            35
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            17,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            23,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            21,
+            22
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            4,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            4,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            12,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            7,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crack",
+          "at": [
+            11,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            30,
+            6
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            38,
+            6
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            35,
+            6
+          ],
+          "replace_upper": true,
+          "triggers": {
+            "50": 0
+          }
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            30,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            36,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            17,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            24,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            4,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            11,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            30,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            38,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            17,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            24,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            4,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            12,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            30,
+            4
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            38,
+            4
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            20,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            31,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            9,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "rect": [
+            20,
+            39,
+            2,
+            1
+          ],
+          "id": 1
+        }
+      ]
+    }
+  ]
+}

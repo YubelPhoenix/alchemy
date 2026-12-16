@@ -1,0 +1,8 @@
+# Pass457 maritime source reconciliation: preserve existing five strings, append to unused IDs. Experimental build only.
+12769	MsgWeyardCoastalReliefBoat	We have a small boat\nfor coastal relief.\nBabi's ship stays here.{end_wait}
+12770	MsgWeyardCoastalReliefOffer	Would you take the boat\nand look for the crews\nthat haven't returned?{end_now}
+12771	MsgWeyardCoastalReliefDirections	Leave by the east road.\nFollow the coast south.\nThe boat waits there.{end_wait}
+12772	MsgWeyardCoastalReliefDecline	I understand. We will\nkeep the boat here\nif you change your mind.{end_wait}
+12773	MsgWeyardCoastalReliefOwned	If you hear from those\ncrews, tell the families\nwhat you know.{end_wait}
+12774	MsgVeylanBerthReturnOffer	Your boat is moored\njust outside the harbor.\nReady to return to it?{end_now}
+12775	MsgVeylanBerthNoBoat	This berth is reserved\nfor returning crews.{end_wait}

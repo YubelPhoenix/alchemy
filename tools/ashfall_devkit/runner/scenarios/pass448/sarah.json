@@ -1,0 +1,71 @@
+{
+  "name": "sarah",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 1,
+    "xz": [
+      300,
+      340
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa25",
+      "0xaed",
+      "0xb23"
+    ],
+    "clear": [
+      "0x8e5",
+      "0x8e6",
+      "0xb28",
+      "0xb22",
+      "0x950"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb28": 1
+        }
+      },
+      "max": 24,
+      "wait": 1.0,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "shared"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xb28": 1,
+          "0x8e6": 0,
+          "0x8e5": 0
+        }
+      }
+    }
+  ]
+}

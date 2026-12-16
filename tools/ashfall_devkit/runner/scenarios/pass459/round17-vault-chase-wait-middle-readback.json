@@ -1,0 +1,242 @@
+{
+  "name": "vault-chase-wait-middle-readback",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        248,
+        744
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        20,
+        21,
+        26,
+        27
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "until": {
+        "flags": {
+          "0x852": 1
+        }
+      },
+      "press": "A",
+      "max": 35,
+      "wait": 1.4,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x852": 1,
+          "0x853": 0
+        }
+      }
+    },
+    {
+      "shot": "suspects-approached"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 0.4,
+      "times": 1
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.7,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1,
+      "times": 55
+    },
+    {
+      "shot": "suspects-discussion"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x852": 1,
+          "0x853": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.4,
+      "times": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 4,
+      "times": 1
+    },
+    {
+      "shot": "chase-start"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "shot": "chase-wait"
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x250": 1,
+          "0x853": 0
+        }
+      }
+    },
+    {
+      "shot": "chase-active"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.8,
+      "wait": 0.3,
+      "times": 1
+    },
+    {
+      "press": "UP",
+      "hold": 1,
+      "wait": 0.3,
+      "times": 1
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 0.3,
+      "times": 1
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.3,
+      "times": 1
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.8,
+      "wait": 1,
+      "times": 1
+    },
+    {
+      "wait": 3
+    },
+    {
+      "wait": 90
+    },
+    {
+      "free": true,
+      "max": 120,
+      "wait": 1,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x853": 1,
+          "0x250": 0
+        }
+      }
+    },
+    {
+      "shot": "suspects-mind-read"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x853": 1
+        }
+      }
+    }
+  ]
+}

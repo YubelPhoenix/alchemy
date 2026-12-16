@@ -1,0 +1,30 @@
+{
+  "map_row": 256,
+  "existing_parallax": [
+    12,
+    12
+  ],
+  "band": [
+    0,
+    27,
+    32,
+    2
+  ],
+  "new_tiles": 186,
+  "new_metatiles": 62,
+  "phase_pixel_counts": [
+    0,
+    6696,
+    7123,
+    6019
+  ],
+  "metadata_invariant": true,
+  "foreground_exact": true,
+  "all_phase_pairs_verified": true,
+  "source_hashes": {
+    "map.s": "4035106334dfb232f1944be5cdf0f82f80cb9b39a477d9b9cea3b8039c4fd4b7",
+    "map.txt": "1fab93d2f89675444a511b2edd842c27e27923cbfb523b62b53baa958b59b18c",
+    "metatiles.tsv": "735064d85fe87af7c5e75333af6fdd0ca8eca687ca54ecc9c98ccbf53751bec4",
+    "tiles_b.png": "6165c56edcf55aa551eece59134b7c867de08fe807303f1a9124ab8a18b1c986"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "scene_files": 139,
+  "raw_named_contexts": 5703,
+  "raw_not_modeled": 1388,
+  "modeled_not_raw": 98,
+  "union": 5801,
+  "full_catalogue_slots": 13487,
+  "manifests": [
+    "alderwatch",
+    "aqueduct",
+    "blackmere",
+    "caer-vareth",
+    "dunrath-citadel",
+    "eldermere",
+    "forbidden-sanctum",
+    "gaol",
+    "hollow-crown",
+    "hollow-roots",
+    "mournhollow",
+    "nythera",
+    "observatory",
+    "ossuary",
+    "parish",
+    "rift",
+    "sepulcher-of-kings",
+    "side-areas",
+    "survey",
+    "veilrest",
+    "waystation"
+  ]
+}

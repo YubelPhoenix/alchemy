@@ -1,0 +1,87 @@
+{
+  "name": "veilrest-relief-water",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      344,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd"
+    ],
+    "clear": [
+      "0xaf9",
+      "0xaeb"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xaeb": 0,
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        }
+      }
+    },
+    {
+      "shot": "courtyard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "talk1"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.2
+    },
+    {
+      "shot": "talk2"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaeb": 0,
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        }
+      }
+    }
+  ]
+}

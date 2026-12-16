@@ -1,0 +1,143 @@
+{
+  "name": "Eldermere inn counter",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 5,
+    "xz": [
+      264,
+      456
+    ],
+    "coins": 200,
+    "injure": {
+      "hp": 10,
+      "pp": 3
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "hp": 10,
+        "pp": 3
+      }
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "remember_items": [
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermereIn04"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 3,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadEldermereIn04",
+      "map": "fab_eldermere_in04"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.25
+    },
+    {
+      "shot": "counter"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "service-open"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8,
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "next-1"
+    },
+    {
+      "press": "A",
+      "wait": 1.4
+    },
+    {
+      "shot": "next-2"
+    },
+    {
+      "press": "A",
+      "wait": 16
+    },
+    {
+      "shot": "rested"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "reject_menu": true,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "hp": "max",
+        "pp": "max",
+        "coins": 190,
+        "dialogue": "closed",
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        216
+      ],
+      "tol": 3,
+      "budget": 140,
+      "map": "fab_eldermere_in04"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "entrance": 5,
+        "coins": 190
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

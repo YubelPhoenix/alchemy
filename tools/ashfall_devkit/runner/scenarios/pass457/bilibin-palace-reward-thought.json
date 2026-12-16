@@ -1,0 +1,63 @@
+{
+  "name": "bilibin-palace-reward-thought",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_McCoyPalace",
+    "entrance": 1,
+    "xz": [
+      342,
+      652
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x84e"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_McCoyPalace",
+        "dialogue": "open",
+        "flags": {
+          "0x84e": 0
+        }
+      }
+    },
+    {
+      "shot": "thought-page-1"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_McCoyPalace",
+        "dialogue": "closed",
+        "flags": {
+          "0x84e": 0
+        }
+      }
+    }
+  ]
+}

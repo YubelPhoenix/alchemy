@@ -1,0 +1,169 @@
+{
+  "name": "Round256 commander encounter from east",
+  "note": "Seeded prior story flags; all interaction uses native controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      244,
+      392
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa1a",
+      "0xa22"
+    ],
+    "clear": [
+      "0x96f",
+      "0xbaf",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "requires_symbols": [
+    "MsgAjaCommanderCommanderDemand",
+    "MsgAjaCommanderQuartermasterAfter"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ],
+          "12": [
+            224,
+            392
+          ]
+        },
+        "flags": {
+          "0xbaf": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12,
+        "flags": {
+          "0xbaf": 0
+        }
+      }
+    },
+    {
+      "shot": "commander-demand"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbaf": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbaf": 1,
+          "0xa1a": 1
+        },
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ],
+          "12": [
+            -64,
+            -64
+          ]
+        },
+        "x": {
+          "min": 236,
+          "max": 248
+        },
+        "z": {
+          "min": 388,
+          "max": 396
+        }
+      }
+    },
+    {
+      "shot": "consequence"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbaf",
+          "0xa1a",
+          "0xa22",
+          "0x950"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BabiPalaceEntrance",
+        "flags": {
+          "0xbaf": 1,
+          "0xa1a": 1,
+          "0xa22": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "12": false
+        },
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ]
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

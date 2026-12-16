@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "name": "Kalay existing Heart confidence yes/no exchange",
+  "scene": "kalay.c",
+  "function": "Kalay_HeartReturnConfidence",
+  "event_plans": [
+    "tools/ashfall_devkit/scene/plans/round189-heart-confidence.json"
+  ],
+  "silent_returns": 0,
+  "silent_reason": "The helper always speaks; caller availability and actual flag persistence are outside this dialogue contract."
+}

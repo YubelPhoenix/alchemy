@@ -1,0 +1,89 @@
+{
+  "name": "suhalla-storm-yes-east-approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 0,
+    "xz": [
+      128,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x9a7"
+    ],
+    "clear": [
+      "0xb2f",
+      "0xa45"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first-page"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "response-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "shot": "response-2"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Suhalla",
+        "dialogue": "closed",
+        "flags": {
+          "0xb2f": 0,
+          "0xa45": 0
+        }
+      }
+    }
+  ]
+}

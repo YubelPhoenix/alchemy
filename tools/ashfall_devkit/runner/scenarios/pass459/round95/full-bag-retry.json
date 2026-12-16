@@ -1,0 +1,334 @@
+{
+  "name": "round95-survey-full-bag-freed-slot",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernSanctuary",
+    "entrance": 3,
+    "xz": [
+      248,
+      128
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa52"
+    ],
+    "clear": [
+      "0xa51",
+      "0xa53"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xbd"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.6
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.5,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "chest-full-dialogue"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "chest-unclaimed"
+    },
+    {
+      "walk_to": [
+        248,
+        152
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "walk_to": [
+        248,
+        128
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "retry-reward"
+    },
+    {
+      "walk_to": [
+        248,
+        152
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        248,
+        128
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "shot": "repeat-facing-chest"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x106": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "opened-chest-no-reward-menu"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa52",
+          "0xa53"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-persisted"
+    }
+  ],
+  "note": "Diagnostic post-guardian start with filled party inventories, full chest refusal, actual discard and native retry, duplicate guard and Save/Continue. Not fresh battle outcome."
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Pass457 Aqueduct pre-Hydros route inaccessible",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 52,
+    "xz": [
+      6920,
+      1696
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0xa22"
+    ],
+    "clear": [
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7",
+      "0xaf8",
+      "0xb3a",
+      "0x909"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x909": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        6944,
+        1732
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "shot": "locked-side-spur"
+    },
+    {
+      "walk_to": [
+        6992,
+        1732
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          6992,
+          1732,
+          8
+        ],
+        "flags": {
+          "0x909": 0
+        }
+      }
+    },
+    {
+      "shot": "no-entrance"
+    }
+  ]
+}

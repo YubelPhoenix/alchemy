@@ -1,0 +1,79 @@
+{
+  "name": "lalivero-testimony-both-witnesses",
+  "note": "Diagnostic entry. Prior earned/uneared states are seeded; no natural provenance. Visual confirmation of exact dialogue required.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 20,
+    "xz": [
+      248,
+      416
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x873",
+      "0xa60",
+      "0xa61",
+      "0xa1e"
+    ],
+    "clear": [
+      "0x9a7",
+      "0x9b8",
+      "0xaa3",
+      "0xa7d",
+      "0xa33"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 110,
+      "wait": 1.4,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0x9b8": 1,
+          "0x9a7": 0,
+          "0xa7d": 0,
+          "0xa33": 0,
+          "0xa60": 1,
+          "0xa61": 1,
+          "0xa1e": 1
+        }
+      }
+    },
+    {
+      "shot": "search-complete"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "control-return"
+    }
+  ]
+}

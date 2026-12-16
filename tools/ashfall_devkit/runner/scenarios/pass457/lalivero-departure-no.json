@@ -1,0 +1,65 @@
+{
+  "name": "lalivero-post-venus-departure-no",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      336,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba"
+    ],
+    "clear": [
+      "0x8b6",
+      "0x8ea",
+      "0x8e9"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "before"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "scene": "SceneId_Lalivero"
+      }
+    },
+    {
+      "shot": "departure-question"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "no-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1
+    },
+    {
+      "shot": "response"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"scenario": "R489 loading-hint south approach", "ok": false, "error": "walk_to did not reach (280,344) within 4: (328.7,346.5)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

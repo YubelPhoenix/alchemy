@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "error": "AssertionError()",
+  "pre_phase": null,
+  "during_phase": null,
+  "opening_phases": null,
+  "resume_phases": null,
+  "reading_clock_ticks": null,
+  "held_engine_frames": null,
+  "held_clock_ticks": null,
+  "control_returned": null
+}

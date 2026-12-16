@@ -1,0 +1,105 @@
+{
+  "name": "ParishPantry natural interior approach and talk (diagnostic exterior start)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 6,
+    "xz": [
+      456,
+      408
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae9"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          456,
+          408,
+          2
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ParishPantry"
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "walk_to": [
+        72,
+        136
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "walk_to": [
+        136,
+        136
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "after-talk"
+    }
+  ]
+}

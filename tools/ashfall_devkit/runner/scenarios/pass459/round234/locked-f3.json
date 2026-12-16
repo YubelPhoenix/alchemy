@@ -1,0 +1,103 @@
+{
+  "name": "locked-f3",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF3",
+    "entrance": 1,
+    "xz": [
+      120,
+      352
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3",
+        "flags": {
+          "0xba0": 0,
+          "0xba1": 0,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        351
+      ],
+      "map": "fab_dunrath_citadel_f3",
+      "avoid": [
+        [
+          7,
+          20
+        ]
+      ],
+      "tol": 4,
+      "budget": 150
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "refusal"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadDunrathCitadelF3",
+        "flags": {
+          "0xba0": 0,
+          "0xba1": 0,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "shot": "no-progress"
+    }
+  ]
+}

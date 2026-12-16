@@ -1,0 +1,1 @@
+{"scenario": "Altin filed docket permits ticket handover", "ok": false, "error": "expect: item 0xeb quantity 0 != 1"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

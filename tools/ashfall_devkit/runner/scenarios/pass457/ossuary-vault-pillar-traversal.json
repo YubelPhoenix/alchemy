@@ -1,0 +1,237 @@
+{
+  "name": "ossuary-vault-pillar-traversal",
+  "note": "Diagnostic walk through side courts, central aisle and return to register, then native save and Continue. No natural unlock claimed.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 1,
+    "xz": [
+      104,
+      169
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xad6",
+      "0xad7",
+      "0xad8",
+      "0xad9",
+      "0xb06",
+      "0xb07"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault"
+      }
+    },
+    {
+      "shot": "west-court-start"
+    },
+    {
+      "walk_to": [
+        136,
+        104
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-1"
+    },
+    {
+      "walk_to": [
+        280,
+        120
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-2"
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-3"
+    },
+    {
+      "walk_to": [
+        104,
+        248
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-4"
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-5"
+    },
+    {
+      "walk_to": [
+        280,
+        120
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-6"
+    },
+    {
+      "walk_to": [
+        104,
+        169
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "shot": "court-7"
+    },
+    {
+      "native_save": {
+        "flags": []
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault"
+      }
+    },
+    {
+      "shot": "after-continue"
+    }
+  ]
+}

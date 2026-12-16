@@ -1,0 +1,81 @@
+{
+  "name": "R49 wrong-direction reflector cast resets stone",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReflection",
+    "entrance": 1,
+    "xz": [
+      288,
+      328
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xcfc"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "flags": {
+          "0xcfc": 0
+        },
+        "actor_xz": {
+          "8": [
+            248,
+            328
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.24,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "facing": 32768
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "wrong-cast"
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "flags": {
+          "0xcfc": 0
+        },
+        "actor_xz": {
+          "8": [
+            248,
+            328
+          ]
+        }
+      }
+    },
+    {
+      "shot": "wrong-reset"
+    }
+  ]
+}

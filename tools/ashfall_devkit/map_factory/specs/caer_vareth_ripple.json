@@ -1,0 +1,55 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-fountain-ripple",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "fountain-ripple",
+      "kind": "ripple",
+      "at": [
+        416,
+        104
+      ],
+      "radius": 24,
+      "layer": "ground",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        32,
+        160,
+        248
+      ],
+      "transition_frames": 30,
+      "intensity": 96,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Independent native ripple at existing fountain, no shared water or blend changes."
+}

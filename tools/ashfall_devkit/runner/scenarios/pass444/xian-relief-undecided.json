@@ -1,0 +1,90 @@
+{
+  "name": "xian-relief-undecided",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 1,
+    "xz": [
+      136,
+      112
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa3f"
+    ],
+    "clear": [
+      "0xa84",
+      "0xa85",
+      "0x895"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_LacquerRoomsB"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_LacquerRoomsB",
+        "flags": {
+          "0xa3f": 1,
+          "0xa84": 0,
+          "0xa85": 0,
+          "0x895": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        104
+      ],
+      "tol": 5,
+      "budget": 18
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "wait": 2.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "talk-page-1"
+    },
+    {
+      "press": "A",
+      "wait": 3.2
+    },
+    {
+      "shot": "talk-page-2"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa3f": 1,
+          "0xa84": 0,
+          "0xa85": 0,
+          "0x895": 0
+        }
+      }
+    }
+  ]
+}

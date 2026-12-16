@@ -1,0 +1,30 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/venus_lighthouse/entry.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/objects.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/resource_64e_overlay.o"(.text.x0200814e)
+        "*/games/tla/src/scene/venus_lighthouse/s0150.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/distance.o"(.text)
+        "*/games/tla/src/field/common/object/find_in_cell.o"(.text)
+        "*/resource_64e_overlay.o"(.text.x0200838c)
+        "*/games/tla/src/field/common/map/cell_fill_byte.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/cellfill.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/flicker.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/s05a8.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/scene_tables.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/floor.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/push.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/statue.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/scene_events.o"(.text)
+        "*/resource_64e_overlay.o"(.text.x02008a54)
+        "*/games/tla/src/scene/venus_lighthouse/prepare.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/leave.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/import.o"(.text)
+        "*/games/tla/src/scene/venus_lighthouse/data.o"(.data)
+    }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

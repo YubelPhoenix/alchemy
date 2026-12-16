@@ -1,0 +1,71 @@
+{
+  "prior_records": 1129,
+  "summary": {
+    "total": 1134,
+    "included_report_bytes": 880,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 828,
+      "failed": 279,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011–1020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113–1115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116–1118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119–1121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122–1129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130–1134: five native diagnostic reports; initial host compile failures retained separately."
+  },
+  "new_records": [
+    {
+      "index": 1130,
+      "sha256": "e5cc170cd8cb8b54cd21356eb5ac9f76163b1600ec4050ff25542732aab56084",
+      "scenario": "Pass459 register redirects without granting reward (diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "d9efa2a347ce79f1ba59d7da64e7a9366de01c35e3eef39d379676028dbe1efc",
+      "elf_sha256": "c57804af60ace38b358a8ff9ef4a19c162a985247a722f662c74e7f4fc9623af",
+      "path": "pass459-evidence/ossuary-register-redirect/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1131,
+      "sha256": "57dc08f9160b6193806d4818273da96ff98362976b1bef3d32e580dc6c39f16f",
+      "scenario": "Pass459 crypt eligible (diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "d9efa2a347ce79f1ba59d7da64e7a9366de01c35e3eef39d379676028dbe1efc",
+      "elf_sha256": "c57804af60ace38b358a8ff9ef4a19c162a985247a722f662c74e7f4fc9623af",
+      "path": "pass459-evidence/ossuary-crypt-eligible/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1132,
+      "sha256": "b90bd7f5f9c6c1acef3138cdde85e1093545994d0001c83f944c5d48feecd75a",
+      "scenario": "Pass459 crypt unearned (diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "d9efa2a347ce79f1ba59d7da64e7a9366de01c35e3eef39d379676028dbe1efc",
+      "elf_sha256": "c57804af60ace38b358a8ff9ef4a19c162a985247a722f662c74e7f4fc9623af",
+      "path": "pass459-evidence/ossuary-crypt-unearned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1133,
+      "sha256": "5b2c00b413051541d95e8ac48a3785f3750ee2681a74915b7826ce02b6758f08",
+      "scenario": "Pass459 crypt full (diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "d9efa2a347ce79f1ba59d7da64e7a9366de01c35e3eef39d379676028dbe1efc",
+      "elf_sha256": "c57804af60ace38b358a8ff9ef4a19c162a985247a722f662c74e7f4fc9623af",
+      "path": "pass459-evidence/ossuary-crypt-full/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1134,
+      "sha256": "71b3f38716482f64429826fc26725c6d81fabe048771b331bd02635ceafd6ec8",
+      "scenario": "Pass459 crypt claimed (diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "d9efa2a347ce79f1ba59d7da64e7a9366de01c35e3eef39d379676028dbe1efc",
+      "elf_sha256": "c57804af60ace38b358a8ff9ef4a19c162a985247a722f662c74e7f4fc9623af",
+      "path": "pass459-evidence/ossuary-crypt-claimed/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

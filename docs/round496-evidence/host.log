@@ -1,0 +1,135 @@
+....F.........................................                           [100%]
+=================================== FAILURES ===================================
+____________________ HeartCombat.test_native_in_order_cycle ____________________
+
+self = <test_pass392_heart_combat.HeartCombat testMethod=test_native_in_order_cycle>
+
+        def test_native_in_order_cycle(self):
+            s=(ROOT/'games/tbs/src/game/enemies.c').read_text()
+            row=s[s.index('// Row 169:'):s.index('// Row 170:')]
+            self.assertIn('.turns = 2,',row)
+            self.assertIn('.actionStrategy = ACTION_STRATEGY_IN_ORDER,',row)
+            self.assertIn('.targetStrategy = TARGET_STRATEGY_RANDOM,',row)
+            abilities=re.search(r'\.abilities\s*=\s*\{([^}]+)\}',row)[1]
+            slots=[x.strip() for x in abilities.split(',')]
+            self.assertEqual(slots,['ABILITY_HEARTRENDER','429','ABILITY_ATTACK','166','176','429','ABILITY_ATTACK','429'])
+            src=(ROOT/'games/tbs/src/battle/battle/enemy_ai.c').read_text()
+            a=src.index('    selection = selectionMemory->selection;');b=src.index('    break;',a)
+>           run_c('''#include <assert.h>
+    struct State{unsigned selection:3;unsigned initialized:1;};
+    static struct State memory,*selectionMemory=&memory;
+    static unsigned choose(int retry){unsigned selection;
+    '''+src[a:b]+'''
+    return selection;}
+    int main(void){for(int k=0;k<32;k++){assert(choose(0)==(unsigned)(k%8));assert(choose(1)==(unsigned)(k%8));}return 0;}
+    ''')
+
+tools/qa/test_pass392_heart_combat.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/recovery/ashfall/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/m...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/recovery/ashfall/games/tbs/src/scene', '/tmp/tmpo0kkwovv/test.c', '-o', '/tmp/tmpo0kkwovv/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpo0kkwovv/test.c: In function ‘choose’:
+/tmp/tmpo0kkwovv/test.c:12:11: error: ‘failedChoices’ undeclared (first use in this function)
+   12 |       if (failedChoices != 0 &&
+      |           ^~~~~~~~~~~~~
+/tmp/tmpo0kkwovv/test.c:12:11: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpo0kkwovv/test.c:13:11: error: ‘unit’ undeclared (first use in this function)
+   13 |           unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LENS_SENTINEL)
+      |           ^~~~
+/tmp/tmpo0kkwovv/test.c:13:23: error: ‘ENEMY_ID_FIRST’ undeclared (first use in this function)
+   13 |           unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LENS_SENTINEL)
+      |                       ^~~~~~~~~~~~~~
+/tmp/tmpo0kkwovv/test.c:13:40: error: ‘ENEMY_ROW_LENS_SENTINEL’ undeclared (first use in this function)
+   13 |           unit->id == ENEMY_ID_FIRST + ENEMY_ROW_LENS_SENTINEL)
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpo0kkwovv/test.c:16:45: error: ‘ENEMY_ROW_RITE_WARDEN’ undeclared (first use in this function)
+   16 |                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_RITE_WARDEN)
+      |                                             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpo0kkwovv/test.c:19:45: error: ‘ENEMY_ROW_SURVEY_GOLEM’ undeclared (first use in this function)
+   19 |                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM)
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpo0kkwovv/test.c:22:45: error: ‘ENEMY_ROW_HEART_CAMPAIGN’ undeclared (first use in this function)
+   22 |                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN)
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass392_heart_combat.py::HeartCombat::test_native_in_order_cycle - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/mnt/data/recovery/ashfall/games/tbs/src/scene', '/tmp/tmpo0kkwovv/test.c', '-o', '/tmp/tmpo0kkwovv/test']' returned non-zero exit status 1.
+1 failed, 45 passed in 5.22s

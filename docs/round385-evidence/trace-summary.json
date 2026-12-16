@@ -1,0 +1,564 @@
+{
+  "status": "review_required",
+  "scope_count": 32,
+  "scope_status": {
+    "ordered_candidates": 31,
+    "unsupported": 1
+  },
+  "structural_paths": 231,
+  "segment_count": 22,
+  "segment_paths": 46,
+  "fingerprints": 430,
+  "scopes": [
+    {
+      "scene": "lalivero.c",
+      "function": "Lalivero_SarahAshFollowup",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "fuchin_temple.c",
+      "function": "FuchinTemple_EarlyPairScene",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 97,
+      "segments": []
+    },
+    {
+      "scene": "altin.c",
+      "function": "Altin_MeetEarlyPair",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 9,
+      "segments": []
+    },
+    {
+      "scene": "kalay_tolbi_docks.c",
+      "function": "KalayTolbiDocks_AjaAshExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 11,
+      "segments": []
+    },
+    {
+      "scene": "babi_palace.c",
+      "function": "BabiPalace_AjaCommanderExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 5,
+      "segments": []
+    },
+    {
+      "scene": "tolbi.c",
+      "function": "Tolbi_SarahAjaExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "northroad.c",
+      "function": "Northroad_MoonlightFirstArrival",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "northroad.c",
+      "function": "Northroad_TalkBurgundyAtVeylan",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 4,
+      "segments": []
+    },
+    {
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraSarahExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraKegareExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraAjaExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraAshExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "suhalla_desert.c",
+      "function": "SuhallaDesert_JezeraHeartExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "xian.c",
+      "function": "Xian_JezeraReliefDispute",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "mogall_forest.c",
+      "function": "MogallForest_AshEscortExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "altin.c",
+      "function": "Altin_SarahRoadExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 4,
+      "segments": []
+    },
+    {
+      "scene": "imil.c",
+      "function": "Imil_PairLightInquiry",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "imil.c",
+      "function": "Imil_KegareGlimpse",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 17,
+      "segments": []
+    },
+    {
+      "scene": "suhalla.c",
+      "function": "Suhalla_KegareRoadExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "xian.c",
+      "function": "Xian_JezeraEmpyrorExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "suhalla.c",
+      "function": "Suhalla_AjaHeartExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 10,
+      "segments": []
+    },
+    {
+      "scene": "altin.c",
+      "function": "Altin_AshHeartExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 7,
+      "segments": []
+    },
+    {
+      "scene": "xian.c",
+      "function": "Xian_AshKegareExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "altin.c",
+      "function": "Altin_AshEmpyrorExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "suhalla.c",
+      "function": "Suhalla_HeartKegareExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "xian.c",
+      "function": "Xian_KegareEmpyrorExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 3,
+      "segments": []
+    },
+    {
+      "scene": "altin.c",
+      "function": "Altin_SarahKegareExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 5,
+      "segments": []
+    },
+    {
+      "scene": "tolbi.c",
+      "function": "Tolbi_SarahEmpyrorExchange",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 5,
+      "segments": []
+    },
+    {
+      "scene": "kalay.c",
+      "function": "Kalay_TalkToTunnelHeart",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 9,
+      "segments": []
+    },
+    {
+      "scene": "kalay.c",
+      "function": "Kalay_HeartReturnConfidence",
+      "focus_line": null,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 2,
+      "segments": []
+    },
+    {
+      "scene": "suhalla_desert.c",
+      "function": "SuhallaDesert_TalkToHeart",
+      "focus_line": null,
+      "status": "unsupported",
+      "gaps": [
+        "path budget exceeded (128)"
+      ],
+      "paths": 0,
+      "segments": [
+        {
+          "status": "ordered_candidates",
+          "paths": 1,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 1,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 3,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 4,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 3,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 4,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 1,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 2,
+          "gaps": []
+        },
+        {
+          "status": "ordered_candidates",
+          "paths": 1,
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "scene": "suhalla_desert.c",
+      "function": "SuhallaDesert_TalkToHeart",
+      "focus_line": 1341,
+      "status": "ordered_candidates",
+      "gaps": [],
+      "paths": 4,
+      "segments": []
+    }
+  ],
+  "eventforge": [
+    {
+      "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json",
+      "status": "static_pass",
+      "matches": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_SarahEmpyrorExchange",
+          "focus_line": null,
+          "plan": "tools/ashfall_devkit/scene/plans/round371-sarah-empyror-east.json",
+          "variants": [
+            {
+              "branch": [],
+              "expected": [
+                [
+                  "MsgSarahEmpyrorName",
+                  "ACTOR_TOLBI_EMPYROR"
+                ],
+                [
+                  "MsgSarahEmpyrorQuestion",
+                  "ACTOR_TOLBI_SARAH"
+                ],
+                [
+                  "MsgSarahEmpyrorLimit",
+                  "ACTOR_TOLBI_EMPYROR"
+                ],
+                [
+                  "MsgSarahEmpyrorIsaac",
+                  "ACTOR_PARTY_LEADER"
+                ],
+                [
+                  "MsgSarahEmpyrorPurpose",
+                  "ACTOR_TOLBI_EMPYROR"
+                ],
+                [
+                  "MsgSarahEmpyrorSarah",
+                  "ACTOR_TOLBI_SARAH"
+                ],
+                [
+                  "MsgSarahEmpyrorIsaacEnd",
+                  "ACTOR_PARTY_LEADER"
+                ],
+                [
+                  "MsgSarahEmpyrorSarahEnd",
+                  "ACTOR_TOLBI_SARAH"
+                ]
+              ],
+              "matches": [
+                {
+                  "path": 1,
+                  "offset": 0,
+                  "full_dialogue": true,
+                  "unresolved": false
+                },
+                {
+                  "path": 2,
+                  "offset": 0,
+                  "full_dialogue": true,
+                  "unresolved": false
+                },
+                {
+                  "path": 3,
+                  "offset": 0,
+                  "full_dialogue": true,
+                  "unresolved": false
+                },
+                {
+                  "path": 4,
+                  "offset": 0,
+                  "full_dialogue": true,
+                  "unresolved": false
+                }
+              ],
+              "status": "ordered_match"
+            }
+          ],
+          "scope": "dialogue order only; staging and native reachability unverified"
+        }
+      ]
+    },
+    {
+      "plan": "tools/ashfall_devkit/scene/plans/round374-heart-kept.json",
+      "status": "static_pass",
+      "matches": [
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "focus_line": 1341,
+          "plan": "tools/ashfall_devkit/scene/plans/round374-heart-kept.json",
+          "variants": [
+            {
+              "branch": [],
+              "expected": [
+                [
+                  "MsgHeartConfidenceKeptRecall",
+                  "ACTOR_DESERT_HEART"
+                ]
+              ],
+              "matches": [
+                {
+                  "path": 0,
+                  "offset": 1,
+                  "full_dialogue": false,
+                  "unresolved": false
+                }
+              ],
+              "status": "ordered_match"
+            }
+          ],
+          "scope": "dialogue order only; staging and native reachability unverified"
+        }
+      ]
+    },
+    {
+      "plan": "tools/ashfall_devkit/scene/plans/round374-heart-declined.json",
+      "status": "static_pass",
+      "matches": [
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "focus_line": 1341,
+          "plan": "tools/ashfall_devkit/scene/plans/round374-heart-declined.json",
+          "variants": [
+            {
+              "branch": [],
+              "expected": [
+                [
+                  "MsgHeartConfidenceDeclinedRecall",
+                  "ACTOR_DESERT_HEART"
+                ]
+              ],
+              "matches": [
+                {
+                  "path": 1,
+                  "offset": 1,
+                  "full_dialogue": false,
+                  "unresolved": false
+                }
+              ],
+              "status": "ordered_match"
+            }
+          ],
+          "scope": "dialogue order only; staging and native reachability unverified"
+        }
+      ]
+    }
+  ],
+  "native_status": "unverified",
+  "literary_acceptance": "not_evaluated"
+}

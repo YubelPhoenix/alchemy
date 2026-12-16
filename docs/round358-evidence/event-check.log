@@ -1,0 +1,15 @@
+   0.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallOpening
+   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8
+   2.5s  ACTOR_PARTY_LEADER says MsgAshMogallIsaac
+   5.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8
+   5.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallQuestion
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgAshMogallAnswer
+  10.0s  face ACTOR_THIRD_AREA_ASH_JENNA toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  ACTOR_THIRD_AREA_ASH_JENNA says MsgAshMogallThreat
+  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_THIRD_AREA_ASH_JENNA frames=8
+  12.5s  ACTOR_PARTY_LEADER says MsgAshMogallRefusal
+  15.0s  face ACTOR_THIRD_AREA_ASH_JENNA dir=EAST frames=12
+  15.0s  camera back to the leader
+about 15.0 s; ok

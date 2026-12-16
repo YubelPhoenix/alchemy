@@ -1,0 +1,21 @@
+{
+  "status": "blocked",
+  "errors": [
+    "R348 isolated atmosphere dusk: native diagnostic failed"
+  ],
+  "missing": [
+    "actor_ui",
+    "dawn",
+    "day",
+    "dusk",
+    "menu",
+    "night",
+    "ordinary_battle",
+    "save_reload",
+    "scene_transfer",
+    "script_tint",
+    "special_battle"
+  ],
+  "observed": [],
+  "visual_acceptance": "not_evaluated"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Alderwatch garden solid cliff",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      552,
+      600
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.6,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "outside": [
+          544,
+          608,
+          560,
+          640
+        ]
+      }
+    },
+    {
+      "shot": "cliff-blocked"
+    }
+  ]
+}

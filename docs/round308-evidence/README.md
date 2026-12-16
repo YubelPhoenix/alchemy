@@ -1,0 +1,24 @@
+# Round 308 — integrated dungeon furnishing and exact-palette snapshot replay
+
+Tool-only work, base 0229311465ef27835dbcbff2ecfad6124e818ecd. Gameplay tree remains 6035e1b89aa7836903e2976dcd7ac11c5a0f9f29. No main merge, gameplay installation, native runs, flag allocation, author acceptance or Claude-reserved content changes.
+
+## Exact-palette disk replay
+The R307 composite snapshot check failed because disk-backed builders fix existing palette rows while exact donor planning requires a fresh collector. Preserve that existing refusal for incremental/fixed-row generation. New `check` path recognizes exact-palette recipes, refuses locked regions, builds a fresh canonical snapshot in private temporary storage, compares every generated resource byte for byte, and only then encodes the original disk files. Missing or changed generated resources, including stale blend/animation files, fail. No disk writes, no automatic repair, no permission to overwrite hand edits or repack locked resources. This is intentionally a conservative check of freshly generated unlocked maps, not a general incremental migration. R307 disk replay: all 9 source files match; all 8 encoded resources accepted, 12,894 bytes; reachability passes. R307 settlement visual/collision findings remain unresolved.
+
+## Dungeon benchmark
+Dunforge authored chamber plans now support optional `furnishing` contracts, implemented with the real Assetforge reviewed ground-preserving upper-art placement operation. The planner reserves irregular chamber exteriors, corridor mouths, entrance/actor/interest-point halos; refuses ambiguous source edges or disagreements with native collision. Independent architecture review accepts only actual generated, owned solid prop footprints confined to chamber interiors, compares the emitted furnishing operations to the declared contract and retains all required room/corridor/shortcut/actor tests. Fixture uses one reviewed isolated native crate donor at Gaolward (12,20), reused four times per floor; this is a deliberately limited diagnostic, not rich environmental storytelling.
+
+- Two 42x40 floors: all eight chambers, eight two-way links and seven interest-point reservations retained. Four intended blocked cells per floor: reachable counts 458 and 463 (previously 462 and 467). Both modeled shortcuts remain 64 -> 22 cells, saving 42. All required targets accessible with NPC anchors occupied and with optional shortcuts cut. No extra missing floor or unexpected reachable cells.
+- Visualforge: 776 changed pixels on each floor, zero outside reviewed artwork cells; no ground layer pixel or shape changes. Both fresh disk checks pass with zero manual edits or prefab damage; 1,866 and 1,899 encoded bytes. Forge QA retains review-required/unverified architecture and furnishing. Ashcol: four static candidates per floor, 32 proposed directional approaches per floor; none run natively.
+- Actual render is bare and crates look faint in initial-blend view. Source and generated raw/blended comparisons confirm inherited Gaol blend policy also fades original donor; do not treat raw donor display as native rendering proof, remove blend indiscriminately, or approve artwork. Actual native blend timing and richer chamber dressing remain open.
+- Final regression: 98 passed, 6 dependency deprecation warnings. Full CI outstanding.
+
+## Reproduction (repo root)
+```
+python tools/ashfall_devkit/map_factory/dunforge.py dungeon docs/round308-evidence/Dungeon-Input.json --out /tmp/r308/dungeon
+python docs/round308-evidence/verify.py /tmp/r308-images /tmp/r308
+python tools/ashfall_devkit/map_factory/mapfab.py check docs/round307-evidence/Landscape-Spec.json --out /tmp/r307-disk
+python -m pytest -q tools/ashfall_devkit/map_factory/test_integrated_dungeon.py tools/ashfall_devkit/map_factory/test_dungeon_architecture.py tools/ashfall_devkit/map_factory/test_palette_budget.py tools/ashfall_devkit/map_factory/test_outdoor_furnish.py tools/ashfall_devkit/map_factory/test_assetforge.py tools/ashfall_devkit/map_factory/test_forge_review.py tools/ashfall_devkit/map_factory/test_dungeon_contract.py tools/ashfall_devkit/test_visualforge.py tools/ashfall_devkit/test_environmentforge.py
+python tools/qa/tracker_report.py --check
+```
+Dunforge, Assetforge, Map Factory, Forge QA, Visualforge and Ashcol are exercised directly; Environmentforge regression suite also passed. Quest/scene output is generated but not installed, not tested as a runtime interaction. Worldforge, Battleforge, Saveforge, Campaignforge, GS Map Editor, Narrativeforge, Progressionforge and Forge Director live end-to-end adapters are not exercised in this diagnostic round. Do not count this as all-tool certification. Next R309 dungeon diversity and gameplay contracts, preserving freeze and conditional R315 transition target.

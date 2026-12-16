@@ -1,0 +1,21 @@
+{
+  "name": "R552 fixed viewport 0-0",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      88,
+      120
+    ]
+  },
+  "steps": [
+    {
+      "shot": "viewport"
+    }
+  ]
+}

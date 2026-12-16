@@ -1,0 +1,3 @@
+7adce35d87d689fd44ead411b1726cb5f3a227ba0ce99c79532e0ea701626f3e  out/tbs-en/tbs-en.gba
+15861bb236c5aa7253c32e2bfb796c5f0ec97fc466c3cf9fe50c51777cc63048  out/tbs-en/tbs-en.elf
+4f5b5ea8d5ecefcc1f95dd39080041d90bd8473f292fed4c3750451d37546e56  tools/ashfall_devkit/runner/headless/out/mgba_host

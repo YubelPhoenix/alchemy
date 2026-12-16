@@ -1,0 +1,507 @@
+{
+ "id": "dunrath_records_candidate_f2",
+ "label": "DunrathRecordsCandidateF2",
+ "library": "gaol",
+ "size": [
+  52,
+  44
+ ],
+ "seed": 455,
+ "note": "Isolated topology candidate for the provisional Varethian fortress prison/archive investigation. Existing native Gaol art used as placeholders. No battle, reward, scene, entry link or flags integrated; generic generated quest plan is deliberately not authoritative. No new regional lore or names approved.",
+ "sections": [
+  {
+   "name": "floor",
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "void"
+    },
+    {
+     "op": "slice",
+     "autotile": "hall",
+     "rects": [
+      [
+       13,
+       31,
+       11,
+       7
+      ],
+      [
+       32,
+       17,
+       11,
+       6
+      ],
+      [
+       17,
+       16,
+       6,
+       6
+      ],
+      [
+       3,
+       11,
+       8,
+       6
+      ],
+      [
+       41,
+       5,
+       6,
+       7
+      ],
+      [
+       25,
+       5,
+       9,
+       6
+      ],
+      [
+       18,
+       34,
+       4,
+       2
+      ],
+      [
+       20,
+       19,
+       2,
+       17
+      ],
+      [
+       20,
+       19,
+       19,
+       2
+      ],
+      [
+       37,
+       19,
+       2,
+       3
+      ],
+      [
+       7,
+       19,
+       15,
+       2
+      ],
+      [
+       7,
+       14,
+       2,
+       7
+      ],
+      [
+       37,
+       20,
+       9,
+       2
+      ],
+      [
+       44,
+       8,
+       2,
+       14
+      ],
+      [
+       29,
+       8,
+       17,
+       2
+      ],
+      [
+       29,
+       8,
+       2,
+       2
+      ],
+      [
+       29,
+       20,
+       10,
+       2
+      ],
+      [
+       29,
+       8,
+       2,
+       14
+      ],
+      [
+       20,
+       19,
+       11,
+       2
+      ],
+      [
+       29,
+       8,
+       2,
+       13
+      ],
+      [
+       18,
+       38,
+       2,
+       6
+      ]
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      18,
+      43,
+      2,
+      1
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      14,
+      30
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      19,
+      30
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      15,
+      33
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      20,
+      37
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      33,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      38,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crate",
+     "at": [
+      42,
+      18
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      34,
+      22
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      33,
+      21
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      18,
+      15
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves",
+     "at": [
+      17,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves_b",
+     "at": [
+      19,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "desk",
+     "at": [
+      19,
+      18
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      18,
+      20
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      20,
+      19
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      4,
+      10
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      9,
+      10
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      7,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      8,
+      16
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      42,
+      4
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      45,
+      8
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      42,
+      9
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      26,
+      4
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      31,
+      4
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves",
+     "at": [
+      31,
+      5
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves_b",
+     "at": [
+      31,
+      5
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "desk",
+     "at": [
+      28,
+      7
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      28,
+      9
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      32,
+      7
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 18,
+   "y": 41
+  },
+  {
+   "id": 2,
+   "x": 44,
+   "y": 9
+  }
+ ],
+ "npcs": [
+  {
+   "x": 44,
+   "y": 7
+  }
+ ],
+ "generator": {
+  "tool": "dunforge",
+  "dungeon": "dunrath_records_candidate",
+  "floor": 2,
+  "seed": 455,
+  "puzzle": null,
+  "rooms": [
+   {
+    "rect": [
+     13,
+     31,
+     11,
+     7
+    ],
+    "role": "entry"
+   },
+   {
+    "rect": [
+     32,
+     17,
+     11,
+     6
+    ],
+    "role": "storage"
+   },
+   {
+    "rect": [
+     17,
+     16,
+     6,
+     6
+    ],
+    "role": "archive"
+   },
+   {
+    "rect": [
+     3,
+     11,
+     8,
+     6
+    ],
+    "role": "treasure"
+   },
+   {
+    "rect": [
+     41,
+     5,
+     6,
+     7
+    ],
+    "role": "boss"
+   },
+   {
+    "rect": [
+     25,
+     5,
+     9,
+     6
+    ],
+    "role": "archive"
+   }
+  ],
+  "links": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    5
+   ]
+  ]
+ }
+}

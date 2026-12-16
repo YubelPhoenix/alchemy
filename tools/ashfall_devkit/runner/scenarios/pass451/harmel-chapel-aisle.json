@@ -1,0 +1,102 @@
+{
+  "name": "harmel-chapel-aisle",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HarmelChapel",
+    "entrance": 0,
+    "xz": [
+      120,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "walk_to": [
+        136,
+        152
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "altar-approach"
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "right-aisle"
+    },
+    {
+      "walk_to": [
+        56,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "left-aisle"
+    },
+    {
+      "walk_to": [
+        120,
+        248
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel"
+      }
+    }
+  ]
+}

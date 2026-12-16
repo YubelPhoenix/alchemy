@@ -1,0 +1,149 @@
+{
+  "changed": [
+    [
+      30,
+      14
+    ],
+    [
+      30,
+      15
+    ],
+    [
+      31,
+      14
+    ],
+    [
+      31,
+      15
+    ],
+    [
+      32,
+      15
+    ],
+    [
+      33,
+      15
+    ],
+    [
+      34,
+      15
+    ]
+  ],
+  "solid": [
+    [
+      30,
+      14
+    ],
+    [
+      31,
+      14
+    ]
+  ],
+  "donors": [
+    {
+      "destination": [
+        30,
+        14
+      ],
+      "review": {
+        "source": "fab_eldermere",
+        "rect": [
+          28,
+          14,
+          1,
+          1
+        ],
+        "sha256": "803cd7d182020549a31505ff13a3a0b5b87a39c6e9d1ca1d1fe324ce489261ed",
+        "art": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "solid": [
+          [
+            0,
+            0
+          ]
+        ],
+        "overhead": [],
+        "native_blocked": [
+          [
+            0,
+            0
+          ]
+        ],
+        "edge_contacts": [
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            0,
+            -1
+          ]
+        ],
+        "native_collision_differs": false,
+        "status": "review-required"
+      }
+    },
+    {
+      "destination": [
+        31,
+        14
+      ],
+      "review": {
+        "source": "fab_eldermere",
+        "rect": [
+          23,
+          14,
+          1,
+          1
+        ],
+        "sha256": "54b0963987d698d3ca68cbcc5ddcbcbef47ad2a2d403eeaa4e646bd4f543acbe",
+        "art": [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "solid": [
+          [
+            0,
+            0
+          ]
+        ],
+        "overhead": [],
+        "native_blocked": [
+          [
+            0,
+            0
+          ]
+        ],
+        "edge_contacts": [
+          [
+            1,
+            0,
+            -1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "native_collision_differs": false,
+        "status": "review-required"
+      }
+    }
+  ],
+  "new_tiles": 28,
+  "metatiles": 327,
+  "palette_rows_added": 0,
+  "region": "local-only",
+  "townforge_upper_y": 17
+}

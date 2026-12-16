@@ -1,0 +1,111 @@
+{
+  "name": "Round41 lower Goma passage entry",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveStream",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "near": [
+          282,
+          440,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        168,
+        552
+      ],
+      "map": "map_023",
+      "avoid_behaviors": [
+        5,
+        7,
+        8
+      ],
+      "tol": 6,
+      "budget": 75,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        168,
+        536
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_GomaCavePillar",
+      "max_random_battles": 2
+    },
+    {
+      "shot": "lower-passage"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCavePillar",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x865",
+          "0x866",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCavePillar"
+      }
+    },
+    {
+      "shot": "lower-continue"
+    }
+  ]
+}

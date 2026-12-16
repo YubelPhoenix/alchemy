@@ -1,0 +1,93 @@
+{
+  "name": "Pass458 Lamakan legacy and unrevealed direct approach controls",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      280
+    ],
+    "flags": [
+      "0xa98"
+    ],
+    "clear": [
+      "0xa99",
+      "0xa9a",
+      "0xaa7",
+      "0xaa8",
+      "0xaca",
+      "0xacb",
+      "0xacc",
+      "0xacd"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LamakanDesertCave",
+        "dialogue": "closed",
+        "flags": {
+          "0xa99": 0,
+          "0xa9a": 0,
+          "0xaa8": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 2,
+      "budget": 80,
+      "expect_scene": "SceneId_LamakanDesertCave"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa99": 1,
+          "0xa9a": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 1
+    },
+    {
+      "shot": "legacy-record-dialogue"
+    },
+    {
+      "free": true,
+      "max": 35,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa99": 1,
+          "0xa9a": 1,
+          "0xaa7": 0,
+          "0xaa8": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-recorded"
+    }
+  ]
+}

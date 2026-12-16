@@ -1,0 +1,14 @@
+{
+  "name": "KalayTolbiDocks_AjaWitnessExcerpt",
+  "doc": "Existing earned-only Xian echo excerpt, inside the original FLAG_WEYARD_AJA_XIAN_BARGAIN gate. Caller retains original camera, flag, and all later events. Evidence only, not a new event.",
+  "map": "Field_Map106",
+  "scene": "SceneId_TolbiDocks",
+  "actors": ["ACTOR_PARTY_LEADER", "ACTOR_DOCKS_AJA", "ACTOR_DOCKS_MERCHANT"],
+  "beats": [
+    {"say":"ACTOR_PARTY_LEADER", "msg":"MsgAjaTolbiXianEchoIsaac"},
+    {"say":"ACTOR_DOCKS_AJA", "msg":"MsgAjaTolbiXianEchoAja"},
+    {"face":"ACTOR_DOCKS_AJA", "toward":"ACTOR_DOCKS_MERCHANT", "frames":0},
+    {"say":"ACTOR_DOCKS_MERCHANT", "msg":"MsgWeyardAjaTolbiMerchant02"},
+    {"say":"ACTOR_DOCKS_AJA", "msg":"MsgWeyardAjaTolbiAja03"}
+  ]
+}

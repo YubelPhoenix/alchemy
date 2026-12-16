@@ -1,0 +1,29 @@
+{
+  "name": "R485 Caer Vareth southwest",
+  "map": "Field_FabCaerVareth",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      24,
+      584
+    ]
+  },
+  "probes": [
+    {
+      "name": "southwest",
+      "from": [
+        1,
+        36
+      ],
+      "dir": "SW",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

@@ -1,0 +1,4 @@
+# Post-Mercury Imil recovery only; genuine original dialogue replacements.
+05691	MsgImilImilWillBeFineDiseaseIs	The Water of Hermes will\nhelp us get well.\nWe can look after Imil.{end_wait}
+05704	MsgImilNowMiaCanLeaveTheVillage	With the fountain flowing,\n{actor_name:4} can leave us.\nShe has done enough.{end_wait}
+05718	MsgImilThankGoodnessTheTownIsBack	Thank goodness the sick\nare recovering. Imil feels\nalive again.{end_wait}

@@ -1,0 +1,94 @@
+{
+  "name": "R552 byte-exact old save west",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_NorthroadEldermere",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "height": [
+          30,
+          34
+        ],
+        "near": [
+          184,
+          280,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "recovered"
+    },
+    {
+      "walk_to": [
+        184,
+        296
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadEldermere"
+    },
+    {
+      "shot": "safe"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x96f",
+          "0x89f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "height": [
+          30,
+          34
+        ],
+        "near": [
+          184,
+          296,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ]
+}

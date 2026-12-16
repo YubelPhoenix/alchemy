@@ -1,0 +1,81 @@
+{
+  "status": "detached-map-registration-pass",
+  "maps": [
+    {
+      "id": "df_furnished_review_f1",
+      "row": 297,
+      "art": "borrowed-unchanged",
+      "resources": [
+        "games/tbs/src/map/map_editor_gaolward/palette.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_a.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_b.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_c.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "4f97ec1fa34dfdf2c009e9a036b7c8f66532da2422e6dc51089cc85f1dc360d5",
+      "render_sha256": "6f3f218cf5c4a0e32b8f121581e10d27ceed84ddeab5992ed73844fbd763ffee",
+      "native_verified": false
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "row": 298,
+      "art": "borrowed-unchanged",
+      "resources": [
+        "games/tbs/src/map/map_editor_gaolward/palette.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_a.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_b.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_c.png",
+        "games/tbs/src/map/map_editor_gaolward/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "9dd9871f7d6a5f4cd8ba84e0b3ad34cb6c7bdd0fca5b663adbd075ec57b85886",
+      "render_sha256": "2ed6446fbcc0e2268a3be8dc678850bec295ae6f6f73e6e9fd138ba3a3f5b722",
+      "native_verified": false
+    },
+    {
+      "id": "sdk_settlement_benchmark",
+      "row": 299,
+      "art": "private",
+      "resources": [
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/palette.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_a.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_b.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_c.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "37ee8598b261c57b01f9f4ac47d83dde2d15f7100fecc84ac5a902ba02f82dca",
+      "render_sha256": "6656b39931406b8f90f43aa7c53b9661b12c4420e94767e703614c686140e181",
+      "native_verified": false
+    }
+  ],
+  "changed_files": [
+    "games/tbs/objects.tsv",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/src/map/fab_df_furnished_review_f1/blend.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/map.s",
+    "games/tbs/src/map/fab_df_furnished_review_f1/map.txt",
+    "games/tbs/src/map/fab_df_furnished_review_f1/metatiles.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/shapes.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f1/tileset_anims.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/blend.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/map.s",
+    "games/tbs/src/map/fab_df_furnished_review_f2/map.txt",
+    "games/tbs/src/map/fab_df_furnished_review_f2/metatiles.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/shapes.tsv",
+    "games/tbs/src/map/fab_df_furnished_review_f2/tileset_anims.tsv",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/map.s",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/map.txt",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/metatiles.tsv",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/palette.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/shapes.tsv",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_a.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_b.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_c.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_d.png",
+    "games/tbs/src/system/resource/directory.s"
+  ],
+  "scene_registration": false,
+  "gameplay_installed": false
+}

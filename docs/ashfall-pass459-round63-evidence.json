@@ -1,0 +1,128 @@
+{
+  "round": 63,
+  "base": "20d76873df936a9120edcb62b989a286487bebfd",
+  "rom_sha256": "9f4d000079e11a9e2b4d66c520244cd0bef81f7d63ca35be30043f4dd2ad44b4",
+  "elf_sha256": "4f0c05909da089a44e1cd5a36262deec215a2f687fbb65ba5e802fe912519686",
+  "reports": {
+    "baseline": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "failed",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-work/tools/ashfall_devkit/runner/original.sav'",
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "33aec0c5c3ec2ae69655398eb37039d57849b12b37cf347bf3867a0c513f5233",
+      "archive_path": "baseline/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "baseline2": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "fddc5015b079a1939c25102572219113763ce67206f098ff3000192b7f5f9403",
+      "archive_path": "baseline2/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "candidate": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "f2986a25aec95933d517494b21659630227f88ec3738962f8b450d5efd8d284b",
+      "elf_sha256": "e641f2e4e49e1a44d022ad32a5426b5d908c57e5b4d0f11e0a1ed3888bd225f6",
+      "report_sha256": "317da8fa17024ae293588147ae53905247bfc3459f6f844c938bfe0576d2420c",
+      "archive_path": "candidate/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "candidate2": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "4c56b57fc095e2bee229d58c51f3ea5cc81a1532e4522389cfb63ba02f8ca68a",
+      "elf_sha256": "a5688bd7a353741cdf440448fc802a913e0928e55d847b2d21877a71699f0bd6",
+      "report_sha256": "a13778560dcc95ee0ff0110eea35f958038f6a90d29b86a6acfc9df852183cd3",
+      "archive_path": "candidate2/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "candidate3": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "efa89217cfaadba8bd6f056f6e54bc3aad29755aea46254153cfdb2cb2888538",
+      "elf_sha256": "c8fea0e17d5540ad14ba7e75297fcf563c577d55abf68d56017691733c518b4d",
+      "report_sha256": "ea114a74f2aa101dff6594315eabee6b3a1c3dfad5dca1202feec9880eff5c44",
+      "archive_path": "candidate3/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "candidate4": {
+      "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+      "status": "failed",
+      "error": "expect: flag 0xa0f != 1",
+      "rom_sha256": "45a912106a63085b053d9291c8cfa2877e4ac56a39f17af71f9ad3445a35d01e",
+      "elf_sha256": "071495a9302509f0b1a6d74ca4587bd85228d4e19a8a9a667fe99612859f555a",
+      "report_sha256": "48e536d719e47471cd284b4812b7180de40d255b5a2c6c25771982bb912e63c5",
+      "archive_path": "candidate4/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "defer": {
+      "scenario": "Kegare optional challenge defer, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "45a912106a63085b053d9291c8cfa2877e4ac56a39f17af71f9ad3445a35d01e",
+      "elf_sha256": "071495a9302509f0b1a6d74ca4587bd85228d4e19a8a9a667fe99612859f555a",
+      "report_sha256": "33ee5fc56f5e5eb1fdf4f670d096dc8767e2c2f863d1f78c6b4e5c8337a00a28",
+      "archive_path": "defer/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "defer-final": {
+      "scenario": "Kegare optional challenge defer, diagnostic Lalivero",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "9f4d000079e11a9e2b4d66c520244cd0bef81f7d63ca35be30043f4dd2ad44b4",
+      "elf_sha256": "4f0c05909da089a44e1cd5a36262deec215a2f687fbb65ba5e802fe912519686",
+      "report_sha256": "2b04a320a4efc7183317bb0bbc870c67f40a646613f11f4c58fcf4c9007ee953",
+      "archive_path": "defer-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final": {
+      "scenario": "round63-kegare-southern-staging",
+      "status": "failed",
+      "error": "expect: actor 28 position [344.04490661621094, 343.8738250732422] != [344, 344]; actor 3 position [423.9311828613281, 328.00543212890625] != [424, 328]",
+      "rom_sha256": "45a912106a63085b053d9291c8cfa2877e4ac56a39f17af71f9ad3445a35d01e",
+      "elf_sha256": "071495a9302509f0b1a6d74ca4587bd85228d4e19a8a9a667fe99612859f555a",
+      "report_sha256": "48704610776a806358e9a1f79d1d35d9f202e69b785619994e03ba3d517dfa3d",
+      "archive_path": "final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final-tolerant": {
+      "scenario": "round63-kegare-southern-staging",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "45a912106a63085b053d9291c8cfa2877e4ac56a39f17af71f9ad3445a35d01e",
+      "elf_sha256": "071495a9302509f0b1a6d74ca4587bd85228d4e19a8a9a667fe99612859f555a",
+      "report_sha256": "ad341aab54f11769d0712d3d21d9b9aac95ddbc7e613da93c5ce022734cf8057",
+      "archive_path": "final-tolerant/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "retry-final": {
+      "scenario": "round63-kegare-retry-staging",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "9f4d000079e11a9e2b4d66c520244cd0bef81f7d63ca35be30043f4dd2ad44b4",
+      "elf_sha256": "4f0c05909da089a44e1cd5a36262deec215a2f687fbb65ba5e802fe912519686",
+      "report_sha256": "b7a6f2a19477b991c0bd01ac57b453343e98aa3f918dbeb699b19d1a472f5138",
+      "archive_path": "retry-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "wide-final": {
+      "scenario": "round63-kegare-southern-staging",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "9f4d000079e11a9e2b4d66c520244cd0bef81f7d63ca35be30043f4dd2ad44b4",
+      "elf_sha256": "4f0c05909da089a44e1cd5a36262deec215a2f687fbb65ba5e802fe912519686",
+      "report_sha256": "26ae86570c72572e65f94b5993a19ef5f6438e13928b0aaa0e6e52d6935320de",
+      "archive_path": "wide-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Vale house interiors (map_005, CottageRoomsA): whole furnished rooms. Rectangles are screen cells.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_005	0	59	1	1	wall			black void outside the rooms (impassable)
+prefab	room_study	map_005	2	1	12	15	room,interior	void		bookshelf room with a bed, door south
+prefab	room_hearth	map_005	17	0	16	14	room,interior	void		hearth, bookshelf and bed, door south
+prefab	room_hearth_wide	map_005	37	0	18	17	room,interior	void		hearth room with a table, door south
+prefab	room_kitchen	map_005	22	19	16	13	room,interior	void		hearth and bed, door south
+prefab	room_long	map_005	1	21	19	14	room,interior	void		long room with benches, door south

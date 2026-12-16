@@ -1,0 +1,60 @@
+{
+  "name": "xian-mine-woman",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 3,
+    "xz": [
+      680,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x895"
+    ],
+    "clear": [
+      "0xa3f"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x895": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

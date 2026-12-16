@@ -1,0 +1,73 @@
+..F............                                                          [100%]
+=================================== FAILURES ===================================
+________________________ test_other_handlers_unchanged _________________________
+
+    def test_other_handlers_unchanged():
+        old=at(BASE,P); new=(ROOT/P).read_text()
+        name='QuestSepulcher_TalkMemorial'
+        assert old.replace(function(old,name),'')==new.replace(function(new,name),'')
+        txt='games/tbs/text/en.po'
+        before='msgctxt "MsgSepulcherFull"\nmsgid "13433"\nmsgstr "There is no room\\nin our packs.{end_wait}"'
+        after='msgctxt "MsgSepulcherFull"\nmsgid "13433"\nmsgstr "The Psy Crystal can wait.\\nWe need room in our packs.{end_wait}"'
+        assert at(BASE,txt).count(before)==1
+>       assert (ROOT/txt).read_text()==at(BASE,txt).replace(before,after)
+E       assert '# Game text:...{end_wait}"\n' == '# Game text:...{end_wait}"\n'
+E         
+E         Skipping 1620752 identical leading characters in diff, use -v to show
+E           end_wait}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelOffer"
+E         + msgid "13691"
+E         + msgstr "Those guards will face\nmore than bandits. Show me\nwhat they must survive.{end_wait}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelIsaac"
+E         + msgid "13692"
+E         + msgstr "You want me to fight you?{end_wait}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelChoice"
+E         + msgid "13693"
+E         + msgstr "Here, away from the looms.\nShall we begin?{end_now}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelDecline"
+E         + msgid "13694"
+E         + msgstr "Then prepare. The road\nwon't wait for you.{end_wait}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelWon"
+E         + msgid "13695"
+E         + msgstr "Good. I'll pay for the\nbetter guards. Cheap ones\nwould die out there.{end_wait}"
+E         + 
+E         + msgctxt "MsgAjaXianDuelAfter"
+E         + msgid "13696"
+E         + msgstr "Don't mistake my bargain\nfor a debt of loyalty.{end_wait}"
+
+tools/qa/test_round500_sepulcher_retry.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round500_sepulcher_retry.py::test_other_handlers_unchanged - assert '# Game text:...{end_wait}"\n' == '# Game text:...{end_wait}"\n'
+  
+  Skipping 1620752 identical leading characters in diff, use -v to show
+    end_wait}"
+  + 
+  + msgctxt "MsgAjaXianDuelOffer"
+  + msgid "13691"
+  + msgstr "Those guards will face\nmore than bandits. Show me\nwhat they must survive.{end_wait}"
+  + 
+  + msgctxt "MsgAjaXianDuelIsaac"
+  + msgid "13692"
+  + msgstr "You want me to fight you?{end_wait}"
+  + 
+  + msgctxt "MsgAjaXianDuelChoice"
+  + msgid "13693"
+  + msgstr "Here, away from the looms.\nShall we begin?{end_now}"
+  + 
+  + msgctxt "MsgAjaXianDuelDecline"
+  + msgid "13694"
+  + msgstr "Then prepare. The road\nwon't wait for you.{end_wait}"
+  + 
+  + msgctxt "MsgAjaXianDuelWon"
+  + msgid "13695"
+  + msgstr "Good. I'll pay for the\nbetter guards. Cheap ones\nwould die out there.{end_wait}"
+  + 
+  + msgctxt "MsgAjaXianDuelAfter"
+  + msgid "13696"
+  + msgstr "Don't mistake my bargain\nfor a debt of loyalty.{end_wait}"
+1 failed, 14 passed in 6.94s

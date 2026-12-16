@@ -1,0 +1,86 @@
+{
+  "status": "detached_static_pass",
+  "profile": "caer-vareth-regional-preview",
+  "map_row": 280,
+  "ids": [
+    "dust-reaction-preview",
+    "evening-fireflies-preview",
+    "fountain-sound-candidate",
+    "market-lantern-preview",
+    "market-worldstate-preview",
+    "roof-smoke-preview",
+    "square-candle-cue",
+    "water-reaction-preview",
+    "window-1",
+    "window-2",
+    "window-3",
+    "window-4",
+    "window-5",
+    "window-6"
+  ],
+  "kind_ids": {
+    "animal": 0,
+    "battle_ambience": 1,
+    "bioluminescence": 2,
+    "bird": 3,
+    "butterfly": 4,
+    "distortion": 5,
+    "dust": 6,
+    "ember": 7,
+    "firefly": 8,
+    "fish": 9,
+    "footprint": 10,
+    "grass": 11,
+    "heat": 12,
+    "lantern": 13,
+    "leaf": 14,
+    "light_shaft": 15,
+    "machinery": 16,
+    "mist": 17,
+    "parallax": 18,
+    "psynergy": 19,
+    "quest_visual": 20,
+    "rain": 21,
+    "reflection": 22,
+    "ripple": 23,
+    "routine": 24,
+    "shadow": 25,
+    "smoke": 26,
+    "soundscape": 27,
+    "vegetation": 28,
+    "wind": 29,
+    "window": 30
+  },
+  "phase_ids": {
+    "dawn": 0,
+    "day": 1,
+    "dusk": 2,
+    "night": 3,
+    "fixed": 4
+  },
+  "layer_ids": {
+    "ground": 0,
+    "behind_actors": 1,
+    "field_palette": 2,
+    "audio": 3,
+    "battle_background": 4
+  },
+  "trigger_ids": {
+    "ambient": 0,
+    "battle": 1,
+    "event": 2,
+    "psynergy": 3,
+    "quest": 4,
+    "walk": 5,
+    "water": 6
+  },
+  "files": {
+    "Profile.h": "b95183eb7327072af63f9d04c7566997dad5679a12644370cbbfe3b900cd3e90",
+    "governor.h": "f1b71b0ad5dfb08b89149e564f638a12a26e1bb3f8623d6506bf3daeeab80d80"
+  },
+  "runtime_status": "not_registered",
+  "uncompiled_fields": [
+    "routine route; retained in Profile.json for adapter and collision review"
+  ],
+  "native_status": "unverified"
+}

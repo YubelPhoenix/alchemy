@@ -1,0 +1,27 @@
+{
+  "name": "GaolService_Workshop",
+  "doc": "Lower service floor: inspect the infirmary workbench.",
+  "actors": [
+    "GAOL_WORKSHOP_ACTOR"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "GAOL_WORKSHOP_ACTOR"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgGaolServiceWorkshop"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgGaolServiceIsaac"
+    }
+  ]
+}

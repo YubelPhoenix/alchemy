@@ -1,0 +1,60 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "04e36502c3",
+  "replacements": [
+    {
+      "id": "04051",
+      "context": "MsgSolSanctumKradenFirstTimeAtSol",
+      "original": "This is the entrance to\\nSol Sanctum. This is your\\nfirst time here, right?{end_now}",
+      "revised": "This is Sol Sanctum.\nFew are allowed here.\nIs this your first visit?{end_now}",
+      "reason": "Kraden stresses restricted access; keeps the same yes/no question and replies."
+    },
+    {
+      "id": "04291",
+      "context": "MsgSolSanctumDontWantAnything",
+      "original": "You don't want anything\\nto happen to your\\nfriends, do you?{end_now}",
+      "revised": "You want Jenna and\nKraden to live,\ndon't you?{end_now}",
+      "reason": "Felix names the actual hostages; affirmative agreement and coercion unchanged."
+    },
+    {
+      "id": "04642",
+      "context": "MsgVaultWelcomeToVaultTheTownAt",
+      "original": "Welcome to Vault,\\nthe town at the\\nheart of Angara.{end_wait}",
+      "revised": "Welcome to Vault, in\nthe heart of Angara.\nKeep your belongings close.{end_wait}",
+      "reason": "The theft crisis informs the greeting; retains geographic lore."
+    },
+    {
+      "id": "05768",
+      "context": "MsgKolimaMaybeIfIMeditateHarderIll",
+      "original": "Maybe if I meditate\\nharder, I'll turn\\nback into a man...{page_break}Ngg{pause_20_skippable} Ung!!{pause_20_skippable} Ugagaga!!!{end_wait}",
+      "revised": "If I can keep my mind\nclear, I may yet find\na way to break this curse.{page_break}I cannot feel my hands.\nHow am I to heal anyone\nlike this?{end_wait}",
+      "reason": "Healer Mind Read while cursed: desperation and professional helplessness rather than slapstick."
+    },
+    {
+      "id": "05780",
+      "context": "MsgKolimaYawnTreesAreSoSleepy",
+      "original": "Yawn... Trees are so...\\nsleepy...{end_wait}",
+      "revised": "I keep falling asleep.\nWhen I wake, I have to\ncheck I can still move.{end_wait}",
+      "reason": "Child after curse lifted retains sleepiness, now with understandable fear."
+    },
+    {
+      "id": "06017",
+      "context": "MsgBilibinWhoseIdeaWasItToPick",
+      "original": "Whose idea was it to\\npick persimmons,\\nanyway?{end_wait}",
+      "revised": "Who wanted to pick\npersimmons in the first\nplace? We should be home.{end_wait}",
+      "reason": "Child after the river incident, preserves persimmon context and regret."
+    },
+    {
+      "id": "06019",
+      "context": "MsgBilibinThesePersimmonsAreJustLikeMy",
+      "original": "These persimmons are\\njust like my memories...\\nSo{pause_20_skippable} bitter...{end_wait}",
+      "revised": "Even these persimmons\ntaste bitter now. I wish\nwe had stayed at home.{end_wait}",
+      "reason": "Jill after the river incident, preserves bitterness without inventing fate."
+    }
+  ],
+  "new_messages": [
+    "12630",
+    "12631",
+    "12632"
+  ]
+}

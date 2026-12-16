@@ -1,0 +1,19 @@
+# Vault Mind Read demonstration and post-theft Hammet crisis; original dialogue replacements only.
+04713	message	I thought we could share\nour Psynergy. Now you've\nheard what I can hear.{end_wait}
+04714	message	Hey, you heard my thoughts\nand I heard nothing!\nHow is that fair?{end_wait}
+04715	message	You're right. You should\nknow what it feels like\nto hear another mind.{end_wait}
+04719	message	What if people notice us\nreading their minds?\nThey'll suspect us.{end_wait}
+04720	message	You two can feel it\nwhen I use Psynergy?{end_wait}
+04721	message	{actor_name:1}, you and\n{actor_name:2} are Adepts.{page_break}Perhaps only you can\nsense my Psynergy when\nI read your minds.{end_wait}
+04725	message	Let's find the rod.\nI'll listen for clues\nin the townspeople's minds.{end_wait}
+04847	message	He's reading our minds\nagain! He promised not to.\nShouldn't we stop him?{end_now}
+04880	message	Listen, {actor_name:3}.\nHammet may still be alive.\nDon't give up on him.{end_wait}
+04881	message	Dodonpa can demand\na ransom from Kalay\nwhile Hammet lives.{end_wait}
+04889	message	We got the rod back,\nbut that won't bring\nHammet home.{end_wait}
+04891	message	I have to find Hammet.\nHe took me in. I can't\nleave him to Dodonpa.{end_wait}
+04892	message	But I know I can't ask\nyou to abandon your\nown journey.{end_wait}
+04893	message	You've been looking for\nsomeone too, haven't you?{end_wait}
+04894	message	I saw it in your minds.\nI know I promised not to.\nI'm sorry.{end_wait}
+04895	message	I had no idea what the\neruption meant.\nNow I understand.{end_wait}
+04896	message	We have to find\n{actor_name:5} and his group.\nWe can't let them go.{end_wait}
+04899	message	No. You've done enough.\nI won't ask you to risk\nyour lives for my sake.{end_wait}

@@ -1,0 +1,54 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-garden-fireflies",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "garden-fireflies",
+      "kind": "firefly",
+      "at": [
+        568,
+        424
+      ],
+      "radius": 32,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 24,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Scene-local garden glimmers, native sparkle art; no shared graphics or water changes. Artistic review pending."
+}

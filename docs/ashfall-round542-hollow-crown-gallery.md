@@ -1,0 +1,5 @@
+# R542 — Hollow Crown lower burial gallery
+- R541 prerequisite `0c038ced17`; actual Map Factory native hall brush and local Crossbone rubble/moss, preserved approved F1, existing F2 rooms, actors, exits and quest script. Added 81 walkable cells (none lost), 54→32 tile west-upper-room to east-memorial-approach path; flat gallery, not elevation.
+- Installed Map Factory check, Quest Factory solver, Ashcol zero findings, eight focused solver tests pass. Initial build timed out; resumed exact English build passed.
+- Campaignforge seeded connected diagnostic: 89 steps, original witnesses, Reveal, new gallery, memorial, native Save/Continue and reciprocal return; 30 pixel-identical replay checks, 172 frame-numbered GIF samples. Contact sheet covers all fixed route stops, not exhaustive viewport coverage.
+- No new puzzles, combat, world link or shared allocations; further distinctive art, elevation, meaningful environmental interactions and natural regional progression remain open. No remote CI or full host suite claim. See docs/round542-evidence/summary.json.

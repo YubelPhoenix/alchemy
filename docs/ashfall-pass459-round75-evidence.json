@@ -1,0 +1,134 @@
+{
+  "round": 75,
+  "base": "ae46c9c503",
+  "final_reports": [
+    "jezera-before/report.json",
+    "jezera-after/report.json",
+    "kegare-combined/report.json",
+    "sarah-first/report.json",
+    "sarah-return/report.json",
+    "ash-coda/report.json"
+  ],
+  "reports": {
+    "ash-coda/report.json": {
+      "scenario": "round75-ash-jenna-lalivero-coda",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "ac018085f9cda6e34fe98be4adee35c3e7407a002f6741426ea69df707af5032"
+    },
+    "initial-candidate/jezera-after/report.json": {
+      "scenario": "round75-burgundy-post-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "1f08e2337ad5d6c23a73bd6f1431e6bcb664f36f702f1b6dd29a9309e42444f4",
+      "elf_sha256": "13846f28c3a999645c9661419a9acc6a9765227fb44de672dc780d1f2e954504",
+      "report_sha256": "3e7183d655667cb02f6175bd0feb702f00d9ce4775e09c854a216b220cb63cf1"
+    },
+    "initial-candidate/jezera-before/report.json": {
+      "scenario": "round75-burgundy-before-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "1f08e2337ad5d6c23a73bd6f1431e6bcb664f36f702f1b6dd29a9309e42444f4",
+      "elf_sha256": "13846f28c3a999645c9661419a9acc6a9765227fb44de672dc780d1f2e954504",
+      "report_sha256": "f63e5b19f274d162888397aeb76ceeb07574f8e9592f2cbb322fd5da9ea03f52"
+    },
+    "initial-candidate/kegare-combined/report.json": {
+      "scenario": "round75-kegare-north-with-burgundy-visitor",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "1f08e2337ad5d6c23a73bd6f1431e6bcb664f36f702f1b6dd29a9309e42444f4",
+      "elf_sha256": "13846f28c3a999645c9661419a9acc6a9765227fb44de672dc780d1f2e954504",
+      "report_sha256": "d1e271d84494dac942131a07032e27116531014c251464e2f33f8cbc3baf5aa5"
+    },
+    "jezera-after/report.json": {
+      "scenario": "round75-burgundy-post-venus-talk-and-mind-read",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "34b99a26021867daf61283a0827ec2003cb2c1bcffdbe59c89e9aa7fe0c4ef1c"
+    },
+    "jezera-after-talk-only/report.json": {
+      "scenario": "round75-burgundy-post-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "9bd99f32b87b48a3437c74d405de9127b83a45d1a3d7394502e7aaf91adbe769"
+    },
+    "jezera-before/report.json": {
+      "scenario": "round75-burgundy-before-venus-talk-and-mind-read",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "f338f419897d334aabcba0f13bac0f79ed1d8c22490c53ac744e120a98cc0249"
+    },
+    "jezera-before-talk-only/report.json": {
+      "scenario": "round75-burgundy-before-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "8fb4f18c7bb82e9bf62ec6babc0f2fcd4b6d88d319aa6698cd50e54e791b770c"
+    },
+    "kegare-combined/report.json": {
+      "scenario": "round75-kegare-north-with-burgundy-visitor",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "1fc114f5df6e78beed5efbbf6816d7659def19f89b0c7d4a3ed743fcfa358485"
+    },
+    "sarah-first/report.json": {
+      "scenario": "round75-sarah-first-report-and-consent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "9cd860ae393774f3681267493a16e8680bafea3b4cd3f8b09d3fcc165ddc3b9e"
+    },
+    "sarah-return/report.json": {
+      "scenario": "round75-sarah-revisit",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "d53e5cf4c3c8ebdff161f718178114ed3631c47a97efe70cf849e842259207f9",
+      "elf_sha256": "40b5a84b8ca8f082d4dd63d2bf252b117eaa01ba6f4a160eab91939e9526bd73",
+      "report_sha256": "6617407f49fb9d0124e01f7561074fc9f75c0071abfc0d8c186ebb1ff42e3c28"
+    },
+    "second-candidate/jezera-after/report.json": {
+      "scenario": "round75-burgundy-post-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "0363cc44aafd60bfe213eea683814876f30b29015644941e5f9b5d5765e87b52",
+      "elf_sha256": "e1caf744174437ce76c0c42e328e887bb941c9b0ac5a3514feeb07351b3c7ee1",
+      "report_sha256": "1a3c24b7064ce742b94d824fb225533d261078a6fa17a96926adb8e3bce4f5da"
+    },
+    "second-candidate/jezera-before/report.json": {
+      "scenario": "round75-burgundy-before-venus-independent",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "0363cc44aafd60bfe213eea683814876f30b29015644941e5f9b5d5765e87b52",
+      "elf_sha256": "e1caf744174437ce76c0c42e328e887bb941c9b0ac5a3514feeb07351b3c7ee1",
+      "report_sha256": "0a6368114e31a8bcbbbea97d3157b65c0d5736a011cd7f6d0785a1f574a9ba5f"
+    },
+    "second-candidate/kegare-combined/report.json": {
+      "scenario": "round75-kegare-north-with-burgundy-visitor",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "0363cc44aafd60bfe213eea683814876f30b29015644941e5f9b5d5765e87b52",
+      "elf_sha256": "e1caf744174437ce76c0c42e328e887bb941c9b0ac5a3514feeb07351b3c7ee1",
+      "report_sha256": "e7d3290cf0498311f68a6e84176dd3ad9760ff8fbe8e8dfb7037fd5a52a5d59d"
+    }
+  },
+  "host_tests": 9,
+  "story_contracts": 8412,
+  "layout_violations": 0,
+  "catalogue_rows_verified": 6892,
+  "existing_ashfall_dialogue_revisions": 8,
+  "new_ids": 0,
+  "vanilla_replacements": 0,
+  "limitations": "Diagnostic seeded save only. Two earlier placements passed progression but were rejected for overlap with Kegare staging lane or conditional Aja-order soldier; final placement avoids both. Mind Read and Talk tested on both visits. Ash coda completion and Sarah first/revisit evidence, not natural campaign acceptance. No balance or Aja narrative advancement claimed."
+}

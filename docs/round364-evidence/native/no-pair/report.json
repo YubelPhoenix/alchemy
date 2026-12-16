@@ -1,0 +1,165 @@
+{
+  "scenario": "R364 no-pair",
+  "rom_sha256": "2cd34dd1c1f1b4aafe6bfbc2e54e7c80b6466a6bf09ddb86b88db21d99309b7c",
+  "elf_sha256": "bfd3dba0e26478544c0d48a62ed3d70554151829427fef6375bafc3d6342f60e",
+  "scenario_sha256": "e2d21eab8da5aa35751178b6e1ebce2e87f502315c2635c0f11d5bd7d34e7840",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      168,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xa1b",
+      "0xa1a"
+    ],
+    "clear": [
+      "0x89f",
+      "0x9b8",
+      "0xa0e",
+      "0xa00",
+      "0xa01",
+      "0x8dc",
+      "0xbc6",
+      "0x87a",
+      "0xa22"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbc6": 0
+          },
+          "actor_present": {
+            "20": false
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbc6": 0
+        },
+        "scene": 167,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 661,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 0,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "20": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "control"
+      },
+      "file": "control.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r364/repo/tools/ashfall_devkit/runner/scenarios/round364-no-pair.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 167,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 556,
+    "x": 168.0,
+    "y": 0.0,
+    "z": 184.0,
+    "facing": 0,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 11,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 167,
+      "entrance": 1,
+      "sequence_result": 2,
+      "frame": 661,
+      "x": 168.0,
+      "y": 0.0,
+      "z": 184.0,
+      "facing": 0,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 11,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "93ef27fb5778ba1d6b037c467ad143539eddbd4973f61d06d37965f48c71bc10",
+    "inputs": 30
+  }
+}

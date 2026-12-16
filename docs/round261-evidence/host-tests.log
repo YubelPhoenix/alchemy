@@ -1,0 +1,37 @@
+....F........................ss.ss.............                          [100%]
+=================================== FAILURES ===================================
+__________________________________ test_scope __________________________________
+
+    def test_scope():
+        files = set(subprocess.check_output(['git','diff','--name-only',BASE,'--','games/tbs'], cwd=ROOT, text=True).splitlines())
+>       assert files <= {Q,'games/tbs/include/flags.h','games/tbs/text/en.po','games/tbs/src/scene/northroad.c','games/tbs/src/scene/northroad_scene_tables.inc'}
+E       AssertionError: assert {'games/tbs/i...s_b.png', ...} <= {'games/tbs/i...s/text/en.po'}
+E
+E         Extra items in the left set:
+E         'games/tbs/src/map/fab_port_veylan/metatiles.tsv'
+E         'games/tbs/src/scene/babi_palace.c'
+E         'games/tbs/src/scene/kalay_tolbi_docks.c'
+E         'games/tbs/src/scene/quest_sepulcher.inc'
+E         'games/tbs/src/map/fab_port_veylan/tiles_a.png'
+E         'games/tbs/src/map/fab_sepulcher_f2/metatiles.tsv'
+E         'games/tbs/src/map/fab_port_veylan/map.txt'
+E         'games/tbs/src/map/fab_port_veylan/tiles_b.png'
+E         'games/tbs/src/map/fab_port_veylan/palette.png'
+E         'games/tbs/src/map/fab_sepulcher_f2/map.txt'
+
+tools/qa/test_round243_caer_refuge.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round243_caer_refuge.py::test_scope - AssertionError: assert {'games/tbs/i...s_b.png', ...} <= {'games/tbs/i...s/text/en.po'}
+
+  Extra items in the left set:
+  'games/tbs/src/map/fab_port_veylan/metatiles.tsv'
+  'games/tbs/src/scene/babi_palace.c'
+  'games/tbs/src/scene/kalay_tolbi_docks.c'
+  'games/tbs/src/scene/quest_sepulcher.inc'
+  'games/tbs/src/map/fab_port_veylan/tiles_a.png'
+  'games/tbs/src/map/fab_sepulcher_f2/metatiles.tsv'
+  'games/tbs/src/map/fab_port_veylan/map.txt'
+  'games/tbs/src/map/fab_port_veylan/tiles_b.png'
+  'games/tbs/src/map/fab_port_veylan/palette.png'
+  'games/tbs/src/map/fab_sepulcher_f2/map.txt'
+1 failed, 42 passed, 4 skipped in 0.35s

@@ -1,0 +1,4 @@
+donor {'sha256': 'ac21cafb4a844b98a3989a94a106a861d7d4cab0dcb88efb02556fe221b37a74', 'layers': [2], 'ground_sha256': '9faf94b534506c8cdbbc2c086a9c6ab52142a978b435b5688fb568a712652161', 'edge_contacts': [(2, -1, 0), (2, 1, 0)], 'status': 'review-required'}
+base built
+candidate built 14 362
+rendered

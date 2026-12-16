@@ -1,0 +1,30 @@
+{
+  "name": "R376_xian_manifest",
+  "doc": "Existing dialogue branch review, not replacement of runtime parent event; actual flags, movement, camera and battle remain in existing C.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD",
+      "msg": "MsgWeyardXianManifestQuestion"
+    },
+    {
+      "ask": "ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD",
+      "msg": "MsgWeyardXianManifestChoice",
+      "yes": [
+        {
+          "say": "ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD",
+          "msg": "MsgWeyardXianManifestAnonymous"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD",
+          "msg": "MsgWeyardXianManifestWitness"
+        }
+      ]
+    }
+  ]
+}

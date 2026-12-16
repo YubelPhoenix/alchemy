@@ -1,0 +1,571 @@
+{
+  "cases": [
+    {
+      "case": "final-tactical",
+      "ok": true,
+      "steps": 15,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+      "battle": {
+        "ending": "victory",
+        "initial": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 231,
+              "pp_max": 50,
+              "hp": 231,
+              "pp": 50,
+              "unit": 0
+            },
+            {
+              "hp_max": 202,
+              "pp_max": 55,
+              "hp": 202,
+              "pp": 55,
+              "unit": 1
+            },
+            {
+              "hp_max": 122,
+              "pp_max": 151,
+              "hp": 122,
+              "pp": 151,
+              "unit": 2
+            },
+            {
+              "hp_max": 171,
+              "pp_max": 131,
+              "hp": 171,
+              "pp": 131,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 1100,
+              "pp": 48,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "final": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 231,
+              "pp_max": 50,
+              "hp": 0,
+              "pp": 44,
+              "unit": 0
+            },
+            {
+              "hp_max": 202,
+              "pp_max": 55,
+              "hp": 0,
+              "pp": 55,
+              "unit": 1
+            },
+            {
+              "hp_max": 122,
+              "pp_max": 151,
+              "hp": 0,
+              "pp": 109,
+              "unit": 2
+            },
+            {
+              "hp_max": 171,
+              "pp_max": 131,
+              "hp": 50,
+              "pp": 101,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 0,
+              "pp": 13,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "last": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 231,
+              "pp_max": 50,
+              "hp": 0,
+              "pp": 44,
+              "unit": 0
+            },
+            {
+              "hp_max": 202,
+              "pp_max": 55,
+              "hp": 0,
+              "pp": 55,
+              "unit": 1
+            },
+            {
+              "hp_max": 122,
+              "pp_max": 151,
+              "hp": 0,
+              "pp": 109,
+              "unit": 2
+            },
+            {
+              "hp_max": 171,
+              "pp_max": 131,
+              "hp": 50,
+              "pp": 101,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 0,
+              "pp": 13,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "sequence_result": 1
+      }
+    },
+    {
+      "case": "final-attack",
+      "ok": true,
+      "steps": 15,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+      "battle": {
+        "ending": "victory",
+        "initial": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 266,
+              "pp_max": 59,
+              "hp": 266,
+              "pp": 59,
+              "unit": 0
+            },
+            {
+              "hp_max": 233,
+              "pp_max": 60,
+              "hp": 233,
+              "pp": 60,
+              "unit": 1
+            },
+            {
+              "hp_max": 139,
+              "pp_max": 168,
+              "hp": 139,
+              "pp": 168,
+              "unit": 2
+            },
+            {
+              "hp_max": 198,
+              "pp_max": 148,
+              "hp": 198,
+              "pp": 148,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 1100,
+              "pp": 48,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "final": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 266,
+              "pp_max": 59,
+              "hp": 138,
+              "pp": 59,
+              "unit": 0
+            },
+            {
+              "hp_max": 233,
+              "pp_max": 60,
+              "hp": 80,
+              "pp": 60,
+              "unit": 1
+            },
+            {
+              "hp_max": 139,
+              "pp_max": 168,
+              "hp": 0,
+              "pp": 168,
+              "unit": 2
+            },
+            {
+              "hp_max": 198,
+              "pp_max": 148,
+              "hp": 59,
+              "pp": 133,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 0,
+              "pp": 12,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "last": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 266,
+              "pp_max": 59,
+              "hp": 138,
+              "pp": 59,
+              "unit": 0
+            },
+            {
+              "hp_max": 233,
+              "pp_max": 60,
+              "hp": 80,
+              "pp": 60,
+              "unit": 1
+            },
+            {
+              "hp_max": 139,
+              "pp_max": 168,
+              "hp": 0,
+              "pp": 168,
+              "unit": 2
+            },
+            {
+              "hp_max": 198,
+              "pp_max": 148,
+              "hp": 59,
+              "pp": 133,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 0,
+              "pp": 12,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "sequence_result": 1
+      }
+    },
+    {
+      "case": "final-loss-low",
+      "ok": true,
+      "steps": 10,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+      "battle": {
+        "ending": "defeat",
+        "initial": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 168,
+              "pp_max": 38,
+              "hp": 168,
+              "pp": 38,
+              "unit": 0
+            },
+            {
+              "hp_max": 155,
+              "pp_max": 43,
+              "hp": 155,
+              "pp": 43,
+              "unit": 1
+            },
+            {
+              "hp_max": 89,
+              "pp_max": 119,
+              "hp": 89,
+              "pp": 119,
+              "unit": 2
+            },
+            {
+              "hp_max": 133,
+              "pp_max": 105,
+              "hp": 133,
+              "pp": 105,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 1100,
+              "pp": 48,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "final": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 168,
+              "pp_max": 38,
+              "hp": 0,
+              "pp": 38,
+              "unit": 0
+            },
+            {
+              "hp_max": 155,
+              "pp_max": 43,
+              "hp": 0,
+              "pp": 43,
+              "unit": 1
+            },
+            {
+              "hp_max": 89,
+              "pp_max": 119,
+              "hp": 0,
+              "pp": 119,
+              "unit": 2
+            },
+            {
+              "hp_max": 133,
+              "pp_max": 105,
+              "hp": 0,
+              "pp": 90,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 509,
+              "pp": 12,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "last": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 168,
+              "pp_max": 38,
+              "hp": 0,
+              "pp": 38,
+              "unit": 0
+            },
+            {
+              "hp_max": 155,
+              "pp_max": 43,
+              "hp": 0,
+              "pp": 43,
+              "unit": 1
+            },
+            {
+              "hp_max": 89,
+              "pp_max": 119,
+              "hp": 0,
+              "pp": 119,
+              "unit": 2
+            },
+            {
+              "hp_max": 133,
+              "pp_max": 105,
+              "hp": 0,
+              "pp": 90,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 509,
+              "pp": 12,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "sequence_result": -1
+      }
+    },
+    {
+      "case": "final-first",
+      "ok": true,
+      "steps": 7,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b"
+    },
+    {
+      "case": "final-legacy",
+      "ok": true,
+      "steps": 4,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b"
+    },
+    {
+      "case": "final-already-won",
+      "ok": true,
+      "steps": 4,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b"
+    },
+    {
+      "case": "final-supply-first",
+      "ok": true,
+      "steps": 4,
+      "error": null,
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b"
+    },
+    {
+      "case": "final-loss",
+      "ok": false,
+      "steps": 8,
+      "error": "fight ended timeout, wanted defeat",
+      "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+      "battle": {
+        "ending": "timeout",
+        "initial": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 231,
+              "pp_max": 50,
+              "hp": 231,
+              "pp": 50,
+              "unit": 0
+            },
+            {
+              "hp_max": 202,
+              "pp_max": 55,
+              "hp": 202,
+              "pp": 55,
+              "unit": 1
+            },
+            {
+              "hp_max": 122,
+              "pp_max": 151,
+              "hp": 122,
+              "pp": 151,
+              "unit": 2
+            },
+            {
+              "hp_max": 171,
+              "pp_max": 131,
+              "hp": 171,
+              "pp": 131,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 1100,
+              "pp": 48,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "final": null,
+        "last": {
+          "active": true,
+          "formation": 425,
+          "party": [
+            {
+              "hp_max": 231,
+              "pp_max": 50,
+              "hp": 16,
+              "pp": 50,
+              "unit": 0
+            },
+            {
+              "hp_max": 202,
+              "pp_max": 55,
+              "hp": 0,
+              "pp": 55,
+              "unit": 1
+            },
+            {
+              "hp_max": 122,
+              "pp_max": 151,
+              "hp": 0,
+              "pp": 151,
+              "unit": 2
+            },
+            {
+              "hp_max": 171,
+              "pp_max": 131,
+              "hp": 14,
+              "pp": 96,
+              "unit": 3
+            }
+          ],
+          "enemies": [
+            {
+              "hp_max": 1100,
+              "pp_max": 48,
+              "hp": 1100,
+              "pp": 1,
+              "unit": 0
+            }
+          ],
+          "sequence_result": 0
+        },
+        "sequence_result": 0
+      }
+    }
+  ],
+  "pass_count": 7,
+  "passed_steps": 59,
+  "initial_profile_rejected": {
+    "hp": 1300,
+    "evidence": [
+      "attack2-rejected-fight.json",
+      "tactical2-rejected-fight.json"
+    ]
+  },
+  "scope": "seeded diagnostic save, native mGBA, not natural campaign; final-loss defensive-only timeout retained"
+}

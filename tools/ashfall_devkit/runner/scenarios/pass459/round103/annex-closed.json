@@ -1,0 +1,47 @@
+{
+  "name": "annex-closed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralRitual",
+    "entrance": 1,
+    "xz": [
+      216,
+      152
+    ],
+    "flags": [
+      "0x918",
+      "0x8f8",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x919"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "closed-gate"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 1.2,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "x": {
+          "min": 210,
+          "max": 239
+        },
+        "flags": {
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "physical-block"
+    }
+  ]
+}

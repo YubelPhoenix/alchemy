@@ -1,0 +1,259 @@
+{
+  "name": "natural-storm-garet-join-trigger",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0,
+          "0x87b": 1
+        }
+      }
+    },
+    {
+      "shot": "resume-south-path"
+    },
+    {
+      "walk_to": [
+        376,
+        905
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "walk_to": [
+        296,
+        904
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-00"
+    },
+    {
+      "walk_to": [
+        296,
+        824
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-01"
+    },
+    {
+      "walk_to": [
+        312,
+        824
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-02"
+    },
+    {
+      "walk_to": [
+        312,
+        760
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-03"
+    },
+    {
+      "walk_to": [
+        344,
+        760
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-04"
+    },
+    {
+      "walk_to": [
+        344,
+        744
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-05"
+    },
+    {
+      "walk_to": [
+        328,
+        744
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-06"
+    },
+    {
+      "walk_to": [
+        328,
+        728
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-07"
+    },
+    {
+      "walk_to": [
+        312,
+        728
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-08"
+    },
+    {
+      "walk_to": [
+        312,
+        664
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "route-09"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.55,
+      "wait": 0.35
+    },
+    {
+      "shot": "garet-heard-dialogue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x836": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.7,
+      "max": 20
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.7
+    },
+    {
+      "shot": "garet-approach"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x837": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.7,
+      "max": 30
+    },
+    {
+      "wait": 1
+    },
+    {
+      "shot": "garet-joined"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87b",
+          "0x834",
+          "0x836",
+          "0x837"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x836": 1,
+          "0x837": 1
+        }
+      }
+    },
+    {
+      "shot": "garet-after-continue"
+    }
+  ],
+  "note": "Original native save, collision model waypoints, no state modification."
+}

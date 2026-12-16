@@ -1,0 +1,2 @@
+#define FLAG_AJA_XIAN_DUEL_0 0xb49
+#define FLAG_AJA_XIAN_DUEL_1 0xb4a

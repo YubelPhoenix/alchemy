@@ -1,0 +1,62 @@
+{
+  "region": [
+    7648,
+    3296,
+    9696,
+    5344
+  ],
+  "registered": {
+    "port_veylan_entrance": {
+      "world": [
+        7912,
+        3928
+      ],
+      "collision": 7,
+      "component": 2
+    },
+    "east_dock_water": {
+      "world": [
+        7888,
+        3928
+      ],
+      "collision": 3,
+      "component": 0
+    },
+    "beach_east": {
+      "world": [
+        9490,
+        4650
+      ],
+      "collision": 5,
+      "component": 2
+    },
+    "beach_south": {
+      "world": [
+        8410,
+        5147
+      ],
+      "collision": 5,
+      "component": 2
+    },
+    "beach_north": {
+      "world": [
+        9079,
+        3473
+      ],
+      "collision": 5,
+      "component": 2
+    }
+  },
+  "walk_codes": [
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "components": 40,
+  "walkable_samples": 113130,
+  "note": "Read-only survey; no new placement proposed or authorized."
+}

@@ -1,0 +1,184 @@
+{
+  "scenario": "R469 locked-stair",
+  "rom_sha256": "f01635c65bf76e0940c143af03c16548ddc06dbb57360ca52fb2da5dfc4e5cd5",
+  "elf_sha256": "d41983c3a43c7b2c649414bcaf03f25b66a20c7427ead1cc13093fcdeb4dbe4b",
+  "scenario_sha256": "46a14d8d8e1572d10b8fd58fa9f99f36c8dfae1799400f48bdffb0099731502d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      488,
+      456
+    ],
+    "flags": [],
+    "clear": [
+      "0xbb9"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GaolServiceLower"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 287,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 488.0,
+        "y": 0.0,
+        "z": 456.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "before"
+      },
+      "file": "before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.8,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GaolServiceLower",
+          "z": {
+            "max": 465,
+            "min": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 287,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 719,
+        "x": 485.6899719238281,
+        "y": 0.0,
+        "z": 456.956787109375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "blocked"
+      },
+      "file": "blocked.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r469/locked-stair.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 287,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 488.0,
+    "y": 0.0,
+    "z": 456.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 4,
+    "state": {
+      "flags": {},
+      "scene": 287,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 719,
+      "x": 485.6899719238281,
+      "y": 0.0,
+      "z": 456.956787109375,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "32c03113d27b0d661e3b560ba0ea08ce50300f5c97cc81b2999cda46e769cc31",
+    "inputs": 34
+  }
+}

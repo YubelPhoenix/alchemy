@@ -1,0 +1,17 @@
+{
+ "id": "tf_stucco",
+ "label": "TfStucco",
+ "note": "Townforge stucco-town demonstration (library preview); not integrated, not campaign content.",
+ "seed": 5,
+ "size": [44, 34],
+ "library": "stucco",
+ "interior_library": "stucco_interior",
+ "family": {"prefix": "Northroad", "scene_file": "games/tbs/src/scene/northroad.c",
+            "tables": "games/tbs/src/scene/northroad_scene_tables.inc", "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"},
+ "districts": [
+  {"name": "lanes", "kind": "residential"},
+  {"name": "market", "kind": "commercial", "buildings": ["tolbi_inn", "tolbi_shop", "tolbi_house_b", "tolbi_dome"]}
+ ],
+ "vegetation": 0.3,
+ "npcs": 2
+}

@@ -1,0 +1,108 @@
+{
+  "name": "Pass459 Ash Jenna landfall decoy, earned trace accept (diagnostic arrival)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 1,
+    "xz": [
+      408,
+      296
+    ],
+    "flags": [
+      "0x93e",
+      "0xa07",
+      "0xa8b",
+      "0xa8c",
+      "0xa9a",
+      "0xb80",
+      "0x8a7",
+      "0xacc"
+    ],
+    "clear": [
+      "0x950",
+      "0x8aa",
+      "0xaef",
+      "0xaf0",
+      "0xa5b",
+      "0xb87",
+      "0x8e0"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 0.6
+    },
+    {
+      "until": {
+        "flags": {
+          "0x8aa": 1
+        },
+        "dialogue": "open"
+      },
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.8,
+      "max": 12
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb87": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 1.4
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "free": true,
+      "max": 25,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb87": 1,
+          "0xaef": 1,
+          "0xaf0": 0,
+          "0x8e0": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "control-returned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb87",
+          "0xaef",
+          "0xaf0"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_TolbiDocks",
+        "flags": {
+          "0xb87": 1,
+          "0xaef": 1,
+          "0xaf0": 0
+        }
+      }
+    },
+    {
+      "shot": "after-continue"
+    }
+  ]
+}

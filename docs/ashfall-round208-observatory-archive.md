@@ -1,0 +1,23 @@
+# Pass 459 / Round 208 — Transmission Archive
+
+Base: Round204 `35c613448d36af559d07cc11ebf00243de057218`. Runtime commit: `cd6a749a0f6d8bcb99d841aefd4fb8ce69f84556`. Branch: `gpt/round208-observatory`. Spectator Round207 `8c112528c6` and Claude tool branch `2de9de454b` are unchanged. No main merge or remote push.
+
+## Implementation
+- Expanded the installed 48×32 hall into its unused inter-wing recess with an archive and side alcove: 49 additional ordinary walkable cells (661→710), plus two shutter cells when opened. Existing collision, layer dimensions, lens statepack donors, ascent, summit, guardian, and reward preserved. No new required story progression or changes to accepted locations or Claude-owned work.
+- Authored Dunforge floor graph and connecting corridors, Map Factory native three-layer donor copy, Assetforge connectivity guard and Quest Factory puzzle solver. Reused the native-palette armillary and meridian inlay in the new archive. The initial native review identified dark wall pockets and a sparse floor; the final build added these details without changing collision. No actors or choreography, so Eventforge was not needed for this particular room.
+- A fourth, optional optical receiver opens only when all three original lenses are aligned and Reveal is cast over the marked gallery relay. A unique flag `0xb94` restores the independent shutter on subsequent entry/Continue. Original summit gate remains dependent only on the three original lenses. Two additional examine records give environmental clues about ancient transmission paths without identifying any concealed character. Six new message entries 13272–13277, including context-sensitive relay hints; maximum 27 characters per line, three lines per message.
+
+## Native and host verification
+Final ROM SHA256 `74f8453e1e472b2d4813e006ded9b3cbb4cc487558d569dabc81971a54a2502d`; ELF `3e62900db4c8339aef95069195fed91bd43f5c6e9661707fe677a0d4420a32c6`. Both native builds passed. Eight focused host tests passed (including all six lens orders and partial flag states, closed/open connectivity, exact donor restoration, native handler behavior, wrong-position Reveal and repeat activation). Extended the existing C harness to cover actual new handlers, rather than removing its old assertions.
+
+Five final-build mGBA 0.10.5 diagnostic runs (239 passing steps):
+- `locked`: 7, unaligned relay Reveal leaves shutter closed.
+- `aligned`: 33, previously aligned relay, new Reveal, both records, Save/Continue, reciprocal shutter traversal.
+- `earned`: 78, all original lens and archive flags clear initially; native Move/Force/Reveal and fourth Reveal earn the states, read both records, Save/Continue, return to gallery.
+- `connected-late`: 105, original Round190 connected lens route, ascent and summit, repeated Save/Continue and reciprocal return; no new guardian fight.
+- `optics-regression`: 16, original unaligned walk-through does not accidentally earn lens flags.
+
+The early `connected-regression` attempt used an unsuitable early-game party and selected Isaac's Growth, not Ivan's Reveal, so flags failed at step 37. Retained separately. Successful 78/105-step routes use the exact Round190 late diagnostic fixture recovered from Round121 `final-victory/native-save-19.sav` (SHA256 `2e633bf3063ba3369944dc43b3737b72ebe774a525b3d3af31a2e806d2817cb6`), equipped Orb of Force added in empty Isaac inventory slot 9 (patched SHA256 `f36e33d7e25e65150841e3006e284b0a887fe241bae2b81bcd4f6e74475e0ea1`). Other tests use recovered Round203 diagnostic base SHA256 `64cbf6f056e8fae4d4dbe561def058d5e2cee15cc56517e61bb6f502e23f26a1`. Ordinary controller input/readback after boot; not natural campaign progression. Original first-build evidence retained separately. GIF is exact final-ROM replay of aligned route, frames 711–2021 sampled every six emulated frames, 219 native frames, 21.9 seconds, silent. No ROM/ELF/raw saves distributed.
+
+## Remaining work
+Archive is an optional additional mechanism, not a fully redesigned dungeon. Its Reveal event message can appear over the normal black Reveal transition; it needs polished synchronized light effects and architectural depth. The archive is still compact, the two records are short, and the outdoor tower and summit presentation were not redesigned in this round. No author visual acceptance, new guardian/balance test, natural arrival or Suhalla bypass test, full CI, or remote verification. Existing broader D/N/R requirements stay open. Return to balanced rotation (maritime gameplay, characters, Umbral Rift, cinematic runtime, Gaol polish) rather than treating Observatory as the only assignment.

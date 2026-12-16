@@ -1,0 +1,444 @@
+{
+  "scenario": "control-regional-capital",
+  "rom_sha256": "48ff80ec246ed0375d737f366abefd45b766fd6957094c03c368fa7d8918af6e",
+  "elf_sha256": "f80fccd17b9fb9c9d1fa80eecf947a9eab3f6246841a33d4a92b82f63bf3a23d",
+  "scenario_sha256": "e0098898f57f1b528dd807c793c7648ec70109194a3d7ca68d96f67f6a1cfa28",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      520,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 520.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "status": "passed",
+  "observations": [
+    {
+      "label": "before",
+      "scene": "NorthroadCaerVareth",
+      "engine": 734,
+      "clock": 90122,
+      "tasks": [
+        {
+          "callback": 134811601,
+          "priority": 3215,
+          "flags": 0
+        },
+        {
+          "callback": 134271189,
+          "priority": 3210,
+          "flags": 0
+        },
+        {
+          "callback": 134284861,
+          "priority": 3205,
+          "flags": 0
+        },
+        {
+          "callback": 134291097,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134270005,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134314141,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601093,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601717,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602197,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602645,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603145,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603905,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33604245,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603441,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134308093,
+          "priority": 1152,
+          "flags": 0
+        }
+      ],
+      "occupied": 15,
+      "free": 5,
+      "regional_callbacks": [],
+      "x": 520.0,
+      "z": 392.0
+    },
+    {
+      "label": "held",
+      "scene": "NorthroadCaerVareth",
+      "engine": 1334,
+      "clock": 90722,
+      "tasks": [
+        {
+          "callback": 134811601,
+          "priority": 3215,
+          "flags": 0
+        },
+        {
+          "callback": 134271189,
+          "priority": 3210,
+          "flags": 0
+        },
+        {
+          "callback": 134284861,
+          "priority": 3205,
+          "flags": 0
+        },
+        {
+          "callback": 134291097,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134270005,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134314141,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601093,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601717,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602197,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602645,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603145,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603905,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33604245,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603441,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134308093,
+          "priority": 1152,
+          "flags": 0
+        }
+      ],
+      "occupied": 15,
+      "free": 5,
+      "regional_callbacks": [],
+      "x": 520.0,
+      "z": 392.0
+    },
+    {
+      "label": "interior",
+      "scene": "NorthroadCaerVarethIn03",
+      "engine": 1678,
+      "clock": 91041,
+      "tasks": [
+        {
+          "callback": 134811601,
+          "priority": 3215,
+          "flags": 0
+        },
+        {
+          "callback": 134271189,
+          "priority": 3210,
+          "flags": 0
+        },
+        {
+          "callback": 134284861,
+          "priority": 3205,
+          "flags": 0
+        },
+        {
+          "callback": 134291097,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134291657,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134270005,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134314141,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134308093,
+          "priority": 1152,
+          "flags": 0
+        }
+      ],
+      "occupied": 8,
+      "free": 12,
+      "regional_callbacks": [],
+      "x": 136.0,
+      "z": 216.0
+    },
+    {
+      "label": "interior-held",
+      "scene": "NorthroadCaerVarethIn03",
+      "engine": 2278,
+      "clock": 91641,
+      "tasks": [
+        {
+          "callback": 134811601,
+          "priority": 3215,
+          "flags": 0
+        },
+        {
+          "callback": 134271189,
+          "priority": 3210,
+          "flags": 0
+        },
+        {
+          "callback": 134284861,
+          "priority": 3205,
+          "flags": 0
+        },
+        {
+          "callback": 134291097,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134291657,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134270005,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134314141,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134308093,
+          "priority": 1152,
+          "flags": 0
+        }
+      ],
+      "occupied": 8,
+      "free": 12,
+      "regional_callbacks": [],
+      "x": 136.0,
+      "z": 216.0
+    },
+    {
+      "label": "returned",
+      "scene": "NorthroadCaerVareth",
+      "engine": 2433,
+      "clock": 91771,
+      "tasks": [
+        {
+          "callback": 134811601,
+          "priority": 3215,
+          "flags": 0
+        },
+        {
+          "callback": 134271189,
+          "priority": 3210,
+          "flags": 0
+        },
+        {
+          "callback": 134284861,
+          "priority": 3205,
+          "flags": 0
+        },
+        {
+          "callback": 134291097,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134270005,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134314141,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601093,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33601717,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602197,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33602645,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603145,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603905,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33604245,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 33603441,
+          "priority": 3200,
+          "flags": 0
+        },
+        {
+          "callback": 134308093,
+          "priority": 1152,
+          "flags": 0
+        }
+      ],
+      "occupied": 15,
+      "free": 5,
+      "regional_callbacks": [],
+      "x": 472.0,
+      "z": 328.0
+    }
+  ]
+}

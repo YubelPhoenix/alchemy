@@ -1,0 +1,96 @@
+{
+  "name": "Round105 Ninth floor guard victory and automatic east entrance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleNinthFloor",
+    "entrance": 1,
+    "xz": [
+      712,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8d0",
+      "0x8da"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleNinthFloor",
+        "flags": {
+          "0x8d0": 0,
+          "0x8da": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 301,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "guards"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleFloatingLogs",
+        "sequence_result": 2,
+        "flags": {
+          "0x8d0": 1,
+          "0x8da": 0
+        }
+      }
+    },
+    {
+      "shot": "side-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8d0",
+          "0x8da"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsleFloatingLogs",
+        "flags": {
+          "0x8d0": 1,
+          "0x8da": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "note": "Diagnostic corridor approach with boosted party. Actual battle, side-room entry, and Save/Continue; not natural dungeon or balance acceptance."
+}

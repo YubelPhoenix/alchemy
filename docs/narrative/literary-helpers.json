@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "wrappers": [
+    {
+      "scene": "kalay.c",
+      "call": "Kalay_HeartReturnSay",
+      "implementation": "Kalay_PairSay",
+      "source_sha256": "c628fd0f89373472e72e162e3835fd63f1275d05729f41a3c8b2db61beddc5c9",
+      "implementation_sha256": "a256a90ce78f78c44aa78f2400298e5b12364b36fbd067fecf100fddff357b7d",
+      "reason": "Reviewed literal message and actor arguments: macro adds bottom-band bit; Kalay_PairSay sets passed message, shows it with passed actor once, closes portraits and clears speaking flag. No dynamic arguments resolved."
+    },
+    {
+      "scene": "northroad.c",
+      "call": "QuestVeylanRegister_Say",
+      "implementation": "QuestVeylanRegister_Say",
+      "source_sha256": "2b029ea6a7d89741cd8b9c5b9602a9a5dbc35eada42412d02c7d8e8357cd93b4",
+      "implementation_sha256": "eeed7b70cda9ae50ba6e2f19439c270963e82726efe56ec0229d34b88281a48e",
+      "message_index": 1,
+      "actor_index": 0,
+      "reason": "Reviewed literal actor and message arguments; sets message cursor and displays once. Dynamic arguments remain unresolved."
+    },
+    {
+      "scene": "kalay.c",
+      "call": "Kalay_PairSay",
+      "implementation": "Kalay_PairSay",
+      "source_sha256": "c628fd0f89373472e72e162e3835fd63f1275d05729f41a3c8b2db61beddc5c9",
+      "implementation_sha256": "a256a90ce78f78c44aa78f2400298e5b12364b36fbd067fecf100fddff357b7d",
+      "message_index": 0,
+      "actor_index": 1,
+      "reason": "Reviewed literal actor and message arguments; sets message cursor and displays once. Dynamic arguments remain unresolved."
+    }
+  ]
+}

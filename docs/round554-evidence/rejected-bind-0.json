@@ -1,0 +1,908 @@
+{
+  "scenario": "Lalivero Kegare late-cycle Bind candidate",
+  "rom_sha256": "f7baf97f2b3b9b910d348742fa45f51e12f25287a0c9299e1a056ac2e3e58c2f",
+  "elf_sha256": "25994d0be9d5e38d24a5597c615428faa66d4aacf013f36de81f31ba9caa3e13",
+  "scenario_sha256": "631cdcccb5f5ca2c66856e484d361d821d729231767b81c66a41141e06f66cc2",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      392,
+      328
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa2b",
+      "0xa21",
+      "0xa1c"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "actor_xz": {
+            "28": [
+              392,
+              312
+            ]
+          },
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 626,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 328.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1500,
+        "ppMax": 250,
+        "hp": 1500,
+        "pp": 250,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "28": [
+          392.0,
+          312.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 778,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 326.51190185546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1500,
+        "ppMax": 250,
+        "hp": 1500,
+        "pp": 250,
+        "talk_actor": 28,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "challenge-choice"
+      },
+      "file": "challenge-choice.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "challenge-accepted"
+      },
+      "file": "challenge-accepted.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "max": 80,
+        "hold": 0.18,
+        "wait": 0.6
+      },
+      "presses": 24
+    },
+    {
+      "i": 8,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "battle_checkpoint": "kegare-formation"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 394,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 3
+            },
+            "unit": 0,
+            "level": 1,
+            "hp": 1500,
+            "hp_max": 1500,
+            "pp": 250,
+            "pp_max": 250,
+            "attack": 25,
+            "defense": 700,
+            "agility": 10,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 2
+            },
+            "unit": 1,
+            "level": 1,
+            "hp": 1500,
+            "hp_max": 1500,
+            "pp": 250,
+            "pp_max": 250,
+            "attack": 24,
+            "defense": 700,
+            "agility": 9,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "90": 1,
+              "136": 1,
+              "166": 1,
+              "180": 1
+            },
+            "unit": 2,
+            "level": 4,
+            "hp": 1500,
+            "hp_max": 1500,
+            "pp": 250,
+            "pp_max": 250,
+            "attack": 19,
+            "defense": 700,
+            "agility": 45,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "57": 1,
+              "104": 1,
+              "128": 1,
+              "157": 1,
+              "180": 1,
+              "187": 1,
+              "188": 1
+            },
+            "unit": 3,
+            "level": 10,
+            "hp": 1500,
+            "hp_max": 1500,
+            "pp": 250,
+            "pp_max": 250,
+            "attack": 73,
+            "defense": 700,
+            "agility": 45,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 34,
+            "hp": 5600,
+            "hp_max": 5600,
+            "pp": 180,
+            "pp_max": 180,
+            "attack": 350,
+            "defense": 100,
+            "agility": 160,
+            "enemy_id": 178
+          }
+        ]
+      },
+      "file": "kegare-formation.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "fixture_scope": "synthetic boosted HP/DEF/PP; no balance claim",
+  "fixture_sha256": "c394b9f5d4947f2112b1c2163a2b363cec8f54666177683cfdb0fa2805dace49",
+  "actions": [
+    {
+      "frame": 192,
+      "round": 1,
+      "ability": 31,
+      "targets": [
+        0,
+        1,
+        2
+      ],
+      "nextslot": 1,
+      "mia_seal": 0,
+      "mia_hp": 1500,
+      "mia_pp": 325,
+      "shot": "kegare-192-31-slot-1.png"
+    },
+    {
+      "frame": 438,
+      "round": 1,
+      "ability": 121,
+      "targets": [
+        3
+      ],
+      "nextslot": 2,
+      "mia_seal": 0,
+      "mia_hp": 1500,
+      "mia_pp": 325,
+      "shot": "kegare-438-121-slot-2.png"
+    },
+    {
+      "frame": 906,
+      "round": 2,
+      "ability": 32,
+      "targets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nextslot": 3,
+      "mia_seal": 0,
+      "mia_hp": 1500,
+      "mia_pp": 325,
+      "shot": "kegare-906-32-slot-3.png"
+    },
+    {
+      "frame": 1290,
+      "round": 2,
+      "ability": 1,
+      "targets": [
+        3
+      ],
+      "nextslot": 4,
+      "mia_seal": 0,
+      "mia_hp": 1423,
+      "mia_pp": 325,
+      "shot": "kegare-1290-1-slot-4.png"
+    },
+    {
+      "frame": 1668,
+      "round": 3,
+      "ability": 427,
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "nextslot": 5,
+      "mia_seal": 0,
+      "mia_hp": 1422,
+      "mia_pp": 325,
+      "shot": "kegare-1668-427-slot-5.png"
+    },
+    {
+      "frame": 1881,
+      "round": 3,
+      "ability": 427,
+      "targets": [
+        3
+      ],
+      "nextslot": 6,
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 325,
+      "shot": "kegare-1881-427-slot-6.png"
+    },
+    {
+      "frame": 1890,
+      "round": 3,
+      "ability": 126,
+      "targets": [
+        3
+      ],
+      "nextslot": 6,
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 325,
+      "shot": "kegare-1890-126-slot-6.png"
+    },
+    {
+      "frame": 2358,
+      "round": 4,
+      "ability": 121,
+      "targets": [
+        3
+      ],
+      "nextslot": 7,
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318,
+      "shot": "kegare-2358-121-slot-7.png"
+    }
+  ],
+  "guard_rounds": [
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "commands": [
+        {
+          "member": 0,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 1,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 2,
+          "command": "defend",
+          "confirmed": true
+        },
+        {
+          "member": 3,
+          "command": "defend",
+          "confirmed": true
+        }
+      ],
+      "skipped": []
+    }
+  ],
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 1500,
+    "ppMax": 250,
+    "hp": 1500,
+    "pp": 250,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "loop_progress": {
+    "index": 7,
+    "presses": 24,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 394,
+      "sequence_result": 0,
+      "frame": 2011,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 326.51190185546875,
+      "facing": 32512,
+      "coins": 0,
+      "hpMax": 1500,
+      "ppMax": 250,
+      "hp": 1500,
+      "pp": 250,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    },
+    "unmet": []
+  },
+  "initial_battle": {
+    "active": true,
+    "scene": 510,
+    "formation": 394,
+    "playback_phase": 0,
+    "party": [
+      {
+        "inventory": {
+          "15": 1,
+          "89": 1,
+          "127": 1,
+          "180": 3
+        },
+        "unit": 0,
+        "level": 1,
+        "hp": 1500,
+        "hp_max": 1500,
+        "pp": 250,
+        "pp_max": 250,
+        "attack": 25,
+        "defense": 700,
+        "agility": 10,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "15": 1,
+          "89": 1,
+          "127": 1,
+          "180": 2
+        },
+        "unit": 1,
+        "level": 1,
+        "hp": 1500,
+        "hp_max": 1500,
+        "pp": 250,
+        "pp_max": 250,
+        "attack": 24,
+        "defense": 700,
+        "agility": 9,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "55": 1,
+          "90": 1,
+          "136": 1,
+          "166": 1,
+          "180": 1
+        },
+        "unit": 2,
+        "level": 4,
+        "hp": 1500,
+        "hp_max": 1500,
+        "pp": 250,
+        "pp_max": 250,
+        "attack": 19,
+        "defense": 700,
+        "agility": 45,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "57": 1,
+          "104": 1,
+          "128": 1,
+          "157": 1,
+          "180": 1,
+          "187": 1,
+          "188": 1
+        },
+        "unit": 3,
+        "level": 10,
+        "hp": 1500,
+        "hp_max": 1500,
+        "pp": 250,
+        "pp_max": 250,
+        "attack": 73,
+        "defense": 700,
+        "agility": 45,
+        "enemy_id": null
+      }
+    ],
+    "enemies": [
+      {
+        "inventory": {},
+        "unit": 128,
+        "level": 34,
+        "hp": 5600,
+        "hp_max": 5600,
+        "pp": 180,
+        "pp_max": 180,
+        "attack": 350,
+        "defense": 100,
+        "agility": 160,
+        "enemy_id": 178
+      }
+    ]
+  },
+  "observed": {
+    "frame": 2358,
+    "round": 4,
+    "ability": 121,
+    "targets": [
+      3
+    ],
+    "nextslot": 7,
+    "mia_seal": 0,
+    "mia_hp": 1399,
+    "mia_pp": 318,
+    "shot": "kegare-2358-121-slot-7.png"
+  },
+  "film": [
+    {
+      "frame": 2358,
+      "shot": "film/02358.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2364,
+      "shot": "film/02364.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2370,
+      "shot": "film/02370.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2376,
+      "shot": "film/02376.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2382,
+      "shot": "film/02382.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2388,
+      "shot": "film/02388.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2394,
+      "shot": "film/02394.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2400,
+      "shot": "film/02400.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2406,
+      "shot": "film/02406.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2412,
+      "shot": "film/02412.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2418,
+      "shot": "film/02418.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2424,
+      "shot": "film/02424.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2430,
+      "shot": "film/02430.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2436,
+      "shot": "film/02436.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2442,
+      "shot": "film/02442.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2448,
+      "shot": "film/02448.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2454,
+      "shot": "film/02454.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2460,
+      "shot": "film/02460.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2466,
+      "shot": "film/02466.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2472,
+      "shot": "film/02472.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2478,
+      "shot": "film/02478.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2484,
+      "shot": "film/02484.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2490,
+      "shot": "film/02490.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2496,
+      "shot": "film/02496.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2502,
+      "shot": "film/02502.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2508,
+      "shot": "film/02508.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2514,
+      "shot": "film/02514.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    },
+    {
+      "frame": 2520,
+      "shot": "film/02520.png",
+      "mia_seal": 0,
+      "mia_hp": 1399,
+      "mia_pp": 318
+    }
+  ],
+  "post_action": {
+    "frame": 2520,
+    "shot": "film/02520.png",
+    "mia_seal": 0,
+    "mia_hp": 1399,
+    "mia_pp": 318
+  }
+}

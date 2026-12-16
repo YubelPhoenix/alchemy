@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/detached_registration.py", line 98, in <module>
+    a=p.parse_args();print(json.dumps(review(a.spec,a.editor,a.out,a.compiler.resolve()),indent=2))
+                                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/detached_registration.py", line 77, in review
+    require(expected.size==image.size and expected.tobytes()==image.tobytes(), 'registered renderer differs from builder')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/editor_bridge.py", line 23, in require
+    raise ValueError(message)
+ValueError: registered renderer differs from builder

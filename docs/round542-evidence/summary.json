@@ -1,0 +1,35 @@
+{
+  "base": "0c038ced17cba34bcbc318b8aec05ebda34a2d6a",
+  "rom_sha256": "edc79d5955f46b0fd7cbaf6273045f5cc30bc9eeb112cfcaa81c456fb55294ae",
+  "elf_sha256": "0a163a2365fd2cccdfd5527ed0a8a1a2f486129a174efea23dea37c341cb2762",
+  "geometry": {
+    "before": 54,
+    "after": 32,
+    "added": 81,
+    "lost": [],
+    "changed_ground_cells": 208
+  },
+  "map_factory": "passed",
+  "quest_solver": "passed",
+  "ashcol_findings": 0,
+  "native_steps": 89,
+  "exact_rgb_replay_checks": 30,
+  "focused_host_tests": 8,
+  "gif_samples": 172,
+  "contact_sheet_stops": 30,
+  "scope": "Local F2 physical gallery and collapsed burial annex; connected seeded F1 witnesses, Reveal, F2 gallery and memorial, Save/Continue and reciprocal return. No new puzzle, genuine elevation, combat, public linkage or shared allocations. Full viewport coverage not measured; fixed stops cover tested route. Initial full build timed out; resumed build passed. Full host suite and remote CI not run.",
+  "artifacts": {
+    "Ashfall-R542-native-traversal.gif": {
+      "bytes": 4558347,
+      "sha256": "914013dcf63a7d75dd5fa5cbb59a74b934dc8189e7d0cd3268f42ef8c774af0b"
+    },
+    "Ashfall-R542-native-contact-sheet.png": {
+      "bytes": 369638,
+      "sha256": "b1ec50835bf851e0258c3ab76c8d671f6a8f1f865b39b833384660ef33638b4d"
+    },
+    "Ashfall-R542-native-overview.png": {
+      "bytes": 58313,
+      "sha256": "19f47c468d127607d4572413dfbc791c5de3d38135033fd1284cb921066510e0"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "vault-bridge-route",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        5732,
+        1460
+      ],
+      "tol": 5,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "walk_to": [
+        5740,
+        1436
+      ],
+      "tol": 4,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "walk_to": [
+        5816,
+        1436
+      ],
+      "tol": 5,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "shot": "bridge-crossed"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_WorldMap"
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "row": 169,
+  "expected_abilities": [
+    488,
+    429,
+    1,
+    166,
+    176,
+    429,
+    1,
+    429
+  ],
+  "parties": [
+    {
+      "label": "R495 synthetic level-30 one-Djinn-per-hero",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 30,
+          "hp": 342,
+          "atk": 309,
+          "def": 188,
+          "agi": 114
+        },
+        {
+          "name": "Garet",
+          "level": 30,
+          "hp": 320,
+          "atk": 272,
+          "def": 139,
+          "agi": 107
+        },
+        {
+          "name": "Ivan",
+          "level": 30,
+          "hp": 180,
+          "atk": 164,
+          "def": 106,
+          "agi": 274
+        },
+        {
+          "name": "Mia",
+          "level": 30,
+          "hp": 269,
+          "atk": 209,
+          "def": 162,
+          "agi": 115
+        }
+      ]
+    }
+  ]
+}

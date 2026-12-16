@@ -1,0 +1,6 @@
+{
+  "name": "LamakanDesert_AshAddressesIsaac",
+  "doc": "Return Ash Jenna's attention to Isaac before he challenges her motive. Existing caller owns the event and portrait-aware speech.",
+  "actors": ["ACTOR_LAMAKAN_ASH_JENNA", "ACTOR_PARTY_LEADER"],
+  "beats": [{"face": "ACTOR_LAMAKAN_ASH_JENNA", "toward": "ACTOR_PARTY_LEADER"}, {"wait": 10}]
+}

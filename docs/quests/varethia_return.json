@@ -1,0 +1,139 @@
+{
+  "id": "varethia_return",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_sepulcher.inc",
+  "flags": [
+    "reported"
+  ],
+  "messages": {
+    "report": "The captain heard the dead king speak. The tombs hold two burials.",
+    "isaac": "The first kings guarded a passage between lands. Someone may have opened it.",
+    "verdict": "Then neither seal is proof of a rightful king. I will hear the families of the missing.",
+    "named": "The miller gave his name. He need not face the soldiers alone.",
+    "sealed": "The miller will remain unnamed. The stones are our witnesses now.",
+    "again": "The families can speak here. We still do not know who opened the passage.",
+    "hollow": "Two burials? Seek the first crown in the Sepulcher of Kings. Its old oath may explain them.",
+    "dunrath": "The captain has given you the record. Ask the keeper at Hollow Crown about the two burials.",
+    "mother": "The court will hear me now? I still have his coat. I will take it with me."
+  },
+  "npcs": [
+    {
+      "name": "registrar",
+      "table": "sNorthroadCaerVarethIn08Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "reported"
+          },
+          "script": [
+            {
+              "say": "again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              },
+              {
+                "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+              },
+              {
+                "flag": "FLAG_HOLLOW_CROWN_PROOF"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_PROOF"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "report"
+            },
+            {
+              "say_leader": "isaac"
+            },
+            {
+              "say": "verdict"
+            },
+            {
+              "if": {
+                "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+              },
+              "then": [
+                {
+                  "say": "named"
+                }
+              ],
+              "else": [
+                {
+                  "say": "sealed"
+                }
+              ]
+            },
+            {
+              "set": "reported"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              },
+              {
+                "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+              },
+              {
+                "flag": "FLAG_HOLLOW_CROWN_PROOF"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "hollow"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              },
+              {
+                "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "dunrath"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mother",
+      "table": "sNorthroadCaerVarethIn03Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "reported"
+          },
+          "script": [
+            {
+              "say": "mother"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

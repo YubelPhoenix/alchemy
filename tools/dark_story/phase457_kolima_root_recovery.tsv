@@ -1,0 +1,4 @@
+# Three baseline-identical vanilla replacements and one conditional recovery cue.
+05247	message	{text_effect:4}I...{pause_20_skippable} I can't...\nMy legs won't obey me!{end_wait}
+05383	message	What of the saplings?\nDid the stones change\nthem as well, Tret?{end_wait}
+12693	MsgWeyardTretRootsSecured	The roots are free.\nThe Water of Hermes\ncan reach them now.{end_wait}

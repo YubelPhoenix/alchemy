@@ -1,0 +1,3512 @@
+{
+  "evidence": "STATIC host model; actor cells and waypoint cells excluded; not native collision or dialogue evidence",
+  "actors": [
+    {
+      "map": "exterior",
+      "id": 8,
+      "name": "gate_watch",
+      "pixel": [
+        344,
+        552
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            344,
+            576
+          ],
+          "face": "N",
+          "cell": [
+            21,
+            36
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            344,
+            572
+          ],
+          "face": "N",
+          "cell": [
+            21,
+            35
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            344,
+            568
+          ],
+          "face": "N",
+          "cell": [
+            21,
+            35
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            344,
+            580
+          ],
+          "face": "N",
+          "cell": [
+            21,
+            36
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            320,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            20,
+            34
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            324,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            20,
+            34
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            328,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            20,
+            34
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            316,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            19,
+            34
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            368,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            23,
+            34
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            364,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            22,
+            34
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            360,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            22,
+            34
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            372,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            23,
+            34
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 9,
+      "name": "well_keeper",
+      "pixel": [
+        376,
+        360
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            376,
+            384
+          ],
+          "face": "N",
+          "cell": [
+            23,
+            24
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            376,
+            388
+          ],
+          "face": "N",
+          "cell": [
+            23,
+            24
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            376,
+            336
+          ],
+          "face": "S",
+          "cell": [
+            23,
+            21
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            376,
+            340
+          ],
+          "face": "S",
+          "cell": [
+            23,
+            21
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            376,
+            344
+          ],
+          "face": "S",
+          "cell": [
+            23,
+            21
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            352,
+            360
+          ],
+          "face": "E",
+          "cell": [
+            22,
+            22
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            356,
+            360
+          ],
+          "face": "E",
+          "cell": [
+            22,
+            22
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            360,
+            360
+          ],
+          "face": "E",
+          "cell": [
+            22,
+            22
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            348,
+            360
+          ],
+          "face": "E",
+          "cell": [
+            21,
+            22
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            400,
+            360
+          ],
+          "face": "W",
+          "cell": [
+            25,
+            22
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            396,
+            360
+          ],
+          "face": "W",
+          "cell": [
+            24,
+            22
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            392,
+            360
+          ],
+          "face": "W",
+          "cell": [
+            24,
+            22
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            404,
+            360
+          ],
+          "face": "W",
+          "cell": [
+            25,
+            22
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 10,
+      "name": "supply_worker",
+      "pixel": [
+        120,
+        408
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          120,
+          392
+        ],
+        [
+          120,
+          408
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            120,
+            428
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            26
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            424
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            26
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            96,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            25
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            100,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            25
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            25
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            144,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            9,
+            25
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            148,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            9,
+            25
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 11,
+      "name": "child_one",
+      "pixel": [
+        392,
+        264
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          392,
+          280
+        ],
+        [
+          392,
+          264
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            392,
+            288
+          ],
+          "face": "N",
+          "cell": [
+            24,
+            18
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            392,
+            292
+          ],
+          "face": "N",
+          "cell": [
+            24,
+            18
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            392,
+            240
+          ],
+          "face": "S",
+          "cell": [
+            24,
+            15
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            392,
+            244
+          ],
+          "face": "S",
+          "cell": [
+            24,
+            15
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            392,
+            248
+          ],
+          "face": "S",
+          "cell": [
+            24,
+            15
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            416,
+            264
+          ],
+          "face": "W",
+          "cell": [
+            26,
+            16
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            412,
+            264
+          ],
+          "face": "W",
+          "cell": [
+            25,
+            16
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            408,
+            264
+          ],
+          "face": "W",
+          "cell": [
+            25,
+            16
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            420,
+            264
+          ],
+          "face": "W",
+          "cell": [
+            26,
+            16
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 12,
+      "name": "gate_relief",
+      "pixel": [
+        296,
+        552
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            296,
+            576
+          ],
+          "face": "N",
+          "cell": [
+            18,
+            36
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            296,
+            572
+          ],
+          "face": "N",
+          "cell": [
+            18,
+            35
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            296,
+            568
+          ],
+          "face": "N",
+          "cell": [
+            18,
+            35
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            296,
+            580
+          ],
+          "face": "N",
+          "cell": [
+            18,
+            36
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            296,
+            528
+          ],
+          "face": "S",
+          "cell": [
+            18,
+            33
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            296,
+            532
+          ],
+          "face": "S",
+          "cell": [
+            18,
+            33
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            296,
+            536
+          ],
+          "face": "S",
+          "cell": [
+            18,
+            33
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            296,
+            524
+          ],
+          "face": "S",
+          "cell": [
+            18,
+            32
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            272,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            17,
+            34
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            276,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            17,
+            34
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            280,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            17,
+            34
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            268,
+            552
+          ],
+          "face": "E",
+          "cell": [
+            16,
+            34
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            320,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            20,
+            34
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            316,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            19,
+            34
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            312,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            19,
+            34
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            324,
+            552
+          ],
+          "face": "W",
+          "cell": [
+            20,
+            34
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 13,
+      "name": "scout",
+      "pixel": [
+        456,
+        568
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            456,
+            588
+          ],
+          "face": "N",
+          "cell": [
+            28,
+            36
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            456,
+            584
+          ],
+          "face": "N",
+          "cell": [
+            28,
+            36
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            456,
+            544
+          ],
+          "face": "S",
+          "cell": [
+            28,
+            34
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            456,
+            548
+          ],
+          "face": "S",
+          "cell": [
+            28,
+            34
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            456,
+            552
+          ],
+          "face": "S",
+          "cell": [
+            28,
+            34
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            456,
+            540
+          ],
+          "face": "S",
+          "cell": [
+            28,
+            33
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            432,
+            568
+          ],
+          "face": "E",
+          "cell": [
+            27,
+            35
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            436,
+            568
+          ],
+          "face": "E",
+          "cell": [
+            27,
+            35
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            440,
+            568
+          ],
+          "face": "E",
+          "cell": [
+            27,
+            35
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            428,
+            568
+          ],
+          "face": "E",
+          "cell": [
+            26,
+            35
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            476,
+            568
+          ],
+          "face": "W",
+          "cell": [
+            29,
+            35
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            472,
+            568
+          ],
+          "face": "W",
+          "cell": [
+            29,
+            35
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 14,
+      "name": "patrol",
+      "pixel": [
+        488,
+        280
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            488,
+            252
+          ],
+          "face": "S",
+          "cell": [
+            30,
+            15
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            464,
+            280
+          ],
+          "face": "E",
+          "cell": [
+            29,
+            17
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            468,
+            280
+          ],
+          "face": "E",
+          "cell": [
+            29,
+            17
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            472,
+            280
+          ],
+          "face": "E",
+          "cell": [
+            29,
+            17
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            460,
+            280
+          ],
+          "face": "E",
+          "cell": [
+            28,
+            17
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 15,
+      "name": "child_two",
+      "pixel": [
+        360,
+        408
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            360,
+            428
+          ],
+          "face": "N",
+          "cell": [
+            22,
+            26
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            360,
+            424
+          ],
+          "face": "N",
+          "cell": [
+            22,
+            26
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            360,
+            384
+          ],
+          "face": "S",
+          "cell": [
+            22,
+            24
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            360,
+            388
+          ],
+          "face": "S",
+          "cell": [
+            22,
+            24
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            360,
+            392
+          ],
+          "face": "S",
+          "cell": [
+            22,
+            24
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            360,
+            380
+          ],
+          "face": "S",
+          "cell": [
+            22,
+            23
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            336,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            21,
+            25
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            340,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            21,
+            25
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            344,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            21,
+            25
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            332,
+            408
+          ],
+          "face": "E",
+          "cell": [
+            20,
+            25
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            384,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            24,
+            25
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            380,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            23,
+            25
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            376,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            23,
+            25
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            388,
+            408
+          ],
+          "face": "W",
+          "cell": [
+            24,
+            25
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 16,
+      "name": "carpenter",
+      "pixel": [
+        152,
+        456
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            152,
+            432
+          ],
+          "face": "S",
+          "cell": [
+            9,
+            27
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            152,
+            436
+          ],
+          "face": "S",
+          "cell": [
+            9,
+            27
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            152,
+            440
+          ],
+          "face": "S",
+          "cell": [
+            9,
+            27
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            152,
+            428
+          ],
+          "face": "S",
+          "cell": [
+            9,
+            26
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "exterior",
+      "id": 17,
+      "name": "outside_resident",
+      "pixel": [
+        312,
+        488
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          312,
+          472
+        ],
+        [
+          312,
+          488
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            312,
+            512
+          ],
+          "face": "N",
+          "cell": [
+            19,
+            32
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            312,
+            508
+          ],
+          "face": "N",
+          "cell": [
+            19,
+            31
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            312,
+            504
+          ],
+          "face": "N",
+          "cell": [
+            19,
+            31
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            312,
+            516
+          ],
+          "face": "N",
+          "cell": [
+            19,
+            32
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            312,
+            460
+          ],
+          "face": "S",
+          "cell": [
+            19,
+            28
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            288,
+            488
+          ],
+          "face": "E",
+          "cell": [
+            18,
+            30
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            292,
+            488
+          ],
+          "face": "E",
+          "cell": [
+            18,
+            30
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            296,
+            488
+          ],
+          "face": "E",
+          "cell": [
+            18,
+            30
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            284,
+            488
+          ],
+          "face": "E",
+          "cell": [
+            17,
+            30
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            332,
+            488
+          ],
+          "face": "W",
+          "cell": [
+            20,
+            30
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            328,
+            488
+          ],
+          "face": "W",
+          "cell": [
+            20,
+            30
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "inn",
+      "id": 8,
+      "name": "innkeeper",
+      "pixel": [
+        264,
+        120
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            264,
+            144
+          ],
+          "face": "N",
+          "cell": [
+            16,
+            9
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            264,
+            148
+          ],
+          "face": "N",
+          "cell": [
+            16,
+            9
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            240,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            15,
+            7
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            244,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            15,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            248,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            15,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            236,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            14,
+            7
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            288,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            18,
+            7
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            284,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            17,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            280,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            17,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            292,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            18,
+            7
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "inn",
+      "id": 9,
+      "name": "guest",
+      "pixel": [
+        104,
+        104
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          104,
+          88
+        ],
+        [
+          104,
+          104
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            104,
+            128
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            104,
+            124
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            120
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            104,
+            132
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            8
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            104,
+            76
+          ],
+          "face": "S",
+          "cell": [
+            6,
+            4
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            80,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            84,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            76,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            4,
+            6
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            128,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            124,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            132,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            6
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "item_shop",
+      "id": 8,
+      "name": "supply_keeper",
+      "pixel": [
+        72,
+        104
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            72,
+            128
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            72,
+            132
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            8
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            72,
+            80
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            72,
+            84
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            72,
+            88
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            72,
+            76
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            4
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            48,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            52,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            56,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            44,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            2,
+            6
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            92,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "item_shop",
+      "id": 9,
+      "name": "herbalist",
+      "pixel": [
+        152,
+        152
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          152,
+          136
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            152,
+            176
+          ],
+          "face": "N",
+          "cell": [
+            9,
+            11
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            152,
+            172
+          ],
+          "face": "N",
+          "cell": [
+            9,
+            10
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            152,
+            168
+          ],
+          "face": "N",
+          "cell": [
+            9,
+            10
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            152,
+            180
+          ],
+          "face": "N",
+          "cell": [
+            9,
+            11
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            152,
+            124
+          ],
+          "face": "S",
+          "cell": [
+            9,
+            7
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "hall",
+      "id": 8,
+      "name": "elder",
+      "pixel": [
+        136,
+        120
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            136,
+            96
+          ],
+          "face": "S",
+          "cell": [
+            8,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            136,
+            100
+          ],
+          "face": "S",
+          "cell": [
+            8,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            136,
+            104
+          ],
+          "face": "S",
+          "cell": [
+            8,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            136,
+            92
+          ],
+          "face": "S",
+          "cell": [
+            8,
+            5
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            112,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            116,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            108,
+            120
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            7
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            160,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            10,
+            7
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            156,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            9,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            152,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            9,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            164,
+            120
+          ],
+          "face": "W",
+          "cell": [
+            10,
+            7
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "hall",
+      "id": 9,
+      "name": "record_keeper",
+      "pixel": [
+        120,
+        72
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            120,
+            96
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            120,
+            92
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            5
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            88
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            5
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            120,
+            100
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            6
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            96,
+            72
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            4
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            100,
+            72
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            4
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            72
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            4
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            140,
+            72
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            4
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            136,
+            72
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            4
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "hall",
+      "id": 10,
+      "name": "cook",
+      "pixel": [
+        72,
+        152
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          72,
+          136
+        ],
+        [
+          72,
+          152
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            72,
+            176
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            11
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            72,
+            172
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            10
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            72,
+            168
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            10
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            72,
+            180
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            11
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            72,
+            124
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            7
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            48,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            9
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            52,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            56,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            9
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            44,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            2,
+            9
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            92,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            9
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "west_home",
+      "id": 8,
+      "name": "west_resident",
+      "pixel": [
+        168,
+        184
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            168,
+            208
+          ],
+          "face": "N",
+          "cell": [
+            10,
+            13
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            168,
+            204
+          ],
+          "face": "N",
+          "cell": [
+            10,
+            12
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            168,
+            200
+          ],
+          "face": "N",
+          "cell": [
+            10,
+            12
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            168,
+            212
+          ],
+          "face": "N",
+          "cell": [
+            10,
+            13
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            168,
+            160
+          ],
+          "face": "S",
+          "cell": [
+            10,
+            10
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            168,
+            164
+          ],
+          "face": "S",
+          "cell": [
+            10,
+            10
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            168,
+            168
+          ],
+          "face": "S",
+          "cell": [
+            10,
+            10
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            168,
+            156
+          ],
+          "face": "S",
+          "cell": [
+            10,
+            9
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            144,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            9,
+            11
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            148,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            9,
+            11
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            152,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            9,
+            11
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            140,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            8,
+            11
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "west_home",
+      "id": 9,
+      "name": "mender",
+      "pixel": [
+        88,
+        152
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            88,
+            128
+          ],
+          "face": "S",
+          "cell": [
+            5,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            88,
+            132
+          ],
+          "face": "S",
+          "cell": [
+            5,
+            8
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            136
+          ],
+          "face": "S",
+          "cell": [
+            5,
+            8
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            88,
+            124
+          ],
+          "face": "S",
+          "cell": [
+            5,
+            7
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            64,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            4,
+            9
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            68,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            4,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            72,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            4,
+            9
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            60,
+            152
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            9
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            112,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            9
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            108,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            6,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            6,
+            9
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            116,
+            152
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            9
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "weapon_shop",
+      "id": 8,
+      "name": "smith",
+      "pixel": [
+        72,
+        104
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            72,
+            128
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            72,
+            132
+          ],
+          "face": "N",
+          "cell": [
+            4,
+            8
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            72,
+            80
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            72,
+            84
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            72,
+            88
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            5
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            72,
+            76
+          ],
+          "face": "S",
+          "cell": [
+            4,
+            4
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            48,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            52,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            56,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            3,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            44,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            2,
+            6
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            92,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            5,
+            6
+          ],
+          "distance": 16
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "weapon_shop",
+      "id": 9,
+      "name": "armor",
+      "pixel": [
+        184,
+        104
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            184,
+            128
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            184,
+            132
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            8
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            184,
+            80
+          ],
+          "face": "S",
+          "cell": [
+            11,
+            5
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            184,
+            84
+          ],
+          "face": "S",
+          "cell": [
+            11,
+            5
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            184,
+            88
+          ],
+          "face": "S",
+          "cell": [
+            11,
+            5
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            184,
+            76
+          ],
+          "face": "S",
+          "cell": [
+            11,
+            4
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            160,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            164,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            168,
+            104
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            208,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            13,
+            6
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            204,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            12,
+            6
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            200,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            12,
+            6
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            212,
+            104
+          ],
+          "face": "W",
+          "cell": [
+            13,
+            6
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "east_home",
+      "id": 8,
+      "name": "child_three",
+      "pixel": [
+        184,
+        136
+      ],
+      "moving": true,
+      "waypoints": [
+        [
+          184,
+          120
+        ],
+        [
+          184,
+          136
+        ]
+      ],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            184,
+            160
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            10
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            184,
+            156
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            184,
+            152
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            9
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            184,
+            164
+          ],
+          "face": "N",
+          "cell": [
+            11,
+            10
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            160,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            164,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            8
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            168,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            10,
+            8
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            156,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            9,
+            8
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            208,
+            136
+          ],
+          "face": "W",
+          "cell": [
+            13,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            204,
+            136
+          ],
+          "face": "W",
+          "cell": [
+            12,
+            8
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            200,
+            136
+          ],
+          "face": "W",
+          "cell": [
+            12,
+            8
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            212,
+            136
+          ],
+          "face": "W",
+          "cell": [
+            13,
+            8
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "east_home",
+      "id": 9,
+      "name": "east_resident",
+      "pixel": [
+        104,
+        184
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            104,
+            208
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            13
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            104,
+            204
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            12
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            200
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            12
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            104,
+            212
+          ],
+          "face": "N",
+          "cell": [
+            6,
+            13
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            80,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            11
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            84,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            11
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            88,
+            184
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            11
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            128,
+            184
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            11
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            124,
+            184
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            11
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            184
+          ],
+          "face": "W",
+          "cell": [
+            7,
+            11
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            132,
+            184
+          ],
+          "face": "W",
+          "cell": [
+            8,
+            11
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    },
+    {
+      "map": "south_home",
+      "id": 8,
+      "name": "south_resident",
+      "pixel": [
+        120,
+        136
+      ],
+      "moving": false,
+      "waypoints": [],
+      "candidate_approaches": [
+        {
+          "pixel": [
+            120,
+            160
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            10
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            120,
+            156
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            9
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            152
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            9
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            120,
+            164
+          ],
+          "face": "N",
+          "cell": [
+            7,
+            10
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            120,
+            112
+          ],
+          "face": "S",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            120,
+            116
+          ],
+          "face": "S",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            120,
+            120
+          ],
+          "face": "S",
+          "cell": [
+            7,
+            7
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            120,
+            108
+          ],
+          "face": "S",
+          "cell": [
+            7,
+            6
+          ],
+          "distance": 28
+        },
+        {
+          "pixel": [
+            96,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            8
+          ],
+          "distance": 24
+        },
+        {
+          "pixel": [
+            100,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            8
+          ],
+          "distance": 20
+        },
+        {
+          "pixel": [
+            104,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            6,
+            8
+          ],
+          "distance": 16
+        },
+        {
+          "pixel": [
+            92,
+            136
+          ],
+          "face": "E",
+          "cell": [
+            5,
+            8
+          ],
+          "distance": 28
+        }
+      ],
+      "status": "static-planned"
+    }
+  ]
+}

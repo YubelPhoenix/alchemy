@@ -1,0 +1,186 @@
+{
+  "name": "R561 Gondowan Heart tactical and dispatch north",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GondowanPassage",
+    "entrance": 2,
+    "xz": [
+      152,
+      440
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0x9a0",
+      "0xac0"
+    ],
+    "clear": [
+      "0xbe0",
+      "0xbe1",
+      "0xac1",
+      "0xac2",
+      "0xac3",
+      "0xac4",
+      "0xac8",
+      "0x98a",
+      "0x110",
+      "0xa01",
+      "0xa22",
+      "0xa0e"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xbe0": 0,
+          "0xbe1": 1,
+          "0xac0": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.2,
+      "wait": 1.0
+    },
+    {
+      "shot": "heart-opening"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 426,
+        "flags": {
+          "0xbe0": 0,
+          "0xac0": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "heart-gondowan-entry"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5,
+        "plan": [
+          "cure-or-attack",
+          "attack",
+          "psy:0",
+          "attack"
+        ]
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xbe0": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "shot": "dispatch-start"
+    },
+    {
+      "until": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xac3": 1,
+          "0xbe1": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "dispatch-end"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbe0": 1,
+          "0xac0": 0,
+          "0xac3": 1,
+          "0xac4": 1,
+          "0xac8": 1,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0x105": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbe0",
+          "0xbe1",
+          "0xac0",
+          "0xac3",
+          "0xac4",
+          "0xac8",
+          "0xa01"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xbe0": 1,
+          "0xbe1": 0,
+          "0xac0": 0,
+          "0xac3": 1,
+          "0xac4": 1,
+          "0xac8": 1,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.6,
+      "max": 12,
+      "shots": true
+    },
+    {
+      "shot": "world-exit"
+    }
+  ]
+}

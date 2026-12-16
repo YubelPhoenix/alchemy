@@ -1,0 +1,5 @@
+# R538 — Lunpa eastern passage display repair
+- Exact R537 parent. Campaignforge read-only baseline traces show stepTrigger 41 at F670 while transitionActive=0, causing SceneManager to skip opening transition. No renderer or shared-table change.
+- Local approach callback waits for transitionActive and calls a keyed door helper by explicit index, without writing the field request slot. Native fixed trace reaches 0x1f40 at F690; original remains 0x0140.
+- English build, four focused host tests, 8,531 static story contracts; eight seeded native scenarios/42 steps, 14 matching nonblack RGB checkpoints and 73 frame-numbered samples. Keyed movement z504 to 444; no-key remains blocked, north and stale/open controls pass, all three authored east spawns visible.
+- [Native overview](round538-evidence/native-overview.png) and [receipt](round538-evidence/summary.json). Complete contact sheet and traversal GIF accompany delta. Natural rescue, Catch, full guard route, natural exit persistence and remote CI remain open; no main merge or Claude-reserved edits.

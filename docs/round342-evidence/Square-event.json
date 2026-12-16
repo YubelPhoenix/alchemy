@@ -1,0 +1,129 @@
+{
+  "name": "Northroad_CaerVarethSquareExchange",
+  "doc": "Installed northern court: two citizens recall a living custom and the impossible bells.",
+  "actors": [
+    "ACTOR_CAER_CANDLEKEEPER",
+    "ACTOR_CAER_BELLWITNESS",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        152,
+        112
+      ]
+    },
+    {
+      "face": "ACTOR_CAER_CANDLEKEEPER",
+      "toward": "ACTOR_CAER_BELLWITNESS"
+    },
+    {
+      "say": "ACTOR_CAER_CANDLEKEEPER",
+      "msg": "MsgCaerVarethCaerVarethMaritime8",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_CAER_BELLWITNESS",
+      "toward": "ACTOR_CAER_CANDLEKEEPER"
+    },
+    {
+      "say": "ACTOR_CAER_BELLWITNESS",
+      "msg": "MsgCaerVarethCaerVarethMaritime9",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_CAER_CANDLEKEEPER",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_CAER_CANDLEKEEPER": [
+        136,
+        88
+      ],
+      "ACTOR_CAER_BELLWITNESS": [
+        168,
+        120
+      ],
+      "ACTOR_PARTY_LEADER": [
+        116,
+        88
+      ]
+    },
+    "clearance_px": 8,
+    "speaker_safe_rects": {
+      "2": [
+        42,
+        42,
+        262,
+        128
+      ],
+      "4": [
+        42,
+        42,
+        262,
+        128
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "actor_bounds": {
+      "ACTOR_CAER_CANDLEKEEPER": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_CAER_BELLWITNESS": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "2": {
+        "visible": [
+          "ACTOR_CAER_CANDLEKEEPER",
+          "ACTOR_CAER_BELLWITNESS",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "window": "bottom",
+        "safe_rect": [
+          -110,
+          -70,
+          110,
+          16
+        ],
+        "occluders": []
+      },
+      "4": {
+        "visible": [
+          "ACTOR_CAER_CANDLEKEEPER",
+          "ACTOR_CAER_BELLWITNESS",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "window": "bottom",
+        "safe_rect": [
+          -110,
+          -70,
+          110,
+          16
+        ],
+        "occluders": []
+      }
+    }
+  },
+  "map": "Field_FabCaerVareth"
+}

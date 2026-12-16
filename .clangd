@@ -1,0 +1,22 @@
+# Editor analysis uses the English modern-build view of each game.
+# compile_flags.txt anchors these relative paths at the repository root.
+Diagnostics:
+  # Headers also supply declarations indirectly; include order affects matching.
+  UnusedIncludes: None
+---
+If:
+  PathMatch: [games/tla/.*, recon/tla/.*]
+CompileFlags:
+  Remove: [-DTBS_EDITION_EN=1, -I]
+  Add:
+    - -DTLA_EDITION_EN=1
+    - -Igames/tla/include
+    - -Igames/tla/include/battle
+    - -Igames/tla/include/field
+    - -Igames/tla/include/game
+    - -Igames/tla/include/graphics
+    - -Igames/tla/include/lib
+    - -Igames/tla/include/menu
+    - -Igames/tla/include/sound
+    - -Igames/tla/include/system
+    - -Iout/tla-en

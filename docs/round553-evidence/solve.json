@@ -1,0 +1,28 @@
+{
+ "solvable": true,
+ "order": [
+  "learned",
+  "inscription",
+  "seal_open"
+ ],
+ "unreachable": [],
+ "cast_positions": [
+  [
+   "f1",
+   38,
+   27
+  ],
+  [
+   "f1",
+   15,
+   22
+  ],
+  [
+   "f1",
+   6,
+   7
+  ]
+ ],
+ "states": 4,
+ "evidence": "STATIC (collision model; heights not modelled)"
+}

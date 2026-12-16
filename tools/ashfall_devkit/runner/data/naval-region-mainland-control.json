@@ -1,0 +1,101 @@
+{
+  "name": "Pass457 hash-pinned regional harness mainland control",
+  "rom_sha256": "e824d3bc99381f10ca9a86fe551d2f013032cd8a643d2989a311a759fe1d2af2",
+  "elf_sha256": "555fb9e5fd696190dcc093697c21bc178bbb380ec47e3e9e099c077581f9b23b",
+  "start": {
+    "entrance": 30,
+    "land": [
+      6192,
+      3000
+    ],
+    "east": false
+  },
+  "steps": [
+    {
+      "action": "board",
+      "end": [
+        6216,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "sail",
+      "key": "RIGHT",
+      "frames": 32,
+      "end": [
+        6256,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "sail",
+      "key": "LEFT",
+      "frames": 32,
+      "end": [
+        6216,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "land",
+      "end": [
+        6192,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "walk",
+      "key": "LEFT",
+      "frames": 16,
+      "end": [
+        6184,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "save_continue",
+      "end": [
+        6184,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    },
+    {
+      "action": "walk",
+      "key": "RIGHT",
+      "frames": 16,
+      "end": [
+        6192,
+        3000
+      ],
+      "expected_flags": {
+        "0xb40": 0,
+        "0xb15": 0
+      }
+    }
+  ],
+  "base_save_sha256": "55e6eb9ea29025b2c619c605f45746f698e23731ca4973813d1febe12144052c"
+}

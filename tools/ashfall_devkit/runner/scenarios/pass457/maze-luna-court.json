@@ -1,0 +1,140 @@
+{
+  "name": "pass457-maze-luna-court",
+  "note": "Diagnostic fixture; ordinary movement over native floor fragments; no natural campaign or combat claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMaze",
+    "entrance": 0,
+    "xz": [
+      328,
+      408
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze"
+      }
+    },
+    {
+      "shot": "court-arrival"
+    },
+    {
+      "walk_to": [
+        328,
+        376
+      ],
+      "map": "map_182",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_scene": "SceneId_UmbralMaze"
+    },
+    {
+      "shot": "court-1"
+    },
+    {
+      "walk_to": [
+        344,
+        376
+      ],
+      "map": "map_182",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_scene": "SceneId_UmbralMaze"
+    },
+    {
+      "shot": "court-2"
+    },
+    {
+      "walk_to": [
+        344,
+        408
+      ],
+      "map": "map_182",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_scene": "SceneId_UmbralMaze"
+    },
+    {
+      "shot": "court-3"
+    },
+    {
+      "walk_to": [
+        328,
+        408
+      ],
+      "map": "map_182",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_scene": "SceneId_UmbralMaze"
+    },
+    {
+      "shot": "court-4"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8df"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0x8df": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "near": [
+          328,
+          408,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "court-continued"
+    }
+  ]
+}

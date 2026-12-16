@@ -1,0 +1,64 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-chimney-smoke",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "chimney-smoke",
+      "kind": "smoke",
+      "at": [
+        616,
+        248
+      ],
+      "radius": 24,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        160,
+        160,
+        160
+      ],
+      "transition_frames": 20,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Existing stone chimney; native greyscale puff; no shared asset changes.",
+  "lifecycle": {
+    "frames_per_stage": 5,
+    "scale_knots": [
+      24576,
+      40960,
+      32768,
+      16384
+    ]
+  }
+}

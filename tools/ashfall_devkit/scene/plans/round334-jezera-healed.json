@@ -1,0 +1,28 @@
+{
+  "name": "SuhallaGate_Burgundy_healed",
+  "doc": "Optional existing visitor observes existing wounded guard after report. Runtime branch remains in local wrapper.",
+  "map": "Field_Map152",
+  "actors": [
+    "ACTOR_GATE_BURGUNDY",
+    "ACTOR_EAST_GUARD",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_GATE_BURGUNDY",
+      "toward": "ACTOR_EAST_GUARD"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_GATE_BURGUNDY",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_GATE_BURGUNDY",
+      "msg": "MsgMoonlightGateHealed",
+      "window": "bottom"
+    }
+  ]
+}

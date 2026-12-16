@@ -1,0 +1,54 @@
+{
+  "name": "R357 xian-never",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa21",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3"
+    ],
+    "clear": [
+      "0xa3f",
+      "0x909",
+      "0x895",
+      "0xa0f",
+      "0x950",
+      "0x96f",
+      "0xbbf",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "26": [
+            280,
+            392
+          ]
+        },
+        "flags": {
+          "0xbbf": 0,
+          "0xa3f": 0
+        },
+        "actor_present": {
+          "29": false
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    }
+  ]
+}

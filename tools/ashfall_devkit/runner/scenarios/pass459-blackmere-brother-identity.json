@@ -1,0 +1,80 @@
+{
+  "name": "Blackmere brother replacement NPC interaction",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereFamilyHome",
+    "entrance": 1,
+    "xz": [
+      104,
+      176
+    ],
+    "coins": 70,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0xb68",
+      "0xb61",
+      "0xb64",
+      "0xb65",
+      "0xb69"
+    ],
+    "clear": [
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0xb60",
+      "0xb62",
+      "0xb63",
+      "0xb66",
+      "0xb67",
+      "0xb6a",
+      "0xb6b"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "actor_xz": {
+          "10": [
+            104,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "shot": "family-replacement"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "brother-dialogue"
+    },
+    {
+      "free": true,
+      "max": 12
+    }
+  ],
+  "note": "Seeded diagnostic, checks actor slot and dialogue after sprite replacement, not natural quest acceptance."
+}

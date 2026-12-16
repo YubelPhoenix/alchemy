@@ -1,0 +1,49 @@
+{
+  "scenario": "R351 already-met",
+  "rom_sha256": "964d1d83a94dbda2966786236746555c05e9bc606bfa0349d4986177366872da",
+  "elf_sha256": "e44df59a72f13e3fa617712b64bdd324d251f3fb2a2dbca725f8050f57369810",
+  "scenario_sha256": "5f9f223bf3204f665be359a13946d219de7465940e78837a3987cf20f2774975",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      208,
+      432
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa1a",
+      "0xa22",
+      "0xbaf"
+    ],
+    "clear": [
+      "0x96f",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "steps": [],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses (X11 XTest) into mGBA",
+    "reads": "read-only memory reads via the GDB stub (diagnostic-emulator)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r351/already-met.json",
+  "status": "failed",
+  "current_step": {
+    "phase": "boot"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "error": "FileNotFoundError: mgba_host not built: /tmp/ashfall-r349/tools/ashfall_devkit/runner/headless/out/mgba_host (see headless/README.md)"
+}

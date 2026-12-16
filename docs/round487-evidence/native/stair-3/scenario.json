@@ -1,0 +1,65 @@
+{
+  "name": "R487 stair-3",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      648,
+      392
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    },
+    {
+      "walk_to": [
+        648,
+        344
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "above"
+    },
+    {
+      "walk_to": [
+        648,
+        392
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

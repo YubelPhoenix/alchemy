@@ -1,0 +1,42 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/izumo_ruins/entry.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s0038.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x020080a4)
+        "*/games/tla/src/scene/izumo_ruins/s0128.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x020081d0)
+        "*/games/tla/src/scene/izumo_ruins/s02f8.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x0200848c)
+        "*/games/tla/src/scene/izumo_ruins/s056c.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x02008584)
+        "*/games/tla/src/scene/izumo_ruins/s06ec.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x02008708)
+        "*/games/tla/src/field/common/effect/advance_motion_priority.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x02008974)
+        "*/resource_67f_overlay.o"(.text.x02008aa8)
+        "*/resource_67f_overlay.o"(.text.x02008bc0)
+        "*/games/tla/src/scene/izumo_ruins/s0c4c.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x02008caa)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x02008ce2)
+        "*/resource_67f_overlay.o"(.text.x02008ce4)
+        "*/games/tla/src/scene/izumo_ruins/s0eac.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s0f30.o"(.text)
+        "*/resource_67f_overlay.o"(.text.x0200900c)
+        "*/games/tla/src/scene/izumo_ruins/scene_tables.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s1070.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/exits.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s10b0.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s1148.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/events.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s1228.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/s12dc.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/prepare.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/import.o"(.text)
+        "*/games/tla/src/scene/izumo_ruins/data.o"(.data)
+    }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

@@ -1,0 +1,302 @@
+{
+  "scenario": "r452-djinn-blight-set",
+  "rom_sha256": "eab8e4447233574c9b8f22d85296c722e0cfecd447cde1abd671245b49ece969",
+  "elf_sha256": "03f5b5896b19dbe3403b12f1962f6c473c902ce7507f4f9b5fb2c098be0303fa",
+  "scenario_sha256": "443fda7e94ffb3c885050a3ab805aa65ad01c5dbac53f818b8685bfdb1e46809",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0x3",
+      "0x873"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0x160",
+      "0x161",
+      "0x162",
+      "0x163",
+      "0x15f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 2,
+    "frame": 556,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 16384,
+    "coins": 120,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "model": {
+    "status": "static_pass",
+    "scope": "ordinary command state at turn end; explicit target result; no damage or class prediction",
+    "djinn": {
+      "element": 0,
+      "index": 1,
+      "name": "Blight",
+      "ability": 301,
+      "ability_fields": {
+        "targetMode": "ABILITY_TARGET_FOES",
+        "flags": "ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK",
+        "element": "ELEMENT_VENUS",
+        "effect": "ABILITY_EFFECT_VENOM",
+        "range": "1",
+        "power": "75"
+      },
+      "bonuses": {
+        "hp": 9,
+        "pp": 3,
+        "atk": 0,
+        "def": 1,
+        "agi": 3,
+        "luck": 0
+      }
+    },
+    "result": "set",
+    "set_after": 3,
+    "count_after": 2,
+    "recovery_after": [],
+    "sources": {
+      "src/game/djinn_table.c": "ed622a20ce3175e386fe167b4c0e756cbdea9df05eb5866db3abd7e375e9bb2d",
+      "src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+      "src/game/game/djinn.c": "95cd54d5a17f04b4333d4dce115686d49bbb4aae13218270d88d2f577d4d3a0e",
+      "src/battle/battle/turn.c": "5edc39b758807a6e8a15c91ed8ab9729948669af0ff7c9c47b2052be039c4cb7",
+      "src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+      "include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+      "text/en.po": "b6514d7bec6b0adf31c909ef74f84a27a6ef3f640934d12d10ad54fb69e6a71b"
+    }
+  },
+  "queued": [
+    {
+      "unit": 0,
+      "kind": 5,
+      "parameter": 1,
+      "target": 256,
+      "range": 1
+    }
+  ],
+  "before": {
+    "set": 1,
+    "count": 1,
+    "class_id": 1,
+    "stats": [
+      110,
+      27,
+      84,
+      9,
+      52,
+      26,
+      28
+    ],
+    "recovery": [
+      {
+        "element": 0,
+        "index": 1,
+        "unit": 0,
+        "turns": -1
+      }
+    ],
+    "battle": {
+      "active": true,
+      "formation": 195,
+      "party": [
+        {
+          "hp_max": 110,
+          "pp_max": 27,
+          "hp": 84,
+          "pp": 9,
+          "unit": 0
+        },
+        {
+          "hp_max": 78,
+          "pp_max": 25,
+          "hp": 56,
+          "pp": 20,
+          "unit": 1
+        },
+        {
+          "hp_max": 48,
+          "pp_max": 65,
+          "hp": 48,
+          "pp": 65,
+          "unit": 2
+        },
+        {
+          "hp_max": 105,
+          "pp_max": 83,
+          "hp": 91,
+          "pp": 50,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 161,
+          "pp_max": 19,
+          "hp": 161,
+          "pp": 19,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 2
+    }
+  },
+  "after": {
+    "set": 3,
+    "count": 2,
+    "class_id": 2,
+    "stats": [
+      141,
+      33,
+      107,
+      10,
+      57,
+      30,
+      35
+    ],
+    "recovery": [],
+    "battle": {
+      "active": true,
+      "formation": 195,
+      "party": [
+        {
+          "hp_max": 141,
+          "pp_max": 33,
+          "hp": 107,
+          "pp": 10,
+          "unit": 0
+        },
+        {
+          "hp_max": 78,
+          "pp_max": 25,
+          "hp": 56,
+          "pp": 20,
+          "unit": 1
+        },
+        {
+          "hp_max": 48,
+          "pp_max": 65,
+          "hp": 48,
+          "pp": 65,
+          "unit": 2
+        },
+        {
+          "hp_max": 105,
+          "pp_max": 83,
+          "hp": 91,
+          "pp": 50,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 161,
+          "pp_max": 19,
+          "hp": 161,
+          "pp": 19,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 2
+    }
+  },
+  "class_model_before": {
+    "class_id": 1,
+    "levels": [
+      64,
+      3,
+      1,
+      2
+    ],
+    "series": 1,
+    "sources": {
+      "src/game/classes.c": "4e36eaec37f17bc1acfcb18029878f4a827a6354c41d3aef6717229da1c4fcf5",
+      "src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+      "src/game/chars.c": "4ff435a85499ccc7360623b4fd0f3d689c3db350da132c2479e8739b7930436a",
+      "src/game/game/classes.c": "3475d05a974be0dda16260678aa541764b0b852d63197327e08034300f00f99a"
+    }
+  },
+  "class_model_after": {
+    "class_id": 2,
+    "levels": [
+      74,
+      3,
+      1,
+      2
+    ],
+    "series": 1,
+    "sources": {
+      "src/game/classes.c": "4e36eaec37f17bc1acfcb18029878f4a827a6354c41d3aef6717229da1c4fcf5",
+      "src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+      "src/game/chars.c": "4ff435a85499ccc7360623b4fd0f3d689c3db350da132c2479e8739b7930436a",
+      "src/game/game/classes.c": "3475d05a974be0dda16260678aa541764b0b852d63197327e08034300f00f99a"
+    }
+  },
+  "clock_ticks": 495,
+  "frames": 495,
+  "engine_frames": 473,
+  "status": "passed"
+}

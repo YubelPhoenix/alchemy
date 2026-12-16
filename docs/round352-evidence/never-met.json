@@ -1,0 +1,163 @@
+{
+  "scenario": "R352 Jezera/Sarah never-met",
+  "rom_sha256": "6c42abd1bdd57a6c4c9f31a569bb5511316e5e1885ee8e28acbd47ee16e5c8d0",
+  "elf_sha256": "d8c5195535c77e47e94c7dfcf51ed7e444bc99dffbf68a820600b67bf546cf07",
+  "scenario_sha256": "54034e4681fcc1faee1ef0c7e7ed510bede0bd0feb83e64f9702c303e4823f9f",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Tolbi",
+          "flags": {
+            "0xbba": 0
+          },
+          "actor_present": {
+            "35": false,
+            "34": true
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbba": 0
+        },
+        "scene": 135,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 662,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 308.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "35": null,
+        "34": [
+          232.0,
+          296.0
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round352-jezera-never-met.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 135,
+    "entrance": 1,
+    "sequence_result": 1,
+    "frame": 557,
+    "x": 264.0,
+    "y": 0.0,
+    "z": 308.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 1,
+    "state": {
+      "flags": {
+        "0xbba": 0
+      },
+      "scene": 135,
+      "entrance": 1,
+      "sequence_result": 1,
+      "frame": 662,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 308.0,
+      "facing": 16384,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "42cd47dd14af1dc4961436d68afe053fc5085d286674a04bb7a5891a9a9ddda8",
+    "inputs": 30
+  }
+}

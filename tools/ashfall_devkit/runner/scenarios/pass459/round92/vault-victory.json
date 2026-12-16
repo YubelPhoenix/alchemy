@@ -1,0 +1,180 @@
+{
+  "name": "Round92 Sarah Vault actual optional victory",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Vault",
+    "entrance": 1,
+    "xz": [
+      392,
+      396
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8ec",
+      "0xcf9",
+      "0x8e6",
+      "0x8e8",
+      "0x8eb"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_Vault",
+    "MsgSarahVaultInquiry"
+  ],
+  "steps": [
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "talk_actor": 25,
+        "dialogue": "open",
+        "actor_near": {
+          "25": [
+            392,
+            360,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "inquiry"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xcf9": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.1,
+      "wait": 0.85,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "met"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 383,
+        "flags": {
+          "0x8e6": 1,
+          "0x8ec": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "sarah-formation"
+    },
+    {
+      "shot": "battle"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Vault",
+        "dialogue": "open",
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5,
+      "max": 250
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "victory-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5
+    },
+    {
+      "shot": "victory-page-2"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x8ec": 1,
+          "0x8e6": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "dialogue": "closed",
+        "flags": {
+          "0x8ec": 1,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "departed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8ec",
+          "0x8e6"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x8ec": 1,
+          "0x8e6": 0
+        }
+      }
+    }
+  ]
+}

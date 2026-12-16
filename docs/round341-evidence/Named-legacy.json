@@ -1,0 +1,58 @@
+{
+  "name": "R341 Named resolved kept-position clearance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      104,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xb96",
+      "0xb97",
+      "0xb98",
+      "0xb99",
+      "0xb9a"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb99": 1,
+          "0xb9a": 1
+        },
+        "near": [
+          104,
+          504,
+          2
+        ],
+        "actor_near": {
+          "10": [
+            152,
+            504,
+            2
+          ]
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "safe-position"
+    },
+    {
+      "walk_to": [
+        104,
+        488
+      ],
+      "tol": 5
+    },
+    {
+      "shot": "walk-away"
+    }
+  ]
+}

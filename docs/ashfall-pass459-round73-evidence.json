@@ -1,0 +1,34 @@
+{
+  "round": 73,
+  "base": "4c4df4697a",
+  "reports": {
+    "final-audience/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "473060851c716c19a163acf1af96aa2070e1d2b7d8cd65c13e6f31c647929b40",
+      "elf_sha256": "adff7a1e221967d7d3b626415edc9cdb14f5adc75862ee124b1e704efd5bca51",
+      "report_sha256": "46c96ed499dc486019d8ca4a63f3a7a7dce5daa8946f69f8d99ee50b7e2a55da",
+      "classification": "diagnostic, not natural acceptance"
+    },
+    "final-side/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "473060851c716c19a163acf1af96aa2070e1d2b7d8cd65c13e6f31c647929b40",
+      "elf_sha256": "adff7a1e221967d7d3b626415edc9cdb14f5adc75862ee124b1e704efd5bca51",
+      "report_sha256": "41fd141812f6f8b3d53c7aead1d344e48ce41032f2b68c5309bebe930ef92adb",
+      "classification": "diagnostic, not natural acceptance"
+    },
+    "final-victory/report.json": {
+      "ok": false,
+      "error": "fight ended defeat, wanted victory",
+      "rom_sha256": "473060851c716c19a163acf1af96aa2070e1d2b7d8cd65c13e6f31c647929b40",
+      "elf_sha256": "adff7a1e221967d7d3b626415edc9cdb14f5adc75862ee124b1e704efd5bca51",
+      "report_sha256": "8793f8f742567973cd42146c1b8692dec835cf98af88340699692c9efad74bc3",
+      "classification": "diagnostic, not natural acceptance"
+    }
+  },
+  "host_tests": 11,
+  "build_initial_failure": "Initial fixed-band implementation exceeded fixed main bank by 0x30; simplified to existing window placement bits without bank expansion; final build passed.",
+  "host_initial_failure": "Historical eventforge audience beat assertion expected old camera; updated exact beat specification to new camera.",
+  "visual_remaining": "Central and southern Heart-side screenshots show all three figures; other possible approach angles and actual victory aftermath not accepted."
+}

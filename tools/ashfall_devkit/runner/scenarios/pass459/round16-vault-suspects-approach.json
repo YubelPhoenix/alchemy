@@ -1,0 +1,104 @@
+{
+  "name": "vault-suspects-approach",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        248,
+        744
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        20,
+        21,
+        26,
+        27
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "until": {
+        "flags": {
+          "0x852": 1
+        }
+      },
+      "press": "A",
+      "max": 35,
+      "wait": 1.4
+    },
+    {
+      "wait": 2
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x852": 1,
+          "0x853": 0
+        }
+      }
+    },
+    {
+      "shot": "suspects-approached"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "R354 never-met",
+  "note": "Private diagnostic, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      364,
+      184
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa2b"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa21",
+      "0xa1c",
+      "0xbbb",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "29": false
+        },
+        "flags": {
+          "0xbbb": 0,
+          "0xcfa": 0
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

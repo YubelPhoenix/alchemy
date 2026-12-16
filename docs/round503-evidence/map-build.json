@@ -1,0 +1,95 @@
+{
+ "spec": "sepulcher_f2",
+ "out": "games/tbs/src/map/fab_sepulcher_f2",
+ "size": [
+  48,
+  40
+ ],
+ "metatiles": 61,
+ "shapes": 1,
+ "placements": 114,
+ "only": null,
+ "files": [
+  "blend.tsv",
+  "map.s",
+  "map.txt",
+  "metatiles.tsv",
+  "shapes.tsv"
+ ],
+ "warnings": [],
+ "triggers": {
+  "1": [
+   [
+    20,
+    39
+   ],
+   [
+    21,
+    39
+   ]
+  ]
+ },
+ "reservations": [
+  {
+   "kind": "trigger",
+   "rect": [
+    20,
+    39,
+    1,
+    1
+   ],
+   "source": "behavior 1",
+   "grid": [
+    [
+     20,
+     39,
+     1,
+     1
+    ],
+    [
+     68,
+     39,
+     1,
+     1
+    ],
+    [
+     20,
+     79,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "kind": "trigger",
+   "rect": [
+    21,
+    39,
+    1,
+    1
+   ],
+   "source": "behavior 1",
+   "grid": [
+    [
+     21,
+     39,
+     1,
+     1
+    ],
+    [
+     69,
+     39,
+     1,
+     1
+    ],
+    [
+     21,
+     79,
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "preview": "/tmp/r503-final-source.png"
+}

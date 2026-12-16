@@ -1,0 +1,107 @@
+{
+  "name": "sol-escape-retreat-corrected",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.25,
+      "times": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "retreat-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "flags": {
+          "0x814": 1,
+          "0x83f": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x814",
+          "0x83f",
+          "0x888"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "flags": {
+          "0x814": 1,
+          "0x83f": 1,
+          "0x888": 1
+        }
+      }
+    }
+  ]
+}

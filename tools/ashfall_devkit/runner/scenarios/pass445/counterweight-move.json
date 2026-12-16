@@ -1,0 +1,216 @@
+{
+  "name": "survey-counterweight-move",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 1,
+    "xz": [
+      320,
+      200
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb20",
+      "0xb21"
+    ],
+    "shortcut_l": "0x8c",
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            344,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "shot": "before-move"
+    },
+    {
+      "press": "L",
+      "wait": 2.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 2.5
+    },
+    {
+      "shot": "first-push"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            360,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        336,
+        200
+      ],
+      "tol": 4,
+      "budget": 40
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "wait": 2.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 2.5
+    },
+    {
+      "shot": "second-push"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 1,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            376,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        352,
+        232
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "claim"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 1,
+          "0xb21": 1
+        },
+        "item_count": {
+          "0xbc": 2
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "shot": "empty"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 1,
+          "0xb21": 1
+        },
+        "item_count": {
+          "0xbc": 2
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb20",
+          "0xb21"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "flags": {
+          "0xb20": 1,
+          "0xb21": 1
+        },
+        "item_count": {
+          "0xbc": 2
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            376,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "shot": "reload"
+    }
+  ]
+}

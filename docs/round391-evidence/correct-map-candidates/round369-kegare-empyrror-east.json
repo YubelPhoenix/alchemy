@@ -1,0 +1,493 @@
+{
+  "name": "Xian_KegareEmpyrorEast",
+  "doc": "R369 optional post-relief inquiry; no overlapping orchard actors; prediction paid off in Altin.",
+  "actors": [
+    "ACTOR_WEYARD_EMPYROR_FORECAST",
+    "ACTOR_WEYARD_KEGARE_FORECAST",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "map": "Field_Map072",
+  "beats": [
+    {
+      "camera": [
+        296,
+        440
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "dir": "WEST",
+      "frames": 6
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "to": [
+        248,
+        392
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "dir": "WEST",
+      "frames": 6
+    },
+    {
+      "walk": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "to": [
+        288,
+        408
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "toward": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "msg": "MsgKegareEmpyrorXianForecast",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "toward": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "msg": "MsgKegareEmpyrorXianQuestion",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "toward": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "msg": "MsgKegareEmpyrorXianReply",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgKegareEmpyrorXianIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "toward": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "msg": "MsgKegareEmpyrorXianKegare",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "toward": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "msg": "MsgKegareEmpyrorXianEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgKegareEmpyrorXianIsaacEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "dir": "WEST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE_FORECAST",
+      "to": [
+        232,
+        392
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "dir": "WEST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_EMPYROR_FORECAST",
+      "to": [
+        272,
+        408
+      ],
+      "speed": 1
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_EMPYROR_FORECAST": [
+        312,
+        408
+      ],
+      "ACTOR_WEYARD_KEGARE_FORECAST": [
+        280,
+        392
+      ],
+      "ACTOR_PARTY_LEADER": [
+        336,
+        408
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "6": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "8": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "10": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "12": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "14": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "16": [
+        192,
+        352,
+        400,
+        456
+      ],
+      "18": [
+        192,
+        352,
+        400,
+        456
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_EMPYROR_FORECAST": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_KEGARE_FORECAST": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "4": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_EMPYROR_FORECAST"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "6": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "8": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "10": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "12": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "14": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "16": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "18": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "20": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "22": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_EMPYROR_FORECAST"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  },
+  "scene": "SceneId_Xian"
+}

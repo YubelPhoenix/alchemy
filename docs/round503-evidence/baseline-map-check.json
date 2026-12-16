@@ -1,0 +1,50 @@
+{
+ "spec": "sepulcher_f2",
+ "out": "games/tbs/src/map/fab_sepulcher_f2",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 438,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 4
+ },
+ "composition": {
+  "mirror_symmetry": 0.515,
+  "occupied_share": 0.805,
+  "largest_open_square": 3,
+  "placements": 112,
+  "prefab_use": {
+   "plain": 53,
+   "pair": 4,
+   "statue": 4,
+   "moss": 8,
+   "plain2": 2,
+   "gate": 2,
+   "wallface": 11,
+   "black": 3,
+   "rim": 6,
+   "darkwall": 15,
+   "bottomcap": 4
+  },
+  "mean_nearest_neighbour": 1.13,
+  "same_prefab_touching_across_ops": 160,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "unverified",
+  "reason": "tools/out/ags-graphics not built (make tools)"
+ },
+ "warnings": [],
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}

@@ -1,0 +1,93 @@
+{
+  "name": "R555 Mogall escort exit gate control",
+  "note": "Diagnostic post-victory fixture at eastern stump with original cloth already read. Test ordinary A examine and walking to traveler; no natural Killer Ape victory claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      136,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0x160",
+      "0xa97",
+      "0xb00",
+      "0xb22"
+    ],
+    "clear": [
+      "0xa96",
+      "0xaff",
+      "0xb23",
+      "0xb81",
+      "0xb81",
+      "0xafe"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_MogallForestKillerApe",
+    "MsgWeyardMogallSplintFound",
+    "MsgWeyardMogallRescueThanks"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xb81": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.6,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "dialogue": "open",
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xb81": 0
+        }
+      }
+    },
+    {
+      "shot": "exit-blocked"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "dialogue": "closed",
+        "flags": {
+          "0xafe": 0,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xb81": 0
+        }
+      }
+    },
+    {
+      "shot": "safe-return"
+    }
+  ]
+}

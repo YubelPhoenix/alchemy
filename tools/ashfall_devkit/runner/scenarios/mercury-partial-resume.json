@@ -1,0 +1,8 @@
+{
+ "name":"Mercury partial connection restoration, first pipe joined only",
+ "start":{"mode":"diagnostic","scene":"SceneId_MercuryLighthouseLower","entrance":4,"xz":[760,344],"flags":["0x310"],"clear":["0x311","0x312","0x876"]},
+ "steps":[
+  {"expect":{"scene":"SceneId_MercuryLighthouseLower","flags":{"0x310":1,"0x311":0,"0x312":0,"0x876":0},"actor_xz":{"9":[672,128],"10":[704,272],"11":[744,240]}}},
+  {"shot":"partial-connection-restored"}
+ ]
+}

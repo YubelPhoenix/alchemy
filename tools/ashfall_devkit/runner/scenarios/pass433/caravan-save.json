@@ -1,0 +1,133 @@
+{
+  "name": "caravan-save",
+  "note": "Diagnostic fixture; ordinary native input. Verify the actual text visually.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      328,
+      156
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa36",
+      "0xa37",
+      "0xa38",
+      "0xa70"
+    ],
+    "clear": [
+      "0x950"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "talk-first"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Kalay"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa36",
+          "0xa37",
+          "0xa38",
+          "0xa70"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xa36": 1,
+          "0xa37": 1,
+          "0xa38": 1,
+          "0xa70": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    }
+  ]
+}

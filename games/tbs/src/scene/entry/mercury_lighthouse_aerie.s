@@ -1,0 +1,7 @@
+	.include "games/tbs/src/system/overlay.inc"
+	overlay_veneer MercuryLighthouseAerie_Initialize
+	overlay_veneer MercuryLighthouseAerie_GetEntrances
+	overlay_veneer MercuryLighthouseAerie_GetExits
+	overlay_veneer MercuryLighthouseAerie_GetActorTemplates
+	overlay_veneer MercuryLighthouseAerie_GetTriggers
+	overlay_veneer MercuryLighthouseAerie_GetRegions

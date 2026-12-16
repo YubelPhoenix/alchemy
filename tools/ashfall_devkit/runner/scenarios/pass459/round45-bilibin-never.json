@@ -1,0 +1,40 @@
+{
+  "name": "Round45 bilibin-never",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      80,
+      232
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xcfb",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "actor_present": {
+          "24": false
+        },
+        "flags": {
+          "0xcfa": 0
+        }
+      }
+    },
+    {
+      "shot": "never-met"
+    }
+  ]
+}

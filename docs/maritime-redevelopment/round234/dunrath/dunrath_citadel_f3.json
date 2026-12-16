@@ -1,0 +1,390 @@
+{
+  "id": "dunrath_citadel_f3",
+  "label": "DunrathCitadelF3",
+  "library": "gaol",
+  "size": [
+    52,
+    44
+  ],
+  "seed": 220,
+  "note": "Local Dunrath floor; no external route. Foreground floor details withheld pending native rendering; overlapping furnishings culled.",
+  "sections": [
+    {
+      "name": "floor",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              21,
+              33,
+              8,
+              6
+            ],
+            [
+              7,
+              31,
+              7,
+              8
+            ],
+            [
+              36,
+              27,
+              9,
+              7
+            ],
+            [
+              3,
+              18,
+              9,
+              8
+            ],
+            [
+              17,
+              18,
+              7,
+              5
+            ],
+            [
+              31,
+              16,
+              6,
+              5
+            ],
+            [
+              10,
+              36,
+              17,
+              2
+            ],
+            [
+              10,
+              35,
+              2,
+              3
+            ],
+            [
+              7,
+              35,
+              5,
+              2
+            ],
+            [
+              7,
+              22,
+              2,
+              15
+            ],
+            [
+              7,
+              22,
+              15,
+              2
+            ],
+            [
+              20,
+              20,
+              2,
+              4
+            ],
+            [
+              20,
+              20,
+              16,
+              2
+            ],
+            [
+              34,
+              18,
+              2,
+              4
+            ],
+            [
+              34,
+              18,
+              8,
+              2
+            ],
+            [
+              40,
+              18,
+              2,
+              14
+            ],
+            [
+              25,
+              36,
+              17,
+              2
+            ],
+            [
+              40,
+              30,
+              2,
+              8
+            ],
+            [
+              20,
+              36,
+              7,
+              2
+            ],
+            [
+              20,
+              20,
+              2,
+              18
+            ],
+            [
+              25,
+              39,
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            25,
+            43,
+            2,
+            1
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            22,
+            32
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            27,
+            32
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            11,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            9,
+            34
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            37,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            42,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            38,
+            27
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            4,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            9,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            18,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            18,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            19,
+            19
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            32,
+            15
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            33,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            35,
+            16
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 25,
+      "y": 41
+    }
+  ],
+  "npcs": [
+    {
+      "x": 7,
+      "y": 20
+    }
+  ],
+  "generator": {
+    "tool": "dunforge",
+    "dungeon": "dunrath_citadel",
+    "floor": 3,
+    "seed": 220,
+    "puzzle": null,
+    "rooms": [
+      {
+        "rect": [
+          21,
+          33,
+          8,
+          6
+        ],
+        "role": "entry"
+      },
+      {
+        "rect": [
+          7,
+          31,
+          7,
+          8
+        ],
+        "role": "archive"
+      },
+      {
+        "rect": [
+          36,
+          27,
+          9,
+          7
+        ],
+        "role": "cells"
+      },
+      {
+        "rect": [
+          3,
+          18,
+          9,
+          8
+        ],
+        "role": "boss"
+      },
+      {
+        "rect": [
+          17,
+          18,
+          7,
+          5
+        ],
+        "role": "archive"
+      },
+      {
+        "rect": [
+          31,
+          16,
+          6,
+          5
+        ],
+        "role": "cells"
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  }
+}

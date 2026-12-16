@@ -1,0 +1,18 @@
+# Local royal burial props; native Crossbone donors.
+terrain	void	map_191	0	0	1	1	wall		0	outside
+prefab	plain	map_191	6	5	1	1	floor		0	flat stone
+prefab	plain2	map_191	6	5	2	2	floor		0	flat stone
+prefab	gate	map_191	4	2	2	2	wall		0	sealed passage
+prefab	statue	map_191	25	5	1	2	prop		0	royal memorial
+prefab	pair	map_191	12	12	2	1	prop		0	stone monument
+prefab	moss	map_191	7	8	1	1	floor		0	weathering
+prefab	wallface	map_191	4	3	1	1	wall		0	clean masonry
+
+# Round254 curated plain wall band and cap.
+prefab	rim	map_191	4	2	1	1	wall		0
+prefab	darkwall	map_191	4	4	1	1	wall		0
+prefab	black	map_191	0	0	1	1	wall		0
+prefab	bottomcap	map_191	14	19	1	1	wall		0
+
+prefab	gold_treads	map_191	28	9	2	2	floor		0	gold tread motif
+prefab	gold_tread_edge	map_191	28	9	1	2	floor		0	gold approach marking

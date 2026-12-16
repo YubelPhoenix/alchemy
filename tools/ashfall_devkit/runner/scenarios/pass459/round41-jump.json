@@ -1,0 +1,78 @@
+{
+  "name": "Round41 aligned stream jump",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveStream",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        440
+      ],
+      "tol": 4,
+      "budget": 20
+    },
+    {
+      "press": "LEFT",
+      "hold": 2.0,
+      "wait": 0.8
+    },
+    {
+      "shot": "west-bank"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "xz": [
+          312,
+          440
+        ],
+        "tol": 12
+      }
+    }
+  ]
+}

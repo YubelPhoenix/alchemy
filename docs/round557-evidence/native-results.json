@@ -1,0 +1,5665 @@
+{
+  "base": "fa2ce3705d3b3c91be7b2b42d0e6888263b0ef07",
+  "candidate5_sha256": "f131f65d71ba3fd4dff09e457668b1e57c6539c8e9225b8bab503a1625e22311",
+  "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+  "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+  "overlay_capacity": {
+    "northroad_baseline_used": 27540,
+    "northroad_used": 23300,
+    "nythera_used": 6352,
+    "limit": 32768
+  },
+  "existing_scene_resource_ids_changed": 0,
+  "added_resource": "0x557",
+  "native_reports": [
+    {
+      "path": "baseline-round48-jenei-reflection-exit2/report.json",
+      "scenario": "R48 Jenei reflection exit 2",
+      "ok": false,
+      "error": "expect: scene 282 != SceneId_NorthroadNytheraSpillway(283)",
+      "rom_sha256": "c7553a35024c979ee4ac74d5d7a5b23cbd3e8ce4bd781015a1d66c0d82797818",
+      "elf_sha256": "cf2d0be0a2d7ef08c338859263ca310b6955a19d3817314b504c3d51d7f124fb",
+      "scenario_sha256": "35dcecc7fb88905acfd8e8a98af2c92cb9bcbed0f2d45319801dd8e22eba575c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 604,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 718,
+            "x": 264.0,
+            "y": 0.0,
+            "z": -4.5561065673828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": false,
+          "file": "FAIL-3.png",
+          "bad": [
+            "scene 282 != SceneId_NorthroadNytheraSpillway(283)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "baseline-round48-jenei-spillway-exit2/report.json",
+      "scenario": "R48 Jenei spillway exit 2",
+      "ok": false,
+      "error": "expect: scene 283 != SceneId_NorthroadNytheraReceiver(284)",
+      "rom_sha256": "c7553a35024c979ee4ac74d5d7a5b23cbd3e8ce4bd781015a1d66c0d82797818",
+      "elf_sha256": "cf2d0be0a2d7ef08c338859263ca310b6955a19d3817314b504c3d51d7f124fb",
+      "scenario_sha256": "37fc3ddedb3c714c26dc1eaee340191a3673a178f6b7b7ed53fb3509e1da7952",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 603,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 717,
+            "x": 264.0,
+            "y": 0.0,
+            "z": -4.5561065673828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": false,
+          "file": "FAIL-3.png",
+          "bad": [
+            "scene 283 != SceneId_NorthroadNytheraReceiver(284)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-eastern-home/report.json",
+      "scenario": "Nythera cliffside exterior: eastern-home door, in and back (reciprocal entrance 5)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "ab78bfc2df6e0cdc82e3854d791584ccb3739784f27c1e0e89772207609f8df0",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 5,
+        "xz": [
+          488,
+          568
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                488,
+                568,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightEasternHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 279,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 699,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                488,
+                568,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 5,
+            "sequence_result": 0,
+            "frame": 796,
+            "x": 488.0,
+            "y": 32.0,
+            "z": 568.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-facility/report.json",
+      "scenario": "Nythera cliffside exterior: facility door, in and back (reciprocal entrance 7)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "d6bd65c38c1c26584b7fa075bd4e618d7f72f921713b953fbd90aaea6663b0dd",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 7,
+        "xz": [
+          424,
+          280
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                424,
+                280,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 703,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                424,
+                280,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 800,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-inn/report.json",
+      "scenario": "Nythera cliffside exterior: inn door, in and back (reciprocal entrance 3)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "41916dd7eff57d22d8c2729b16cd527d5afc958ce2f18f344eba25f188848f3d",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 3,
+        "xz": [
+          504,
+          424
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                504,
+                424,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightInn"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 277,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 699,
+            "x": 120.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                504,
+                424,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 3,
+            "sequence_result": 0,
+            "frame": 796,
+            "x": 504.0,
+            "y": 64.0,
+            "z": 424.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-keeper/report.json",
+      "scenario": "Nythera cliffside exterior: keeper door, in and back (reciprocal entrance 2)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "609b225fa0a19ceec4c15d457c8044acb5d45a6941d317dcaa1edb4ce6961927",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 2,
+        "xz": [
+          520,
+          280
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                520,
+                280,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightKeeperHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 276,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 699,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 168.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                520,
+                280,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 796,
+            "x": 520.0,
+            "y": 96.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-meeting/report.json",
+      "scenario": "Nythera cliffside exterior: meeting door, in and back (reciprocal entrance 6)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "76899431df53326afef492beaa33f4e53c52c07e9b4c904846b5e2021d406f67",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 6,
+        "xz": [
+          104,
+          264
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                264,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightMeetingHouse"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 280,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 703,
+            "x": 168.0,
+            "y": 0.0,
+            "z": 248.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                264,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 6,
+            "sequence_result": 0,
+            "frame": 800,
+            "x": 104.0,
+            "y": 96.0,
+            "z": 264.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-door-western-home/report.json",
+      "scenario": "Nythera cliffside exterior: western-home door, in and back (reciprocal entrance 4)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "001bd37768e9ac5ee8edfef8074caa35c58fd26284783ec80b972f8d5e107912",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 4,
+        "xz": [
+          104,
+          440
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                440,
+                4
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightWesternHome"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 278,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 699,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                104,
+                440,
+                12
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 4,
+            "sequence_result": 0,
+            "frame": 796,
+            "x": 104.0,
+            "y": 64.0,
+            "z": 440.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-old-save-settle/report.json",
+      "scenario": "Nythera cliffside exterior: a kept position that is now the river is settled at the arrival",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "b7074f9815694ee638d60a18be27e251812274c0643408efee558bde14fd716c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 2,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          360,
+          488
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0x109"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                176,
+                840,
+                6
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 840.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-10/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 10 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "173ce415094eb938169f2dc1834e8c216093d66439681abe2264dc139e1c7b62",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          88,
+          424
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 10
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 88.0,
+            "y": 64.0,
+            "z": 424.24993896484375,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 10,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-11/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 11 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "35cd7ff332f1610acc6aa23f1c4e89d468fa4b9362ce11b71801d1005fe6f29b",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          280,
+          616
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 11
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 280.0,
+            "y": 32.0,
+            "z": 614.5119018554688,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 11,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-12/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 12 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "029597a2627bb4c8104fd0064c837751aacfb6c944193e74b64a406e87ccb011",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          136,
+          296
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 12
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 693,
+            "x": 136.0,
+            "y": 96.0,
+            "z": 294.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 12,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-13/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 13 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "a8ec819fcfc6a5c4abddb6fdca32bb556fbf8469aeef92c42d2f0efd9005a79f",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          136,
+          648
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 13
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 136.0,
+            "y": 32.0,
+            "z": 646.5119018554688,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 13,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-14/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 14 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "0fff526e8c4f66dc60aaae700665f418c6198a11b9a763caae35d29fd8babe36",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          408,
+          360
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 14
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 408.0,
+            "y": 32.0,
+            "z": 358.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 14,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-15/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 15 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "76a7c6a46e12e76afefda7a18d7f715b07c0c623ed58280cfbb2e316d2846817",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          520,
+          664
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 15
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 520.0,
+            "y": 32.0,
+            "z": 662.5119018554688,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 15,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-8/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 8 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "1685c4aadb7682c456d0163eee8985581b73b3657e5497eb9d0884ac759c5d42",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          232,
+          696
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 8
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 232.0,
+            "y": 32.0,
+            "z": 694.5119018554688,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 8,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-resident-9/report.json",
+      "scenario": "Nythera cliffside exterior: resident actor 9 at her new stand, Talk",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "d4d1166a33f831a0c4b69418d1ce01f33b5829f1c388e4098c3d1be7cd6b26dc",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          280,
+          232
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 9
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 694,
+            "x": 280.0,
+            "y": 96.0,
+            "z": 232.24993896484375,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 9,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-save-in-place/report.json",
+      "scenario": "Nythera cliffside exterior: native save in the square reloads in place",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "3b761297f9bf935339f16130466c0d8fd763aac0993534e73090ea55061f9072",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          200,
+          632
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "near": [
+                200,
+                632,
+                6
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 200.0,
+            "y": 32.0,
+            "z": 632.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-stairs-east/report.json",
+      "scenario": "Nythera cliffside exterior: eastern stair, square level to terrace, 32 to 64 px and back",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "5f9bfc9ffd5fa5133a9b3ec389a868bcc0819b6a2feb2c4b08be28850e7ef819",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          552,
+          472
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 472.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 737,
+            "x": 552.0,
+            "y": 64.0,
+            "z": 407.16741943359375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 5,
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 872,
+            "x": 552.0,
+            "y": 32.0,
+            "z": 489.1565246582031,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-stairs-entrance/report.json",
+      "scenario": "Nythera cliffside exterior: the wide entrance stair, 0 to 32 px and back",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "7603f3e2f780c2b0ecf3dd3f807bc0304f7b1c45bff4d3271e09d6dd645eb6ac",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          152,
+          728
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 728.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "height": [
+                31,
+                35
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 737,
+            "x": 152.0,
+            "y": 32.0,
+            "z": 646.1152801513672,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 5,
+          "step": {
+            "expect": {
+              "height": [
+                0,
+                3
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 872,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 728.1043853759766,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "claude-nythera-stairs-west/report.json",
+      "scenario": "Nythera cliffside exterior: western stair, terrace to high shelf, 64 to 96 px and back",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "f311746c6e1b7bdff8db938ccf41c88dfd5bc08415dfe8b14bc48b44c65d085d",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "entrance": 1,
+        "xz": [
+          168,
+          328
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 602,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "height": [
+                95,
+                99
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 737,
+            "x": 168.0,
+            "y": 96.0,
+            "z": 263.16741943359375,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 5,
+          "step": {
+            "expect": {
+              "height": [
+                63,
+                67
+              ]
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 872,
+            "x": 168.0,
+            "y": 64.0,
+            "z": 345.1565246582031,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "extra/damage-save/report.json",
+      "scenario": "Nythera first arrival damage persists through native Save/Continue",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "b34e76acdb2781995fbf1935b95e959b952e2ed8ff3899c579c5106e42bdc122",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 27,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 109,
+        "xz": [
+          6192,
+          1432
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x160"
+        ],
+        "clear": [
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "dialogue": "open",
+              "flags": {
+                "0xcfa": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfa": 0
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1154,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true
+        },
+        {
+          "i": 19,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "open"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2046,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        },
+        {
+          "i": 21,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "flags": {
+                "0xcfa": 1,
+                "0x104": 0,
+                "0x106": 0
+              },
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "closed",
+              "hp": 36
+            }
+          },
+          "state": {
+            "flags": {
+              "0x104": 0,
+              "0x106": 0,
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2203,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        },
+        {
+          "i": 25,
+          "step": {
+            "expect": {
+              "hp": 36,
+              "dialogue": "closed",
+              "flags": {
+                "0xcfa": 1
+              },
+              "actor_present": {
+                "16": false
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 604,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        }
+      ]
+    },
+    {
+      "path": "extra/hp-0/report.json",
+      "scenario": "Nythera first arrival with Isaac at 0 HP",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "374f27de97b7dc6518c2319cc1dde6714e1f1278b19f9ac7a4b0827e39c66883",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 23,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 109,
+        "xz": [
+          6192,
+          1432
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x160"
+        ],
+        "clear": [
+          "0xcfa"
+        ],
+        "injure": {
+          "hp": 0,
+          "pp": 16
+        }
+      },
+      "checks": [
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "dialogue": "open",
+              "flags": {
+                "0xcfa": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfa": 0
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1154,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 0,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true
+        },
+        {
+          "i": 19,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "open"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2046,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 0,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        },
+        {
+          "i": 21,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "flags": {
+                "0xcfa": 1,
+                "0x104": 0,
+                "0x106": 0
+              },
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "closed",
+              "hp": 0
+            }
+          },
+          "state": {
+            "flags": {
+              "0x104": 0,
+              "0x106": 0,
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2203,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 0,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        }
+      ]
+    },
+    {
+      "path": "extra/hp-1/report.json",
+      "scenario": "Nythera first arrival with Isaac at 1 HP",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "6b834072de456de9bb8422fbb63d580e0a697960edef5a8680533f6dde660f35",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 23,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 109,
+        "xz": [
+          6192,
+          1432
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x160"
+        ],
+        "clear": [
+          "0xcfa"
+        ],
+        "injure": {
+          "hp": 1,
+          "pp": 16
+        }
+      },
+      "checks": [
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "dialogue": "open",
+              "flags": {
+                "0xcfa": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfa": 0
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1154,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 1,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true
+        },
+        {
+          "i": 19,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "open"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2046,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 1,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        },
+        {
+          "i": 21,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "flags": {
+                "0xcfa": 1,
+                "0x104": 0,
+                "0x106": 0
+              },
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "closed",
+              "hp": 1
+            }
+          },
+          "state": {
+            "flags": {
+              "0x104": 0,
+              "0x106": 0,
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2203,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 1,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-access/report.json",
+      "scenario": "R48 Jenei access interior",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "9bab122cb7c583dccdad1bffa5e3b335161e1159d7094ceb46a5b5a0525d9bb8",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraAccess",
+        "entrance": 1,
+        "xz": [
+          264,
+          136
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 136.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-access-exit1/report.json",
+      "scenario": "R48 Jenei access exit 1",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "67fc2fba6b19a9405130958469b5fa2f4e6bd8d4cb5885970a76e23fe692dbf4",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraAccess",
+        "entrance": 1,
+        "xz": [
+          232,
+          424
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 424.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 7,
+            "sequence_result": 0,
+            "frame": 704,
+            "x": 424.0,
+            "y": 32.0,
+            "z": 280.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-access-exit2/report.json",
+      "scenario": "R48 Jenei access exit 2",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "666c57a695ae499483469a97f0a706a54f72276c73391b4ea7acfda99ec8e0bb",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraAccess",
+        "entrance": 2,
+        "xz": [
+          232,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-receiver/report.json",
+      "scenario": "R48 Jenei receiver interior",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "ae7e0b1205e5c0e434a8a78bb0c99f8216afe5515549fbba48d0e95bfad31a11",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          296,
+          200
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 296.0,
+            "y": 0.0,
+            "z": 200.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-receiver-exit1/report.json",
+      "scenario": "R48 Jenei receiver exit 1",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "98e1af2ee12ae8fb6142940d4a5f9191c8f380daa594fc627589ec1272e279c6",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          456
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-reflection/report.json",
+      "scenario": "R48 Jenei reflection interior",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "9e000f6d0d832eb8502f8f814a9ad3f7aababc9af3992522d9d94942371cb92b",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 1,
+        "xz": [
+          296,
+          136
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 296.0,
+            "y": 0.0,
+            "z": 136.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-reflection-exit1/report.json",
+      "scenario": "R48 Jenei reflection exit 1",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "9c56612fe29de58cb0e41c001e7d3bed145dd15ca3771a95fe30b2c491d7b084",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 1,
+        "xz": [
+          264,
+          488
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraAccess"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 281,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 232.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-reflection-exit2/report.json",
+      "scenario": "R48 Jenei reflection exit 2",
+      "ok": false,
+      "error": "expect: scene 282 != SceneId_NorthroadNytheraSpillway(283)",
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "35dcecc7fb88905acfd8e8a98af2c92cb9bcbed0f2d45319801dd8e22eba575c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 721,
+            "x": 264.0,
+            "y": 0.0,
+            "z": -4.5561065673828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": false,
+          "file": "FAIL-3.png",
+          "bad": [
+            "scene 282 != SceneId_NorthroadNytheraSpillway(283)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-spillway/report.json",
+      "scenario": "R48 Jenei spillway interior",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "7752af11a0549622c512face8f1ff387d3e0c87a57d3a172a055755a8962309c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 1,
+        "xz": [
+          296,
+          152
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 296.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-spillway-exit1/report.json",
+      "scenario": "R48 Jenei spillway exit 1",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "8ac89e9c34dcc6889f4c1c026cf2f6e9eb5c05c67612222aa20c5456797cd2f0",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 1,
+        "xz": [
+          264,
+          488
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 707,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 16384,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-spillway-exit2/report.json",
+      "scenario": "R48 Jenei spillway exit 2",
+      "ok": false,
+      "error": "expect: scene 283 != SceneId_NorthroadNytheraReceiver(284)",
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "37fc3ddedb3c714c26dc1eaee340191a3673a178f6b7b7ed53fb3509e1da7952",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 720,
+            "x": 264.0,
+            "y": 0.0,
+            "z": -4.5561065673828125,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": false,
+          "file": "FAIL-3.png",
+          "bad": [
+            "scene 283 != SceneId_NorthroadNytheraReceiver(284)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "facility/round48-jenei-spillway-water/report.json",
+      "scenario": "R48 Jenei spillway interior",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "ba2d8df47a333c1c04c7123d4c5f75473e302873e8de9252b060999a1b60f62d",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 1,
+        "xz": [
+          168,
+          264
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 168.0,
+            "y": 0.0,
+            "z": 264.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round49-reflection-exit2-solved/report.json",
+      "scenario": "R48 Jenei reflection exit 2 (solved-state control)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "06119e0016bb40525a1024aa3b07bddd84eae3c1c0d273f2d83103f9d709190c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round49-reflector/report.json",
+      "scenario": "R49 Jenei reflector actual Move and persistent gate",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "65f5a1c7c9364ab0626b3c1d761111d6ac9e90bdc7465431d27f0269009a4b60",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 19,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 1,
+        "xz": [
+          208,
+          328
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ],
+        "clear": [
+          "0xcfc"
+        ],
+        "shortcut_l": "0x8c"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 0
+              },
+              "actor_xz": {
+                "8": [
+                  248,
+                  328
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 208.0,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              248.0,
+              328.0
+            ]
+          }
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "facing": 0
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 663,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 8,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 1
+              },
+              "actor_xz": {
+                "8": [
+                  264,
+                  328
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1034,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 14,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              264.0,
+              328.0
+            ]
+          }
+        },
+        {
+          "i": 11,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 1
+              },
+              "actor_xz": {
+                "8": [
+                  264,
+                  328
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 220.5068817138672,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 0,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 14,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              264.0,
+              328.0
+            ]
+          }
+        },
+        {
+          "i": 17,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway",
+              "flags": {
+                "0xcfc": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1361,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 488.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 14,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round49-reflector-closed/report.json",
+      "scenario": "R49 gallery gate blocks unsolved path",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "5b18b419beb7ded4cf8de04a04ab8ce3e47a802194fd7d3b3b32f1fdc7208438",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 4,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 1,
+        "xz": [
+          280,
+          232
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ],
+        "clear": [
+          "0xcfc"
+        ],
+        "shortcut_l": "0x8c"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 280.0,
+            "y": 0.0,
+            "z": 232.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "z": {
+                "min": 208,
+                "max": 232
+              },
+              "flags": {
+                "0xcfc": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 709,
+            "x": 280.9239044189453,
+            "y": 0.0,
+            "z": 215.0979766845703,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round49-reflector-wrong/report.json",
+      "scenario": "R49 wrong-direction reflector cast resets stone",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "fe481fc6f31c79b1f61e3968edb5d4be07b2df403d1a6e4023fedc24a40ae862",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "entrance": 1,
+        "xz": [
+          288,
+          328
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa"
+        ],
+        "clear": [
+          "0xcfc"
+        ],
+        "shortcut_l": "0x8c"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 0
+              },
+              "actor_xz": {
+                "8": [
+                  248,
+                  328
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 607,
+            "x": 288.0,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              248.0,
+              328.0
+            ]
+          }
+        },
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "facing": 32768
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 663,
+            "x": 275.4929656982422,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReflection",
+              "flags": {
+                "0xcfc": 0
+              },
+              "actor_xz": {
+                "8": [
+                  248,
+                  328
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 0
+            },
+            "scene": 282,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1034,
+            "x": 275.4929656982422,
+            "y": 0.0,
+            "z": 328.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 14,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              248.0,
+              328.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "path": "facility/round50-spillway-closed/report.json",
+      "scenario": "Jenei spillway unsolved gate collision",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "d664c0d89a6bbce7c1b626bb1f46c48976430339942e55cd099a8449a6383a85",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 3,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 1,
+        "xz": [
+          264,
+          120
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc"
+        ],
+        "clear": [
+          "0xcfd"
+        ],
+        "shortcut_l": "0x18"
+      },
+      "checks": [
+        {
+          "i": 1,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway",
+              "z": {
+                "min": 96,
+                "max": 120
+              },
+              "flags": {
+                "0xcfd": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 708,
+            "x": 264.9239044189453,
+            "y": 0.0,
+            "z": 103.09797668457031,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round50-spillway-exit2-solved/report.json",
+      "scenario": "Jenei spillway solved exit control",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "94900d182c9f33ca09463489b03a09fb8e4a82a15eed42b4eae40aebf1c187bb",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 5,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 2,
+        "xz": [
+          264,
+          24
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraSpillway"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 283,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 24.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 707,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round50-spillway-frost/report.json",
+      "scenario": "Jenei spillway coolant Frost and persistent gate",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "5bb54d6c8d649e837e6bb94fe598d67e67b1a1506ef35505d46c8a4a350b8b40",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 18,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "entrance": 1,
+        "xz": [
+          264,
+          376
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc"
+        ],
+        "clear": [
+          "0xcfd"
+        ],
+        "shortcut_l": "0x18"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcfc": 1,
+                "0xcfd": 0
+              },
+              "actor_xz": {
+                "8": [
+                  264,
+                  360
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 0
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 376.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "8": [
+              264.0,
+              360.0
+            ]
+          }
+        },
+        {
+          "i": 5,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcfc": 1,
+                "0xcfd": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 983,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 374.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 11,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 9,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcfc": 1,
+                "0xcfd": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 283,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 374.51190185546875,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 11,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 16,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfc": 1,
+                "0xcfd": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfc": 1,
+              "0xcfd": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1548,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 456.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 11,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round52-receiver-cleared/report.json",
+      "scenario": "Jenei receiver guardian cleared",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "01ed45498f4d2a32d88e301185c9fa204b56c2cccda7c50e5fbd4887d2609717",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 6,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          216
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd",
+          "0xcff"
+        ],
+        "clear": [
+          "0xcfe"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfe": 0,
+                "0xcff": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 4,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfe": 0,
+                "0xcff": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 775,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 213.523681640625,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round52-receiver-entry/report.json",
+      "scenario": "Jenei receiver guardian entry",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "47296ebe301627bd554e247280ebf84199ba2602b37d59e53e498616fe6cdf2a",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 8,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          216
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd"
+        ],
+        "clear": [
+          "0xcfe",
+          "0xcff"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfe": 0,
+                "0xcff": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": 510,
+              "entrance": 418,
+              "flags": {
+                "0xcfe": 1,
+                "0xcff": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 1,
+              "0xcff": 0
+            },
+            "scene": 510,
+            "entrance": 418,
+            "sequence_result": 0,
+            "frame": 883,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "facing": null,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round52-receiver-unsolved/report.json",
+      "scenario": "Jenei receiver guardian unsolved",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "4dabd8c23046a2b0e3cb227142f497221ead103f7393d315849ebf333c18ed02",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 6,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          216
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc"
+        ],
+        "clear": [
+          "0xcfe",
+          "0xcff",
+          "0xcfd"
+        ]
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfe": 0,
+                "0xcff": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 4,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadNytheraReceiver",
+              "flags": {
+                "0xcfe": 0,
+                "0xcff": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfe": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 775,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 213.523681640625,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round54-receiver-blocked/report.json",
+      "scenario": "Nythera receiver refuses before guardian",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "f8bd810417d0357d58f2dc6bf795807b8504cd8e90961d5e68b7e8c9ef383a53",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          288,
+          152
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd"
+        ],
+        "clear": [
+          "0xcfe",
+          "0xb41",
+          "0xb42",
+          "0xcff"
+        ],
+        "clear_inventory": "party"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 0,
+                "0xb41": 0,
+                "0xb42": 0
+              },
+              "actor_xz": {
+                "9": [
+                  264,
+                  152
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 288.0,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "9": [
+              264.0,
+              152.0
+            ]
+          }
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 9
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 713,
+            "x": 281.51136779785156,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 9,
+            "voice_sound": 0,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 0,
+                "0xb41": 0,
+                "0xb42": 0
+              },
+              "item_count": {
+                "0xba": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 0
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 783,
+            "x": 281.51136779785156,
+            "y": 0.0,
+            "z": 152.0,
+            "facing": 32768,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round54-receiver-containment/report.json",
+      "scenario": "Nythera receiver containment and one-time crystal",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "877d0ec417d9ba58f1bfd38b02d93d8cf0c1ef5482cd6f547bd959e66cb14980",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 16,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          176
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd",
+          "0xcff"
+        ],
+        "clear": [
+          "0xcfe",
+          "0xb41",
+          "0xb42"
+        ],
+        "clear_inventory": "party"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 1,
+                "0xb41": 0,
+                "0xb42": 0
+              },
+              "actor_xz": {
+                "9": [
+                  264,
+                  152
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 176.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "9": [
+              264.0,
+              152.0
+            ]
+          }
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 9
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 713,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 9,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 7,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 1,
+                "0xb41": 1,
+                "0xb42": 1
+              },
+              "item_count": {
+                "0xba": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 898,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 11,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xb41": 1,
+                "0xb42": 1
+              },
+              "item_count": {
+                "0xba": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1049,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 14,
+          "step": {
+            "expect": {
+              "item_count": {
+                "0xba": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "facility/round54-receiver-full/report.json",
+      "scenario": "Nythera receiver full pack preserves containment",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "fdd04766d5440138be21a8012f81b402719a1c476aa5ee02ff8717bcdba6d904",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 11,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "entrance": 1,
+        "xz": [
+          264,
+          176
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0xcfa",
+          "0xcfc",
+          "0xcfd",
+          "0xcff"
+        ],
+        "clear": [
+          "0xcfe",
+          "0xb41",
+          "0xb42"
+        ],
+        "fill_inventory": "party"
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 1,
+                "0xb41": 0,
+                "0xb42": 0
+              },
+              "actor_xz": {
+                "9": [
+                  264,
+                  152
+                ]
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 0,
+              "0xb42": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 606,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 176.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_xz": {
+            "9": [
+              264.0,
+              152.0
+            ]
+          }
+        },
+        {
+          "i": 3,
+          "step": {
+            "expect": {
+              "dialogue": "open",
+              "talk_actor": 9
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 713,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 9,
+            "voice_sound": 272,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 7,
+          "step": {
+            "expect": {
+              "flags": {
+                "0xcff": 1,
+                "0xb41": 1,
+                "0xb42": 0
+              },
+              "item_count": {
+                "0xba": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xb41": 1,
+              "0xb42": 0,
+              "0xcff": 1
+            },
+            "scene": 284,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 898,
+            "x": 264.0,
+            "y": 0.0,
+            "z": 169.51136779785156,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "first/report.json",
+      "scenario": "Nythera first arrival on the cliffside forecourt: staged attack, apology, retreat up the stair (no battle)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "5ef79e15fa686407e891483ccb62b55a9326b7e1a3e4f589424fb715105fbf23",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 23,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 109,
+        "xz": [
+          6192,
+          1432
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x160"
+        ],
+        "clear": [
+          "0xcfa"
+        ]
+      },
+      "checks": [
+        {
+          "i": 6,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "dialogue": "open",
+              "flags": {
+                "0xcfa": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xcfa": 0
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1154,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true
+        },
+        {
+          "i": 19,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "open"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2046,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": 272
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        },
+        {
+          "i": 21,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "flags": {
+                "0xcfa": 1,
+                "0x104": 0,
+                "0x106": 0
+              },
+              "actor_present": {
+                "16": false
+              },
+              "dialogue": "closed"
+            }
+          },
+          "state": {
+            "flags": {
+              "0x104": 0,
+              "0x106": 0,
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 2203,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 799.9320678710938,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 36,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        }
+      ]
+    },
+    {
+      "path": "regression-kegare/report.json",
+      "scenario": "R556 Kegare win",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "80a0dcea3a1bfed1f877d7ce92838e50912f6db28e2baf873d7d6524982d242c",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 19,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_MogallForestSign",
+        "entrance": 0,
+        "xz": [
+          136,
+          24
+        ],
+        "flags": [
+          "0xa05",
+          "0x3",
+          "0x89c"
+        ],
+        "clear": [
+          "0xa21",
+          "0x109"
+        ]
+      },
+      "checks": [
+        {
+          "i": 2,
+          "step": {
+            "expect": {
+              "scene": "SceneId_WorldMap"
+            }
+          },
+          "state": {
+            "flags": {},
+            "scene": 2,
+            "entrance": 13,
+            "sequence_result": 0,
+            "frame": 736,
+            "x": 7852.0,
+            "y": 0.0,
+            "z": 1688.0,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 231,
+            "ppMax": 50,
+            "hp": 231,
+            "pp": 50,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 9,
+          "step": {
+            "expect": {
+              "scene": 510,
+              "flags": {
+                "0xa21": 0
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xa21": 0
+            },
+            "scene": 510,
+            "entrance": 422,
+            "sequence_result": 0,
+            "frame": 1755,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "facing": null,
+            "coins": 0,
+            "hpMax": 231,
+            "ppMax": 50,
+            "hp": 231,
+            "pp": 50,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 13,
+          "step": {
+            "expect": {
+              "scene": "SceneId_MogallForestSign",
+              "flags": {
+                "0xa21": 1
+              },
+              "dialogue": "closed"
+            }
+          },
+          "state": {
+            "flags": {
+              "0xa21": 1
+            },
+            "scene": 68,
+            "entrance": 10,
+            "sequence_result": 1,
+            "frame": 12462,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 64.0,
+            "facing": 3392,
+            "coins": 280,
+            "hpMax": 231,
+            "ppMax": 50,
+            "hp": 167,
+            "pp": 50,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 17,
+          "step": {
+            "expect": {
+              "scene": "SceneId_MogallForestSign",
+              "flags": {
+                "0xa21": 1
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0xa21": 1
+            },
+            "scene": 68,
+            "entrance": 10,
+            "sequence_result": 1,
+            "frame": 634,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 64.0,
+            "facing": 3392,
+            "coins": 280,
+            "hpMax": 231,
+            "ppMax": 50,
+            "hp": 167,
+            "pp": 50,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "regression-waystation/report.json",
+      "scenario": "waystation_rest",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "95d49284b9ceba4ef2ed79858c74f8ec4c5f728d1e86b871f2a3fabf323e722f",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 28,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_NorthroadWaystation",
+        "entrance": 1,
+        "xz": [
+          216,
+          392
+        ],
+        "flags": [
+          "0x96f",
+          "0x89f",
+          "0x8e2"
+        ],
+        "coins": 80,
+        "injure": {
+          "hp": 17,
+          "pp": 4
+        }
+      },
+      "checks": [
+        {
+          "i": 0,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadWaystation",
+              "coins": 80
+            },
+            "label": "exterior start"
+          },
+          "state": {
+            "flags": {},
+            "scene": 225,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 630,
+            "x": 216.0,
+            "y": 0.0,
+            "z": 392.0,
+            "facing": 49152,
+            "coins": 80,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 17,
+            "pp": 4,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 10,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadRefuge",
+              "coins": 80,
+              "hp": 17,
+              "pp": 4
+            },
+            "label": "inside refuge, still injured, 80 coins"
+          },
+          "state": {
+            "flags": {},
+            "scene": 226,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1346,
+            "x": 152.0,
+            "y": 0.0,
+            "z": 216.0,
+            "facing": 49152,
+            "coins": 80,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 17,
+            "pp": 4,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 18,
+          "step": {
+            "expect": {
+              "coins": 72,
+              "hp": "max",
+              "pp": "max"
+            },
+            "label": "paid 8, HP and PP restored"
+          },
+          "state": {
+            "flags": {},
+            "scene": 226,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1860,
+            "x": 123.97673034667969,
+            "y": 0.0,
+            "z": 111.33601379394531,
+            "facing": 47424,
+            "coins": 72,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": 8,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        },
+        {
+          "i": 26,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadWaystation",
+              "coins": 72,
+              "hp": "max",
+              "pp": "max"
+            },
+            "label": "back outside, rested and 8 coins poorer"
+          },
+          "state": {
+            "flags": {},
+            "scene": 225,
+            "entrance": 2,
+            "sequence_result": 0,
+            "frame": 3014,
+            "x": 136.0,
+            "y": 0.0,
+            "z": 184.0,
+            "facing": 16384,
+            "coins": 72,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true
+        }
+      ]
+    },
+    {
+      "path": "second/report.json",
+      "scenario": "Nythera second arrival: the introductory attack does not repeat",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "04f6f7650d0a8eae3f7f3d8a6cdfe643fc5e13f3a6a5053faf2558ac42466e0e",
+      "elf_sha256": "0bc60c48f0efd9a0c77035084a11d9c1771a4793d690c6158ab6ce44e59b44f5",
+      "scenario_sha256": "9add094e50af5072090f4cbb49deedd9eb0b15fe0071c503635c3f6849640244",
+      "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+      "steps": 7,
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 109,
+        "xz": [
+          6192,
+          1432
+        ],
+        "flags": [
+          "0x855",
+          "0x854",
+          "0x850",
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x160",
+          "0xcfa"
+        ],
+        "clear": []
+      },
+      "checks": [
+        {
+          "i": 5,
+          "step": {
+            "expect": {
+              "scene": "SceneId_NorthroadMoonlightVillage",
+              "dialogue": "closed",
+              "flags": {
+                "0xcfa": 1,
+                "0x104": 0
+              },
+              "actor_present": {
+                "16": false
+              }
+            }
+          },
+          "state": {
+            "flags": {
+              "0x104": 0,
+              "0xcfa": 1
+            },
+            "scene": 275,
+            "entrance": 1,
+            "sequence_result": 0,
+            "frame": 1005,
+            "x": 176.0,
+            "y": 0.0,
+            "z": 830.5021667480469,
+            "facing": 49152,
+            "coins": 0,
+            "hpMax": 45,
+            "ppMax": 16,
+            "hp": 45,
+            "pp": 16,
+            "talk_actor": null,
+            "voice_sound": null,
+            "scripted_voice_sound": null
+          },
+          "ok": true,
+          "actor_present": {
+            "16": null
+          }
+        }
+      ]
+    }
+  ],
+  "first_blow": {
+    "hp_before": 45,
+    "hp_after": 36,
+    "hp_update_replay_frame": 923,
+    "first_visible_red_flash_frame": 925,
+    "first_normal_colours_seen_frame": 936,
+    "sound_alignment": "source same update; native audio not captured",
+    "earlier_candidate_arrival_timing": "not compared against identical pre-split candidate; older candidate 4 build prohibited"
+  },
+  "acceptance": "Scoped diagnostic emulator only. Two inherited ungated exit scenarios fail identically on R556; natural connected facility run and guardian victory/defeat not established."
+}

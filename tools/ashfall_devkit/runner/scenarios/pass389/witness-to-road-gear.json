@@ -1,0 +1,122 @@
+{
+  "name": "witness-to-road-gear",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_McCoyPalaceGrounds",
+    "entrance": 1,
+    "xz": [
+      280,
+      308
+    ],
+    "flags": [
+      "0xa20",
+      "0xa3b",
+      "0xa46",
+      "0xa56",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x84f"
+    ],
+    "clear": [
+      "0xb0b",
+      "0xb0c",
+      "0xa57"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa57": 0,
+          "0xb0b": 0,
+          "0xb0c": 0
+        },
+        "item_count": {
+          "0x77": 0,
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.22,
+      "wait": 1.2
+    },
+    {
+      "shot": "witness-open"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa57": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "max": 16,
+      "wait": 0.8
+    },
+    {
+      "shot": "testimony-reported"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "max": 14,
+      "wait": 0.8
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0c": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "max": 16,
+      "wait": 0.8
+    },
+    {
+      "shot": "gear-awarded"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "hold": 0.22,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa57": 1,
+          "0xb0b": 1,
+          "0xb0c": 1,
+          "0x84f": 1
+        },
+        "item_count": {
+          "0x77": 1,
+          "0x80": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "report-complete"
+    }
+  ],
+  "requires_symbols": [
+    "SceneId_McCoyPalaceGrounds",
+    "MsgWeyardBilibinRoadGearChoice"
+  ]
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphereforge.py", line 184, in <module>
+    raise SystemExit(main(sys.argv[2:]))
+                     ~~~~^^^^^^^^^^^^^^
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphere/rift_distortion.py", line 95, in main
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args(argv);print(json.dumps(author(a.out),indent=2));return 0
+                                                                                                                                         ~~~~~~^^^^^^^
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphere/rift_distortion.py", line 47, in author
+    require(next_tile<512,'local tile capacity exhausted')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/atmosphereforge.py", line 15, in require
+    if not ok: raise ValueError(message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: local tile capacity exhausted

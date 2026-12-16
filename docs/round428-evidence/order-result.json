@@ -1,0 +1,65 @@
+{
+  "status": "static_pass",
+  "scope": "ordinary nonboss sort only; gathered order supplied; Djinn effects resolved from shared source inventory; no special hooks or native execution",
+  "order": [
+    {
+      "input_index": 3,
+      "unit": 2,
+      "priority": 2,
+      "command": 5,
+      "djinn_id": 41,
+      "sorted_priority": 10002,
+      "resolved_djinn": {
+        "name": "Kiln",
+        "ability": 341,
+        "effect": 47
+      }
+    },
+    {
+      "input_index": 0,
+      "unit": 0,
+      "priority": 1,
+      "command": 5,
+      "djinn_id": 0,
+      "sorted_priority": 10001,
+      "resolved_djinn": {
+        "name": "Mire",
+        "ability": 300,
+        "effect": 53
+      }
+    },
+    {
+      "input_index": 2,
+      "unit": 128,
+      "priority": 150,
+      "command": 0,
+      "djinn_id": null,
+      "sorted_priority": 150,
+      "resolved_djinn": null
+    },
+    {
+      "input_index": 1,
+      "unit": 1,
+      "priority": 100,
+      "command": 5,
+      "djinn_id": 1,
+      "sorted_priority": 100,
+      "resolved_djinn": {
+        "name": "Blight",
+        "ability": 301,
+        "effect": 19
+      }
+    }
+  ],
+  "sources": {
+    "games/tbs/src/battle/battle/round.c": "6a106ed2fdd42f857a5c9a7321cfa909e6db95d8de13f88951cc9eca45954e39",
+    "games/tbs/src/window/screens/party_commands.c": "b75677057862221a167a713a876393fa0c0a664166d004b791898426edf8b8a9",
+    "games/tbs/include/battle/battle_session.h": "38e4d5f8e2a57ad41825730cb911b48c62adb4bbc3031dbd6f81a633a29f3312",
+    "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "games/tbs/src/game/djinn_table.c": "ed622a20ce3175e386fe167b4c0e756cbdea9df05eb5866db3abd7e375e9bb2d",
+    "games/tbs/src/game/game/djinn.c": "95cd54d5a17f04b4333d4dce115686d49bbb4aae13218270d88d2f577d4d3a0e",
+    "games/tbs/src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/include/djinn_ids.h": "6f70f13b13868864c53ec86207caf8c70f643130be171d8fd84f4dd07a57b3b8"
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "scenario": "R559 Aja Alderwatch callback battle entry",
+  "rom_sha256": "49aab6cc9b5b436414a72cfdbf660fb3b58fb2fd72638c445ae279ffd6cf0f90",
+  "elf_sha256": "20501ae9f8bc460804192ebe8d52d929b14d991a9a71e158bbca1b28a087bf89",
+  "scenario_sha256": "0740bad8ee03504c4e1e20e1108b14016bf30e1a4cb7207ae7419d323d87b45a",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5",
+      "0xb38",
+      "0x90a",
+      "0xa11"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xbdd",
+      "0x8e5",
+      "0x90b"
+    ],
+    "coins": 150,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x8a5": 1,
+            "0x8a7": 0,
+            "0xb38": 1
+          },
+          "coins": 150,
+          "item_count": {
+            "0xeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1
+        },
+        "scene": 107,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 1304.0,
+        "facing": 49152,
+        "coins": 150,
+        "hpMax": 299,
+        "ppMax": 67,
+        "hp": 299,
+        "pp": 67,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "aja-opening"
+      },
+      "file": "aja-opening.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 7
+    },
+    {
+      "i": 5,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "flags": {
+            "0xbdd": 0,
+            "0x8a7": 0
+          },
+          "item_count": {
+            "0xeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8a7": 0,
+          "0xbdd": 0
+        },
+        "scene": 510,
+        "entrance": 424,
+        "sequence_result": 0,
+        "frame": 1130,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 150,
+        "hpMax": 299,
+        "ppMax": 67,
+        "hp": 299,
+        "pp": 67,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "battle_checkpoint": "aja-kalay-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 424,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4,
+              "235": 1
+            },
+            "unit": 0,
+            "level": 19,
+            "hp": 299,
+            "hp_max": 299,
+            "pp": 67,
+            "pp_max": 67,
+            "attack": 163,
+            "defense": 96,
+            "agility": 85,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4
+            },
+            "unit": 1,
+            "level": 19,
+            "hp": 260,
+            "hp_max": 260,
+            "pp": 63,
+            "pp_max": 63,
+            "attack": 182,
+            "defense": 77,
+            "agility": 79,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 2,
+            "level": 19,
+            "hp": 158,
+            "hp_max": 158,
+            "pp": 186,
+            "pp_max": 186,
+            "attack": 66,
+            "defense": 50,
+            "agility": 172,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "57": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 3,
+            "level": 19,
+            "hp": 224,
+            "hp_max": 224,
+            "pp": 165,
+            "pp_max": 165,
+            "attack": 115,
+            "defense": 82,
+            "agility": 85,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 19,
+            "hp": 1450,
+            "hp_max": 1450,
+            "pp": 0,
+            "pp_max": 0,
+            "attack": 128,
+            "defense": 50,
+            "agility": 85,
+            "enemy_id": 194
+          }
+        ]
+      },
+      "file": "aja-kalay-entry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r559/recall.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 107,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 104.0,
+    "y": 0.0,
+    "z": 1304.0,
+    "facing": 49152,
+    "coins": 150,
+    "hpMax": 299,
+    "ppMax": 67,
+    "hp": 299,
+    "pp": 67,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 424,
+      "sequence_result": 0,
+      "frame": 1130,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 150,
+      "hpMax": 299,
+      "ppMax": 67,
+      "hp": 299,
+      "pp": 67,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "698edcc09c94b7d10b3f5392e792ca5f394d9ae5d3ea06125b507cae4396654d",
+    "inputs": 50
+  }
+}

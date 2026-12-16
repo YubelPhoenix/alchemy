@@ -1,0 +1,78 @@
+{
+  "round": 67,
+  "base": "70d8e7305e",
+  "reports": {
+    "strong": {
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "b5748779a3088e20d115f35bbc504c13dad8bd526a422f5b9f3990800f9a281e",
+      "archive_path": "strong/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "sighted": {
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "05537a3d0f2b70f1801d1b9c414578f1ff9815c0c0fe97a6ccb799b7071851c9",
+      "archive_path": "sighted/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "defeat": {
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "6f0748f3c0027a94dd389ba3e9bd72b9f54211d8705027df5dce5c4a73cb8568",
+      "archive_path": "defeat/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "party35": {
+      "ok": false,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "6b66ebeb5e0790904f5d3cdd21319cd70fbaa06e67a0e33072b06da1818f858d",
+      "archive_path": "party35/report.json",
+      "error": "fight ended defeat, wanted victory",
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "old-reward": {
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "81b2cb2bc2f631bc041357b6e10a27f599a19c9b2066328bac99a98148e6e5d2",
+      "archive_path": "reward/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "old-full": {
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "bc9b5060d841d818c77e5a6837adba7669333f214a8051cd439a737052f5a05f",
+      "archive_path": "full/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "reward": {
+      "ok": true,
+      "rom_sha256": "90ffcc4c290172c95ea91ecb2ac657cc4b394702c79a959a59fd11b8f992b193",
+      "elf_sha256": "7375d096d4364249e28dd1a78e36cd8edef475cde07a23d23876612da6816d40",
+      "report_sha256": "828f41355bc3290257a4dd2abdbfb1a4611da3514b1fd92ea875bebaa6ec601f",
+      "archive_path": "final/reward/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    },
+    "full": {
+      "ok": true,
+      "rom_sha256": "90ffcc4c290172c95ea91ecb2ac657cc4b394702c79a959a59fd11b8f992b193",
+      "elf_sha256": "7375d096d4364249e28dd1a78e36cd8edef475cde07a23d23876612da6816d40",
+      "report_sha256": "31e41e10db2ca3197cdaf5a395260744a263ba14279d78f504e8090d49125f5d",
+      "archive_path": "final/full/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural or balance acceptance"
+    }
+  }
+}

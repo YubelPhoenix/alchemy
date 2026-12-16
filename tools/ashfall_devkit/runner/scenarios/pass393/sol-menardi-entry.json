@@ -1,0 +1,118 @@
+{
+  "name": "sol-menardi-entry",
+  "note": "Diagnostic from copied Goma early-game save, completed seal puzzle state. Ordinary input to the floor symbol; not a natural Sol Sanctum route or exact canonical party composition.",
+  "requires_symbols": [
+    "MsgDarkMenardiDuel01",
+    "SceneId_SolSanctumLunaSolRooms"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "entrance": 1,
+    "xz": [
+      288,
+      128
+    ],
+    "flags": [
+      "0x901",
+      "0x809",
+      "0x80a",
+      "0x80b",
+      "0x80c",
+      "0x80d",
+      "0x80e",
+      "0x80f",
+      "0x810",
+      "0x811",
+      "0x818"
+    ],
+    "clear": [
+      "0x20",
+      "0x814",
+      "0x819",
+      "0x888",
+      "0xb12"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x811": 1,
+          "0x888": 0,
+          "0xb12": 0,
+          "0x819": 0
+        }
+      }
+    },
+    {
+      "shot": "symbol-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "shot": "symbol-facing"
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          288,
+          120,
+          7
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1
+    },
+    {
+      "shot": "duel-prompt"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.7,
+      "max": 25
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 6,
+        "sequence_result": 0,
+        "flags": {
+          "0xb12": 1,
+          "0x888": 0,
+          "0x819": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "duel-formation"
+    },
+    {
+      "checkpoint": "duel-start",
+      "conditions": {
+        "scene": 510,
+        "entrance": 6,
+        "flags": {
+          "0xb12": 1,
+          "0x888": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+name: Ashfall — Private Development Validation
+
+on:
+  push:
+    branches: ['dev/pass-*', 'dev/integration', 'claude/**', 'gpt/**', 'fix/**']
+  pull_request:
+    branches: ['dev/integration']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ashfall-private-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # This is not the official patch publication workflow. Never run on main, nor on a pull request into main.
+    # Runs on development branches, the shared dev/integration branch and pull requests into it.
+    if: github.ref != 'refs/heads/main' && github.base_ref != 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the pinned development source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 0
+      - name: Storage policy (no generated evidence, saves or ROM builds in Git; no workflow pushes)
+        run: |
+          # docs/ashfall-development-policy.md section 7. Evidence is an expiring artifact; saves live on ci-fixtures.
+          bad=$(git ls-files | grep -E '^(evidence|runs|out)/|\.(gba|ppm|sav|ips|ss[0-9])$' || true)
+          if [ -n "$bad" ]; then echo "generated files tracked in Git:"; echo "$bad"; exit 1; fi
+          # No single file over 3 MB (the largest approved asset is 2.4 MB); a bigger one needs Pascal's approval.
+          big=$(git ls-tree -r -l HEAD | awk '$4 > 3000000 {print $4" "$5}')
+          if [ -n "$big" ]; then echo "files over 3 MB:"; echo "$big"; exit 1; fi
+          if grep -nE 'git push|checkout --orphan' .github/workflows/*.yml | grep -v 'validate-ashfall-dev.yml'; then
+            echo "a workflow commits or pushes to the repository; upload an artifact instead"; exit 1; fi
+      - name: Initialize required compiler submodule
+        run: git submodule update --init --recursive -- alchemy-gcc
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
+      - name: Narrative continuity engine (mechanical regression gate; draft canon)
+        run: |
+          python3 tools/qa/narrative/engine.py report --out "$RUNNER_TEMP/narrative"
+          python3 tools/qa/narrative/engine.py check
+          cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore pinned stock Worldforge reference
+        # The merged main contains expanded geography; never use its moving head as stock.
+        run: |
+          stock=5508cb3c1c23a34a50cf2d2029034721611e309d
+          reference="$RUNNER_TEMP/worldforge-stock"
+          mkdir -p "$reference"
+          git archive "$stock" games/tbs/src/map games/tla/src/map | tar -xf - -C "$reference"
+          echo "61ad41d0264b39342a70a809401c5b3ed5a06a949b3a75aa9a9e6e5eb7fd0697  $reference/games/tbs/src/map/world/blocks.tsv" | sha256sum -c -
+          echo "ASHFALL_WORLDFORGE_REFERENCE=$reference" >> "$GITHUB_ENV"
+      - name: Validate existing materialized content without generators
+        run: |
+          test -f tools/dark_story/effective_catalogue.json
+          python3 tools/qa/master_tracker.py --github
+          python3 tools/qa/location_manifest.py check
+          python3 tools/dark_story/verify_effective_catalogue.py
+          python3 tools/dark_story/check_story_contract.py
+          python3 tools/dark_story/check_weyard_layout.py games/tbs/text/en.po
+          python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
+          python3 tools/ashfall_qa/test_flag_registry.py
+          python3 tools/ashfall_qa/flag_registry.py check .
+          python3 -m pip install --break-system-packages pytest numpy scipy scikit-image
+          # Every host test, so a stale test fails here rather than going unseen.
+          python3 -m pytest -q -p no:cacheprovider tools/qa --ignore=tools/qa/map_graphics tools/ashfall_devkit tools/ashfall_qa tools/dark_story/test_weyard_layout.py tools/dark_story/test_heart_canon.py tools/dark_story/test_compiled_dialogue.py tools/dark_story/test_dark_story_checks.py
+          python3 tools/qa/alloc_manifest.py check .
+          python3 tools/qa/flag_usage_report.py . --json "$RUNNER_TEMP/flag-usage.json"
+          python3 tools/ashfall_qa/scene_null_table_lint.py games/tbs
+          python3 tools/ashfall_qa/scene_table_lint.py .
+          /usr/bin/python3 tools/ci/check_battle_art.py
+      - name: Narrative continuity (new proven findings block; review items are reported only)
+        run: |
+          python3 tools/qa/narrative/engine.py check
+          python3 tools/qa/narrative/engine.py report --out "$RUNNER_TEMP/narrative"
+          cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Master tracker (errors block; warnings are work in progress)
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          python3 tools/qa/master_tracker.py --github ${base:+--against "$base"}
+          python3 tools/qa/tracker_report.py --check
+          python3 tools/qa/beat_validator.py --github ${base:+--base "$base"}
+          python3 tools/qa/tracker_schema.py
+          python3 tools/qa/master_tracker.py checkpoint --out "$RUNNER_TEMP/checkpoint" >/dev/null
+          cat "$RUNNER_TEMP/checkpoint/CHECKPOINT.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Map graphics guard (Pass 220, static)
+        run: |
+          python3 -m pip install --break-system-packages pillow
+          cd tools/qa/map_graphics
+          python3 -m pytest -q test_native_map_graphics.py
+          python3 native_map_graphics.py "$GITHUB_WORKSPACE" --json "$RUNNER_TEMP/local-graphics.json"
+      - name: Mechanism states (static, not natural acceptance)
+        run: python3 tools/qa/collision/mechanism_states.py --out "$RUNNER_TEMP/mechanism-states"
+      - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
+        run: |
+          python3 tools/qa/collision/tests/test_collision.py
+      - name: Fetch GNU sources with mirror fallback
+        run: bash tools/ci/fetch_gnu_sources.sh
+      - name: Compile existing source and approved graphics
+        run: |
+          make bootstrap CARGO=false
+          make -j2 tbs-en CARGO=false
+          test -s out/tbs-en/tbs-en.gba
+      - name: Build and verify an unmodified alignment baseline
+        # Same upstream revision and checksum-verified comparison as the official build.
+        # Keep the original ROM in runner-local storage; never publish it.
+        run: |
+          git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/alchemy-base" rev-parse HEAD)" = "c93e52be8410b59e1c236b8c4d7c57b4ea665779"
+          git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive -- alchemy-gcc
+          bash "$GITHUB_WORKSPACE/tools/ci/fetch_gnu_sources.sh" "$RUNNER_TEMP/alchemy-base"
+          make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
+          make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false \
+            XGCC="$RUNNER_TEMP/alchemy-base/tools/out/compilers/xgcc -B$RUNNER_TEMP/alchemy-base/tools/out/compilers/"
+          test -s "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+      - name: Check no resource lost word alignment
+        run: python3 tools/ci/check_resource_alignment.py "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" out/tbs-en/tbs-en.gba
+      - name: Main-image bank headroom (battle bank rom_main_07 is nearly full)
+        run: python3 tools/ci/bank_headroom.py games/tbs/main.ld out/tbs-en/tbs-en.elf | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Independently decode linked dialogue
+        run: |
+          cc -std=c11 -O2 $(pkg-config --cflags libutf8proc) \
+            tools/dark_story/dump_catalog_symbols.c \
+            tools/ags-text/catalog.c tools/ags-text/symbols.c \
+            tools/common/common.c tools/common/files.c tools/common/strings.c tools/common/assembly.c \
+            $(pkg-config --libs libutf8proc) -o "$RUNNER_TEMP/dump_catalog_symbols"
+          python3 tools/dark_story/audit_compiled_dialogue.py . --dump "$RUNNER_TEMP/dump_catalog_symbols"
+      - name: Verify registered native overlays and growth policy
+        run: |
+          python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
+          python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
+      - name: Release ROM carries no diagnostic code
+        run: |
+          if arm-none-eabi-nm out/tbs-en/tbs-en.elf | grep -E 'DebugBattle_RunAshfallDiagnostic|AshfallDiag'; then
+            echo "::error::diagnostic code linked into the release ROM"; exit 1; fi
+      - name: Cartridge-save compatibility against main
+        run: |
+          set -o pipefail
+          git fetch -q --depth=1 origin main
+          rsync -a --exclude /out ./ "$RUNNER_TEMP/main/"
+          cd "$RUNNER_TEMP/main" && git checkout -q -f FETCH_HEAD && make -j2 tbs-en CARGO=false >/dev/null
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/qa/save_compat_check.py "$RUNNER_TEMP/main/out/tbs-en/tbs-en.elf" out/tbs-en/tbs-en.elf \
+            --old-flags "$RUNNER_TEMP/main/games/tbs/include/flags.h" --new-flags games/tbs/include/flags.h \
+            --json "$RUNNER_TEMP/save-compat.json" | tee "$RUNNER_TEMP/save-compat.txt"
+      - name: Record validation scope
+        run: |
+          sha256sum out/tbs-en/tbs-en.gba
+          echo 'Native compilation and static/host checks only. No ROM or patch published. Natural gameplay and audio approval remain separate.'
+          {
+            echo '## Validation (static and host checks; not gameplay verification)'
+            echo "- source: \`$GITHUB_SHA\`"
+            echo "- release ROM sha256: \`$(sha256sum out/tbs-en/tbs-en.gba | cut -d' ' -f1)\`"
+            echo '- save compatibility against main:'; echo '```'; tail -20 "$RUNNER_TEMP/save-compat.txt"; echo '```'
+            echo 'Gameplay is verified only by the native capture workflows and their verdicts.'
+          } >> "$GITHUB_STEP_SUMMARY"

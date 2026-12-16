@@ -1,0 +1,131 @@
+{
+  "name": "R361 alternate south",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      352,
+      464
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1",
+      "0xa05",
+      "0xbc2"
+    ],
+    "clear": [
+      "0xa22",
+      "0x88f",
+      "0x89c",
+      "0x8fd",
+      "0x87a",
+      "0x950",
+      "0x889",
+      "0x88b",
+      "0xbc3",
+      "0xa21"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "14": [
+            352,
+            440
+          ]
+        },
+        "flags": {
+          "0xbc3": 0,
+          "0xa21": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 14
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc3": 1
+        }
+      },
+      "max": 20,
+      "wait": 1.0,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc3": 1,
+          "0xa21": 0
+        },
+        "dialogue": "closed",
+        "actor_present": {
+          "14": false
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc3",
+          "0xa21"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Imil",
+        "flags": {
+          "0xbc3": 1,
+          "0xa21": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "14": false
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

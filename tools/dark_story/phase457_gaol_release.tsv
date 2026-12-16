@@ -1,0 +1,4 @@
+# Stranded travelers and Gaol ward release.
+09197	message	You promised us passage\nback to Kalay. Who will\nanswer for us now?{end_wait}
+09198	message	The road is blocked.\nNo ship will take us.\nWe cannot get home.{end_wait}
+N9927	MsgWeyardGaolWardBothOpen	The archive gate is open.\nBoth wings are released.\nYou can return for notes.{end_wait}

@@ -1,0 +1,189 @@
+{
+  "name": "round174-observatory-chamber",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      136,
+      152
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0x18a"
+      ]
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        }
+      }
+    },
+    {
+      "shot": "west-alcove"
+    },
+    {
+      "walk_to": [
+        136,
+        108
+      ],
+      "tol": 5,
+      "budget": 75,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "chart-from-entrance"
+    },
+    {
+      "walk_to": [
+        136,
+        88
+      ],
+      "tol": 5,
+      "budget": 75,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "observation-chamber"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        }
+      }
+    },
+    {
+      "wait": 1.4
+    },
+    {
+      "shot": "star-chart-text"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce7",
+          "0xce8",
+          "0xce9",
+          "0xcea",
+          "0xceb",
+          "0xcef",
+          "0xcf0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        }
+      }
+    },
+    {
+      "shot": "chamber-after-continue"
+    },
+    {
+      "walk_to": [
+        136,
+        152
+      ],
+      "tol": 5,
+      "budget": 75,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        },
+        "item_delta": {
+          "0x18a": 0
+        },
+        "coins_delta": 0
+      }
+    },
+    {
+      "shot": "return-to-west-lens"
+    }
+  ]
+}

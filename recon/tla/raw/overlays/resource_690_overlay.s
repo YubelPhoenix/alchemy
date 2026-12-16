@@ -1,0 +1,2325 @@
+.syntax unified
+	.thumb
+	.section .text.x0200807e,"ax",%progbits
+	.2byte 0x0000
+	.section .text.x020080b6,"ax",%progbits
+	.2byte 0x0000
+	.section .text.x020080b8,"ax",%progbits
+	.global Func_020000b8
+	.thumb_func
+Func_020000b8:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	mov r11, r3
+	ldr r3, .L_02008270
+	sub sp, #4
+	mov r10, r2
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r6, r1, #0
+	ldr r1, [sp, #44]
+	adds r3, r3, r2
+	adds r5, r0, #0
+	ldr r0, [r3]
+	mov r8, r1
+	ldr r7, [sp, #48]
+	bl Object_GetById
+	movs r3, #128
+	lsls r3, r3, #13
+	mov r1, r8
+	ands r3, r1
+	mov r9, r0
+	cmp r3, #0
+	beq .L_02008100
+	cmp r7, #0
+	beq .L_02008100
+	movs r2, #24
+	ldrsh r0, [r7, r2]
+	adds r1, r5, #0
+	adds r2, r6, #0
+	b .L_02008108
+.L_02008100:
+	movs r0, #30
+	adds r2, r6, #0
+	adds r0, #255
+	adds r1, r5, #0
+.L_02008108:
+	mov r3, r10
+	bl Func_02001ff8
+	adds r6, r0, #0
+	cmp r6, #0
+	bne .L_02008116
+	b .L_02008262
+.L_02008116:
+	ldr r3, [r6, #80]
+	mov r1, r8
+	movs r5, #15
+	adds r1, #1
+	ands r1, r5
+	adds r0, r6, #0
+	str r3, [sp, #0]
+	bl Func_02001fe0
+	ldr r2, .L_02008274
+	mov r3, r8
+	ands r3, r5
+	lsls r3, r3, #2
+	ldr r1, [r2, r3]
+	adds r0, r6, #0
+	mov r10, r3
+	bl Func_02001ff0
+	adds r3, r6, #0
+	movs r5, #0
+	adds r3, #85
+	strb r5, [r3]
+	adds r0, r6, #0
+	movs r1, #0
+	bl ObjectDispatch_SetSingleChildFlags
+	ldr r3, .L_02008278
+	mov r1, r9
+	str r3, [r6, #108]
+	mov r3, r11
+	str r3, [r6, #68]
+	ldr r3, [sp, #36]
+	adds r0, r6, #0
+	str r3, [r6, #72]
+	ldr r3, [sp, #40]
+	str r3, [r6, #76]
+	ldr r3, [r1, #80]
+	ldrb r1, [r3, #9]
+	lsls r1, r1, #28
+	lsrs r1, r1, #30
+	bl Object_SetSpritePriority
+	movs r2, #100
+	adds r2, r2, r6
+	mov r9, r2
+	mov r3, r9
+	str r5, [r6, #48]
+	str r5, [r6, #52]
+	strh r5, [r3]
+	ldr r3, .L_0200827c
+	mov r1, r8
+	ands r3, r1
+	cmp r3, #0
+	beq .L_02008262
+	cmp r7, #0
+	beq .L_02008262
+	movs r3, #128
+	lsls r3, r3, #9
+	ands r3, r1
+	cmp r3, #0
+	beq .L_02008198
+	ldr r1, [r7, #4]
+	adds r0, r6, #0
+	bl Object_SetPartAttribute
+.L_02008198:
+	movs r3, #128
+	lsls r3, r3, #10
+	mov r2, r8
+	ands r3, r2
+	cmp r3, #0
+	beq .L_020081b8
+	adds r1, r6, #0
+	adds r1, #35
+	ldrb r3, [r1]
+	movs r2, #254
+	ands r2, r3
+	strb r2, [r1]
+	ldr r1, [r7]
+	adds r0, r6, #0
+	bl Object_SetSpritePriority
+.L_020081b8:
+	movs r2, #128
+	lsls r2, r2, #12
+	mov r3, r8
+	ands r2, r3
+	cmp r2, #0
+	beq .L_020081cc
+	ldr r3, [r7, #8]
+	str r3, [r6, #24]
+	ldr r3, [r7, #12]
+	str r3, [r6, #28]
+.L_020081cc:
+	movs r3, #128
+	lsls r3, r3, #11
+	mov r1, r8
+	ands r3, r1
+	cmp r3, #0
+	beq .L_02008212
+	ldr r3, .L_02008274
+	mov r1, r10
+	ldr r5, [r3, r1]
+	ldr r3, [r7, #16]
+	ldr r1, [r5, #12]
+	cmp r2, #0
+	beq .L_020081fa
+	ldr r0, [r6, #24]
+	subs r0, r3, r0
+	bl __divsi3
+	str r0, [r6, #48]
+	ldr r0, [r7, #20]
+	ldr r3, [r6, #28]
+	ldr r1, [r5, #12]
+	subs r0, r0, r3
+	b .L_0200820c
+.L_020081fa:
+	ldr r2, .L_0200827c
+	adds r0, r3, r2
+	bl __divsi3
+	str r0, [r6, #48]
+	ldr r0, [r7, #20]
+	ldr r3, .L_0200827c
+	ldr r1, [r5, #12]
+	adds r0, r0, r3
+.L_0200820c:
+	bl __divsi3
+	str r0, [r6, #52]
+.L_02008212:
+	movs r3, #128
+	lsls r3, r3, #14
+	mov r1, r8
+	ands r3, r1
+	cmp r3, #0
+	beq .L_0200822e
+	adds r0, r6, #0
+	movs r1, #1
+	bl Func_02001fe0
+	ldr r1, [r7, #28]
+	adds r0, r6, #0
+	bl Func_02001ff0
+.L_0200822e:
+	movs r3, #128
+	lsls r3, r3, #15
+	mov r2, r8
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02008240
+	ldrh r3, [r7, #32]
+	ldr r1, [sp, #0]
+	strh r3, [r1, #18]
+.L_02008240:
+	movs r3, #128
+	lsls r3, r3, #16
+	mov r2, r8
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02008252
+	ldrh r3, [r7, #34]
+	mov r1, r9
+	strh r3, [r1]
+.L_02008252:
+	movs r3, #128
+	lsls r3, r3, #17
+	mov r2, r8
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02008262
+	ldr r3, [r7, #36]
+	str r3, [r6, #108]
+.L_02008262:
+	add sp, #4
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+.L_02008270:
+	.4byte gPartyState
+.L_02008274:
+	.4byte gData_020022d8
+.L_02008278:
+	.4byte BattleEffect_UpdateObjectMotionScaleAndLinkedAngle
+.L_0200827c:
+	.4byte 0xffff0000
+	.section .text.x02008d14,"ax",%progbits
+	.balign 4
+	.global Func_02000d14
+	.thumb_func
+Func_02000d14:
+	push {r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r2, [r3, #108]
+	movs r1, #179
+	lsls r1, r1, #1
+	adds r3, r2, r1
+	movs r1, #0
+	ldrsh r3, [r3, r1]
+	cmp r3, #0
+	bne .L_02008de4
+	movs r1, #192
+	lsls r1, r1, #4
+	adds r1, #164
+	adds r3, r2, r1
+	movs r6, #0
+	ldrsb r6, [r3, r6]
+	cmp r6, #0
+	bne .L_02008de4
+	ldr r7, .L_02008dec
+	movs r2, #1
+	ldr r3, [r7]
+	negs r2, r2
+	cmp r3, r2
+	bne .L_02008d6a
+	ldr r5, .L_02008df0
+	ldr r3, .L_02008df4
+	movs r1, #160
+	lsls r1, r1, #19
+	mov r8, r3
+	adds r1, #96
+	movs r2, #32
+	adds r0, r5, #0
+	mov lr, r8
+	.2byte 0xf800
+	ldr r0, .L_02008df8
+	adds r1, r5, #0
+	movs r2, #32
+	mov lr, r8
+	.2byte 0xf800
+	str r6, [r7]
+.L_02008d6a:
+	ldr r3, [r7]
+	cmp r3, #0
+	bge .L_02008d72
+	adds r3, #7
+.L_02008d72:
+	asrs r2, r3, #3
+	adds r3, r2, #0
+	cmp r2, #0
+	bge .L_02008d7c
+	adds r3, r2, #3
+.L_02008d7c:
+	asrs r1, r3, #2
+	ldr r6, .L_02008df8
+	ldr r5, .L_02008df0
+	lsls r3, r1, #2
+	subs r1, r2, r3
+	movs r0, #0
+	movs r4, #24
+.L_02008d8a:
+	adds r2, r1, r0
+	adds r3, r2, #0
+	cmp r2, #0
+	bge .L_02008d94
+	adds r3, r2, #3
+.L_02008d94:
+	asrs r3, r3, #2
+	lsls r3, r3, #2
+	subs r3, r2, r3
+	ldrh r2, [r5, r4]
+	lsls r3, r3, #1
+	adds r3, #24
+	adds r0, #1
+	strh r2, [r6, r3]
+	adds r4, #2
+	cmp r0, #3
+	ble .L_02008d8a
+	ldr r1, .L_02008dfc
+	ldr r0, .L_02008e00
+	ldrh r3, [r0]
+	adds r4, r3, #0
+	strh r0, [r0]
+	ldrh r2, [r1]
+	cmp r2, #31
+	bgt .L_02008dda
+	lsls r3, r2, #1
+	adds r3, r3, r2
+	lsls r3, r3, #2
+	adds r3, r3, r1
+	adds r3, #4
+	adds r2, #1
+	stmia r3!, {r6}
+	strh r2, [r1]
+	movs r2, #160
+	lsls r2, r2, #19
+	adds r2, #96
+	stmia r3!, {r2}
+	movs r2, #132
+	lsls r2, r2, #24
+	adds r2, #8
+	str r2, [r3]
+.L_02008dda:
+	strh r4, [r0]
+	ldr r2, .L_02008dec
+	ldr r3, [r2]
+	adds r3, #1
+	str r3, [r2]
+.L_02008de4:
+	pop {r3}
+	mov r8, r3
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_02008dec:
+	.4byte gData_02002c5c
+.L_02008df0:
+	.4byte gData_02002c60
+.L_02008df4:
+	.4byte IwramCopyWords
+.L_02008df8:
+	.4byte gData_02002c80
+.L_02008dfc:
+	.4byte gIoWriteQueue
+.L_02008e00:
+	.4byte 0x04000208
+	.section .text.x02008e30,"ax",%progbits
+	.balign 4
+	.global Func_02000e30
+	.thumb_func
+Func_02000e30:
+	push {lr}
+	movs r3, #128
+	lsls r3, r3, #19
+	adds r3, #6
+	ldrh r2, [r3]
+	ldr r3, .L_02008e5c
+	ldr r3, [r3]
+	cmp r2, r3
+	bge .L_02008e64
+	ldr r3, .L_02008e60
+	ldrh r2, [r3]
+	movs r3, #128
+	lsls r3, r3, #19
+	adds r3, #20
+	strh r2, [r3]
+	movs r2, #128
+	ldr r3, .L_02008e58
+	lsls r2, r2, #19
+	adds r2, #80
+	b .L_02008e7e
+.L_02008e58:
+	.4byte 0x00000000
+.L_02008e5c:
+	.4byte gData_02002ce0
+.L_02008e60:
+	.4byte gData_02002ce4
+.L_02008e64:
+	ldr r3, .L_02008e8c
+	ldrh r2, [r3]
+	movs r3, #128
+	lsls r3, r3, #19
+	adds r3, #20
+	strh r2, [r3]
+	movs r2, #128
+	ldr r3, .L_02008e84
+	lsls r2, r2, #19
+	adds r2, #82
+	strh r3, [r2]
+	ldr r3, .L_02008e88
+	subs r2, #2
+.L_02008e7e:
+	strh r3, [r2]
+	pop {pc}
+	.2byte 0x0000
+.L_02008e84:
+	.4byte 0x0000100c
+.L_02008e88:
+	.4byte 0x00003f42
+.L_02008e8c:
+	.4byte gData_02002ce6
+	.section .text.x02008fd0,"ax",%progbits
+	.global Func_02000fd0
+	.thumb_func
+Func_02000fd0:
+	push {r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	movs r0, #10
+	sub sp, #8
+	bl Object_GetById
+	adds r7, r0, #0
+	ldr r3, [r7, #8]
+	asrs r6, r3, #20
+	ldr r3, [r7, #16]
+	asrs r5, r3, #20
+	cmp r6, #11
+	beq .L_02008fee
+	b .L_0200915c
+.L_02008fee:
+	cmp r5, #9
+	beq .L_02008ff4
+	b .L_0200915c
+.L_02008ff4:
+	adds r2, r7, #0
+	adds r2, #85
+	movs r3, #0
+	strb r3, [r2]
+	movs r6, #8
+.L_02008ffe:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r3, [r7, #12]
+	ldr r2, .L_020091ac
+	subs r6, #1
+	adds r3, r3, r2
+	str r3, [r7, #12]
+	cmp r6, #0
+	bgt .L_02008ffe
+	movs r0, #10
+	bl Func_0200156c
+	movs r0, #20
+	bl FieldEvent_WaitFrames
+	movs r0, #192
+	movs r1, #1
+	movs r2, #224
+	movs r3, #1
+	lsls r0, r0, #16
+	negs r1, r1
+	lsls r2, r2, #16
+	bl Camera_MoveWithinMapBounds
+	movs r1, #204
+	movs r2, #204
+	lsls r1, r1, #8
+	lsls r2, r2, #7
+	movs r0, #10
+	adds r1, #204
+	adds r2, #102
+	bl ObjectMotion_SetSpeedParameters
+	movs r1, #0
+	movs r2, #8
+	movs r0, #10
+	bl ObjectMotion_OffsetPositionAndResetMotion
+	movs r0, #10
+	bl ObjectMotion_CommitCurrentPositionAndActivate
+	movs r0, #10
+	bl FieldEvent_WaitFrames
+	ldr r3, .L_020091b0
+	movs r2, #133
+	lsls r2, r2, #2
+	adds r3, r3, r2
+	movs r1, #128
+	ldr r0, [r3]
+	lsls r1, r1, #7
+	movs r2, #0
+	bl ObjectMotion_ArmCallback
+	movs r0, #10
+	ldr r1, .L_020091b4
+	ldr r2, .L_020091b8
+	bl ObjectMotion_SetSpeedParameters
+	movs r1, #0
+	movs r2, #80
+	movs r0, #10
+	bl ObjectMotion_OffsetPositionAndResetMotion
+	movs r0, #10
+	bl ObjectMotion_CommitCurrentPositionAndActivate
+	movs r0, #10
+	bl Func_0200156c
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_020090f4
+	movs r0, #10
+	bl FieldEvent_WaitFrames
+	movs r1, #204
+	movs r2, #204
+	lsls r1, r1, #8
+	lsls r2, r2, #7
+	movs r0, #10
+	adds r1, #204
+	adds r2, #102
+	bl ObjectMotion_SetSpeedParameters
+	movs r1, #0
+	movs r2, #80
+	movs r0, #10
+	bl ObjectMotion_OffsetPositionAndResetMotion
+	movs r0, #10
+	bl ObjectMotion_CommitCurrentPositionAndActivate
+	movs r1, #160
+	movs r2, #160
+	movs r0, #10
+	lsls r1, r1, #10
+	lsls r2, r2, #9
+	bl ObjectMotion_SetSpeedParameters
+	movs r1, #0
+	movs r2, #80
+	movs r0, #10
+	bl ObjectMotion_OffsetPositionAndResetMotion
+	movs r0, #5
+	bl FieldEvent_WaitFrames
+	movs r0, #10
+	movs r1, #0
+	movs r2, #0
+	bl Func_020020c0
+	movs r0, #128
+	lsls r0, r0, #2
+	adds r0, #6
+	bl GameFlag_SetBit
+	b .L_02009156
+.L_020090f4:
+	movs r5, #1
+	movs r0, #12
+	movs r1, #32
+	movs r2, #11
+	movs r3, #15
+	str r5, [sp, #0]
+	str r5, [sp, #4]
+	bl Func_02002018
+	movs r3, #15
+	movs r0, #77
+	movs r1, #15
+	movs r2, #75
+	str r5, [sp, #0]
+	str r5, [sp, #4]
+	bl Func_02002018
+	movs r1, #0
+	movs r2, #12
+	movs r0, #10
+	bl ObjectMotion_OffsetPositionAndResetMotion
+	movs r0, #10
+	bl ObjectMotion_CommitCurrentPositionAndActivate
+	movs r0, #20
+	bl FieldEvent_WaitFrames
+	movs r3, #11
+	str r3, [sp, #0]
+	str r3, [sp, #4]
+	movs r2, #1
+	movs r3, #1
+	movs r0, #9
+	movs r1, #11
+	bl Func_02002030
+	movs r0, #10
+	movs r1, #2
+	bl Object_SetModeById
+	movs r0, #30
+	bl FieldEvent_WaitFrames
+	movs r0, #131
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_SetBit
+.L_02009156:
+	bl Func_02002070
+	b .L_020091a4
+.L_0200915c:
+	movs r0, #132
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_Test
+	mov r8, r0
+	cmp r0, #0
+	bne .L_020091a4
+	cmp r6, #16
+	bne .L_020091a4
+	cmp r5, #12
+	bne .L_020091a4
+	str r5, [sp, #4]
+	movs r1, #12
+	movs r2, #1
+	movs r0, #17
+	movs r3, #1
+	adds r5, r7, #0
+	str r6, [sp, #0]
+	adds r5, #85
+	bl Func_02002030
+	movs r3, #3
+	strb r3, [r5]
+	movs r0, #30
+	bl FieldEvent_WaitFrames
+	movs r0, #132
+	mov r3, r8
+	lsls r0, r0, #1
+	strb r3, [r5]
+	adds r0, #255
+	bl GameFlag_SetBit
+	bl Func_02002070
+.L_020091a4:
+	add sp, #8
+	pop {r3}
+	mov r8, r3
+	pop {r5, r6, r7, pc}
+.L_020091ac:
+	.4byte 0xfffe0000
+.L_020091b0:
+	.4byte gPartyState
+.L_020091b4:
+	.4byte 0x00026666
+.L_020091b8:
+	.4byte 0x00013333
+	.section .text.x0200938c,"ax",%progbits
+	.balign 4
+	.global Func_0200138c
+	.thumb_func
+Func_0200138c:
+	push {r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	sub sp, #8
+	bl Func_02002068
+	movs r0, #0
+	bl Func_02002150
+	movs r0, #10
+	movs r1, #1
+	bl Camera_FollowActor
+	movs r0, #10
+	bl Object_GetById
+	adds r7, r0, #0
+	ldr r3, [r7, #8]
+	asrs r6, r3, #20
+	ldr r3, [r7, #16]
+	asrs r5, r3, #20
+	cmp r6, #12
+	bne .L_020093ee
+	cmp r5, #15
+	bne .L_020093ee
+	movs r0, #145
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_SetBit
+	adds r2, r7, #0
+	adds r2, #85
+	movs r3, #0
+	strb r3, [r2]
+	movs r5, #32
+.L_020093d2:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r3, [r7, #12]
+	ldr r2, .L_02009554
+	subs r5, #1
+	adds r3, r3, r2
+	str r3, [r7, #12]
+	cmp r5, #0
+	bgt .L_020093d2
+	movs r0, #10
+	bl Func_02001620
+	b .L_020094aa
+.L_020093ee:
+	movs r0, #131
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_02009442
+	cmp r6, #16
+	bne .L_02009442
+	cmp r5, #15
+	bne .L_02009442
+	adds r3, r7, #0
+	adds r3, #85
+	strb r0, [r3]
+	movs r0, #131
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r0, #145
+	lsls r0, r0, #1
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r5, #48
+.L_02009420:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r3, [r7, #12]
+	ldr r2, .L_02009554
+	subs r5, #1
+	adds r3, r3, r2
+	str r3, [r7, #12]
+	cmp r5, #0
+	bgt .L_02009420
+	movs r0, #10
+	bl Func_02001620
+	movs r0, #30
+	bl FieldEvent_WaitFrames
+	b .L_02009548
+.L_02009442:
+	cmp r6, #19
+	bne .L_020094b2
+	cmp r5, #15
+	bne .L_020094b2
+	movs r0, #18
+	movs r1, #16
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #4]
+	str r6, [sp, #0]
+	bl Func_02002030
+	adds r2, r7, #0
+	movs r0, #145
+	adds r2, #85
+	movs r3, #0
+	lsls r0, r0, #1
+	strb r3, [r2]
+	adds r0, #255
+	bl GameFlag_SetBit
+	movs r5, #32
+.L_0200946e:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r3, [r7, #12]
+	ldr r2, .L_02009554
+	subs r5, #1
+	adds r3, r3, r2
+	str r3, [r7, #12]
+	cmp r5, #0
+	bgt .L_0200946e
+	movs r0, #10
+	bl Func_02001620
+	movs r0, #102
+	bl GameFlag_Test
+	cmp r0, #0
+	bne .L_020094aa
+	movs r0, #11
+	movs r1, #0
+	movs r2, #0
+	bl Func_020020c0
+	movs r0, #10
+	ldr r1, .L_02009558
+	bl ObjectMotion_EnableActionAndSetCallback
+	movs r0, #20
+	bl FieldEvent_WaitFrames
+.L_020094aa:
+	movs r0, #20
+	bl FieldEvent_WaitFrames
+	b .L_02009548
+.L_020094b2:
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_Test
+	mov r8, r0
+	cmp r0, #0
+	bne .L_0200951e
+	cmp r6, #13
+	bne .L_0200951e
+	cmp r5, #15
+	bne .L_0200951e
+	movs r3, #12
+	str r3, [sp, #0]
+	movs r0, #1
+	movs r1, #3
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #4]
+	bl Func_02002030
+	movs r2, #1
+	movs r3, #1
+	movs r0, #1
+	movs r1, #3
+	str r5, [sp, #4]
+	str r6, [sp, #0]
+	bl Func_02002030
+	adds r3, r7, #0
+	adds r3, #85
+	mov r2, r8
+	strb r2, [r3]
+	movs r5, #16
+.L_020094f4:
+	movs r0, #1
+	bl FieldEvent_WaitFrames
+	ldr r3, [r7, #12]
+	ldr r2, .L_02009554
+	subs r5, #1
+	adds r3, r3, r2
+	str r3, [r7, #12]
+	cmp r5, #0
+	bgt .L_020094f4
+	movs r0, #10
+	bl Func_02001620
+	movs r0, #20
+	bl FieldEvent_WaitFrames
+	movs r0, #129
+	lsls r0, r0, #2
+	bl GameFlag_SetBit
+	b .L_02009548
+.L_0200951e:
+	cmp r6, #14
+	bne .L_02009548
+	cmp r5, #15
+	bne .L_02009548
+	movs r3, #12
+	str r3, [sp, #0]
+	movs r0, #1
+	movs r1, #3
+	movs r2, #1
+	movs r3, #1
+	str r5, [sp, #4]
+	bl Func_02002030
+	movs r0, #1
+	movs r1, #3
+	movs r2, #1
+	movs r3, #1
+	str r6, [sp, #0]
+	str r5, [sp, #4]
+	bl Func_02002030
+.L_02009548:
+	bl Func_02002070
+	add sp, #8
+	pop {r3}
+	mov r8, r3
+	pop {r5, r6, r7, pc}
+.L_02009554:
+	.4byte 0xfffe0000
+.L_02009558:
+	.4byte gData_0200232c
+	.section .text.x0200961e,"ax",%progbits
+	.2byte 0x0000
+	.section .text.x02009620,"ax",%progbits
+	.global Func_02001620
+	.thumb_func
+Func_02001620:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r9
+	mov r5, r8
+	push {r5, r6, r7}
+	sub sp, #68
+	bl Object_GetById
+	ldr r3, .L_020096a0
+	add r2, sp, #16
+	str r3, [r2, #36]
+	movs r3, #0
+	adds r7, r0, #0
+	mov r9, r2
+	mov r10, r3
+.L_0200963e:
+	mov r2, r10
+	lsls r6, r2, #12
+	adds r0, r6, #0
+	bl Math_Cosine
+	add r5, sp, #56
+	movs r3, #0
+	str r0, [r5]
+	adds r0, r6, #0
+	str r3, [r5, #4]
+	bl Math_Sine
+	ldr r6, [r5]
+	mov r8, r0
+	str r0, [r5, #8]
+	movs r1, #3
+	adds r0, r6, #0
+	bl __divsi3
+	ldr r3, [r5, #4]
+	adds r6, r6, r0
+	str r6, [r5]
+	ldr r2, [r7, #16]
+	ldr r0, [r7, #8]
+	ldr r1, [r7, #12]
+	str r3, [sp, #0]
+	mov r3, r8
+	str r3, [sp, #4]
+	movs r3, #128
+	lsls r3, r3, #17
+	adds r3, #1
+	str r3, [sp, #8]
+	mov r3, r9
+	str r3, [sp, #12]
+	adds r3, r6, #0
+	bl Func_020000b8
+	movs r2, #2
+	add r10, r2
+	mov r3, r10
+	cmp r3, #16
+	bls .L_0200963e
+	add sp, #68
+	pop {r3, r5, r6}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_020096a0:
+	.4byte Effect_AdvanceMotion
+	.section .text.x02009770,"ax",%progbits
+	.balign 4
+	.global Func_02001770
+	.thumb_func
+Func_02001770:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r3, .L_02009830
+	movs r0, #133
+	lsls r0, r0, #2
+	adds r3, r3, r0
+	ldr r0, [r3]
+	sub sp, #40
+	bl ObjectTable_Get
+	adds r7, r0, #0
+.L_02009790:
+	bl Func_0200173c
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #8
+	str r3, [r7, #52]
+	movs r3, #128
+	lsls r3, r3, #24
+	str r3, [r7, #56]
+	str r3, [r7, #64]
+	movs r3, #0
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r1, .L_02009834
+	ldr r3, [r7, #8]
+	add r2, sp, #28
+	mov r10, r2
+	movs r2, #128
+	lsls r2, r2, #12
+	ands r3, r1
+	adds r3, r3, r2
+	mov r0, r10
+	str r3, [sp, #12]
+	str r3, [r0]
+	ldr r3, [r7, #12]
+	str r3, [r0, #4]
+	ldr r3, [r7, #16]
+	ands r3, r1
+	adds r3, r3, r2
+	str r3, [sp, #8]
+	str r3, [r0, #8]
+	ldr r2, [sp, #12]
+	str r3, [sp, #16]
+	adds r3, r7, #0
+	adds r3, #34
+	str r2, [sp, #20]
+	str r3, [sp, #4]
+	adds r1, r2, #0
+	ldrb r0, [r3]
+	ldr r2, [sp, #16]
+	bl Func_02002028
+	str r0, [sp, #24]
+	ldr r2, [sp, #20]
+	ldr r1, [r7, #8]
+	ldr r0, [sp, #16]
+	ldr r3, .L_02009838
+	ldr r6, [r7, #16]
+	subs r1, r2, r1
+	subs r6, r0, r6
+	mov r8, r3
+	adds r0, r1, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r1, r6, #0
+	adds r5, r0, #0
+	adds r0, r6, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r5, r5, r0
+	movs r0, #128
+	lsls r0, r0, #11
+	cmp r5, r0
+	bge .L_02009848
+	ldr r3, .L_0200983c
+	movs r2, #15
+	ldr r3, [r3]
+	ldr r1, .L_02009840
+	lsrs r3, r3, #4
+	ands r3, r2
+	lsls r3, r3, #1
+	ldrsh r2, [r1, r3]
+	mov r9, r2
+	lsls r3, r2, #16
+	ldr r2, .L_02009844
+	cmp r3, r2
+	bne .L_02009874
+	b .L_02009a0a
+.L_02009830:
+	.4byte gPartyState
+.L_02009834:
+	.4byte 0xfff00000
+.L_02009838:
+	.4byte IwramMulQ16
+.L_0200983c:
+	.4byte gInput
+.L_02009840:
+	.4byte gData_020022b6
+.L_02009844:
+	.4byte 0xffff0000
+.L_02009848:
+	ldr r3, [sp, #16]
+	ldr r2, [sp, #20]
+	ldr r0, [r7, #16]
+	ldr r1, [r7, #8]
+	subs r0, r3, r0
+	subs r1, r2, r1
+	bl ArcTan2
+	lsls r0, r0, #16
+	asrs r0, r0, #16
+	movs r3, #128
+	ldr r2, .L_02009870
+	mov r9, r0
+	lsls r3, r3, #6
+	add r3, r9
+	ands r3, r2
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	mov r9, r3
+	b .L_02009874
+.L_02009870:
+	.4byte 0xffffc000
+.L_02009874:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldr r1, [r2]
+	ldrb r0, [r3]
+	ldr r2, [r2, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	beq .L_020098f6
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldrb r0, [r3]
+	ldr r1, [r2]
+	ldr r2, [r2, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_020098f6
+	ldr r0, [sp, #12]
+	mov r2, r10
+	str r0, [r2]
+	ldr r3, [sp, #8]
+	adds r0, r7, #0
+	str r3, [r2, #8]
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	adds r2, r7, #0
+	str r3, [r7, #52]
+	adds r2, #100
+	movs r3, #0
+	strh r3, [r2]
+	ldr r1, [sp, #12]
+	ldr r3, [sp, #8]
+	ldr r2, [r7, #12]
+	bl Func_02002008
+	adds r0, r7, #0
+	movs r1, #2
+	bl Func_02001fe0
+	adds r0, r7, #0
+	movs r1, #48
+	bl ObjectDispatch_SetAnimationSpeed
+	adds r0, r7, #0
+	bl Func_02002010
+	ldr r3, .L_02009a18
+	str r3, [r7, #108]
+	b .L_020099a0
+.L_020098f6:
+	movs r3, #0
+	mov r0, r9
+	strh r0, [r7, #6]
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r2, [sp, #12]
+	str r2, [r7, #8]
+	ldr r3, [sp, #8]
+	str r3, [r7, #16]
+	b .L_020099ec
+.L_0200990a:
+	ldr r2, [sp, #4]
+	ldr r1, [r6]
+	ldrb r0, [r2]
+	ldr r2, [r6, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_020099c0
+	ldrh r3, [r7, #32]
+	movs r2, #89
+	subs r3, #2
+	str r3, [sp, #0]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r5, [r3, #20]
+	movs r0, #0
+	adds r2, r2, r5
+	mov r10, r0
+	mov r8, r2
+.L_02009938:
+	ldr r3, [r5]
+	cmp r3, #0
+	beq .L_02009962
+	mov r3, r8
+	ldrb r2, [r3]
+	movs r3, #1
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02009962
+	cmp r5, r7
+	beq .L_02009962
+	ldrh r3, [r5, #32]
+	adds r0, r5, #0
+	adds r0, #8
+	subs r3, #2
+	ldr r1, [sp, #0]
+	add r2, sp, #28
+	bl Func_02002050
+	cmp r0, #0
+	bge .L_020099c0
+.L_02009962:
+	movs r0, #1
+	add r10, r0
+	movs r2, #128
+	mov r3, r10
+	add r8, r2
+	adds r5, #128
+	cmp r3, #63
+	ble .L_02009938
+	ldr r0, [r6]
+	movs r3, #128
+	str r0, [sp, #20]
+	lsls r3, r3, #10
+	ldr r2, [r6, #8]
+	adds r0, r7, #0
+	str r2, [sp, #16]
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	str r3, [r7, #52]
+	ldr r3, [r6, #8]
+	ldr r1, [r6]
+	ldr r2, [r6, #4]
+	bl Func_02002008
+	adds r0, r7, #0
+	bl Func_02002010
+	ldr r3, [sp, #24]
+	cmp r11, r3
+	bne .L_020099e6
+.L_020099a0:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r2, [sp, #4]
+	add r6, sp, #28
+	ldrb r0, [r2]
+	ldr r1, [r6]
+	ldr r2, [r6, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	bne .L_0200990a
+.L_020099c0:
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #52]
+	ldr r2, [r7, #12]
+	adds r0, r7, #0
+	ldr r1, [sp, #20]
+	ldr r3, [sp, #16]
+	bl Func_02002008
+	adds r0, r7, #0
+	bl Func_02002010
+	movs r0, #2
+	bl WaitFrames
+	b .L_02009790
+.L_020099e6:
+	movs r0, #10
+	bl WaitFrames
+.L_020099ec:
+	movs r3, #0
+	str r3, [r7, #108]
+	adds r1, r7, #0
+	adds r1, #90
+	ldrb r2, [r1]
+	movs r3, #1
+	orrs r3, r2
+	strb r3, [r1]
+	movs r3, #128
+	lsls r3, r3, #7
+	str r3, [r7, #52]
+	adds r0, r7, #0
+	movs r1, #1
+	bl Func_02001fe0
+.L_02009a0a:
+	add sp, #40
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+.L_02009a18:
+	.4byte Func_020016b0
+	.section .text.x02009a1c,"ax",%progbits
+	.ifdef TLA_EDITION_JA
+	.global Func_02001a1c
+	.thumb_func
+Func_02001a1c:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r3, .L_ja_02009a14
+	movs r0, #133
+	lsls r0, r0, #2
+	adds r3, r3, r0
+	ldr r0, [r3]
+	sub sp, #40
+	bl ObjectTable_Get
+	ldr r2, .L_ja_02009a18
+	ldr r3, .L_ja_02009a10
+	adds r7, r0, #0
+	strh r3, [r2]
+.L_ja_020099da:
+	bl Func_0200173c
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #8
+	str r3, [r7, #52]
+	movs r3, #128
+	lsls r3, r3, #24
+	str r3, [r7, #56]
+	str r3, [r7, #64]
+	movs r3, #0
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r1, .L_ja_02009a1c
+	ldr r3, [r7, #8]
+	add r2, sp, #28
+	mov r10, r2
+	movs r2, #128
+	lsls r2, r2, #12
+	ands r3, r1
+	adds r3, r3, r2
+	mov r0, r10
+	str r3, [sp, #12]
+	str r3, [r0]
+	b .L_ja_02009a20
+.L_ja_02009a10:
+	.4byte 0x00000000
+.L_ja_02009a14:
+	.4byte gPartyState
+.L_ja_02009a18:
+	.4byte gData_02002ce8
+.L_ja_02009a1c:
+	.4byte 0xfff00000
+.L_ja_02009a20:
+	ldr r3, [r7, #12]
+	str r3, [r0, #4]
+	ldr r3, [r7, #16]
+	ands r3, r1
+	adds r3, r3, r2
+	str r3, [sp, #8]
+	str r3, [r0, #8]
+	ldr r2, [sp, #12]
+	str r3, [sp, #16]
+	adds r3, r7, #0
+	adds r3, #34
+	str r2, [sp, #20]
+	str r3, [sp, #4]
+	adds r1, r2, #0
+	ldrb r0, [r3]
+	ldr r2, [sp, #16]
+	bl Func_02002028
+	str r0, [sp, #24]
+	ldr r2, [sp, #20]
+	ldr r1, [r7, #8]
+	ldr r0, [sp, #16]
+	ldr r3, .L_ja_02009a8c
+	ldr r6, [r7, #16]
+	subs r1, r2, r1
+	subs r6, r0, r6
+	mov r8, r3
+	adds r0, r1, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r1, r6, #0
+	adds r5, r0, #0
+	adds r0, r6, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r5, r5, r0
+	movs r0, #128
+	lsls r0, r0, #11
+	cmp r5, r0
+	bge .L_ja_02009a9c
+	ldr r3, .L_ja_02009a90
+	movs r2, #15
+	ldr r3, [r3]
+	ldr r1, .L_ja_02009a94
+	lsrs r3, r3, #4
+	ands r3, r2
+	lsls r3, r3, #1
+	ldrsh r2, [r1, r3]
+	mov r9, r2
+	lsls r3, r2, #16
+	ldr r2, .L_ja_02009a98
+	cmp r3, r2
+	bne .L_ja_02009ac8
+	b .L_ja_02009c90
+.L_ja_02009a8c:
+	.4byte IwramMulQ16
+.L_ja_02009a90:
+	.4byte gInput
+.L_ja_02009a94:
+	.4byte gData_020022b6
+.L_ja_02009a98:
+	.4byte 0xffff0000
+.L_ja_02009a9c:
+	ldr r3, [sp, #16]
+	ldr r2, [sp, #20]
+	ldr r0, [r7, #16]
+	ldr r1, [r7, #8]
+	subs r0, r3, r0
+	subs r1, r2, r1
+	bl ArcTan2
+	lsls r0, r0, #16
+	asrs r0, r0, #16
+	movs r3, #128
+	ldr r2, .L_ja_02009ac4
+	mov r9, r0
+	lsls r3, r3, #6
+	add r3, r9
+	ands r3, r2
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	mov r9, r3
+	b .L_ja_02009ac8
+.L_ja_02009ac4:
+	.4byte 0xffffc000
+.L_ja_02009ac8:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldr r1, [r2]
+	ldrb r0, [r3]
+	ldr r2, [r2, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	beq .L_ja_02009b4a
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldrb r0, [r3]
+	ldr r1, [r2]
+	ldr r2, [r2, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_ja_02009b4a
+	ldr r0, [sp, #12]
+	mov r2, r10
+	str r0, [r2]
+	ldr r3, [sp, #8]
+	adds r0, r7, #0
+	str r3, [r2, #8]
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	adds r2, r7, #0
+	str r3, [r7, #52]
+	adds r2, #100
+	movs r3, #0
+	strh r3, [r2]
+	ldr r1, [sp, #12]
+	ldr r3, [sp, #8]
+	ldr r2, [r7, #12]
+	bl Func_02002008
+	adds r0, r7, #0
+	movs r1, #2
+	bl Func_02001fe0
+	adds r0, r7, #0
+	movs r1, #48
+	bl ObjectDispatch_SetAnimationSpeed
+	adds r0, r7, #0
+	bl Func_02002010
+	ldr r3, .L_ja_02009ca0
+	str r3, [r7, #108]
+	b .L_ja_02009c26
+.L_ja_02009b4a:
+	movs r3, #0
+	mov r0, r9
+	strh r0, [r7, #6]
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r2, [sp, #12]
+	str r2, [r7, #8]
+	ldr r3, [sp, #8]
+	str r3, [r7, #16]
+	b .L_ja_02009c72
+.L_ja_02009b5e:
+	ldr r2, [sp, #4]
+	ldr r1, [r6]
+	ldrb r0, [r2]
+	ldr r2, [r6, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_ja_02009c46
+	ldr r3, .L_ja_02009ca4
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	bne .L_ja_02009c46
+	ldrh r3, [r7, #32]
+	movs r2, #89
+	subs r3, #2
+	str r3, [sp, #0]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r5, [r3, #20]
+	movs r0, #0
+	adds r2, r2, r5
+	mov r10, r0
+	mov r8, r2
+.L_ja_02009b96:
+	ldr r3, [r5]
+	cmp r3, #0
+	beq .L_ja_02009bc0
+	mov r3, r8
+	ldrb r2, [r3]
+	movs r3, #1
+	ands r3, r2
+	cmp r3, #0
+	beq .L_ja_02009bc0
+	cmp r5, r7
+	beq .L_ja_02009bc0
+	ldrh r3, [r5, #32]
+	adds r0, r5, #0
+	adds r0, #8
+	subs r3, #2
+	ldr r1, [sp, #0]
+	add r2, sp, #28
+	bl Func_02002050
+	cmp r0, #0
+	bge .L_ja_02009c46
+.L_ja_02009bc0:
+	movs r0, #1
+	add r10, r0
+	movs r2, #128
+	mov r3, r10
+	add r8, r2
+	adds r5, #128
+	cmp r3, #63
+	ble .L_ja_02009b96
+	ldr r0, [r6]
+	movs r3, #128
+	str r0, [sp, #20]
+	lsls r3, r3, #10
+	ldr r2, [r6, #8]
+	adds r0, r7, #0
+	str r2, [sp, #16]
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	str r3, [r7, #52]
+	movs r5, #0
+	ldr r1, [r6]
+	ldr r2, [r6, #4]
+	ldr r3, [r6, #8]
+	bl Func_02002008
+	b .L_ja_02009bfe
+.L_ja_02009bf6:
+	movs r0, #1
+	bl WaitFrames
+	adds r5, #1
+.L_ja_02009bfe:
+	cmp r5, #179
+	bgt .L_ja_02009c16
+	adds r0, r7, #0
+	bl Func_02002048
+	cmp r0, #0
+	bne .L_ja_02009c16
+	ldr r3, .L_ja_02009ca4
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	beq .L_ja_02009bf6
+.L_ja_02009c16:
+	ldr r3, .L_ja_02009ca4
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	bne .L_ja_02009c72
+	ldr r3, [sp, #24]
+	cmp r11, r3
+	bne .L_ja_02009c6c
+.L_ja_02009c26:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r2, [sp, #4]
+	add r6, sp, #28
+	ldrb r0, [r2]
+	ldr r1, [r6]
+	ldr r2, [r6, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	bne .L_ja_02009b5e
+.L_ja_02009c46:
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #52]
+	ldr r2, [r7, #12]
+	adds r0, r7, #0
+	ldr r1, [sp, #20]
+	ldr r3, [sp, #16]
+	bl Func_02002008
+	adds r0, r7, #0
+	bl Func_02002010
+	movs r0, #2
+	bl WaitFrames
+	b .L_ja_020099da
+.L_ja_02009c6c:
+	movs r0, #10
+	bl WaitFrames
+.L_ja_02009c72:
+	movs r3, #0
+	str r3, [r7, #108]
+	adds r1, r7, #0
+	adds r1, #90
+	ldrb r2, [r1]
+	movs r3, #1
+	orrs r3, r2
+	strb r3, [r1]
+	movs r3, #128
+	lsls r3, r3, #7
+	str r3, [r7, #52]
+	adds r0, r7, #0
+	movs r1, #1
+	bl Func_02001fe0
+.L_ja_02009c90:
+	sub sp, #-40
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_ja_02009ca0:
+	.4byte Func_020016b0
+.L_ja_02009ca4:
+	.4byte gData_02002ce8
+	.else
+	.global Func_02001a1c
+	.thumb_func
+Func_02001a1c:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r3, .L_02009a7c
+	movs r0, #133
+	lsls r0, r0, #2
+	adds r3, r3, r0
+	ldr r0, [r3]
+	sub sp, #40
+	bl ObjectTable_Get
+	ldr r2, .L_02009a80
+	ldr r3, .L_02009a78
+	adds r7, r0, #0
+	strh r3, [r2]
+.L_02009a42:
+	bl Func_0200173c
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #8
+	str r3, [r7, #52]
+	movs r3, #128
+	lsls r3, r3, #24
+	str r3, [r7, #56]
+	str r3, [r7, #64]
+	movs r3, #0
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r1, .L_02009a84
+	ldr r3, [r7, #8]
+	add r2, sp, #28
+	mov r10, r2
+	movs r2, #128
+	lsls r2, r2, #12
+	ands r3, r1
+	adds r3, r3, r2
+	mov r0, r10
+	str r3, [sp, #12]
+	str r3, [r0]
+	b .L_02009a88
+.L_02009a78:
+	.4byte 0x00000000
+.L_02009a7c:
+	.4byte gPartyState
+.L_02009a80:
+	.4byte gData_02002ce8
+.L_02009a84:
+	.4byte 0xfff00000
+.L_02009a88:
+	ldr r3, [r7, #12]
+	str r3, [r0, #4]
+	ldr r3, [r7, #16]
+	ands r3, r1
+	adds r3, r3, r2
+	str r3, [sp, #8]
+	str r3, [r0, #8]
+	ldr r2, [sp, #12]
+	str r3, [sp, #16]
+	adds r3, r7, #0
+	adds r3, #34
+	str r2, [sp, #20]
+	str r3, [sp, #4]
+	adds r1, r2, #0
+	ldrb r0, [r3]
+	ldr r2, [sp, #16]
+	bl Func_02002028
+	str r0, [sp, #24]
+	ldr r2, [sp, #20]
+	ldr r1, [r7, #8]
+	ldr r0, [sp, #16]
+	ldr r3, .L_02009af4
+	ldr r6, [r7, #16]
+	subs r1, r2, r1
+	subs r6, r0, r6
+	mov r8, r3
+	adds r0, r1, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r1, r6, #0
+	adds r5, r0, #0
+	adds r0, r6, #0
+	mov lr, r8
+	.2byte 0xf800
+	adds r5, r5, r0
+	movs r0, #128
+	lsls r0, r0, #11
+	cmp r5, r0
+	bge .L_02009b04
+	ldr r3, .L_02009af8
+	movs r2, #15
+	ldr r3, [r3]
+	ldr r1, .L_02009afc
+	lsrs r3, r3, #4
+	ands r3, r2
+	lsls r3, r3, #1
+	ldrsh r2, [r1, r3]
+	mov r9, r2
+	lsls r3, r2, #16
+	ldr r2, .L_02009b00
+	cmp r3, r2
+	bne .L_02009b30
+	b .L_02009cfa
+.L_02009af4:
+	.4byte IwramMulQ16
+.L_02009af8:
+	.4byte gInput
+.L_02009afc:
+	.4byte gData_020022b6
+.L_02009b00:
+	.4byte 0xffff0000
+.L_02009b04:
+	ldr r3, [sp, #16]
+	ldr r2, [sp, #20]
+	ldr r0, [r7, #16]
+	ldr r1, [r7, #8]
+	subs r0, r3, r0
+	subs r1, r2, r1
+	bl ArcTan2
+	lsls r0, r0, #16
+	asrs r0, r0, #16
+	movs r3, #128
+	ldr r2, .L_02009b2c
+	mov r9, r0
+	lsls r3, r3, #6
+	add r3, r9
+	ands r3, r2
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	mov r9, r3
+	b .L_02009b30
+.L_02009b2c:
+	.4byte 0xffffc000
+.L_02009b30:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldr r1, [r2]
+	ldrb r0, [r3]
+	ldr r2, [r2, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	beq .L_02009baa
+	ldr r3, [sp, #4]
+	mov r2, r10
+	ldrb r0, [r3]
+	ldr r1, [r2]
+	ldr r2, [r2, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_02009baa
+	ldr r0, [sp, #12]
+	mov r2, r10
+	str r0, [r2]
+	ldr r3, [sp, #8]
+	adds r0, r7, #0
+	str r3, [r2, #8]
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	adds r2, r7, #0
+	str r3, [r7, #52]
+	adds r2, #100
+	movs r3, #0
+	strh r3, [r2]
+	ldr r1, [sp, #12]
+	ldr r2, [r7, #12]
+	ldr r3, [sp, #8]
+	bl Func_02002008
+	adds r0, r7, #0
+	movs r1, #2
+	bl Func_02001fe0
+	adds r0, r7, #0
+	movs r1, #48
+	bl ObjectDispatch_SetAnimationSpeed
+	movs r5, #0
+	b .L_02009bd2
+.L_02009baa:
+	movs r3, #0
+	mov r0, r9
+	strh r0, [r7, #6]
+	str r3, [r7, #36]
+	str r3, [r7, #44]
+	ldr r2, [sp, #12]
+	str r2, [r7, #8]
+	ldr r3, [sp, #8]
+	str r3, [r7, #16]
+	b .L_02009cfa
+.L_02009bbe:
+	ldr r3, .L_02009d28
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	beq .L_02009bca
+	b .L_02009cfa
+.L_02009bca:
+	movs r0, #1
+	bl WaitFrames
+	adds r5, #1
+.L_02009bd2:
+	cmp r5, #179
+	bgt .L_02009be0
+	adds r0, r7, #0
+	bl Func_02002048
+	cmp r0, #0
+	beq .L_02009bbe
+.L_02009be0:
+	ldr r3, .L_02009d2c
+	str r3, [r7, #108]
+	b .L_02009cae
+.L_02009be6:
+	ldr r2, [sp, #4]
+	ldr r1, [r6]
+	ldrb r0, [r2]
+	ldr r2, [r6, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r7, #12]
+	subs r0, r0, r3
+	movs r3, #128
+	lsls r3, r3, #12
+	cmp r0, r3
+	bgt .L_02009cce
+	ldr r3, .L_02009d28
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	bne .L_02009cfa
+	ldrh r3, [r7, #32]
+	movs r2, #89
+	subs r3, #2
+	str r3, [sp, #0]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r5, [r3, #20]
+	movs r0, #0
+	adds r2, r2, r5
+	mov r10, r0
+	mov r8, r2
+.L_02009c1e:
+	ldr r3, [r5]
+	cmp r3, #0
+	beq .L_02009c48
+	mov r3, r8
+	ldrb r2, [r3]
+	movs r3, #1
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02009c48
+	cmp r5, r7
+	beq .L_02009c48
+	ldrh r3, [r5, #32]
+	adds r0, r5, #0
+	adds r0, #8
+	subs r3, #2
+	ldr r1, [sp, #0]
+	add r2, sp, #28
+	bl Func_02002050
+	cmp r0, #0
+	bge .L_02009cce
+.L_02009c48:
+	movs r0, #1
+	add r10, r0
+	movs r2, #128
+	mov r3, r10
+	add r8, r2
+	adds r5, #128
+	cmp r3, #63
+	ble .L_02009c1e
+	ldr r0, [r6]
+	movs r3, #128
+	str r0, [sp, #20]
+	lsls r3, r3, #10
+	ldr r2, [r6, #8]
+	adds r0, r7, #0
+	str r2, [sp, #16]
+	str r3, [r7, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	str r3, [r7, #52]
+	movs r5, #0
+	ldr r1, [r6]
+	ldr r2, [r6, #4]
+	ldr r3, [r6, #8]
+	bl Func_02002008
+	b .L_02009c86
+.L_02009c7e:
+	movs r0, #1
+	bl WaitFrames
+	adds r5, #1
+.L_02009c86:
+	cmp r5, #179
+	bgt .L_02009c9e
+	adds r0, r7, #0
+	bl Func_02002048
+	cmp r0, #0
+	bne .L_02009c9e
+	ldr r3, .L_02009d28
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	beq .L_02009c7e
+.L_02009c9e:
+	ldr r3, .L_02009d28
+	ldrh r3, [r3]
+	lsls r3, r3, #16
+	cmp r3, #0
+	bne .L_02009cfa
+	ldr r3, [sp, #24]
+	cmp r11, r3
+	bne .L_02009cf4
+.L_02009cae:
+	movs r0, #128
+	add r2, sp, #28
+	lsls r0, r0, #13
+	mov r1, r9
+	bl Vector_AddPolarOffsetFar
+	ldr r2, [sp, #4]
+	add r6, sp, #28
+	ldrb r0, [r2]
+	ldr r1, [r6]
+	ldr r2, [r6, #8]
+	bl Func_02002028
+	mov r11, r0
+	cmp r0, #255
+	bne .L_02009be6
+.L_02009cce:
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r7, #48]
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r7, #52]
+	ldr r2, [r7, #12]
+	adds r0, r7, #0
+	ldr r1, [sp, #20]
+	ldr r3, [sp, #16]
+	bl Func_02002008
+	adds r0, r7, #0
+	bl Func_02002010
+	movs r0, #2
+	bl WaitFrames
+	b .L_02009a42
+.L_02009cf4:
+	movs r0, #10
+	bl WaitFrames
+.L_02009cfa:
+	movs r3, #0
+	str r3, [r7, #108]
+	adds r1, r7, #0
+	adds r1, #90
+	ldrb r2, [r1]
+	movs r3, #1
+	orrs r3, r2
+	strb r3, [r1]
+	movs r3, #128
+	lsls r3, r3, #7
+	str r3, [r7, #52]
+	adds r0, r7, #0
+	movs r1, #1
+	bl Func_02001fe0
+	add sp, #40
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+.L_02009d28:
+	.4byte gData_02002ce8
+.L_02009d2c:
+	.4byte Func_020016b0
+	.endif
+	.section .text.x02009d3c,"ax",%progbits
+	.balign 4
+	.global Func_02001d3c
+	.thumb_func
+Func_02001d3c:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	ldr r3, .L_02009da8
+	movs r1, #133
+	lsls r1, r1, #2
+	adds r3, r3, r1
+	ldr r0, [r3]
+	sub sp, #32
+	bl ObjectTable_Get
+	adds r5, r0, #0
+	ldrh r3, [r5, #6]
+	movs r2, #128
+	lsls r2, r2, #6
+	adds r3, r3, r2
+	ldr r2, .L_02009da4
+	ands r3, r2
+	lsls r3, r3, #16
+	asrs r3, r3, #16
+	str r3, [sp, #16]
+.L_02009d6e:
+	bl Func_0200173c
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r5, #48]
+	movs r3, #128
+	lsls r3, r3, #8
+	str r3, [r5, #52]
+	movs r3, #128
+	lsls r3, r3, #24
+	str r3, [r5, #56]
+	str r3, [r5, #64]
+	movs r3, #0
+	str r3, [r5, #36]
+	str r3, [r5, #44]
+	ldr r2, .L_02009dac
+	ldr r3, [r5, #8]
+	movs r1, #128
+	lsls r1, r1, #12
+	ands r3, r2
+	mov r9, r1
+	add r6, sp, #20
+	add r3, r9
+	str r3, [r6]
+	mov r8, r3
+	b .L_02009db0
+	.2byte 0x0000
+.L_02009da4:
+	.4byte 0xffffc000
+.L_02009da8:
+	.4byte gPartyState
+.L_02009dac:
+	.4byte 0xfff00000
+.L_02009db0:
+	ldr r3, [r5, #12]
+	str r3, [r6, #4]
+	ldr r3, [r5, #16]
+	ands r3, r2
+	adds r7, r3, r1
+	mov r2, r8
+	str r7, [r6, #8]
+	str r2, [sp, #8]
+	str r7, [sp, #4]
+	movs r3, #34
+	adds r3, r3, r5
+	ldrb r0, [r3]
+	adds r1, r2, #0
+	adds r2, r7, #0
+	mov r11, r3
+	bl Func_02002028
+	str r0, [sp, #12]
+	movs r0, #128
+	ldr r1, [sp, #16]
+	lsls r0, r0, #13
+	adds r2, r6, #0
+	bl Vector_AddPolarOffsetFar
+	mov r1, r11
+	ldrb r0, [r1]
+	ldr r2, [r6, #8]
+	ldr r1, [r6]
+	bl Func_02002028
+	mov r10, r0
+	cmp r0, #255
+	beq .L_02009e44
+	mov r2, r11
+	ldrb r0, [r2]
+	ldr r1, [r6]
+	ldr r2, [r6, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r5, #12]
+	subs r0, r0, r3
+	cmp r0, r9
+	bgt .L_02009e44
+	ldr r3, [sp, #8]
+	ldr r2, .L_02009e3c
+	str r3, [r6]
+	ldr r1, [sp, #4]
+	movs r3, #128
+	lsls r3, r3, #10
+	str r1, [r6, #8]
+	str r3, [r5, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	str r3, [r5, #52]
+	adds r3, r5, #0
+	adds r3, #100
+	strh r2, [r3]
+	adds r0, r5, #0
+	movs r1, #2
+	bl Func_02001fe0
+	adds r0, r5, #0
+	movs r1, #48
+	bl ObjectDispatch_SetAnimationSpeed
+	ldr r3, .L_02009e40
+	str r3, [r5, #108]
+	b .L_02009eee
+	.2byte 0x0000
+.L_02009e3c:
+	.4byte 0x00000000
+.L_02009e40:
+	.4byte Func_020016b0
+.L_02009e44:
+	add r1, sp, #16
+	ldrh r1, [r1]
+	movs r3, #0
+	mov r2, r8
+	strh r1, [r5, #6]
+	str r3, [r5, #36]
+	str r3, [r5, #44]
+	str r2, [r5, #8]
+	str r7, [r5, #16]
+	b .L_02009f3a
+.L_02009e58:
+	mov r3, r11
+	ldrb r0, [r3]
+	ldr r1, [r7]
+	ldr r2, [r7, #8]
+	bl Map_GetTerrainHeight
+	ldr r3, [r5, #12]
+	movs r1, #128
+	subs r0, r0, r3
+	lsls r1, r1, #12
+	cmp r0, r1
+	bgt .L_02009f0e
+	ldrh r3, [r5, #32]
+	movs r2, #0
+	subs r3, #2
+	str r3, [sp, #0]
+	movs r3, #192
+	lsls r3, r3, #18
+	ldr r6, [r3, #20]
+	movs r3, #89
+	adds r3, r3, r6
+	mov r9, r2
+	mov r8, r3
+.L_02009e86:
+	ldr r3, [r6]
+	cmp r3, #0
+	beq .L_02009eb0
+	mov r1, r8
+	ldrb r2, [r1]
+	movs r3, #1
+	ands r3, r2
+	cmp r3, #0
+	beq .L_02009eb0
+	cmp r6, r5
+	beq .L_02009eb0
+	ldrh r3, [r6, #32]
+	adds r0, r6, #0
+	adds r0, #8
+	subs r3, #2
+	ldr r1, [sp, #0]
+	add r2, sp, #20
+	bl Func_02002050
+	cmp r0, #0
+	bge .L_02009f0e
+.L_02009eb0:
+	movs r2, #1
+	add r9, r2
+	movs r3, #128
+	mov r1, r9
+	add r8, r3
+	adds r6, #128
+	cmp r1, #63
+	ble .L_02009e86
+	ldr r2, [r7]
+	adds r0, r5, #0
+	str r2, [sp, #8]
+	ldr r3, [r7, #8]
+	str r3, [sp, #4]
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r5, #48]
+	movs r3, #200
+	lsls r3, r3, #5
+	adds r3, #153
+	str r3, [r5, #52]
+	ldr r1, [r7]
+	ldr r2, [r7, #4]
+	ldr r3, [r7, #8]
+	bl Func_02002008
+	adds r0, r5, #0
+	bl Func_02002010
+	ldr r1, [sp, #12]
+	cmp r10, r1
+	bne .L_02009f34
+.L_02009eee:
+	movs r0, #128
+	ldr r1, [sp, #16]
+	add r2, sp, #20
+	lsls r0, r0, #13
+	bl Vector_AddPolarOffsetFar
+	mov r2, r11
+	add r7, sp, #20
+	ldrb r0, [r2]
+	ldr r1, [r7]
+	ldr r2, [r7, #8]
+	bl Func_02002028
+	mov r10, r0
+	cmp r0, #255
+	bne .L_02009e58
+.L_02009f0e:
+	movs r3, #128
+	lsls r3, r3, #10
+	str r3, [r5, #48]
+	movs r3, #128
+	lsls r3, r3, #9
+	str r3, [r5, #52]
+	ldr r2, [r5, #12]
+	adds r0, r5, #0
+	ldr r1, [sp, #8]
+	ldr r3, [sp, #4]
+	bl Func_02002008
+	adds r0, r5, #0
+	bl Func_02002010
+	movs r0, #2
+	bl WaitFrames
+	b .L_02009d6e
+.L_02009f34:
+	movs r0, #10
+	bl WaitFrames
+.L_02009f3a:
+	movs r3, #0
+	str r3, [r5, #108]
+	adds r1, r5, #0
+	adds r1, #90
+	ldrb r2, [r1]
+	movs r3, #1
+	orrs r3, r2
+	strb r3, [r1]
+	movs r3, #128
+	lsls r3, r3, #7
+	str r3, [r5, #52]
+	adds r0, r5, #0
+	movs r1, #1
+	bl Func_02001fe0
+	add sp, #32
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+	.section .bss,"aw",%nobits
+	.global gData_02002c60
+gData_02002c60:
+	.space 0x00000020
+	.global gData_02002c80
+gData_02002c80:
+	.space 0x00000060
+	.global gData_02002ce0
+gData_02002ce0:
+	.space 0x00000004
+	.global gData_02002ce4
+gData_02002ce4:
+	.space 0x00000002
+	.global gData_02002ce6
+gData_02002ce6:
+	.space 0x00000002
+	.global gData_02002ce8
+gData_02002ce8:

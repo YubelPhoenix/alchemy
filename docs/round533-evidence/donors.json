@@ -1,0 +1,379 @@
+{
+  "shelves": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      3,
+      5,
+      2,
+      1
+    ],
+    "sha256": "449b88ff15f5a9f4436ce883ebe6265eacddb9576861098be7ecd1735156b82a",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [
+      [
+        2,
+        0,
+        -1
+      ],
+      [
+        2,
+        1,
+        -1
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "desk": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      4,
+      8,
+      2,
+      1
+    ],
+    "sha256": "a1f11b0119dbd7fde497779f76aeb24cefbeac852716b036a826a2b069532cd9",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "grate": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      5,
+      11,
+      1,
+      1
+    ],
+    "sha256": "be75416470f74237c70d574f7738970333ccc183eabf6d363163ffe3fada6b66",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "blocked": [],
+    "overhead": [
+      [
+        0,
+        0
+      ]
+    ],
+    "edge_contacts": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        2,
+        0,
+        -1
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "crate_pair": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      2,
+      15,
+      2,
+      1
+    ],
+    "sha256": "e4f173606f240f948a1960ece6dd7314f88a76bc448ca9cd26899c7d6f8ffda6",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "shelves_b": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      6,
+      5,
+      2,
+      1
+    ],
+    "sha256": "1943ab6a5dd81b00f1e7b542c7413544f9a7bf1c1bef11be82596631360513a9",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [
+      [
+        2,
+        0,
+        -1
+      ],
+      [
+        2,
+        1,
+        -1
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "bars2": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      19,
+      7,
+      2,
+      1
+    ],
+    "sha256": "76c45aedddfa69dae41af67303ed1abf626ebce138da473b99772bc61f299655",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        2,
+        1,
+        -1
+      ],
+      [
+        2,
+        2,
+        0
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "crack": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      5,
+      10,
+      1,
+      1
+    ],
+    "sha256": "059b03ebc0fffb326e72794d5e684ca50673c7e785bb66b0b05c8329892726af",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "blocked": [],
+    "overhead": [
+      [
+        0,
+        0
+      ]
+    ],
+    "edge_contacts": [
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "crack_b": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      7,
+      13,
+      1,
+      1
+    ],
+    "sha256": "df740946ecde4cf97ce4551db1e58310bb96c2a5753f322a6bc01fc664b56df7",
+    "art": [],
+    "blocked": [],
+    "overhead": [],
+    "edge_contacts": [],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  },
+  "torch": {
+    "source": "map_editor_gaolward",
+    "rect": [
+      7,
+      4,
+      1,
+      1
+    ],
+    "sha256": "63ee605d6f16a472c23cd7b5ae920f58d51ef3f28ecfb414bb9fab87c0ce7a6f",
+    "art": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "blocked": [
+      [
+        0,
+        0
+      ]
+    ],
+    "overhead": [],
+    "edge_contacts": [
+      [
+        2,
+        -1,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "missing_art_cells": [],
+    "footprint_matches": true,
+    "status": "review-required",
+    "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+  }
+}

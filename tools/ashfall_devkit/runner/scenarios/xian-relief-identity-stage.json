@@ -1,0 +1,286 @@
+{
+  "name": "xian-staging-repeat-save",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      216,
+      408
+    ],
+    "flags": [
+      "0xa21",
+      "0x873",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa3f",
+      "0x909",
+      "0x895",
+      "0xa0f",
+      "0x950",
+      "0x96f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "crate-start"
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "26": [
+            280,
+            392
+          ],
+          "27": [
+            232,
+            408
+          ]
+        },
+        "actor_present": {
+          "3": false
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 2.0,
+      "wait": 0.8
+    },
+    {
+      "shot": "crate-after-push"
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "27": [
+            261.75,
+            408
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        244,
+        432
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        280,
+        432
+      ],
+      "tol": 8,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        280,
+        408
+      ],
+      "tol": 4,
+      "budget": 30
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 26
+      }
+    },
+    {
+      "shot": "kegare-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xa3f": 0
+        },
+        "actor_xz": {
+          "26": [
+            280,
+            392
+          ]
+        },
+        "actor_near": {
+          "3": [
+            300,
+            416,
+            1
+          ]
+        },
+        "voice_sound": 268
+      }
+    },
+    {
+      "shot": "mia-claim-native"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "actor_xz": {
+          "26": [
+            280,
+            392
+          ]
+        },
+        "actor_near": {
+          "3": [
+            300,
+            416,
+            1
+          ]
+        },
+        "voice_sound": 268
+      }
+    },
+    {
+      "shot": "kegare-reply-native"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa3f": 1
+        }
+      },
+      "max": 6,
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa3f": 1
+        },
+        "actor_present": {
+          "3": false
+        }
+      }
+    },
+    {
+      "shot": "after-rejoin"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 26,
+        "actor_present": {
+          "3": false
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa3f": 1
+        },
+        "actor_present": {
+          "3": false
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa21",
+          "0xa3f",
+          "0x873"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Xian",
+        "flags": {
+          "0xa21": 1,
+          "0xa3f": 1,
+          "0x873": 1
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa3f": 1
+        },
+        "actor_present": {
+          "3": false,
+          "26": false,
+          "27": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "assembly-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "xz": [
+      184,
+      400
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae9"
+    ],
+    "clear": [
+      "0xae7",
+      "0xae8",
+      "0xaea"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "flags": {
+          "0xae9": 1,
+          "0xae7": 0,
+          "0xae8": 0,
+          "0xaea": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "talk1"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.2
+    },
+    {
+      "shot": "talk2"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae9": 1,
+          "0xae7": 0,
+          "0xae8": 0,
+          "0xaea": 0
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae9": 1,
+          "0xae7": 0,
+          "0xae8": 0,
+          "0xaea": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "name": "vault-inn-arrival-avoid-roofer",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        416,
+        526
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid": [
+        [
+          416,
+          464
+        ],
+        [
+          496,
+          416
+        ],
+        [
+          512,
+          416
+        ],
+        [
+          536,
+          451
+        ]
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.6,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault"
+      }
+    },
+    {
+      "walk_to": [
+        216,
+        312
+      ],
+      "map": "Field_Map017",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        20,
+        21,
+        30,
+        40,
+        41
+      ],
+      "avoid": [
+        [
+          124,
+          196
+        ],
+        [
+          280,
+          396
+        ],
+        [
+          392,
+          376
+        ],
+        [
+          381,
+          342
+        ],
+        [
+          332,
+          412
+        ],
+        [
+          216,
+          392
+        ],
+        [
+          244,
+          300
+        ],
+        [
+          244,
+          204
+        ],
+        [
+          152,
+          296
+        ]
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x856": 1
+        }
+      }
+    },
+    {
+      "shot": "inn-arrival"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x856": 1
+        }
+      }
+    }
+  ]
+}

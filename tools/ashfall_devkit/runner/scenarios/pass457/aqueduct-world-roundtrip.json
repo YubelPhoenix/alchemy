@@ -1,0 +1,144 @@
+{
+  "name": "Pass457 Aqueduct actual side spur entrance and early exit",
+  "note": "Diagnostic spawn at existing Altin Peak west-exit world return; ordinary inputs thereafter. Encounters disabled solely for route isolation.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 52,
+    "xz": [
+      6920,
+      1696
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xa22"
+    ],
+    "clear": [
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7",
+      "0xaf8",
+      "0xb3a"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          6920,
+          1696,
+          8
+        ],
+        "flags": {
+          "0x909": 1
+        },
+        "actor_xz": {
+          "64": [
+            6992,
+            1732
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        6944,
+        1732
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "shot": "side-spur"
+    },
+    {
+      "until": {
+        "scene": "SceneId_AqueductGallery"
+      },
+      "press": "RIGHT",
+      "hold": 0.25,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "near": [
+          248,
+          424,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "gallery-arrival"
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.5,
+      "max": 10
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          6944,
+          1732,
+          12
+        ],
+        "entrance": 108
+      }
+    },
+    {
+      "shot": "returned-to-trail"
+    },
+    {
+      "until": {
+        "scene": "SceneId_AqueductGallery"
+      },
+      "press": "RIGHT",
+      "hold": 0.25,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "near": [
+          248,
+          424,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "reentry"
+    }
+  ]
+}

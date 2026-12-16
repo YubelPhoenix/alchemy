@@ -1,0 +1,3 @@
+# Existing Lalivero civilian dialogue; preserve names and controls.
+09973	message	Please, let me work.\nThere is so much left\nto do.{end_wait}
+10380	message	Angara has good folk\nlike {actor_name:1} and his\ncompanions.{page_break}If I were younger,\nI would cross the sea\nand see it myself.{end_wait}

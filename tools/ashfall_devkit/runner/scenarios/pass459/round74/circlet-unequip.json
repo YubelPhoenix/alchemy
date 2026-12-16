@@ -1,0 +1,179 @@
+{
+  "name": "round74-astral-circlet-ivan-unequip",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ObservatorySummit",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item"
+    },
+    {
+      "shot": "field-menu-right"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character"
+    },
+    {
+      "press": "RIGHT",
+      "times": 2,
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "select-ivan"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xceb",
+          "0xcf0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "shot": "circlet-equipped-persistence"
+    }
+  ]
+}

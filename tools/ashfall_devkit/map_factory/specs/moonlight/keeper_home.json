@@ -1,0 +1,73 @@
+{
+  "id": "moonlight_keeper_home",
+  "label": "MoonlightKeeperHome",
+  "library": "harbor_interior",
+  "size": [
+    15,
+    13
+  ],
+  "seed": 457,
+  "note": "Moonlit village candidate: keeper\u2019s furnished home; unregistered interior.",
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        13,
+        11
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "room_01",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 9,
+      "y": 10
+    }
+  ],
+  "npcs": [
+    {
+      "x": 7,
+      "y": 5
+    }
+  ],
+  "intended_unreachable": [
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      11,
+      6
+    ]
+  ]
+}

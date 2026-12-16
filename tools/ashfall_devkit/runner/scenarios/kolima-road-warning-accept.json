@@ -1,0 +1,141 @@
+{
+  "name": "kolima-road-warning-accept",
+  "note": "Diagnostic post-bridge fixture; validates warning choice and repeat conversation, not first native bridge opening or natural progression.",
+  "requires_symbols": [
+    "MsgWeyardKolimaRoadWarningOffer",
+    "MsgWeyardKolimaRoadWarningChoice"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaBridge",
+    "entrance": 2,
+    "xz": [
+      234,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x843",
+      "0x845",
+      "0x847",
+      "0xa57"
+    ],
+    "clear": [
+      "0xa71",
+      "0xa72",
+      "0xa73",
+      "0xa7e",
+      "0xa7f"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_KolimaBridge",
+        "flags": {
+          "0xa57": 1,
+          "0x847": 1,
+          "0xa7e": 0,
+          "0xa7f": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.35,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 16384,
+        "near": [
+          234,
+          184,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa7e": 1,
+          "0xa7f": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.4,
+      "wait": 1.3,
+      "max": 16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa7e": 1,
+          "0xa7f": 1,
+          "0x847": 1,
+          "0xa71": 0
+        },
+        "dialogue": "closed",
+        "coins": 100
+      }
+    },
+    {
+      "shot": "decision-complete"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa7e": 1,
+          "0xa7f": 1,
+          "0x847": 1,
+          "0xa71": 0
+        },
+        "dialogue": "closed",
+        "coins": 100
+      }
+    },
+    {
+      "shot": "repeat-complete"
+    }
+  ]
+}

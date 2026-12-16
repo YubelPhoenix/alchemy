@@ -1,0 +1,167 @@
+{
+  "scenario": "R363 Xian hsu",
+  "rom_sha256": "89f2e394a996a4570a711f247acfc00c55ed699ddecea13655559b11c59682a1",
+  "elf_sha256": "ceff3e59e60e4ebef63d578654df86aa13a5ea1f839c8d4dd40347b7c4d1d102",
+  "scenario_sha256": "33253752b1398a423e2044845d04d473f2f95be676eb74aa43ff5c8f917e8607",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x895",
+      "0x881"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa3f",
+      "0x909",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbc5",
+      "0xbbf",
+      "0x8fd"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_present": {
+            "30": false,
+            "31": false
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 72,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 691,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 432.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "30": null,
+        "31": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "control"
+      },
+      "file": "control.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/r363repo/tools/ashfall_devkit/runner/scenarios/round363-xian-hsu.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 72,
+    "entrance": 1,
+    "sequence_result": 1,
+    "frame": 583,
+    "x": 312.0,
+    "y": 0.0,
+    "z": 432.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 72,
+      "entrance": 1,
+      "sequence_result": 1,
+      "frame": 691,
+      "x": 312.0,
+      "y": 0.0,
+      "z": 432.0,
+      "facing": 16384,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "582d232aedaf9510d2c8e3a0a3e6ee0f80049bbcfee21a367cb111e1386cc2ee",
+    "inputs": 32
+  }
+}

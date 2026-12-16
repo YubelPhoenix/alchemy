@@ -1,0 +1,4539 @@
+{
+ "name": "triage_Field_Alderwatch_Exterior",
+ "map": "alderwatch/exterior",
+ "start": {
+  "scene": "SceneId_FILL_ME_IN",
+  "entrance": 1,
+  "flags": []
+ },
+ "probes": [
+  {
+   "name": "observe_7_34_E",
+   "from": [
+    6,
+    34
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    7,
+    34
+   ]
+  },
+  {
+   "name": "observe_7_34_S",
+   "from": [
+    7,
+    33
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    7,
+    34
+   ]
+  },
+  {
+   "name": "observe_7_34_SE",
+   "from": [
+    6,
+    33
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    7,
+    34
+   ]
+  },
+  {
+   "name": "observe_30_7_W",
+   "from": [
+    31,
+    7
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    7
+   ]
+  },
+  {
+   "name": "observe_30_7_N",
+   "from": [
+    30,
+    8
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    7
+   ]
+  },
+  {
+   "name": "observe_30_7_NW",
+   "from": [
+    31,
+    8
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    7
+   ]
+  },
+  {
+   "name": "observe_30_7_NE",
+   "from": [
+    29,
+    8
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    7
+   ]
+  },
+  {
+   "name": "observe_32_14_W",
+   "from": [
+    33,
+    14
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    14
+   ]
+  },
+  {
+   "name": "observe_32_14_N",
+   "from": [
+    32,
+    15
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    14
+   ]
+  },
+  {
+   "name": "observe_32_14_SW",
+   "from": [
+    33,
+    13
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    14
+   ]
+  },
+  {
+   "name": "observe_32_14_NW",
+   "from": [
+    33,
+    15
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    14
+   ]
+  },
+  {
+   "name": "observe_32_14_NE",
+   "from": [
+    31,
+    15
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    14
+   ]
+  },
+  {
+   "name": "observe_30_35_E",
+   "from": [
+    29,
+    35
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_30_35_S",
+   "from": [
+    30,
+    34
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_30_35_W",
+   "from": [
+    31,
+    35
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_30_35_SE",
+   "from": [
+    29,
+    34
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_30_35_SW",
+   "from": [
+    31,
+    34
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_30_35_NE",
+   "from": [
+    29,
+    36
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    30,
+    35
+   ]
+  },
+  {
+   "name": "observe_32_16_S",
+   "from": [
+    32,
+    15
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    16
+   ]
+  },
+  {
+   "name": "observe_32_16_W",
+   "from": [
+    33,
+    16
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    16
+   ]
+  },
+  {
+   "name": "observe_32_16_SE",
+   "from": [
+    31,
+    15
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    16
+   ]
+  },
+  {
+   "name": "observe_32_16_SW",
+   "from": [
+    33,
+    15
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    16
+   ]
+  },
+  {
+   "name": "observe_33_36_E",
+   "from": [
+    32,
+    36
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_W",
+   "from": [
+    34,
+    36
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_N",
+   "from": [
+    33,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_SE",
+   "from": [
+    32,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_SW",
+   "from": [
+    34,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_NW",
+   "from": [
+    34,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_33_36_NE",
+   "from": [
+    32,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    33,
+    36
+   ]
+  },
+  {
+   "name": "observe_32_7_E",
+   "from": [
+    31,
+    7
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    7
+   ]
+  },
+  {
+   "name": "observe_32_7_N",
+   "from": [
+    32,
+    8
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    7
+   ]
+  },
+  {
+   "name": "observe_32_7_NE",
+   "from": [
+    31,
+    8
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    7
+   ]
+  },
+  {
+   "name": "observe_33_8_E",
+   "from": [
+    32,
+    8
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_33_8_W",
+   "from": [
+    34,
+    8
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_33_8_N",
+   "from": [
+    33,
+    9
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_33_8_SW",
+   "from": [
+    34,
+    7
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_33_8_NW",
+   "from": [
+    34,
+    9
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_33_8_NE",
+   "from": [
+    32,
+    9
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    8
+   ]
+  },
+  {
+   "name": "observe_23_10_N",
+   "from": [
+    23,
+    11
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H4_invisible_straight_barrier",
+   "target": [
+    23,
+    10
+   ]
+  },
+  {
+   "name": "observe_23_10_NE",
+   "from": [
+    22,
+    11
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H4_invisible_straight_barrier",
+   "target": [
+    23,
+    10
+   ]
+  },
+  {
+   "name": "observe_32_11_S",
+   "from": [
+    32,
+    10
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    11
+   ]
+  },
+  {
+   "name": "observe_32_11_W",
+   "from": [
+    33,
+    11
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    11
+   ]
+  },
+  {
+   "name": "observe_32_11_SW",
+   "from": [
+    33,
+    10
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    11
+   ]
+  },
+  {
+   "name": "observe_32_11_NW",
+   "from": [
+    33,
+    12
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    32,
+    11
+   ]
+  },
+  {
+   "name": "observe_3_14_W",
+   "from": [
+    4,
+    14
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    3,
+    14
+   ]
+  },
+  {
+   "name": "observe_3_14_N",
+   "from": [
+    3,
+    15
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    3,
+    14
+   ]
+  },
+  {
+   "name": "observe_3_14_SW",
+   "from": [
+    4,
+    13
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    3,
+    14
+   ]
+  },
+  {
+   "name": "observe_3_14_NW",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    3,
+    14
+   ]
+  },
+  {
+   "name": "observe_6_14_E",
+   "from": [
+    5,
+    14
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    6,
+    14
+   ]
+  },
+  {
+   "name": "observe_6_14_N",
+   "from": [
+    6,
+    15
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    6,
+    14
+   ]
+  },
+  {
+   "name": "observe_6_14_NW",
+   "from": [
+    7,
+    15
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    6,
+    14
+   ]
+  },
+  {
+   "name": "observe_5_15_E",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    5,
+    15
+   ]
+  },
+  {
+   "name": "observe_5_15_S",
+   "from": [
+    5,
+    14
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    5,
+    15
+   ]
+  },
+  {
+   "name": "observe_5_15_W",
+   "from": [
+    6,
+    15
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    5,
+    15
+   ]
+  },
+  {
+   "name": "observe_5_15_SE",
+   "from": [
+    4,
+    14
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    5,
+    15
+   ]
+  },
+  {
+   "name": "observe_8_17_E",
+   "from": [
+    7,
+    17
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    17
+   ]
+  },
+  {
+   "name": "observe_8_17_S",
+   "from": [
+    8,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    17
+   ]
+  },
+  {
+   "name": "observe_8_17_SE",
+   "from": [
+    7,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    17
+   ]
+  },
+  {
+   "name": "observe_8_17_SW",
+   "from": [
+    9,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    17
+   ]
+  },
+  {
+   "name": "observe_8_17_NW",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    17
+   ]
+  },
+  {
+   "name": "observe_14_17_S",
+   "from": [
+    14,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    14,
+    17
+   ]
+  },
+  {
+   "name": "observe_14_17_W",
+   "from": [
+    15,
+    17
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    14,
+    17
+   ]
+  },
+  {
+   "name": "observe_14_17_SE",
+   "from": [
+    13,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    14,
+    17
+   ]
+  },
+  {
+   "name": "observe_14_17_SW",
+   "from": [
+    15,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    14,
+    17
+   ]
+  },
+  {
+   "name": "observe_7_18_E",
+   "from": [
+    6,
+    18
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    7,
+    18
+   ]
+  },
+  {
+   "name": "observe_7_18_S",
+   "from": [
+    7,
+    17
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    7,
+    18
+   ]
+  },
+  {
+   "name": "observe_7_18_SE",
+   "from": [
+    6,
+    17
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    7,
+    18
+   ]
+  },
+  {
+   "name": "observe_7_18_NW",
+   "from": [
+    8,
+    19
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    7,
+    18
+   ]
+  },
+  {
+   "name": "observe_9_19_E",
+   "from": [
+    8,
+    19
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    9,
+    19
+   ]
+  },
+  {
+   "name": "observe_9_19_S",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    9,
+    19
+   ]
+  },
+  {
+   "name": "observe_9_19_SW",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    9,
+    19
+   ]
+  },
+  {
+   "name": "observe_9_19_NE",
+   "from": [
+    8,
+    20
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    9,
+    19
+   ]
+  },
+  {
+   "name": "observe_11_19_W",
+   "from": [
+    12,
+    19
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H4_invisible_straight_barrier",
+   "target": [
+    11,
+    19
+   ]
+  },
+  {
+   "name": "observe_11_19_SE",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H4_invisible_straight_barrier",
+   "target": [
+    11,
+    19
+   ]
+  },
+  {
+   "name": "observe_11_19_NW",
+   "from": [
+    12,
+    20
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H4_invisible_straight_barrier",
+   "target": [
+    11,
+    19
+   ]
+  },
+  {
+   "name": "observe_8_28_S",
+   "from": [
+    8,
+    27
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    28
+   ]
+  },
+  {
+   "name": "observe_8_28_W",
+   "from": [
+    9,
+    28
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    28
+   ]
+  },
+  {
+   "name": "observe_8_28_SW",
+   "from": [
+    9,
+    27
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    8,
+    28
+   ]
+  },
+  {
+   "name": "observe_33_28_E",
+   "from": [
+    32,
+    28
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    28
+   ]
+  },
+  {
+   "name": "observe_33_28_S",
+   "from": [
+    33,
+    27
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    28
+   ]
+  },
+  {
+   "name": "observe_33_28_W",
+   "from": [
+    34,
+    28
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    28
+   ]
+  },
+  {
+   "name": "observe_33_28_SE",
+   "from": [
+    32,
+    27
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    28
+   ]
+  },
+  {
+   "name": "observe_33_28_NE",
+   "from": [
+    32,
+    29
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    33,
+    28
+   ]
+  },
+  {
+   "name": "observe_16_29_E",
+   "from": [
+    15,
+    29
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_S",
+   "from": [
+    16,
+    28
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_W",
+   "from": [
+    17,
+    29
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_N",
+   "from": [
+    16,
+    30
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_SE",
+   "from": [
+    15,
+    28
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_SW",
+   "from": [
+    17,
+    28
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_NW",
+   "from": [
+    17,
+    30
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_16_29_NE",
+   "from": [
+    15,
+    30
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    16,
+    29
+   ]
+  },
+  {
+   "name": "observe_10_35_S",
+   "from": [
+    10,
+    34
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    10,
+    35
+   ]
+  },
+  {
+   "name": "observe_10_35_W",
+   "from": [
+    11,
+    35
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    10,
+    35
+   ]
+  },
+  {
+   "name": "observe_10_35_SW",
+   "from": [
+    11,
+    34
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "probable",
+   "kind": "H1_blocked_but_same_art_walkable",
+   "target": [
+    10,
+    35
+   ]
+  },
+  {
+   "name": "observe_10_36_N",
+   "from": [
+    10,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    36
+   ]
+  },
+  {
+   "name": "observe_10_36_SW",
+   "from": [
+    11,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    36
+   ]
+  },
+  {
+   "name": "observe_10_36_NW",
+   "from": [
+    11,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    36
+   ]
+  },
+  {
+   "name": "observe_10_36_NE",
+   "from": [
+    9,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    36
+   ]
+  },
+  {
+   "name": "observe_3_13_W",
+   "from": [
+    4,
+    13
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    3,
+    13
+   ]
+  },
+  {
+   "name": "observe_3_13_NW",
+   "from": [
+    4,
+    14
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    3,
+    13
+   ]
+  },
+  {
+   "name": "observe_32_12_W",
+   "from": [
+    33,
+    12
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    32,
+    12
+   ]
+  },
+  {
+   "name": "observe_32_12_SW",
+   "from": [
+    33,
+    11
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    32,
+    12
+   ]
+  },
+  {
+   "name": "observe_32_12_NW",
+   "from": [
+    33,
+    13
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    32,
+    12
+   ]
+  },
+  {
+   "name": "observe_9_20_E",
+   "from": [
+    8,
+    20
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    20
+   ]
+  },
+  {
+   "name": "observe_9_20_SE",
+   "from": [
+    8,
+    19
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    20
+   ]
+  },
+  {
+   "name": "observe_8_33_E",
+   "from": [
+    7,
+    33
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    8,
+    33
+   ]
+  },
+  {
+   "name": "observe_8_33_S",
+   "from": [
+    8,
+    32
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    8,
+    33
+   ]
+  },
+  {
+   "name": "observe_8_33_SW",
+   "from": [
+    9,
+    32
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    8,
+    33
+   ]
+  },
+  {
+   "name": "observe_10_19_S",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    19
+   ]
+  },
+  {
+   "name": "observe_10_19_SE",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    10,
+    19
+   ]
+  },
+  {
+   "name": "observe_31_36_S",
+   "from": [
+    31,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    31,
+    36
+   ]
+  },
+  {
+   "name": "observe_31_36_W",
+   "from": [
+    32,
+    36
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    31,
+    36
+   ]
+  },
+  {
+   "name": "observe_31_36_SW",
+   "from": [
+    32,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    31,
+    36
+   ]
+  },
+  {
+   "name": "observe_31_36_NW",
+   "from": [
+    32,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    31,
+    36
+   ]
+  },
+  {
+   "name": "observe_11_27_E",
+   "from": [
+    10,
+    27
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "observe_11_27_S",
+   "from": [
+    11,
+    26
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "observe_11_27_SE",
+   "from": [
+    10,
+    26
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "observe_11_27_SW",
+   "from": [
+    12,
+    26
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "observe_25_24_E",
+   "from": [
+    24,
+    24
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_S",
+   "from": [
+    25,
+    23
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_W",
+   "from": [
+    26,
+    24
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_N",
+   "from": [
+    25,
+    25
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_SE",
+   "from": [
+    24,
+    23
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_SW",
+   "from": [
+    26,
+    23
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_NW",
+   "from": [
+    26,
+    25
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_25_24_NE",
+   "from": [
+    24,
+    25
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    24
+   ]
+  },
+  {
+   "name": "observe_3_16_S",
+   "from": [
+    3,
+    15
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    3,
+    16
+   ]
+  },
+  {
+   "name": "observe_3_16_SW",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    3,
+    16
+   ]
+  },
+  {
+   "name": "observe_3_16_NW",
+   "from": [
+    4,
+    17
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    3,
+    16
+   ]
+  },
+  {
+   "name": "observe_4_16_S",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    4,
+    16
+   ]
+  },
+  {
+   "name": "observe_4_16_N",
+   "from": [
+    4,
+    17
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    4,
+    16
+   ]
+  },
+  {
+   "name": "observe_4_16_SE",
+   "from": [
+    3,
+    15
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    4,
+    16
+   ]
+  },
+  {
+   "name": "observe_4_16_NW",
+   "from": [
+    5,
+    17
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    4,
+    16
+   ]
+  },
+  {
+   "name": "observe_5_16_N",
+   "from": [
+    5,
+    17
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    5,
+    16
+   ]
+  },
+  {
+   "name": "observe_5_16_SE",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    5,
+    16
+   ]
+  },
+  {
+   "name": "observe_5_16_SW",
+   "from": [
+    6,
+    15
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    5,
+    16
+   ]
+  },
+  {
+   "name": "observe_5_16_NW",
+   "from": [
+    6,
+    17
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    5,
+    16
+   ]
+  },
+  {
+   "name": "observe_5_16_NE",
+   "from": [
+    4,
+    17
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    5,
+    16
+   ]
+  },
+  {
+   "name": "observe_10_17_S",
+   "from": [
+    10,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    10,
+    17
+   ]
+  },
+  {
+   "name": "observe_10_17_N",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    10,
+    17
+   ]
+  },
+  {
+   "name": "observe_10_17_SE",
+   "from": [
+    9,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    10,
+    17
+   ]
+  },
+  {
+   "name": "observe_10_17_SW",
+   "from": [
+    11,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    10,
+    17
+   ]
+  },
+  {
+   "name": "observe_10_17_NE",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    10,
+    17
+   ]
+  },
+  {
+   "name": "observe_17_25_W",
+   "from": [
+    18,
+    25
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    17,
+    25
+   ]
+  },
+  {
+   "name": "observe_17_25_N",
+   "from": [
+    17,
+    26
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    17,
+    25
+   ]
+  },
+  {
+   "name": "observe_17_25_NW",
+   "from": [
+    18,
+    26
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    17,
+    25
+   ]
+  },
+  {
+   "name": "observe_17_25_NE",
+   "from": [
+    16,
+    26
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    17,
+    25
+   ]
+  },
+  {
+   "name": "observe_5_27_S",
+   "from": [
+    5,
+    26
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    5,
+    27
+   ]
+  },
+  {
+   "name": "observe_5_27_N",
+   "from": [
+    5,
+    28
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    5,
+    27
+   ]
+  },
+  {
+   "name": "observe_5_27_SE",
+   "from": [
+    4,
+    26
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    5,
+    27
+   ]
+  },
+  {
+   "name": "observe_5_27_SW",
+   "from": [
+    6,
+    26
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    5,
+    27
+   ]
+  },
+  {
+   "name": "observe_9_33_S",
+   "from": [
+    9,
+    32
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    33
+   ]
+  },
+  {
+   "name": "observe_9_33_SE",
+   "from": [
+    8,
+    32
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    33
+   ]
+  },
+  {
+   "name": "observe_9_33_NW",
+   "from": [
+    10,
+    34
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    33
+   ]
+  },
+  {
+   "name": "observe_11_36_S",
+   "from": [
+    11,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    36
+   ]
+  },
+  {
+   "name": "observe_11_36_N",
+   "from": [
+    11,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    36
+   ]
+  },
+  {
+   "name": "observe_11_36_SW",
+   "from": [
+    12,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    36
+   ]
+  },
+  {
+   "name": "observe_11_36_NW",
+   "from": [
+    12,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    36
+   ]
+  },
+  {
+   "name": "observe_11_36_NE",
+   "from": [
+    10,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    11,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_S",
+   "from": [
+    12,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_N",
+   "from": [
+    12,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_SE",
+   "from": [
+    11,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_SW",
+   "from": [
+    13,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_NW",
+   "from": [
+    13,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_12_36_NE",
+   "from": [
+    11,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    12,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_S",
+   "from": [
+    13,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_N",
+   "from": [
+    13,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_SE",
+   "from": [
+    12,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_SW",
+   "from": [
+    14,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_NW",
+   "from": [
+    14,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_13_36_NE",
+   "from": [
+    12,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    13,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_S",
+   "from": [
+    14,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_N",
+   "from": [
+    14,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_SE",
+   "from": [
+    13,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_SW",
+   "from": [
+    15,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_NW",
+   "from": [
+    15,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_14_36_NE",
+   "from": [
+    13,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    14,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_S",
+   "from": [
+    15,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_W",
+   "from": [
+    16,
+    36
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_N",
+   "from": [
+    15,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_SE",
+   "from": [
+    14,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_SW",
+   "from": [
+    16,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_NW",
+   "from": [
+    16,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_15_36_NE",
+   "from": [
+    14,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    15,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_E",
+   "from": [
+    22,
+    36
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_S",
+   "from": [
+    23,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_N",
+   "from": [
+    23,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_SE",
+   "from": [
+    22,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_SW",
+   "from": [
+    24,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_NW",
+   "from": [
+    24,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_36_NE",
+   "from": [
+    22,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    36
+   ]
+  },
+  {
+   "name": "observe_25_36_S",
+   "from": [
+    25,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    36
+   ]
+  },
+  {
+   "name": "observe_25_36_N",
+   "from": [
+    25,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    36
+   ]
+  },
+  {
+   "name": "observe_25_36_SE",
+   "from": [
+    24,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    36
+   ]
+  },
+  {
+   "name": "observe_25_36_SW",
+   "from": [
+    26,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    36
+   ]
+  },
+  {
+   "name": "observe_25_36_NE",
+   "from": [
+    24,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    25,
+    36
+   ]
+  },
+  {
+   "name": "observe_23_31_E",
+   "from": [
+    22,
+    31
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    31
+   ]
+  },
+  {
+   "name": "observe_23_31_S",
+   "from": [
+    23,
+    30
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    31
+   ]
+  },
+  {
+   "name": "observe_23_31_SE",
+   "from": [
+    22,
+    30
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    31
+   ]
+  },
+  {
+   "name": "observe_23_31_SW",
+   "from": [
+    24,
+    30
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    23,
+    31
+   ]
+  },
+  {
+   "name": "observe_24_36_S",
+   "from": [
+    24,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_24_36_N",
+   "from": [
+    24,
+    37
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_24_36_SE",
+   "from": [
+    23,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_24_36_SW",
+   "from": [
+    25,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_24_36_NW",
+   "from": [
+    25,
+    37
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_24_36_NE",
+   "from": [
+    23,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    24,
+    36
+   ]
+  },
+  {
+   "name": "observe_32_34_E",
+   "from": [
+    31,
+    34
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    34
+   ]
+  },
+  {
+   "name": "observe_32_34_N",
+   "from": [
+    32,
+    35
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    34
+   ]
+  },
+  {
+   "name": "observe_32_34_NE",
+   "from": [
+    31,
+    35
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "target": [
+    32,
+    34
+   ]
+  },
+  {
+   "name": "observe_13_17_S",
+   "from": [
+    13,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    13,
+    17
+   ]
+  },
+  {
+   "name": "observe_13_17_SE",
+   "from": [
+    12,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    13,
+    17
+   ]
+  },
+  {
+   "name": "observe_13_17_SW",
+   "from": [
+    14,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    13,
+    17
+   ]
+  },
+  {
+   "name": "observe_26_36_S",
+   "from": [
+    26,
+    35
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "observe_26_36_W",
+   "from": [
+    27,
+    36
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "observe_26_36_SE",
+   "from": [
+    25,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "observe_26_36_SW",
+   "from": [
+    27,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "observe_26_36_NE",
+   "from": [
+    25,
+    37
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    26,
+    36
+   ]
+  },
+  {
+   "name": "observe_31_16_E",
+   "from": [
+    30,
+    16
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    16
+   ]
+  },
+  {
+   "name": "observe_31_16_S",
+   "from": [
+    31,
+    15
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    16
+   ]
+  },
+  {
+   "name": "observe_31_16_SE",
+   "from": [
+    30,
+    15
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    16
+   ]
+  },
+  {
+   "name": "observe_31_16_SW",
+   "from": [
+    32,
+    15
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    16
+   ]
+  },
+  {
+   "name": "observe_31_16_NE",
+   "from": [
+    30,
+    17
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    16
+   ]
+  },
+  {
+   "name": "observe_4_27_E",
+   "from": [
+    3,
+    27
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    4,
+    27
+   ]
+  },
+  {
+   "name": "observe_4_27_S",
+   "from": [
+    4,
+    26
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    4,
+    27
+   ]
+  },
+  {
+   "name": "observe_4_27_SW",
+   "from": [
+    5,
+    26
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    4,
+    27
+   ]
+  },
+  {
+   "name": "observe_4_27_NW",
+   "from": [
+    5,
+    28
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    4,
+    27
+   ]
+  },
+  {
+   "name": "observe_24_31_S",
+   "from": [
+    24,
+    30
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    24,
+    31
+   ]
+  },
+  {
+   "name": "observe_24_31_SE",
+   "from": [
+    23,
+    30
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    24,
+    31
+   ]
+  },
+  {
+   "name": "observe_24_31_SW",
+   "from": [
+    25,
+    30
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    24,
+    31
+   ]
+  },
+  {
+   "name": "observe_29_7_N",
+   "from": [
+    29,
+    8
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    29,
+    7
+   ]
+  },
+  {
+   "name": "observe_29_7_NW",
+   "from": [
+    30,
+    8
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    29,
+    7
+   ]
+  },
+  {
+   "name": "observe_33_7_W",
+   "from": [
+    34,
+    7
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    7
+   ]
+  },
+  {
+   "name": "observe_33_7_NW",
+   "from": [
+    34,
+    8
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    7
+   ]
+  },
+  {
+   "name": "observe_33_7_NE",
+   "from": [
+    32,
+    8
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    7
+   ]
+  },
+  {
+   "name": "observe_9_17_S",
+   "from": [
+    9,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    17
+   ]
+  },
+  {
+   "name": "observe_9_17_N",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    17
+   ]
+  },
+  {
+   "name": "observe_9_17_SE",
+   "from": [
+    8,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    17
+   ]
+  },
+  {
+   "name": "observe_9_17_SW",
+   "from": [
+    10,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    17
+   ]
+  },
+  {
+   "name": "observe_9_17_NW",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    9,
+    17
+   ]
+  },
+  {
+   "name": "observe_8_18_W",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    8,
+    18
+   ]
+  },
+  {
+   "name": "observe_8_18_N",
+   "from": [
+    8,
+    19
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    8,
+    18
+   ]
+  },
+  {
+   "name": "observe_8_18_SE",
+   "from": [
+    7,
+    17
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    8,
+    18
+   ]
+  },
+  {
+   "name": "observe_30_36_E",
+   "from": [
+    29,
+    36
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    30,
+    36
+   ]
+  },
+  {
+   "name": "observe_30_36_SE",
+   "from": [
+    29,
+    35
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    30,
+    36
+   ]
+  },
+  {
+   "name": "observe_30_36_SW",
+   "from": [
+    31,
+    35
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    30,
+    36
+   ]
+  },
+  {
+   "name": "observe_31_37_W",
+   "from": [
+    32,
+    37
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    37
+   ]
+  },
+  {
+   "name": "observe_31_37_SW",
+   "from": [
+    32,
+    36
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    31,
+    37
+   ]
+  },
+  {
+   "name": "observe_33_35_E",
+   "from": [
+    32,
+    35
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    35
+   ]
+  },
+  {
+   "name": "observe_33_35_W",
+   "from": [
+    34,
+    35
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    35
+   ]
+  },
+  {
+   "name": "observe_33_35_NW",
+   "from": [
+    34,
+    36
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    35
+   ]
+  },
+  {
+   "name": "observe_33_35_NE",
+   "from": [
+    32,
+    36
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    33,
+    35
+   ]
+  },
+  {
+   "name": "observe_16_25_E",
+   "from": [
+    15,
+    25
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    16,
+    25
+   ]
+  },
+  {
+   "name": "observe_16_25_N",
+   "from": [
+    16,
+    26
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    16,
+    25
+   ]
+  },
+  {
+   "name": "observe_16_25_NW",
+   "from": [
+    17,
+    26
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    16,
+    25
+   ]
+  },
+  {
+   "name": "observe_16_25_NE",
+   "from": [
+    15,
+    26
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    16,
+    25
+   ]
+  },
+  {
+   "name": "observe_6_27_S",
+   "from": [
+    6,
+    26
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    6,
+    27
+   ]
+  },
+  {
+   "name": "observe_6_27_SE",
+   "from": [
+    5,
+    26
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    6,
+    27
+   ]
+  },
+  {
+   "name": "observe_6_27_SW",
+   "from": [
+    7,
+    26
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    6,
+    27
+   ]
+  },
+  {
+   "name": "observe_6_27_NE",
+   "from": [
+    5,
+    28
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    6,
+    27
+   ]
+  },
+  {
+   "name": "observe_11_17_S",
+   "from": [
+    11,
+    16
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    11,
+    17
+   ]
+  },
+  {
+   "name": "observe_11_17_SE",
+   "from": [
+    10,
+    16
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    11,
+    17
+   ]
+  },
+  {
+   "name": "observe_11_17_SW",
+   "from": [
+    12,
+    16
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    11,
+    17
+   ]
+  },
+  {
+   "name": "observe_11_17_NE",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H7_barrier_continuation",
+   "target": [
+    11,
+    17
+   ]
+  },
+  {
+   "name": "observe_3_15_W",
+   "from": [
+    4,
+    15
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    3,
+    15
+   ]
+  },
+  {
+   "name": "observe_3_15_SW",
+   "from": [
+    4,
+    14
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    3,
+    15
+   ]
+  },
+  {
+   "name": "observe_9_18_W",
+   "from": [
+    10,
+    18
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    9,
+    18
+   ]
+  },
+  {
+   "name": "observe_9_18_NE",
+   "from": [
+    8,
+    19
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    9,
+    18
+   ]
+  },
+  {
+   "name": "observe_8_19_N",
+   "from": [
+    8,
+    20
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    8,
+    19
+   ]
+  },
+  {
+   "name": "observe_8_19_SW",
+   "from": [
+    9,
+    18
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    8,
+    19
+   ]
+  },
+  {
+   "name": "observe_12_19_N",
+   "from": [
+    12,
+    20
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    12,
+    19
+   ]
+  },
+  {
+   "name": "observe_1_26_N",
+   "from": [
+    1,
+    27
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    1,
+    26
+   ]
+  },
+  {
+   "name": "observe_1_26_NW",
+   "from": [
+    2,
+    27
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    1,
+    26
+   ]
+  },
+  {
+   "name": "observe_34_28_SE",
+   "from": [
+    33,
+    27
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    34,
+    28
+   ]
+  },
+  {
+   "name": "observe_15_31_S",
+   "from": [
+    15,
+    30
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_15_31_W",
+   "from": [
+    16,
+    31
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_15_31_N",
+   "from": [
+    15,
+    32
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_15_31_SW",
+   "from": [
+    16,
+    30
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_15_31_NW",
+   "from": [
+    16,
+    32
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_15_31_NE",
+   "from": [
+    14,
+    32
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    15,
+    31
+   ]
+  },
+  {
+   "name": "observe_6_32_N",
+   "from": [
+    6,
+    33
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    6,
+    32
+   ]
+  },
+  {
+   "name": "observe_6_32_NW",
+   "from": [
+    7,
+    33
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    6,
+    32
+   ]
+  },
+  {
+   "name": "observe_8_32_W",
+   "from": [
+    9,
+    32
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    8,
+    32
+   ]
+  },
+  {
+   "name": "observe_8_32_NE",
+   "from": [
+    7,
+    33
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H5_isolated_walkable_island",
+   "target": [
+    8,
+    32
+   ]
+  },
+  {
+   "name": "observe_19_38_S",
+   "from": [
+    19,
+    37
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_19_38_W",
+   "from": [
+    20,
+    38
+   ],
+   "dir": "W",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_19_38_N",
+   "from": [
+    19,
+    39
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_19_38_SE",
+   "from": [
+    18,
+    37
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_19_38_SW",
+   "from": [
+    20,
+    37
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_19_38_NW",
+   "from": [
+    20,
+    39
+   ],
+   "dir": "NW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    19,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_E",
+   "from": [
+    19,
+    38
+   ],
+   "dir": "E",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_S",
+   "from": [
+    20,
+    37
+   ],
+   "dir": "S",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_N",
+   "from": [
+    20,
+    39
+   ],
+   "dir": "N",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_SE",
+   "from": [
+    19,
+    37
+   ],
+   "dir": "SE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_SW",
+   "from": [
+    21,
+    37
+   ],
+   "dir": "SW",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  },
+  {
+   "name": "observe_20_38_NE",
+   "from": [
+    19,
+    39
+   ],
+   "dir": "NE",
+   "expect": "observe",
+   "cls": "heuristic",
+   "kind": "H2_walkable_but_same_art_blocked",
+   "target": [
+    20,
+    38
+   ]
+  }
+ ],
+ "unplanned": [
+  {
+   "cell": [
+    28,
+    3
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    29,
+    3
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    1,
+    7
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    24,
+    7
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    3,
+    8
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    24,
+    9
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    1,
+    10
+   ],
+   "kind": "H4_invisible_straight_barrier",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    31,
+    19
+   ],
+   "kind": "H5_isolated_walkable_island",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    2,
+    22
+   ],
+   "kind": "H5_isolated_walkable_island",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    11,
+    22
+   ],
+   "kind": "H5_isolated_walkable_island",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    5,
+    28
+   ],
+   "kind": "H5_isolated_walkable_island",
+   "reason": "no walkable neighbouring anchor"
+  },
+  {
+   "cell": [
+    34,
+    32
+   ],
+   "kind": "H5_isolated_walkable_island",
+   "reason": "no walkable neighbouring anchor"
+  }
+ ],
+ "limits": {
+  "total_s": 900,
+  "probe_s": 40,
+  "presses": 8
+ }
+}

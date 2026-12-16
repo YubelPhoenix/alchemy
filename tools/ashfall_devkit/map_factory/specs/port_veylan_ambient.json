@@ -1,0 +1,31 @@
+{
+ "map": "fab_port_veylan",
+ "prefix": "Veylan",
+ "policy": "outdoor",
+ "note": "Example for atmosphere/ambient.py. Not installed; positions need the author's eye first.",
+ "emitters": [
+  {
+   "id": "hall-chimney",
+   "kind": "smoke",
+   "at": [
+    138,
+    176
+   ],
+   "lift": 108
+  },
+  {
+   "id": "autumn-tree",
+   "kind": "firefly",
+   "at": [
+    346,
+    438
+   ],
+   "lift": 14,
+   "spread": [
+    -18,
+    0,
+    20
+   ]
+  }
+ ]
+}

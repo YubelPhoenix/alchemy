@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "name": "R357 early Xian relationship",
+  "scenes": [
+    "xian.c",
+    "lalivero.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "jezera-kegare-xian",
+      "witness_flag": "FLAG_JEZERA_KEGARE_XIAN_MET",
+      "callbacks": [
+        "MsgJezeraXianRecall"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraXianRecall": [
+          "lalivero.c:ACTOR_BURGUNDY_AFTER_VENUS"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-xian-witness",
+      "encounter": "jezera-kegare-xian",
+      "flag": "FLAG_JEZERA_KEGARE_XIAN_MET",
+      "anchors": [
+        "xian.c:Xian_JezeraReliefDispute"
+      ],
+      "requires": [],
+      "one_shot": true,
+      "required_flags": [
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": []
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-kegare-xian",
+      "scene": "xian.c",
+      "function": "Xian_JezeraReliefDispute",
+      "speakers": {
+        "ACTOR_WEYARD_BURGUNDY": "jezera",
+        "ACTOR_WEYARD_KEGARE": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "scenario": "R536 Altin full bag baseline",
+  "rom_sha256": "7bf857625e3eb34b618673a3a52e1a8a82c259bf05f40b2af9c73022a8cff4c4",
+  "elf_sha256": "a78080917638387e9ef521a6b88b812fb9d97c14a662466477b20982c691abeb",
+  "scenario_sha256": "208478b0972f3b21111f5ba275751f3aad95dab401f815b6a5c56a943439bf67",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      176,
+      272
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xa9d"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa24",
+      "0xaec",
+      "0xa9b",
+      "0xa9c",
+      "0xb7e"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa9d": 1,
+            "0x909": 1,
+            "0xa21": 0,
+            "0xa24": 0,
+            "0xaec": 0
+          },
+          "actor_xz": {
+            "15": [
+              176,
+              296
+            ]
+          },
+          "item_count": {
+            "0xe2": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xa9d": 1,
+          "0xaec": 0
+        },
+        "scene": 75,
+        "entrance": 5,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 176.0,
+        "y": 48.0,
+        "z": 272.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "15": [
+          176.0,
+          296.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "remember_items": [
+          "0xb4",
+          "0xe2"
+        ]
+      },
+      "items": {
+        "0xb4": 120,
+        "0xe2": 0
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.22,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 15
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 75,
+        "entrance": 5,
+        "sequence_result": 0,
+        "frame": 765,
+        "x": 176.0,
+        "y": 41.0,
+        "z": 279.0577697753906,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 15,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "miner-dialogue"
+      },
+      "file": "miner-dialogue.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 22,
+        "reject_menu": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "refused-no-exchange"
+      },
+      "file": "refused-no-exchange.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r536/baseline.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 75,
+    "entrance": 5,
+    "sequence_result": 0,
+    "frame": 579,
+    "x": 176.0,
+    "y": 48.0,
+    "z": 272.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 75,
+      "entrance": 5,
+      "sequence_result": 0,
+      "frame": 1034,
+      "x": 176.0,
+      "y": 41.0,
+      "z": 279.0577697753906,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "4be24999b7a276932bcf917c17c499f1521ca1252ef0630e8cec41493e311577",
+    "inputs": 46
+  }
+}

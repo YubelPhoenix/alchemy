@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "native_status": "unverified",
+  "source_hashes": {
+    "games/tbs/src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/src/battle/battle_data.s": "eb6ddef4dc6e404c0d3ec864606646ac50967760a5036bde9589572d6ffd6f94",
+    "games/tbs/src/battle/battle/enemy_ai.c": "cc6fea8be2d32d498455c9eb441951e0f949609d4829d502c516463d746209e9",
+    "games/tbs/src/battle/battle/boss_ai.c": "47da919c981232aa705ba7be7973e43f592e4da297db4235152c64166368a088",
+    "games/tbs/src/game/enemies.c": "5432b56d42e0d8edd1f1870f01578dbc7ca41091655fc1e6d24e426f4021dd3d",
+    "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+    "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+    "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+  },
+  "enemy": {
+    "row": 172,
+    "name": "Row 172: Rift Golem, Survey Cavern sanctuary guardian.",
+    "strategy": "IN_ORDER",
+    "turns": 2,
+    "initial_pp": 100,
+    "pp_regen": 0,
+    "slots": [
+      {
+        "slot": 0,
+        "ability": 106,
+        "name": "Guard",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_ALLIES",
+        "range": 1,
+        "pp": 3,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_DEFENSE_UP_2",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 1,
+        "ability": 4,
+        "name": "Earthquake",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 7,
+        "power": 35,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 2,
+        "ability": 108,
+        "name": "Impair",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 4,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_DEFENSE_DOWN_2",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 3,
+        "ability": 1,
+        "name": "Attack",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 4,
+        "ability": 2,
+        "name": "Defend",
+        "formula": "NO_POWER",
+        "target": "ABILITY_TARGET_SELF",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_DEFEND",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 5,
+        "ability": 165,
+        "name": "Rockslide",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 15,
+        "power": 90,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 7,
+        "ability": 4,
+        "name": "Earthquake",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 7,
+        "power": 35,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      }
+    ],
+    "zero_pp_pressure_slots": [
+      3,
+      6
+    ],
+    "distinct_abilities": 6,
+    "native_status": "unverified",
+    "nominal_eight_pick_pp": 36,
+    "nominal_cycle": [
+      {
+        "slot": 0,
+        "ability": 106,
+        "name": "Guard",
+        "pp": 3
+      },
+      {
+        "slot": 1,
+        "ability": 4,
+        "name": "Earthquake",
+        "pp": 7
+      },
+      {
+        "slot": 2,
+        "ability": 108,
+        "name": "Impair",
+        "pp": 4
+      },
+      {
+        "slot": 3,
+        "ability": 1,
+        "name": "Attack",
+        "pp": 0
+      },
+      {
+        "slot": 4,
+        "ability": 2,
+        "name": "Defend",
+        "pp": 0
+      },
+      {
+        "slot": 5,
+        "ability": 165,
+        "name": "Rockslide",
+        "pp": 15
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "pp": 0
+      },
+      {
+        "slot": 7,
+        "ability": 4,
+        "name": "Earthquake",
+        "pp": 7
+      }
+    ],
+    "nominal_first_cycle_budget": [
+      {
+        "slot": 0,
+        "round": 1,
+        "pp_before": 100,
+        "requested": 3,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 1,
+        "round": 1,
+        "pp_before": 97,
+        "requested": 7,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 2,
+        "round": 2,
+        "pp_before": 90,
+        "requested": 4,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 3,
+        "round": 2,
+        "pp_before": 86,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 4,
+        "round": 3,
+        "pp_before": 86,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 5,
+        "round": 3,
+        "pp_before": 86,
+        "requested": 15,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 6,
+        "round": 4,
+        "pp_before": 71,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 7,
+        "round": 4,
+        "pp_before": 71,
+        "requested": 7,
+        "affordable_if_picked": true
+      }
+    ],
+    "nominal_first_cycle_unaffordable_slots": []
+  },
+  "phase_proposals": [],
+  "party_comparisons": [
+    {
+      "label": "synthetic-level30-diagnostic",
+      "party_size": 4,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 3.7,
+        "enemy_round_share_of_party_hp": 0.009,
+        "enemy_round_share_of_weakest": 0.051,
+        "focused_burst_share": 0.158,
+        "regeneration_warning": false,
+        "members_faster": 4,
+        "modeled_party_damage_per_round": 408.0,
+        "party_damage_range": [
+          402,
+          414
+        ],
+        "member_outgoing_rolls": [
+          [
+            135,
+            136,
+            137,
+            138
+          ],
+          [
+            129,
+            130,
+            131,
+            132
+          ],
+          [
+            59,
+            60,
+            61,
+            62
+          ],
+          [
+            79,
+            80,
+            81,
+            82
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ],
+          [
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            1,
+            1,
+            2,
+            3
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 408.0,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 408.0,
+      "net_attrition_rounds": 3.68
+    }
+  ],
+  "scope": "Source table and proposed phase contract only. No runtime AI or battle simulation. Initial weights exclude retries, items and boss overrides; requested PP is not spent PP; Neutral noncritical plain-hit estimates use source integer arithmetic and exclude skills, special actor/target hooks, healing, elemental effects and turn sequencing."
+}

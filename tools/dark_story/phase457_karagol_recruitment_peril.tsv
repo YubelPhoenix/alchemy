@@ -1,0 +1,3 @@
+# Preserve the original need for volunteer warriors and the lucky anchor.
+07607	message	Do you think they would\nrisk their lives for us?{end_wait}
+07609	message	With their help, we\nmight make it across.{page_break}And, of course, I still\nhave my lucky anchor...{end_wait}

@@ -1,0 +1,352 @@
+{
+  "name": "R525 Bilibin cargo, decline, save, retry and repeat",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      264,
+      352
+    ],
+    "flags": [
+      "0xa20",
+      "0xa46",
+      "0xa56",
+      "0xa57",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaad",
+      "0xada"
+    ],
+    "clear": [
+      "0x845",
+      "0xaaf",
+      "0xadb"
+    ],
+    "fill_inventory": "party"
+  },
+  "requires_symbols": [
+    "SceneId_Bilibin",
+    "MsgWeyardBilibinRoadWarningTalk"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xaad": 1,
+          "0xada": 1,
+          "0xaaf": 0,
+          "0xadb": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb5",
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "cargo-isaac"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "cargo-witness-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "cargo-witness-second"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "bridge-thanks"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "gift-a"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "gift-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "gift-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "gift-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "gift-4"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "back-1"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "back-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "confirm"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaaf": 0,
+          "0xadb": 1
+        },
+        "item_delta": {
+          "0xb5": 0,
+          "0xb4": 0
+        }
+      }
+    },
+    {
+      "shot": "declined"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaad",
+          "0xada",
+          "0xaaf",
+          "0xadb",
+          "0xa57"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xaad": 1,
+          "0xadb": 1,
+          "0xaaf": 0,
+          "0xa57": 1
+        },
+        "item_delta": {
+          "0xb5": 0,
+          "0xb4": 0
+        }
+      }
+    },
+    {
+      "shot": "decline-continue"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "retry-offer"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "retry-6"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaaf": 1,
+          "0xadb": 1,
+          "0xa57": 1
+        },
+        "item_delta": {
+          "0xb5": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "exchange-success"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "shot": "repeat-warning"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaaf": 1,
+          "0xadb": 1
+        },
+        "item_delta": {
+          "0xb5": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaad",
+          "0xada",
+          "0xaaf",
+          "0xadb",
+          "0xa57"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xaaf": 1,
+          "0xadb": 1,
+          "0xa57": 1
+        },
+        "item_delta": {
+          "0xb5": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "reward-continue"
+    }
+  ]
+}

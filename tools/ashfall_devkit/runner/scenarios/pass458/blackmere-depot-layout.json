@@ -1,0 +1,92 @@
+{
+  "name": "Pass458 Blackmere depot eastern stock bay circuit and save",
+  "note": "Diagnostic start; native movement and save only.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereDepot",
+    "entrance": 1,
+    "xz": [
+      184,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot"
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        232,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        120
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        328,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "shot": "east-stock-bay"
+    },
+    {
+      "native_save": {
+        "flags": []
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot"
+      }
+    },
+    {
+      "shot": "east-after-continue"
+    }
+  ]
+}

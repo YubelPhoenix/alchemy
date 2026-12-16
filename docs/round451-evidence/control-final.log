@@ -1,0 +1,47 @@
+{
+  "scenario": "capital-resident-control",
+  "rom_sha256": "e703db4f3e4186e77cfcd01e76ef627f7dc7994709ab385d8f23873f5193f089",
+  "elf_sha256": "b0235e436a7e970ded38071b68a75b7cb80b139bb6da6c2f20c5f05163e1d95e",
+  "scenario_sha256": "f7cff3f1a15ec6d751ada50cd4976290ec6e7b91440a9dd929e0c92cbea36d0c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "ok": true,
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 583,
+    "x": 152.0,
+    "y": 0.0,
+    "z": 344.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "x_range": [
+    200.0,
+    200.0
+  ],
+  "east_samples": 0,
+  "west_samples": 0,
+  "walk_frames": [],
+  "min_distance": 48.0,
+  "sprite_ids": [
+    164
+  ],
+  "collision_values": [
+    1
+  ],
+  "final_x": 200.0,
+  "menu_clock_ticks": 0,
+  "status": "passed"
+}

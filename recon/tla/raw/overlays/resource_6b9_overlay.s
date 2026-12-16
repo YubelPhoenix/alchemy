@@ -1,0 +1,260 @@
+.syntax unified
+	.thumb
+	.section .text.x0200815c,"ax",%progbits
+	.balign 4
+	.global Func_0200015c
+	.thumb_func
+Func_0200015c:
+	push {r5, r6, r7, lr}
+	mov r7, r8
+	push {r7}
+	movs r3, #192
+	lsls r3, r3, #18
+	adds r3, #220
+	ldr r7, [r3]
+	movs r2, #160
+	lsls r2, r2, #3
+	movs r3, #192
+	adds r5, r7, r2
+	lsls r3, r3, #4
+	movs r2, #63
+	adds r6, r7, r3
+	mov r8, r2
+.L_0200817a:
+	ldr r3, [r5, #24]
+	cmp r3, #19
+	bhi .L_020081c8
+	movs r2, #176
+	lsls r2, r2, #5
+	adds r2, #2
+	adds r1, r7, r2
+	ldrh r1, [r1]
+	movs r2, #7
+	asrs r3, r3, #2
+	ands r3, r2
+	lsls r3, r3, #3
+	adds r1, r1, r3
+	ldr r3, .L_020081bc
+	ldr r2, .L_020081c0
+	ands r1, r3
+	ldrh r3, [r6, #8]
+	adds r0, r6, #0
+	ands r3, r2
+	orrs r3, r1
+	strh r3, [r6, #8]
+	adds r1, r5, #0
+	bl Func_020005f8
+	adds r0, r5, #0
+	movs r1, #63
+	ldr r2, .L_020081c4
+	bl Func_02000600
+	ldr r3, [r5, #24]
+	adds r3, #1
+	str r3, [r5, #24]
+	b .L_020081c8
+.L_020081bc:
+	.4byte 0x000003ff
+.L_020081c0:
+	.4byte 0xfffffc00
+.L_020081c4:
+	.4byte 0xffff8000
+.L_020081c8:
+	movs r3, #1
+	negs r3, r3
+	add r8, r3
+	mov r2, r8
+	adds r6, #40
+	adds r5, #28
+	cmp r2, #0
+	bge .L_0200817a
+	pop {r3}
+	mov r8, r3
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+	.section .text.x020081e0,"ax",%progbits
+	.global Func_020001e0
+	.thumb_func
+Func_020001e0:
+	push {r5, r6, r7, lr}
+	mov r7, r11
+	mov r6, r10
+	mov r5, r9
+	push {r5, r6, r7}
+	mov r7, r8
+	push {r7}
+	sub sp, #12
+	str r2, [sp, #0]
+	str r0, [sp, #8]
+	str r1, [sp, #4]
+	adds r2, r3, #0
+	movs r3, #192
+	lsls r3, r3, #18
+	adds r3, #220
+	ldr r3, [r3]
+	mov r11, r3
+	cmp r2, #0
+	ble .L_0200828c
+	adds r7, r2, #0
+.L_02008208:
+	bl Random16Far
+	movs r1, #176
+	lsls r1, r1, #5
+	add r1, r11
+	movs r2, #0
+	ldrsh r3, [r1, r2]
+	mov r10, r1
+	lsls r6, r3, #3
+	subs r6, r6, r3
+	lsls r6, r6, #2
+	movs r3, #160
+	add r6, r11
+	lsls r3, r3, #3
+	adds r5, r6, r3
+	movs r1, #0
+	str r1, [r5, #24]
+	ldr r2, [sp, #8]
+	mov r8, r1
+	str r2, [r5]
+	ldr r3, [sp, #4]
+	mov r9, r0
+	str r3, [r5, #4]
+	ldr r1, [sp, #0]
+	subs r7, #1
+	str r1, [r5, #8]
+	bl Random16Far
+	movs r2, #128
+	lsls r2, r2, #12
+	lsls r0, r0, #3
+	adds r0, r0, r2
+	mov r1, r9
+	adds r2, r5, #0
+	bl Vector_AddPolarOffsetFar
+	mov r3, r8
+	str r3, [r5, #12]
+	movs r3, #160
+	lsls r3, r3, #11
+	mov r1, r8
+	str r3, [r5, #16]
+	str r1, [r5, #20]
+	bl Random16Far
+	movs r3, #160
+	lsls r3, r3, #3
+	adds r3, #12
+	movs r2, #128
+	adds r6, r6, r3
+	lsls r2, r2, #10
+	lsls r0, r0, #1
+	adds r0, r0, r2
+	mov r1, r9
+	adds r2, r6, #0
+	bl Vector_AddPolarOffsetFar
+	mov r1, r10
+	ldrh r3, [r1]
+	movs r2, #63
+	adds r3, #1
+	ands r3, r2
+	mov r2, r10
+	strh r3, [r2]
+	cmp r7, #0
+	bne .L_02008208
+.L_0200828c:
+	add sp, #12
+	pop {r3, r5, r6, r7}
+	mov r8, r3
+	mov r9, r5
+	mov r10, r6
+	mov r11, r7
+	pop {r5, r6, r7, pc}
+	.2byte 0x0000
+	.section .text.x0200829c,"ax",%progbits
+	.global Func_0200029c
+	.thumb_func
+Func_0200029c:
+	push {r5, r6, r7, lr}
+	mov r7, r10
+	mov r6, r8
+	push {r6, r7}
+	movs r1, #176
+	lsls r1, r1, #5
+	adds r1, #8
+	movs r0, #220
+	sub sp, #4
+	bl Runtime_AllocateHeapBlockFar
+	adds r6, r0, #0
+	ldr r0, .L_02008350
+	bl Resource_GetTableEntry
+	adds r1, r6, #0
+	bl Func_02000560
+	bl Resource_FindFreeEntry
+	movs r1, #160
+	lsls r1, r1, #3
+	adds r2, r6, #0
+	adds r5, r0, #0
+	bl VramCache_Load
+	movs r1, #176
+	lsls r1, r1, #5
+	adds r1, #2
+	mov r10, r0
+	adds r3, r6, r1
+	mov r2, r10
+	adds r1, #2
+	strh r2, [r3]
+	adds r3, r6, r1
+	strh r5, [r3]
+	movs r2, #160
+	movs r3, #192
+	lsls r2, r2, #3
+	lsls r3, r3, #4
+	movs r1, #63
+	adds r7, r6, r2
+	adds r5, r6, r3
+	mov r8, r1
+.L_020082f4:
+	mov r2, r10
+	movs r3, #128
+	str r2, [sp, #0]
+	adds r0, r5, #0
+	movs r1, #8
+	movs r2, #8
+	lsls r3, r3, #23
+	bl Func_020005f0
+	ldrb r3, [r5, #5]
+	movs r2, #32
+	orrs r3, r2
+	ldrb r2, [r5, #9]
+	movs r1, #13
+	strb r3, [r5, #5]
+	negs r1, r1
+	movs r3, #15
+	ands r3, r2
+	adds r2, r1, #0
+	ands r3, r2
+	strb r3, [r5, #9]
+	movs r3, #240
+	strh r3, [r5, #30]
+	subs r3, #241
+	add r8, r3
+	mov r2, r8
+	str r3, [r7, #24]
+	adds r5, #40
+	adds r7, #28
+	cmp r2, #0
+	bge .L_020082f4
+	movs r1, #176
+	lsls r1, r1, #5
+	adds r2, r6, r1
+	movs r3, #0
+	movs r1, #144
+	strh r3, [r2]
+	lsls r1, r1, #3
+	ldr r0, .L_02008354
+	bl Scheduler_AddOrUpdateCallback
+	add sp, #4
+	pop {r3, r5}
+	mov r8, r3
+	mov r10, r5
+	pop {r5, r6, r7, pc}
+.L_02008350:
+	.4byte 0x000001f0
+.L_02008354:
+	.4byte Func_0200015c

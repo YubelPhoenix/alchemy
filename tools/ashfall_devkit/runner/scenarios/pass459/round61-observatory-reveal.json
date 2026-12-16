@@ -1,0 +1,67 @@
+{
+  "name": "round61-observatory-reveal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      280,
+      424
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8"
+    ],
+    "clear": [
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "shortcut_l": "0x90"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce9": 0,
+          "0xcea": 0
+        }
+      }
+    },
+    {
+      "shot": "ring-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce9": 1,
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "ring-aligned"
+    }
+  ]
+}

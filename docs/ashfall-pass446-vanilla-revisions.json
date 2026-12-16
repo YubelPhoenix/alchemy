@@ -1,0 +1,62 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "1fc79f65d9",
+  "replacements": [
+    {
+      "id": "06723",
+      "context": "MsgXianInteriorsTheMineInAltinFilledWith",
+      "original": "The mine in Altin filled\\nwith water. I wanted\\nto see it.{end_wait}",
+      "revised": "The mine in Altin filled\\nwith water. I wanted to\\nvisit before the flood.{end_wait}",
+      "reason": "Loss of an anticipated visit, not a new event."
+    },
+    {
+      "id": "06724",
+      "context": "MsgXianInteriorsTheVillageIsFloodedBecauseOf",
+      "original": "The village is flooded?\\nBecause of monsters?{page_break}I am very confused...{end_wait}",
+      "revised": "The whole village flooded?\\nMonsters caused it?{page_break}I cannot make sense\\nof any of this.{end_wait}",
+      "reason": "Resident struggles to understand the catastrophe."
+    },
+    {
+      "id": "06725",
+      "context": "MsgXianInteriorsWaterMonstersHowTerribleForAltin",
+      "original": "Water monsters... How\\nterrible for Altin.{page_break}But Xian has Master Feh.\\nHe will defeat them.{end_wait}",
+      "revised": "Those water monsters...\\nWhat of the people\\nin Altin?{page_break}Master Feh is here.\\nSurely he can stop them.{end_wait}",
+      "reason": "Preserve confidence in Feh while recognizing Altin suffering."
+    },
+    {
+      "id": "06727",
+      "context": "MsgXianInteriorsHsuWasPummeledByHugeBoulders",
+      "original": "Hsu was pummeled by\\nhuge boulders. His\\ninjuries are not serious.{page_break}Kung fu helped him.{end_wait}",
+      "revised": "Huge boulders fell on Hsu.\\nHe was not badly hurt.{page_break}His training must have\\nsaved him from worse.{end_wait}",
+      "reason": "Preserve nonserious injuries and perceived benefit of kung fu."
+    },
+    {
+      "id": "06728",
+      "context": "MsgXianKungFuMakesQuickDoes",
+      "original": "Kung fu makes you quick,\\ndoes it not?{page_break}Even so, Hsu could not\\noutrun the falling rocks.{end_wait}",
+      "revised": "Kung fu teaches us\\nto move quickly.{page_break}Even Hsu could not\\noutrun those rocks.{end_wait}",
+      "reason": "Training cannot guarantee safety."
+    },
+    {
+      "id": "06737",
+      "context": "MsgXianInteriorsCaravansCannotBringMerchantsHereWhen",
+      "original": "Caravans cannot bring\\nmerchants here when\\nboulders block the road.{end_wait}",
+      "revised": "The caravans cannot\\nreach us while boulders\\nblock the road.{end_wait}",
+      "reason": "Preserve road obstruction and trade interruption."
+    },
+    {
+      "id": "06738",
+      "context": "MsgXianInteriorsTheMerchantsDoNotComeBecause",
+      "original": "The merchants do not\\ncome, because the Lamakan\\nDesert burns.{page_break}It is bad for business.{end_wait}",
+      "revised": "Lamakan is burning.\\nThe merchants stay away.{page_break}How long can we keep\\nour shop open?{end_wait}",
+      "reason": "Merchant expresses fear of loss of livelihood."
+    }
+  ],
+  "appended_ids": [
+    12641,
+    12642,
+    12643,
+    12644,
+    12645
+  ]
+}

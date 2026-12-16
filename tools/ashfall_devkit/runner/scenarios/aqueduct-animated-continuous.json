@@ -1,0 +1,628 @@
+{
+  "name": "Aqueduct corrected architecture and water animation regression",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductGallery",
+    "entrance": 1,
+    "xz": [
+      72,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7",
+      "0xaf8"
+    ],
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "flags": {
+          "0xaf2": 0,
+          "0xaf3": 0,
+          "0xaf4": 0
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "before-phase2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "before-phase3"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "dialogue": "closed",
+        "flags": {
+          "0xaf2": 1,
+          "0xaf3": 0,
+          "0xaf4": 0
+        }
+      }
+    },
+    {
+      "shot": "drained"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "drained-phase2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "drained-phase3"
+    },
+    {
+      "walk_to": [
+        72,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf2": 1,
+          "0xaf3": 1,
+          "0xaf4": 0
+        }
+      }
+    },
+    {
+      "shot": "outlet"
+    },
+    {
+      "walk_to": [
+        120,
+        232
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        248,
+        232
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf4": 1,
+          "0xaf5": 0
+        }
+      }
+    },
+    {
+      "shot": "east"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "east-phase2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "east-phase3"
+    },
+    {
+      "walk_to": [
+        264,
+        232
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        264,
+        200
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        296,
+        200
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        296,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        328,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf4": 1,
+          "0xaf5": 1
+        }
+      }
+    },
+    {
+      "shot": "inspection"
+    },
+    {
+      "walk_to": [
+        312,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        312,
+        104
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        264,
+        104
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        264,
+        24
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "walk_to": [
+        264,
+        3
+      ],
+      "tol": 3,
+      "budget": 22,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductRegulator",
+        "flags": {
+          "0xaf2": 1,
+          "0xaf3": 1,
+          "0xaf4": 1,
+          "0xaf5": 1,
+          "0xaf6": 0,
+          "0xaf7": 0,
+          "0xaf8": 0
+        }
+      }
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "regulator-entry"
+    },
+    {
+      "walk_to": [
+        152,
+        232
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        184,
+        232
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        184,
+        200
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf6": 1,
+          "0xaf7": 0
+        }
+      }
+    },
+    {
+      "shot": "gauge"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "gauge-phase2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "gauge-phase3"
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        88,
+        168
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf6": 1,
+          "0xaf7": 1
+        }
+      }
+    },
+    {
+      "shot": "regulator-drain"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "regulator-drain-phase2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "regulator-drain-phase3"
+    },
+    {
+      "walk_to": [
+        88,
+        248
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        312,
+        248
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xaf7": 1,
+          "0xaf8": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf8": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        312,
+        264
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        168,
+        264
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        168,
+        296
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        152,
+        296
+      ],
+      "tol": 4,
+      "budget": 32,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        152,
+        319
+      ],
+      "tol": 3,
+      "budget": 22,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "flags": {
+          "0xaf2": 1,
+          "0xaf3": 1,
+          "0xaf4": 1,
+          "0xaf5": 1,
+          "0xaf6": 1,
+          "0xaf7": 1,
+          "0xaf8": 1
+        },
+        "item_count": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "gallery-return"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/garoh/entry.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x0200807e)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x020080b6)
+        "*/games/tla/src/scene/garoh/s00b8.o"(.text)
+        "*/games/tla/src/scene/garoh/layer.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x020082a4)
+        "*/resource_65f_overlay.o"(.text.x02008390)
+        "*/resource_65f_overlay.o"(.text.x020083d8)
+        "*/games/tla/src/scene/garoh/hide.o"(.text)
+        "*/games/tla/src/scene/garoh/scene_tables.o"(.text)
+        "*/games/tla/src/scene/garoh/s0440.o"(.text)
+        "*/games/tla/src/scene/garoh/talk.o"(.text)
+        "*/games/tla/src/scene/garoh/s06ec.o"(.text)
+        "*/games/tla/src/scene/garoh/s0808.o"(.text)
+        "*/games/tla/src/scene/garoh/gate.o"(.text)
+        "*/games/tla/src/scene/garoh/chime.o"(.text)
+        "*/games/tla/src/scene/garoh/s0aa8.o"(.text)
+        "*/games/tla/src/scene/garoh/prepare.o"(.text)
+        "*/games/tla/src/scene/garoh/s0be4.o"(.text)
+        "*/games/tla/src/scene/garoh/s0d30.o"(.text)
+        "*/games/tla/src/scene/garoh/lift_a.o"(.text)
+        "*/games/tla/src/scene/garoh/lift.o"(.text)
+        "*/games/tla/src/field/common/effect/advance_motion.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x020092a6)
+        "*/resource_65f_overlay.o"(.text.x020092a8)
+        "*/games/tla/src/scene/garoh/spawn.o"(.text)
+        "*/games/tla/src/scene/garoh/push.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x02009490)
+        "*/games/tla/src/scene/garoh/s22f4.o"(.text)
+        "*/games/tla/src/scene/garoh/s2694.o"(.text)
+        "*/resource_65f_overlay.o"(.text.x0200b878)
+        "*/games/tla/src/scene/garoh/import.o"(.text)
+        "*/games/tla/src/scene/garoh/data.o"(.data)
+    }
+    .bss : { "*/resource_65f_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

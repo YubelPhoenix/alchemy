@@ -1,0 +1,109 @@
+{
+  "name": "vale-south-stairs-felix",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        56,
+        792
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        56,
+        840
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 0.8
+    },
+    {
+      "until": {
+        "flags": {
+          "0x87c": 1
+        },
+        "scene": "SceneId_ValeStormyNight"
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 160
+    },
+    {
+      "wait": 6
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "shot": "third-monster-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87c",
+          "0x87d",
+          "0x87e",
+          "0x83a"
+        ]
+      }
+    }
+  ],
+  "note": "From the actual boulder save; follows modeled rock detours with no collision edits; native trial."
+}

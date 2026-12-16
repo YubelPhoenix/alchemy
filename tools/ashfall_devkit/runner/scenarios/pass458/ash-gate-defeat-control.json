@@ -1,0 +1,109 @@
+{
+  "name": "Pass458 Suhalla Ash Jenna ordinary party defeat control",
+  "note": "Diagnostic late scene/flags with original recovered party, normal Attack menu inputs. Defeat only; not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      184,
+      414
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xa56",
+      "0xa46",
+      "0xa57"
+    ],
+    "clear": [
+      "0x8e2",
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "actor_xz": {
+          "12": [
+            184,
+            388
+          ]
+        },
+        "flags": {
+          "0xa57": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "greet"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 387,
+        "flags": {
+          "0x8e4": 1,
+          "0x8e2": 0,
+          "0xa57": 1
+        }
+      }
+    },
+    {
+      "shot": "battle-entry"
+    },
+    {
+      "until": {
+        "sequence_result": -1
+      },
+      "press": "A",
+      "max": 240,
+      "hold": 0.25,
+      "wait": 0.3
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "sequence_result": -1,
+        "flags": {
+          "0x8e2": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-control"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "round60-veilrest-infirmary-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestInfirmary",
+    "entrance": 1,
+    "xz": [
+      184,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "8": true,
+          "9": true,
+          "10": false
+        },
+        "flags": {
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "caregiver-after"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    }
+  ]
+}

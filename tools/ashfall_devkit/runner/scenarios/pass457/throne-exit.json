@@ -1,0 +1,42 @@
+{
+  "name": "throne-exit",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      616
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "return-seal"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.6,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon"
+      }
+    },
+    {
+      "shot": "beacon-return"
+    }
+  ]
+}

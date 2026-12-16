@@ -1,0 +1,1298 @@
+{
+  "source_commit": "22c6abe58345433ec85d14e9d12070aa246a193d",
+  "scope": "all 68 registered added map rows; static source previews only; no natural or author approval inferred",
+  "rows": [
+    {
+      "row": 186,
+      "scenes": [
+        "UmbralThrone"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map180",
+      "size_px": [
+        800,
+        720
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 220,
+      "resource": "games/tbs/src/map/map_180/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Throne: long axial approach and small dais; widen/deepen visual focus while preserving exit and actor placement."
+    },
+    {
+      "row": 187,
+      "scenes": [
+        "UmbralFountain"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map181",
+      "size_px": [
+        272,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_181/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Fountain: preserve central purple reservoir and silhouette set-piece; make route and water purpose clearer."
+    },
+    {
+      "row": 188,
+      "scenes": [
+        "UmbralMaze"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map182",
+      "size_px": [
+        640,
+        560
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 16,
+      "resource": "games/tbs/src/map/map_182/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Maze: lengthy uniform stone corridors; replace repetitive stretches with distinct convergence anchors, preserve Harmel routes."
+    },
+    {
+      "row": 189,
+      "scenes": [
+        "UmbralMemory"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map183",
+      "size_px": [
+        320,
+        304
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 122,
+      "resource": "games/tbs/src/map/map_183/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Memory: recognizable room fragment already distinctive; preserve and resolve actual blend/overlay behavior."
+    },
+    {
+      "row": 190,
+      "scenes": [
+        "UmbralCauseway"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map184",
+      "size_px": [
+        256,
+        288
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_184/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Causeway: isolated purple pools and repeated paving; improve connected bridge/height composition."
+    },
+    {
+      "row": 191,
+      "scenes": [
+        "UmbralBeacon"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map190",
+      "size_px": [
+        272,
+        432
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 168,
+      "resource": "games/tbs/src/map/map_190/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Beacon: clear strong focal object; retain and polish arrival/return cue."
+    },
+    {
+      "row": 192,
+      "scenes": [
+        "UmbralCrossbone"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map191",
+      "size_px": [
+        608,
+        544
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_191/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Crossbone: varied imported fragments but tiled corridors and hard joins need integration."
+    },
+    {
+      "row": 193,
+      "scenes": [
+        "UmbralRitual"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_Map192",
+      "size_px": [
+        256,
+        208
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_192/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Ritual: strong seal, largely empty surrounding floor; preserve Wraith staging and reveal."
+    },
+    {
+      "row": 194,
+      "scenes": [
+        "EditorExportTrial"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_EditorExportTrial",
+      "size_px": [
+        640,
+        336
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_exporttrial/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Harmel exterior: atmospheric bridges and buildings; collision and scenery joins need native review."
+    },
+    {
+      "row": 195,
+      "scenes": [
+        "HarmelChapel"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_HarmelChapel",
+      "size_px": [
+        256,
+        416
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_harmel_chapel/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Harmel chapel: axial altar and pews; preserve Menardi Atropos encounter and expanded vestibule."
+    },
+    {
+      "row": 251,
+      "scenes": [
+        "UmbralNexus"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_FabRiftNexus",
+      "size_px": [
+        640,
+        672
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/fab_rift_nexus/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Nexus: readable cross-shaped convergence circuit but repeated paving; preserve Reveal anchors."
+    },
+    {
+      "row": 252,
+      "scenes": [
+        "UmbralFractured"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_FabRiftFractured",
+      "size_px": [
+        704,
+        672
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 36,
+      "resource": "games/tbs/src/map/fab_rift_fractured/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Fractured Worlds: recognizable room fragments improve theme; unify transitions and visible elevations."
+    },
+    {
+      "row": 253,
+      "scenes": [
+        "UmbralArchive"
+      ],
+      "owner": "rift",
+      "status": "review_required",
+      "label": "Field_FabRiftArchive",
+      "size_px": [
+        608,
+        608
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/fab_rift_archive/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Archive: shelf/record motif with visible repeated props; improve joins and focal records, preserve ambiguous lore."
+    },
+    {
+      "row": 196,
+      "scenes": [
+        "Alderwatch"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_Exterior",
+      "size_px": [
+        576,
+        656
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 8,
+      "resource": "games/tbs/src/map/alderwatch/exterior/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Alderwatch exterior: highest baseline visual density, preserve routes and native checks."
+    },
+    {
+      "row": 197,
+      "scenes": [
+        "AlderwatchInn"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_inn",
+      "size_px": [
+        368,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_inn/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Inn: distinct furniture and room layout; retain services and door routes."
+    },
+    {
+      "row": 198,
+      "scenes": [
+        "AlderwatchItemShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_item_shop",
+      "size_px": [
+        288,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_item_shop/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Item shop: distinct counter/shop arrangement; retain."
+    },
+    {
+      "row": 199,
+      "scenes": [
+        "AlderwatchHall"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_hall",
+      "size_px": [
+        240,
+        240
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_hall/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Hall: curved walls, bookshelves and tables distinguish purpose; retain."
+    },
+    {
+      "row": 200,
+      "scenes": [
+        "AlderwatchWestHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_west_home",
+      "size_px": [
+        240,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_west_home/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "West home: coherent hearth/room layout; retain."
+    },
+    {
+      "row": 201,
+      "scenes": [
+        "AlderwatchWeaponShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_weapon_shop",
+      "size_px": [
+        240,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_weapon_shop/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Weapon shop: distinct two-room stock/service layout; retain."
+    },
+    {
+      "row": 202,
+      "scenes": [
+        "AlderwatchEastHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_east_home",
+      "size_px": [
+        272,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_east_home/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "East home: furnished irregular layout; retain."
+    },
+    {
+      "row": 203,
+      "scenes": [
+        "AlderwatchSouthHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required",
+      "label": "Field_Alderwatch_south_home",
+      "size_px": [
+        256,
+        304
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/alderwatch/village_south_home/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "South home: compact coherent furnishings; retain."
+    },
+    {
+      "row": 204,
+      "scenes": [
+        "KalaySurveyCavern"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyCavern",
+      "size_px": [
+        384,
+        320
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveycavern/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Survey main: rectangular pool in stone room; integrate hydraulic/counterweight purpose and route."
+    },
+    {
+      "row": 205,
+      "scenes": [
+        "SurveyCavernEntrance"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyEntranceStudy",
+      "size_px": [
+        384,
+        352
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 117,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Survey entrance: simple open cave; strengthen teaching mechanic and entrance identity."
+    },
+    {
+      "row": 206,
+      "scenes": [
+        "SurveyCavernFlooded"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyFloodedOriginal",
+      "size_px": [
+        544,
+        512
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 117,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Flooded: natural shoreline is more distinctive; preserve water logic, improve connection to puzzle."
+    },
+    {
+      "row": 207,
+      "scenes": [
+        "SurveyCavernExcavation"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyExcavationOriginal",
+      "size_px": [
+        608,
+        576
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 88,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Excavation: organic room shapes and work-site objects; connect with narrative and progression."
+    },
+    {
+      "row": 208,
+      "scenes": [
+        "SurveyCavernAncient"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyAncientChamber",
+      "size_px": [
+        480,
+        464
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveyancientchamber/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Ancient: temple motif, limited spatial differentiation from Sanctuary."
+    },
+    {
+      "row": 209,
+      "scenes": [
+        "SurveyCavernSanctuary"
+      ],
+      "owner": "survey",
+      "status": "review_required",
+      "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+      "size_px": [
+        480,
+        416
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Sanctuary: central dais and symmetry; distinguish guardian space from Ancient."
+    },
+    {
+      "row": 210,
+      "scenes": [
+        "NorthroadWaystation"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "label": "Field_EditorNorthroadWaystation",
+      "size_px": [
+        480,
+        416
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_northroadwaystation/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Waystation: snow, paths and buildings coherent but broad gaps; refine work/gathering places."
+    },
+    {
+      "row": 211,
+      "scenes": [
+        "NorthroadRefuge"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "label": "Field_EditorNorthroadRefuge",
+      "size_px": [
+        320,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_northroadrefuge/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Refuge: broad rectangle with repeated interior stock; add role-specific arrangement."
+    },
+    {
+      "row": 212,
+      "scenes": [
+        "NorthroadStorehouse"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "label": "Field_EditorNorthroadStorehouse",
+      "size_px": [
+        288,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_northroadstorehouse/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Storehouse: generic open room; arrange supplies around firewood quest."
+    },
+    {
+      "row": 213,
+      "scenes": [
+        "NorthroadHome"
+      ],
+      "owner": "waystation",
+      "status": "review_required",
+      "label": "Field_EditorNorthroadHome",
+      "size_px": [
+        288,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_northroadhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Home: repeated room motif; differentiate family life."
+    },
+    {
+      "row": 214,
+      "scenes": [
+        "GaolIntake"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "label": "Field_EditorGaolIntake",
+      "size_px": [
+        448,
+        368
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_gaolintake/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Gaol Intake: coherent prison stonework; strengthen barred entry and distinct intake identity."
+    },
+    {
+      "row": 215,
+      "scenes": [
+        "GaolWard"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "label": "Field_EditorGaolWard",
+      "size_px": [
+        448,
+        384
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_gaolward/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Gaol Ward: similar floor and wall arrangement; make cell sequence legible."
+    },
+    {
+      "row": 219,
+      "scenes": [
+        "GaolArchive"
+      ],
+      "owner": "gaol",
+      "status": "review_required",
+      "label": "Field_EditorGaolArchive",
+      "size_px": [
+        416,
+        352
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_gaolarchive/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Archive: shelf rows show purpose; differentiate record and reward stations, keep gates."
+    },
+    {
+      "row": 216,
+      "scenes": [
+        "Blackmere"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmere",
+      "size_px": [
+        480,
+        384
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_blackmere/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Blackmere exterior: oppressive palette, grid-like square and repeated houses; improve ration depot focus."
+    },
+    {
+      "row": 217,
+      "scenes": [
+        "BlackmereDepot"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmereDepot",
+      "size_px": [
+        416,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_blackmeredepot/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Depot: repeated crates and large floor; introduce functional stock lanes, preserve ledger."
+    },
+    {
+      "row": 218,
+      "scenes": [
+        "BlackmereHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmereHome",
+      "size_px": [
+        320,
+        240
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_blackmerehome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Home: generic rectangle; distinct household furnishings needed."
+    },
+    {
+      "row": 222,
+      "scenes": [
+        "BlackmereClerkHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmereClerkHome",
+      "size_px": [
+        256,
+        304
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_blackmere_clerkhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Clerk home: native-style compact irregular room; use as local baseline."
+    },
+    {
+      "row": 223,
+      "scenes": [
+        "BlackmereFamilyHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmereFamilyHome",
+      "size_px": [
+        320,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_blackmere_familyhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Family home: broad repeated rectangle; reflect family relief story."
+    },
+    {
+      "row": 224,
+      "scenes": [
+        "BlackmereWorkshop"
+      ],
+      "owner": "blackmere",
+      "status": "review_required",
+      "label": "Field_EditorBlackmereWorkshop",
+      "size_px": [
+        320,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_blackmere_workshop/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Workshop: generic room with props; use work-specific native assets."
+    },
+    {
+      "row": 220,
+      "scenes": [
+        "OssuaryGallery"
+      ],
+      "owner": "ossuary",
+      "status": "review_required",
+      "label": "Field_EditorOssuaryGallery",
+      "size_px": [
+        480,
+        368
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_ossuarygallery/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Ossuary Gallery: sarcophagi motif but evenly repeated architecture; improve progression and door purpose."
+    },
+    {
+      "row": 221,
+      "scenes": [
+        "OssuaryVault"
+      ],
+      "owner": "ossuary",
+      "status": "review_required",
+      "label": "Field_EditorOssuaryVault",
+      "size_px": [
+        384,
+        320
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_ossuaryvault/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Ossuary Vault: similar rectangular chamber; stage guardian and memorial more distinctly."
+    },
+    {
+      "row": 225,
+      "scenes": [
+        "Mournhollow"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollow",
+      "size_px": [
+        608,
+        384
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_mournhollow/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Mournhollow exterior: bleak palette and dead vegetation support tone, routes need purposeful landmarks."
+    },
+    {
+      "row": 226,
+      "scenes": [
+        "MournhollowRecords"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollowRecords",
+      "size_px": [
+        288,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_mournhollowrecords/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Records: open rectangle with stock; differentiate evidence and record storage."
+    },
+    {
+      "row": 227,
+      "scenes": [
+        "MournhollowCottage"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollowCottage",
+      "size_px": [
+        256,
+        304
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_mournhollowcottage/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Cottage: compact furnished native-style room; preserve."
+    },
+    {
+      "row": 228,
+      "scenes": [
+        "MournhollowHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollowHome",
+      "size_px": [
+        320,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_mournhollowhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Home: generic large rectangle; distinguish household."
+    },
+    {
+      "row": 229,
+      "scenes": [
+        "MournhollowProvisioner"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollowProvisioner",
+      "size_px": [
+        320,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_mournhollowprovisioner/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Provisioner: repeated home template; define shop/service arrangement."
+    },
+    {
+      "row": 247,
+      "scenes": [
+        "MournhollowEastHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required",
+      "label": "Field_EditorMournhollowEastHome",
+      "size_px": [
+        320,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 135,
+      "resource": "games/tbs/src/map/map_editor_mournholloweasthome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Mournhollow east home: rectangle and repeated bed/table; preserve actual verified doorway and table."
+    },
+    {
+      "row": 230,
+      "scenes": [
+        "ForsakenParish"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_EditorParishExterior",
+      "size_px": [
+        576,
+        512
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_parishexterior/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Parish exterior: terrace and gardens useful, broad grid and vegetation seams need review."
+    },
+    {
+      "row": 231,
+      "scenes": [
+        "ForsakenParishHall"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_EditorParishHall",
+      "size_px": [
+        352,
+        320
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_parishhall/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Parish hall: chapel motif but broad flat room; improve altar and hearing stage."
+    },
+    {
+      "row": 234,
+      "scenes": [
+        "ParishReaderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_ParishReaderHome",
+      "size_px": [
+        256,
+        304
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_parishreaderhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Reader home: compact room; preserve book/reading identity."
+    },
+    {
+      "row": 235,
+      "scenes": [
+        "ParishShelter"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_ParishShelter",
+      "size_px": [
+        288,
+        224
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_parishshelter/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Shelter: repeated rectangle; create common sleeping and aid area."
+    },
+    {
+      "row": 238,
+      "scenes": [
+        "ParishMenderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_ParishMenderHome",
+      "size_px": [
+        256,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 64,
+      "resource": "games/tbs/src/map/map_editor_parishmenderhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Mender home: distinct native-style geometry; apparent glow artifacts in static source preview, verify native."
+    },
+    {
+      "row": 239,
+      "scenes": [
+        "ParishPantry"
+      ],
+      "owner": "parish",
+      "status": "review_required",
+      "label": "Field_ParishPantry",
+      "size_px": [
+        256,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 64,
+      "resource": "games/tbs/src/map/map_editor_parishpantry/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Pantry: distinct room and stock; native entry capture obtained, full glow review pending."
+    },
+    {
+      "row": 232,
+      "scenes": [
+        "Veilrest"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_EditorVeilrestExterior",
+      "size_px": [
+        544,
+        480
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_veilrestexterior/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Veilrest exterior: green clearing, regular paths; strengthen hidden approaches and canopy shelter."
+    },
+    {
+      "row": 233,
+      "scenes": [
+        "VeilrestInfirmary"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_EditorVeilrestInfirmary",
+      "size_px": [
+        352,
+        288
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 0,
+      "resource": "games/tbs/src/map/map_editor_veilrestinfirmary/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Infirmary: broad rectangular beds; improve care layout and aisle."
+    },
+    {
+      "row": 240,
+      "scenes": [
+        "VeilrestFamilyHome"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_VeilrestFamilyHome",
+      "size_px": [
+        320,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/map_editor_veilrestfamilyhome/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Family home: native-shaped hearth room; static glow/overlay needs native full-room sweep, entry captured."
+    },
+    {
+      "row": 241,
+      "scenes": [
+        "VeilrestProvisioner"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_VeilrestProvisioner",
+      "size_px": [
+        320,
+        272
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/map_editor_veilrestprovisioner/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Provisioner: distinct counter/stock but static glow/overlay needs native check."
+    },
+    {
+      "row": 242,
+      "scenes": [
+        "VeilrestKitchen"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_VeilrestKitchen",
+      "size_px": [
+        320,
+        288
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/map_editor_veilrestkitchen/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Kitchen: role-specific furniture, native entry capture normal, inspect upper hearth/lighting separately."
+    },
+    {
+      "row": 243,
+      "scenes": [
+        "VeilrestLodging"
+      ],
+      "owner": "veilrest",
+      "status": "review_required",
+      "label": "Field_VeilrestLodging",
+      "size_px": [
+        240,
+        288
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/map_editor_veilrestlodging/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Lodging: distinctive narrow room; static lighting needs native sweep."
+    },
+    {
+      "row": 236,
+      "scenes": [
+        "AqueductGallery"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required",
+      "label": "Field_AqueductGallery",
+      "size_px": [
+        512,
+        448
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_aqueductgallery/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Aqueduct Gallery: strong intake/water symmetry, four diagnostic states loaded; inspect saturated waterfall/stone joins, full puzzle pending."
+    },
+    {
+      "row": 237,
+      "scenes": [
+        "AqueductRegulator"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required",
+      "label": "Field_AqueductRegulator",
+      "size_px": [
+        384,
+        320
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 160,
+      "resource": "games/tbs/src/map/map_editor_aqueductregulator/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Regulator: old layout, Claude owns approved balcony/reservoir redesign."
+    },
+    {
+      "row": 244,
+      "scenes": [
+        "NorthroadPortVeylan"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabPortVeylan",
+      "size_px": [
+        576,
+        480
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 144,
+      "resource": "games/tbs/src/map/fab_port_veylan/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Port exterior: visible dock and stepped coast, repeated block structures; improve berth legibility and harbor paths."
+    },
+    {
+      "row": 245,
+      "scenes": [
+        "NorthroadVeylanStorehouse"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabVeylanStorehouse",
+      "size_px": [
+        288,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/fab_veylan_storehouse/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Storehouse: duplicates lodging footprint/furniture; specialize storage and freight, native lighting review."
+    },
+    {
+      "row": 246,
+      "scenes": [
+        "NorthroadVeylanLodging"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabVeylanLodging",
+      "size_px": [
+        288,
+        256
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 68,
+      "resource": "games/tbs/src/map/fab_veylan_lodging/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Lodging: same footprint as storehouse; differentiate rest/service purpose."
+    },
+    {
+      "row": 248,
+      "scenes": [
+        "NorthroadVeylanNetmaker"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabVeylanNetmaker",
+      "size_px": [
+        224,
+        208
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 109,
+      "resource": "games/tbs/src/map/fab_veylan_netmaker/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Netmaker: native-looking harbor room but static overlay and identical furnishing to quay home; native review."
+    },
+    {
+      "row": 249,
+      "scenes": [
+        "NorthroadVeylanQuayHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabVeylanQuayHome",
+      "size_px": [
+        240,
+        208
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 109,
+      "resource": "games/tbs/src/map/fab_veylan_quay_home/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Quay home: differentiate from netmaker; native overlay review."
+    },
+    {
+      "row": 250,
+      "scenes": [
+        "NorthroadVeylanPilotHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required",
+      "label": "Field_FabVeylanPilotHome",
+      "size_px": [
+        208,
+        192
+      ],
+      "issues": [],
+      "missing_tiles": {},
+      "animation_commands": 109,
+      "resource": "games/tbs/src/map/fab_veylan_pilot_home/map.s",
+      "review": "source-rendered; native and acceptance pending",
+      "thumbnail_observation": "Pilot home: distinct rug/bed arrangement; native overlay review and chart/berth purpose."
+    }
+  ]
+}

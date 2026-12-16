@@ -1,0 +1,736 @@
+{
+  "full-night": {
+    "total": 54,
+    "changed": 1,
+    "maximum": 133,
+    "samples": [
+      {
+        "file": "before.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-24.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-008.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-016.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-024.png",
+        "pixels": 133,
+        "bbox": [
+          113,
+          69,
+          127,
+          97
+        ]
+      },
+      {
+        "file": "hold-032.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-040.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-048.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-056.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-064.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-072.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-080.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-088.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-096.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-104.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-112.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-120.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-128.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-136.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-144.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-152.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-160.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-168.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-176.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-184.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-192.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "menu.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-24.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-28.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-32.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-24.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-28.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-32.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-24.png",
+        "pixels": 0,
+        "bbox": null
+      }
+    ]
+  },
+  "full-candidate": {
+    "total": 54,
+    "changed": 35,
+    "maximum": 3388,
+    "samples": [
+      {
+        "file": "before.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "east-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "east-08.png",
+        "pixels": 3207,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "east-12.png",
+        "pixels": 3217,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "east-16.png",
+        "pixels": 3218,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "east-20.png",
+        "pixels": 3217,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "east-24.png",
+        "pixels": 3388,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-008.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-016.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-024.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-032.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-040.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-048.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-056.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-064.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-072.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-080.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-088.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-096.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-104.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-112.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-120.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-128.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-136.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-144.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-152.png",
+        "pixels": 3383,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "hold-160.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-168.png",
+        "pixels": 2866,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "hold-176.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-184.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "hold-192.png",
+        "pixels": 3200,
+        "bbox": [
+          0,
+          21,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "menu.png",
+        "pixels": 2333,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "north-04.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "north-24.png",
+        "pixels": 2024,
+        "bbox": [
+          0,
+          6,
+          240,
+          26
+        ]
+      },
+      {
+        "file": "north-28.png",
+        "pixels": 2988,
+        "bbox": [
+          0,
+          0,
+          240,
+          25
+        ]
+      },
+      {
+        "file": "north-32.png",
+        "pixels": 3095,
+        "bbox": [
+          0,
+          0,
+          240,
+          26
+        ]
+      },
+      {
+        "file": "south-04.png",
+        "pixels": 2870,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "south-08.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-12.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-16.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-20.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-24.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-28.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "south-32.png",
+        "pixels": 0,
+        "bbox": null
+      },
+      {
+        "file": "west-04.png",
+        "pixels": 3376,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "west-08.png",
+        "pixels": 3380,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "west-12.png",
+        "pixels": 3388,
+        "bbox": [
+          0,
+          20,
+          240,
+          48
+        ]
+      },
+      {
+        "file": "west-16.png",
+        "pixels": 2859,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "west-20.png",
+        "pixels": 2867,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      },
+      {
+        "file": "west-24.png",
+        "pixels": 2873,
+        "bbox": [
+          0,
+          23,
+          240,
+          45
+        ]
+      }
+    ]
+  }
+}

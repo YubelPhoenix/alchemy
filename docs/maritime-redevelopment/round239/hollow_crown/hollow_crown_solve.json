@@ -1,0 +1,119 @@
+{
+  "floors": {
+    "f1": "hollow_crown_f1.json",
+    "f2": "hollow_crown_f2.json"
+  },
+  "start": [
+    "f1",
+    37,
+    37
+  ],
+  "goal": [
+    "f2",
+    34,
+    11
+  ],
+  "links": [
+    [
+      "f1",
+      7,
+      2,
+      "f2",
+      18,
+      37
+    ]
+  ],
+  "blocked": {
+    "f1": [
+      [
+        7,
+        5,
+        2,
+        2
+      ]
+    ],
+    "f2": [
+      [
+        20,
+        12,
+        1,
+        1
+      ]
+    ]
+  },
+  "puzzles": [
+    {
+      "key": "learned",
+      "floor": "f1",
+      "at": [
+        39,
+        27
+      ],
+      "opens": {}
+    },
+    {
+      "key": "inscription",
+      "floor": "f1",
+      "at": [
+        16,
+        22
+      ],
+      "requires": [
+        "learned"
+      ],
+      "opens": {}
+    },
+    {
+      "key": "seal_open",
+      "floor": "f1",
+      "at": [
+        7,
+        7
+      ],
+      "requires": [
+        "inscription"
+      ],
+      "opens": {
+        "f1": [
+          [
+            7,
+            5,
+            2,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "key": "procession_move",
+      "floor": "f2",
+      "at": [
+        20,
+        12
+      ],
+      "opens": {
+        "f2": [
+          [
+            20,
+            12,
+            1,
+            1
+          ]
+        ]
+      },
+      "closes": {
+        "f2": [
+          [
+            20,
+            11,
+            1,
+            1
+          ]
+        ]
+      },
+      "requires": [
+        "seal_open"
+      ]
+    }
+  ]
+}

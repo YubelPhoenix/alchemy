@@ -1,0 +1,130 @@
+{
+  "name": "ossuary-east-impression",
+  "note": "Diagnostic approach with native Reveal shortcut, all impression flags initially clear. Cast and examine via ordinary controller inputs. No mid-run writes.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryGallery",
+    "entrance": 1,
+    "xz": [
+      344,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3"
+    ],
+    "clear": [
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb07",
+      "0xb08",
+      "0xb09"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryGallery",
+        "facing": 49152,
+        "flags": {
+          "0xb05": 0,
+          "0xb04": 0,
+          "0xb09": 0,
+          "0xb08": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb05": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "shot": "hint"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 6
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb05": 1,
+          "0xb04": 0,
+          "0xb09": 0,
+          "0xb08": 0
+        }
+      }
+    },
+    {
+      "shot": "revealed"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "impression"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb09": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "wait": 0.8,
+      "max": 6
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb05": 1,
+          "0xb04": 0,
+          "0xb09": 1,
+          "0xb08": 0,
+          "0xb06": 0,
+          "0xb07": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "copied"
+    }
+  ]
+}

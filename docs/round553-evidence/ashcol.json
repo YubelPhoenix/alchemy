@@ -1,0 +1,6 @@
+{
+ "map": "Field_FabHollowCrownF2",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [],
+ "missed_known": []
+}

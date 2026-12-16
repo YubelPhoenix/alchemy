@@ -1,0 +1,9 @@
+base 14
+reject map_031 [2, 0, 6, 12]
+reject map_031 4 24 assetforge: ambiguous large connected artwork; curate manually
+reject map_106 [0, 19, 10, 7]
+reject map_106 2 17 assetforge: ambiguous large connected artwork; curate manually
+map_093_8_17 [8, 17, 3, 3] False
+map_119_12_7 [12, 7, 3, 4] True
+map_119_32_20 [32, 20, 5, 4] True
+reject map_002 [24, 48, 6, 12]

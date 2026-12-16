@@ -1,0 +1,82 @@
+{
+  "name": "GaolService_InfirmaryDeparture",
+  "doc": "After the ram opens the gate, the survivor walks to the workroom. Waypoints on open shortcut are verified separately against the open-state collision. Round215: bottom-band dialogue keeps both characters above the box; renderer flag applied after generation.",
+  "actors": [
+    "GAOL_SURVIVOR_ACTOR",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        104,
+        112
+      ]
+    },
+    {
+      "face": "GAOL_SURVIVOR_ACTOR",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "GAOL_SURVIVOR_ACTOR",
+      "msg": "MsgGaolInfirmaryFree"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        104,
+        104
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        104,
+        152
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        104,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        104,
+        216
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        104,
+        248
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "GAOL_SURVIVOR_ACTOR",
+      "to": [
+        72,
+        248
+      ],
+      "speed": 1
+    },
+    {
+      "face": "GAOL_SURVIVOR_ACTOR",
+      "dir": "SOUTH"
+    }
+  ]
+}

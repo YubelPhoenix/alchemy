@@ -1,0 +1,96 @@
+{
+  "status": "detached-static-pass",
+  "row": 297,
+  "map": "FabEditorBridgeReview",
+  "private_resources": [
+    "palette.png",
+    "tiles_a.png",
+    "tiles_b.png",
+    "tiles_c.png",
+    "tiles_d.png"
+  ],
+  "encoded": {
+    "metatiles.delta1.lz": {
+      "source_sha256": "56b2c711af30d37f19c51b5480d29e84aa2999032057dd274a0bfc3a4fb8899f",
+      "encoded_sha256": "441e346c251b3b16eca2f1e143c7268b10575e0acc659e33795f6ba6362b6830",
+      "bytes": 15
+    },
+    "shapes.table.lz": {
+      "source_sha256": "5fb3bcb52a028143fbbad466061905236849297a8c7d8ab8b7b7b5e8f4090c39",
+      "encoded_sha256": "d48ebae5f6e43212cb9c6f70a48c3bac2a140d56d56c160bba68cee94b5a57dd",
+      "bytes": 6
+    },
+    "map.grid.lz": {
+      "source_sha256": "4046165b4f72ce7dcc8c4d89a41b1ddd855dbfb2822acc16a183ed144b767e66",
+      "encoded_sha256": "e25dfdf6789402a24e99991681d9540bb546cf7492a0ade465ed467ee30bb694",
+      "bytes": 775
+    },
+    "palette.gbapal.lz": {
+      "source_sha256": "f1e61524497a7ae3ff415c50f5ae56c34a0c046b5690c2306e65e46dc948a2b4",
+      "encoded_sha256": "bbc32dde03056307ce85fa865364afa29519ff49783a93dc449403dfdd0e03a8",
+      "bytes": 24
+    },
+    "tiles_a.4bpp.mtf": {
+      "source_sha256": "f975f59b07504183eeaef93810c95493703c306c2d8fa2c713991d4dfaf76c0d",
+      "encoded_sha256": "9862869f3c65efd386bd0fa911a9102a22b5d0aa7eb4c646efa41aaf3f598932",
+      "bytes": 398
+    },
+    "tiles_b.4bpp.mtf": {
+      "source_sha256": "2fd6f29b624f5e1dfa9b962bbabef2c6ee2ef09027a38c151fa89721ada33a48",
+      "encoded_sha256": "ad48a454ddb576d1ca3ade60fae1ce40e8bc4fc3898e90341156d82ee7e77519",
+      "bytes": 319
+    },
+    "tiles_c.4bpp.mtf": {
+      "source_sha256": "2fd6f29b624f5e1dfa9b962bbabef2c6ee2ef09027a38c151fa89721ada33a48",
+      "encoded_sha256": "ad48a454ddb576d1ca3ade60fae1ce40e8bc4fc3898e90341156d82ee7e77519",
+      "bytes": 319
+    },
+    "tiles_d.4bpp.mtf": {
+      "source_sha256": "2fd6f29b624f5e1dfa9b962bbabef2c6ee2ef09027a38c151fa89721ada33a48",
+      "encoded_sha256": "ad48a454ddb576d1ca3ade60fae1ce40e8bc4fc3898e90341156d82ee7e77519",
+      "bytes": 319
+    }
+  },
+  "grid_records": 16384,
+  "raw_grid_equal": true,
+  "editor_pixels_equal": true,
+  "exact_noop_source_restored": true,
+  "nested_alderwatch": [
+    "Alderwatch_Exterior",
+    "Alderwatch_east_home",
+    "Alderwatch_hall",
+    "Alderwatch_inn",
+    "Alderwatch_item_shop",
+    "Alderwatch_south_home",
+    "Alderwatch_weapon_shop",
+    "Alderwatch_west_home"
+  ],
+  "registered_changes": [
+    "games/tbs/objects.tsv",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/src/map/fab_editor_bridge_review/map.s",
+    "games/tbs/src/map/fab_editor_bridge_review/map.txt",
+    "games/tbs/src/map/fab_editor_bridge_review/metatiles.tsv",
+    "games/tbs/src/map/fab_editor_bridge_review/palette.png",
+    "games/tbs/src/map/fab_editor_bridge_review/shapes.tsv",
+    "games/tbs/src/map/fab_editor_bridge_review/tiles_a.png",
+    "games/tbs/src/map/fab_editor_bridge_review/tiles_b.png",
+    "games/tbs/src/map/fab_editor_bridge_review/tiles_c.png",
+    "games/tbs/src/map/fab_editor_bridge_review/tiles_d.png",
+    "games/tbs/src/system/resource/directory.s"
+  ],
+  "diagnostic_block_edit": {
+    "at": [
+      0,
+      0
+    ],
+    "old": 32770,
+    "new": 32768,
+    "changed_records": 1
+  },
+  "animation": null,
+  "independent_registry_verified": true,
+  "independent_render_missing": 0,
+  "native_verified": false,
+  "gameplay_installed": false
+}

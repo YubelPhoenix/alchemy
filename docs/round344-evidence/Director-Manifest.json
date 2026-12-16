@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "R344 Dunrath combat supply",
+  "stages": [
+    {
+      "id": "progression",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "/mnt/data/r344-progression/Progression-Plan.json"
+      }
+    },
+    {
+      "id": "save",
+      "depends_on": [],
+      "check": {
+        "kind": "save",
+        "plan": "/mnt/data/r344-progression/Save-Plan.json"
+      }
+    },
+    {
+      "id": "battle",
+      "depends_on": [],
+      "check": {
+        "kind": "battle"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "progression",
+        "save",
+        "battle"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "author"
+    }
+  ]
+}

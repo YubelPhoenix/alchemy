@@ -1,0 +1,38 @@
+{
+  "status": "static_pass",
+  "native_status": "unverified",
+  "balance_acceptance": "not_evaluated",
+  "budgets": [
+    {
+      "name": "single campaign Heart victory",
+      "ledger": [
+        {
+          "step": 0,
+          "coins_before": 0,
+          "coins_after": 1800,
+          "levels": {
+            "Isaac": 18,
+            "Garet": 18,
+            "Ivan": 18,
+            "Mia": 18
+          },
+          "enemy": 169,
+          "defeats": 1,
+          "xp_each": 3000,
+          "nominal_coin_gain": 1800,
+          "coin_gain": 1800
+        }
+      ],
+      "coins": 1800,
+      "party_xp": {
+        "Isaac": 23000,
+        "Garet": 23000,
+        "Ivan": 23000,
+        "Mia": 23000
+      },
+      "problems": []
+    }
+  ],
+  "errors": [],
+  "limitations": "Explicit defeated enemies, surviving party and ordinary purchases only. Named scene references are not acquisition proof. Reward inventory includes bounded Djinn bonus and single-roll drop probability; budgets count only explicit ordinary rewards or declared Sarah stages. No encounter reachability, actual drops, Djinn acquisition, artifacts, discounts, inventory capacity, or natural-route claims."
+}

@@ -1,0 +1,2 @@
+landscape static_pass [{'seed': 305, 'status': 'static_pass'}]
+QA unverified {'status': 'review-required', 'flags': [{'metric': 'min_interior_occupied_share', 'observed': 0.145, 'threshold': 0.2}], 'occupied_share': 0.326, 'interior_occupied_share': 0.145, 'largest_open_square': 8, 'aligned_fronts': 1, 'front_rows': {12: 1, 14: 1, 15: 1, 17: 1, 25: 1, 27: 1, 31: 1}, 'note': 'Thresholds are review aids; visual approval and native movement remain independent.'} 13

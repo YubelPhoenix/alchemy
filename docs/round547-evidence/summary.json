@@ -1,0 +1,99 @@
+{
+  "round": 547,
+  "base": "5c353c85e0aecbd6fc70c9a105cc1d5636a61f5d",
+  "category": "principal character combat",
+  "scope": "Existing Suhalla Ash Jenna row 0 / formation 387 only: Meltdown prioritizes highest current defense among reachable, living, unguarded targets with intact defense stage; normal stock fallback if none. No new allocations or changes to stats, attack cycle, art, dialogue, rewards or other encounter definitions.",
+  "rom_sha256": "8c53ab9eded37b860718de6eb790d5800758ab37274c912abeeee44b4ff9729c",
+  "elf_sha256": "f239a28bd15797adbc399d690ea1d860865bd928c87a7a6b744e9c9606211679",
+  "baseline_rom_sha256": "6313161c7a95c3d28a94b5d831b404c5f305afa710067eecb931f3ccae05a2bd",
+  "fixture_sha256": "db2e376d4a4a89cc92d3f8d78d5d5e8b19db7bc1ecbc5842289394f8b857623e",
+  "host_tests": 26,
+  "story_contracts": 8531,
+  "allocation_errors": 0,
+  "native": {
+    "cases": {
+      "baseline": {
+        "rounds": 5,
+        "sampled_actions": 10,
+        "meltdown_targets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "baseline-guard": {
+        "rounds": 5,
+        "sampled_actions": 10,
+        "meltdown_targets": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "rounds": 5,
+        "sampled_actions": 10,
+        "meltdown_targets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "candidate-guard": {
+        "rounds": 5,
+        "sampled_actions": 10,
+        "meltdown_targets": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "first_matched_guarded_cast_frame": 2481,
+    "baseline_target": "Ivan (defending), defense 124 -> 93",
+    "candidate_target": "Mia (not defending), defense 183 -> 137",
+    "candidate_guarded_ivan_defense": 124,
+    "candidate_unbroken_mia_hp_after": 273,
+    "matched_unguarded_rgb_samples": 114,
+    "common_unguarded_rgb_samples": 190,
+    "native_gif_samples": 171
+  },
+  "artifacts": {
+    "Ashfall-R547-native-comparison.png": {
+      "sha256": "3b382e0c8b8d4e1ef040e2e58212587ee1e54afa6de53e18d8395ab06fe10c72",
+      "bytes": 130248
+    },
+    "Ashfall-R547-native-battle.gif": {
+      "sha256": "dfd707e5490014a64d4e953d6f75f0f89ade1dc0bc0b5379cce85a7509f3c056",
+      "bytes": 9292260
+    }
+  },
+  "limitations": [
+    "Synthetic level-30 four-Djinn party, actual controller Attack/Defend inputs; no full victory/defeat, naturally earned progression or final balance claim.",
+    "Five sampled rounds per case, not every RNG branch. Fallback can still select guarded or already broken members; observed after both exposed defenses were reduced.",
+    "Unguarded control action sequence and first two Meltdown target/defense readbacks match, but 114/190 common frame captures are RGB-identical; no pixel equivalence, deterministic replay, or ordinary battle native regression claim.",
+    "GIF samples every ~24 native frames outside controller menu gaps and plays faster than real time; no uninterrupted full-frame capture.",
+    "No main merge, new shared allocation, reserved content edit, forge acceptance change or remote CI."
+  ]
+}

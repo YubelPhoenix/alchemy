@@ -1,0 +1,101 @@
+{
+  "name": "xian-late",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 0,
+    "xz": [
+      328,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb28",
+      "0x895"
+    ],
+    "clear": [
+      "0xb2a"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "greeting"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb2a": 1
+        }
+      },
+      "max": 12,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "dialogue": "closed",
+        "flags": {
+          "0xb2a": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb2a": 1
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "scenario": "R348 continuous native dusk",
+  "rom_sha256": "07753eb28333b42e23ae650f68b0f365d3f590778dc1a1916140107c3d00e32c",
+  "elf_sha256": "7598b10878d19cca84983b31d7cb552370925b38c7e2531b7010940c560a138a",
+  "scenario_sha256": "664c8ca26f5a25ae463ed897b5e42a14ef1c561f74997f9a1b21c57d114047f3",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      280,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "captures": [
+    {
+      "label": "dusk-00",
+      "phase": 64726,
+      "frame": 692,
+      "emulated_frames": 802,
+      "slot": "0x1cca",
+      "menu_open": false,
+      "file": "dusk-00.png"
+    },
+    {
+      "label": "dusk-01",
+      "phase": 65361,
+      "frame": 1327,
+      "emulated_frames": 1462,
+      "slot": "0x1cca",
+      "menu_open": false,
+      "file": "dusk-01.png"
+    },
+    {
+      "label": "dusk-02",
+      "phase": 65991,
+      "frame": 1957,
+      "emulated_frames": 2122,
+      "slot": "0x1d0c",
+      "menu_open": false,
+      "file": "dusk-02.png"
+    },
+    {
+      "label": "dusk-03",
+      "phase": 66621,
+      "frame": 2587,
+      "emulated_frames": 2782,
+      "slot": "0x214f",
+      "menu_open": false,
+      "file": "dusk-03.png"
+    },
+    {
+      "label": "dusk-04",
+      "phase": 67251,
+      "frame": 3217,
+      "emulated_frames": 3442,
+      "slot": "0x2192",
+      "menu_open": false,
+      "file": "dusk-04.png"
+    },
+    {
+      "label": "dusk-05",
+      "phase": 67881,
+      "frame": 3847,
+      "emulated_frames": 4102,
+      "slot": "0x21f6",
+      "menu_open": false,
+      "file": "dusk-05.png"
+    },
+    {
+      "label": "dusk-06",
+      "phase": 68513,
+      "frame": 4479,
+      "emulated_frames": 4762,
+      "slot": "0x2639",
+      "menu_open": false,
+      "file": "dusk-06.png"
+    },
+    {
+      "label": "dusk-07",
+      "phase": 69143,
+      "frame": 5109,
+      "emulated_frames": 5422,
+      "slot": "0x267c",
+      "menu_open": false,
+      "file": "dusk-07.png"
+    },
+    {
+      "label": "dusk-08",
+      "phase": 69773,
+      "frame": 5739,
+      "emulated_frames": 6082,
+      "slot": "0x26be",
+      "menu_open": false,
+      "file": "dusk-08.png"
+    },
+    {
+      "label": "dusk-09",
+      "phase": 70400,
+      "frame": 6366,
+      "emulated_frames": 6742,
+      "slot": "0x26be",
+      "menu_open": false,
+      "file": "dusk-09.png"
+    },
+    {
+      "label": "dusk-10",
+      "phase": 71015,
+      "frame": 6981,
+      "emulated_frames": 7402,
+      "slot": "0x26be",
+      "menu_open": false,
+      "file": "dusk-10.png"
+    },
+    {
+      "label": "dusk-11",
+      "phase": 71633,
+      "frame": 7599,
+      "emulated_frames": 8062,
+      "slot": "0x26de",
+      "menu_open": false,
+      "file": "dusk-11.png"
+    },
+    {
+      "label": "dusk-12",
+      "phase": 72248,
+      "frame": 8214,
+      "emulated_frames": 8722,
+      "slot": "0x2ade",
+      "menu_open": false,
+      "file": "dusk-12.png"
+    },
+    {
+      "label": "dusk-13",
+      "phase": 72863,
+      "frame": 8829,
+      "emulated_frames": 9382,
+      "slot": "0x2afe",
+      "menu_open": false,
+      "file": "dusk-13.png"
+    },
+    {
+      "label": "dusk-14",
+      "phase": 73481,
+      "frame": 9447,
+      "emulated_frames": 10042,
+      "slot": "0x2b1f",
+      "menu_open": false,
+      "file": "dusk-14.png"
+    },
+    {
+      "label": "dusk-15",
+      "phase": 74096,
+      "frame": 10062,
+      "emulated_frames": 10702,
+      "slot": "0x2f1f",
+      "menu_open": false,
+      "file": "dusk-15.png"
+    },
+    {
+      "label": "dusk-16",
+      "phase": 74714,
+      "frame": 10680,
+      "emulated_frames": 11362,
+      "slot": "0x2f3f",
+      "menu_open": false,
+      "file": "dusk-16.png"
+    },
+    {
+      "label": "dusk-17",
+      "phase": 75329,
+      "frame": 11295,
+      "emulated_frames": 12022,
+      "slot": "0x2f3f",
+      "menu_open": false,
+      "file": "dusk-17.png"
+    },
+    {
+      "label": "dusk-18",
+      "phase": 75968,
+      "frame": 11934,
+      "emulated_frames": 12682,
+      "slot": "0x2f3f",
+      "menu_open": false,
+      "file": "dusk-18.png"
+    },
+    {
+      "label": "dusk-19",
+      "phase": 76628,
+      "frame": 12594,
+      "emulated_frames": 13342,
+      "slot": "0x2f3f",
+      "menu_open": false,
+      "file": "dusk-19.png"
+    },
+    {
+      "label": "night-menu",
+      "phase": 76629,
+      "frame": 12698,
+      "emulated_frames": 13447,
+      "slot": "0x2f3f",
+      "menu_open": true,
+      "file": "night-menu.png"
+    },
+    {
+      "label": "night-menu-after-600",
+      "phase": 76629,
+      "frame": 13298,
+      "emulated_frames": 14047,
+      "slot": "0x2f3f",
+      "menu_open": true,
+      "file": "night-menu-after-600.png"
+    },
+    {
+      "label": "night-resumed",
+      "phase": 76724,
+      "frame": 13395,
+      "emulated_frames": 14144,
+      "slot": "0x2f3f",
+      "menu_open": false,
+      "file": "night-resumed.png"
+    }
+  ],
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 280.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "status": "passed"
+}

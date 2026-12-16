@@ -1,0 +1,17 @@
+diff --git a/games/tbs/src/scene/xian.c b/games/tbs/src/scene/xian.c
+index b916535d12..9d74f6e89c 100644
+--- a/games/tbs/src/scene/xian.c
++++ b/games/tbs/src/scene/xian.c
+@@ -1421,6 +1421,12 @@ s32 Xian_Initialize(void) {
+     Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_XIAN, SPRITE_COLOR_BLACK);
+   if (Actor_GetById(ACTOR_WEYARD_KEGARE_XIAN))
+     Actor_GetById(ACTOR_WEYARD_KEGARE_XIAN)->collisionFlags |= ACTOR_NOT_TARGETED;
++  // Keep the taller forecast silhouette clear of the leader before dialogue.
++  actor = Actor_GetById(ACTOR_WEYARD_EMPYROR_FORECAST);
++  if (actor) actor->radius = 14;
++  // Only the Empyror has a talk trigger in this two-actor encounter.
++  actor = Actor_GetById(ACTOR_WEYARD_KEGARE_FORECAST);
++  if (actor) actor->collisionFlags |= ACTOR_NOT_TARGETED;
+   actor = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
+   if (actor) {
+     actor->collisionFlags = ACTOR_SOLID | ACTOR_PUSHABLE | ACTOR_BLOCKED_BY_SOLID;

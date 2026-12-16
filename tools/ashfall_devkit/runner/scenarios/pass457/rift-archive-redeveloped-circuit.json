@@ -1,0 +1,340 @@
+{
+  "name": "Pass457 Forsaken Archive redeveloped shelves discovery reward persistence and Memory return",
+  "note": "Diagnostic entry inside archive, no seeded discovery or reward flags; native controller route, not natural arrival.",
+  "requires_symbols": [
+    "SceneId_UmbralArchive",
+    "MsgRiftArchiveOffer"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralArchive",
+    "entrance": 0,
+    "xz": [
+      136,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8dd"
+    ],
+    "clear": [
+      "0xb72",
+      "0xb73",
+      "0xb74"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        296
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "west-record"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        440,
+        232
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "east-record"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        312,
+        136
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "item-award"
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "repeat-reward"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        },
+        "flags": {
+          "0xb74": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb72",
+          "0xb73",
+          "0xb74"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "archive-reward-after-continue"
+    },
+    {
+      "walk_to": [
+        312,
+        568
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 80,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMemory",
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 1
+        },
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "returned-to-memory"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Round101 Lunpa full-bag key declined",
+  "note": "Diagnostic upper-floor entrance; no natural rescue or guard victory claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressUpperFloor",
+    "entrance": 14,
+    "xz": [
+      264,
+      872
+    ],
+    "flags": [],
+    "clear": [
+      "0x941",
+      "0xf2e"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressUpperFloor",
+        "flags": {
+          "0xf2e": 0
+        },
+        "item_count": {
+          "0xea": 0
+        }
+      }
+    },
+    {
+      "shot": "key-available"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "interaction"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-0"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-1"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "left-key-behind"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xf2e": 0
+        },
+        "item_count": {
+          "0xea": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "key-still-available"
+    }
+  ]
+}

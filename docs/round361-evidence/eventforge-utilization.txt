@@ -1,0 +1,3 @@
+Eventforge check and c executed on the installed scene plan; regenerated C byte-identical to original generated C. Production integration adds stricter availability/actor guards, portrait cleanup and completion/actor-release handling. shots invocation returned exit 1: no shot contract. Native tree occlusion remains open; no visual acceptance.
+
+Superseding staging pass: four approach plans with collision and swept shot contracts; actual check/shots/c all passed. See staging/ and report. Original missing-contract receipt retained as historical failure; final source has two approach-specific generated routes, with explicit branch/portrait integration, unchanged witness handling. No full native art acceptance or arbitrary route proof.

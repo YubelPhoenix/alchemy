@@ -1,0 +1,73 @@
+{
+  "name": "xian-harvest",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 1,
+    "xz": [
+      144,
+      122
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa3f",
+      "0x895"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_LacquerRoomsB"
+  ],
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.22,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "revised-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 3
+    },
+    {
+      "shot": "revised-page-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 3
+    },
+    {
+      "shot": "revised-page-3"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

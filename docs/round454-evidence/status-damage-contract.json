@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "mode": "post_action_status_damage",
+  "battle_continues": true,
+  "hp": 54,
+  "hp_max": 96,
+  "haunt_damage": 0,
+  "poison": 2,
+  "grim_reaper": 0
+}

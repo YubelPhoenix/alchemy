@@ -1,0 +1,55 @@
+{
+  "name": "Pass373 Gaol cartridge save reload on Pass374 candidate",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GaolArchive",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "base": "00cf098d1900266608f8c89c6c7403e86ed32418",
+  "new_ids": 0,
+  "vanilla_replacements": 0,
+  "revisions": [
+    {
+      "id": "12149",
+      "context": "MsgWeyardGaolIntakeWitness",
+      "original": "They called me a debtor.\\nI never owed them a coin.\\nRead the transfer list.{end_wait}",
+      "revised": "They say I owe them money.\\nAsk to see the debt.\\nThere isn't one.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12151",
+      "context": "MsgWeyardGaolWardWitness",
+      "original": "They took the others.\\nI heard the gate close.\\nNo one came back.{end_wait}",
+      "revised": "I knew the other voices.\\nNow I hear only the gate.\\nPlease, don't go yet.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12174",
+      "context": "MsgWeyardGaolScraps",
+      "original": "The scraps list names\\nand a locker number.\\nSomeone kept a record.{end_wait}",
+      "revised": "Names were saved on scraps\\nof paper. One bears\\na locker number.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12175",
+      "context": "MsgWeyardGaolWardMarks",
+      "original": "The marks list cells\\nand dates of transfer.\\nA locker code is below.{page_break}Someone counted the days\\nuntil they were taken.{end_wait}",
+      "revised": "Each mark gives a cell\\nand a date of transfer.\\nA locker code is below.{page_break}Someone kept count here\\nwhen no one else would.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12176",
+      "context": "MsgWeyardGaolIntakeThought",
+      "original": "They listed us as cargo.\\nI never owed them money.\\nWhere are our names?{end_wait}",
+      "revised": "I used to have a name.\\nNow they call for me\\nby a number.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12177",
+      "context": "MsgWeyardGaolWardThought",
+      "original": "The marks on the wall...\\nEach time they took one\\nof us, I made another.{end_wait}",
+      "revised": "If they come for me next,\\nwho will make a mark\\non the wall for me?{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12244",
+      "context": "MsgWeyardGaolArchiveRegister",
+      "original": "The names match, but no\\nrelease was recorded.{page_break}A burial site is marked\\nsoutheast of Blackmere.\\nWe should look there.{end_wait}",
+      "revised": "The names match. None\\nwere recorded as freed.{page_break}A burial site is marked\\nsoutheast of Blackmere.\\nWe should look there.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12590",
+      "context": "MsgWeyardSarahGaolReportSarah",
+      "original": "Then I will send people\\nto the clerk, not ask\\nfor the register.{end_wait}",
+      "revised": "I'll direct the families\\nto the clerk. No need\\nto circulate the names.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12591",
+      "context": "MsgWeyardSarahGaolReportPlan",
+      "original": "I know how it feels\\nto follow a name that\\nleads nowhere.{page_break}I will not send another\\nfamily down a false trail.{end_wait}",
+      "revised": "Let them decide whether\\nthey want to go there.{page_break}I won't tell a family\\nmore than we can prove.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12454",
+      "context": "MsgWeyardGaolReportMind",
+      "original": "They can burn the lists.\\nThey cannot erase every\\ncopy we keep.{end_wait}",
+      "revised": "If someone comes looking,\\nI can show them the way\\nwithout exposing a name.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    }
+  ]
+}

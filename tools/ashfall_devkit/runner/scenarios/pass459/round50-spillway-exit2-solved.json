@@ -1,0 +1,46 @@
+{
+  "name": "Jenei spillway solved exit control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraSpillway",
+    "entrance": 2,
+    "xz": [
+      264,
+      24
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraSpillway"
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReceiver"
+      }
+    },
+    {
+      "shot": "arrival"
+    }
+  ]
+}

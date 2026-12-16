@@ -1,0 +1,58 @@
+{
+  "name": "R355 never-met",
+  "note": "Private diagnostic start; not natural campaign arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      272,
+      416
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8",
+      "0xa1a",
+      "0xa1b",
+      "0xa38"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xbbc",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "28": false
+        },
+        "flags": {
+          "0xbbc": 0,
+          "0xa1d": 0
+        },
+        "actor_xz": {
+          "26": [
+            216,
+            416
+          ],
+          "27": [
+            200,
+            416
+          ]
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

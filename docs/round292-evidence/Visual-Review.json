@@ -1,0 +1,24 @@
+{
+  "editor_vs_registry": {
+    "pixels": 294912,
+    "changed_pixels": 0,
+    "max_channel_delta": 0,
+    "changed_bbox": null,
+    "limits": {
+      "max_changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "status": "static_pass"
+  },
+  "generator_vs_editor": {
+    "pixels": 294912,
+    "changed_pixels": 0,
+    "max_channel_delta": 0,
+    "changed_bbox": null,
+    "limits": {
+      "max_changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "status": "static_pass"
+  }
+}

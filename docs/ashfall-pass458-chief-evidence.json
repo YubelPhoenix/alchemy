@@ -1,0 +1,75 @@
+{
+  "development_pass": 458,
+  "formal_checkpoint": 456,
+  "formal_open_pass": 457,
+  "prior_records": 1042,
+  "summary": {
+    "total": 1045,
+    "included_report_bytes": 791,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 752,
+      "failed": 266,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "supplement_1043_1045": [
+    {
+      "index": 1043,
+      "sha256": "bf58dadadc37170b3e14d652b24bce66f0d60b9e6328de52e985a70c7488cd58",
+      "scenario": "altin-four-party-victory-save-exit",
+      "historical_status": "passed",
+      "rom_sha256": "f87a7184b1e53aa8504b655c7956a828db96a57a79291c6ed9237eea8496ec59",
+      "elf_sha256": "331308ca5473297781923a42a6d55d2e577fd50dec33380b5d9d637b845402e3",
+      "path": "pass458-evidence/chief-victory/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic; seeded party and position, not natural campaign"
+    },
+    {
+      "index": 1044,
+      "sha256": "8d9faf015cefae1a1d0afdbb262d94a4280ff482d4991efd0260850dc897dcfe",
+      "scenario": "Altin chief pressure, exposed party member 0",
+      "historical_status": "passed",
+      "rom_sha256": "f87a7184b1e53aa8504b655c7956a828db96a57a79291c6ed9237eea8496ec59",
+      "elf_sha256": "331308ca5473297781923a42a6d55d2e577fd50dec33380b5d9d637b845402e3",
+      "path": "pass458-evidence/chief-exposed-isaac/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic; seeded party and position, not natural campaign"
+    },
+    {
+      "index": 1045,
+      "sha256": "b60ae5ebf43b81f5787df8d023cee5386ec34a8fe59cb6044d2ef81e25656f16",
+      "scenario": "Altin chief pressure, exposed party member 3",
+      "historical_status": "passed",
+      "rom_sha256": "f87a7184b1e53aa8504b655c7956a828db96a57a79291c6ed9237eea8496ec59",
+      "elf_sha256": "331308ca5473297781923a42a6d55d2e577fd50dec33380b5d9d637b845402e3",
+      "path": "pass458-evidence/chief-exposed-mia/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic; seeded party and position, not natural campaign"
+    }
+  ],
+  "tracker_owner_updates": {
+    "altin": [
+      1043,
+      1044,
+      1045
+    ],
+    "aja": [
+      1043,
+      1044,
+      1045
+    ],
+    "formations": [
+      1043,
+      1044,
+      1045
+    ],
+    "native": [
+      1043,
+      1044,
+      1045
+    ]
+  },
+  "status": "Development diagnostics, not release acceptance"
+}

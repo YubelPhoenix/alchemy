@@ -1,0 +1,23 @@
+{
+  "name": "Northroad_SepulcherEasternOath",
+  "doc": "Local beat sheet; quest-generated control and state remain authoritative.",
+  "map": "Field_FabSepulcherF1",
+  "actors": [
+    "ACTOR_FIRST_PLACED",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "dir": "NORTH"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgSepulcherEast"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSepulcherIsaacEast"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "Round43 Nythera native mist motion",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 1,
+    "xz": [
+      232,
+      440
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "actor_present": {
+          "16": false
+        }
+      }
+    },
+    {
+      "shot": "mist-00"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-01"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-02"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-03"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-04"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-05"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-06"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-07"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-08"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-09"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-10"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-11"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-12"
+    },
+    {
+      "wait": 0.17
+    },
+    {
+      "shot": "mist-13"
+    },
+    {
+      "wait": 0.17
+    }
+  ]
+}

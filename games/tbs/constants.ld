@@ -1,0 +1,11 @@
+Decompress_MoveToFrontLzCommandsCodeSize = Resource_ExecuteTransfer - Decompress_MoveToFrontLzCommands;
+Render_DecodeFrameCodeSize = TileMap_DrawRows - Render_DecodeFrame;
+Tile_Decompress4bppCodeSize = Tile_ExpandMasked - Tile_Decompress4bpp;
+Tile_ExpandMaskedCodeSize = Tile_ExpandOpaque - Tile_ExpandMasked;
+Tile_ExpandOpaqueCodeSize = WindowSprite_AcquireFree - Tile_ExpandOpaque;
+Credits_DecodeBackgroundCodeSize = Credits_ClearBuffer - Credits_DecodeBackground;
+Actor_UpdateAllCodeSize = Decompress_Lz - Actor_UpdateAll;
+Tile_BuildMetatilesCodeSize = Tile_Decompress4bpp - Tile_BuildMetatiles;
+Transform_UpdateVerticesSize = Tile_ConvertMapGrid - Transform_UpdateVertices;
+Glyph_DrawCodeSize = Tile_BuildMetatiles - Glyph_DrawArm;
+BitDecoder_Size = DebugParty_LoadPreset - BitDecoder_DecodeImage;

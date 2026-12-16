@@ -1,0 +1,34 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "0d84f082c4",
+  "replacements": [
+    {
+      "id": "06163",
+      "context": "MsgXianInteriorsFollowSilkRoadWhenYouSee",
+      "original": "Follow Silk Road.\\nWhen you see the mountain\\nfork, go north.{page_break}Then you will see\\nAltin.{end_wait}",
+      "revised": "Follow Silk Road.\\nAt the mountain fork,\\ngo north.{page_break}That is the road to Altin.\\nBe careful out there.{end_wait}",
+      "reason": "Preserve the route directions and acknowledge danger."
+    },
+    {
+      "id": "06191",
+      "context": "message",
+      "original": "You will not see Master\\nFeh? That is\\ntoo bad.{end_wait}",
+      "revised": "You will not see Master\\nFeh? A pity. We need\\nstrong allies now.{end_wait}",
+      "reason": "Preserve declined audience and local concern."
+    },
+    {
+      "id": "06256",
+      "context": "message",
+      "original": "What you can do\\nis an incredible thing.\\nHiding it is not good.{end_wait}",
+      "revised": "That power is remarkable.\\nDo not hide it when\\nothers need your help.{end_wait}",
+      "reason": "Preserve admonition against hiding ability."
+    },
+    {
+      "id": "06421",
+      "context": "message",
+      "original": "In the hands of an Adept,\\nthe Lifting Gem imparts\\ngreat power.{end_wait}",
+      "revised": "The Lifting Gem gives\\nan Adept great power.\\nUse it with care.{end_wait}",
+      "reason": "Preserve item explanation and restraint."
+    }
+  ]
+}

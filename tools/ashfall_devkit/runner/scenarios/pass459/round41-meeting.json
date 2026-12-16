@@ -1,0 +1,68 @@
+{
+  "name": "Round41 Nythera meeting",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 6,
+    "xz": [
+      88,
+      184
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 1.8
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightMeetingHouse",
+        "near": [
+          168,
+          248,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "near": [
+          88,
+          184,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

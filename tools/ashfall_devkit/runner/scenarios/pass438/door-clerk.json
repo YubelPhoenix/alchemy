@@ -1,0 +1,66 @@
+{
+  "name": "blackmere-door-clerk",
+  "note": "Independent diagnostic doorstep, native reciprocal movement.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 4,
+    "xz": [
+      392,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          392,
+          120,
+          5
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereClerkHome",
+        "near": [
+          104,
+          200,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          392,
+          120,
+          15
+        ]
+      }
+    },
+    {
+      "shot": "outside"
+    }
+  ]
+}

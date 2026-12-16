@@ -1,0 +1,120 @@
+{
+  "name": "sol-heart-of-sanctum",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        168,
+        472
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        168,
+        376
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        296,
+        376
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        296,
+        264
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 2
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x809": 1
+        }
+      }
+    },
+    {
+      "shot": "heart-of-sanctum"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x81a",
+          "0x821",
+          "0x809"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x809": 1,
+          "0x821": 1
+        }
+      }
+    }
+  ]
+}

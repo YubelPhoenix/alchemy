@@ -1,0 +1,76 @@
+{
+ "name": "alderwatch_missing_item",
+ "note": "Fixture clears Isaac's inventory (original.sav carries a herb in the party; first run delivered it).",
+ "requires_symbols": [
+  "MsgHerbRunOffer"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AlderwatchHall",
+  "entrance": 1,
+  "xz": [
+   168,
+   200
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11",
+   "0xa6a"
+  ],
+  "coins": 100,
+  "clear_inventory": true
+ },
+ "steps": [
+  {
+   "walk_to": [
+    168,
+    150
+   ],
+   "tol": 5,
+   "budget": 25
+  },
+  {
+   "walk_to": [
+    152,
+    122
+   ],
+   "tol": 5,
+   "budget": 30
+  },
+  {
+   "press": "LEFT",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "talk to the elder"
+  },
+  {
+   "shot": "missing"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 1,
+     "0xa6b": 0,
+     "0xa6c": 0
+    },
+    "dialogue": "closed"
+   },
+   "label": "accepted but no herb: not delivered"
+  }
+ ]
+}

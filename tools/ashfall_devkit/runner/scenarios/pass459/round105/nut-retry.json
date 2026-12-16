@@ -1,0 +1,255 @@
+{
+  "name": "Crossbone Nut: decline, reapproach, exchange, persistence",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsle",
+    "entrance": 1,
+    "xz": [
+      344,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xfd7"
+    ],
+    "shortcut_l": "0x94",
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb5",
+        "0xb4"
+      ]
+    },
+    {
+      "wait": 1
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "shot": "facing"
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 2.5
+    },
+    {
+      "shot": "cast"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-a"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-b"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-c"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "prompt-d"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "picker"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-confirm"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "after-confirm"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.6
+    },
+    {
+      "shot": "decline-result"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xfd7": 0
+        },
+        "item_delta": {
+          "0xb5": 0,
+          "0xb4": 0
+        }
+      }
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "nut-restored"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.22,
+      "wait": 0.25
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.4
+    },
+    {
+      "shot": "reapproach"
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 2.5
+    },
+    {
+      "shot": "retry-cast"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "ra"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "rb"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "rc"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "rd"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "re"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-discard"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "confirm-discard"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7
+    },
+    {
+      "shot": "retry-result"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xfd7": 1
+        },
+        "item_delta": {
+          "0xb5": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xfd7"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsle",
+        "flags": {
+          "0xfd7": 1
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb5": 1,
+          "0xb4": -1
+        }
+      }
+    }
+  ]
+}

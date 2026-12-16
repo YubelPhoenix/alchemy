@@ -1,0 +1,128 @@
+{
+  "name": "pass458-veilrest-water-decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 1,
+    "xz": [
+      344,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb",
+      "0xafa",
+      "0xafb",
+      "0xafc"
+    ],
+    "clear": [
+      "0xafd",
+      "0xb33",
+      "0xb34",
+      "0xb35"
+    ],
+    "coins": 20
+  },
+  "requires_symbols": [
+    "MsgVeilrestWaterHandoverChoice"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        },
+        "coins": 20
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.28,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "handover-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "handover-no"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "shot": "handover-response"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        },
+        "coins": 20
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xafa",
+          "0xafb",
+          "0xafc",
+          "0xafd"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        },
+        "coins": 20
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

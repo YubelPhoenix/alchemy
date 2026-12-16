@@ -1,0 +1,603 @@
+{
+  "source_commit": "22c6abe58345433ec85d14e9d12070aa246a193d",
+  "policy": {
+    "allocation": {
+      "mandatory_campaign": 30,
+      "original_world_expansion": 25,
+      "existing_content_completion": 15,
+      "original_character_development": 10,
+      "combat_equipment_progression": 10,
+      "engineering_qa": 10
+    },
+    "stale_after_passes": 6,
+    "note": "Historical last-known passes are provisional, not completion claims. Null means history needs inspection. Evidence is feature-specific, not area-wide. Never reset last_known_pass for administrative edits. All rows remain open until natural acceptance is documented.",
+    "location_quality_gate": [
+      "architecture",
+      "visual_presentation",
+      "gameplay",
+      "narrative",
+      "native_verification"
+    ],
+    "collaboration": {
+      "agreed": "2026-12-05 (Pascal, GPT and Claude; docs/ashfall-development-policy.md)",
+      "flag_ranges": {
+        "gpt": [
+          "0xb13",
+          "0xcff"
+        ],
+        "claude": [
+          "0xd00",
+          "0xebf"
+        ]
+      },
+      "integration_head": "Start from the latest verified shared integration head; exchange incremental bundles against it only.",
+      "append_only": [
+        "games/tbs/text/en.po",
+        "scene trigger tables",
+        "games/tbs/objects.tsv"
+      ],
+      "main": "Nothing merges into main without Pascal's authorization."
+    }
+  },
+  "assignments": [
+    {
+      "id": "alderwatch",
+      "name": "Alderwatch",
+      "group": "Settlements",
+      "last_known_pass": 435,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Keep as settlement visual baseline; native seven-door/terrain/voice/quest sweep; only repair verified defects."
+    },
+    {
+      "id": "blackmere",
+      "name": "Blackmere",
+      "group": "Settlements",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Townforge/Assetforge functional ration depot, family/workshop identity; theft low/zero funds and persistent investigation."
+    },
+    {
+      "id": "waystation",
+      "name": "Northern Waystation",
+      "group": "Settlements",
+      "last_known_pass": 425,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Townforge work yard/refuge furnishing; natural wood and road-pack route/reward."
+    },
+    {
+      "id": "mournhollow",
+      "name": "Mournhollow",
+      "group": "Settlements",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Townforge layout and Assetforge household/records variety; resolve native investigation and doors."
+    },
+    {
+      "id": "parish",
+      "name": "Forsaken Parish",
+      "group": "Settlements",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Townforge garden/terrace edge review and Assetforge chapel/hearing staging; preserve hearing flags."
+    },
+    {
+      "id": "veilrest",
+      "name": "Veilrest",
+      "group": "Settlements",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Concealed approach and service-room furnishing; preserve new attendant/kitchen routes and native music."
+    },
+    {
+      "id": "survey",
+      "name": "Kalay Survey Cavern",
+      "group": "Dungeons",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Design brief: counterweight, flood and excavation teaching/escalation, distinct Ancient/Sanctuary; Battleforge guardian/reward."
+    },
+    {
+      "id": "gaol",
+      "name": "Forgotten Gaol",
+      "group": "Dungeons",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Design brief for alternating gates and records, Assetforge prison props, preserve locker and flags."
+    },
+    {
+      "id": "ossuary",
+      "name": "Ossuary",
+      "group": "Dungeons",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Memorial-led chamber design, meaningful doors and guardian balance; verify reward and exit."
+    },
+    {
+      "id": "aqueduct",
+      "name": "Sunken Aqueduct",
+      "group": "Dungeons",
+      "last_known_pass": 377,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "New gallery native four-state smoke passed; full trigger chain, old-save compatibility, seams; Claude regulator/vault; Battleforge proposals only."
+    },
+    {
+      "id": "observatory",
+      "name": "Buried Observatory",
+      "group": "Dungeons",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Historical recovery unresolved; no new implementation without separately approved design."
+    },
+    {
+      "id": "hollow-roots",
+      "name": "Hollow Roots",
+      "group": "Dungeons",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Reconcile later source/claims with historical recovery entry; no invented prior work or unapproved encounter allocation."
+    },
+    {
+      "id": "forbidden-sanctum",
+      "name": "Forbidden Sanctum",
+      "group": "Dungeons",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Historical recovery unresolved; no new implementation without separately approved design."
+    },
+    {
+      "id": "aja",
+      "name": "Aja",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Eventforge Altin staging with Claude; independent political/economic escalation and earned consequences, preserve existing docket."
+    },
+    {
+      "id": "ash-jenna",
+      "name": "Ash Jenna",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Mandatory cruelty and helplessness gameplay within pursuit gap; Eventforge existing branch staging; Vale superboss stays optional."
+    },
+    {
+      "id": "kegare",
+      "name": "Kegare",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Native identity/privacy chain and confrontation; Eventforge Mia impersonation without exposing new lore."
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Independent investigation route with earned/unearned callbacks; Battleforge spar balance."
+    },
+    {
+      "id": "heart",
+      "name": "??? Heart",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Throne framing/portrait/voice and protected text; native paired fight and aftermath."
+    },
+    {
+      "id": "mystery",
+      "name": "???",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Keep exact ??? name and concealed identity; throne choreography with scoped portrait helper; pair and Venus balance."
+    },
+    {
+      "id": "vale",
+      "name": "Vale and disaster",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Resolve legitimate boulder-to-Felix route without modifying intentional barriers or inventing encounters."
+    },
+    {
+      "id": "sol",
+      "name": "Sol Sanctum",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Natural seal progression and Kraden dialogue; preserve Felix role/Alex absence."
+    },
+    {
+      "id": "vault",
+      "name": "Vault",
+      "group": "Mandatory campaign",
+      "last_known_pass": 452,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Complete natural Vault/Ivan progression and Sarah entry; native scene readback."
+    },
+    {
+      "id": "goma",
+      "name": "Goma Cave",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Finish natural bridge/rejoin, reward retry and connected Bilibin route."
+    },
+    {
+      "id": "bilibin",
+      "name": "Bilibin",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Mandatory worker and McCoy outcomes with Aja political pressure; connected quest continuation."
+    },
+    {
+      "id": "tret",
+      "name": "Kolima/Tret",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Natural root battle, water gate/cure, retry and persistence; Battleforge balance."
+    },
+    {
+      "id": "mercury",
+      "name": "Imil/Mercury Lighthouse",
+      "group": "Mandatory campaign",
+      "last_known_pass": 381,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Stale campaign segment: natural Mia prologue and Mercury departure, preserve Menardi and no Alex."
+    },
+    {
+      "id": "mogall",
+      "name": "Mogall Forest",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Kegare/medical branch and escort battle, actual return/control; no retired Alex."
+    },
+    {
+      "id": "fuchin",
+      "name": "Fuchin Temple",
+      "group": "Mandatory campaign",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Stale campaign segment: full native progression and Heart/??? chronology."
+    },
+    {
+      "id": "altin",
+      "name": "Altin",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Existing relief choice/crew/docket; native chief-alone and post-Hydros balance; Eventforge coordination."
+    },
+    {
+      "id": "lamakan",
+      "name": "Lamakan Desert",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Mandatory clue/navigation choice and natural crossing; preserve Lift/Reveal and Ash Jenna continuity."
+    },
+    {
+      "id": "kalay",
+      "name": "Kalay and cargo",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Docket/ticket and Sarah/Kegare evidence chains, natural boarding and gear pacing."
+    },
+    {
+      "id": "tolbi",
+      "name": "Tolbi and Colosso",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Aja/Ash Jenna independent pressure, Sarah lead, preserved ship/Colosso chronology."
+    },
+    {
+      "id": "altmiller",
+      "name": "Altmiller Cave",
+      "group": "Mandatory campaign",
+      "last_known_pass": 379,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Stale campaign segment: native puzzle and Babi encounter; preserve canonical sequence."
+    },
+    {
+      "id": "babi",
+      "name": "Babi Lighthouse",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Native Babi and Colosso continuity; independent Aja political thread."
+    },
+    {
+      "id": "gondowan",
+      "name": "Gondowan/Suhalla",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Native dispatch/reward/equipped stats and natural passage."
+    },
+    {
+      "id": "lalivero",
+      "name": "Lalivero",
+      "group": "Mandatory campaign",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Earned/unearned character callbacks, Sheba chronology, wounded-soldier ship access."
+    },
+    {
+      "id": "venus",
+      "name": "Venus Lighthouse",
+      "group": "Mandatory campaign",
+      "last_known_pass": 437,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Preserve Felix pursuit gap and anonymous unknown branch; complete native ending path."
+    },
+    {
+      "id": "ending",
+      "name": "Ending / Lost Age bridge",
+      "group": "Mandatory campaign",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "status": "open",
+      "review_action": "Audit actual ending and original departure vs optional relief vessel; natural completion."
+    },
+    {
+      "id": "formations",
+      "name": "Bosses and formations",
+      "group": "Combat and progression",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Battleforge roster/claims now 183 rows/412 formations; simulator calibration and native fight acceptance."
+    },
+    {
+      "id": "gear",
+      "name": "Equipment and rewards",
+      "group": "Combat and progression",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Review actual gear stats/reward economy, equipment effect and representative stage progression."
+    },
+    {
+      "id": "abilities",
+      "name": "Physical techniques / Psynergy / summons",
+      "group": "Combat and progression",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Inventory original physical techniques/Psynergy/summons; selective TLA ports only through approved brief."
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture and collision",
+      "group": "Presentation",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "68 source previews generated; prioritize location-specific redesign, separately enumerate modified vanilla map scope."
+    },
+    {
+      "id": "music",
+      "name": "Music and audio",
+      "group": "Presentation",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Native TBS soundbank and sequence per location, loop and volume native audition."
+    },
+    {
+      "id": "sprites",
+      "name": "Sprites and voices",
+      "group": "Presentation",
+      "last_known_pass": 449,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Portraits/animation native regression; Assetforge compatibility, no wholesale replacement."
+    },
+    {
+      "id": "dialogue",
+      "name": "Dialogue presentation",
+      "group": "Presentation",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Register vanilla replacements and protect approved canon; no autonomous forge dialogue."
+    },
+    {
+      "id": "native",
+      "name": "Native QA / tools",
+      "group": "Engineering and QA",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Continue natural campaign chain and native evidence; diagnostic never equals acceptance."
+    },
+    {
+      "id": "integration",
+      "name": "Genuine Git integration",
+      "group": "Engineering and QA",
+      "last_known_pass": 457,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Isolated 22c6abe583 built; TLA QoL separate, missing design-plan branch; PR only after validation."
+    },
+    {
+      "id": "continuity",
+      "name": "Narrative continuity audit",
+      "group": "Engineering and QA",
+      "last_known_pass": 457,
+      "evidence_level": "source",
+      "status": "open",
+      "review_action": "Current canon and known contradictions; verify chronology, branches, protected messages."
+    },
+    {
+      "id": "tracker",
+      "name": "Master tracker",
+      "group": "Engineering and QA",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Preserve 62 rows and all evidence; no administrative date refresh or acceptance promotion."
+    },
+    {
+      "id": "rift",
+      "name": "Umbral Rift",
+      "group": "Dungeons",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Highest dungeon redesign priority after current Aqueduct; preserve Harmel/Atropos, convergence anchors and exits."
+    },
+    {
+      "id": "wraith",
+      "name": "Vengeful Wraith",
+      "group": "Characters",
+      "last_known_pass": 457,
+      "evidence_level": "build",
+      "status": "open",
+      "review_action": "Battleforge tactical phases and representative victory/reward/duplicate prevention; protected revelation."
+    },
+    {
+      "id": "side-areas",
+      "name": "Existing Golden Sun optional areas",
+      "group": "Dungeons",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Enumerate existing and modified vanilla optional maps, route, items and flags; separate from 68 added rows."
+    },
+    {
+      "id": "map-editor",
+      "name": "Map editor and export acceptance",
+      "group": "Engineering and QA",
+      "last_known_pass": 445,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "Recover exact editor/export and test; not replaced by forge generation."
+    },
+    {
+      "id": "legacy-audit",
+      "name": "Historical technical worklist",
+      "group": "Engineering and QA",
+      "last_known_pass": 456,
+      "evidence_level": "host",
+      "status": "open",
+      "review_action": "Reconcile retained flags/null tables/Djinn/graphics budget and open native defects."
+    },
+    {
+      "id": "release",
+      "name": "Release and sequel portability",
+      "group": "Engineering and QA",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "status": "open",
+      "review_action": "No release certification/main merge; natural campaign and author sign-off outstanding."
+    },
+    {
+      "id": "maritime-e1",
+      "name": "Maritime E1: ship acquisition and voyage",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 429,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Ship boarding animation passed earlier diagnostic; acquire naturally before Venus, preserve ending ship distinction."
+    },
+    {
+      "id": "maritime-e2",
+      "name": "Maritime E2: ownership and save persistence",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 429,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Native owned mooring across land/sea/scene transitions and marker persistence."
+    },
+    {
+      "id": "maritime-e3",
+      "name": "Maritime E3: Port Veylan harbor",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Port Veylan exterior/interior roles and berth; actual route and dedicated music."
+    },
+    {
+      "id": "maritime-e4",
+      "name": "Maritime E4: northern Varethia campaign",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 457,
+      "evidence_level": "source",
+      "status": "open",
+      "review_action": "Varethia candidate geometry frozen pending coordination; coastal proportion and rejected west landings."
+    },
+    {
+      "id": "maritime-e5",
+      "name": "Maritime E5: southern Namaris campaign",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 455,
+      "evidence_level": "source",
+      "status": "open",
+      "review_action": "Claude Namaris beach geometry and placement only after Gaia Falls/clearance approval; GPT ship runtime."
+    },
+    {
+      "id": "maritime-e6",
+      "name": "Maritime E6: TLA terrain import and overview",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 457,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Connected-ocean mask, Apojii, geography detail and chart consistency; no land beyond Gaia Falls."
+    },
+    {
+      "id": "maritime-e7",
+      "name": "Maritime E7: maritime side content and balance",
+      "group": "Maritime (supplementary)",
+      "last_known_pass": 453,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "review_action": "Meaningful maritime quests/rewards and representative encounter progression."
+    }
+  ],
+  "source_tracker": "docs/ashfall-master-tracker.json (unchanged; full known/next and all gates retained)"
+}

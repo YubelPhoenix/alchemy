@@ -1,0 +1,491 @@
+{
+  "name": "ossuary-continuous-gallery-register-four-party",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryGallery",
+    "entrance": 1,
+    "xz": [
+      232,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3"
+    ],
+    "clear": [
+      "0xad0",
+      "0xad1",
+      "0xad6",
+      "0xad7",
+      "0xad8",
+      "0xad9",
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb07",
+      "0xb08",
+      "0xb09"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryGallery",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 0,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        232,
+        296
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "walk_to": [
+        104,
+        290
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 1,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "west-copy"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb08": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 1,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 1,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        294
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "walk_to": [
+        344,
+        294
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          344,
+          280,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "east-approach"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "east-hint"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 6
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 1,
+          "0xb05": 1,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 1,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "shot": "east-revealed"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb09": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "wait": 0.8,
+      "max": 8
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb08": 1,
+          "0xb09": 1
+        }
+      }
+    },
+    {
+      "shot": "both-copied"
+    },
+    {
+      "walk_to": [
+        344,
+        119
+      ],
+      "map": "Field_EditorOssuaryGallery",
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          344,
+          104,
+          10
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xad1": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "shot": "inscription-0xad1"
+    },
+    {
+      "walk_to": [
+        88,
+        119
+      ],
+      "map": "Field_EditorOssuaryGallery",
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          88,
+          104,
+          10
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xad0": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.22,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "shot": "inscription-0xad0"
+    },
+    {
+      "walk_to": [
+        232,
+        88
+      ],
+      "map": "Field_EditorOssuaryGallery",
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_OssuaryGallery"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault"
+      }
+    },
+    {
+      "shot": "vault-entry"
+    },
+    {
+      "walk_to": [
+        104,
+        184
+      ],
+      "map": "Field_EditorOssuaryVault",
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          104,
+          169,
+          8
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xad6": 1,
+          "0xb06": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.85,
+      "max": 14,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad0": 1,
+          "0xad1": 1,
+          "0xb08": 1,
+          "0xb09": 1,
+          "0xad6": 1,
+          "0xb06": 1,
+          "0xb07": 0
+        }
+      }
+    },
+    {
+      "shot": "register-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xad0",
+          "0xad1",
+          "0xb08",
+          "0xb09",
+          "0xad6",
+          "0xb06"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad0": 1,
+          "0xad1": 1,
+          "0xb08": 1,
+          "0xb09": 1,
+          "0xad6": 1,
+          "0xb06": 1
+        }
+      }
+    },
+    {
+      "shot": "register-after-continue"
+    }
+  ],
+  "note": "Use manifest-pinned altin-flood-four-party.sav (four active party members, Ivan available). Diagnostic start only, all tomb, impression and register flags clear. Ordinary input thereafter, native cartridge Save/Continue. Isaac-only base fixture is not suitable for repeated Ivan Reveal. Includes deliberate Reveal expiry wait and east hint."
+}

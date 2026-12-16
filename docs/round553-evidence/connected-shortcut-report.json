@@ -1,0 +1,3591 @@
+{
+  "scenario": "R553 connected earned local witnesses, Reveal, procession statue, memorial, Save/Continue and reciprocal return",
+  "rom_sha256": "ccdc5eb6a5c490523fb1621227486359f7fc91a528214c82c6b57cd5d34f8bfc",
+  "elf_sha256": "c61deabb6d8a7788b7e15b25348b4ed20c6213bf8ae36546df31d8e5424bd72e",
+  "scenario_sha256": "ae621c7a8aea473f1131439c47887ad5e2f50e12751209a54e7fed3ee8673716",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 1,
+    "xz": [
+      600,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "shortcut_l": "0x90",
+    "shortcut_r": "0x8c"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 0,
+            "0xba5": 0,
+            "0xba6": 0,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 0,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        },
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 600.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "entry"
+      },
+      "file": "entry.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          632,
+          464
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            616,
+            600
+          ],
+          [
+            616,
+            472
+          ],
+          [
+            632,
+            464
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 914,
+        "x": 628.2557373046875,
+        "y": 0.0,
+        "z": 467.63787841796875,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          600,
+          600
+        ],
+        [
+          308,
+          611,
+          600
+        ],
+        [
+          308,
+          611,
+          600
+        ],
+        [
+          308,
+          611,
+          565
+        ],
+        [
+          308,
+          611,
+          531
+        ],
+        [
+          308,
+          611,
+          496
+        ],
+        [
+          308,
+          611,
+          480
+        ],
+        [
+          308,
+          611,
+          475
+        ],
+        [
+          308,
+          611,
+          475
+        ],
+        [
+          308,
+          625,
+          474
+        ],
+        [
+          308,
+          625,
+          468
+        ],
+        [
+          308,
+          628,
+          468
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 986,
+        "x": 628.2557373046875,
+        "y": 0.0,
+        "z": 464.158447265625,
+        "facing": 50752,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "caretaker"
+      },
+      "file": "caretaker.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 9
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 0,
+            "0xba6": 0,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 0,
+          "0xba6": 0,
+          "0xba7": 0
+        },
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1262,
+        "x": 628.2557373046875,
+        "y": 0.0,
+        "z": 464.158447265625,
+        "facing": 50752,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          632,
+          328
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 10,
+        "waypoints": [
+          [
+            632,
+            328
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1882,
+        "x": 635.1587677001953,
+        "y": 0.0,
+        "z": 331.1149597167969,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          628,
+          464
+        ],
+        [
+          308,
+          628,
+          455
+        ],
+        [
+          308,
+          628,
+          455
+        ],
+        [
+          308,
+          628,
+          455
+        ],
+        [
+          308,
+          628,
+          455
+        ],
+        [
+          308,
+          642,
+          455
+        ],
+        [
+          308,
+          642,
+          449
+        ],
+        [
+          308,
+          642,
+          449
+        ],
+        [
+          308,
+          642,
+          449
+        ],
+        [
+          308,
+          642,
+          449
+        ],
+        [
+          308,
+          655,
+          449
+        ],
+        [
+          308,
+          655,
+          415
+        ],
+        [
+          308,
+          650,
+          382
+        ],
+        [
+          308,
+          650,
+          347
+        ],
+        [
+          308,
+          650,
+          335
+        ],
+        [
+          308,
+          638,
+          335
+        ],
+        [
+          308,
+          638,
+          331
+        ],
+        [
+          308,
+          635,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "east-passage"
+      },
+      "file": "east-passage.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "walk_to": [
+          648,
+          264
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            648,
+            328
+          ],
+          [
+            648,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2023,
+        "x": 645.1415405273438,
+        "y": 0.0,
+        "z": 267.5141143798828,
+        "facing": 61440,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          635,
+          331
+        ],
+        [
+          308,
+          644,
+          331
+        ],
+        [
+          308,
+          644,
+          331
+        ],
+        [
+          308,
+          644,
+          297
+        ],
+        [
+          308,
+          644,
+          274
+        ],
+        [
+          308,
+          644,
+          268
+        ],
+        [
+          308,
+          645,
+          268
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "east-hall"
+      },
+      "file": "east-hall.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          488,
+          264
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            488,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2258,
+        "x": 491.17356872558594,
+        "y": 0.0,
+        "z": 265.9832305908203,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          645,
+          268
+        ],
+        [
+          308,
+          611,
+          268
+        ],
+        [
+          308,
+          576,
+          268
+        ],
+        [
+          308,
+          542,
+          266
+        ],
+        [
+          308,
+          507,
+          266
+        ],
+        [
+          308,
+          495,
+          266
+        ],
+        [
+          308,
+          491,
+          266
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "long-gallery"
+      },
+      "file": "long-gallery.png"
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          376,
+          200
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 12,
+        "waypoints": [
+          [
+            376,
+            264
+          ],
+          [
+            376,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2541,
+        "x": 378.48509216308594,
+        "y": 0.0,
+        "z": 203.3854522705078,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          491,
+          266
+        ],
+        [
+          308,
+          457,
+          266
+        ],
+        [
+          308,
+          422,
+          266
+        ],
+        [
+          308,
+          388,
+          266
+        ],
+        [
+          308,
+          381,
+          266
+        ],
+        [
+          308,
+          381,
+          266
+        ],
+        [
+          308,
+          381,
+          231
+        ],
+        [
+          308,
+          381,
+          209
+        ],
+        [
+          308,
+          381,
+          203
+        ],
+        [
+          308,
+          378,
+          203
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "archive-room"
+      },
+      "file": "archive-room.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          264,
+          384
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 22,
+        "waypoints": [
+          [
+            376,
+            216
+          ],
+          [
+            312,
+            216
+          ],
+          [
+            312,
+            200
+          ],
+          [
+            280,
+            200
+          ],
+          [
+            280,
+            392
+          ],
+          [
+            264,
+            384
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3053,
+        "x": 267.3569030761719,
+        "y": 0.0,
+        "z": 386.06077575683594,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          378,
+          203
+        ],
+        [
+          308,
+          378,
+          211
+        ],
+        [
+          308,
+          378,
+          211
+        ],
+        [
+          308,
+          344,
+          211
+        ],
+        [
+          308,
+          322,
+          214
+        ],
+        [
+          308,
+          316,
+          214
+        ],
+        [
+          308,
+          316,
+          214
+        ],
+        [
+          308,
+          314,
+          205
+        ],
+        [
+          308,
+          314,
+          205
+        ],
+        [
+          308,
+          291,
+          202
+        ],
+        [
+          308,
+          284,
+          202
+        ],
+        [
+          308,
+          284,
+          202
+        ],
+        [
+          308,
+          282,
+          236
+        ],
+        [
+          308,
+          282,
+          271
+        ],
+        [
+          308,
+          282,
+          305
+        ],
+        [
+          308,
+          282,
+          340
+        ],
+        [
+          308,
+          282,
+          375
+        ],
+        [
+          308,
+          282,
+          386
+        ],
+        [
+          308,
+          282,
+          386
+        ],
+        [
+          308,
+          270,
+          386
+        ],
+        [
+          308,
+          267,
+          386
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 9
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3125,
+        "x": 267.3569030761719,
+        "y": 0.0,
+        "z": 382.5813446044922,
+        "facing": 47616,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 9,
+        "voice_sound": 276,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 21,
+      "step": {
+        "shot": "stonecarver"
+      },
+      "file": "stonecarver.png"
+    },
+    {
+      "i": 22,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 9
+    },
+    {
+      "i": 23,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 0,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 0,
+          "0xba7": 0
+        },
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3401,
+        "x": 267.3569030761719,
+        "y": 0.0,
+        "z": 382.5813446044922,
+        "facing": 47616,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "walk_to": [
+          312,
+          376
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            312,
+            376
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3500,
+        "x": 308.904541015625,
+        "y": 0.0,
+        "z": 379.10191345214844,
+        "facing": 61440,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          267,
+          383
+        ],
+        [
+          308,
+          299,
+          383
+        ],
+        [
+          308,
+          307,
+          383
+        ],
+        [
+          308,
+          307,
+          379
+        ],
+        [
+          308,
+          309,
+          379
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "shot": "stonecarver-chamber"
+      },
+      "file": "stonecarver-chamber.png"
+    },
+    {
+      "i": 26,
+      "step": {
+        "walk_to": [
+          344,
+          376
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            344,
+            376
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3573,
+        "x": 341.4247131347656,
+        "y": 0.0,
+        "z": 379.10191345214844,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          309,
+          379
+        ],
+        [
+          308,
+          333,
+          379
+        ],
+        [
+          308,
+          340,
+          379
+        ],
+        [
+          308,
+          341,
+          379
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 27,
+      "step": {
+        "shot": "annex-approach"
+      },
+      "file": "annex-approach.png"
+    },
+    {
+      "i": 28,
+      "step": {
+        "walk_to": [
+          408,
+          392
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            408,
+            376
+          ],
+          [
+            408,
+            392
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3713,
+        "x": 404.0216522216797,
+        "y": 0.0,
+        "z": 389.0846862792969,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          341,
+          379
+        ],
+        [
+          308,
+          376,
+          379
+        ],
+        [
+          308,
+          399,
+          379
+        ],
+        [
+          308,
+          404,
+          379
+        ],
+        [
+          308,
+          404,
+          379
+        ],
+        [
+          308,
+          404,
+          388
+        ],
+        [
+          308,
+          404,
+          389
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 29,
+      "step": {
+        "shot": "annex-rubble"
+      },
+      "file": "annex-rubble.png"
+    },
+    {
+      "i": 30,
+      "step": {
+        "walk_to": [
+          376,
+          344
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 10,
+        "waypoints": [
+          [
+            344,
+            392
+          ],
+          [
+            344,
+            344
+          ],
+          [
+            376,
+            344
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3946,
+        "x": 373.4031982421875,
+        "y": 0.0,
+        "z": 346.2540740966797,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          404,
+          389
+        ],
+        [
+          308,
+          369,
+          389
+        ],
+        [
+          308,
+          352,
+          389
+        ],
+        [
+          308,
+          347,
+          389
+        ],
+        [
+          308,
+          347,
+          389
+        ],
+        [
+          308,
+          346,
+          357
+        ],
+        [
+          308,
+          346,
+          348
+        ],
+        [
+          308,
+          346,
+          348
+        ],
+        [
+          308,
+          366,
+          346
+        ],
+        [
+          308,
+          372,
+          346
+        ],
+        [
+          308,
+          373,
+          346
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 31,
+      "step": {
+        "shot": "annex-upper"
+      },
+      "file": "annex-upper.png"
+    },
+    {
+      "i": 32,
+      "step": {
+        "walk_to": [
+          312,
+          392
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            344,
+            344
+          ],
+          [
+            344,
+            392
+          ],
+          [
+            312,
+            392
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4155,
+        "x": 314.62913513183594,
+        "y": 0.0,
+        "z": 389.5554504394531,
+        "facing": 28672,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          373,
+          346
+        ],
+        [
+          308,
+          353,
+          346
+        ],
+        [
+          308,
+          347,
+          346
+        ],
+        [
+          308,
+          347,
+          346
+        ],
+        [
+          308,
+          346,
+          379
+        ],
+        [
+          308,
+          346,
+          387
+        ],
+        [
+          308,
+          346,
+          387
+        ],
+        [
+          308,
+          322,
+          387
+        ],
+        [
+          308,
+          316,
+          387
+        ],
+        [
+          308,
+          316,
+          390
+        ],
+        [
+          308,
+          315,
+          390
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 33,
+      "step": {
+        "shot": "annex-return"
+      },
+      "file": "annex-return.png"
+    },
+    {
+      "i": 34,
+      "step": {
+        "walk_to": [
+          120,
+          136
+        ],
+        "map": "fab_hollow_crown_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            16,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 29,
+        "waypoints": [
+          [
+            120,
+            392
+          ],
+          [
+            120,
+            136
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4812,
+        "x": 123.76399230957031,
+        "y": 0.0,
+        "z": 138.56893920898438,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          308,
+          315,
+          390
+        ],
+        [
+          308,
+          280,
+          390
+        ],
+        [
+          308,
+          245,
+          390
+        ],
+        [
+          308,
+          211,
+          390
+        ],
+        [
+          308,
+          176,
+          390
+        ],
+        [
+          308,
+          142,
+          390
+        ],
+        [
+          308,
+          127,
+          390
+        ],
+        [
+          308,
+          124,
+          390
+        ],
+        [
+          308,
+          124,
+          390
+        ],
+        [
+          308,
+          124,
+          355
+        ],
+        [
+          308,
+          124,
+          320
+        ],
+        [
+          308,
+          124,
+          286
+        ],
+        [
+          308,
+          124,
+          251
+        ],
+        [
+          308,
+          124,
+          217
+        ],
+        [
+          308,
+          124,
+          182
+        ],
+        [
+          308,
+          124,
+          149
+        ],
+        [
+          308,
+          124,
+          141
+        ],
+        [
+          308,
+          124,
+          139
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 35,
+      "step": {
+        "shot": "sealed-arch"
+      },
+      "file": "sealed-arch.png"
+    },
+    {
+      "i": 36,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 4
+      }
+    },
+    {
+      "i": 37,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true
+      }
+    },
+    {
+      "i": 38,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 0
+        },
+        "scene": 308,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5096,
+        "x": 123.76399230957031,
+        "y": 0.0,
+        "z": 138.56893920898438,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 39,
+      "step": {
+        "shot": "opened-arch"
+      },
+      "file": "opened-arch.png"
+    },
+    {
+      "i": 40,
+      "step": {
+        "until": {
+          "scene": "SceneId_NorthroadHollowCrownF2"
+        },
+        "press": "UP",
+        "hold": 0.25,
+        "wait": 0.7,
+        "max": 32
+      },
+      "presses": 10
+    },
+    {
+      "i": 41,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 42,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF2",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 0
+        },
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5719,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 43,
+      "step": {
+        "walk_to": [
+          296,
+          600
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 1,
+        "waypoints": [
+          [
+            296,
+            600
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5719,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          296,
+          600
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 44,
+      "step": {
+        "shot": "f2-entry"
+      },
+      "file": "f2-entry.png"
+    },
+    {
+      "i": 45,
+      "step": {
+        "walk_to": [
+          296,
+          488
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            296,
+            488
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5896,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 490.3207244873047,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          296,
+          600
+        ],
+        [
+          309,
+          296,
+          565
+        ],
+        [
+          309,
+          296,
+          531
+        ],
+        [
+          309,
+          296,
+          500
+        ],
+        [
+          309,
+          296,
+          493
+        ],
+        [
+          309,
+          296,
+          490
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 46,
+      "step": {
+        "shot": "southern-entry"
+      },
+      "file": "southern-entry.png"
+    },
+    {
+      "i": 47,
+      "step": {
+        "walk_to": [
+          104,
+          456
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 15,
+        "waypoints": [
+          [
+            120,
+            488
+          ],
+          [
+            120,
+            472
+          ],
+          [
+            104,
+            472
+          ],
+          [
+            104,
+            456
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6261,
+        "x": 107.69126892089844,
+        "y": 0.0,
+        "z": 459.21107482910156,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          296,
+          490
+        ],
+        [
+          309,
+          261,
+          490
+        ],
+        [
+          309,
+          227,
+          490
+        ],
+        [
+          309,
+          192,
+          490
+        ],
+        [
+          309,
+          158,
+          490
+        ],
+        [
+          309,
+          131,
+          490
+        ],
+        [
+          309,
+          125,
+          490
+        ],
+        [
+          309,
+          125,
+          490
+        ],
+        [
+          309,
+          125,
+          478
+        ],
+        [
+          309,
+          125,
+          478
+        ],
+        [
+          309,
+          112,
+          474
+        ],
+        [
+          309,
+          108,
+          474
+        ],
+        [
+          309,
+          108,
+          474
+        ],
+        [
+          309,
+          108,
+          462
+        ],
+        [
+          309,
+          108,
+          459
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 48,
+      "step": {
+        "shot": "west-archive"
+      },
+      "file": "west-archive.png"
+    },
+    {
+      "i": 49,
+      "step": {
+        "walk_to": [
+          200,
+          264
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 19,
+        "waypoints": [
+          [
+            200,
+            456
+          ],
+          [
+            200,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6690,
+        "x": 197.9858856201172,
+        "y": 0.0,
+        "z": 267.58026123046875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          108,
+          459
+        ],
+        [
+          309,
+          142,
+          459
+        ],
+        [
+          309,
+          177,
+          459
+        ],
+        [
+          309,
+          192,
+          459
+        ],
+        [
+          309,
+          197,
+          459
+        ],
+        [
+          309,
+          197,
+          459
+        ],
+        [
+          309,
+          198,
+          425
+        ],
+        [
+          309,
+          198,
+          390
+        ],
+        [
+          309,
+          198,
+          356
+        ],
+        [
+          309,
+          198,
+          321
+        ],
+        [
+          309,
+          198,
+          287
+        ],
+        [
+          309,
+          198,
+          271
+        ],
+        [
+          309,
+          198,
+          268
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 50,
+      "step": {
+        "shot": "west-upper-room"
+      },
+      "file": "west-upper-room.png"
+    },
+    {
+      "i": 51,
+      "step": {
+        "walk_to": [
+          232,
+          200
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            12
+          ]
+        ],
+        "tol": 4,
+        "budget": 240,
+        "expect_scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "route": {
+        "cells": 7,
+        "waypoints": [
+          [
+            232,
+            264
+          ],
+          [
+            232,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6850,
+        "x": 229.9944610595703,
+        "y": 0.0,
+        "z": 203.9263916015625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          198,
+          268
+        ],
+        [
+          309,
+          222,
+          266
+        ],
+        [
+          309,
+          228,
+          266
+        ],
+        [
+          309,
+          228,
+          266
+        ],
+        [
+          309,
+          230,
+          232
+        ],
+        [
+          309,
+          230,
+          209
+        ],
+        [
+          309,
+          230,
+          204
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 52,
+      "step": {
+        "shot": "procession-west-approach"
+      },
+      "file": "procession-west-approach.png"
+    },
+    {
+      "i": 53,
+      "step": {
+        "walk_to": [
+          296,
+          200
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            12
+          ]
+        ],
+        "tol": 4,
+        "budget": 240,
+        "expect_scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "route": {
+        "cells": 5,
+        "waypoints": [
+          [
+            296,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6953,
+        "x": 292.19566345214844,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          230,
+          204
+        ],
+        [
+          309,
+          264,
+          202
+        ],
+        [
+          309,
+          287,
+          202
+        ],
+        [
+          309,
+          292,
+          202
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 54,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "9": [
+              328,
+              200
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6953,
+        "x": 292.19566345214844,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          328.0,
+          200.0
+        ]
+      }
+    },
+    {
+      "i": 55,
+      "step": {
+        "shot": "closed-statue"
+      },
+      "file": "closed-statue.png"
+    },
+    {
+      "i": 56,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.5,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 57,
+      "step": {
+        "expect": {
+          "x": {
+            "min": 300,
+            "max": 320
+          },
+          "actor_xz": {
+            "9": [
+              328,
+              200
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7007,
+        "x": 312.7269592285156,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 15,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          328.0,
+          200.0
+        ]
+      }
+    },
+    {
+      "i": 58,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 59,
+      "step": {
+        "press": "R",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 60,
+      "step": {
+        "shot": "native-move-cast"
+      },
+      "file": "native-move-cast.png"
+    },
+    {
+      "i": 61,
+      "step": {
+        "press": "UP",
+        "hold": 1.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 62,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "9": [
+              328,
+              184
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7403,
+        "x": 312.7269592285156,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 56512,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          328.0,
+          184.0
+        ]
+      }
+    },
+    {
+      "i": 63,
+      "step": {
+        "shot": "statue-parked"
+      },
+      "file": "statue-parked.png"
+    },
+    {
+      "i": 64,
+      "step": {
+        "walk_to": [
+          328,
+          200
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            11
+          ]
+        ],
+        "tol": 4,
+        "budget": 240,
+        "expect_scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "route": {
+        "cells": 2,
+        "waypoints": [
+          [
+            328,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7442,
+        "x": 324.7010040283203,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          313,
+          202
+        ],
+        [
+          309,
+          322,
+          202
+        ],
+        [
+          309,
+          325,
+          202
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 65,
+      "step": {
+        "shot": "crossing"
+      },
+      "file": "crossing.png"
+    },
+    {
+      "i": 66,
+      "step": {
+        "walk_to": [
+          504,
+          200
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            30,
+            10
+          ],
+          [
+            37,
+            10
+          ]
+        ],
+        "tol": 4,
+        "budget": 240,
+        "expect_scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "route": {
+        "cells": 12,
+        "waypoints": [
+          [
+            504,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7698,
+        "x": 500.04747009277344,
+        "y": 0.0,
+        "z": 202.01278686523438,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          325,
+          202
+        ],
+        [
+          309,
+          359,
+          202
+        ],
+        [
+          309,
+          394,
+          202
+        ],
+        [
+          309,
+          428,
+          202
+        ],
+        [
+          309,
+          463,
+          202
+        ],
+        [
+          309,
+          493,
+          202
+        ],
+        [
+          309,
+          500,
+          202
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 67,
+      "step": {
+        "shot": "procession-east-approach"
+      },
+      "file": "procession-east-approach.png"
+    },
+    {
+      "i": 68,
+      "step": {
+        "walk_to": [
+          552,
+          192
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            11
+          ]
+        ],
+        "tol": 4,
+        "budget": 240,
+        "expect_scene": "SceneId_NorthroadHollowCrownF2"
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            552,
+            192
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7807,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 195.52415466308594,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          500,
+          202
+        ],
+        [
+          309,
+          535,
+          202
+        ],
+        [
+          309,
+          546,
+          202
+        ],
+        [
+          309,
+          546,
+          196
+        ],
+        [
+          309,
+          549,
+          196
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 69,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 70,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 71,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 7879,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 192.0447235107422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 72,
+      "step": {
+        "shot": "memorial"
+      },
+      "file": "memorial.png"
+    },
+    {
+      "i": 73,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 8
+    },
+    {
+      "i": 74,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF2",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        },
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 8127,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 192.0447235107422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 75,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 76,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 77,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 8199,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 188.56529235839844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 78,
+      "step": {
+        "shot": "memorial-repeat"
+      },
+      "file": "memorial-repeat.png"
+    },
+    {
+      "i": 79,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 80,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF2",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        },
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 8251,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 188.56529235839844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 81,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xba4",
+            "0xba5",
+            "0xba6",
+            "0xba7"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-81.png",
+      "file_saved": "save-done-81.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "9870612d2c8e9a5366f8a66d523f717d4b6ee5476f21ba63219044e0fb7b5b2e",
+        "after_sha256": "fd3b79f1d218338ec09f604a2df1f924481da4672bd8f89fe55b201d7afaaeba",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              1,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              11,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "9870612d2c8e9a5366f8a66d523f717d4b6ee5476f21ba63219044e0fb7b5b2e"
+        },
+        "file": "native-save-81.sav"
+      },
+      "saved_file": {
+        "scene": 309,
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 82,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "fd3b79f1d218338ec09f604a2df1f924481da4672bd8f89fe55b201d7afaaeba",
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 188.56529235839844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 83,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF2",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        },
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 548.6016387939453,
+        "y": 0.0,
+        "z": 188.56529235839844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 84,
+      "step": {
+        "shot": "persisted"
+      },
+      "file": "persisted.png"
+    },
+    {
+      "i": 85,
+      "step": {
+        "walk_to": [
+          296,
+          608
+        ],
+        "map": "fab_hollow_crown_f2",
+        "avoid": [
+          [
+            34,
+            10
+          ],
+          [
+            20,
+            12
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 44,
+        "waypoints": [
+          [
+            552,
+            488
+          ],
+          [
+            344,
+            488
+          ],
+          [
+            344,
+            520
+          ],
+          [
+            312,
+            520
+          ],
+          [
+            312,
+            616
+          ],
+          [
+            296,
+            608
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1654,
+        "x": 299.16912841796875,
+        "y": 0.0,
+        "z": 610.6043090820312,
+        "facing": 45056,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          309,
+          549,
+          189
+        ],
+        [
+          309,
+          550,
+          223
+        ],
+        [
+          309,
+          550,
+          257
+        ],
+        [
+          309,
+          550,
+          292
+        ],
+        [
+          309,
+          550,
+          327
+        ],
+        [
+          309,
+          550,
+          361
+        ],
+        [
+          309,
+          550,
+          396
+        ],
+        [
+          309,
+          550,
+          430
+        ],
+        [
+          309,
+          550,
+          465
+        ],
+        [
+          309,
+          550,
+          480
+        ],
+        [
+          309,
+          550,
+          485
+        ],
+        [
+          309,
+          550,
+          485
+        ],
+        [
+          309,
+          515,
+          485
+        ],
+        [
+          309,
+          481,
+          486
+        ],
+        [
+          309,
+          446,
+          486
+        ],
+        [
+          309,
+          412,
+          486
+        ],
+        [
+          309,
+          377,
+          486
+        ],
+        [
+          309,
+          353,
+          486
+        ],
+        [
+          309,
+          348,
+          486
+        ],
+        [
+          309,
+          348,
+          486
+        ],
+        [
+          309,
+          346,
+          510
+        ],
+        [
+          309,
+          346,
+          516
+        ],
+        [
+          309,
+          346,
+          516
+        ],
+        [
+          309,
+          322,
+          516
+        ],
+        [
+          309,
+          316,
+          516
+        ],
+        [
+          309,
+          316,
+          516
+        ],
+        [
+          309,
+          314,
+          550
+        ],
+        [
+          309,
+          314,
+          585
+        ],
+        [
+          309,
+          314,
+          607
+        ],
+        [
+          309,
+          314,
+          612
+        ],
+        [
+          309,
+          314,
+          612
+        ],
+        [
+          309,
+          302,
+          612
+        ],
+        [
+          309,
+          299,
+          612
+        ],
+        [
+          309,
+          299,
+          611
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 86,
+      "step": {
+        "until": {
+          "scene": "SceneId_NorthroadHollowCrownF1"
+        },
+        "press": "DOWN",
+        "hold": 0.25,
+        "wait": 0.7,
+        "max": 24
+      },
+      "presses": 1
+    },
+    {
+      "i": 87,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 88,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "flags": {
+            "0xba4": 1,
+            "0xba5": 1,
+            "0xba6": 1,
+            "0xba7": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba4": 1,
+          "0xba5": 1,
+          "0xba6": 1,
+          "0xba7": 1
+        },
+        "scene": 308,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 1766,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 40.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 89,
+      "step": {
+        "shot": "returned-open-arch"
+      },
+      "file": "returned-open-arch.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r553/native/connected-shortcut/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 308,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 600.0,
+    "y": 0.0,
+    "z": 600.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 89,
+    "state": {
+      "flags": {},
+      "scene": 308,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 1766,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 40.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "e664fbbf68d50130b0bc1bbded78a47478de3a4816d0efee61e1f0955e3a3d7f",
+    "inputs": 534
+  }
+}

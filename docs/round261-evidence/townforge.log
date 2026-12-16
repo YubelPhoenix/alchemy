@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall/tools/ashfall_devkit/map_factory/townforge.py", line 575, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/ashfall/tools/ashfall_devkit/map_factory/townforge.py", line 564, in main
+    p = Plan(town, a.seed).build(); ext = p.exterior_spec()
+  File "/tmp/ashfall/tools/ashfall_devkit/map_factory/townforge.py", line 200, in build
+    self.layout(); t = self.t; veg = t.get('vegetation', 0.5); clutter = t.get('clutter', 0.5)
+    ~~~~~~~~~~~^^
+  File "/tmp/ashfall/tools/ashfall_devkit/map_factory/townforge.py", line 86, in layout
+    dk = {d['kind']: d for d in self.t['districts']}
+                                ~~~~~~^^^^^^^^^^^^^
+KeyError: 'districts'

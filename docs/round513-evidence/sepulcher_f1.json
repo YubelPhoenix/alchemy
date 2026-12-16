@@ -1,0 +1,1352 @@
+{
+  "id": "sepulcher_f1",
+  "label": "SepulcherF1",
+  "library": "docs/maritime-redevelopment/round240/sepulcher/sepulcher.tsv",
+  "size": [
+    48,
+    40
+  ],
+  "tileset": "map_191",
+  "seed": 240,
+  "note": "Local Sepulcher burial galleries, public overworld link held. R513: proposed west-to-processional court loop; blockout for author review.",
+  "sections": [
+    {
+      "name": "floor",
+      "ops": [
+        {
+          "op": "hall",
+          "maps": [
+            "map_191"
+          ],
+          "mask": [
+            "           ..                                   ",
+            "           ..                                   ",
+            "           ..                                   ",
+            "           ..                                   ",
+            "           ..                                   ",
+            "           ..                                   ",
+            "       .........                                ",
+            "       .........                      ......    ",
+            "       .........                      ......    ",
+            "       .........                      ......    ",
+            "       .........                      ......    ",
+            "       .........                      ......    ",
+            "           ..                         ......    ",
+            "           ..                         ......    ",
+            "           ..         ..........      ......    ",
+            "           ..         ..........         ..     ",
+            "           ..         ..........         ..     ",
+            "           .. .............................     ",
+            "           .. .............................     ",
+            "           .. ..      ..........         ..     ",
+            "           .. ..           ..            ..     ",
+            "           .. ..           ..            ..     ",
+            "           .. ..           ..            ..     ",
+            "           ......          ..            ..     ",
+            "           ......  ......  ..            ..     ",
+            "           ...... ........ ..    ..........     ",
+            "           ...... ........ ..    ..........     ",
+            "           ..................    ..........     ",
+            "           ................................     ",
+            "                  ........ ................     ",
+            "                   ......        ........       ",
+            "                                 ........       ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                     ..         ",
+            "                                                "
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            17,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            17,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            18,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            18,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            18,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            18,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            18,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            19,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            20,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            21,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            22,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            25,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            25,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            25,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            25,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            25,
+            29
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            26,
+            27
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            26,
+            28
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            11,
+            0
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            6
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            15,
+            6
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            15,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            8
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            15,
+            8
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            9,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            10,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            11,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            40,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            42,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            40,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            41,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            42,
+            11
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            41,
+            12
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            42,
+            12
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            43,
+            12
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            41,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            42,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            43,
+            13
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            42,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            43,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            16
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            16
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            15,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            16,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            17,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            23,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            24,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            31,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            32,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            20
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            33,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            34,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            13,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            14,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            33,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain",
+          "at": [
+            34,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "pair",
+          "at": [
+            23,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "pair",
+          "at": [
+            29,
+            15
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            8,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            14,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            39,
+            8
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            42,
+            8
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            34,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            24,
+            16
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            30,
+            16
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            39,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            40,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            9,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "moss",
+          "at": [
+            15,
+            10
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "plain2",
+          "at": [
+            11,
+            2
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "gate",
+          "at": [
+            11,
+            4
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            32,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            32,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            33,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            13,
+            22
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            34,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            17,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            18,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            17,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "wallface",
+          "at": [
+            26,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "rim",
+          "at": [
+            25,
+            30
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bottomcap",
+          "at": [
+            25,
+            31
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            11,
+            0,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 37,
+      "y": 37
+    },
+    {
+      "id": 2,
+      "x": 11,
+      "y": 2
+    }
+  ],
+  "npcs": [
+    {
+      "x": 39,
+      "y": 27
+    },
+    {
+      "x": 12,
+      "y": 25
+    }
+  ],
+  "generator": {
+    "tool": "dunforge",
+    "dungeon": "sepulcher",
+    "floor": 1,
+    "seed": 240,
+    "puzzle": null,
+    "rooms": [
+      {
+        "rect": [
+          33,
+          25,
+          8,
+          7
+        ],
+        "role": "entry"
+      },
+      {
+        "rect": [
+          11,
+          23,
+          6,
+          6
+        ],
+        "role": "cells"
+      },
+      {
+        "rect": [
+          22,
+          14,
+          10,
+          6
+        ],
+        "role": "storage"
+      },
+      {
+        "rect": [
+          38,
+          7,
+          6,
+          8
+        ],
+        "role": "archive"
+      },
+      {
+        "rect": [
+          7,
+          6,
+          9,
+          6
+        ],
+        "role": "key"
+      },
+      {
+        "rect": [
+          19,
+          24,
+          6,
+          7
+        ],
+        "role": "processional burial court"
+      }
+    ],
+    "links": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        5,
+        0
+      ]
+    ]
+  },
+  "locked": [
+    [
+      0,
+      0,
+      48,
+      21
+    ],
+    [
+      0,
+      21,
+      14,
+      13
+    ],
+    [
+      31,
+      21,
+      17,
+      13
+    ],
+    [
+      0,
+      34,
+      48,
+      6
+    ]
+  ]
+}

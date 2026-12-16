@@ -1,0 +1,54 @@
+{
+  "name": "pass459-sanctum-gate-closed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "gate-before"
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "z": {
+          "min": 208,
+          "max": 217
+        },
+        "flags": {
+          "0xce3": 0
+        }
+      }
+    },
+    {
+      "shot": "gate-blocked"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "name": "R364 contact east",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      168,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xa1b",
+      "0xa22",
+      "0xa1a"
+    ],
+    "clear": [
+      "0x89f",
+      "0x9b8",
+      "0xa0e",
+      "0xa00",
+      "0xa01",
+      "0x8dc",
+      "0xbc6",
+      "0x87a"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "20": [
+            144,
+            184
+          ],
+          "17": [
+            152,
+            248
+          ],
+          "18": [
+            168,
+            248
+          ]
+        },
+        "flags": {
+          "0xbc6": 0,
+          "0xa1b": 1
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 4.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 20
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbc6": 1
+        }
+      },
+      "max": 30,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbc6": 1,
+          "0xa1b": 1,
+          "0xa0e": 0,
+          "0xa02": 0
+        },
+        "actor_present": {
+          "20": false
+        },
+        "actor_xz": {
+          "18": [
+            168,
+            248
+          ]
+        },
+        "actor_near": {
+          "17": [
+            152,
+            248,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbc6",
+          "0xa1b",
+          "0xa0e",
+          "0xa02"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Suhalla",
+        "flags": {
+          "0xbc6": 1,
+          "0xa1b": 1,
+          "0xa0e": 0,
+          "0xa02": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "20": false
+        },
+        "actor_xz": {
+          "18": [
+            168,
+            248
+          ]
+        },
+        "actor_near": {
+          "17": [
+            152,
+            248,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

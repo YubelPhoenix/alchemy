@@ -1,0 +1,60 @@
+{
+  "name": "xian-armor",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 6,
+    "xz": [
+      448,
+      576
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x895"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "shot": "second"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

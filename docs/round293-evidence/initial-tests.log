@@ -1,0 +1,10 @@
+........................                                                 [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_shoreline_clusters.py: 11 warnings
+tools/ashfall_devkit/map_factory/test_landscape_lots.py: 1 warning
+tools/ashfall_devkit/map_factory/test_terrain_contract.py: 2 warnings
+  /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/composite.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 14 warnings in 24.05s

@@ -1,0 +1,5 @@
+# R514 — Goma Bridge guard framing
+- Verified clean R513 base `d6c4c86866ac8eaa6383145a97fa2a75225b2142`. Repair documented R479 Isaac occlusion; no text, allocation, map, battle or reward changes; author retains natural run.
+- Actual scene-bound Eventforge check/c generated three speaker calls and fixed camera pan. First candidate above-window left Isaac visible during warning but covered by choice menu; final pan (480,320) moves him right of selector. No changes to guard eligibility, defeat/victory routing, retreat position or legacy exit.
+- English build passes; focused existing Goma tests 5/5. Campaignforge diagnostic 22/22 steps across decline, accept to battle entry and legacy exit; actual native captures and 134 sampled GIF frames across two replays, seven RGB checkpoints match exactly. Yes enters existing looter battle; no victory, natural progression or reward persistence claim.
+- Keep full natural campaign and victory verification open. No main merge or Claude scope edits. Next: existing-content completion; review Sepulcher blockout before dressing; allocations and timing/heap still pending.

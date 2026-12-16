@@ -1,0 +1,1 @@
+{"ok": true, "error": null, "model": {"item": 265, "entry_before": 1801, "entry_after": 1801, "coins_before": 500, "coins_after": 500, "cost": 200, "refusal": null, "outcome": "cancelled", "artifact_stock_changed": false, "scope": "selected repair; any subsequent equip offer declined"}, "rom_sha256": "c30c1aa0f3e49fcf457f82ad0a323e2668c8259a3301164124423dd0130a91a2"}

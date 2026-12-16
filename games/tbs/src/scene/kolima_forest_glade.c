@@ -1,0 +1,238 @@
+/// @file
+/// Kolima Forest (SceneId_KolimaForestGlade), the second of the forest's
+/// five scenes, on the party's way to Tret between SceneId_KolimaForestEntrance
+/// and SceneId_KolimaForestCliff. Three logs lie in the grass to be rolled by
+/// walking into them, and a Nut floats out of reach until Catch pulls it in
+/// (FLAG_KOLIMA_FOREST_NUT_CAUGHT). Until Tret lifts the curse
+/// (FLAG_KOLIMA_CURSE_LIFTED), KolimaPalette_Curse gives the forest redder,
+/// darker colours.
+///
+/// Until the third patch the Nut's actor template row tested Vale's
+/// FLAG_VALE_NUT_CAUGHT rather than FLAG_KOLIMA_FOREST_NUT_CAUGHT, so once
+/// Vale's Nut had been caught this one was never placed.
+///
+/// The scene's name, Glade, is ours, for what sets the scene apart: open grass
+/// and stumps ringed by trees, with no cliff or river
+/// (places/kolima-forest-glade_cursed/map-0.png).
+
+#include "speaker.h"
+#include "flags.h"
+#include "version.h"
+#include "heap_slots.h"
+#include "unit/import.h"
+#include "unit/scene/kolima_forest_glade.h"
+#include "unit/scene/common/actor_orbit.h"
+#include "unit/scene/common/kolima_palette.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "battle.h"
+#include "debug.h"
+#include "field.h"
+#include "game.h"
+#include "graphics.h"
+#include "menu.h"
+#include "minigame.h"
+#include "sound.h"
+#include "system.h"
+#include "types.h"
+#include "event_layer.h"
+#include "pushed_actor.h"
+#include "io_reg.h"
+#include "ability_ids.h"
+#include "scene_tables.h"
+#include "item_ids.h"
+#include "heap.h"
+
+#include "scene_ids.h"
+#include "sprite_ids.h"
+#include "songs.h"
+#include "heart_campaign.h"
+#include "text/msg_ids.h"
+
+/// Kolima Forest's actors, numbering the rows of
+/// gKolimaForestGlade_ActorTemplates.
+enum KolimaForestGladeActorId {
+  /// The three logs.
+  /// ★ Named from what the player sees: logs lying on the forest grass among
+  /// the stumps (its render)
+  ACTOR_FIRST_LOG = ACTOR_FIRST_PLACED,
+  /// The Nut that floats until Catch pulls it in.
+  /// ★ Named from the game: "Nut" (MsgItemName)
+  ACTOR_NUT = ACTOR_FIRST_LOG + 3,
+  ACTOR_HOLLOW_ENTRY = ACTOR_FIRST_LOG + 4
+};
+
+#include "common/staged_actor.h"
+
+#include "hollow_roots.inc"
+
+/// Where the party enters, from SceneId_KolimaForestEntrance and
+/// SceneId_KolimaForestCliff.
+const struct SceneEntrance *KolimaForestGlade_GetEntrances(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF1) return sHollowRootsF1Entrances;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF2) return sHollowRootsF2Entrances;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF3) return sHollowRootsF3Entrances;
+  return gKolimaForestGlade_Entrances;
+}
+
+const struct SceneExitRegion *KolimaForestGlade_GetRegions(void) { return 0; }
+
+/// The ways on into the forest (SceneId_KolimaForestCliff) and back
+/// (SceneId_KolimaForestEntrance).
+const u32 *KolimaForestGlade_GetExits(void) { return gKolimaForestGlade_Exits; }
+
+/// The three logs and the Nut.
+const struct ActorTemplate *KolimaForestGlade_GetActorTemplates(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF1) return sHollowRootsF1Actors;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF2) return sHollowRootsF2Actors;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF3) return sHollowRootsF3Actors;
+  return gKolimaForestGlade_ActorTemplates;
+}
+
+/// Kolima Forest (SceneId_KolimaForestGlade), walking into a log: it rolls
+/// ahead until something stops it.
+static void KolimaForestGlade_PushLog(void) {
+  struct PushedActorProbe result;
+  Event_Start();
+  if (PushedActor_FindClearPosition(&result))
+    Actor_MoveAndRedraw(result);
+  Event_End();
+}
+
+/// Kolima Forest (SceneId_KolimaForestGlade), Catch on the floating Nut (until
+/// FLAG_KOLIMA_FOREST_NUT_CAUGHT): it vanishes and the party finds a Nut.
+static void KolimaForestGlade_CatchNut(void) {
+  Event_Start();
+  Import_ActorSetPosition(ACTOR_NUT, 0, 0);
+  GameFlag_Set(FLAG_KOLIMA_FOREST_NUT_CAUGHT);
+  ItemDisplay_ShowItem(ITEM_NUT, 3);
+  PartyInventory_GiveItem(ITEM_NUT, 0);
+  Event_End();
+}
+
+/// The logs, the Nut and the two ways out.
+const struct Trigger *KolimaForestGlade_GetTriggers(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF1) return sHollowRootsF1Triggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF2) return sHollowRootsF2Triggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF3) return sHollowRootsF3Triggers;
+  return gKolimaForestGlade_Triggers;
+}
+
+/// Sets up the floating Nut and the logs on entry. The Nut floats until it is
+/// caught, the logs mark the cells they cover, and the forest keeps its cursed
+/// colours until the curse is lifted.
+s32 KolimaForestGlade_Initialize(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF1 ||
+      gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF2 ||
+      gSaveBlock.sceneId == (s32)&SceneId_HollowRootsF3) {
+    HollowRoots_Initialize();
+    return 0;
+  }
+
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_INTERLACED_WIPE);
+  if (GameFlag_Get(FLAG_KOLIMA_FOREST_NUT_CAUGHT) == 0) {
+    Scene_FloatNut(ACTOR_NUT);
+  }
+  Scene_RedrawActorFootprint(ACTOR_FIRST_LOG);
+  Scene_RedrawActorFootprint(ACTOR_FIRST_LOG + 1);
+  Scene_RedrawActorFootprint(ACTOR_FIRST_LOG + 2);
+  if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) == 0) {
+    KolimaPalette_Curse(11);
+  }
+  return 0;
+}
+
+#include "common/kolima_palette.h"
+#include "common/actor_orbit.h"
+
+/// Pixel step by direction: X in the upper halfword, Z in the lower.
+#define DIRECTION_STEP(dx, dz) (((dx) << 16) | ((dz) & 0xffff))
+
+s32 gPushedActor_DirectionSteps[] = {
+    DIRECTION_STEP(16, 0),  DIRECTION_STEP(16, 0),  DIRECTION_STEP(16, 0),
+    DIRECTION_STEP(0, 16),  DIRECTION_STEP(0, 16),  DIRECTION_STEP(0, 16),
+    DIRECTION_STEP(0, 16),  DIRECTION_STEP(-16, 0), DIRECTION_STEP(-16, 0),
+    DIRECTION_STEP(-16, 0), DIRECTION_STEP(-16, 0), DIRECTION_STEP(0, -16),
+    DIRECTION_STEP(0, -16), DIRECTION_STEP(0, -16), DIRECTION_STEP(0, -16),
+    DIRECTION_STEP(16, 0),
+};
+
+// clang-format off
+u32 gPushedActor_FootprintKinds[] = {
+    207, 205, 228, 229, 298, 297,
+};
+
+s32 gPushedActor_FootprintBounds[] = {
+    -32, -8, 32, 8,
+    -8, -32, 8, 32,
+    -32, -16, 32, 0,
+    -8, -32, 8, 32,
+    -32, -8, 32, 8,
+    -8, -32, 8, 32,
+};
+
+struct SceneEntrance gKolimaForestGlade_Entrances[] = {
+    { 0, CONDITION_ALWAYS, 209, 0, 279, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { KOLIMA_FOREST_GLADE_FROM_KOLIMA_FOREST_ENTRANCE, CONDITION_ALWAYS, 480, 0, 376, FACING_WEST, 0, -1, -1, -1, -1, 0 },
+    { KOLIMA_FOREST_GLADE_FROM_KOLIMA_FOREST_CLIFF, CONDITION_ALWAYS, 312, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { 3, CONDITION_ALWAYS, 408, 0, 328, FACING_EAST, 0, -1, -1, -1, -1, 0 },
+    { SCENE_TABLE_END },
+};
+
+/// KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_CLIFF on into the forest, and
+/// KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_ENTRANCE back.
+u32 gKolimaForestGlade_Exits[] = {
+    SCENE_EXITS(KolimaForestGlade),
+    SCENE_EXIT(KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_CLIFF, KolimaForestCliff, KOLIMA_FOREST_CLIFF_FROM_KOLIMA_FOREST_GLADE),
+    SCENE_EXIT(KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_ENTRANCE, KolimaForestEntrance, KOLIMA_FOREST_ENTRANCE_FROM_KOLIMA_FOREST_GLADE),
+    SCENE_EXITS(HollowRootsF1),
+    SCENE_EXIT(1, KolimaForestGlade, 3),
+    SCENE_EXIT(2, HollowRootsF2, 1),
+    SCENE_EXITS(HollowRootsF2),
+    SCENE_EXIT(1, HollowRootsF1, 2),
+    SCENE_EXIT(2, HollowRootsF3, 1),
+    SCENE_EXITS(HollowRootsF3),
+    SCENE_EXIT(1, HollowRootsF2, 2),
+    SCENE_EXIT(2, HollowRootsF1, 1),
+    SCENE_EXITS_END,
+};
+
+/// Until the third patch the Nut's actor template tested Vale's FLAG_VALE_NUT_CAUGHT, not the flag
+/// catching it sets.
+struct ActorTemplate gKolimaForestGlade_ActorTemplates[] = {
+    { SPRITE_LOG_NORTH_SOUTH, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(360), 0, PIXELS(368), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_LOG_WEST_EAST, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(160), 0, PIXELS(392), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_LOG_NORTH_SOUTH, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(136), 0, PIXELS(336), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+#if !TBS_PATCH_3
+    { SPRITE_BLANK, FLAG_VALE_NUT_CAUGHT, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(280), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+#else
+    { SPRITE_BLANK, FLAG_KOLIMA_FOREST_NUT_CAUGHT, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(280), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+#endif
+    { SPRITE_STUMP, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MOVEMENT_TYPE_STAND,
+      PIXELS(376), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+// clang-format on
+
+struct Trigger gKolimaForestGlade_Triggers[] = {
+    {TRIGGER_EXIT, 1, CONDITION_ALWAYS,
+     KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_CLIFF},
+    {TRIGGER_EXIT, 2, CONDITION_ALWAYS,
+     KOLIMA_FOREST_GLADE_TO_KOLIMA_FOREST_ENTRANCE},
+    {TRIGGER_STEP | STEP_TRIGGER_FLAG_WALKING, 10, CONDITION_ALWAYS,
+     EVENT(KolimaForestGlade_PushLog)},
+    {PSYNERGY_ON_ACTOR(ABILITY_CATCH), ACTOR_NUT, FLAG_KOLIMA_FOREST_NUT_CAUGHT,
+     EVENT(KolimaForestGlade_CatchNut)},
+    {TRIGGER_TALK, ACTOR_HOLLOW_ENTRY, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), EVENT(HollowRoots_Enter)},
+    {TRIGGERS_END},
+};
+
+// The .bss order follows the first declarations (externs in field.h).
+u8 gKolimaPalette_Healthy[1792] __attribute__((section(".bss")));
+u8 gKolimaPalette_Cursed[896] __attribute__((section(".bss")));

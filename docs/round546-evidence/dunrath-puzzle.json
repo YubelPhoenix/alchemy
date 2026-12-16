@@ -1,0 +1,1550 @@
+{
+  "scenario": "R545 Dunrath annex native Move, record clue, inside save and persisted escape",
+  "rom_sha256": "6313161c7a95c3d28a94b5d831b404c5f305afa710067eecb931f3ccae05a2bd",
+  "elf_sha256": "7d2d7e6d668881029ff637070c9a3908127d12702f0455a0417212a3e22e7dca",
+  "scenario_sha256": "642aadc74945dee40aa6fc5f68672a345e6efe2349fe9d3b5b34305666b1d7ad",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF2",
+    "entrance": 1,
+    "xz": [
+      296,
+      360
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1"
+    ],
+    "clear": [
+      "0xba2",
+      "0xba3"
+    ],
+    "shortcut_l": "0x8c",
+    "coins": 200
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadDunrathCitadelF2",
+          "actor_xz": {
+            "9": [
+              296,
+              328
+            ]
+          },
+          "coins": 200
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 702,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          328.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "closed"
+      },
+      "file": "closed.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "z": {
+            "min": 335,
+            "max": 360
+          },
+          "actor_xz": {
+            "9": [
+              296,
+              328
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 756,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 342.4776306152344,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          328.0
+        ]
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "blocked"
+      },
+      "file": "blocked.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "walk_to": [
+          296,
+          344
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            20
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 1,
+        "waypoints": [
+          [
+            296,
+            344
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 756,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 342.4776306152344,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          296,
+          342
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "press": "L",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "north1-cast"
+      },
+      "file": "north1-cast.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "UP",
+        "hold": 1.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "9": [
+              296,
+              312
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1153,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 342.4776306152344,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 14,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          312.0
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "north1-moved"
+      },
+      "file": "north1-moved.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          296,
+          328
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            19
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 2,
+        "waypoints": [
+          [
+            296,
+            328
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1192,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 330.50347900390625,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 14,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          296,
+          342
+        ],
+        [
+          306,
+          296,
+          333
+        ],
+        [
+          306,
+          296,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "press": "L",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "north2-cast"
+      },
+      "file": "north2-cast.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "press": "UP",
+        "hold": 1.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "9": [
+              296,
+              296
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1590,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 327.0240478515625,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 12,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          296.0
+        ]
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "north2-moved"
+      },
+      "file": "north2-moved.png"
+    },
+    {
+      "i": 20,
+      "step": {
+        "walk_to": [
+          296,
+          312
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            18
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 2,
+        "waypoints": [
+          [
+            296,
+            312
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1629,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 315.0498962402344,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 12,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          296,
+          327
+        ],
+        [
+          306,
+          296,
+          318
+        ],
+        [
+          306,
+          296,
+          315
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 21,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 22,
+      "step": {
+        "press": "L",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "shot": "north3-cast"
+      },
+      "file": "north3-cast.png"
+    },
+    {
+      "i": 24,
+      "step": {
+        "press": "UP",
+        "hold": 1.3,
+        "wait": 3
+      }
+    },
+    {
+      "i": 25,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "9": [
+              296,
+              280
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2026,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 311.5704650878906,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          280.0
+        ]
+      }
+    },
+    {
+      "i": 26,
+      "step": {
+        "shot": "north3-moved"
+      },
+      "file": "north3-moved.png"
+    },
+    {
+      "i": 27,
+      "step": {
+        "walk_to": [
+          296,
+          296
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            17
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 2,
+        "waypoints": [
+          [
+            296,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2066,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 298.59324645996094,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          296,
+          312
+        ],
+        [
+          306,
+          296,
+          301
+        ],
+        [
+          306,
+          296,
+          299
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "shot": "inside"
+      },
+      "file": "inside.png"
+    },
+    {
+      "i": 29,
+      "step": {
+        "walk_to": [
+          328,
+          280
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            17
+          ],
+          [
+            20,
+            16
+          ],
+          [
+            21,
+            16
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            328,
+            296
+          ],
+          [
+            328,
+            280
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2178,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 283.22715759277344,
+        "facing": 61440,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          296,
+          299
+        ],
+        [
+          306,
+          318,
+          298
+        ],
+        [
+          306,
+          324,
+          298
+        ],
+        [
+          306,
+          324,
+          298
+        ],
+        [
+          306,
+          324,
+          286
+        ],
+        [
+          306,
+          324,
+          283
+        ],
+        [
+          306,
+          325,
+          283
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 30,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.9
+      }
+    },
+    {
+      "i": 32,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2270,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 279.7477264404297,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 33,
+      "step": {
+        "shot": "ledger-check"
+      },
+      "file": "ledger-check.png"
+    },
+    {
+      "i": 34,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 35,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2351,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 279.7477264404297,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "shot": "ledger-record"
+      },
+      "file": "ledger-record.png"
+    },
+    {
+      "i": 37,
+      "step": {
+        "free": true,
+        "max": 20,
+        "wait": 0.5,
+        "reject_menu": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 38,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "coins": 200,
+          "flags": {
+            "0xba0": 1,
+            "0xba1": 1,
+            "0xba2": 0,
+            "0xba3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2412,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 279.7477264404297,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 39,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xba0",
+            "0xba1",
+            "0xba2",
+            "0xba3"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-39.png",
+      "file_saved": "save-done-39.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "394610b4b96141dcf5110effcd70792d821950232d1346b8974449f268918dce",
+        "after_sha256": "dc691488da2cc9cff3219da25e4e900f2d4926859cce342d4715c7c28fe73d18",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              15,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              13,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "394610b4b96141dcf5110effcd70792d821950232d1346b8974449f268918dce"
+        },
+        "file": "native-save-39.sav"
+      },
+      "saved_file": {
+        "scene": 306,
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "coins": 200
+      }
+    },
+    {
+      "i": 40,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "dc691488da2cc9cff3219da25e4e900f2d4926859cce342d4715c7c28fe73d18",
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 279.7477264404297,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 41,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadDunrathCitadelF2",
+          "actor_xz": {
+            "9": [
+              296,
+              280
+            ]
+          },
+          "coins": 200
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 325.43182373046875,
+        "y": 0.0,
+        "z": 279.7477264404297,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "9": [
+          296.0,
+          280.0
+        ]
+      }
+    },
+    {
+      "i": 42,
+      "step": {
+        "shot": "inside-reloaded"
+      },
+      "file": "inside-reloaded.png"
+    },
+    {
+      "i": 43,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.16,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 44,
+      "step": {
+        "shot": "annex-east"
+      },
+      "file": "annex-east.png"
+    },
+    {
+      "i": 45,
+      "step": {
+        "walk_to": [
+          296,
+          296
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            17
+          ],
+          [
+            20,
+            16
+          ],
+          [
+            21,
+            16
+          ]
+        ],
+        "tol": 5,
+        "budget": 150
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            296,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 769,
+        "x": 300.4177551269531,
+        "y": 0.0,
+        "z": 292.72486877441406,
+        "facing": 32768,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          325,
+          288
+        ],
+        [
+          306,
+          307,
+          288
+        ],
+        [
+          306,
+          307,
+          288
+        ],
+        [
+          306,
+          307,
+          288
+        ],
+        [
+          306,
+          307,
+          293
+        ],
+        [
+          306,
+          300,
+          293
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 46,
+      "step": {
+        "shot": "annex-threshold"
+      },
+      "file": "annex-threshold.png"
+    },
+    {
+      "i": 47,
+      "step": {
+        "walk_to": [
+          296,
+          328
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            17
+          ]
+        ],
+        "tol": 5,
+        "budget": 150
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            296,
+            328
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 827,
+        "x": 298.1214294433594,
+        "y": 0.0,
+        "z": 323.2820587158203,
+        "facing": 16384,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          300,
+          293
+        ],
+        [
+          306,
+          298,
+          317
+        ],
+        [
+          306,
+          298,
+          323
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 48,
+      "step": {
+        "walk_to": [
+          312,
+          344
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            22
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            296,
+            344
+          ],
+          [
+            312,
+            344
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 910,
+        "x": 309.0097961425781,
+        "y": 0.0,
+        "z": 341.74986267089844,
+        "facing": 0,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          298,
+          323
+        ],
+        [
+          306,
+          298,
+          338
+        ],
+        [
+          306,
+          298,
+          341
+        ],
+        [
+          306,
+          298,
+          341
+        ],
+        [
+          306,
+          307,
+          342
+        ],
+        [
+          306,
+          309,
+          342
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 49,
+      "step": {
+        "shot": "escaped"
+      },
+      "file": "escaped.png"
+    },
+    {
+      "i": 50,
+      "step": {
+        "walk_to": [
+          360,
+          408
+        ],
+        "map": "fab_dunrath_citadel_f2",
+        "avoid": [
+          [
+            18,
+            22
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "tol": 4,
+        "budget": 150
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            312,
+            360
+          ],
+          [
+            344,
+            360
+          ],
+          [
+            344,
+            392
+          ],
+          [
+            360,
+            392
+          ],
+          [
+            360,
+            408
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1138,
+        "x": 356.57606506347656,
+        "y": 0.0,
+        "z": 404.89707946777344,
+        "facing": 16384,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          306,
+          309,
+          342
+        ],
+        [
+          306,
+          309,
+          354
+        ],
+        [
+          306,
+          309,
+          354
+        ],
+        [
+          306,
+          332,
+          358
+        ],
+        [
+          306,
+          340,
+          358
+        ],
+        [
+          306,
+          340,
+          358
+        ],
+        [
+          306,
+          340,
+          383
+        ],
+        [
+          306,
+          340,
+          388
+        ],
+        [
+          306,
+          340,
+          388
+        ],
+        [
+          306,
+          353,
+          390
+        ],
+        [
+          306,
+          357,
+          390
+        ],
+        [
+          306,
+          357,
+          390
+        ],
+        [
+          306,
+          357,
+          402
+        ],
+        [
+          306,
+          357,
+          405
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 51,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadDunrathCitadelF2",
+          "coins": 200,
+          "flags": {
+            "0xba0": 1,
+            "0xba1": 1,
+            "0xba2": 0,
+            "0xba3": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba0": 1,
+          "0xba1": 1,
+          "0xba2": 0,
+          "0xba3": 0
+        },
+        "scene": 306,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1138,
+        "x": 356.57606506347656,
+        "y": 0.0,
+        "z": 404.89707946777344,
+        "facing": 16384,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 10,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 52,
+      "step": {
+        "shot": "gallery-return"
+      },
+      "file": "gallery-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/alchemy/docs/round545-evidence/puzzle.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 306,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 582,
+    "x": 296.0,
+    "y": 0.0,
+    "z": 360.0,
+    "facing": 49152,
+    "coins": 200,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 52,
+    "state": {
+      "flags": {},
+      "scene": 306,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1138,
+      "x": 356.57606506347656,
+      "y": 0.0,
+      "z": 404.89707946777344,
+      "facing": 16384,
+      "coins": 200,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 10,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "c17a5284aefc5f5549a04e792a2bd30b2d1149ed672a49f4e9cf9887b4903b25",
+    "inputs": 168
+  }
+}

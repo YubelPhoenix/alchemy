@@ -1,0 +1,159 @@
+...F......                                                               [100%]
+=================================== FAILURES ===================================
+__________________ test_decline_preserves_first_confrontation __________________
+
+    def test_decline_preserves_first_confrontation():
+        body=section('lalivero.c','  // Declining the challenge must not consume','  // Only a confirmed request for the single-enemy campaign formation')
+        flags=sorted(set(re.findall(r'FLAG_\w+',body)))
+        messages=sorted(set(re.findall(r'Msg\w+',body)))
+>       run_c('''#include <assert.h>
+    #include <string.h>
+    enum{ACTOR_PARTY_LEADER,ACTOR_MIA,FACING_SOUTH,KEGARE_X=392,KEGARE_Z=312};
+    '''+'enum{'+','.join(flags)+'};\nenum{'+','.join(messages)+'};\n'+f'#define NFLAGS {len(flags)}\n'+'''
+    static int decision,flags[NFLAGS],ended,message,count,logbuf[64];
+    static void Event_SetMessageId(int m){message=m;}
+    static void show(void){assert(count<64);logbuf[count++]=message;}
+    static void FieldMessage_ShowAtActor(int actor,int arg){assert(message==MsgWeyardKegareChallengeChoice);show();}
+    static int Event_AskYesNoWithActorAnimation(int a,int b){return decision;}
+    static void Event_ShowMessageAndWait(int a,int b){assert(message==MsgWeyardKegareChallengeDefer);show();}
+    static void Event_ShowMessageThenWait(int a,int b,int c){if(message==MsgWeyardKegareMiaDefer)assert(a==ACTOR_MIA);show();}
+    static void Actor_FaceDirection(int a,int b,int c){}
+    static void Actor_FaceActor(int a,int b,int c){}
+    static int Lalivero_StageKegareMia(int a){return 1;}
+    static int Lalivero_FrameKegare(int a,int staged){return staged;}
+    static int Lalivero_KegareSpeaker(int a,int framed){assert(framed==1);return a;}
+    static void Actor_WalkToAndWait(int a,int x,int z){}
+    #define PIXELS(x) (x)
+    static void Actor_SetPosition(int a,int x,int z){assert(x==392&&z==312);}
+    static void FieldCamera_FollowActor(int a,int keep){}
+    static void Lalivero_UnstageKegareMia(int a){assert(a==1);}
+    static void Event_WaitFrames(int n){}
+    static void Event_End(void){ended++;}
+    static int GameFlag_Get(int f){return flags[f];}
+    static void GameFlag_Set(int f){assert(f==FLAG_DARK_KEGARE_MET);flags[f]=1;}
+    static void challenge(void){int actor=24,staged,framed;
+    '''+body+'''}
+    int main(void){for(int mask=0;mask<(1<<NFLAGS);mask++)for(decision=0;decision<2;decision++){
+    for(int f=0;f<NFLAGS;f++)flags[f]=(mask>>f)&1;
+    int met=flags[FLAG_DARK_KEGARE_MET];ended=count=0;challenge();
+    assert(flags[FLAG_DARK_KEGARE_MET]==(met||!decision));assert(ended==decision);
+    for(int f=0;f<NFLAGS;f++)if(f!=FLAG_DARK_KEGARE_MET)assert(flags[f]==((mask>>f)&1));
+    int expected[64],n=0;
+    #define SAY(m) expected[n++]=m
+    #define HAS(f) flags[f]
+    SAY(MsgWeyardKegareChallengeChoice);
+    if(decision){SAY(MsgWeyardKegareChallengeDefer);SAY(MsgWeyardKegareMiaDefer);}
+    else{
+     if(met){SAY(MsgWeyardKegareChallengeReturn);}
+     else{
+      if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardKegareReunionOpening);SAY(MsgWeyardKegareReunionForest);}
+      else if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)){SAY(MsgWeyardKegareTrustBattle);}
+      else{SAY(MsgDarkKegareRise);SAY(MsgDarkKegareIsaac);}
+      if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)&&HAS(FLAG_JEZERA_KEGARE_LALIVERO_MET)){SAY(MsgJezeraKegareChallengeMia);SAY(MsgJezeraKegareChallengeKegare);}
+      SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionName:MsgDarkKegareName);
+      if(HAS(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)){SAY(MsgWeyardKegareLaliveroRecall);}
+      if(HAS(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)){SAY(MsgWeyardKegareRouteMia);SAY(MsgWeyardKegareRouteAnswer);}
+      if(HAS(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)){SAY(MsgWeyardKegareAltinMia);SAY(MsgWeyardKegareAltinAnswer);}
+      if(HAS(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)){
+       SAY(MsgWeyardKegareMedicineMia);SAY(MsgWeyardKegareMedicineAnswer);
+       if(HAS(FLAG_WEYARD_ALTIN_SHOP_CLEARED)){SAY(MsgWeyardKegareMinerMia);SAY(MsgWeyardKegareMinerAnswer);}
+       if(HAS(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)){SAY(MsgWeyardKegareRestitutionMia);SAY(MsgWeyardKegareRestitutionAnswer);}
+      }
+      if(HAS(FLAG_WEYARD_KEGARE_XIAN_RELIEF)){
+       if(HAS(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)){SAY(HAS(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed);SAY(MsgWeyardKegareManifestAnswer);}
+       else{SAY(MsgWeyardKegareManifestUnrecorded);SAY(MsgWeyardKegareManifestUnrecordedAnswer);}
+      }
+      SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionMia:MsgDarkKegareMiaRefutes);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionThreat:MsgDarkKegareThreatens);
+     }
+     SAY(MsgDarkKegareMiaResolves);SAY(MsgDarkKegareIsaacReady);
+    }
+    assert(count==n);assert(!memcmp(logbuf,expected,n*sizeof(int)));
+    }return 0;}
+    ''')
+
+tools/qa/test_pass457_kegare_challenge.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:16: in run_c
+    subprocess.run([str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['/tmp/tmp0gfg7ort/test'],), kwargs = {}
+process = <Popen: returncode: -6 args: ['/tmp/tmp0gfg7ort/test']>, stdout = None
+stderr = None, retcode = -6
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/tmp/tmp0gfg7ort/test']' died with <Signals.SIGABRT: 6>.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+test: /tmp/tmp0gfg7ort/test.c:210: main: Assertion `count==n' failed.
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_kegare_challenge.py::test_decline_preserves_first_confrontation - subprocess.CalledProcessError: Command '['/tmp/tmp0gfg7ort/test']' died with <Signals.SIGABRT: 6>.
+1 failed, 9 passed in 1.63s

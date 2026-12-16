@@ -1,0 +1,153 @@
+{
+  "name": "tret-recovery-connected-tret-laurel",
+  "note": "Diagnostic fixture with four party members and post-Tret pending root defense; no Laurel clue set. Controller-only Mind Read afterward.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaForestTree",
+    "entrance": 3,
+    "xz": [
+      328,
+      228
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x844",
+      "0xabc"
+    ],
+    "clear": [
+      "0x845",
+      "0xabd",
+      "0xabe",
+      "0xabf"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0x844": 1,
+          "0x845": 0,
+          "0xabc": 1,
+          "0xabd": 0,
+          "0xabe": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 2.5
+    },
+    {
+      "shot": "tret-thought"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xabd": 0,
+          "0xabe": 1,
+          "0xabc": 1,
+          "0x845": 0
+        }
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xabd": 0,
+          "0xabe": 1,
+          "0xabc": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        300
+      ],
+      "map": "Field_Map045",
+      "tol": 5,
+      "budget": 60,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ],
+      "expect_scene": "SceneId_KolimaForestTree"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.3
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 2.5
+    },
+    {
+      "shot": "laurel-after-tret"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xabd": 1,
+          "0xabe": 1,
+          "0xabc": 1,
+          "0x845": 0
+        }
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xabc",
+          "0xabd",
+          "0xabe",
+          "0x845"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0xabc": 1,
+          "0xabd": 1,
+          "0xabe": 1,
+          "0x845": 0
+        }
+      }
+    },
+    {
+      "shot": "both-clues-continue"
+    }
+  ]
+}

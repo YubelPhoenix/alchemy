@@ -1,0 +1,28 @@
+{
+  "round": 549,
+  "base": "1b4addc3cc74bb432ffd126a8b5c7bb28548a45b",
+  "rom_sha256": "6ad918a3a6d8d0059b05bceb02b35a32a8d7ca73c78b1a948fca5ddeb35bd504",
+  "elf_sha256": "961c0e7052b765a5c10fcc3d1b366e62a61392b95f5e5e54757caa96c0d973bd",
+  "new_walkable_cells": 32,
+  "native_height_pixels": 32,
+  "native_scenarios": 3,
+  "native_steps": 117,
+  "native_replay_checks": 27,
+  "host_tests": 14,
+  "ashcol_warnings": 4,
+  "scope": "Western raised gallery, two graded approaches, retaining-wall controls, Save/Continue and original rites regression; seeded diagnostic only. No new allocations or reward changes. Full visual approval and natural route remain open.",
+  "artifacts": {
+    "Ashfall-R549-native-overview.png": {
+      "sha256": "e0382e07b4b7332b192026a1bda68fa0affe6c56e848a64669c97aea8a84a001",
+      "bytes": 52373
+    },
+    "Ashfall-R549-native-contact-sheet.png": {
+      "sha256": "f4d5042efa63c1866352d2e2637890c7c15d55b9f3ccca168b5fcee0b63b090e",
+      "bytes": 312287
+    },
+    "Ashfall-R549-native-traversal.gif": {
+      "sha256": "09ebf3659b0450a663dce87aa6e304d2e70a426ba3b094336b6558a462965e1f",
+      "bytes": 2538123
+    }
+  }
+}

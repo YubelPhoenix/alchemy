@@ -1,0 +1,3 @@
+# Preserve original departure motive.
+07463	message	You still mean to send\nthis ship out? Even after\nthe last ship vanished?{end_wait}
+07464	message	If we turn them away,\nwe lose every fare.\nWe cannot afford that.{end_wait}

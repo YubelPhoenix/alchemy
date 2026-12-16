@@ -1,0 +1,62 @@
+[
+  {
+    "id": "df_furnished_review_f1",
+    "kind": "METATILES",
+    "bytes": 35,
+    "sha256": "bb3ae25cf737db6dc6d8fa57ad4120002c9de065a5ebf710b36749213074c482"
+  },
+  {
+    "id": "df_furnished_review_f1",
+    "kind": "SHAPES",
+    "bytes": 6,
+    "sha256": "d48ebae5f6e43212cb9c6f70a48c3bac2a140d56d56c160bba68cee94b5a57dd"
+  },
+  {
+    "id": "df_furnished_review_f1",
+    "kind": "GRID",
+    "bytes": 1199,
+    "sha256": "4bcfcc4ae1580cd68dfb725151cc8cdf095d50aadc0a5737833343c5654045e1"
+  },
+  {
+    "id": "df_furnished_review_f1",
+    "kind": "ANIMATION",
+    "bytes": 614,
+    "sha256": "67d33a9c1c832399f7d404fbab7cc6479f822bc1f4ef86a3010181875343b25d"
+  },
+  {
+    "id": "df_furnished_review_f1",
+    "kind": "BLEND",
+    "bytes": 37,
+    "sha256": "bbf7ec7361c55248f32d50360f138a2284db6326d3c6513b60b7c970929ab219"
+  },
+  {
+    "id": "df_furnished_review_f2",
+    "kind": "METATILES",
+    "bytes": 35,
+    "sha256": "bb3ae25cf737db6dc6d8fa57ad4120002c9de065a5ebf710b36749213074c482"
+  },
+  {
+    "id": "df_furnished_review_f2",
+    "kind": "SHAPES",
+    "bytes": 6,
+    "sha256": "d48ebae5f6e43212cb9c6f70a48c3bac2a140d56d56c160bba68cee94b5a57dd"
+  },
+  {
+    "id": "df_furnished_review_f2",
+    "kind": "GRID",
+    "bytes": 1234,
+    "sha256": "244fdcd97f11b36cc63580ffc2a0f9b1717e3704c6ffa99770e5056a9ac34ca3"
+  },
+  {
+    "id": "df_furnished_review_f2",
+    "kind": "ANIMATION",
+    "bytes": 614,
+    "sha256": "67d33a9c1c832399f7d404fbab7cc6479f822bc1f4ef86a3010181875343b25d"
+  },
+  {
+    "id": "df_furnished_review_f2",
+    "kind": "BLEND",
+    "bytes": 37,
+    "sha256": "bbf7ec7361c55248f32d50360f138a2284db6326d3c6513b60b7c970929ab219"
+  }
+]

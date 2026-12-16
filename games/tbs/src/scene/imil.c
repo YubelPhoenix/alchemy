@@ -1,0 +1,2555 @@
+/// @file
+/// Imil, the snowbound village north of the Goma Range, near the lighthouse
+/// that long ago held the Water of Hermes, and its houses and Sanctum.
+/// Mia, the healer the party meets here, is of the Mercury Clan, who once
+/// lived in Imil and guarded the lighthouse; she is the last of them.
+///
+/// An epidemic has struck the village. Until the party has beaten Saturos at
+/// Mercury Lighthouse (FLAG_SATUROS_BEATEN_AT_MERCURY), by which time the
+/// lighthouse is lit and the fountain at its foot flows again, the villagers
+/// are sick or waiting for Mia; afterwards both scenes take their cured
+/// actor templates and lines, and the villagers talk of Mia leaving with the
+/// party. Some lines also change while she travels with them
+/// (FLAG_IN_PARTY(MIA)).
+///
+/// - Imil (SceneId_Imil), the village. A young man shivers and sneezes in the
+///   snow, waiting for Mia, and a strongman counts out his exercises against
+///   the cold. Six doors (step triggers 51 to 56) open into the houses, the
+///   shops, the inn and the Sanctum (SceneId_IceRooms),
+///   IMIL_TO_WORLD_MAP_SOUTH and IMIL_TO_WORLD_MAP_NORTH lead out to the World
+///   Map, and the way north (step trigger 4) leads into Imil Falls Cave; coming
+///   back out of it (IMIL_FROM_IMIL_FALLS_CAVE) the leader walks down into the
+///   village. Two tasks run while the party is here: one makes smoke rise
+///   from the five houses' chimneys, staggered over each second, and one turns
+///   the leader's footprints in the snow off on the frozen river that runs down
+///   from the falls and on the raised ground under the big tree, and on
+///   elsewhere. Stepping onto ice
+///   (metatile behavior 90) slides the leader in the held direction, turning
+///   toward it as he goes, until a blocked cell or one too high stops him. Move
+///   pushes the snowman only when cast from the snow, not from the river's ice
+///   or the raised ground, and once it lands at cell (15, 7) it stays there for
+///   the rest of the visit (a temporary flag). Searching finds 9 coins, a Vial
+///   and a Lucky Medal.
+/// - Ice rooms (SceneId_IceRooms), a sheet of rooms drawn in ice, all of them
+///   Imil's: inside the houses, the shops and the inn, whose area name is Imil;
+///   by ICE_ROOMS_FROM_IMIL_EAST_NORTHEAST the same scene is the Imil Sanctum.
+///   While the epidemic lasts the weapon and armor sellers are sick: searching
+///   their counters pans the camera to them, and they say the shop is closed.
+///   The item seller's daughter minds that shop for her mother. In the Sanctum
+///   Mia's two apprentices keep her place: Justin offers healing across the
+///   counter, the first time saying he can act as the party's healer
+///   (FLAG_IMIL_JUSTIN_OFFERED_HEALING), and Megan asks whether the party has
+///   visited the old couple who live near the entrance of town, where Mia went
+///   (FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE). In the old couple's house
+///   (ICE_ROOMS_HOUSE_SOUTHWEST) the old man moans for help, and talking to him
+///   sends his wife hurrying to fetch Mia. Either sets FLAG_IMIL_MIA_SENT_FOR,
+///   which changes the couple's lines and where they stand.
+///
+///   Mia's healing is this scene's first event. Entering the old
+///   couple's house once Megan has told the party where Mia went,
+///   before they have met her, finds her at the old man's bedside: she heals
+///   him with Ply, asks who the party are, and the Mercury Lighthouse flashes.
+///   `Was that... the lighthouse?` She runs out, and the party follows her
+///   (FLAG_IMIL_MET_MIA); at the lighthouse she goes on with them. Afterwards
+///   the old man lies in bed feeling much better, and talking or Mind Read
+///   across the bed (ACTOR_OLD_MANS_BED) reaches him.
+///
+///   Once Saturos is beaten the sellers are well and open their shops across
+///   the counters. The second event is Mia's farewell, the first time the
+///   party then enters the Sanctum (FLAG_IMIL_MIA_SAID_FAREWELL): her
+///   apprentices tell her the lighthouse has been lit, and Mia tells them she
+///   will join Isaac's quest to protect the world. They promise to protect
+///   Imil themselves, as members of the Mercury Clan, and she leaves the
+///   village in their hands, Megan and Justin. Searching finds an Empty
+///   Bottle, a Sleep Bomb and Lucky Pepper, the last from the oven with the
+///   stew, whose find always answers first, so the stew's line is unused.
+
+#include "script_operands.h"
+#include "animspr.h"
+#include "version.h"
+#include "save_block.h"
+#include "world_state.h"
+#include "keystate.h"
+#include "scene_ids.h"
+#include "unit/scene/imil.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "unit/field/field.h"
+#include "unit/runtime/runtime.h"
+#include "battle.h"
+#include "debug.h"
+#include "field.h"
+#include "game.h"
+#include "graphics.h"
+#include "menu.h"
+#include "minigame.h"
+#include "sound.h"
+#include "system.h"
+#include "heap_slots.h"
+#include "types.h"
+#include "text/msg_ids.h"
+#include "event_layer.h"
+#include "scene_tables.h"
+#include "field_effect.h"
+#include "fx_work.h"
+#include "speaker.h"
+#include "event_inline.h"
+#include "iwram_call.h"
+#include "frame.h"
+#include "ability_ids.h"
+#include "item_ids.h"
+#include "actor_script.h"
+#include "fixed_math.h"
+#include "palbuf.h"
+#include "io_reg.h"
+#include "map_grid.h"
+#include "map_grid_scroll.h"
+#include "macros.h"
+#include "flags.h"
+#include "character_ids.h"
+#include "songs.h"
+#include "sarah_fight.h"
+
+/// The village's actors (Imil), numbering
+/// gImil_TownActorTemplates' rows, and
+/// gImil_TownActorTemplatesCured's, from ACTOR_FIRST_PLACED.
+enum ImilVillageActorId {
+  /// A young man, shivering and sneezing.
+  /// ★ Named from the game: "Brrrrr... Ah-choo!!! I'm freezing!"
+  /// (MsgImilBrrrrrChooImFreezingMia)
+  ACTOR_FREEZING_YOUNG_MAN = ACTOR_FIRST_PLACED,
+  /// A small boy.
+  /// ★ Named from the game: "Hi! Are you new in Imil?" (MsgImilHiNewInImil)
+  ACTOR_GREETING_BOY,
+  /// A strongman counting his exercises in the snow. "One, two, three, four..."
+  /// ★ Named from the game: "You have to keep in shape if you don't want to
+  /// get sick!" (MsgImilPeopleGetSickBecauseTheyStay)
+  ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+  /// Move pushes it.
+  /// ★ Named from what the player sees: a snowman with a red cap and a green
+  /// scarf by the frozen pond (its render)
+  ACTOR_SNOWMAN,
+  /// The five thieves of Mia's first interlude (FLAG_DARK_MIA_THIEVES_ACTIVE),
+  /// parked out of sight until Imil_MiaThievesBegin and
+  /// Imil_MiaThievesSecondFight place them. Not in the cured village.
+  ACTOR_HIRED_THIEF_WEST,
+  ACTOR_HIRED_THIEF_EAST,
+  ACTOR_HIRED_THIEF_MIDDLE,
+  ACTOR_THIEF_CHIEF,
+  ACTOR_FOURTH_THIEF,
+  ACTOR_WEYARD_SARAH,
+  ACTOR_WEYARD_TRAVELER
+};
+
+// Cured-town rows 4 and 5 replace the absent interlude-only thieves.
+enum { ACTOR_WEYARD_HEART_IMIL = ACTOR_HIRED_THIEF_WEST,
+       ACTOR_WEYARD_MYSTERY_IMIL = ACTOR_HIRED_THIEF_EAST,
+       ACTOR_WEYARD_KEGARE_IMIL = ACTOR_HIRED_THIEF_MIDDLE };
+
+/// The actors of the houses and the Sanctum (IceRooms), numbering
+/// gImil_InteriorActorTemplates' rows from ACTOR_FIRST_PLACED; the rows
+/// of Garet, Ivan and Mia take those characters' own slots.
+enum IceRoomsActorId {
+  /// The old couple's house.
+  /// ★ Named from the game: "Have you visited the old couple who live near the
+  /// entrance of town?" (MsgImilHaveVisitedOldCoupleWho)
+  ACTOR_OLD_WOMAN = ACTOR_FIRST_PLACED,
+  /// ★ Named from the game: "Have you visited the old couple who live near the
+  /// entrance of town?" (MsgImilHaveVisitedOldCoupleWho)
+  ACTOR_OLD_MAN,
+  /// An unseen actor on the old man's bed: once Mia has healed him,
+  /// talking or Mind Read here reaches him.
+  /// ★ Named from what the player sees: the bed in the old couple's house
+  /// (its render)
+  ACTOR_OLD_MANS_BED,
+  /// An old man who shivers while the epidemic lasts.
+  /// ★ Named from the game: "The epidemic has hit almost everyone in Imil.
+  /// I'm sick, too." (MsgImilCoughTheEpidemicHasHitAlmost)
+  ACTOR_SICK_OLD_MAN,
+  /// An old man.
+  /// ★ Named from the game: "Do you want weapons?" (MsgImilDoWantWeapons)
+  ACTOR_WEAPON_MERCHANT,
+  /// An old man.
+  /// ★ Named from the game: "Ask me anything about armor."
+  /// (MsgArmorShopWelcome)
+  ACTOR_ARMOR_MERCHANT,
+  /// A little girl who minds the shop while her mother is sick.
+  /// ★ Named from the game: "please talk to my daughter."
+  /// (MsgImilIfYouWantToBuyAnything)
+  /// ★ Named from the game: "Mom's sick, but I can get you whatever you
+  /// need..." (MsgMercuryMomsSickGetWhatever)
+  ACTOR_ITEM_MERCHANTS_DAUGHTER,
+  /// A woman.
+  /// ★ Named from the game: "If you want to buy anything, please talk to my
+  /// daughter." (MsgImilIfYouWantToBuyAnything)
+  ACTOR_ITEM_MERCHANT,
+  /// ★ Named from what the player sees: the man behind the counter of the room
+  /// whose attendant says it is the inn (its render)
+  ACTOR_INNKEEPER,
+  /// A woman who waits on the inn's guests.
+  /// ★ Named from the game: "We'll wait on you hand and foot, so please stay a
+  /// while!" (MsgImilWereTheOnlyInnThatStays)
+  ACTOR_INN_ATTENDANT,
+  /// A young man who keeps the restaurant and offers its menu.
+  /// ★ Named from the game: "Do you want to see the restaurant menu?"
+  /// (MsgImilDoWantSeeRestaurantMenu)
+  ACTOR_RESTAURANT_OWNER,
+  /// Mia's apprentices, a small boy who keeps the Sanctum and a little girl
+  /// ("I will be a kind girl", MsgImilIWillBeAKindGirl). Her farewell names
+  /// them together without saying which is which, so each takes the English
+  /// name of the boy's or the girl's gender.
+  /// ★ Named from the game: "OK, I'll leave the village in your hands, Megan,
+  /// Justin..." (MsgImilMia)
+  ACTOR_JUSTIN,
+  /// ★ Named from the game: "OK, I'll leave the village in your hands, Megan,
+  /// Justin..." (MsgImilMia)
+  ACTOR_MEGAN,
+  /// A crate in the old couple's house, kept under the party as altin.c keeps
+  /// its ground sprites; Vault's crate (log_rooms_a.c) uses the same
+  /// sprite.
+  /// ★ Named from what the player sees: a wooden crate by the old couple's
+  /// fireplace (its render)
+  ACTOR_CRATE,
+  ACTOR_WEYARD_SHELTERED_TRAVELER
+};
+
+/// The village's own temporary flags, which last until the party leaves the
+/// map.
+enum ImilTownFlag {
+  /// Whether the leader leaves footprints in the snow, from where he stands
+  /// (Imil_UpdateFootprints); the one set says which he last did.
+  /// ★ Named from its area name: Imil
+  FLAG_IMIL_NO_FOOTPRINTS = FLAG_SCENE_TEMP_00,
+  /// ★ Named from its area name: Imil
+  FLAG_IMIL_FOOTPRINTS = FLAG_SCENE_TEMP_01,
+  /// Move has pushed the snowman to its place, for the rest of the visit.
+  /// ★ Named from what the player sees: a snowman in a red hat and green scarf
+  /// (its render)
+  FLAG_IMIL_SNOWMAN_MOVED = FLAG_SCENE_TEMP_03
+};
+
+/// Imil's shops, by their numbers in the shop table.
+enum { SHOP_IMIL_WEAPONS = 10, SHOP_IMIL_ARMOR = 11, SHOP_IMIL_ITEMS = 12 };
+
+/// Imil's inn, as Inn_CheckIn numbers the inns.
+enum { IMIL_INN = 4 };
+
+/// The weapon and armor counters' metatile behaviors in the houses: searching
+/// one facing north reaches its seller.
+enum IceRoomsMetatileBehavior {
+  MB_ICE_ROOMS_WEAPON_COUNTER = 10,
+  MB_ICE_ROOMS_ARMOR_COUNTER = 11
+};
+
+// The leader faces a counter: FACING_IS_NORTH, in the two spellings the sites
+// match with, the shops' from the heading read as s16 and the inn's and the
+// Sanctum's from the halfword. UB: the shops' form shifts a negative heading
+// left.
+#ifdef UBFIX
+#define IMIL_FACES_COUNTER(facing) FACING_IS_NORTH((u16)(facing))
+#else
+#define IMIL_FACES_COUNTER(facing)                                             \
+  ((u32)(((facing) << 16) + 0x5fff0000) <= 0x3ffe0000)
+#endif
+#define IMIL_FACES_COUNTER_HALFWORD(facing)                                    \
+  ((u16)((facing) - (FACING_NORTHWEST + 1)) <=                                 \
+   FACING_NORTHEAST - FACING_NORTHWEST - 2)
+
+// Keep native call forms while UBFIX uses the declared void contracts.
+#ifdef UBFIX
+#define IMIL_OPEN_SHOP Shop_Run
+#else
+#define IMIL_OPEN_SHOP ((s32 (*)())Shop_Run)
+#endif
+
+/// The townsfolk's own animations the events play, as their sheets draw them.
+enum ImilAnimation {
+  /// Lying in bed, only the head above the covers: the old man
+  /// (SPRITE_OLD_MAN_WITH_CANE, spr_103.png) and the sick sellers.
+  IMIL_ANIMATION_LIE_IN_BED = 5,
+  IMIL_ANIMATION_SIT_UP = 7, ///< the old man sits up in bed
+  /// The old man lies back down, then IMIL_ANIMATION_LIE_IN_BED.
+  IMIL_ANIMATION_LIE_BACK = 8,
+  /// The strongman's knee bends, over and over (SPRITE_STRONGMAN,
+  /// spr_116.png).
+  IMIL_ANIMATION_SQUATS = 9
+};
+
+static void Imil_MeetMiaAtOldCouplesHouse(void);
+static void Imil_MiaCastsPlyOnOldMan(void);
+static void Imil_SpawnAmbientEffects(void);
+static void Imil_UpdateFootprints(void);
+static void Imil_PlaceMovedSnowman(void);
+static void Imil_ArriveFromFallsCave(void);
+static void Imil_PlayAsMiaAlone(void);
+static void Imil_MiaThievesBegin(void);
+static void Imil_MiaThievesSecondFight(void);
+static void Imil_MiaThievesInterrogation(void);
+static void Imil_MiaSaysFarewellToApprentices(void);
+static void Imil_RunIceSlide(void);
+
+/// The position (x, y, z) the unused arc and sway effects move around.
+extern s32 gImil_ArcOrigin[];
+
+/// A sick person shivers: a quick squash, then a pause, longer for
+/// ACTOR_SICK_OLD_MAN, whose work Imil_Initialize sets.
+static s32 Imil_UpdateShiver(struct Actor *interpreter) {
+  struct Actor *actor = interpreter;
+  switch (actor->timer) {
+  case 6:
+    actor->scaleX += -Q16_ONE / 4;
+    actor->scaleY += Q16_ONE / 8;
+    break;
+  case 4:
+    actor->scaleX += Q16_ONE / 8;
+    actor->scaleY -= Q16_ONE / 16;
+    break;
+  case 2:
+    actor->scaleX += Q16_ONE / 16;
+    actor->scaleY += -Q16_ONE / 32;
+    break;
+  case 0:
+    actor->scaleX += Q16_ONE / 16;
+    actor->scaleY += -Q16_ONE / 32;
+    if ((s16)actor->userValue != 0) {
+      actor->timer = (u32)Import_RandomNext() % 40 + 40;
+    } else {
+      actor->timer = (u32)Import_RandomNext() % 20 + 20;
+    }
+    break;
+  }
+  actor->timer--;
+  return 1;
+}
+
+#include "common/actor_facing.h"
+
+/// Imil is two scenes: the village, and its houses and Sanctum.
+const struct SceneEntrance *Imil_GetEntrances(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_IceRooms) {
+    return gImil_InteriorEntrances;
+  }
+  return gImil_TownEntrances;
+}
+
+const struct SceneExitRegion *Imil_GetRegions(void) { return NULL; }
+
+const u32 *Imil_GetExits(void) { return gImil_Exits; }
+
+/// Once Saturos is beaten at Mercury Lighthouse, the villagers are well again:
+/// inside, the sick old man is up and wandering, and the restaurant owner
+/// keeps facing the party after talking.
+// A distinct optional scene after Sarah's Vault encounter. Keep Mia's solo
+// sequence and the original epidemic/mercury progression untouched.
+static s32 Imil_SarahShelterAvailable(void) {
+  return GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) &&
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER);
+}
+
+static s32 Imil_PairLightAvailable(void) {
+  return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+      !GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) &&
+      !GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) &&
+      !GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET);
+}
+
+static s32 Imil_KegareGlimpseAvailable(void) {
+  return GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      GameFlag_Get(FLAG_DARK_MIA_REUNITED) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+      !GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) &&
+      !GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) &&
+      !GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE);
+}
+
+const struct ActorTemplate *Imil_GetActorTemplates(void) {
+  struct ActorTemplate *script;
+
+  if (gSaveBlock.sceneId == ((s32)&SceneId_IceRooms)) {
+    script = gImil_InteriorActorTemplates;
+    // Three party templates do not consume placed actor IDs. The new
+    // traveler is the last row, after the native crate (index 17).
+    script[17].condition = GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED) ?
+        FLAG_WEYARD_SARAH_TRAVELER_DEPARTED :
+        (GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ?
+         CONDITION_IN_VIEW : IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED));
+    Scene_AssignViewFlags(script);
+    if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+      // A byte view: written as script[row].talkFacing, the row's address is
+      // formed first.
+      ((u8 *)script)[(ACTOR_RESTAURANT_OWNER - ACTOR_FIRST_PLACED) *
+                         sizeof(struct ActorTemplate) +
+                     offsetof(struct ActorTemplate, talkFacing)] =
+          TALK_FACING_PARTY;
+      script[ACTOR_SICK_OLD_MAN - ACTOR_FIRST_PLACED].x = PIXELS(182);
+      script[ACTOR_SICK_OLD_MAN - ACTOR_FIRST_PLACED].z = PIXELS(564);
+      script[ACTOR_SICK_OLD_MAN - ACTOR_FIRST_PLACED].movement =
+          MOVEMENT_TYPE_WANDER;
+    }
+    return script;
+  }
+
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    gImil_TownActorTemplatesCured[4].condition = Imil_PairLightAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET) ? FLAG_WEYARD_PAIR_IMIL_MET : IF_FLAG_SET(FLAG_WEYARD_PAIR_IMIL_MET));
+    gImil_TownActorTemplatesCured[5].condition = gImil_TownActorTemplatesCured[4].condition;
+    gImil_TownActorTemplatesCured[6].condition = Imil_KegareGlimpseAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE) ? FLAG_KEGARE_IMIL_GLIMPSE : IF_FLAG_SET(FLAG_KEGARE_IMIL_GLIMPSE));
+    return gImil_TownActorTemplatesCured;
+  }
+  gImil_TownActorTemplates[10].condition = Imil_SarahShelterAvailable() ?
+      CONDITION_ALWAYS : (GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ?
+          FLAG_WEYARD_SARAH_IMIL_SHELTER : IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER));
+  gImil_TownActorTemplates[11].condition = gImil_TownActorTemplates[10].condition;
+  return gImil_TownActorTemplates;
+}
+
+/// Stepping onto the ice in Imil (metatile behavior 90) starts a slide.
+static void Imil_StartIceSlide(void) { Imil_RunIceSlide(); }
+
+/// The village's, or the houses' and the Sanctum's, conversations and
+/// Psynergy targets.
+const struct Trigger *Imil_GetTriggers(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_IceRooms) {
+    return gImil_InteriorTriggers;
+  }
+  return gImil_TownTriggers;
+}
+
+// Sarah has already secured a room for the stranded traveler. The scene
+// physically moves both actors through the inn door; the traveler later
+// occupies the upstairs room. The player never pays for Sarah's decision.
+static void Imil_PairLightInquiry(void) {
+  if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) ||
+      GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) ||
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
+      GameFlag_Get(FLAG_KALAY_REACHED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MIA_SOLO) ||
+      GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) ||
+      GameFlag_Get(FLAG_WEYARD_PAIR_IMIL_MET) ||
+      !Actor_GetById(ACTOR_WEYARD_HEART_IMIL) ||
+      !Actor_GetById(ACTOR_WEYARD_MYSTERY_IMIL)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryQuestion);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilPairIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilHeartObjection);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_WEYARD_HEART_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryOrder);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  Event_SetMessageId(MsgWeyardImilPairRefusal);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgWeyardImilMysteryExit);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_IMIL | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceDirection(ACTOR_WEYARD_MYSTERY_IMIL, FACING_EAST, 12);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_IMIL, ACTOR_WEYARD_MYSTERY_IMIL, 8);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_WEYARD_PAIR_IMIL_MET);
+  Actor_ReleaseById(ACTOR_WEYARD_HEART_IMIL);
+  Actor_ReleaseById(ACTOR_WEYARD_MYSTERY_IMIL);
+  gImil_TownActorTemplatesCured[4].condition = FLAG_WEYARD_PAIR_IMIL_MET;
+  gImil_TownActorTemplatesCured[5].condition = FLAG_WEYARD_PAIR_IMIL_MET;
+  Event_End();
+}
+
+static void Imil_KegareGlimpse(void) {
+  s32 approachedFromWest;
+  if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      !GameFlag_Get(FLAG_DARK_MIA_REUNITED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+      GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) ||
+      GameFlag_Get(FLAG_MOGALL_FOREST_FIRST_APE_SEEN) ||
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
+      GameFlag_Get(FLAG_KALAY_REACHED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MIA_SOLO) ||
+      GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) ||
+      GameFlag_Get(FLAG_KEGARE_IMIL_GLIMPSE) ||
+      !Actor_GetById(ACTOR_WEYARD_KEGARE_IMIL)) return;
+  approachedFromWest = Actor_GetById(ACTOR_PARTY_LEADER)->x.fixed < PIXELS(352);
+  Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(356), -1, PIXELS(448), 1);
+  FieldCamera_WaitForArrival();
+  if (approachedFromWest) {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_EAST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 376, 440);
+    Event_WaitFrames(6);
+  } else {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_WEST, 8);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 328, 440);
+    Event_WaitFrames(6);
+  }
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilWatch);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_IMIL, 8);
+  Event_SetMessageId(MsgKegareImilIsaac);
+  if (approachedFromWest) {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  } else {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  }
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilQuestion);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_IMIL, 8);
+  Event_SetMessageId(MsgKegareImilIsaacReply);
+  if (approachedFromWest) {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  } else {
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0);
+  }
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_IMIL, ACTOR_PARTY_LEADER, 8);
+  Event_SetMessageId(MsgKegareImilExit);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_IMIL | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  if (approachedFromWest) {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_EAST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 384, 440);
+    Event_WaitFrames(12);
+  } else {
+    Actor_FaceDirection(ACTOR_WEYARD_KEGARE_IMIL, FACING_WEST, 12);
+    Actor_SetSpeed(ACTOR_WEYARD_KEGARE_IMIL, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_IMIL, 312, 440);
+    Event_WaitFrames(12);
+  }
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  GameFlag_Set(FLAG_KEGARE_IMIL_GLIMPSE);
+  Actor_ReleaseById(ACTOR_WEYARD_KEGARE_IMIL);
+  gImil_TownActorTemplatesCured[6].condition = FLAG_KEGARE_IMIL_GLIMPSE;
+  Event_End();
+}
+
+static void Imil_SarahEscortTraveler(void) {
+  if (!Imil_SarahShelterAvailable() ||
+      !Actor_GetById(ACTOR_WEYARD_SARAH) ||
+      !Actor_GetById(ACTOR_WEYARD_TRAVELER)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_SARAH, ACTOR_WEYARD_TRAVELER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_TRAVELER, ACTOR_WEYARD_SARAH, 0);
+  SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilRoom);
+  Event_SetMessageId(MsgWeyardSarahImilTraveler);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_TRAVELER | SPEAKER_WINDOW_ABOVE, 0);
+  SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilAnswer);
+  // Keep the party clear of the eastern loading lane and frame the doorway.
+  FieldCamera_MoveTo(PIXELS(416), 0, PIXELS(416), 1);
+  Actor_SetSpeed(ACTOR_WEYARD_SARAH, PIXELS(1), PIXELS(1)/4);
+  Actor_SetSpeed(ACTOR_WEYARD_TRAVELER, PIXELS(1), PIXELS(1)/4);
+  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 408, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_TRAVELER, 424, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 424, 400);
+  // Exact native Imil inn door animation, followed by the original closed
+  // 2x2 metatile image from (37,43), verified in map_051/map.txt.
+  Sound_PlaySong(SE_DOOR_OPEN);
+  MapGrid_PlayMetatileCopySequence(gImil_InnDoorSteps, 57, 22);
+  Actor_CenterAndWalk(ACTOR_WEYARD_SARAH, 3, -16);
+  Event_WaitFrames(20);
+  Actor_ReleaseById(ACTOR_WEYARD_SARAH);
+  Actor_CenterAndWalk(ACTOR_WEYARD_TRAVELER, 3, -24);
+  Event_WaitFrames(28);
+  Actor_ReleaseById(ACTOR_WEYARD_TRAVELER);
+  MapGrid_CopyCellsTo(37, 43, 57, 22, 2, 2);
+  GameFlag_Set(FLAG_WEYARD_SARAH_IMIL_SHELTER);
+  // Prevent an in-scene respawn from replaying the event before reentry.
+  gImil_TownActorTemplates[10].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
+  gImil_TownActorTemplates[11].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_End();
+}
+
+// After the epidemic, the man Sarah sheltered is well enough to travel.
+// Acceptance sends him on his own journey; it does not add a party member.
+static void Imil_TravelerHome(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ||
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED) ||
+      !Actor_GetById(ACTOR_WEYARD_SHELTERED_TRAVELER)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardSarahTravelerRequest);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  Event_SetMessageId(MsgWeyardSarahTravelerChoice);
+  FieldMessage_ShowAtActor(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardSarahTravelerAccept);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+    // Leave the room naturally on the next scene entry, rather than vanish
+    // immediately from the player's view. Guard the same-session repeat.
+    GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED);
+  } else {
+    Event_SetMessageId(MsgWeyardSarahTravelerDecline);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  }
+  Event_End();
+}
+
+/// In Imil, until Saturos is beaten at Mercury Lighthouse: the freezing young
+/// man sneezes and shivers, waiting for Mia; once she travels with the party,
+/// he says that even her healing can't help them all.
+static void Imil_TalkToFreezingYoungMan(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilEvenIfMiaHealsUs));
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilBrrrrrChooImFreezingMia));
+  }
+  {
+    s32 val = 0;
+    s32 speaker = ACTOR_FREEZING_YOUNG_MAN;
+    Event_ShowMessageAndWait(speaker, val);
+  }
+  Event_End();
+}
+
+/// Mind Read on the freezing young man in Imil, until Saturos is beaten: Mia
+/// should be here by now, or, once she has joined the party, he can't
+/// understand why anyone would exercise in the cold.
+static void Imil_ReadFreezingYoungMansMind(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilCantUnderstandWhyAnyOne));
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilMiaShouldHereByNow));
+  }
+  Event_ShowMessageAndWait(ACTOR_FREEZING_YOUNG_MAN, 0);
+  Event_End();
+}
+
+/// A small boy in Imil, until Saturos is beaten, turns to the leader and asks
+/// whether he is new in Imil.
+static void Imil_GreetVisitor(void) {
+  Event_Start();
+  Actor_SetAngleToward(ACTOR_GREETING_BOY, ACTOR_PARTY_LEADER, 10);
+  Event_SetMessageId(MSGNO(MsgImilHiNewInImil));
+  Event_AskYesNoAndShowResponse(ACTOR_GREETING_BOY, 0);
+  Event_End();
+}
+
+/// The strongman who keeps in shape pauses his exercises to talk. He stops,
+/// turns to the leader and goes back to counting; once Saturos is beaten, he
+/// wonders what he trained so hard for.
+static void Imil_TalkToStrongmanKeepingInShape(void) {
+  Event_Start();
+
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilCountingAfterDeparture));
+    Event_ShowMessage(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, 0);
+    Actor_SetAttachedEffect(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                            ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+    Event_WaitFrames(40);
+    Import_ActorSetAnimation(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, ANIM_STAND);
+    Event_WaitFrames(20);
+    Actor_FaceActor(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, ACTOR_PARTY_LEADER, 20);
+    Event_AskYesNo(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, 0);
+    Actor_FaceDirection(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                        FACING_SOUTHEAST + FACING_STEP, 10);
+    Import_ActorSetAnimation(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                             IMIL_ANIMATION_SQUATS);
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilOneTwoThreeFour));
+    Event_ShowMessage(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, 0);
+    Actor_SetAttachedEffect(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                            ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+    Event_WaitFrames(40);
+    Import_ActorSetAnimation(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, ANIM_STAND);
+    Event_WaitFrames(20);
+    Actor_FaceActor(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, ACTOR_PARTY_LEADER, 20);
+    Event_ShowMessage(ACTOR_STRONGMAN_KEEPING_IN_SHAPE, 0);
+    Actor_FaceDirection(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                        FACING_SOUTHEAST + FACING_STEP, 10);
+    Import_ActorSetAnimation(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                             IMIL_ANIMATION_SQUATS);
+  }
+
+  Event_End();
+}
+
+/// The old man in the old couple's house moans for help, and his wife hurries
+/// to fetch Mia (FLAG_IMIL_MIA_SENT_FOR); after Mia's healing he feels much
+/// better, and once Saturos is beaten he asks whether the party really thought
+/// he would die.
+static void Imil_TalkToOldMan(void) {
+
+  struct Actor *oldMan;
+  struct Actor *oldWoman;
+
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    Event_Start();
+    Actor_FaceActor(ACTOR_OLD_MAN, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(10);
+    Event_SetMessageId(MsgMercuryReallySayDie);
+    Event_AskYesNo(ACTOR_OLD_MAN, 0);
+    Event_End();
+  } else {
+    if (GameFlag_Get(FLAG_IMIL_MET_MIA) != 0) {
+      Event_Start();
+      Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_SIT_UP);
+      MapGrid_PlayMetatileCopySequence(gImil_CellStepsA, 10, 69);
+      Event_SetMessageId(MsgMercuryFeelMuchBetter);
+      Event_ShowMessage(ACTOR_OLD_MAN, 0);
+      Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_LIE_BACK);
+      MapGrid_AnimateCells(gImil_CellStepsB, 10, 69);
+      Event_End();
+    } else {
+      Event_Start();
+      oldMan = Actor_GetById(ACTOR_OLD_MAN);
+      oldMan->timer = 10;
+      Actor_SetScript(ACTOR_OLD_MAN, gImil_ShiverScript);
+      Event_SetMessageId(MsgMercuryOoohHelpMe);
+      Event_ShowMessageAndWait(ACTOR_OLD_MAN, 0);
+      Actor_Stop(ACTOR_OLD_WOMAN);
+      Actor_ShowEmote(ACTOR_OLD_WOMAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
+      Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_NORTH + FACING_STEP, 10);
+      Actor_StartRepeatedMotion(ACTOR_OLD_WOMAN, 2);
+      FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 20);
+      Actor_SetScript(ACTOR_PARTY_LEADER, gImil_LeaderStepAsideScript);
+      Actor_SetSpeed(ACTOR_OLD_WOMAN, PIXELS(8) / 5, PIXELS(4) / 5);
+      Actor_RunScriptAndWait(ACTOR_OLD_WOMAN, gImil_OldWomanHurryScript);
+      Event_WaitFrames(40);
+      Actor_Jump(ACTOR_OLD_WOMAN, 2, 0);
+      Actor_StartRepeatedMotion(ACTOR_OLD_WOMAN, 2);
+      FieldEffect_SetAttached(ACTOR_OLD_WOMAN,
+                              ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+      Event_WaitFrames(60);
+      FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 10);
+      Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_SOUTHEAST + FACING_STEP, 20);
+      Actor_StartRepeatedMotion(ACTOR_OLD_WOMAN, 2);
+      Event_ShowMessageAndWait(ACTOR_OLD_WOMAN, 0);
+      oldWoman = Actor_GetById(ACTOR_OLD_WOMAN);
+      oldWoman->collisionFlags ^= 0x2;
+      Import_GameFlagSet(FLAG_IMIL_MIA_SENT_FOR);
+      Event_End();
+    }
+  }
+}
+
+/// Talking to the weapon seller of Imil, until Saturos is beaten: he asks
+/// whether the party wants weapons, cannot sell them until he is cured, and
+/// blames the travellers from the south for the disease.
+static void Imil_AskAboutWeapons(void) {
+  Event_Start();
+  Event_SetMessageId(MSGNO(MsgImilDoWantWeapons));
+  Event_AskYesNoAndShowResponse(ACTOR_WEAPON_MERCHANT, 0);
+  Event_End();
+}
+
+/// The restaurant owner of Imil, a young man, until Saturos is beaten, offers
+/// the menu.
+static void Imil_AskAboutRestaurantMenu(void) {
+  Event_Start();
+  Event_SetMessageId(MSGNO(MsgImilDoWantSeeRestaurantMenu));
+  Event_AskYesNoAndShowResponse(ACTOR_RESTAURANT_OWNER, 0);
+  Event_End();
+}
+
+/// Megan asks whether the party has visited the old couple.
+/// She is in the Imil Sanctum until Saturos is beaten, and the old
+/// couple's house is where Mia went (FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE, and
+/// FLAG_IMIL_MIA_SENT_FOR); once Mia has joined the party, she says
+/// everyone counts on her.
+static void Imil_TalkToMegan(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilEveryoneCountsOnMiaThats));
+    Event_ShowMessageAndWait(ACTOR_MEGAN, 0);
+  } else {
+    Event_SetMessageId(MsgImilHaveVisitedOldCoupleWho);
+    Event_AskYesNoAndShowResponse(ACTOR_MEGAN, 0);
+    Import_GameFlagSet(FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE);
+    Import_GameFlagSet(FLAG_IMIL_MIA_SENT_FOR);
+  }
+  Event_End();
+}
+
+/// Mind Read on Megan in the Imil Sanctum, until Saturos is
+/// beaten: Mia had a bad feeling, or, once she has joined, they must help her.
+static void Imil_ReadMegansMind(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilWeHaveDoWhateverWe));
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilMiaWasSayingSheHas));
+  }
+  Event_ShowMessageAndWait(ACTOR_MEGAN, 0);
+  Event_End();
+}
+
+/// The old woman of the old couple asks what happened at the lighthouse. She's
+/// in their house after Mia's healing and until Saturos is beaten.
+static void Imil_TalkToOldWoman(void) {
+  Event_Start();
+  Event_SetMessageId(MSGNO(MsgImilHappenedInLighthouseNortheast));
+  Event_ShowMessage(ACTOR_OLD_WOMAN, 0);
+  Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_SOUTHEAST + FACING_STEP, 10);
+  Event_End();
+}
+
+/// Mind Read on the old woman of the old couple's house, until Saturos is
+/// beaten: about Mia's clan, her husband's exaggerating, or Mia running all
+/// over town.
+static void Imil_ReadOldWomanMind(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IMIL_MET_MIA) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilMiaClanOnceLivedHere));
+  } else if (GameFlag_Get(FLAG_IMIL_MIA_SENT_FOR) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilHesAlwaysExaggeratingThingsBut));
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilMiaRunningAroundTownCaring));
+  }
+  Event_ShowMessageAndWait(ACTOR_OLD_WOMAN, 0);
+  Event_End();
+}
+
+/// After Mia's visit, speaking across the bed in the old couple's house
+/// reaches the old man.
+static void Imil_TalkToOldManInBed(void) { Imil_TalkToOldMan(); }
+
+/// After Mia's visit, Mind Read across the bed in the old couple's house
+/// reaches the old man: he admires Mia, and wishes he had a daughter like her.
+static void Imil_ReadOldManInBedMind(void) {
+  Event_Start();
+  Event_SetMessageId(MSGNO(MsgImilMiaIsAGoodGirlI));
+  Event_ShowMessageAndWait(ACTOR_OLD_MANS_BED, 0);
+  Event_End();
+}
+
+/// Mind Read on Justin in the Imil Sanctum, until Saturos is beaten:
+/// he thinks the party are not bad people, or, once Mia has joined, he feels
+/// grown up serving as a healer.
+static void Imil_ReadJustinsMind(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+    Event_SetMessageId(MSGNO(MsgImilFeelLikeGrownUpWhen));
+  } else {
+    Event_SetMessageId(MSGNO(MsgImilTheseFolkOkayTheyDont));
+  }
+  Event_ShowMessageAndWait(ACTOR_JUSTIN, 0);
+  Event_End();
+}
+
+/// Walking north into one of Imil's six doors (step triggers 51 to 56):
+/// everyone stops, the door opens and the leader walks in; the Sanctum's door
+/// (IMIL_TO_ICE_ROOMS_NORTHEAST) has its own sound and a slower walk.
+static void Imil_OpenDoorAndExit(void) {
+  struct FieldWork *work;
+  struct Actor *actor;
+  u32 i;
+  s32 exit;
+
+  work = gFieldWork;
+  Event_Start();
+  for (i = ACTOR_FIRST_PLACED; i <= 65; i++) {
+    actor = Actor_GetById(i);
+    if (actor != NULL) {
+      actor->motionFlags = 0;
+    }
+  }
+  exit = (s16)(work->stepTrigger - 50);
+  if (exit == IMIL_TO_ICE_ROOMS_NORTHEAST) {
+    Sound_PlaySong(SE_THUMP);
+  } else {
+    Sound_PlaySong(SE_DOOR_OPEN);
+  }
+  {
+    s32 x = gImil_DoorCellPoints[exit - 1][0];
+    s32 y = gImil_DoorCellPoints[exit - 1][1];
+
+    MapGrid_PlayMetatileCopySequence(gImil_DoorCellSteps[exit - 1], x, y);
+  }
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1) / 2, PIXELS(1) / 4);
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  if (exit == IMIL_TO_ICE_ROOMS_NORTHEAST) {
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1) / 5, PIXELS(1) / 10);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_WALK);
+    Actor_SetSpritePriority(ACTOR_PARTY_LEADER, 3);
+    Actor_SetDestinationOffset(ACTOR_PARTY_LEADER, 0, -8);
+  } else {
+    Actor_GetById(ACTOR_PARTY_LEADER)->motionFlags = 0;
+    Actor_CenterAndWalk(ACTOR_PARTY_LEADER, 3, -16);
+  }
+  Event_WaitFrames(16);
+  Import_EventSetExitRequest(exit);
+  Event_End();
+}
+
+/// Imil's weapon shop. Once Saturos is beaten, talking to the seller across
+/// the counter, the leader facing north, opens the shop, and from elsewhere he
+/// is eager for business. Before, searching the counter from the same side
+/// pans the camera to him, sick, and he says the shop is closed.
+static void Imil_TalkToWeaponMerchant(void) {
+  s32 facing;
+
+  facing = (s16)Actor_GetById(ACTOR_PARTY_LEADER)->facing;
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Shop_Run(SHOP_IMIL_WEAPONS, ACTOR_WEAPON_MERCHANT);
+      return;
+    }
+    Event_Start();
+    Actor_SetAngleToward(ACTOR_WEAPON_MERCHANT, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(10);
+    Event_SetMessageId(MsgMercuryCatchUpLostOpportunity);
+    Event_ShowMessageAndWait(ACTOR_WEAPON_MERCHANT, 0);
+    Actor_FaceDirection(ACTOR_WEAPON_MERCHANT, FACING_SOUTH, 10);
+    Event_End();
+  } else {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Event_Start();
+      FieldCamera_SetSpeedParameters(PIXELS(6), PIXELS(3) / 4);
+      FieldCamera_MoveTo(PIXELS(426), -1, PIXELS(492), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(20);
+      Actor_RunScriptAndWait(ACTOR_WEAPON_MERCHANT, gImil_BobScript);
+      Event_SetMessageId(MsgMercuryStoreClosedUntilWell);
+      Event_ShowMessageAndWait(ACTOR_WEAPON_MERCHANT, 0);
+      FieldCamera_MoveWithinMapBounds(PIXELS(426), -1, PIXELS(616), 1);
+      FieldCamera_WaitForArrival();
+      Event_End();
+    }
+  }
+}
+
+/// Imil's armor shop, as the weapon shop: once Saturos is beaten the seller
+/// opens across the counter; before, searching the counter pans to him, too
+/// sick for business.
+static void Imil_TalkToArmorMerchant(void) {
+  s32 facing;
+
+  facing = (s16)Actor_GetById(ACTOR_PARTY_LEADER)->facing;
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Shop_Run(SHOP_IMIL_ARMOR, ACTOR_ARMOR_MERCHANT);
+      return;
+    }
+    Event_Start();
+    Actor_SetAngleToward(ACTOR_ARMOR_MERCHANT, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(10);
+    Event_SetMessageId(MsgMercuryShameStoreClosed);
+    Event_ShowMessageAndWait(ACTOR_ARMOR_MERCHANT, 0);
+    Actor_FaceDirection(ACTOR_ARMOR_MERCHANT, FACING_SOUTH, 10);
+    Event_End();
+  } else {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Event_Start();
+      FieldCamera_SetSpeedParameters(PIXELS(6), PIXELS(3) / 4);
+      FieldCamera_MoveTo(PIXELS(426), -1, PIXELS(492), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(20);
+      Actor_RunScriptAndWait(ACTOR_ARMOR_MERCHANT, gImil_BobScript);
+      Event_SetMessageId(MsgMercuryTooSickBusiness);
+      Event_ShowMessageAndWait(ACTOR_ARMOR_MERCHANT, 0);
+      FieldCamera_MoveWithinMapBounds(PIXELS(426), -1, PIXELS(616), 1);
+      FieldCamera_WaitForArrival();
+      Event_End();
+    }
+  }
+}
+
+/// Imil's item shop: once Saturos is beaten the mother sells again; before,
+/// her daughter minds the counter while she is sick, or, away from it, talks
+/// of her father, a lumberjack working in Kolima.
+static void Imil_TalkToItemMerchant(void) {
+  s32 facing;
+
+  facing = (s16)Actor_GetById(ACTOR_PARTY_LEADER)->facing;
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Shop_Run(SHOP_IMIL_ITEMS, ACTOR_ITEM_MERCHANT);
+      return;
+    }
+    Event_Start();
+    Actor_SetAngleToward(ACTOR_ITEM_MERCHANT, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgMercuryRecoveredThanksFountain);
+    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+    Actor_FaceDirection(ACTOR_ITEM_MERCHANT, FACING_SOUTH, 0);
+    Event_End();
+  } else {
+    if (IMIL_FACES_COUNTER(facing)) {
+      Event_Start();
+      Event_SetMessageId(MsgMercuryMomsSickGetWhatever);
+      Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANTS_DAUGHTER, 0);
+      /* FAKEMATCH(wrapper): called through a cast to the s32 call the bytes
+       * show, which loads r1 first; as a call by its void prototype, 1 of 70
+       * instructions differ in tbs-en. */
+      IMIL_OPEN_SHOP(SHOP_IMIL_ITEMS, ACTOR_ITEM_MERCHANTS_DAUGHTER);
+      Event_End();
+    } else {
+      Actor_SetAngleToward(ACTOR_ITEM_MERCHANTS_DAUGHTER, ACTOR_PARTY_LEADER,
+                           10);
+      Event_SetMessageId(MsgMercuryDadLumberjack);
+      Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANTS_DAUGHTER, 0);
+      Actor_FaceDirection(ACTOR_ITEM_MERCHANTS_DAUGHTER,
+                          FACING_SOUTH + FACING_STEP, 10);
+    }
+  }
+}
+
+/// Across the counter of Imil's inn, the leader facing north, the inn opens;
+/// otherwise the innkeeper wonders why two groups of travellers came through
+/// the snow, or, once Saturos is beaten, talks of the party's leaving.
+static void Imil_TalkToInnkeeper(void) {
+  struct Actor *leader;
+
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (IMIL_FACES_COUNTER_HALFWORD(leader->facing)) {
+    Inn_CheckIn(IMIL_INN, ACTOR_INNKEEPER);
+  } else {
+    Event_Start();
+    Actor_FaceActor(ACTOR_INNKEEPER, ACTOR_PARTY_LEADER, 10);
+    if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+      Event_SetMessageId(MSGNO(MsgImilItsAlmostTimeForLeave));
+      Event_AskYesNo(ACTOR_INNKEEPER, 0);
+    } else {
+      Event_SetMessageId(MSGNO(MsgImilWhyHaveTwoGroupsTravelers));
+      Event_ShowMessage(ACTOR_INNKEEPER, 0);
+    }
+    Actor_FaceDirection(ACTOR_INNKEEPER, FACING_SOUTHEAST + FACING_STEP, 10);
+    Event_End();
+  }
+}
+
+/// Justin offers the Sanctum's services across its counter. He does
+/// so when the leader faces north across the counter of the Imil Sanctum, the
+/// first time saying he can act as healer; otherwise he talks of Mia.
+static void Imil_TalkToJustin(void) {
+  struct Actor *leader;
+
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (IMIL_FACES_COUNTER_HALFWORD(leader->facing)) {
+    Event_Start();
+    if (Event_GetFlag(FLAG_IMIL_JUSTIN_OFFERED_HEALING) == 0) {
+      Event_SetMessageId(MSGNO(MsgImilMayOnlyStudentButCan));
+      Event_ShowMessage(ACTOR_JUSTIN, 0);
+      Import_GameFlagSet(FLAG_IMIL_JUSTIN_OFFERED_HEALING);
+    }
+    Event_End();
+    Sanctum_Run(ACTOR_JUSTIN);
+  } else {
+    Event_Start();
+    if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
+      Event_SetMessageId(MSGNO(MsgImilMiaGoingOnJourneyWith));
+      Event_ShowMessage(ACTOR_JUSTIN, 0);
+    } else if (GameFlag_Get(FLAG_IN_PARTY(MIA)) != 0) {
+      Event_SetMessageId(MSGNO(MsgImilAmHealerWhileMiaOut));
+      Event_ShowMessage(ACTOR_JUSTIN, 0);
+    } else {
+      Event_SetMessageId(MSGNO(MsgImilLookingForMia));
+      (void)Event_AskYesNo(ACTOR_JUSTIN, 0);
+      Actor_FaceDirection(ACTOR_JUSTIN, FACING_SOUTHEAST + FACING_STEP, 10);
+    }
+    Event_End();
+  }
+}
+
+/// Sets up the scene as the party enters. The village gets its rising puffs,
+/// map layers and snowman, and coming from Imil Falls Cave the leader walks
+/// in; inside, each room restores its people for the village's state, and the
+/// old couple's house and the Sanctum start Mia's healing and her farewell.
+s32 Imil_Initialize(void) {
+  struct Actor *leader;
+  s32 entrance;
+
+  if (gSaveBlock.sceneId == (s32)&SceneId_Imil) {
+    leader = Actor_GetById(ACTOR_PARTY_LEADER);
+    gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+    Import_ActorSetAnimation(ACTOR_STRONGMAN_KEEPING_IN_SHAPE,
+                             IMIL_ANIMATION_SQUATS);
+    if (Event_GetFlag(FLAG_KEEP_PARTY_POSITION)) {
+      GameFlag_Clear(FLAG_IMIL_NO_FOOTPRINTS);
+      GameFlag_Clear(FLAG_IMIL_FOOTPRINTS);
+    }
+    leader->timer = 0;
+    leader->userValue = 0;
+    Task_AddFrame(Imil_SpawnAmbientEffects, TASK_PASS_FRAME);
+    Task_AddFrame(Imil_UpdateFootprints, TASK_PASS_FRAME);
+    Actor_SetSpritePriority(ACTOR_SNOWMAN, 1);
+    if (Imil_PairLightAvailable()) {
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_IMIL, SPRITE_COLOR_BLACK);
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_IMIL, SPRITE_COLOR_BLACK);
+    }
+    if (Imil_KegareGlimpseAvailable())
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_IMIL, SPRITE_COLOR_BLACK);
+    if (GameFlag_Get(FLAG_IMIL_SNOWMAN_MOVED)) {
+      Imil_PlaceMovedSnowman();
+    }
+    // Mia's first interlude: Mia alone near the village, and the thieves.
+    if (GameFlag_Get(FLAG_DARK_MIA_SOLO) != 0 &&
+        GameFlag_Get(FLAG_DARK_MIA_THIEVES_DONE) == 0) {
+      Imil_PlayAsMiaAlone();
+      if (gSaveBlock.entrance == IMIL_MIA_THIEVES) {
+        Imil_MiaThievesBegin();
+      } else if (gSaveBlock.entrance == IMIL_MIA_THIEVES_AFTER_FIRST) {
+        Imil_MiaThievesSecondFight();
+      } else if (gSaveBlock.entrance == IMIL_MIA_THIEVES_AFTER_SECOND) {
+        Imil_MiaThievesInterrogation();
+      }
+    }
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == IMIL_FROM_IMIL_FALLS_CAVE) {
+      Imil_ArriveFromFallsCave();
+    }
+  } else if (gSaveBlock.sceneId == (s32)&SceneId_IceRooms) {
+    // Restore each interior's occupants before running its arrival event.
+    gFieldWork->transition =
+        SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_LEADER);
+    entrance = gSaveBlock.entrance;
+    if (entrance == ICE_ROOMS_HOUSE_SOUTHWEST) {
+      Actor_ConfigureSpriteColor(ACTOR_CRATE, SPRITE_COLOR_HIDDEN);
+      Actor_GetById(ACTOR_CRATE)->collisionFlags |= 8;
+      Actor_SetSpritePriority(ACTOR_CRATE, 1);
+      if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) {
+        MapGrid_CopyCellAttributes(10, 7, 1, 1, 10, 8);
+        MapGrid_CopyCellsTo(3, 125, 9, 69, 3, 3);
+        MapGrid_CenterOnFollowedPoint();
+        WaitFrames(1);
+        Actor_SetMovementTypeById(ACTOR_OLD_WOMAN, 2);
+        Import_ActorSetPosition(ACTOR_OLD_MANS_BED, 0, 0);
+      } else if (GameFlag_Get(FLAG_IMIL_MIA_SENT_FOR) &&
+                 GameFlag_Get(FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE)) {
+        Actor_SetSpriteFlags(Actor_GetById(ACTOR_OLD_MANS_BED), 0);
+        Import_ActorSetPosition(ACTOR_OLD_MAN, PIXELS(174), PIXELS(164));
+        Actor_SetSpriteFlags(Actor_GetById(ACTOR_OLD_MAN), 0);
+        Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_LIE_IN_BED);
+        Actor_SetPosition(ACTOR_OLD_WOMAN, PIXELS(168), PIXELS(152));
+        Actor_GetById(ACTOR_OLD_WOMAN)->facing = FACING_SOUTHEAST + FACING_STEP;
+        if (!GameFlag_Get(FLAG_IMIL_MET_MIA)) {
+          Imil_MeetMiaAtOldCouplesHouse();
+        }
+      } else {
+        MapGrid_CopyCellAttributes(10, 7, 1, 1, 10, 8);
+        MapGrid_CopyCellsTo(3, 125, 9, 69, 3, 3);
+        MapGrid_CenterOnFollowedPoint();
+        WaitFrames(1);
+        if (GameFlag_Get(FLAG_IMIL_MIA_SENT_FOR)) {
+          Import_ActorSetPosition(ACTOR_OLD_WOMAN, PIXELS(149), PIXELS(116));
+          Actor_GetById(ACTOR_OLD_WOMAN)->facing = 0;
+          Actor_GetById(ACTOR_OLD_MAN)->userValue = 0;
+          Actor_SetScript(ACTOR_OLD_MAN, gImil_ShiverScript);
+        } else {
+          Actor_SetMovementTypeById(ACTOR_OLD_WOMAN, 2);
+        }
+      }
+    } else if (entrance == ICE_ROOMS_FROM_IMIL_WEST_SOUTHWEST) {
+      if (!GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) {
+        Actor_GetById(ACTOR_SICK_OLD_MAN)->userValue = 1;
+        Actor_SetScript(ACTOR_SICK_OLD_MAN, gImil_ShiverScript);
+      }
+    } else if (entrance == ICE_ROOMS_HOUSE_NORTHEAST) {
+      if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) {
+        Actor_SetPosition(ACTOR_WEAPON_MERCHANT, PIXELS(364), PIXELS(578));
+        Actor_SetSpritePriority(ACTOR_WEAPON_MERCHANT, 2);
+        Actor_GetById(ACTOR_WEAPON_MERCHANT)->collisionFlags |= 4;
+        MapGrid_CopyCellsTo(6, 125, 22, 88, 3, 3);
+        Actor_SetPosition(ACTOR_ARMOR_MERCHANT, PIXELS(492), PIXELS(578));
+        Actor_SetSpritePriority(ACTOR_ARMOR_MERCHANT, 2);
+        Actor_GetById(ACTOR_ARMOR_MERCHANT)->collisionFlags |= 4;
+        MapGrid_CopyCellsTo(9, 125, 28, 88, 3, 3);
+      } else {
+        Actor_GetById(ACTOR_WEAPON_MERCHANT)->scaleX = -Q16_ONE;
+        Actor_SetSpriteFlags(Actor_GetById(ACTOR_WEAPON_MERCHANT), 0);
+        Import_ActorSetAnimation(ACTOR_WEAPON_MERCHANT,
+                                 IMIL_ANIMATION_LIE_IN_BED);
+        Actor_SetSpriteFlags(Actor_GetById(ACTOR_ARMOR_MERCHANT), 0);
+        Import_ActorSetAnimation(ACTOR_ARMOR_MERCHANT,
+                                 IMIL_ANIMATION_LIE_IN_BED);
+      }
+    } else if (entrance == ICE_ROOMS_HOUSE_WEST) {
+      if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) {
+        Actor_SetPosition(ACTOR_ITEM_MERCHANT, PIXELS(460), PIXELS(258));
+        Actor_SetSpritePriority(ACTOR_ITEM_MERCHANT, 2);
+        Actor_GetById(ACTOR_ITEM_MERCHANT)->collisionFlags |= 4;
+        Import_ActorSetPosition(ACTOR_ITEM_MERCHANTS_DAUGHTER, PIXELS(408),
+                                PIXELS(264));
+        Actor_GetById(ACTOR_ITEM_MERCHANTS_DAUGHTER)->facing =
+            FACING_EAST + FACING_STEP;
+        MapGrid_CopyCellsTo(12, 125, 26, 70, 3, 3);
+      } else {
+        Actor_SetPosition(ACTOR_ITEM_MERCHANTS_DAUGHTER, PIXELS(460),
+                          PIXELS(258));
+        Actor_SetSpritePriority(ACTOR_ITEM_MERCHANTS_DAUGHTER, 2);
+        Actor_GetById(ACTOR_ITEM_MERCHANTS_DAUGHTER)->collisionFlags |= 4;
+        Actor_GetById(ACTOR_ITEM_MERCHANT)->scaleX = -Q16_ONE;
+        Actor_SetSpriteFlags(Actor_GetById(ACTOR_ITEM_MERCHANT), 0);
+        Import_ActorSetAnimation(ACTOR_ITEM_MERCHANT,
+                                 IMIL_ANIMATION_LIE_IN_BED);
+      }
+    } else if (entrance == ICE_ROOMS_FROM_IMIL_EAST_NORTHEAST) {
+      if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) {
+        Actor_GetById(ACTOR_MEGAN)->facing = FACING_SOUTHEAST + FACING_STEP;
+        if (!GameFlag_Get(FLAG_IMIL_MIA_SAID_FAREWELL)) {
+          Actor_SetPosition(ACTOR_MEGAN, PIXELS(650), PIXELS(161));
+          Imil_MiaSaysFarewellToApprentices();
+        } else {
+          Actor_SetPosition(ACTOR_MEGAN, PIXELS(644), PIXELS(166));
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+/// Mia's healing, in the old couple's house in Imil: after hearing where Mia
+/// went, the party finds her at the old man's bedside. She heals him with Ply,
+/// the Mercury Lighthouse flashes, and Mia runs out; the party follows her.
+static void Imil_MeetMiaAtOldCouplesHouse(void) {
+  struct Actor *leader;
+  const s32 *table;
+  struct FieldWork *work;
+
+  Event_Start();
+  Actor_SetPosition(ACTOR_MIA, PIXELS(182), PIXELS(150));
+  FieldCamera_MoveTo(PIXELS(141), -1, PIXELS(221), 0);
+  WaitFrames(1);
+  FieldCamera_SetSpeed(PIXELS(3) / 10, PIXELS(3) / 80);
+  FieldCamera_MoveTo(PIXELS(140), -1, PIXELS(164), 1);
+  work = gFieldWork;
+  work->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  work->transitionFrames = 40;
+  Event_StartScreenTransition();
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_SetSpeed(ACTOR_IVAN, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 142, 221);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH + FACING_STEP, 0);
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader != NULL) {
+    Actor_SetPosition(ACTOR_GARET, leader->x.fixed, leader->z.fixed);
+  }
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader != NULL) {
+    Actor_SetPosition(ACTOR_IVAN, leader->x.fixed, leader->z.fixed);
+  }
+  Actor_WalkTo(ACTOR_GARET, 150, 234);
+  Actor_WalkToAndWait(ACTOR_IVAN, 134, 234);
+  Import_ActorSetAnimation(ACTOR_GARET, ANIM_STAND);
+  FieldActor_SetTargetAndCallback(ACTOR_PARTY_LEADER,
+                                  ACTOR_LINK_KEEP_MOTION | ACTOR_MIA,
+                                  gImil_FaceTargetScript);
+  FieldActor_SetTargetAndCallback(
+      ACTOR_GARET, ACTOR_LINK_KEEP_MOTION | ACTOR_MIA, gImil_FaceTargetScript);
+  FieldActor_SetTargetAndCallback(
+      ACTOR_IVAN, ACTOR_LINK_KEEP_MOTION | ACTOR_MIA, gImil_FaceTargetScript);
+  FieldCamera_WaitForArrival();
+  table = gImil_BobScript;
+  Actor_SetScript(ACTOR_OLD_MAN, table);
+  Event_WaitFrames(40);
+  Actor_SetAttachedEffect(ACTOR_MIA,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(40);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 1);
+  // Mia checks on the old man while the party enters the house.
+  Event_SetMessageId(MSGNO(MsgImilHowFeeling));
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Actor_SetScript(ACTOR_OLD_MAN, table);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_MAN, 0, 20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_WEST, 20);
+  Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_EAST, 10);
+  Actor_SetAnimationAndWait(ACTOR_OLD_WOMAN, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 40);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTH, 0);
+  Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_SOUTHEAST + FACING_STEP, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+  Actor_SetScript(ACTOR_OLD_MAN, table);
+
+  // Play the healing Psynergy, then let the old man respond.
+  Imil_MiaCastsPlyOnOldMan();
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 40);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_MAN, 0, 20);
+  Actor_ShowEmote(ACTOR_OLD_WOMAN, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+  Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_SIT_UP);
+  MapGrid_AnimateCells(gImil_CellStepsA, 10, 69);
+  Event_WaitFrames(10);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 2);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Actor_RunRepeatedMotion(ACTOR_OLD_MAN, 1);
+  Event_WaitFrames(40);
+  Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_LIE_BACK);
+  MapGrid_AnimateCells(gImil_CellStepsB, 10, 69);
+  Event_WaitFrames(40);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_OLD_WOMAN, FACING_EAST, 20);
+  Actor_SetAnimationAndWait(ACTOR_OLD_WOMAN, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 10);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 30);
+  Actor_FaceDirection(ACTOR_MIA, FACING_WEST, 10);
+  Import_ActorSetAnimation(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+  Actor_SetAnimationAndWait(ACTOR_OLD_WOMAN, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Event_WaitFrames(40);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+  Actor_GetById(ACTOR_MIA)->timer = 0;
+  Actor_SetScript(ACTOR_MIA, gImil_MiaCheckRoomScript);
+  while (Actor_GetById(ACTOR_MIA)->timer == 0) {
+    WaitFrames(1);
+  }
+  FieldCamera_MoveTo(PIXELS(140), -1, PIXELS(198), 1);
+  Actor_RefreshSelectorById(ACTOR_MIA);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 80);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 40);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 1);
+  Event_WaitFrames(10);
+  Event_ShowMessage(ACTOR_MIA, 0);
+  Event_PlaySong(SE_PSYNERGY_SPARKLE);
+  // The lighthouse interrupts the visit; Mia leaves and the party follows.
+  PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(31, 20, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(10);
+  WaitFrames(1);
+  Event_PlaySong(SE_SHIMMER);
+  WaitFrames(40);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(60);
+  WaitFrames(60);
+  Actor_SetAttachedEffect(ACTOR_MIA,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 10);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(2), PIXELS(1));
+  Actor_WalkToAndWait(ACTOR_MIA, 202, 198);
+  Event_WaitFrames(40);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 2);
+  Event_ShowMessage(ACTOR_MIA, 0);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Actor_SetAttachedEffect(ACTOR_MIA,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(40);
+  FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 40);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
+  Event_ShowMessage(ACTOR_MIA, 0);
+  Actor_Stop(ACTOR_PARTY_LEADER);
+  Actor_Stop(ACTOR_GARET);
+  Actor_Stop(ACTOR_IVAN);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(3), PIXELS(3) / 2);
+  Actor_GetById(ACTOR_MIA)->timer = 0;
+  Actor_SetScript(ACTOR_MIA, gImil_MiaRunOutScript);
+  while (Actor_GetById(ACTOR_MIA)->timer == 0) {
+    WaitFrames(1);
+  }
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH, 0);
+  Actor_FaceDirection(ACTOR_IVAN, FACING_SOUTH, 10);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4), PIXELS(2));
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(4), PIXELS(2));
+  Actor_SetSpeed(ACTOR_IVAN, PIXELS(4), PIXELS(2));
+  Event_PlaySong(SE_JUMP);
+  Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_GetById(ACTOR_GARET)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_GetById(ACTOR_IVAN)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_SetDestination(ACTOR_PARTY_LEADER, 132, 206);
+  Actor_SetDestination(ACTOR_GARET, 136, 221);
+  Actor_SetDestination(ACTOR_IVAN, 122, 238);
+  Actor_RefreshSelectorById(ACTOR_MIA);
+  Event_WaitFrames(80);
+  Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_GetById(ACTOR_GARET)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_GetById(ACTOR_IVAN)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4) / 5, PIXELS(2) / 5);
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(4) / 5, PIXELS(2) / 5);
+  Actor_SetSpeed(ACTOR_IVAN, PIXELS(4) / 5, PIXELS(2) / 5);
+  table = gImil_FollowMiaOutScript;
+  Actor_SetScript(ACTOR_GARET, table);
+  Actor_RunScriptAndWait(ACTOR_IVAN, table);
+  Event_WaitFrames(20);
+  work = gFieldWork;
+  work->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_LEADER);
+  work->transitionFrames = 24;
+  Import_GameFlagSet(FLAG_IMIL_MET_MIA);
+  Event_End();
+}
+
+/// Unused: an update routine that moves an effect around its stored origin
+/// until its timer runs out; no actor is given it.
+UNUSED static void Imil_UpdateCountdownArc(struct Actor *actor) {
+  // XXX (no evidence): what this and Imil_SwayAndSpark were for; no
+  // actor is given either, so neither the ROM nor a render shows them in use.
+  s32 buf[3];
+  s32 *b;
+  s32 n;
+  s32 t;
+
+  if (actor != NULL) {
+    n = (u16)actor->timer - 1;
+    actor->timer = n;
+    t = (s16)n;
+    if (t != 0) {
+      b = buf;
+      b[0] = gImil_ArcOrigin[0];
+      b[1] = gImil_ArcOrigin[1] + PIXELS(8);
+      b[2] = gImil_ArcOrigin[2];
+      Vector_AddPolarOffset(t << 16, (t << 11) + (s16)actor->userValue, b);
+      actor->x.fixed = b[0];
+      actor->y.fixed = b[1];
+      actor->z.fixed = b[2];
+    } else {
+      Actor_Release(actor);
+    }
+  }
+}
+
+/// Unused: an update routine that sways an actor and now and then gives
+/// off a rising spark; no actor is given it.
+UNUSED static void Imil_SwayAndSpark(struct Actor *actor) {
+  s32 pos[3];
+  struct Actor *spark;
+  s32 radius;
+
+  actor->x.fixed =
+      gImil_ArcOrigin[0] + Iwram_MulQ16(0x60000, Trig_Sin(actor->timer << 10));
+  actor->timer++;
+  actor->timer = (actor->timer + 64) % 64;
+  if (gFrameCount % 3 == 0) {
+    SET_VECTOR(pos, actor->x.fixed, actor->y.fixed + PIXELS(2), actor->z.fixed);
+    radius = Import_RandomNext();
+    Vector_AddPolarOffset(radius * 6, Import_RandomNext(), pos);
+    spark = FieldActor_Create(SPRITE_SPARKLE, pos[0], pos[1], pos[2]);
+    if (spark != NULL) {
+      spark->sprite->image.priority = 0;
+      Actor_SetSpriteFlags(spark, 0);
+      Actor_SelectAnimation(spark, 1);
+      spark->scaleX = 3 * Q16_ONE / 5;
+      spark->scaleY = 3 * Q16_ONE / 5;
+      spark->priorityFlags = 2;
+      spark->motionFlags = 0;
+      Actor_SetSpriteColor(spark, SPRITE_COLOR_BLUE_TINT);
+      Actor_StartScript(spark, gImil_SparkScript);
+    }
+  }
+}
+
+/// The old man bobs and speaks as Ply ends (its finishCallback).
+static void Imil_OldManBobsAndSpeaks(void) {
+  Actor_SetScript(ACTOR_OLD_MAN, gImil_BobScript);
+  Event_ShowMessageAndWait(ACTOR_OLD_MAN, 0);
+}
+
+static void Imil_MiaCastsPlyOnOldMan(void) {
+  struct FieldEffectWork *effectWork;
+
+  FieldPsynergy_LoadResources(ABILITY_PLY, 1);
+  effectWork = gFieldEffectWork;
+  FieldPsynergy_SetupActorPair(ACTOR_MIA, ACTOR_OLD_MAN);
+  effectWork->finishCallback = Imil_OldManBobsAndSpeaks;
+  FieldPsynergy_StartCast();
+  FieldPsynergy_RunHandler(1);
+  FieldPsynergy_StopCasterUpdate();
+  FieldPsynergy_End();
+}
+
+/// Resets a rising effect's motion, sprite priority, and initial scale.
+static void Imil_InitializeRisingEffect(struct Actor *work) {
+  struct Sprite *sprite;
+
+  work->motionFlags = 0;
+  work->timer = 0;
+  work->priorityFlags &= ~1;
+
+  sprite = work->sprite;
+  sprite->image.priority = 1;
+
+  Actor_SetSpriteColor(work, SPRITE_COLOR_BLUE_TINT);
+  Actor_SetSpriteFlags(work, 0);
+
+  work->scaleX = Q16_ONE / 2;
+  work->scaleY = Q16_ONE / 2;
+}
+
+/// Moves and enlarges an ambient effect, then releases it when its timer
+/// expires.
+static void Imil_UpdateRisingEffect(struct Actor *actor) {
+  ((struct FieldEffect *)actor)->x += (s16)((struct FieldEffect *)actor)->spin
+                                      << 8;
+  ((struct FieldEffect *)actor)->y += PIXELS(1) / 2;
+  ((struct FieldEffect *)actor)->scaleX += 3 * Q16_ONE / 100;
+  ((struct FieldEffect *)actor)->scaleY += 3 * Q16_ONE / 100;
+  ((struct FieldEffect *)actor)->spin += 2;
+  if (--((struct FieldEffect *)actor)->countdown == 0) {
+    Actor_Release(actor);
+  }
+}
+
+/// Initializes a newly created ambient effect for its one-second rise.
+static inline void Imil_StartRisingEffect(struct Actor *actor) {
+  if (actor != NULL) {
+    Imil_InitializeRisingEffect(actor);
+    ((struct FieldEffect *)actor)->countdown = 60;
+    ((struct FieldEffect *)actor)->update = Imil_UpdateRisingEffect;
+    Actor_SelectAnimation(actor, 5);
+  }
+}
+
+/// Smoke rises from the chimneys of Imil's five houses, staggered over each
+/// second.
+static void Imil_SpawnAmbientEffects(void) {
+  // volatile: the type of &gFrameCount (frame.h); the six editions build the
+  // same bytes without it
+  volatile u32 *frame;
+  struct Actor *actor;
+
+  frame = &gFrameCount;
+  if (((u32)*frame % (u32)60) == 0) {
+    actor = (struct Actor *)FieldActor_Create(SPRITE_DUST_PUFF, PIXELS(463), 0,
+                                              PIXELS(292));
+    Imil_StartRisingEffect(actor);
+  }
+  if (((u32)(*frame + 30) % (u32)60) == 0) {
+    actor = (struct Actor *)FieldActor_Create(SPRITE_DUST_PUFF, PIXELS(320),
+                                              PIXELS(32), PIXELS(356));
+    Imil_StartRisingEffect(actor);
+  }
+  if (((u32)(*frame + 10) % (u32)60) == 0) {
+    actor = (struct Actor *)FieldActor_Create(SPRITE_DUST_PUFF, PIXELS(118), 0,
+                                              PIXELS(70));
+    Imil_StartRisingEffect(actor);
+  }
+  if (((u32)(*frame + 50) % (u32)60) == 0) {
+    actor = (struct Actor *)FieldActor_Create(SPRITE_DUST_PUFF, PIXELS(342), 0,
+                                              PIXELS(124));
+    Imil_StartRisingEffect(actor);
+  }
+  if (((u32)(*frame + 80) % (u32)60) == 0) {
+    actor = (struct Actor *)FieldActor_Create(SPRITE_DUST_PUFF, PIXELS(431), 0,
+                                              PIXELS(171));
+    Imil_StartRisingEffect(actor);
+  }
+}
+
+/// Turns the leader's footprints off in two stretches of Imil and back on
+/// elsewhere, each frame while the party is in the village: the frozen river,
+/// a north-south strip from x 192 to 255 widening to x 176 between z 288 and
+/// 367, and the raised ground under the big tree, above a height of 30 pixels
+/// east of x 232 and south of z 212.
+static void Imil_UpdateFootprints(void) {
+  struct Actor *actor;
+  s32 x;
+  s32 column;
+  s32 isSet;
+  s32 zoneFlag;
+  s32 otherZoneFlag;
+  struct MapGridScrollWork *grid;
+
+  actor = Actor_GetById(ACTOR_PARTY_LEADER);
+  x = actor->x.fixed;
+  // In units of 8 pixels.
+  column = x >> 19;
+  zoneFlag = FLAG_IMIL_NO_FOOTPRINTS;
+  otherZoneFlag = FLAG_IMIL_FOOTPRINTS;
+  if ((u32)(column - 24) <= 7 ||
+      ((u32)((actor->z.fixed >> 19) - 36) <= 9 && (u32)(column - 22) <= 9)) {
+    isSet = GameFlag_Get(zoneFlag);
+    if (isSet != 0)
+      return;
+    ((struct MapGridScrollWork *)gMapGridWork[0])->footprints = isSet;
+    Import_GameFlagSet(zoneFlag);
+    GameFlag_Clear(otherZoneFlag);
+    return;
+  }
+  if (x > PIXELS(232) && actor->y.fixed > PIXELS(30) &&
+      actor->z.fixed > PIXELS(212)) {
+    grid = gMapGridWork[0];
+    grid->footprints = 0;
+    Import_GameFlagSet(zoneFlag);
+    GameFlag_Clear(otherZoneFlag);
+    return;
+  }
+  isSet = GameFlag_Get(otherZoneFlag);
+  if (isSet != 0)
+    return;
+  grid = gMapGridWork[0];
+  grid->footprints = 1;
+  Import_GameFlagSet(otherZoneFlag);
+  GameFlag_Clear(zoneFlag);
+  return;
+}
+
+/// Move on Imil's snowman, while the leader leaves footprints: once it is
+/// at cell (15, 7) it stays there for the rest of the visit, and that cell
+/// takes the attributes of the cell north of it. Before patch 3 any Move on
+/// it does so, wherever it stops.
+static void Imil_PlaceMovedSnowman(void) {
+  s32 a;
+  s32 b;
+
+#if TBS_PATCH_3
+  struct Actor *actor = Actor_GetById(ACTOR_SNOWMAN);
+
+  a = actor->x.fixed >> 20;
+  if (a != 15)
+    return;
+  b = actor->z.fixed >> 20;
+  if (b != 7)
+    return;
+  Import_GameFlagSet(FLAG_IMIL_SNOWMAN_MOVED);
+  Actor_SetSpritePriority(ACTOR_SNOWMAN, 3);
+#else
+  Import_GameFlagSet(FLAG_IMIL_SNOWMAN_MOVED);
+  Actor_SetSpritePriority(ACTOR_SNOWMAN, 3);
+  a = 15;
+  b = 7;
+#endif
+  MapGrid_CopyCellAttributes(15, 6, 1, 1, a, b);
+}
+
+/// Walking into the way north out of Imil (step trigger 4): the leader faces
+/// north and goes into Imil Falls Cave (IMIL_TO_IMIL_FALLS_CAVE).
+static void Imil_LeaveNorth(void) {
+  struct Actor *work;
+
+  Event_Start();
+  work = Actor_GetById(ACTOR_PARTY_LEADER);
+  work->facing = FACING_NORTH;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Event_FinishScreenTransition();
+  Event_WaitTransitionFrames();
+  Import_EventSetExitRequest(IMIL_TO_IMIL_FALLS_CAVE);
+}
+
+/// Coming back out of Imil Falls Cave (IMIL_FROM_IMIL_FALLS_CAVE), the leader
+/// walks down into the village.
+static void Imil_ArriveFromFallsCave(void) {
+  Event_Start();
+  Event_StartScreenTransition();
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2), PIXELS(1) / 10);
+  Actor_MoveToAndWait(ACTOR_PARTY_LEADER, 232, 204);
+  Event_End();
+}
+
+/// Makes Mia the only party member and the one the player moves, as the
+/// Colosseum's finals do for each friend in turn (Colosso_ControlCharacterAlone):
+/// the party is emptied and Mia added, she becomes the leader and the
+/// camera follows her, with full HP and PP. Isaac's and Garet's actors are
+/// parked out of sight and Mia stands at the village's south edge.
+static void Imil_PlayAsMiaAlone(void) {
+  struct Actor *parked;
+
+  Party_RemoveMember(ISAAC);
+  Party_RemoveMember(GARET);
+  Party_RemoveMember(IVAN);
+  Party_RemoveMember(MIA);
+  Party_RemoveMember(JENNA);
+  Party_AddMember(MIA);
+  gSaveBlock.leaderActorId = MIA;
+  Party_RestoreHpPp(1);
+  parked = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (parked != 0) {
+    Import_ActorSetPosition(ACTOR_PARTY_LEADER, PIXELS(8), PIXELS(8));
+  }
+  parked = Actor_GetById(ACTOR_GARET);
+  if (parked != 0) {
+    Import_ActorSetPosition(ACTOR_GARET, PIXELS(8), PIXELS(8));
+  }
+  Import_ActorSetPosition(ACTOR_MIA, PIXELS(380), PIXELS(433));
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  FieldCamera_FollowActor(ACTOR_MIA, 0);
+}
+
+/// Shows the message already set on `actorId`, then waits `frames`.
+static void Imil_MiaSayAndWait(s32 actorId, s32 frames) {
+  Event_ShowMessageAndWait(actorId, 0);
+  Event_WaitFrames(frames);
+}
+
+/// Mia's first interlude, part one. The party is Mia alone (the Vault's gate
+/// swapped it) and she stands at the village's south edge, thinking. Three
+/// hired thieves close in on her and the first battle begins; winning it
+/// brings her back here (IMIL_MIA_THIEVES_AFTER_FIRST), losing replays this.
+static void Imil_MiaThievesBegin(void) {
+  Event_Start();
+  // The boy who wanders here is out of the way for the scene.
+  Import_ActorSetPosition(ACTOR_GREETING_BOY, PIXELS(8), PIXELS(8));
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  // The scene arrives black; fade it in once everyone is in place.
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(60);
+  Event_SetMessageId(MsgDarkMiaThievesQuiet);
+  Imil_MiaSayAndWait(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgDarkMiaThievesAir);
+  Imil_MiaSayAndWait(ACTOR_MIA, 40);
+  // The thieves step out around her on ground the village already uses.
+  Import_ActorSetPosition(ACTOR_HIRED_THIEF_WEST, PIXELS(316), PIXELS(424));
+  Actor_FaceDirection(ACTOR_HIRED_THIEF_WEST, FACING_EAST, 0);
+  Import_ActorSetPosition(ACTOR_HIRED_THIEF_EAST, PIXELS(424), PIXELS(392));
+  Actor_FaceDirection(ACTOR_HIRED_THIEF_EAST, FACING_SOUTHWEST, 0);
+  Import_ActorSetPosition(ACTOR_HIRED_THIEF_MIDDLE, PIXELS(376), PIXELS(408));
+  Actor_FaceDirection(ACTOR_HIRED_THIEF_MIDDLE, FACING_SOUTH, 0);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Event_WaitFrames(40);
+  Event_SetMessageId(MsgDarkMiaThievesThiefA);
+  Imil_MiaSayAndWait(ACTOR_HIRED_THIEF_MIDDLE, 10);
+  Event_SetMessageId(MsgDarkMiaThievesSoftHello);
+  Imil_MiaSayAndWait(ACTOR_MIA, 10);
+  Event_SetMessageId(MsgDarkMiaThievesThiefB);
+  Imil_MiaSayAndWait(ACTOR_HIRED_THIEF_WEST, 20);
+  Event_SetMessageId(MsgDarkMiaThievesSerious);
+  Imil_MiaSayAndWait(ACTOR_MIA, 20);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Event_SetAfterBattleDestination((s32)&SceneId_Imil,
+                                  IMIL_MIA_THIEVES_AFTER_FIRST);
+  Event_SetDefeatDestination((s32)&SceneId_Imil, IMIL_MIA_THIEVES);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_THIEVES, 0);
+  Event_End();
+}
+
+/// Part two: the first three thieves are down. Their chief and one more come
+/// in, and Mia fights them; winning brings her back at
+/// IMIL_MIA_THIEVES_AFTER_SECOND.
+static void Imil_MiaThievesSecondFight(void) {
+  Event_Start();
+  Import_ActorSetPosition(ACTOR_GREETING_BOY, PIXELS(8), PIXELS(8));
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  Import_ActorSetPosition(ACTOR_THIEF_CHIEF, PIXELS(424), PIXELS(392));
+  Actor_FaceDirection(ACTOR_THIEF_CHIEF, FACING_SOUTHWEST, 0);
+  Import_ActorSetPosition(ACTOR_FOURTH_THIEF, PIXELS(316), PIXELS(424));
+  Actor_FaceDirection(ACTOR_FOURTH_THIEF, FACING_EAST, 0);
+  // The scene arrives black; fade it in once everyone is in place.
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(40);
+  Event_SetMessageId(MsgDarkMiaThievesChiefArrives);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesChiefWarning);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesWalkAway);
+  Imil_MiaSayAndWait(ACTOR_MIA, 10);
+  Event_SetMessageId(MsgDarkMiaThievesChiefRefuses);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 20);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Event_SetAfterBattleDestination((s32)&SceneId_Imil,
+                                  IMIL_MIA_THIEVES_AFTER_SECOND);
+  Event_SetDefeatDestination((s32)&SceneId_Imil, IMIL_MIA_THIEVES);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_THIEVES, 1);
+  Event_End();
+}
+
+/// Part three: both fights are won. The serious Mia questions the chief and
+/// the thief left with him; they let slip that a girl hired them and describe
+/// her. Mia sends them off, the party is put back together
+/// (Isaac and Garet) and the story goes back to the Vault's road.
+static void Imil_MiaThievesInterrogation(void) {
+  Event_Start();
+  Import_ActorSetPosition(ACTOR_GREETING_BOY, PIXELS(8), PIXELS(8));
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  Import_ActorSetPosition(ACTOR_THIEF_CHIEF, PIXELS(424), PIXELS(392));
+  Actor_FaceDirection(ACTOR_THIEF_CHIEF, FACING_SOUTHWEST, 0);
+  Import_ActorSetPosition(ACTOR_FOURTH_THIEF, PIXELS(376), PIXELS(408));
+  Actor_FaceDirection(ACTOR_FOURTH_THIEF, FACING_SOUTH, 0);
+  // The scene arrives black; fade it in once everyone is in place.
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(40);
+  Event_SetMessageId(MsgDarkMiaThievesWhoSent);
+  Imil_MiaSayAndWait(ACTOR_MIA, 10);
+  Event_SetMessageId(MsgDarkMiaThievesChiefLies);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesNotBuying);
+  Imil_MiaSayAndWait(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgDarkMiaThievesChiefSlips);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesGold);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesWhatLook);
+  Imil_MiaSayAndWait(ACTOR_MIA, 10);
+  Event_SetMessageId(MsgDarkMiaThievesRedHair);
+  Imil_MiaSayAndWait(ACTOR_FOURTH_THIEF, 10);
+  Event_SetMessageId(MsgDarkMiaThievesColdEyes);
+  Imil_MiaSayAndWait(ACTOR_FOURTH_THIEF, 30);
+  Event_SetMessageId(MsgDarkMiaThievesNotFromImil);
+  Imil_MiaSayAndWait(ACTOR_MIA, 30);
+  Event_SetMessageId(MsgDarkMiaThievesLeave);
+  Imil_MiaSayAndWait(ACTOR_MIA, 10);
+  Event_SetMessageId(MsgDarkMiaThievesChiefAgrees);
+  Imil_MiaSayAndWait(ACTOR_THIEF_CHIEF, 30);
+  Import_ActorSetPosition(ACTOR_THIEF_CHIEF, PIXELS(8), PIXELS(8));
+  Import_ActorSetPosition(ACTOR_FOURTH_THIEF, PIXELS(8), PIXELS(8));
+  Event_WaitFrames(30);
+  Event_SetMessageId(MsgDarkMiaThievesNotAWord);
+  Imil_MiaSayAndWait(ACTOR_MIA, 40);
+  // Back to Isaac's party behind a fade: Mia leaves it, Isaac and Garet
+  // return and Isaac leads again.
+  Event_FinishScreenTransition();
+  Event_WaitTransitionFrames();
+  Party_RemoveMember(MIA);
+  Party_AddMember(ISAAC);
+  Party_AddMember(GARET);
+  gSaveBlock.leaderActorId = ISAAC;
+  GameFlag_Clear(FLAG_DARK_MIA_SOLO);
+  GameFlag_Clear(FLAG_DARK_MIA_THIEVES_ACTIVE);
+  GameFlag_Set(FLAG_DARK_MIA_THIEVES_DONE);
+  Import_EventSetExitRequest(IMIL_MIA_THIEVES_TO_WORLD_MAP_VAULT);
+  Event_End();
+}
+
+/// Mia's farewell, in the Imil Sanctum the first time the party comes once
+/// Saturos is beaten: she says farewell to her two apprentices, Megan and
+/// Justin, before leaving with the party.
+static void Imil_MiaSaysFarewellToApprentices(void) {
+
+  struct Actor *leader;
+  struct FieldWork *work;
+
+  Event_Start();
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 0);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(3) / 5, PIXELS(3) / 10);
+  Actor_ResetAndSetPositionInMode2(ACTOR_PARTY_LEADER, 690, 200);
+
+  FieldCamera_GetActor()->motionFlags = 0;
+  FieldCamera_SetSpeedParameters(PIXELS(4) / 5, PIXELS(1) / 10);
+  FieldCamera_MoveTo(PIXELS(690), 0, PIXELS(164), 1);
+  work = gFieldWork;
+  work->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
+  work->transitionFrames = 48;
+  Event_StartScreenTransition();
+  Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
+  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(3) / 5, PIXELS(3) / 10);
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader != NULL) {
+    Actor_SetPosition(ACTOR_MIA, leader->x.fixed, leader->z.fixed);
+  }
+  Actor_WalkToAndWait(ACTOR_MIA, 673, 183);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  Actor_StartRepeatedMotion(ACTOR_JUSTIN, 2);
+  Actor_RunRepeatedMotion(ACTOR_MEGAN, 2);
+  Event_WaitFrames(40);
+  Event_SetMessageId(MSGNO(MsgImilMia));
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 40);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Actor_SetAttachedEffect(ACTOR_MEGAN,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 40);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 10);
+  Actor_SetAnimationAndWait(ACTOR_MEGAN, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_SetAttachedEffect(ACTOR_JUSTIN,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHWEST, 0);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST + FACING_STEP, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHEAST, 40);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 40);
+  Actor_RunRepeatedMotion(ACTOR_MEGAN, 2);
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 20);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Event_WaitFrames(60);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+  Actor_ShowEmote(ACTOR_JUSTIN, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Actor_ShowEmote(ACTOR_MEGAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
+  Actor_RunRepeatedMotion(ACTOR_JUSTIN, 1);
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHWEST, 80);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 20);
+  Actor_FaceDirection(ACTOR_MEGAN, FACING_NORTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_JUSTIN, FACING_SOUTHWEST + FACING_STEP, 40);
+  Actor_FaceDirection(ACTOR_JUSTIN, FACING_SOUTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_MEGAN, FACING_SOUTHEAST + FACING_STEP, 20);
+  Actor_SetSpeed(ACTOR_MEGAN, PIXELS(1), PIXELS(1) / 2);
+  // Let the student approach Mia before she rejoins the party.
+  Actor_GetById(ACTOR_MEGAN)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_WalkToAndWait(ACTOR_MEGAN, 656, 166);
+  Event_WaitFrames(1);
+  Actor_GetById(ACTOR_MEGAN)->steeringFlags |= ACTOR_FACES_MOTION;
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 10);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 2);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 10);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHEAST, 20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MIA, 0, 10);
+  Actor_SetAttachedEffect(ACTOR_JUSTIN,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Actor_SetAttachedEffect(ACTOR_MEGAN,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 20);
+  Import_ActorSetAnimation(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 20);
+  Actor_RunRepeatedMotion(ACTOR_JUSTIN, 1);
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHEAST, 40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 20);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_RunRepeatedMotion(ACTOR_MEGAN, 1);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 20);
+  Actor_RunRepeatedMotion(ACTOR_MIA, 1);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 20);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 80);
+  Actor_ShowEmote(ACTOR_JUSTIN, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 0);
+  Actor_ShowEmote(ACTOR_MEGAN, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+  Actor_SetAnimationAndWait(ACTOR_JUSTIN, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Import_ActorSetAnimation(ACTOR_MEGAN, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 20);
+  Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_WINCE, 60);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 40);
+  Actor_SetAnimationAndWait(ACTOR_JUSTIN, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(ACTOR_JUSTIN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 20);
+  Actor_SetAnimationAndWait(ACTOR_MEGAN, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MEGAN, 0, 10);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 60);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTHWEST, 20);
+  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 40);
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_MIA, 0, 10);
+  Import_ActorSetAnimation(ACTOR_JUSTIN, ANIM_NOD);
+  Actor_SetAnimationAndWait(ACTOR_MEGAN, ANIM_NOD);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHEAST, 20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_MIA, 0, 20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHWEST, 20);
+  Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_WalkToAndWait(ACTOR_MIA, 688, 200);
+  Actor_SetPosition(ACTOR_MIA, 0, 0);
+  Actor_GetById(ACTOR_MEGAN)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_WalkToAndWait(ACTOR_MEGAN, 644, 166);
+  Event_WaitFrames(1);
+  // Restore the student's steering after the farewell walk. A byte view: as
+  // the field, the next gFieldWork load moves after the constant.
+  *((u8 *)Actor_GetById(ACTOR_MEGAN) + offsetof(struct Actor, steeringFlags)) |=
+      ACTOR_FACES_MOTION;
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_LEADER);
+  Import_GameFlagSet(FLAG_IMIL_MIA_SAID_FAREWELL);
+  GameFlag_Clear(FLAG_IMIL_JUSTIN_OFFERED_HEALING);
+  Event_End();
+}
+
+/// While sliding on Imil's ice, the leader turns toward the held direction.
+static void Imil_TurnSlidingActor(struct Actor *updated) {
+  struct Actor *actor;
+  s32 z;
+  s32 t;
+  s32 d;
+  u16 prev;
+  s32 n;
+
+  actor = updated;
+  n = (u16)actor->timer;
+  z = 0;
+  t = ((s16 *)&actor->timer)[z];
+  if (t != 0) {
+    actor->timer = n - 1;
+    return;
+  }
+  actor->steeringFlags = t;
+  z = 1;
+  d = gImil_KeyHeadings[(gKeysHeld >> 4) & 0xF];
+  z = -z;
+  if (d == z) {
+    Actor_SelectAnimation(actor, 9);
+    return;
+  }
+  prev = actor->facing;
+  d = (s16)(d - prev);
+  if (d > 0x1000)
+    d = 0x1000;
+  if (d < -0x1000)
+    d = -0x1000;
+  actor->facing = prev + d;
+  Actor_SelectAnimation(actor, 2);
+  Actor_SetAnimationSpeed(actor, 0x30);
+}
+
+/// The leader slides along Imil's ice until something stops him.
+static void Imil_RunIceSlide(void) {
+
+  struct Actor *subject;
+  struct FieldPosition probe;
+  s32 heading;
+  s32 startBehavior;
+  s32 nextBehavior;
+  s32 z;
+  s32 x;
+  u8 *layer;
+
+  subject = Actor_Lookup(gSaveBlock.leaderActorId);
+
+  for (;;) {
+    heading = gImil_SwayHeadings[(gKeysHeld >> 4) & 15];
+    if ((heading << 16) == -0x10000) {
+      return;
+    }
+
+    Event_Start();
+
+    probe.x = (subject->x.fixed & 0xfff00000) + PIXELS(8);
+    probe.y = subject->y.fixed;
+    probe.z = (subject->z.fixed & 0xfff00000) + PIXELS(8);
+    z = probe.z;
+    x = probe.x;
+    layer = &subject->layer;
+    startBehavior = MapGrid_GetMetatileBehaviorAt(*layer, x, z);
+    Vector_AddPolarOffset(PIXELS(16), heading, &probe);
+
+    nextBehavior = MapGrid_GetMetatileBehaviorAt(*layer, probe.x, probe.z);
+    if (nextBehavior == MB_WALL ||
+        MapGrid_GetTerrainHeight(*layer, probe.x, probe.z) - subject->y.fixed >
+            PIXELS(8)) {
+      subject->facing = heading;
+      goto tail;
+    }
+
+    probe.x = x;
+    probe.z = z;
+    subject->speedLimit = PIXELS(2);
+    subject->acceleration = PIXELS(1) / 10;
+    subject->timer = 0;
+    FieldActor_SetMoveTarget(subject, x, subject->y.fixed, z);
+    Actor_SelectAnimation(subject, 2);
+    Actor_SetAnimationSpeed(subject, 48);
+    Actor_WaitForMove(subject);
+    subject->update = Imil_TurnSlidingActor;
+
+    // Advance along the slide until its next cell is blocked or too high.
+    for (;;) {
+      FieldVector_AddPolarOffset(PIXELS(16), heading, &probe);
+      if ((nextBehavior = MapGrid_GetMetatileBehaviorAt(*layer, probe.x,
+                                                        probe.z)) == 255) {
+        break;
+      }
+      if (MapGrid_GetTerrainHeight(*layer, probe.x, probe.z) -
+              subject->y.fixed >
+          0x80000) {
+        break;
+      }
+      x = probe.x;
+      z = probe.z;
+      subject->speedLimit = PIXELS(2);
+      subject->acceleration = PIXELS(1) / 10;
+      FieldActor_SetMoveTarget(subject, probe.x, probe.y, probe.z);
+      Actor_WaitForMove(subject);
+      if (nextBehavior != startBehavior) {
+        goto blocked;
+      }
+    }
+
+    subject->speedLimit = PIXELS(2);
+    subject->acceleration = PIXELS(1);
+    FieldActor_SetMoveTarget(subject, x, subject->y.fixed, z);
+    Actor_WaitForMove(subject);
+    WaitFrames(2);
+  }
+
+blocked:
+  subject->update = NULL;
+  subject->steeringFlags |= 1;
+
+  subject->acceleration = PIXELS(1) / 4;
+
+tail:
+  WaitFrames(10);
+  Event_End();
+}
+
+// clang-format off
+s16 gImil_KeyHeadings[] = {
+    -1, FACING_EAST, FACING_WEST, -1, FACING_NORTH, FACING_NORTHEAST, FACING_NORTHWEST, FACING_NORTH,
+    FACING_SOUTH, FACING_SOUTHEAST, FACING_SOUTHWEST, FACING_SOUTH, -1, FACING_EAST, FACING_WEST, -1,
+    -1, FACING_EAST, FACING_WEST, -1, FACING_NORTH, -1, -1, FACING_NORTH,
+    FACING_SOUTH, -1, -1, FACING_SOUTH, -1, FACING_EAST, FACING_WEST, -1,
+};
+
+s16 gImil_SwayHeadings[] = {
+    -1, FACING_EAST, FACING_WEST, -1, FACING_NORTH, FACING_EAST, FACING_WEST, FACING_NORTH,
+    FACING_SOUTH, FACING_EAST, FACING_WEST, FACING_SOUTH, -1, FACING_EAST, FACING_WEST, -1,
+};
+
+s32 gImil_FreezingYoungManScript[] = {
+    SC_SET(SW_SCALE_X, Q16_ONE),
+    SC_SET(SW_SCALE_Y, Q16_ONE),
+    SC_ADD(SW_SCALE_X, -5 * Q16_ONE / 16),
+    SC_ADD(SW_SCALE_Y, Q16_ONE / 16),
+    SC_WAIT(1),
+    SC_ADD(SW_SCALE_X, 5 * Q16_ONE / 32),
+    SC_ADD(SW_SCALE_Y, -2048),
+    SC_WAIT(1),
+    SC_ADD(SW_SCALE_X, 5 * Q16_ONE / 64),
+    SC_ADD(SW_SCALE_Y, -1024),
+    SC_WAIT(1),
+    SC_ADD(SW_SCALE_X, 5 * Q16_ONE / 64),
+    SC_ADD(SW_SCALE_Y, -1024),
+    SC_WAIT(1),
+    SC_LOOP(SC_FOREVER, SC_TOP),
+};
+
+s32 gImil_ShiverScript[] = {
+    SC_CALL(Imil_UpdateShiver),
+    SC_LOOP(SC_FOREVER, SC_TOP),
+};
+
+s32 gImil_OldWomanHurryScript[] = {
+    SC_ANIMATION(2),
+    SC_MOVE(PIXELS(136), 0, PIXELS(192)),
+    SC_SYNC,
+    SC_MOVE(PIXELS(136), 0, PIXELS(136)),
+    SC_SYNC,
+    SC_MOVE(PIXELS(149), 0, PIXELS(116)),
+    SC_SYNC,
+    SC_SET(SW_FACING, FACING_EAST),
+    SC_ANIMATION(1),
+    SC_END,
+};
+
+s32 gImil_LeaderStepAsideScript[] = {
+    SC_ANIMATION(2),
+    SC_MOVE(PIXELS(155), 0, PIXELS(135)),
+    SC_SYNC,
+    SC_ANIMATION(1),
+    SC_SET(SW_FACING, 0xd000),
+    SC_END,
+    SC_ADD(SW_SCALE_Y, 3 * Q16_ONE / 8),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 16),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 32),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 32),
+    SC_WAIT(4),
+    SC_END,
+};
+
+s32 gImil_BobScript[] = {
+    SC_ADD(SW_SCALE_Y, 3 * Q16_ONE / 8),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 16),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 32),
+    SC_WAIT(2),
+    SC_ADD(SW_SCALE_Y, -3 * Q16_ONE / 32),
+    SC_WAIT(4),
+    SC_LOOP(2, SC_TOP),
+    SC_END,
+};
+
+s32 gImil_SparkScript[] = {
+    SC_ADD(SW_Y, -PIXELS(2) / 5),
+    SC_WAIT(1),
+    SC_LOOP(72, SC_TOP),
+    SC_RELEASE,
+};
+
+s32 gImil_MiaCheckRoomScript[] = {
+    SC_ANIMATION(2),
+    SC_MOVE(PIXELS(177), 0, PIXELS(136)),
+    SC_SYNC,
+    SC_MOVE(PIXELS(161), 0, PIXELS(124)),
+    SC_SYNC,
+    SC_SET(0x23, 1),
+    SC_MOVE(PIXELS(134), 0, PIXELS(139)),
+    SC_SYNC,
+    SC_MOVE(PIXELS(135), 0, PIXELS(189)),
+    SC_SYNC,
+    SC_ANIMATION(1),
+    SC_END,
+};
+
+s32 gImil_MiaRunOutScript[] = {
+    SC_ANIMATION(2),
+    SC_MOVE(PIXELS(165), 0, PIXELS(207)),
+    SC_SYNC,
+    SC_SET(0x23, 1),
+    SC_MOVE(PIXELS(147), 0, PIXELS(252)),
+    SC_SYNC,
+    SC_MOVE(PIXELS(150), 0, PIXELS(268)),
+    SC_SYNC,
+    SC_POSITION(0, 0, 0),
+    SC_WAIT(1),
+    SC_END,
+};
+
+s32 gImil_FaceTargetScript[] = {
+    SC_CALL(Scene_TurnTowardTarget),
+    SC_LOOP(SC_FOREVER, SC_TOP),
+};
+
+s32 gImil_FollowMiaOutScript[] = {
+    SC_ANIMATION(2),
+    SC_MOVE(PIXELS(132), 0, PIXELS(206)),
+    SC_SYNC,
+    SC_POSITION(0, 0, 0),
+    SC_WAIT(1),
+    SC_END,
+};
+
+struct SceneEntrance gImil_TownEntrances[] = {
+    { ENTRANCE_DEFAULT, CONDITION_ALWAYS, 380, 0, 433, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_MIA_THIEVES, CONDITION_ALWAYS, 380, 0, 433, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_MIA_THIEVES_AFTER_FIRST, CONDITION_ALWAYS, 380, 0, 433, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_MIA_THIEVES_AFTER_SECOND, CONDITION_ALWAYS, 380, 0, 433, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_HOUSE_SOUTHWEST, CONDITION_ALWAYS, 288, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_EAST_UNUSED, CONDITION_ALWAYS, 480, 0, 280, FACING_WEST, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_HOUSE_WEST, CONDITION_ALWAYS, 312, 0, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_HOUSE_NORTHEAST, CONDITION_ALWAYS, 424, 0, 392, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_ICE_ROOMS_EAST, CONDITION_ALWAYS, 456, 0, 248, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_ICE_ROOMS_NORTHEAST, CONDITION_ALWAYS, 376, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_ICE_ROOMS_WEST, CONDITION_ALWAYS, 120, 0, 208, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_ICE_ROOMS_SOUTHWEST, CONDITION_ALWAYS, 64, 0, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { IMIL_FROM_IMIL_FALLS_CAVE, CONDITION_ALWAYS, 229, 0, 88, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { SCENE_TABLE_END },
+};
+
+struct SceneEntrance gImil_InteriorEntrances[] = {
+    { ENTRANCE_DEFAULT, CONDITION_ALWAYS, 136, 0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { ICE_ROOMS_HOUSE_SOUTHWEST, CONDITION_ALWAYS, 144, 0, 242, FACING_NORTH, 0, 32, 52, 256, 280, 0 },
+    { ICE_ROOMS_FROM_IMIL_WEST_SOUTHWEST, CONDITION_ALWAYS, 143, 0, 596, FACING_NORTH, 0, 42, 424, 256, 631, 0 },
+    { ICE_ROOMS_HOUSE_WEST, CONDITION_ALWAYS, 399, 0, 322, FACING_NORTH, 0, 320, 58, 536, 360, 0 },
+    { ICE_ROOMS_HOUSE_NORTHEAST, CONDITION_ALWAYS, 400, 0, 659, FACING_NORTH, 0, 307, 382, 545, 697, 0 },
+    { ICE_ROOMS_INN, CONDITION_ALWAYS, 129, 0, 915, FACING_NORTH, 0, 50, 706, 350, 949, 0 },
+    { ICE_ROOMS_INN_UPSTAIRS_FROM_INN, CONDITION_ALWAYS, 446, 0, 825, FACING_SOUTH, 0, 402, 740, 670, 921, 0 },
+    { ICE_ROOMS_FROM_IMIL_EAST_NORTHEAST, CONDITION_ALWAYS, 687, 0, 264, FACING_NORTH, 0, 594, 49, 806, 295, 0 },
+    { ICE_ROOMS_INN_FROM_INN_UPSTAIRS, CONDITION_ALWAYS, 182, 0, 772, FACING_SOUTH, 0, 50, 706, 350, 949, 0 },
+    { SCENE_TABLE_END },
+};
+
+u32 gImil_Exits[] = {
+    SCENE_EXITS(Imil),
+    SCENE_EXIT(IMIL_TO_HOUSE_SOUTHWEST, IceRooms, ICE_ROOMS_HOUSE_SOUTHWEST),
+    SCENE_EXIT(IMIL_TO_INN, IceRooms, ICE_ROOMS_INN),
+    SCENE_EXIT(IMIL_TO_HOUSE_WEST, IceRooms, ICE_ROOMS_HOUSE_WEST),
+    SCENE_EXIT(IMIL_TO_HOUSE_NORTHEAST, IceRooms, ICE_ROOMS_HOUSE_NORTHEAST),
+    SCENE_EXIT(IMIL_TO_ICE_ROOMS_EAST, IceRooms, ICE_ROOMS_FROM_IMIL_WEST_SOUTHWEST),
+    SCENE_EXIT(IMIL_TO_ICE_ROOMS_NORTHEAST, IceRooms, ICE_ROOMS_FROM_IMIL_EAST_NORTHEAST),
+    SCENE_EXIT(IMIL_TO_IMIL_FALLS_CAVE, ImilFallsCave, IMIL_FALLS_CAVE_FROM_IMIL),
+    SCENE_EXIT(IMIL_TO_WORLD_MAP_SOUTH, WorldMap, WORLD_MAP_FROM_IMIL_SOUTH),
+    SCENE_EXIT(IMIL_TO_WORLD_MAP_NORTH, WorldMap, WORLD_MAP_FROM_IMIL_NORTH),
+    SCENE_EXIT(IMIL_MIA_THIEVES_TO_WORLD_MAP_VAULT, WorldMap, WORLD_MAP_FROM_VAULT_SOUTH),
+    SCENE_EXITS(IceRooms),
+    SCENE_EXIT(ICE_ROOMS_HOUSE_WEST_TO_IMIL, Imil, IMIL_FROM_HOUSE_WEST),
+    SCENE_EXIT(ICE_ROOMS_TO_IMIL_WEST_SOUTHWEST, Imil, IMIL_FROM_ICE_ROOMS_WEST),
+    SCENE_EXIT(ICE_ROOMS_TO_IMIL_EAST, Imil, IMIL_FROM_ICE_ROOMS_EAST),
+    SCENE_EXIT(ICE_ROOMS_TO_IMIL, Imil, IMIL_FROM_ICE_ROOMS_NORTHEAST),
+    SCENE_EXIT(ICE_ROOMS_TO_IMIL_SOUTH_SOUTHWEST, Imil, IMIL_FROM_HOUSE_NORTHEAST),
+    SCENE_EXIT(ICE_ROOMS_INN_UPSTAIRS_TO_INN, IceRooms, ICE_ROOMS_INN_FROM_INN_UPSTAIRS),
+    SCENE_EXIT(ICE_ROOMS_TO_IMIL_EAST_NORTHEAST, Imil, IMIL_FROM_ICE_ROOMS_SOUTHWEST),
+    SCENE_EXIT(ICE_ROOMS_INN_TO_INN_UPSTAIRS, IceRooms, ICE_ROOMS_INN_UPSTAIRS_FROM_INN),
+    SCENE_EXITS_END,
+};
+
+struct ActorTemplate gImil_TownActorTemplates[] = {
+    { SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, CONDITION_ALWAYS, (s32)gImil_FreezingYoungManScript,
+        PIXELS(99), 0, PIXELS(234), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_BOY_WITH_FAIR_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER,
+        PIXELS(376), 0, PIXELS(408), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_STRONGMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(408), 0, PIXELS(248), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_SNOWMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(262), 0, PIXELS(124), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_WITH_LONG_DARK_HAIR, IF_FLAG_SET(FLAG_DARK_MIA_THIEVES_ACTIVE), MOVEMENT_TYPE_STAND,
+        PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_DARK_MIA_THIEVES_ACTIVE), MOVEMENT_TYPE_STAND,
+        PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_STRONGMAN, IF_FLAG_SET(FLAG_DARK_MIA_THIEVES_ACTIVE), MOVEMENT_TYPE_STAND,
+        PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_DARK_MIA_THIEVES_ACTIVE), MOVEMENT_TYPE_STAND,
+        PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_BURLY_MAN_WITH_GREY_HAIR, IF_FLAG_SET(FLAG_DARK_MIA_THIEVES_ACTIVE), MOVEMENT_TYPE_STAND,
+        PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, IF_FLAG_SET(FLAG_DARK_MIA_SOLO), MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,
+        PIXELS(392), 0, PIXELS(424), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,
+        PIXELS(424), 0, PIXELS(424), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END },
+};
+
+struct ActorTemplate gImil_TownActorTemplatesCured[] = {
+    { SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(99), 0, PIXELS(234), FACING_NORTHEAST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_BOY_WITH_FAIR_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER,
+        PIXELS(376), 0, PIXELS(408), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_STRONGMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(408), 0, PIXELS(248), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_SNOWMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(262), 0, PIXELS(124), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_PAIR_IMIL_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(392), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_IMIL_MET, MOVEMENT_TYPE_STAND,
+        PIXELS(424), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, FLAG_KEGARE_IMIL_GLIMPSE, MOVEMENT_TYPE_STAND,
+        PIXELS(352), 0, PIXELS(440), FACING_EAST, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+struct ActorTemplate gImil_InteriorActorTemplates[] = {
+    { SPRITE_OLD_WOMAN, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(111), 0, PIXELS(215), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_WITH_CANE, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(166), 0, PIXELS(116), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_BLANK, 0x0, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(174), 0, PIXELS(173), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_OLD_MAN_WITH_CANE, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(118), 0, PIXELS(488), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_WITH_CANE, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(370), 0, PIXELS(468), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_OLD_MAN_WITH_CANE, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(478), 0, PIXELS(468), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_GIRL_WITH_PIGTAILS, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(460), 0, PIXELS(266), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(436), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(100), 0, PIXELS(830), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_WOMAN_IN_PINK_APRON, 0x0, MOVEMENT_TYPE_WANDER,
+        PIXELS(160), 0, PIXELS(880), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(249), 0, PIXELS(832), FACING_EAST, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_BOY_WITH_FAIR_HAIR, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(686), 0, PIXELS(148), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_GIRL_WITH_PIGTAILS, 0x0, MOVEMENT_TYPE_STAND,
+        PIXELS(717), 0, PIXELS(229), FACING_NORTHWEST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_CRATE, 0x0, MOVEMENT_TYPE_RESET_ACTION,
+        PIXELS(192), 0, PIXELS(124), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MOVEMENT_TYPE_STAND,
+        PIXELS(552), 0, PIXELS(840), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END },
+};
+
+struct Trigger gImil_TownTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_KEGARE_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_KegareGlimpse) },
+    { TRIGGER_TALK, ACTOR_WEYARD_HEART_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },
+    { TRIGGER_TALK, ACTOR_WEYARD_MYSTERY_IMIL, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_PairLightInquiry) },
+    { TRIGGER_TALK, ACTOR_WEYARD_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
+    { TRIGGER_TALK, ACTOR_WEYARD_TRAVELER, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
+    { TRIGGER_EXIT, 60, CONDITION_ALWAYS, IMIL_TO_WORLD_MAP_SOUTH },
+    { TRIGGER_EXIT, 61, CONDITION_ALWAYS, IMIL_TO_WORLD_MAP_NORTH },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_SNOWMAN, FLAG_IMIL_NO_FOOTPRINTS, EVENT(Imil_PlaceMovedSnowman) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 51, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 52, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 53, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 54, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 55, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 56, CONDITION_ALWAYS, EVENT(Imil_OpenDoorAndExit) },
+    { TRIGGER_STEP, 4, CONDITION_ALWAYS, EVENT(Imil_LeaveNorth) },
+    { TRIGGER_STEP, 90, CONDITION_ALWAYS, EVENT(Imil_StartIceSlide) },
+    { TRIGGER_TALK, ACTOR_FREEZING_YOUNG_MAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToFreezingYoungMan) },
+    { TRIGGER_TALK, ACTOR_FREEZING_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgImilTheMercuryLighthouseIsShiningMia) },
+    { TRIGGER_TALK, ACTOR_GREETING_BOY, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_GreetVisitor) },
+    { TRIGGER_TALK, ACTOR_GREETING_BOY, CONDITION_ALWAYS, MSGNO(MsgImilImilWillBeFineDiseaseIs) },
+    { TRIGGER_TALK, ACTOR_STRONGMAN_KEEPING_IN_SHAPE, CONDITION_ALWAYS, EVENT(Imil_TalkToStrongmanKeepingInShape) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FREEZING_YOUNG_MAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_ReadFreezingYoungMansMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FREEZING_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgImilMiaWasOnlyInImilTo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GREETING_BOY, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWeveHadALotOfStrangers) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GREETING_BOY, CONDITION_ALWAYS, MSGNO(MsgImilDontWorryAboutUsMiaWell) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_KEEPING_IN_SHAPE, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilPeopleGetSickBecauseTheyStay) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_KEEPING_IN_SHAPE, CONDITION_ALWAYS, MSGNO(MsgImilNowThatIveLetMyGuard) },
+    { EXAMINE_TRIGGER(EXAMINE_JAR), 100, 0xf5f, FIND_COINS(9) },
+    { EXAMINE_TRIGGER(EXAMINE_CHEST), 101, 0xf60, FIND_ITEM(ITEM_VIAL) },
+    { EXAMINE_TRIGGER(EXAMINE_GRAVE), 102, 0xf61, FIND_ITEM(ITEM_LUCKY_MEDAL) },
+    { TRIGGERS_END },
+};
+
+struct Trigger gImil_InteriorTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED), MSGNO(MsgWeyardSarahTravelerLeaving) },
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_TravelerHome) },
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MSGNO(MsgWeyardSarahImilSheltered) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), MSGNO(MsgWeyardSarahTravelerThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MSGNO(MsgWeyardSarahImilShelteredThought) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_IMIL_MIA_SENT_FOR, MSGNO(MsgImilTheresBeenAnEpidemicGoingAround) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_IMIL_MET_MIA, MSGNO(MsgImilGetMiaHurry) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToOldWoman) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgImilThatFountainWaterReallyMadeGrandpa) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN, FLAG_IMIL_MIA_SENT_FOR, EVENT(Imil_TalkToOldMan) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN, FLAG_IMIL_MET_MIA, MSGNO(MsgImilItHurts) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN, CONDITION_ALWAYS, EVENT(Imil_TalkToOldMan) },
+    { TRIGGER_TALK, ACTOR_OLD_MANS_BED, IF_FLAG_SET(FLAG_IMIL_MET_MIA), EVENT(Imil_TalkToOldManInBed) },
+    { TRIGGER_TALK, ACTOR_SICK_OLD_MAN, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilCoughTheEpidemicHasHitAlmost) },
+    { TRIGGER_TALK, ACTOR_SICK_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgImilItsNiceThatTheFountainCan) },
+    { TRIGGER_TALK, ACTOR_WEAPON_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_AskAboutWeapons) },
+    { TRIGGER_TALK, ACTOR_WEAPON_MERCHANT, CONDITION_ALWAYS, EVENT(Imil_TalkToWeaponMerchant) },
+    { TRIGGER_TALK, ACTOR_ARMOR_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWereClosedSorryIGetA) },
+    { TRIGGER_TALK, ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, EVENT(Imil_TalkToArmorMerchant) },
+    { TRIGGER_TALK, ACTOR_ITEM_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilIfYouWantToBuyAnything) },
+    { TRIGGER_TALK, ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, EVENT(Imil_TalkToItemMerchant) },
+    { TRIGGER_TALK, ACTOR_ITEM_MERCHANTS_DAUGHTER, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToItemMerchant) },
+    { TRIGGER_TALK, ACTOR_ITEM_MERCHANTS_DAUGHTER, CONDITION_ALWAYS, MSGNO(MsgImilImSoHappyThatMommyIs) },
+    { TRIGGER_TALK, ACTOR_INNKEEPER, CONDITION_ALWAYS, EVENT(Imil_TalkToInnkeeper) },
+    { TRIGGER_TALK, ACTOR_INN_ATTENDANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWereTheOnlyInnThatStays) },
+    { TRIGGER_TALK, ACTOR_INN_ATTENDANT, CONDITION_ALWAYS, MSGNO(MsgImilThankGoodnessTheTownIsBack) },
+    { TRIGGER_TALK, ACTOR_RESTAURANT_OWNER, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_AskAboutRestaurantMenu) },
+    { TRIGGER_TALK, ACTOR_RESTAURANT_OWNER, CONDITION_ALWAYS, MSGNO(MsgImilImGladTheBeaconHasBeen) },
+    { TRIGGER_TALK, ACTOR_JUSTIN, CONDITION_ALWAYS, EVENT(Imil_TalkToJustin) },
+    { TRIGGER_TALK, ACTOR_MEGAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToMegan) },
+    { TRIGGER_TALK, ACTOR_MEGAN, CONDITION_ALWAYS, MSGNO(MsgImilIWillBeAKindGirl) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_ReadOldWomanMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgImilGrandpasAllBetterNowThanksTo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_OLD_MAN, FLAG_IMIL_MIA_SENT_FOR, EVENT(Imil_TalkToOldMan) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN, FLAG_IMIL_MET_MIA, MSGNO(MsgImilOoohIDontFeelSoGood) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilMiaIsAGoodGirlI) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgImilNowMiaCanLeaveTheVillage) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MANS_BED, IF_FLAG_SET(FLAG_IMIL_MET_MIA), EVENT(Imil_ReadOldManInBedMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SICK_OLD_MAN, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilHerPalmsShineWithABlue) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SICK_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgImilThatBlueLightFromHerHands) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEAPON_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWhoAreThesePeopleTheyMust) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEAPON_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgImilCustomersAreHardToComeBy) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWhyDoTheyAlwaysComeWhen) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgImilTheCustomersAreBackIThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilIfOnlyWeHadSomeOf) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgImilMiaSaidItWouldntBeGood) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANTS_DAUGHTER, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilIWonderIfTheyAreHeaded) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANTS_DAUGHTER, CONDITION_ALWAYS, MSGNO(MsgImilMyDaddysStillInKolimaIll) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INNKEEPER, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilSoManyCustomersItJustGoes) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INNKEEPER, CONDITION_ALWAYS, MSGNO(MsgImilMiaWillBeLeavingWithYou) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INN_ATTENDANT, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWintersAreToughHereSoIm) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INN_ATTENDANT, CONDITION_ALWAYS, MSGNO(MsgImilTheyCameToOurVillageAnd) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_RESTAURANT_OWNER, FLAG_SATUROS_BEATEN_AT_MERCURY, MSGNO(MsgImilWeDontGetToEatMany) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_RESTAURANT_OWNER, CONDITION_ALWAYS, MSGNO(MsgImilINeverToldMiaThatI) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_JUSTIN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_ReadJustinsMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_JUSTIN, CONDITION_ALWAYS, MSGNO(MsgImilMiasGoingToDefendTheHonor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MEGAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_ReadMegansMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MEGAN, CONDITION_ALWAYS, MSGNO(MsgImilImSorryMiaButICant) },
+    { EXAMINE_TRIGGER_FACING(FACING_NORTH), MB_ICE_ROOMS_WEAPON_COUNTER, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToWeaponMerchant) },
+    { EXAMINE_TRIGGER_FACING(FACING_NORTH), MB_ICE_ROOMS_ARMOR_COUNTER, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToArmorMerchant) },
+    { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, 0xf26, FIND_ITEM(ITEM_EMPTY_BOTTLE) },
+    { EXAMINE_TRIGGER(EXAMINE_BARREL), 101, 0xf62, FIND_ITEM(ITEM_SLEEP_BOMB) },
+    { EXAMINE_TRIGGER(EXAMINE_OVEN), 102, 0xf63, FIND_ITEM(ITEM_LUCKY_PEPPER) },
+    { EXAMINE_TRIGGER(EXAMINE_OVEN), 200, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgImilItLooksLikePorridgeItIs)) },
+    // Unused: this oven's item row answers first (see the maps README).
+    { EXAMINE_TRIGGER(EXAMINE_OVEN), 102, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgImilItsSomeHotStewItWarms)) },
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, ICE_ROOMS_HOUSE_WEST_TO_IMIL },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, ICE_ROOMS_TO_IMIL_WEST_SOUTHWEST },
+    { TRIGGER_EXIT, 3, CONDITION_ALWAYS, ICE_ROOMS_TO_IMIL_EAST },
+    { TRIGGER_EXIT, 4, CONDITION_ALWAYS, ICE_ROOMS_TO_IMIL },
+    { TRIGGER_EXIT, 5, CONDITION_ALWAYS, ICE_ROOMS_TO_IMIL_SOUTH_SOUTHWEST },
+    { TRIGGER_EXIT, 6, CONDITION_ALWAYS, ICE_ROOMS_INN_UPSTAIRS_TO_INN },
+    { TRIGGER_EXIT, 7, CONDITION_ALWAYS, ICE_ROOMS_TO_IMIL_EAST_NORTHEAST },
+    { TRIGGER_EXIT, 8, CONDITION_ALWAYS, ICE_ROOMS_INN_TO_INN_UPSTAIRS },
+    { TRIGGERS_END },
+};
+
+u16 gImil_SanctumDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(40, 37, 4, 2, 5), MAPGRID_ANIMATION_STEP(40, 39, 4, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+    MAPGRID_ANIMATION_STEP(35, 35, 2, 2, 5), MAPGRID_ANIMATION_STEP(33, 35, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_InteriorsEastDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(35, 37, 2, 2, 5), MAPGRID_ANIMATION_STEP(33, 37, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_InnDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(35, 43, 2, 2, 5), MAPGRID_ANIMATION_STEP(33, 43, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_HouseSouthwestDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(35, 39, 2, 2, 5), MAPGRID_ANIMATION_STEP(33, 39, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_HouseWestDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(42, 48, 2, 2, 5), MAPGRID_ANIMATION_STEP(40, 48, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_HouseNortheastDoorSteps[] = {
+    MAPGRID_ANIMATION_STEP(42, 46, 2, 2, 5), MAPGRID_ANIMATION_STEP(40, 46, 2, 2, 5), MAPGRID_ANIMATION_STEPS_END,
+};
+
+/// Each door's opening, in the order of its exit (IMIL_TO_HOUSE_SOUTHWEST
+/// first), as Imil_OpenDoorAndExit reads it.
+u16 *gImil_DoorCellSteps[] = {
+    gImil_HouseSouthwestDoorSteps,
+    gImil_InnDoorSteps,
+    gImil_HouseWestDoorSteps,
+    gImil_HouseNortheastDoorSteps,
+    gImil_InteriorsEastDoorSteps,
+    gImil_SanctumDoorSteps,
+};
+
+/// Cell position (x, y) for each exit.
+s16 gImil_DoorCellPoints[][2] = {
+    { 50, 24 }, { 57, 22 }, { 59, 13 }, { 54, 10 }, { 38, 8 }, { 34, 19 },
+};
+// clang-format on
+
+u16 gImil_CellStepsA[] = {
+    MAPGRID_ANIMATION_STEP(1, 125, 1, 2, 10),
+    MAPGRID_ANIMATION_STEP(0, 125, 1, 2, 10),
+    MAPGRID_ANIMATION_STEPS_END,
+};
+
+u16 gImil_CellStepsB[] = {
+    MAPGRID_ANIMATION_STEP(1, 125, 1, 2, 10),
+    MAPGRID_ANIMATION_STEP(2, 125, 1, 2, 10),
+    MAPGRID_ANIMATION_STEPS_END,
+};
+
+s32 gImil_ArcOrigin[3];

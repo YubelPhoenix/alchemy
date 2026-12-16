@@ -1,0 +1,1 @@
+{"scenario": "R370 south upper ledge", "ok": false, "error": "FileNotFoundError: mgba_host not built: /mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/runner/headless/out/mgba_host (see headless/README.md)"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

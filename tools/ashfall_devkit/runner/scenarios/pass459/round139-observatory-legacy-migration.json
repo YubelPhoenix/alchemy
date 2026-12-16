@@ -1,0 +1,80 @@
+{
+  "name": "round139-legacy-summit-migration",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ObservatorySummit",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          63,
+          65
+        ],
+        "flags": {
+          "0xcea": 1,
+          "0xcf0": 1,
+          "0xceb": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-restored-upper"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "height": [
+          31,
+          33
+        ]
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "shot": "safe-return"
+    }
+  ]
+}

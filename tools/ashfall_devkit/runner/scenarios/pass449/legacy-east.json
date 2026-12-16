@@ -1,0 +1,73 @@
+{
+  "name": "legacy-crossbone-east-save",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_UmbralCrossbone",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "legacy-loaded"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone",
+        "flags": {
+          "0xb27": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.7,
+      "wait": 0.4
+    },
+    {
+      "shot": "legacy-down"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 0.4
+    },
+    {
+      "shot": "legacy-right"
+    }
+  ]
+}

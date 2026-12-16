@@ -1,0 +1,26 @@
+{
+  "name": "Blank cartridge through Garet recruitment and Continue",
+  "segments": [
+    {
+      "scenario": "../scenarios/pass457/natural-storm-menu-save.json",
+      "handoff_flags": {
+        "0x21": 1,
+        "0x834": 1,
+        "0x884": 0,
+        "0x885": 0,
+        "0x886": 0,
+        "0x87b": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-house-to-east-path.json",
+      "handoff_flags": {
+        "0x87b": 1,
+        "0x834": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-garet-join-trigger.json"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "gaol_service_lower",
+  "label": "GaolServiceLower",
+  "library": "gaol",
+  "size": [
+    36,
+    32
+  ],
+  "seed": 192,
+  "sections": [
+    {
+      "name": "lower_service",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              14,
+              21,
+              10,
+              8
+            ],
+            [
+              3,
+              13,
+              9,
+              7
+            ],
+            [
+              18,
+              4,
+              13,
+              8
+            ],
+            [
+              8,
+              18,
+              12,
+              3
+            ],
+            [
+              18,
+              19,
+              3,
+              5
+            ],
+            [
+              22,
+              11,
+              2,
+              12
+            ],
+            [
+              18,
+              28,
+              2,
+              4
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "desk",
+          "at": [
+            5,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            8,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            4,
+            17
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bed",
+          "at": [
+            14,
+            22
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            27,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "shelves_b",
+          "at": [
+            19,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate",
+          "at": [
+            28,
+            8
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            22,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            22,
+            25
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            8,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crack_b",
+          "at": [
+            6,
+            18
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            4,
+            12
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            10,
+            12
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            18,
+            3
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            29,
+            3
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            14,
+            20
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            13,
+            20
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "grate",
+          "at": [
+            21,
+            24
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "bars2",
+          "at": [
+            22,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            18,
+            31,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "1",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          72,
+          -22
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        408,
+        208
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          456,
+          160,
+          480,
+          186
+        ]
+      }
+    },
+    {
+      "beat": "3",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -24,
+          -72,
+          -8,
+          -46
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          64,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "5",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -24,
+          -72,
+          -8,
+          -46
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          64,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "7",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -24,
+          -72,
+          -8,
+          -46
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          64,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "9",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -24,
+          -72,
+          -8,
+          -46
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          64,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "11",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -24,
+          -72,
+          -8,
+          -46
+        ],
+        "ACTOR_WEYARD_ASH_ROAD": [
+          -48,
+          -48,
+          -32,
+          -22
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          64,
+          -22
+        ]
+      }
+    },
+    {
+      "beat": "13",
+      "branch": [],
+      "camera": [
+        408,
+        208
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          48,
+          -48,
+          72,
+          -22
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        408,
+        208
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          456,
+          160,
+          480,
+          186
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 64,
+      "unmodeled": [
+        "11: player dialogue time",
+        "3: player dialogue time",
+        "5: player dialogue time",
+        "7: player dialogue time",
+        "9: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": [
+        408,
+        208
+      ],
+      "final_positions": {
+        "ACTOR_WEYARD_ASH_ROAD": [
+          368,
+          184
+        ],
+        "ACTOR_WEYARD_EMPYROR_ROAD": [
+          472,
+          184
+        ],
+        "ACTOR_PARTY_LEADER": [
+          392,
+          160
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

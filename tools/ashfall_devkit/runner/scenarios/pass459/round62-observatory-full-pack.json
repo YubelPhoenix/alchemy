@@ -1,0 +1,72 @@
+{
+  "name": "round62-observatory-full-pack",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 1,
+    "xz": [
+      328,
+      228
+    ],
+    "flags": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xcf0"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcf0": 1,
+          "0xceb": 0
+        },
+        "item_count": {
+          "0xac": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 14,
+        "reject_menu": true,
+        "shots": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf0": 1,
+          "0xceb": 0
+        },
+        "item_count": {
+          "0xac": 0
+        }
+      }
+    },
+    {
+      "shot": "full-pack-no-award"
+    }
+  ]
+}

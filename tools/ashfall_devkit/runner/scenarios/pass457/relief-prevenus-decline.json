@@ -1,0 +1,132 @@
+{
+  "name": "relief-prevenus-decline",
+  "note": "Seeded first-visit Lalivero state; native controller interaction, no live flag writes. Not a complete natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 0,
+    "xz": [
+      72,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8"
+    ],
+    "clear": [
+      "0x9a7",
+      "0x9ba",
+      "0xb13",
+      "0xb14"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0x9a7": 0,
+          "0x9ba": 0,
+          "0xb13": 0,
+          "0xb14": 0
+        },
+        "actor_xz": {
+          "18": [
+            72,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "wharf-guard"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "wharf-warning"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "relief-boat"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "relief-offer"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.35
+    },
+    {
+      "shot": "no-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "decline-response"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0x9a7": 0,
+          "0x9ba": 0,
+          "0xb13": 0,
+          "0xb14": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "case": "door-eastern_home-retry",
+    "source": "round32/door-eastern_home-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "bba5173d1c5208996a4db1df9c07faff8d68bd8451220fb5bb916ca9a206b170",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "door-inn-retry",
+    "source": "round32/door-inn-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "26b97ac45d98983ef921e4f0f09e3cd93e3df1d19c6fc5f8201437bb45f22348",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "door-keeper_home-retry",
+    "source": "round32/door-keeper_home-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "edaa67f99ca7b0851b06f357d7ecae16d660654722a7f81df619a623f6e2bee0",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "door-meeting_house-retry2",
+    "source": "round32/door-meeting_house-retry2",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "ea9aa518f2c4f848d3b3d55ee63ce0649af5ca03d7bd066d4b9c3dd4c4015d03",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "door-western_home-retry",
+    "source": "round32/door-western_home-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "0bb1f91bf7a8462e8b13a87d9b7686afb0ce8292c8fb2c8ead866449deddcee9",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "inn-service-final",
+    "source": "round32/inn-service-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "d4b18d886323cbc7809a014b8ade3b27c6060299d3a768cc63c14e94206e59b6",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "isaac-first-arrival-final",
+    "source": "round32/isaac-first-arrival-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "0f1491aa82aac6d92139130a88c962220a3a6f3735b85b3141dd7c8875c66cb0",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "spring-motion",
+    "source": "round32/spring-motion",
+    "status": "failed",
+    "ok": false,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/original.sav'",
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "22ee5551a8d9944e3bee89bc8e6096502eda55746360eb0b1ae26eaa7a696f37",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "spring-motion-retry",
+    "source": "round32/spring-motion-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "e5cc4e8c6f629ed14c2ae4ffed0e90e46b1347788135f6c3f3e2d01239783b75",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "water-motion",
+    "source": "round32/water-motion",
+    "status": "failed",
+    "ok": false,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/original.sav'",
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "d55446c4ffa5c596e7cc6743b29ba73d13a0ae91ea6ae67bf98421d9e645edec",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "water-motion-retry",
+    "source": "round32/water-motion-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "fed31dd1256e47c303575f21723d877606fd6fda597aab74ffb0812bc2cf27f8",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "world-darkness-exit",
+    "source": "round32/world-darkness-exit",
+    "status": "failed",
+    "ok": false,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/original.sav'",
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "fbaa71b41a3395a3d81424dd927a910c7ac758e39c256d8bd16a01061889ca59",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "world-darkness-exit-retry",
+    "source": "round32/world-darkness-exit-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "a9071dd00288ef56c990a9a9d6b0e8ddb8bb1db821231f7b1b5843adaf29f38e",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "world-darkness-full-exit",
+    "source": "round32/world-darkness-full-exit",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "1b891ea1e891524138917a9e2c4fc9f612006a01cf3701cfe61b310404c7f08c",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "world-reentry",
+    "source": "round32/world-reentry",
+    "status": "failed",
+    "ok": false,
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/original.sav'",
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "2e8689db19d7613865b08192a0cbb348dda54825c2e0ba75072a6cb80f74ad98",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  },
+  {
+    "case": "world-reentry-retry",
+    "source": "round32/world-reentry-retry",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "fa1a2ae12e94a85a390b73435611e77b01fe92f896d6b33ed3da5c24e100f8b1",
+    "elf_sha256": "f81915a1b3f4ad452b79b1b21a28be0e75f9f1849caaaf9b5f88230fb9244a46",
+    "report_sha256": "34aecf779415b6597eccfc948acfeea9150a70f4516ed29ede798d3b4cb8191a",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign. Missing-base-save harness failures retained."
+  }
+]

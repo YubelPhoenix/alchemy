@@ -1,0 +1,75 @@
+{
+  "name": "survey-crew-request",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      408,
+      380
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa6b",
+      "0xa52",
+      "0xa6c"
+    ],
+    "clear": [
+      "0xa6d",
+      "0xa6e"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgSurveyCrewRequest"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa6c": 1,
+          "0xa6d": 0,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "worker-start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "request"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "request-page2"
+    }
+  ]
+}

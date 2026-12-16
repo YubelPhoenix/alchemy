@@ -1,0 +1,15 @@
+# Tolbi stucco town library (map_119). Buildings stood on Tolbi's terraces: their base rebases them to flat ground.
+# Rectangles from harvest.py, trimmed by eye against its sheet.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	grass	map_119	7	15	1	1				Tolbi grass (single cells)
+texture	ground	map_119	7	15	4	2				Tolbi grass and sand
+texture	cobble	map_119	17	11	4	2	aligned			Tolbi hexagonal paving
+prefab	tolbi_house	map_119	24	2	5	5	building,house,residential	ground	8	Tolbi house, teal roof
+prefab	tolbi_house_b	map_119	9	2	5	7	building,house,residential	ground	8	Tolbi house with an awning
+prefab	tolbi_inn	map_119	32	2	4	9	building,inn,commercial	ground	8	Tolbi inn (two storeys)
+prefab	tolbi_dome	map_119	2	16	6	7	building,house,residential,landmark	ground	4	Tolbi domed house
+prefab	tolbi_cottage	map_119	22	20	4	7	building,house,residential,small	ground	0	Tolbi cottage
+prefab	tolbi_shop	map_119	10	20	6	9	building,shop,commercial,large	ground	0	Tolbi shop (sign over the door)
+prefab	fountain	map_119	17	15	4	4	fountain,civic,landmark		0	Tolbi dragon fountain
+prefab	palm	map_119	5	5	2	3	tree,vegetation,exclude=0:0:1:1	ground	0	Tolbi palm
+prefab	palm_grove	map_119	32	20	4	5	tree,vegetation,grove	ground	0	Tolbi palms

@@ -1,0 +1,3918 @@
+{
+  "evidence": "diagnostic native gameplay; queued action readback",
+  "strategy": "tactical-probe",
+  "plan": [
+    "cure-or-attack",
+    "attack",
+    "psy:0",
+    "attack"
+  ],
+  "commands": [
+    {
+      "unit": 0,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 1,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 1,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 1,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 1,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 151,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 231,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 202,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 122,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1300,
+            "pp": 60,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 2,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 2,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 2,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 2,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 145,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 171,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1134,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 3,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 3,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 3,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 3,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 139,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 180,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 157,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 131,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 1007,
+            "pp": 49,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 4,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 4,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 4,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 0,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 4,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 133,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 83,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 146,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 830,
+            "pp": 53,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "cure:2",
+      "kind": 1,
+      "ability": 90,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 258,
+          "range": 1
+        }
+      ],
+      "round": 5,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 258,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 5,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 258,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 5,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 258,
+          "range": 1
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 5,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 127,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 101,
+            "pp": 50,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 91,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 9,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 665,
+            "pp": 46,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "cure:1",
+      "kind": 1,
+      "ability": 90,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 257,
+          "range": 1
+        }
+      ],
+      "round": 6,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 257,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 6,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 257,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 6,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 257,
+          "range": 1
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 6,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 121,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 47,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 29,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 90,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 548,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 0,
+      "requested": "cure:0",
+      "kind": 1,
+      "ability": 90,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 256,
+          "range": 1
+        }
+      ],
+      "round": 7,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 256,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 7,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 2,
+      "requested": "psy:0",
+      "kind": 1,
+      "ability": 69,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 256,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        }
+      ],
+      "round": 7,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 2,
+          "kind": 1,
+          "parameter": 69,
+          "target": 384,
+          "range": 2
+        },
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 69,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 0,
+          "kind": 1,
+          "parameter": 90,
+          "target": 256,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 90,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 7,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 115,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 55,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 110,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 55,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 116,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 418,
+            "pp": 35,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 1,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 8,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 30,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 300,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 30,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 300,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        },
+        {
+          "unit": 1,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 8,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 30,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 300,
+            "pp": 39,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 30,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 105,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 300,
+            "pp": 32,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 9,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 81,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 273,
+            "pp": 32,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 81,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 273,
+            "pp": 25,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 10,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 2,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 238,
+            "pp": 25,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 2,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 238,
+            "pp": 21,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    },
+    {
+      "unit": 3,
+      "requested": "attack",
+      "kind": 0,
+      "ability": null,
+      "queued": true,
+      "actions": [
+        {
+          "unit": 3,
+          "kind": 0,
+          "parameter": 0,
+          "target": 384,
+          "range": 1
+        }
+      ],
+      "round": 11,
+      "before": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 2,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 200,
+            "pp": 21,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "after": {
+        "active": true,
+        "formation": 425,
+        "party": [
+          {
+            "hp_max": 231,
+            "pp_max": 50,
+            "hp": 0,
+            "pp": 44,
+            "unit": 0
+          },
+          {
+            "hp_max": 202,
+            "pp_max": 55,
+            "hp": 0,
+            "pp": 55,
+            "unit": 1
+          },
+          {
+            "hp_max": 122,
+            "pp_max": 151,
+            "hp": 0,
+            "pp": 109,
+            "unit": 2
+          },
+          {
+            "hp_max": 171,
+            "pp_max": 131,
+            "hp": 2,
+            "pp": 101,
+            "unit": 3
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 1300,
+            "pp_max": 60,
+            "hp": 200,
+            "pp": 10,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      }
+    }
+  ],
+  "snapshots": [],
+  "initial": {
+    "active": true,
+    "formation": 425,
+    "party": [
+      {
+        "hp_max": 231,
+        "pp_max": 50,
+        "hp": 231,
+        "pp": 50,
+        "unit": 0
+      },
+      {
+        "hp_max": 202,
+        "pp_max": 55,
+        "hp": 202,
+        "pp": 55,
+        "unit": 1
+      },
+      {
+        "hp_max": 122,
+        "pp_max": 151,
+        "hp": 122,
+        "pp": 151,
+        "unit": 2
+      },
+      {
+        "hp_max": 171,
+        "pp_max": 131,
+        "hp": 171,
+        "pp": 131,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 1300,
+        "pp_max": 60,
+        "hp": 1300,
+        "pp": 60,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "formation": 425,
+  "result_before": 0,
+  "last": {
+    "active": true,
+    "formation": 425,
+    "party": [
+      {
+        "hp_max": 231,
+        "pp_max": 50,
+        "hp": 0,
+        "pp": 44,
+        "unit": 0
+      },
+      {
+        "hp_max": 202,
+        "pp_max": 55,
+        "hp": 0,
+        "pp": 55,
+        "unit": 1
+      },
+      {
+        "hp_max": 122,
+        "pp_max": 151,
+        "hp": 0,
+        "pp": 109,
+        "unit": 2
+      },
+      {
+        "hp_max": 171,
+        "pp_max": 131,
+        "hp": 0,
+        "pp": 101,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 1300,
+        "pp_max": 60,
+        "hp": 200,
+        "pp": 10,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "final": {
+    "active": true,
+    "formation": 425,
+    "party": [
+      {
+        "hp_max": 231,
+        "pp_max": 50,
+        "hp": 0,
+        "pp": 44,
+        "unit": 0
+      },
+      {
+        "hp_max": 202,
+        "pp_max": 55,
+        "hp": 0,
+        "pp": 55,
+        "unit": 1
+      },
+      {
+        "hp_max": 122,
+        "pp_max": 151,
+        "hp": 0,
+        "pp": 109,
+        "unit": 2
+      },
+      {
+        "hp_max": 171,
+        "pp_max": 131,
+        "hp": 0,
+        "pp": 101,
+        "unit": 3
+      }
+    ],
+    "enemies": [
+      {
+        "hp_max": 1300,
+        "pp_max": 60,
+        "hp": 200,
+        "pp": 10,
+        "unit": 0
+      }
+    ],
+    "sequence_result": 0
+  },
+  "return_scene": 0,
+  "sequence_result": -1,
+  "ending": "defeat",
+  "seconds": 25.544,
+  "game_seconds": 174.05
+}

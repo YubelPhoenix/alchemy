@@ -1,0 +1,6 @@
+   0.0s  ACTOR_PARTY_LEADER says MsgAjaTolbiXianEchoIsaac
+   2.5s  ACTOR_DOCKS_AJA says MsgAjaTolbiXianEchoAja
+   5.0s  face ACTOR_DOCKS_AJA toward=ACTOR_DOCKS_MERCHANT frames=0
+   5.0s  ACTOR_DOCKS_MERCHANT says MsgWeyardAjaTolbiMerchant02
+   7.5s  ACTOR_DOCKS_AJA says MsgWeyardAjaTolbiAja03
+about 10.0 s; ok

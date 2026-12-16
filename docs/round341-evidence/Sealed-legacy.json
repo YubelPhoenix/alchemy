@@ -1,0 +1,59 @@
+{
+  "name": "R341 Sealed resolved kept-position clearance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      328,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xb96",
+      "0xb97",
+      "0xb98",
+      "0xb99"
+    ],
+    "clear": [
+      "0xb9a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb99": 1,
+          "0xb9a": 0
+        },
+        "near": [
+          328,
+          504,
+          2
+        ],
+        "actor_near": {
+          "13": [
+            376,
+            504,
+            2
+          ]
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "safe-position"
+    },
+    {
+      "walk_to": [
+        328,
+        488
+      ],
+      "tol": 5
+    },
+    {
+      "shot": "walk-away"
+    }
+  ]
+}

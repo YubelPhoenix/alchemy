@@ -1,0 +1,126 @@
+{
+  "name": "family-before-register",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      280,
+      332
+    ],
+    "clear": [
+      "0xb16",
+      "0xb17",
+      "0xb18",
+      "0xb2c",
+      "0xb2d"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "worker-original"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb16": 0,
+          "0xb17": 0,
+          "0xb18": 0,
+          "0xb2c": 0,
+          "0xb2d": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        360,
+        340
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "resident-original"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb16": 0,
+          "0xb17": 0,
+          "0xb18": 0,
+          "0xb2c": 0,
+          "0xb2d": 0
+        },
+        "coins": 100
+      }
+    }
+  ]
+}

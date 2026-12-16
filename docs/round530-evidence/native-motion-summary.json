@@ -1,0 +1,791 @@
+{
+  "baseline_commit": "05c05f0e62196c7b0bc581e7c989d7d29a8c4669",
+  "fixture": "Preboot seeded four-member defensive diagnostic (inflated HP/defense); native menus and actual button input, read-only actor state. Not natural progression or balance.",
+  "builds": {
+    "baseline": {
+      "rom_sha256": "b447b70c87a933406fdaef4de3bc30293b1b8842ef43af4b004a91571fa338f9",
+      "elf_sha256": "c581e2d91d20396a926c44bcf2a10adb27e52f23c87719bbfef5e688b1e9e8c7"
+    },
+    "candidate": {
+      "rom_sha256": "37bc54b376e1f7b5cd25513d99ea6417c08f70c95b5f6e813f10c2c9f360e16c",
+      "elf_sha256": "2c5cd91b96d8cbd5176bbd5c2a7c673335302dcf3bbb35fbbff699f4b4db0dcf"
+    }
+  },
+  "cases": {
+    "aja-first": {
+      "baseline": {
+        "frames": 3987,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 2487,
+            "ability": 1,
+            "round": 1
+          },
+          {
+            "frame": 2930,
+            "ability": 1,
+            "round": 2
+          },
+          {
+            "frame": 2936,
+            "ability": 468,
+            "round": 2
+          },
+          {
+            "frame": 3399,
+            "ability": 468,
+            "round": 3
+          },
+          {
+            "frame": 3868,
+            "ability": 468,
+            "round": 4
+          },
+          {
+            "frame": 3874,
+            "ability": 456,
+            "round": 4
+          }
+        ],
+        "native_captures": 371
+      },
+      "candidate": {
+        "frames": 4050,
+        "rounds": 4,
+        "approach_max_y": 18.75994873046875,
+        "retreats": [
+          {
+            "ability": 1,
+            "start_frame": 2556,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": -0.0078887939453125
+          },
+          {
+            "ability": 468,
+            "start_frame": 3041,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": 0.0077972412109375
+          },
+          {
+            "ability": 468,
+            "start_frame": 3525,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0888519287109375,
+            "end_dz": 0.0266265869140625
+          },
+          {
+            "ability": 456,
+            "start_frame": 4010,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": 0.0077972412109375
+          }
+        ],
+        "actions": [
+          {
+            "frame": 2487,
+            "ability": 1,
+            "round": 1
+          },
+          {
+            "frame": 2946,
+            "ability": 1,
+            "round": 2
+          },
+          {
+            "frame": 2952,
+            "ability": 468,
+            "round": 2
+          },
+          {
+            "frame": 3431,
+            "ability": 468,
+            "round": 3
+          },
+          {
+            "frame": 3915,
+            "ability": 468,
+            "round": 4
+          },
+          {
+            "frame": 3921,
+            "ability": 456,
+            "round": 4
+          }
+        ],
+        "native_captures": 358
+      }
+    },
+    "aja-xian": {
+      "baseline": {
+        "frames": 3886,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 1744,
+            "ability": 210,
+            "round": 1
+          },
+          {
+            "frame": 1924,
+            "ability": 232,
+            "round": 1
+          },
+          {
+            "frame": 2382,
+            "ability": 232,
+            "round": 2
+          },
+          {
+            "frame": 2388,
+            "ability": 456,
+            "round": 2
+          },
+          {
+            "frame": 2532,
+            "ability": 225,
+            "round": 2
+          },
+          {
+            "frame": 3013,
+            "ability": 225,
+            "round": 3
+          },
+          {
+            "frame": 3019,
+            "ability": 471,
+            "round": 3
+          },
+          {
+            "frame": 3145,
+            "ability": 468,
+            "round": 3
+          },
+          {
+            "frame": 3572,
+            "ability": 468,
+            "round": 4
+          },
+          {
+            "frame": 3578,
+            "ability": 232,
+            "round": 4
+          },
+          {
+            "frame": 3740,
+            "ability": 210,
+            "round": 4
+          }
+        ],
+        "native_captures": 959
+      },
+      "candidate": {
+        "frames": 3989,
+        "rounds": 4,
+        "approach_max_y": 18.75994873046875,
+        "retreats": [
+          {
+            "ability": 210,
+            "start_frame": 1869,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0888519287109375,
+            "end_dz": 0.0266265869140625
+          },
+          {
+            "ability": 232,
+            "start_frame": 2044,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0888519287109375,
+            "end_dz": -0.0267333984375
+          },
+          {
+            "ability": 456,
+            "start_frame": 2493,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": -0.0078887939453125
+          },
+          {
+            "ability": 225,
+            "start_frame": 2690,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": 0.0077972412109375
+          },
+          {
+            "ability": 471,
+            "start_frame": 3125,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0888519287109375,
+            "end_dz": -0.0267333984375
+          },
+          {
+            "ability": 468,
+            "start_frame": 3285,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": 0.0077972412109375
+          },
+          {
+            "ability": 232,
+            "start_frame": 3767,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0783538818359375,
+            "end_dz": -0.0078887939453125
+          },
+          {
+            "ability": 210,
+            "start_frame": 3949,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0888519287109375,
+            "end_dz": -0.0267333984375
+          }
+        ],
+        "actions": [
+          {
+            "frame": 1744,
+            "ability": 210,
+            "round": 1
+          },
+          {
+            "frame": 1924,
+            "ability": 232,
+            "round": 1
+          },
+          {
+            "frame": 2398,
+            "ability": 232,
+            "round": 2
+          },
+          {
+            "frame": 2404,
+            "ability": 456,
+            "round": 2
+          },
+          {
+            "frame": 2548,
+            "ability": 225,
+            "round": 2
+          },
+          {
+            "frame": 3044,
+            "ability": 225,
+            "round": 3
+          },
+          {
+            "frame": 3050,
+            "ability": 471,
+            "round": 3
+          },
+          {
+            "frame": 3194,
+            "ability": 468,
+            "round": 3
+          },
+          {
+            "frame": 3639,
+            "ability": 468,
+            "round": 4
+          },
+          {
+            "frame": 3645,
+            "ability": 232,
+            "round": 4
+          },
+          {
+            "frame": 3825,
+            "ability": 210,
+            "round": 4
+          }
+        ],
+        "native_captures": 942
+      }
+    },
+    "ash-gate": {
+      "baseline": {
+        "frames": 4746,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 1903,
+            "ability": 226,
+            "round": 1
+          },
+          {
+            "frame": 2150,
+            "ability": 1,
+            "round": 1
+          },
+          {
+            "frame": 2547,
+            "ability": 1,
+            "round": 2
+          },
+          {
+            "frame": 2552,
+            "ability": 52,
+            "round": 2
+          },
+          {
+            "frame": 2860,
+            "ability": 226,
+            "round": 2
+          },
+          {
+            "frame": 3381,
+            "ability": 226,
+            "round": 3
+          },
+          {
+            "frame": 3386,
+            "ability": 223,
+            "round": 3
+          },
+          {
+            "frame": 3622,
+            "ability": 50,
+            "round": 3
+          },
+          {
+            "frame": 4289,
+            "ability": 50,
+            "round": 4
+          },
+          {
+            "frame": 4294,
+            "ability": 52,
+            "round": 4
+          },
+          {
+            "frame": 4595,
+            "ability": 1,
+            "round": 4
+          }
+        ],
+        "native_captures": 572
+      },
+      "candidate": {
+        "frames": 4825,
+        "rounds": 4,
+        "approach_max_y": 21.43988037109375,
+        "retreats": [
+          {
+            "ability": 226,
+            "start_frame": 2099,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": 0.009002685546875
+          },
+          {
+            "ability": 1,
+            "start_frame": 2244,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.069305419921875,
+            "end_dz": 0.023406982421875
+          },
+          {
+            "ability": 226,
+            "start_frame": 3091,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": -0.0090789794921875
+          },
+          {
+            "ability": 223,
+            "start_frame": 3612,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": 0.009002685546875
+          },
+          {
+            "ability": 1,
+            "start_frame": 4785,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": 0.009002685546875
+          }
+        ],
+        "actions": [
+          {
+            "frame": 1903,
+            "ability": 226,
+            "round": 1
+          },
+          {
+            "frame": 2168,
+            "ability": 1,
+            "round": 1
+          },
+          {
+            "frame": 2580,
+            "ability": 1,
+            "round": 2
+          },
+          {
+            "frame": 2585,
+            "ability": 52,
+            "round": 2
+          },
+          {
+            "frame": 2893,
+            "ability": 226,
+            "round": 2
+          },
+          {
+            "frame": 3428,
+            "ability": 226,
+            "round": 3
+          },
+          {
+            "frame": 3433,
+            "ability": 223,
+            "round": 3
+          },
+          {
+            "frame": 3687,
+            "ability": 50,
+            "round": 3
+          },
+          {
+            "frame": 4354,
+            "ability": 50,
+            "round": 4
+          },
+          {
+            "frame": 4359,
+            "ability": 52,
+            "round": 4
+          },
+          {
+            "frame": 4660,
+            "ability": 1,
+            "round": 4
+          }
+        ],
+        "native_captures": 569
+      }
+    },
+    "ash-vale": {
+      "baseline": {
+        "frames": 4407,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 1755,
+            "ability": 178,
+            "round": 1
+          },
+          {
+            "frame": 1974,
+            "ability": 432,
+            "round": 1
+          },
+          {
+            "frame": 2494,
+            "ability": 432,
+            "round": 2
+          },
+          {
+            "frame": 2499,
+            "ability": 178,
+            "round": 2
+          },
+          {
+            "frame": 2717,
+            "ability": 53,
+            "round": 2
+          },
+          {
+            "frame": 3228,
+            "ability": 53,
+            "round": 3
+          },
+          {
+            "frame": 3233,
+            "ability": 226,
+            "round": 3
+          },
+          {
+            "frame": 3469,
+            "ability": 178,
+            "round": 3
+          },
+          {
+            "frame": 3861,
+            "ability": 178,
+            "round": 4
+          },
+          {
+            "frame": 4084,
+            "ability": 53,
+            "round": 4
+          }
+        ],
+        "native_captures": 687
+      },
+      "candidate": {
+        "frames": 4500,
+        "rounds": 4,
+        "approach_max_y": 21.43988037109375,
+        "retreats": [
+          {
+            "ability": 178,
+            "start_frame": 1953,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.069305419921875,
+            "end_dz": 0.023406982421875
+          },
+          {
+            "ability": 178,
+            "start_frame": 2711,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": 0.009002685546875
+          },
+          {
+            "ability": 226,
+            "start_frame": 3468,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0715179443359375,
+            "end_dz": -0.0242462158203125
+          },
+          {
+            "ability": 178,
+            "start_frame": 3720,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0802001953125,
+            "end_dz": -0.0090789794921875
+          },
+          {
+            "ability": 178,
+            "start_frame": 4135,
+            "frames": 15,
+            "apex_y": 12.25,
+            "end_y": 0.0,
+            "end_dx": 0.0715179443359375,
+            "end_dz": -0.0242462158203125
+          }
+        ],
+        "actions": [
+          {
+            "frame": 1755,
+            "ability": 178,
+            "round": 1
+          },
+          {
+            "frame": 1992,
+            "ability": 432,
+            "round": 1
+          },
+          {
+            "frame": 2512,
+            "ability": 432,
+            "round": 2
+          },
+          {
+            "frame": 2517,
+            "ability": 178,
+            "round": 2
+          },
+          {
+            "frame": 2753,
+            "ability": 53,
+            "round": 2
+          },
+          {
+            "frame": 3264,
+            "ability": 53,
+            "round": 3
+          },
+          {
+            "frame": 3269,
+            "ability": 226,
+            "round": 3
+          },
+          {
+            "frame": 3523,
+            "ability": 178,
+            "round": 3
+          },
+          {
+            "frame": 3937,
+            "ability": 178,
+            "round": 4
+          },
+          {
+            "frame": 4178,
+            "ability": 53,
+            "round": 4
+          }
+        ],
+        "native_captures": 710
+      }
+    },
+    "wraith": {
+      "baseline": {
+        "frames": 4292,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 1947,
+            "ability": 178,
+            "round": 1
+          },
+          {
+            "frame": 2165,
+            "ability": 190,
+            "round": 1
+          },
+          {
+            "frame": 2732,
+            "ability": 232,
+            "round": 2
+          },
+          {
+            "frame": 2890,
+            "ability": 236,
+            "round": 2
+          },
+          {
+            "frame": 3296,
+            "ability": 513,
+            "round": 3
+          },
+          {
+            "frame": 3436,
+            "ability": 236,
+            "round": 3
+          },
+          {
+            "frame": 3795,
+            "ability": 190,
+            "round": 4
+          },
+          {
+            "frame": 4116,
+            "ability": 232,
+            "round": 4
+          }
+        ],
+        "native_captures": 803
+      },
+      "candidate": {
+        "frames": 4292,
+        "rounds": 4,
+        "approach_max_y": 0.0,
+        "retreats": [],
+        "actions": [
+          {
+            "frame": 1947,
+            "ability": 178,
+            "round": 1
+          },
+          {
+            "frame": 2165,
+            "ability": 190,
+            "round": 1
+          },
+          {
+            "frame": 2732,
+            "ability": 232,
+            "round": 2
+          },
+          {
+            "frame": 2890,
+            "ability": 236,
+            "round": 2
+          },
+          {
+            "frame": 3296,
+            "ability": 513,
+            "round": 3
+          },
+          {
+            "frame": 3436,
+            "ability": 236,
+            "round": 3
+          },
+          {
+            "frame": 3795,
+            "ability": 190,
+            "round": 4
+          },
+          {
+            "frame": 4116,
+            "ability": 232,
+            "round": 4
+          }
+        ],
+        "native_captures": 803
+      }
+    }
+  },
+  "failed_attempts": [
+    "Initial fixture entry/menu/position failures corrected in v2 without game changes.",
+    "v3 retreat canceled by end-of-action sprite reset after one frame; special casts cleared leap pose before return. v4 waits for scoped retreat and returns before cast idle reset."
+  ],
+  "wraith_control": {
+    "identical_frames": 803,
+    "identical_motion_trace": true
+  },
+  "victory": {
+    "scenario": "R501 Aja Xian actual victory and earned aftermath",
+    "ok": true,
+    "rom_sha256": "37bc54b376e1f7b5cd25513d99ea6417c08f70c95b5f6e813f10c2c9f360e16c"
+  }
+}

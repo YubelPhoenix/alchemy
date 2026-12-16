@@ -1,0 +1,6 @@
+anim	frame 0 9, hold
+anim	frame 0 81, frame 3 7, frame 0 91, frame 12 91, frame 0 31, frame 3 7, frame 0 31, frame 3 7, frame 0 191, frame 3 7, loop
+anim	frame 30 9, frame 15 9, frame 18 9, frame 21 9, frame 24 9, frame 27 9, loop
+anim	frame 6 9, play 1
+anim	frame 9 9, frame 0 8, frame 12 9, frame 0 8, frame 9 9, frame 0 8, frame 12 9, frame 0 8, frame 9 9, play 1
+anim	kind 17, frame 33 8, loop

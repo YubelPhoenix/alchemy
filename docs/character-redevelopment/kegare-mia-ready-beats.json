@@ -1,0 +1,17 @@
+{
+  "name": "Lalivero_MiaFacesIsaac",
+  "doc": "After Mia resolves to fight her double, she looks to Isaac. The existing outer scene owns actor lifetime and event control.",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_MIA",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

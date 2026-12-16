@@ -1,0 +1,90 @@
+{
+  "name": "Goma crate: settled east facing and complete Move input",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GomaCaveBridge",
+    "entrance": 1,
+    "xz": [
+      352,
+      200
+    ],
+    "flags": [
+      "0xab5",
+      "0x865"
+    ],
+    "clear": [
+      "0xada"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveBridge",
+        "flags": {
+          "0xab5": 1,
+          "0xada": 0
+        },
+        "actor_xz": {
+          "8": [
+            392,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.24,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "facing": 0,
+        "actor_xz": {
+          "8": [
+            392,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "shot": "crate-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "shot": "cast"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 1.3,
+      "wait": 3.0
+    },
+    {
+      "shot": "moved"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 12,
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveBridge",
+        "flags": {
+          "0xab5": 0,
+          "0xada": 1
+        }
+      }
+    },
+    {
+      "shot": "cargo-evidence"
+    }
+  ]
+}

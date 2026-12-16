@@ -1,0 +1,49 @@
+{
+  "map": 280,
+  "source": "existing northwest tree",
+  "rect": [
+    3,
+    5,
+    3,
+    3
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "pixels": 0,
+      "bbox": null
+    },
+    {
+      "phase": 1,
+      "pixels": 472,
+      "bbox": [
+        50,
+        82,
+        95,
+        115
+      ]
+    },
+    {
+      "phase": 2,
+      "pixels": 645,
+      "bbox": [
+        50,
+        82,
+        95,
+        115
+      ]
+    }
+  ],
+  "new_tiles": 51,
+  "new_metatiles": 16,
+  "metadata_invariant": true,
+  "base_exact": true,
+  "all_phase_pairs_verified": true,
+  "palette_unchanged": true,
+  "source_hashes": {
+    "map.txt": "c252b93f8d362cfbac7eef819a4f3294ab2c683ed5a57d7e73040e10a415674a",
+    "metatiles.tsv": "bcb1852805d65fd7ac08d56e511084eb3d805dbbf166fa1b59ddee8ea73418d8",
+    "tiles_a.png": "1f604b53524095d0449a1f151fd4e548413ecd9756043f6c8366245000b29d8b",
+    "palette.png": "ec334cc298ae69c7c0d14c14c16d9b3c9f2aa9aadc960447e67ea201b3398ce7"
+  }
+}

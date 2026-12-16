@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "scene": "ObservatoryExteriorHall",
+  "actor_reserve": 10,
+  "sprite_reserve": 10,
+  "animation_reserve": 10,
+  "cache_reserve": 8,
+  "vram_reserve": 136,
+  "cosmetic_extra_blocks": 16,
+  "contiguous_extra_blocks": 8,
+  "effects": [
+    {
+      "name": "DUST",
+      "sprite": 222,
+      "tier": "cosmetic"
+    },
+    {
+      "name": "MOTE",
+      "sprite": 285,
+      "tier": "cosmetic"
+    }
+  ]
+}

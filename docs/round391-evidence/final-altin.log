@@ -1,0 +1,314 @@
+{
+  "samples": 317,
+  "checkpoints": [
+    742,
+    867,
+    1995
+  ],
+  "beats": [
+    {
+      "beat": 3,
+      "message": 13651,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1280,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ]
+      },
+      "first_sample": 1224,
+      "last_sample": 1280,
+      "sample_count": 15,
+      "actor_rectangle_overlap_frames": [
+        1228,
+        1232,
+        1236,
+        1248,
+        1252,
+        1256,
+        1268,
+        1272,
+        1276
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 5,
+      "message": 13652,
+      "speaker": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frame": 1348,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1308,
+      "last_sample": 1348,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1308,
+        1312,
+        1316,
+        1328,
+        1332,
+        1336,
+        1348
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 7,
+      "message": 13653,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1416,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1376,
+      "last_sample": 1416,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1376,
+        1388,
+        1392,
+        1396,
+        1408,
+        1412,
+        1416
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 9,
+      "message": 13654,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1488,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1444,
+      "last_sample": 1488,
+      "sample_count": 12,
+      "actor_rectangle_overlap_frames": [
+        1448,
+        1452,
+        1456,
+        1468,
+        1472,
+        1476,
+        1488
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 11,
+      "message": 13655,
+      "speaker": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frame": 1556,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1516,
+      "last_sample": 1556,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1516,
+        1528,
+        1532,
+        1536,
+        1548,
+        1552,
+        1556
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 13,
+      "message": 13656,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1624,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ]
+      },
+      "first_sample": 1584,
+      "last_sample": 1624,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1588,
+        1592,
+        1596,
+        1608,
+        1612,
+        1616
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 15,
+      "message": 13657,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1692,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1652,
+      "last_sample": 1692,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1652,
+        1656,
+        1668,
+        1672,
+        1676,
+        1688,
+        1692
+      ],
+      "problems": [],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels",
+        "opaque actor mask evidence incomplete"
+      ],
+      "status": "review"
+    }
+  ]
+}

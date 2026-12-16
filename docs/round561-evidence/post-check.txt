@@ -1,0 +1,5 @@
+   0.0s  face ACTOR_GONDOWAN_HEART toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_GONDOWAN_HEART frames=8
+   0.0s  ACTOR_GONDOWAN_HEART says MsgHeartGondowanAfter
+   2.5s  ACTOR_PARTY_LEADER says MsgHeartGondowanIsaacAfter
+about 5.0 s; ok

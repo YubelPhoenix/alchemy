@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 436, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 429, in main
+    r=capture(a,json.loads(Path(a.plan).read_text()),json.loads(Path(a.route).read_text()),json.loads(Path(a.scenario).read_text()))
+  File "/mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 340, in capture
+    raise ValueError('exact ROM/ELF/start save required')
+ValueError: exact ROM/ELF/start save required

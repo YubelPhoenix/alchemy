@@ -1,0 +1,104 @@
+{
+  "prior_records": 1092,
+  "summary": {
+    "total": 1100,
+    "included_report_bytes": 846,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 800,
+      "failed": 273,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011–1020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1093,
+      "sha256": "2e9f6bb439b2e556011946e061d408f177b218b8cf43584393cf42f6cf0699ad",
+      "scenario": "Pass458 Kalay travel allowance choice trace",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/trace/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1094,
+      "sha256": "e4d5c94f3a2dcea2787b96b1da58e5dcb16408e5173d9b411442f0a19a900de1",
+      "scenario": "Pass458 Kalay travel allowance accept and save/repeat",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1095,
+      "sha256": "dd81fca4993d8e94a904cf70f9091519ff8df68ba4dc419be9ff1ab53a50e99b",
+      "scenario": "Pass458 Kalay travel allowance decline and save/repeat",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/decline/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1096,
+      "sha256": "2f7a0bcc6771f432c9e896ee2179856102115d3fef160635d317a0be30d71a61",
+      "scenario": "Pass458 Kalay travel allowance legacy-filed control",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/legacy-filed/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1097,
+      "sha256": "063a66e109b92e564462daff932fb3064accf3db7239cb0b1f0b5047c1535fa0",
+      "scenario": "Pass458 Kalay travel allowance unearned control",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/unearned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1098,
+      "sha256": "feffa1c1fc21f3d6c41c9931cfd797b44b389e21410e9bbd1652b9e96a5aeaa0",
+      "scenario": "Pass458 Kalay travel allowance late-file control",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/late-file/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1099,
+      "sha256": "a1958703c145086c90e80937e13261048fb9d6590ea03ad3ca6d701ec1fddb82",
+      "scenario": "Pass458 Kalay allowance-purchase from saved filing",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/purchase/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1100,
+      "sha256": "dfe6e23c4b240ac8268256c09b37bc22ab807d8edc83ce4a784f5c314259cf51",
+      "scenario": "Pass458 Kalay allowance-insufficient from saved filing",
+      "historical_status": "passed",
+      "rom_sha256": "ce666932f5ef5beda582fedb8238a6893e879ed2a530064ae5bae90a8b143efe",
+      "elf_sha256": "eff581b53274fb02a4c4c95e9053168b741234de29e83ddb2ae63bc8d79e5756",
+      "path": "pass458-evidence/kalay-relief-choice/insufficient/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

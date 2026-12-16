@@ -1,0 +1,52 @@
+[
+  {
+    "profile": "Isaac attacks",
+    "earlier_six_actions_identical": true,
+    "baseline_damage": 24,
+    "candidate_damage": 30,
+    "baseline_targets": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "candidate_targets": [
+      1,
+      2,
+      3
+    ],
+    "fixture_sha256": "8e5a65886a04157d4abfb2e2f5880a029ebd4c253305d7f4d318e16f5e51f393"
+  },
+  {
+    "profile": "Isaac and Ivan attack",
+    "earlier_six_actions_identical": true,
+    "baseline_damage": 0,
+    "candidate_damage": 31,
+    "baseline_targets": [
+      0,
+      1
+    ],
+    "candidate_targets": [
+      1,
+      3
+    ],
+    "fixture_sha256": "8e5a65886a04157d4abfb2e2f5880a029ebd4c253305d7f4d318e16f5e51f393"
+  },
+  {
+    "profile": "All defend",
+    "earlier_six_actions_identical": true,
+    "baseline_damage": 32,
+    "candidate_damage": 32,
+    "baseline_targets": [
+      1,
+      2,
+      3
+    ],
+    "candidate_targets": [
+      1,
+      2,
+      3
+    ],
+    "fixture_sha256": "8e5a65886a04157d4abfb2e2f5880a029ebd4c253305d7f4d318e16f5e51f393"
+  }
+]

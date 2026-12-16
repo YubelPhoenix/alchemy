@@ -1,0 +1,8 @@
+skip unreachable probe west-ledge 6 14
+skip unreachable probe central-ledge 13 13
+skip unreachable probe central-ledge-diagonal 13 13
+skip unreachable probe upper-lamp 5 14
+unreachable west-gate-corner
+unreachable east-gate-corner
+unreachable west-ledge-corner
+full-bag-item-menu 1

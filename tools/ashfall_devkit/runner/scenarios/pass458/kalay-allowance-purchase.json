@@ -1,0 +1,114 @@
+{
+  "name": "Pass458 Kalay allowance-purchase from saved filing",
+  "note": "Diagnostic relocation from actual saved choice outcome; only location and existing manifest prerequisites seeded, wallet and docket retained from cartridge save. Not a natural Kalay-to-docks walk.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsE",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0xb38"
+    ],
+    "clear": [
+      "0x8a5",
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950"
+    ],
+    "xz": [
+      152,
+      184
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 0,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7e": 1,
+          "0xb7f": 1
+        },
+        "coins": 600,
+        "item_count": {
+          "0xeb": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7f": 1
+        },
+        "coins": 0,
+        "item_count": {
+          "0xeb": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "purchase-result"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8a5",
+          "0x8a7",
+          "0xb38",
+          "0xb7f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7f": 1
+        },
+        "coins": 0,
+        "item_count": {
+          "0xeb": 1
+        }
+      }
+    }
+  ]
+}

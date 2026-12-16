@@ -1,0 +1,156 @@
+{
+  "name": "Round106 consume earned Hard Nut",
+  "note": "Byte-exact continuation of full bag reward scenario native save; use earned Hard Nut, not a substituted item. Boosted diagnostic parent.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_BlackmereWorkshop",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "inventory-first"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "inventory-page3"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "nut-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "use-action"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "target"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "result"
+    }
+  ]
+}

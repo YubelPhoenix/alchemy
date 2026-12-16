@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "name": "R355 Jezera/Aja direct exchange and callback",
+  "scenes": [
+    "lalivero.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "jezera-aja-lalivero",
+      "witness_flag": "FLAG_JEZERA_AJA_LALIVERO_MET",
+      "callbacks": [
+        "MsgJezeraAjaExecution"
+      ]
+    }
+  ],
+  "chronology": [
+    {
+      "id": "jezera-aja-witness",
+      "encounter": "jezera-aja-lalivero",
+      "flag": "FLAG_JEZERA_AJA_LALIVERO_MET",
+      "anchors": [
+        "lalivero.c:Lalivero_JezeraAjaExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED",
+        "FLAG_WEYARD_AJA_EXECUTION_WITNESSED"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "jezera-aja-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraAjaExchange",
+      "speakers": {
+        "ACTOR_BURGUNDY_BEFORE_VENUS": "jezera",
+        "ACTOR_WEYARD_AJA": "aja",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

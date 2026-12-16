@@ -1,0 +1,45 @@
+{
+  "name": "hollow-roots-floor1-to-2",
+  "note": "Diagnostic approach, real field transition inputs",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF1",
+    "entrance": 1,
+    "xz": [
+      472,
+      88
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "stairs-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF2"
+      }
+    },
+    {
+      "shot": "floor2-arrival"
+    }
+  ]
+}

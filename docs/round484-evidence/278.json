@@ -1,0 +1,25 @@
+{
+  "town": "Eldermere",
+  "row": 278,
+  "map": "fab_eldermere_in05",
+  "label": "Field_FabEldermereIn05",
+  "scenes": [
+    "NorthroadEldermereIn05"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    18,
+    16
+  ],
+  "edge_count": 64,
+  "edge_kinds": {
+    "blocked": 64
+  },
+  "edge_nonblocked": [],
+  "findings": [],
+  "missed_known": [],
+  "classes": {},
+  "status": "static-only"
+}

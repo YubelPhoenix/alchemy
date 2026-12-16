@@ -1,0 +1,22 @@
+{
+  "name": "GaolDetention_Challenge",
+  "doc": "Examine the central lock after both records; player can withdraw. Native battle request bound to the Yes branch during integration.",
+  "scene": "SceneId_GaolDetention",
+  "map": "Field_FabGaolDetention",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "ask": "ACTOR_PARTY_LEADER",
+      "msg": "MsgGaolDetentionChallenge",
+      "yes": [],
+      "no": [
+        {
+          "say": "ACTOR_PARTY_LEADER",
+          "msg": "MsgGaolDetentionRetreat"
+        }
+      ]
+    }
+  ]
+}

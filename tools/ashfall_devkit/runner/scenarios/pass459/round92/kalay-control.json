@@ -1,0 +1,94 @@
+{
+  "name": "Round92 Kalay unearned control",
+  "note": "Diagnostic fixture, original native inputs afterward. No natural acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      300,
+      342
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0x950",
+      "0x8e5",
+      "0xb37",
+      "0xa25",
+      "0xa9a",
+      "0xacc",
+      "0xa97",
+      "0xb23",
+      "0x8e6",
+      "0x8ec"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xb37": 0,
+          "0xa25": 0,
+          "0x8e5": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first-lead"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "reject_menu": true,
+      "max": 60,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "reject_menu": true,
+      "max": 60,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xb37": 1,
+          "0xa25": 1,
+          "0x8e5": 0,
+          "0x8ec": 0,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "deferred"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "name": "kraden-earned-trigger-rescued",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 1,
+          "0x808": 1,
+          "0x801": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        278,
+        320
+      ],
+      "map": "Field_Map004",
+      "avoid": [
+        [
+          232,
+          232
+        ],
+        [
+          92,
+          268
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.6
+    },
+    {
+      "until": {
+        "flags": {
+          "0x800": 1
+        }
+      },
+      "press": "A",
+      "max": 150,
+      "wait": 1.1
+    },
+    {
+      "free": true,
+      "max": 160,
+      "reject_menu": true,
+      "wait": 1.1
+    },
+    {
+      "shot": "kraden-approach"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x800": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        252
+      ],
+      "map": "Field_Map004",
+      "avoid": [
+        [
+          232,
+          232
+        ],
+        [
+          92,
+          268
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "until": {
+        "flags": {
+          "0x801": 1
+        }
+      },
+      "press": "A",
+      "max": 280,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 80,
+      "reject_menu": true,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x801": 1
+        }
+      }
+    },
+    {
+      "shot": "kraden-ready"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb10",
+          "0xb11",
+          "0x800",
+          "0x808",
+          "0x801"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 1,
+          "0x800": 1,
+          "0x808": 1,
+          "0x801": 1
+        }
+      }
+    }
+  ]
+}

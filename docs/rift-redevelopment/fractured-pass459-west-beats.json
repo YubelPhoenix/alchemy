@@ -1,0 +1,19 @@
+{
+  "name": "UmbralRift_WestBridgeReveal",
+  "doc": "Frame the bridge before its state changes; existing memory event owns control.",
+  "map": "Field_FabRiftFractured",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        248,
+        304
+      ]
+    },
+    {
+      "wait": 12
+    }
+  ]
+}

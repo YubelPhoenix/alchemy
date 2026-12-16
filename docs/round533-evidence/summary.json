@@ -1,0 +1,34 @@
+{
+  "base": "c1a41b9c81e96d2d540ce13f2df9762a201c0072",
+  "rom_sha256": "a198087a48c9366be65e5fa3e7b86231cfb33dea37ea1081090cc7200ef6e41b",
+  "elf_sha256": "2d120dc9a6020015ad6e7979650ee4995b06a68ccfd44cc21a03c535f2f7efed",
+  "static_tests": 27,
+  "map_factory": "passed",
+  "ashcol_findings": 0,
+  "placements": 24,
+  "groups": 7,
+  "changed_cells": 33,
+  "new_solid_cells": 18,
+  "unchanged_outside_footprint": true,
+  "native_steps": 163,
+  "native_ok": true,
+  "fixed_camera_stops": 37,
+  "pixel_exact_replay_checks": 47,
+  "sampled_frames": 336,
+  "new_shared_allocations": 0,
+  "artifacts": {
+    "Ashfall-R533-native-contact-sheet.png": {
+      "bytes": 280638,
+      "sha256": "b35ffe60f69d8867d71cee7fe9306773569f20514970b7bb2665e99b6ec6373a"
+    },
+    "Ashfall-R533-native-detail.png": {
+      "bytes": 74281,
+      "sha256": "56b7219b1d83fdad136a0ad1936922087784c520ee89dae19166c99020b93a21"
+    },
+    "Ashfall-R533-native-traversal.gif": {
+      "bytes": 6556749,
+      "sha256": "2d4636c1daa715d76df6e788e849178867f28d433fc0caf0cefdcac5e71540b6"
+    }
+  },
+  "scope": "Seeded diagnostic, F1 furnishing only. Author-approved R526 layout preserved. New furnishings await visual review. No new interaction, elevation, combat, public world link or natural route. Donor edge contacts and exhaustive directional collision remain open. Initial English build timed out; resumed successfully."
+}

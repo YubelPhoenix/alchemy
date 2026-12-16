@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Dunrath new detention annex",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/r343-dunrath/F3-Before-scale1.png": "c6b05a5fa07b1d43a4f5c828b7594c244a4041820eb758cabc890a0fc193f354",
+    "/mnt/data/r343-dunrath/F3-Annex.png": "b0b60e79812c2c9bcea42ba2ca0006215a91d29d4132475b04f5acc578a335a5"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "annex",
+      "kind": "map_render",
+      "context": "Equal scale native source renders; only the new annex and border may change. Not native gameplay.",
+      "size": [
+        832,
+        704
+      ],
+      "baseline_pixels_sha256": "274a1b5ab0d957afe939fd890349987d82e84a26d74b5511b832e61f1127d1f4",
+      "candidate_pixels_sha256": "dfa849ed2a362365d309bc0c5cd42083d32cc009866e9c7126b4625c94b0ef3d",
+      "comparison": {
+        "pixels": 585728,
+        "changed_pixels": 12078,
+        "max_channel_delta": 120,
+        "changed_bbox": [
+          465,
+          417,
+          576,
+          560
+        ],
+        "limits": {
+          "max_changed_pixels": 14336,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "protected-captain-west",
+          "rect": [
+            0,
+            0,
+            464,
+            704
+          ],
+          "pixels": 326656,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "protected-east",
+          "rect": [
+            576,
+            0,
+            256,
+            704
+          ],
+          "pixels": 180224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "ad804110bad988a7799986a74cbcb014d03188a239b899011b765da2e1830a19"
+}

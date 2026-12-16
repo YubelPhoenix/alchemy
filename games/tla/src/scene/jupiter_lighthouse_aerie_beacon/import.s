@@ -1,0 +1,436 @@
+.syntax unified
+	.thumb
+	.include "games/tla/src/system/overlay.inc"
+	.balign 4
+	.global __divsi3
+	.thumb_func
+__divsi3:
+	overlay_veneer IwramSignedDivide
+	.global __modsi3
+	.thumb_func
+__modsi3:
+	overlay_veneer IwramSignedRemainder
+	.global __umodsi3
+	.thumb_func
+__umodsi3:
+	overlay_veneer IwramUnsignedRemainder
+	.global WaitFrames
+	.thumb_func
+WaitFrames:
+	overlay_veneer WaitFramesFar
+	.global Scheduler_AddOrUpdateCallback
+	.thumb_func
+Scheduler_AddOrUpdateCallback:
+	overlay_veneer Scheduler_AddOrUpdateCallbackFar
+	.global Scheduler_RemoveCallbackFar
+	.thumb_func
+Scheduler_RemoveCallbackFar:
+	overlay_veneer Func_080000d8
+	.global Random16Far
+	.thumb_func
+Random16Far:
+	overlay_veneer Func_080000f8
+	.global Math_Sine
+	.thumb_func
+Math_Sine:
+	overlay_veneer Math_SineFar
+	.global Math_Cosine
+	.thumb_func
+Math_Cosine:
+	overlay_veneer Math_CosineFar
+	.global Runtime_AllocateHeapBlockFar
+	.thumb_func
+Runtime_AllocateHeapBlockFar:
+	overlay_veneer Func_08000140
+	.global Runtime_ReleaseHeapBlock
+	.thumb_func
+Runtime_ReleaseHeapBlock:
+	overlay_veneer Runtime_ReleaseHeapBlockFar
+	.global MemAlloc
+	.thumb_func
+MemAlloc:
+	overlay_veneer Runtime_BumpAllocateFar
+	.global MemFree
+	.thumb_func
+MemFree:
+	overlay_veneer Sys_FreeFar
+	.global Func_02005704
+	.thumb_func
+Func_02005704:
+	overlay_veneer Resource_DecodeType01Far
+	.global VramCache_Load
+	.thumb_func
+VramCache_Load:
+	overlay_veneer VramCache_LoadFar
+	.global Resource_FindFreeEntry
+	.thumb_func
+Resource_FindFreeEntry:
+	overlay_veneer Resource_FindFreeEntryFar
+	.global Func_0200571c
+	.thumb_func
+Func_0200571c:
+	overlay_veneer Runtime_PushSlotEntryFar
+	.global Unit_Get
+	.thumb_func
+Unit_Get:
+	overlay_veneer Unit_GetFar
+	.global GameFlag_Test
+	.thumb_func
+GameFlag_Test:
+	overlay_veneer GameFlag_TestFar
+	.global GameFlag_SetBit
+	.thumb_func
+GameFlag_SetBit:
+	overlay_veneer GameFlag_SetBitFar
+	.global GameFlag_ClearBit
+	.thumb_func
+GameFlag_ClearBit:
+	overlay_veneer GameFlag_ClearBitFar
+	.global GameFlag_GetByte
+	.thumb_func
+GameFlag_GetByte:
+	overlay_veneer GameFlag_GetByteFar
+	.global GameFlag_SetByte
+	.thumb_func
+GameFlag_SetByte:
+	overlay_veneer GameFlag_SetByteFar
+	.global Func_02005754
+	.thumb_func
+Func_02005754:
+	overlay_veneer Object_SetMode
+	.global ObjectDispatch_SetAnimationSpeed
+	.thumb_func
+ObjectDispatch_SetAnimationSpeed:
+	overlay_veneer ObjectDispatch_SetAnimationSpeedFar
+	.global Func_02005764
+	.thumb_func
+Func_02005764:
+	overlay_veneer ObjectDispatch_InitializeFar
+	.global Func_0200576c
+	.thumb_func
+Func_0200576c:
+	overlay_veneer Func_080200c0
+	.global Object_SetPositionAndResetMotion
+	.thumb_func
+Object_SetPositionAndResetMotion:
+	overlay_veneer Object_SetPositionAndResetMotionFar
+	.global Func_0200577c
+	.thumb_func
+Func_0200577c:
+	overlay_veneer Map_CenterOnFollowedPointFar
+	.global Func_02005784
+	.thumb_func
+Func_02005784:
+	overlay_veneer Object_SetPosition
+	.global Func_0200578c
+	.thumb_func
+Func_0200578c:
+	overlay_veneer Object_CommitPosition
+	.global Map_GetTerrainHeight
+	.thumb_func
+Map_GetTerrainHeight:
+	overlay_veneer Map_GetTerrainHeightFar
+	.global Func_0200579c
+	.thumb_func
+Func_0200579c:
+	overlay_veneer Map_CopyCellsRectFar
+	.global ObjectDispatch_SetSingleChildFlags
+	.thumb_func
+ObjectDispatch_SetSingleChildFlags:
+	overlay_veneer ObjectDispatch_SetSingleChildFlagsFar
+	.global Func_020057ac
+	.thumb_func
+Func_020057ac:
+	overlay_veneer Map_SetScreenShakeFar
+	.global Func_020057b4
+	.thumb_func
+Func_020057b4:
+	overlay_veneer Func_08020230
+	.global Animation_ApplyChildValues
+	.thumb_func
+Animation_ApplyChildValues:
+	overlay_veneer Animation_ApplyChildValuesFar
+	.global Func_020057c4
+	.thumb_func
+Func_020057c4:
+	overlay_veneer Func_08020360
+	.global UiText_ShowPositionedMessageAndWait
+	.thumb_func
+UiText_ShowPositionedMessageAndWait:
+	overlay_veneer UiText_ShowPositionedMessageAndWaitFar
+	.global Func_020057d4
+	.thumb_func
+Func_020057d4:
+	overlay_veneer Func_08038248
+	.global PartyInventory_Add
+	.thumb_func
+PartyInventory_Add:
+	overlay_veneer PartyInventory_AddFar
+	.global PartyInventory_Remove
+	.thumb_func
+PartyInventory_Remove:
+	overlay_veneer PartyInventory_RemoveFar
+	.global Func_020057ec
+	.thumb_func
+Func_020057ec:
+	overlay_veneer Inventory_EquipFar
+	.global Unit_AddHp
+	.thumb_func
+Unit_AddHp:
+	overlay_veneer Unit_AddHpFar
+	.global Party_CountActiveOwners
+	.thumb_func
+Party_CountActiveOwners:
+	overlay_veneer Party_CountActiveOwnersFar
+	.global Party_AddActiveOwner
+	.thumb_func
+Party_AddActiveOwner:
+	overlay_veneer Party_AddActiveOwnerFar
+	.global FieldEvent_WaitFrames
+	.thumb_func
+FieldEvent_WaitFrames:
+	overlay_veneer FieldEvent_WaitFramesFar
+	.global Func_02005814
+	.thumb_func
+Func_02005814:
+	overlay_veneer EventRuntime_StartFar
+	.global Func_0200581c
+	.thumb_func
+Func_0200581c:
+	overlay_veneer EventRuntime_EndFar
+	.global Event_AskYesNoWithActorAnimation
+	.thumb_func
+Event_AskYesNoWithActorAnimation:
+	overlay_veneer Event_AskYesNoWithActorAnimationFar
+	.global Object_GetById
+	.thumb_func
+Object_GetById:
+	overlay_veneer Object_GetByIdFar
+	.global ObjectMotion_SetSpeedParameters
+	.thumb_func
+ObjectMotion_SetSpeedParameters:
+	overlay_veneer ObjectMotion_SetSpeedParametersFar
+	.global ObjectMotion_EnableActionAndSetCallback
+	.thumb_func
+ObjectMotion_EnableActionAndSetCallback:
+	overlay_veneer ObjectMotion_EnableActionAndSetCallbackFar
+	.global Object_RefreshSelectorById
+	.thumb_func
+Object_RefreshSelectorById:
+	overlay_veneer Object_RefreshSelectorByIdFar
+	.global ObjectMotion_EnableActionAndResetMotion
+	.thumb_func
+ObjectMotion_EnableActionAndResetMotion:
+	overlay_veneer ObjectMotion_EnableActionAndResetMotionFar
+	.global ObjectMotion_ResetAndSetPosition
+	.thumb_func
+ObjectMotion_ResetAndSetPosition:
+	overlay_veneer ObjectMotion_ResetAndSetPositionFar
+	.global ObjectMotion_SetPositionAndCommit
+	.thumb_func
+ObjectMotion_SetPositionAndCommit:
+	overlay_veneer ObjectMotion_SetPositionAndCommitFar
+	.global ObjectMotion_ResetAndSetPositionInMode2
+	.thumb_func
+ObjectMotion_ResetAndSetPositionInMode2:
+	overlay_veneer ObjectMotion_ResetAndSetPositionInMode2Far
+	.global ObjectMotion_SetPositionAndReset
+	.thumb_func
+ObjectMotion_SetPositionAndReset:
+	overlay_veneer ObjectMotion_SetPositionAndResetFar
+	.global ObjectMotion_OffsetPositionAndResetMotion
+	.thumb_func
+ObjectMotion_OffsetPositionAndResetMotion:
+	overlay_veneer ObjectMotion_OffsetPositionAndResetMotionFar
+	.global ObjectMotion_CommitCurrentPositionAndActivate
+	.thumb_func
+ObjectMotion_CommitCurrentPositionAndActivate:
+	overlay_veneer ObjectMotion_CommitCurrentPositionAndActivateFar
+	.global Func_02005884
+	.thumb_func
+Func_02005884:
+	overlay_veneer ObjectMotion_SetHorizontalPositionWithTerrainFar
+	.global Func_0200588c
+	.thumb_func
+Func_0200588c:
+	overlay_veneer ObjectMotion_SetHorizontalPositionAndAngleWithTerrainFar
+	.global Func_02005894
+	.thumb_func
+Func_02005894:
+	overlay_veneer ObjectMotion_MoveToObjectFar
+	.global Object_SetModeById
+	.thumb_func
+Object_SetModeById:
+	overlay_veneer Object_SetModeByIdFar
+	.global ObjectMotion_SetVariantCallback
+	.thumb_func
+ObjectMotion_SetVariantCallback:
+	overlay_veneer ObjectMotion_SetVariantCallbackFar
+	.global Motion_SetVarCbAndRefresh
+	.thumb_func
+Motion_SetVarCbAndRefresh:
+	overlay_veneer Motion_SetVarCbAndRefreshFar
+	.global Object_LinkPair
+	.thumb_func
+Object_LinkPair:
+	overlay_veneer Object_LinkPairFar
+	.global Object_SetPartAttribute
+	.thumb_func
+Object_SetPartAttribute:
+	overlay_veneer Object_SetPartAttributeFar
+	.global Func_020058c4
+	.thumb_func
+Func_020058c4:
+	overlay_veneer EventRuntime_SetMessageFar
+	.global UiText_OpenMessageAtObject
+	.thumb_func
+UiText_OpenMessageAtObject:
+	overlay_veneer UiText_OpenMessageAtObjectFar
+	.global Func_020058d4
+	.thumb_func
+Func_020058d4:
+	overlay_veneer Func_080c8198
+	.global Func_020058dc
+	.thumb_func
+Func_020058dc:
+	overlay_veneer EventRuntime_ShowMessageAndWaitFar
+	.global ObjectMotion_ArmCallback
+	.thumb_func
+ObjectMotion_ArmCallback:
+	overlay_veneer ObjectMotion_ArmCallbackFar
+	.global Func_020058ec
+	.thumb_func
+Func_020058ec:
+	overlay_veneer ObjectMotion_ArmCallbackAndRefreshFar
+	.global ObjectMotion_SetActionVariant
+	.thumb_func
+ObjectMotion_SetActionVariant:
+	overlay_veneer ObjectMotion_SetActionVariantFar
+	.global Func_020058fc
+	.thumb_func
+Func_020058fc:
+	overlay_veneer Func_080c8210
+	.global Func_02005904
+	.thumb_func
+Func_02005904:
+	overlay_veneer Func_080c8218
+	.global Camera_FollowActor
+	.thumb_func
+Camera_FollowActor:
+	overlay_veneer Camera_FollowActorFar
+	.global Func_02005914
+	.thumb_func
+Func_02005914:
+	overlay_veneer Camera_SetSpeedParametersFar
+	.global Camera_MoveWithinMapBounds
+	.thumb_func
+Camera_MoveWithinMapBounds:
+	overlay_veneer Camera_MoveWithinMapBoundsFar
+	.global Func_02005924
+	.thumb_func
+Func_02005924:
+	overlay_veneer Func_080c8240
+	.global Func_0200592c
+	.thumb_func
+Func_0200592c:
+	overlay_veneer Func_080c8258
+	.global Func_02005934
+	.thumb_func
+Func_02005934:
+	overlay_veneer EventRuntime_SetCountdownFar
+	.global Func_0200593c
+	.thumb_func
+Func_0200593c:
+	overlay_veneer Field_RequestBattleFromEncounterTableFar
+	.global Party_SetFields1eeAnd1f0
+	.thumb_func
+Party_SetFields1eeAnd1f0:
+	overlay_veneer Party_SetFields1eeAnd1f0Far
+	.global Party_SetFields1f2And1f4
+	.thumb_func
+Party_SetFields1f2And1f4:
+	overlay_veneer Party_SetFields1f2And1f4Far
+	.global Func_02005954
+	.thumb_func
+Func_02005954:
+	overlay_veneer BattleEffect_ApplyColorToTargetBufferFar
+	.global Func_0200595c
+	.thumb_func
+Func_0200595c:
+	overlay_veneer BattleEffect_ApplyColorToSourceBufferFar
+	.global Func_02005964
+	.thumb_func
+Func_02005964:
+	overlay_veneer BattleEffect_StartBufferInterpolationFar
+	.global Event_StartScreenTransition
+	.thumb_func
+Event_StartScreenTransition:
+	overlay_veneer Event_StartScreenTransitionFar
+	.global Event_FinishScreenTransition
+	.thumb_func
+Event_FinishScreenTransition:
+	overlay_veneer Event_FinishScreenTransitionFar
+	.global Event_WaitTransitionFrames
+	.thumb_func
+Event_WaitTransitionFrames:
+	overlay_veneer Event_WaitTransitionFramesFar
+	.global Func_02005984
+	.thumb_func
+Func_02005984:
+	overlay_veneer EventRuntime_ResolvePendingActionsFar
+	.global Func_0200598c
+	.thumb_func
+Func_0200598c:
+	overlay_veneer Party_PlaySavedMusicFar
+	.global Func_02005994
+	.thumb_func
+Func_02005994:
+	overlay_veneer Camera_WorldToScreenFar
+	.global ObjectMotion_OffsetPositionAndReset
+	.thumb_func
+ObjectMotion_OffsetPositionAndReset:
+	overlay_veneer ObjectMotion_OffsetPositionAndResetFar
+	.global ObjectMotion_CommitPositionAndActivate
+	.thumb_func
+ObjectMotion_CommitPositionAndActivate:
+	overlay_veneer ObjectMotion_CommitPositionAndActivateFar
+	.global Object_LinkObjectAndSetCallback
+	.thumb_func
+Object_LinkObjectAndSetCallback:
+	overlay_veneer Object_LinkObjectAndSetCallbackFar
+	.global Func_020059b4
+	.thumb_func
+Func_020059b4:
+	overlay_veneer Func_080c8780
+	.global Func_020059bc
+	.thumb_func
+Func_020059bc:
+	overlay_veneer Func_080c87e8
+	.global Func_020059c4
+	.thumb_func
+Func_020059c4:
+	overlay_veneer BattleEffect_StartArcEffectFar
+	.global Func_020059cc
+	.thumb_func
+Func_020059cc:
+	overlay_veneer BattleEffect_EndArcEffectFar
+	.global Func_020059d4
+	.thumb_func
+Func_020059d4:
+	overlay_veneer BattleEffect_WaitForArcGroupsFar
+	.global Func_020059dc
+	.thumb_func
+Func_020059dc:
+	overlay_veneer BattleEffect_SetObjectTickModeFar
+	.global Func_020059e4
+	.thumb_func
+Func_020059e4:
+	overlay_veneer Func_080c8830
+	.global Func_020059ec
+	.thumb_func
+Func_020059ec:
+	overlay_veneer Func_080c8848
+	.global Func_020059f4
+	.thumb_func
+Func_020059f4:
+	overlay_veneer Audio_PlayCue

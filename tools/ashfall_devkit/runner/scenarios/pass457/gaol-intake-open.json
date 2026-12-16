@@ -1,0 +1,82 @@
+{
+  "name": "gaol-intake-open",
+  "note": "Seeded local evidence state, native controller interaction, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolIntake",
+    "entrance": 1,
+    "xz": [
+      200,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa8f",
+      "0xaa9"
+    ],
+    "clear": [
+      "0xa90",
+      "0xa91"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "flags": {
+          "0xa8f": 1,
+          "0xa90": 0,
+          "0xaa9": 1,
+          "0xa91": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "gate-feedback"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa8f": 1,
+          "0xa90": 0,
+          "0xaa9": 1,
+          "0xa91": 1
+        }
+      },
+      "max": 12,
+      "wait": 0.7,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "flags": {
+          "0xa8f": 1,
+          "0xa90": 0,
+          "0xaa9": 1,
+          "0xa91": 1
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

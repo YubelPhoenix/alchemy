@@ -1,0 +1,73 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "0b3738f749",
+  "replacements": [
+    {
+      "id": "07404",
+      "context": "MsgVaultMmmmNothingDoNothingDo",
+      "original": "Mmmm. Nothing to do,\\nnothing to do. I hate this!{page_break}It's all because no one's\\ncoming to the village, what\\nwith the volcano and all.{end_wait}",
+      "revised": "There is nothing to do.\nThe village is too quiet.{page_break}Since the eruption,\nhardly anyone comes\nthrough Vault.{end_wait}",
+      "reason": "Quiet commercial aftermath of the eruption."
+    },
+    {
+      "id": "07405",
+      "context": "MsgVaultWeDontGetALotOf",
+      "original": "We don't get a lot of\\ntravelers in winter.{page_break}Spring seems like such\\na long way off,\\nyou know?{end_wait}",
+      "revised": "Few travelers come\nthrough here in winter.{page_break}It feels as though spring\nwill never come.{end_wait}",
+      "reason": "Preserve seasonal isolation."
+    },
+    {
+      "id": "07396",
+      "context": "MsgVaultTheySayVolcanoOnMt",
+      "original": "They say the volcano on\\nMt. Aleph has torn our\\ncontinent in two!{page_break}The eruption of Mt. Aleph\\nwas incredible, big enough\\nto split the continent.{end_wait}",
+      "revised": "They say Mt. Aleph has\ntorn the continent in two.{page_break}What else could be lost\nif it erupts again?{end_wait}",
+      "reason": "Preserve reported continental fracture and fear of recurrence."
+    },
+    {
+      "id": "07410",
+      "context": "MsgVaultWontAnyoneComeStayTheNight",
+      "original": "Won't anyone come stay\\nthe night here? It could\\nbe a thief, for all I care.{end_wait}",
+      "revised": "I wish someone would\nstay the night here.{page_break}Even a thief would be\na paying guest.{end_wait}",
+      "reason": "Preserve innkeeper desperation and thief reference."
+    },
+    {
+      "id": "07411",
+      "context": "MsgVaultAfterYouveBeenInThisBusiness",
+      "original": "After you've been in this\\nbusiness for a while, you\\nstart to understand...{page_break}After hard times, good\\ntimes will come again.{end_wait}",
+      "revised": "You learn a few things\nin this business.{page_break}Hard times do pass.\nI just hope we can\nhold out until then.{end_wait}",
+      "reason": "Preserve hope without dismissing economic strain."
+    }
+  ],
+  "additions": [
+    {
+      "id": "12661",
+      "context": "MsgSarahXianWitnessFirst",
+      "text": "A knight came looking\nfor a man who had been\nhurt in Mogall.{end_wait}"
+    },
+    {
+      "id": "12662",
+      "context": "MsgSarahXianWitnessDetail",
+      "text": "She asked us to watch\nfor travelers arriving\nafter dark.{page_break}We keep a lamp burning\nby the road now.{end_wait}"
+    },
+    {
+      "id": "12663",
+      "context": "MsgSarahXianWitnessRepeat",
+      "text": "We still keep the lamp\nburning for travelers\nwho arrive after dark.{end_wait}"
+    },
+    {
+      "id": "12664",
+      "context": "MsgSarahXianRelayIsaac",
+      "text": "The people in Xian told\nme about your visit.\nThey keep a lamp lit now.{end_wait}"
+    },
+    {
+      "id": "12665",
+      "context": "MsgSarahXianRelayAnswer",
+      "text": "Good. A light on the road\nmay mean someone makes\nit home alive.{end_wait}"
+    },
+    {
+      "id": "12666",
+      "context": "MsgSarahXianRelayPlan",
+      "text": "I will ask the people\nhere to do the same.{end_wait}"
+    }
+  ]
+}

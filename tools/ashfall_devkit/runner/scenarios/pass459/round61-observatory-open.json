@@ -1,0 +1,59 @@
+{
+  "name": "round61-observatory-open",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      280,
+      72
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "open-gate"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "summit-arrival"
+    }
+  ]
+}

@@ -1,0 +1,1524 @@
+{
+ "plan": "R474 maintenance instrument footprint contact",
+ "map": "Field_FabObservatoryAscent",
+ "probes": {
+  "bench-front-left": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     328,
+     230
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    20,
+    14
+   ],
+   "dir": "N",
+   "navigation": {
+    "path": [
+     [
+      24,
+      14
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      22,
+      14
+     ],
+     [
+      21,
+      14
+     ],
+     [
+      20,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       20,
+       14
+      ],
+      "actual": [
+       20,
+       14
+      ],
+      "position": [
+       331.4083557128906,
+       232.0
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    331.4083557128906,
+    232.0
+   ],
+   "samples": [
+    {
+     "x": 331.4083557128906,
+     "y": 0.0,
+     "z": 232.0,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 332.55609130859375,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 332.55609130859375,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 332.55609130859375,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    332.55609130859375,
+    231.27459716796875
+   ],
+   "observed_cell": [
+    20,
+    14
+   ],
+   "enters": false,
+   "trace": [
+    [
+     332.55609130859375,
+     231.27459716796875
+    ],
+    [
+     332.55609130859375,
+     231.27459716796875
+    ],
+    [
+     332.55609130859375,
+     231.27459716796875
+    ]
+   ],
+   "screenshot": "bench-front-left.png",
+   "screenshot_sha256": "6520c45d6809349ef45faf155c8bfe94bf0f20dc0ef6046f799a2697e8ec4b1d",
+   "model_agrees": true
+  },
+  "bench-front-right": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     344,
+     230
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    21,
+    14
+   ],
+   "dir": "N",
+   "navigation": {
+    "path": [
+     [
+      20,
+      14
+     ],
+     [
+      21,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       21,
+       14
+      ],
+      "actual": [
+       21,
+       14
+      ],
+      "position": [
+       340.04771423339844,
+       231.27459716796875
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    340.04771423339844,
+    231.27459716796875
+   ],
+   "samples": [
+    {
+     "x": 340.04771423339844,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 340.04771423339844,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 340.04771423339844,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 340.04771423339844,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    340.04771423339844,
+    231.27459716796875
+   ],
+   "observed_cell": [
+    21,
+    14
+   ],
+   "enters": false,
+   "trace": [
+    [
+     340.04771423339844,
+     231.27459716796875
+    ],
+    [
+     340.04771423339844,
+     231.27459716796875
+    ],
+    [
+     340.04771423339844,
+     231.27459716796875
+    ]
+   ],
+   "screenshot": "bench-front-right.png",
+   "screenshot_sha256": "9d9f41a9c775a7a58f174f8a1c589f42defb608209c4acfd8fd84a34adf5be24",
+   "model_agrees": true
+  },
+  "bench-corner-southwest": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     333,
+     230
+    ],
+    "results": [
+     "clear",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    19,
+    14
+   ],
+   "dir": "NE",
+   "navigation": {
+    "path": [
+     [
+      21,
+      14
+     ],
+     [
+      20,
+      14
+     ],
+     [
+      19,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       19,
+       14
+      ],
+      "actual": [
+       19,
+       14
+      ],
+      "position": [
+       314.5486145019531,
+       231.27459716796875
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    314.5486145019531,
+    231.27459716796875
+   ],
+   "samples": [
+    {
+     "x": 314.5486145019531,
+     "y": 0.0,
+     "z": 231.27459716796875,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 324.24485778808594,
+     "y": 0.0,
+     "z": 229.9062042236328,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 334.7456359863281,
+     "y": 0.0,
+     "z": 229.9062042236328,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 345.2464141845703,
+     "y": 0.0,
+     "z": 229.9062042236328,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 354.6283721923828,
+     "y": 0.0,
+     "z": 226.6301727294922,
+     "scene": 285,
+     "facing": 57344,
+     "dialogue": false
+    },
+    {
+     "x": 362.0534362792969,
+     "y": 0.0,
+     "z": 219.20474243164062,
+     "scene": 285,
+     "facing": 57344,
+     "dialogue": false
+    },
+    {
+     "x": 369.47850036621094,
+     "y": 0.0,
+     "z": 211.77931213378906,
+     "scene": 285,
+     "facing": 57344,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    369.47850036621094,
+    211.77931213378906
+   ],
+   "observed_cell": [
+    23,
+    13
+   ],
+   "enters": null,
+   "trace": [
+    [
+     324.24485778808594,
+     229.9062042236328
+    ],
+    [
+     334.7456359863281,
+     229.9062042236328
+    ],
+    [
+     345.2464141845703,
+     229.9062042236328
+    ],
+    [
+     354.6283721923828,
+     226.6301727294922
+    ],
+    [
+     362.0534362792969,
+     219.20474243164062
+    ],
+    [
+     369.47850036621094,
+     211.77931213378906
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  },
+  "bench-corner-southeast": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     358,
+     210
+    ],
+    "results": [
+     "clear",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    22,
+    14
+   ],
+   "dir": "NW",
+   "navigation": {
+    "path": [
+     [
+      23,
+      13
+     ],
+     [
+      23,
+      14
+     ],
+     [
+      22,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       23,
+       14
+      ],
+      "actual": [
+       23,
+       14
+      ],
+      "position": [
+       372.9579162597656,
+       228.76866149902344
+      ],
+      "scene": 285
+     },
+     {
+      "target": [
+       22,
+       14
+      ],
+      "actual": [
+       22,
+       14
+      ],
+      "position": [
+       362.9750518798828,
+       228.76866149902344
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    362.9750518798828,
+    228.76866149902344
+   ],
+   "samples": [
+    {
+     "x": 362.9750518798828,
+     "y": 0.0,
+     "z": 228.76866149902344,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 359.0960693359375,
+     "y": 0.0,
+     "z": 219.8743438720703,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 359.0960693359375,
+     "y": 0.0,
+     "z": 209.37344360351562,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 359.0960693359375,
+     "y": 0.0,
+     "z": 198.87254333496094,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 355.8200378417969,
+     "y": 0.0,
+     "z": 189.49037170410156,
+     "scene": 285,
+     "facing": 40960,
+     "dialogue": false
+    },
+    {
+     "x": 347.8861846923828,
+     "y": 0.0,
+     "z": 183.10079956054688,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 337.3852844238281,
+     "y": 0.0,
+     "z": 183.10079956054688,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    337.3852844238281,
+    183.10079956054688
+   ],
+   "observed_cell": [
+    21,
+    11
+   ],
+   "enters": null,
+   "trace": [
+    [
+     359.0960693359375,
+     219.8743438720703
+    ],
+    [
+     359.0960693359375,
+     209.37344360351562
+    ],
+    [
+     359.0960693359375,
+     198.87254333496094
+    ],
+    [
+     355.8200378417969,
+     189.49037170410156
+    ],
+    [
+     347.8861846923828,
+     183.10079956054688
+    ],
+    [
+     337.3852844238281,
+     183.10079956054688
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  },
+  "drive-front-left": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     440,
+     230
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    27,
+    14
+   ],
+   "dir": "N",
+   "navigation": {
+    "path": [
+     [
+      21,
+      11
+     ],
+     [
+      22,
+      11
+     ],
+     [
+      23,
+      11
+     ],
+     [
+      24,
+      11
+     ],
+     [
+      25,
+      11
+     ],
+     [
+      26,
+      11
+     ],
+     [
+      26,
+      12
+     ],
+     [
+      26,
+      13
+     ],
+     [
+      26,
+      14
+     ],
+     [
+      27,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       26,
+       11
+      ],
+      "actual": [
+       26,
+       11
+      ],
+      "position": [
+       420.5134735107422,
+       183.10079956054688
+      ],
+      "scene": 285
+     },
+     {
+      "target": [
+       26,
+       14
+      ],
+      "actual": [
+       26,
+       14
+      ],
+      "position": [
+       420.5134735107422,
+       229.64886474609375
+      ],
+      "scene": 285
+     },
+     {
+      "target": [
+       27,
+       14
+      ],
+      "actual": [
+       27,
+       14
+      ],
+      "position": [
+       437.4236755371094,
+       230.03155517578125
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    437.4236755371094,
+    230.03155517578125
+   ],
+   "samples": [
+    {
+     "x": 437.4236755371094,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 437.4236755371094,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 437.4236755371094,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 437.4236755371094,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    437.4236755371094,
+    230.03155517578125
+   ],
+   "observed_cell": [
+    27,
+    14
+   ],
+   "enters": false,
+   "trace": [
+    [
+     437.4236755371094,
+     230.03155517578125
+    ],
+    [
+     437.4236755371094,
+     230.03155517578125
+    ],
+    [
+     437.4236755371094,
+     230.03155517578125
+    ]
+   ],
+   "screenshot": "drive-front-left.png",
+   "screenshot_sha256": "98b469001b6b568ea6c8d3ed452f0b46c91131de1deb584f358784110d07edf5",
+   "model_agrees": true
+  },
+  "drive-front-right": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     456,
+     230
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    28,
+    14
+   ],
+   "dir": "N",
+   "navigation": {
+    "path": [
+     [
+      27,
+      14
+     ],
+     [
+      28,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       28,
+       14
+      ],
+      "actual": [
+       28,
+       14
+      ],
+      "position": [
+       453.40997314453125,
+       230.03155517578125
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    453.40997314453125,
+    230.03155517578125
+   ],
+   "samples": [
+    {
+     "x": 453.40997314453125,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 453.40997314453125,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 453.40997314453125,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 453.40997314453125,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    453.40997314453125,
+    230.03155517578125
+   ],
+   "observed_cell": [
+    28,
+    14
+   ],
+   "enters": false,
+   "trace": [
+    [
+     453.40997314453125,
+     230.03155517578125
+    ],
+    [
+     453.40997314453125,
+     230.03155517578125
+    ],
+    [
+     453.40997314453125,
+     230.03155517578125
+    ]
+   ],
+   "screenshot": "drive-front-right.png",
+   "screenshot_sha256": "3cebc79fd9732b8b8b6531ee91ad39471a0d0f45ef36d57f44a41a741c10ec70",
+   "model_agrees": true
+  },
+  "drive-corner-southwest": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     445,
+     230
+    ],
+    "results": [
+     "clear",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    26,
+    14
+   ],
+   "dir": "NE",
+   "navigation": {
+    "path": [
+     [
+      28,
+      14
+     ],
+     [
+      27,
+      14
+     ],
+     [
+      26,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       26,
+       14
+      ],
+      "actual": [
+       26,
+       14
+      ],
+      "position": [
+       427.39283752441406,
+       230.03155517578125
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    427.39283752441406,
+    230.03155517578125
+   ],
+   "samples": [
+    {
+     "x": 427.39283752441406,
+     "y": 0.0,
+     "z": 230.03155517578125,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 437.1736755371094,
+     "y": 0.0,
+     "z": 229.85191345214844,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 447.67445373535156,
+     "y": 0.0,
+     "z": 229.85191345214844,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 458.17523193359375,
+     "y": 0.0,
+     "z": 229.85191345214844,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 467.2633972167969,
+     "y": 0.0,
+     "z": 225.86659240722656,
+     "scene": 285,
+     "facing": 57344,
+     "dialogue": false
+    },
+    {
+     "x": 472.94337463378906,
+     "y": 0.0,
+     "z": 217.6389617919922,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 472.94337463378906,
+     "y": 0.0,
+     "z": 207.1380615234375,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    472.94337463378906,
+    207.1380615234375
+   ],
+   "observed_cell": [
+    29,
+    12
+   ],
+   "enters": null,
+   "trace": [
+    [
+     437.1736755371094,
+     229.85191345214844
+    ],
+    [
+     447.67445373535156,
+     229.85191345214844
+    ],
+    [
+     458.17523193359375,
+     229.85191345214844
+    ],
+    [
+     467.2633972167969,
+     225.86659240722656
+    ],
+    [
+     472.94337463378906,
+     217.6389617919922
+    ],
+    [
+     472.94337463378906,
+     207.1380615234375
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  },
+  "drive-corner-southeast": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     470,
+     210
+    ],
+    "results": [
+     "clear",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    29,
+    14
+   ],
+   "dir": "NW",
+   "navigation": {
+    "path": [
+     [
+      29,
+      12
+     ],
+     [
+      29,
+      13
+     ],
+     [
+      29,
+      14
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       29,
+       14
+      ],
+      "actual": [
+       29,
+       14
+      ],
+      "position": [
+       472.94337463378906,
+       229.14266967773438
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    472.94337463378906,
+    229.14266967773438
+   ],
+   "samples": [
+    {
+     "x": 472.94337463378906,
+     "y": 0.0,
+     "z": 229.14266967773438,
+     "scene": 285,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 470.48297119140625,
+     "y": 0.0,
+     "z": 219.66079711914062,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 470.48297119140625,
+     "y": 0.0,
+     "z": 209.15989685058594,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 470.48297119140625,
+     "y": 0.0,
+     "z": 198.65899658203125,
+     "scene": 285,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 467.2069396972656,
+     "y": 0.0,
+     "z": 189.27682495117188,
+     "scene": 285,
+     "facing": 40960,
+     "dialogue": false
+    },
+    {
+     "x": 459.0584411621094,
+     "y": 0.0,
+     "z": 183.2138214111328,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 448.5575408935547,
+     "y": 0.0,
+     "z": 183.2138214111328,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    448.5575408935547,
+    183.2138214111328
+   ],
+   "observed_cell": [
+    28,
+    11
+   ],
+   "enters": null,
+   "trace": [
+    [
+     470.48297119140625,
+     219.66079711914062
+    ],
+    [
+     470.48297119140625,
+     209.15989685058594
+    ],
+    [
+     470.48297119140625,
+     198.65899658203125
+    ],
+    [
+     467.2069396972656,
+     189.27682495117188
+    ],
+    [
+     459.0584411621094,
+     183.2138214111328
+    ],
+    [
+     448.5575408935547,
+     183.2138214111328
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  },
+  "bench-east": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     358,
+     216
+    ],
+    "results": [
+     "blocked",
+     "clear"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    22,
+    13
+   ],
+   "dir": "W",
+   "navigation": {
+    "path": [
+     [
+      28,
+      11
+     ],
+     [
+      27,
+      11
+     ],
+     [
+      26,
+      11
+     ],
+     [
+      26,
+      12
+     ],
+     [
+      26,
+      13
+     ],
+     [
+      25,
+      13
+     ],
+     [
+      24,
+      13
+     ],
+     [
+      23,
+      13
+     ],
+     [
+      22,
+      13
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       26,
+       11
+      ],
+      "actual": [
+       26,
+       11
+      ],
+      "position": [
+       427.5557403564453,
+       183.2138214111328
+      ],
+      "scene": 285
+     },
+     {
+      "target": [
+       26,
+       13
+      ],
+      "actual": [
+       26,
+       13
+      ],
+      "position": [
+       426.0248565673828,
+       213.4113006591797
+      ],
+      "scene": 285
+     },
+     {
+      "target": [
+       22,
+       13
+      ],
+      "actual": [
+       22,
+       13
+      ],
+      "position": [
+       363.4270782470703,
+       213.4113006591797
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    363.4270782470703,
+    213.4113006591797
+   ],
+   "samples": [
+    {
+     "x": 363.4270782470703,
+     "y": 0.0,
+     "z": 213.4113006591797,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 359.1822052001953,
+     "y": 0.0,
+     "z": 211.5634307861328,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 359.1822052001953,
+     "y": 0.0,
+     "z": 211.5634307861328,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 359.1822052001953,
+     "y": 0.0,
+     "z": 211.5634307861328,
+     "scene": 285,
+     "facing": 32768,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    359.1822052001953,
+    211.5634307861328
+   ],
+   "observed_cell": [
+    22,
+    13
+   ],
+   "enters": false,
+   "trace": [
+    [
+     359.1822052001953,
+     211.5634307861328
+    ],
+    [
+     359.1822052001953,
+     211.5634307861328
+    ],
+    [
+     359.1822052001953,
+     211.5634307861328
+    ]
+   ],
+   "screenshot": "bench-east.png",
+   "screenshot_sha256": "31faa7e1aacd095413f9de69771ef3435ef57054477bc3e0df3ad8265f8b645e",
+   "model_agrees": true
+  },
+  "drive-west": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     424,
+     217
+    ],
+    "results": [
+     "blocked",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "passed",
+   "cell": [
+    26,
+    13
+   ],
+   "dir": "E",
+   "navigation": {
+    "path": [
+     [
+      22,
+      13
+     ],
+     [
+      23,
+      13
+     ],
+     [
+      24,
+      13
+     ],
+     [
+      25,
+      13
+     ],
+     [
+      26,
+      13
+     ]
+    ],
+    "waypoints": [
+     {
+      "target": [
+       26,
+       13
+      ],
+      "actual": [
+       26,
+       13
+      ],
+      "position": [
+       420.7760925292969,
+       213.05152893066406
+      ],
+      "scene": 285
+     }
+    ],
+    "status": "reached-cell"
+   },
+   "start_obs": [
+    420.7760925292969,
+    213.05152893066406
+   ],
+   "samples": [
+    {
+     "x": 420.7760925292969,
+     "y": 0.0,
+     "z": 213.05152893066406,
+     "scene": 285,
+     "facing": 12288,
+     "dialogue": false
+    },
+    {
+     "x": 424.63819885253906,
+     "y": 0.0,
+     "z": 213.97543334960938,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 424.63819885253906,
+     "y": 0.0,
+     "z": 213.97543334960938,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    },
+    {
+     "x": 424.63819885253906,
+     "y": 0.0,
+     "z": 213.97543334960938,
+     "scene": 285,
+     "facing": 0,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    424.63819885253906,
+    213.97543334960938
+   ],
+   "observed_cell": [
+    26,
+    13
+   ],
+   "enters": false,
+   "trace": [
+    [
+     424.63819885253906,
+     213.97543334960938
+    ],
+    [
+     424.63819885253906,
+     213.97543334960938
+    ],
+    [
+     424.63819885253906,
+     213.97543334960938
+    ]
+   ],
+   "screenshot": "drive-west.png",
+   "screenshot_sha256": "a4fcb9502b0be5cf4ded1e78eafa2049c149a68f6691c69360da153c0cd59ebd",
+   "model_agrees": true
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "6cf15ea867aa1c895e22e7595be76948607175c7b368e9d21889b036a3b22ab1",
+  "map_sha256": "286f74d79241f831e77da404c7ef34339e51fbbce167a50a5e0cd46c20107884",
+  "mode": "diagnostic",
+  "rom_sha256": "11fc447920dc0ff409bf5b18ae6b02422c1d4bf51968f6bce101b7f09b966cc2",
+  "elf_sha256": "e490642328fcae40d8fa60ece2241820e325e8b8e433479160ae868e5d549bbe",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 6,
+  "failed": 0,
+  "unverified": 4,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 10,
+  "tested": 6,
+  "untested": [
+   "bench-corner-southwest",
+   "bench-corner-southeast",
+   "drive-corner-southwest",
+   "drive-corner-southeast"
+  ]
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 285,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 557,
+  "x": 392.0,
+  "y": 0.0,
+  "z": 232.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

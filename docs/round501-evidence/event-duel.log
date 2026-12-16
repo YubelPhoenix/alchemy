@@ -1,0 +1,7 @@
+   0.0s  camera pans to [400, 320]
+   0.0s  face ACTOR_WEYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_AJA frames=8
+   0.0s  ACTOR_WEYARD_AJA says MsgAjaXianDuelOffer
+   2.5s  ACTOR_PARTY_LEADER says MsgAjaXianDuelIsaac
+   5.0s  ACTOR_WEYARD_AJA asks MsgAjaXianDuelChoice: yes -> 0 beats, no -> 1 beats (longer branch timed)
+about 10.0 s; ok

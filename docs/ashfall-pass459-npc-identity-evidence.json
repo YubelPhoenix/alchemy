@@ -1,0 +1,134 @@
+[
+  {
+    "case": "blackmere-brother",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "4384989bb759ece39cb93b30ba5b7c72c4de8fcbde12b22b8ff2f2fc4cdbde6b",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "blackmere-family",
+    "source": "npc-fix-evidence",
+    "status": "failed",
+    "ok": false,
+    "error": "field menu opened instead of expected dialogue",
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "f90de2bbc925a9db5ce29938f8c3738f3031f5d68e0dafe9b80d6ec2adb49862",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "blackmere-family-before",
+    "source": "npc-fix-evidence",
+    "status": "failed",
+    "ok": false,
+    "error": "field menu opened instead of expected dialogue",
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "e5230631552e6657652a01db83ffbe6b75451f89364b1c7cb7bc2a8d5e024d9b",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "gaol-release",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "eb4d0ed8c69a044db21bbf462ba89959ad2eb90975beeb801247b44ad34f8eca",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "parish-elder",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "30d4c081740da237abb9597d3d425ef717f78502799acb125c35b3156a9ca998",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "veilrest-innkeeper",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "470a2379b6a91d2ca497e47bd4e7798facdda047e27a9dc12834749b4fb028be",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "veilrest-water",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "b90d0feb09cdb024683044cffb9bfbc013a66b4c5651ae35515a6698f999e2ad",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "veylan-lodging",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "d0f5cd2fdadcd8ea565944fe58e53812d6a88989444b51869b86ac59a55ca46d",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "veylan-quay",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "afec842ca6c9d2273038cace32582b9977be1ffdc908d8a56cee30166d71f7e5",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "ward",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "0d586223180bc9ae090cd97311a003da51df51e999edec3de494a94c6065b61f",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "ward-before",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "7f616bd5661a659c42ca8fb5fc08fc4859895958743361691c1a1d6c639fd77f",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  },
+  {
+    "case": "waystation-guest",
+    "source": "npc-fix-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "6c0ab8050545d9b29fbf8ceb8b28fc9d774b5607873aa228efe74e720eddaa1c",
+    "elf_sha256": "e96a181fe1c59d44fa0b40bf86608393e2d0ed9de5c9dc3af6b76ccda096a45f",
+    "report_sha256": "11b1668f83831331b1d1fac9a91596ceb39d20f8cd344acd8a3696f2a802a69f",
+    "scope": "Seeded native diagnostic; not natural campaign acceptance. Before controls use archived prior lighting candidate."
+  }
+]

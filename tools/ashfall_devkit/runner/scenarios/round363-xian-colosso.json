@@ -1,0 +1,49 @@
+{
+  "name": "R363 Xian colosso",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x950",
+      "0x881"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa3f",
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0xa0f",
+      "0xbc5",
+      "0xbbf",
+      "0x8fd"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "30": false,
+          "31": false
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

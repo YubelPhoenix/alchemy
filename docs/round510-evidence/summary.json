@@ -1,0 +1,172 @@
+{
+  "r509-final-dusk": {
+    "rom_sha256": "6abc9bb655ae5a026e6a79153b7c95bbc7ca01aa2baf70e4cab4a672a8863f6c",
+    "elf_sha256": "6eb30f4bb4c3ed4ec84c4456a641b42bbc89b755ae6d7bb0db195a7e055730ef",
+    "probe_sha256": "5f292d9c02623f186c4163a564534a2e7f87592446753489eaf0446aff9dcc41",
+    "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+    "held_ok": false,
+    "engine_frames": 599,
+    "clock_ticks": 600,
+    "misses": 1,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 15,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "active_diagnostics": {
+      "samples": 477,
+      "emulated_frames": 3617,
+      "engine_frames": 3502,
+      "clock_ticks": 3617,
+      "max_sample_gap": 8,
+      "hardware_mismatch_samples": 144,
+      "full_brightness_mismatch_samples": 22,
+      "max_grade_delta": 6,
+      "max_eligible_grade_delta": 6,
+      "final_grade_delta": 0,
+      "skipped_samples": []
+    },
+    "active_ok": false,
+    "error": null,
+    "status": "failed"
+  },
+  "r510-dusk-traced": {
+    "rom_sha256": "e3032928a0df2951e8ce80c3d625f4f5011a1d463cf18705e49c53df76ce7acd",
+    "elf_sha256": "df2532f9d2bd9424659f1196bce3c123e6b7557ec85e3bfc78570359c470cb98",
+    "probe_sha256": "131663b77d6899f4f16ede7a8772608743cdd269345535699b41ae3f1b367989",
+    "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+    "held_ok": false,
+    "engine_frames": 599,
+    "clock_ticks": 600,
+    "misses": 1,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 15,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "active_diagnostics": {
+      "samples": 477,
+      "emulated_frames": 3617,
+      "engine_frames": 3503,
+      "clock_ticks": 3617,
+      "max_sample_gap": 8,
+      "hardware_mismatch_samples": 144,
+      "full_brightness_mismatch_samples": 22,
+      "max_grade_delta": 6,
+      "max_eligible_grade_delta": 6,
+      "final_grade_delta": 0,
+      "ambient_result_samples": {
+        "committed": 9,
+        "not_ready": 320,
+        "busy": 129,
+        "hardware_owned": 19
+      },
+      "skipped_samples": []
+    },
+    "active_ok": false,
+    "error": null,
+    "status": "failed"
+  },
+  "r510-final-dusk": {
+    "rom_sha256": "da1837d01ed56ca8b257d9573f96e3b80b3312ec34f677a696a384c1f731b62d",
+    "elf_sha256": "3e290fffc39f655026eb881abad820cf6854c3e592c4ff23380018b51e41e173",
+    "probe_sha256": "131663b77d6899f4f16ede7a8772608743cdd269345535699b41ae3f1b367989",
+    "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+    "held_ok": false,
+    "engine_frames": 599,
+    "clock_ticks": 600,
+    "misses": 1,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 15,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "active_diagnostics": {
+      "samples": 477,
+      "emulated_frames": 3617,
+      "engine_frames": 3504,
+      "clock_ticks": 3617,
+      "max_sample_gap": 8,
+      "hardware_mismatch_samples": 144,
+      "full_brightness_mismatch_samples": 22,
+      "max_grade_delta": 5,
+      "max_eligible_grade_delta": 4,
+      "final_grade_delta": 0,
+      "ambient_result_samples": {
+        "committed": 9,
+        "not_ready": 322,
+        "busy": 127,
+        "hardware_owned": 19
+      },
+      "skipped_samples": []
+    },
+    "active_ok": false,
+    "error": null,
+    "status": "failed"
+  },
+  "r510-final-dawn": {
+    "rom_sha256": "da1837d01ed56ca8b257d9573f96e3b80b3312ec34f677a696a384c1f731b62d",
+    "elf_sha256": "3e290fffc39f655026eb881abad820cf6854c3e592c4ff23380018b51e41e173",
+    "probe_sha256": "131663b77d6899f4f16ede7a8772608743cdd269345535699b41ae3f1b367989",
+    "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+    "held_ok": false,
+    "engine_frames": 599,
+    "clock_ticks": 600,
+    "misses": 1,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 15,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "active_diagnostics": null,
+    "active_ok": null,
+    "error": null,
+    "status": "failed"
+  },
+  "r510-final-night": {
+    "rom_sha256": "da1837d01ed56ca8b257d9573f96e3b80b3312ec34f677a696a384c1f731b62d",
+    "elf_sha256": "3e290fffc39f655026eb881abad820cf6854c3e592c4ff23380018b51e41e173",
+    "probe_sha256": "131663b77d6899f4f16ede7a8772608743cdd269345535699b41ae3f1b367989",
+    "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+    "held_ok": false,
+    "engine_frames": 599,
+    "clock_ticks": 600,
+    "misses": 1,
+    "miss_offsets": [
+      3
+    ],
+    "palette_matches": 601,
+    "grade_matches": 601,
+    "environment_hashes": 1,
+    "other_bg_hashes": 1,
+    "obj_hashes": 1,
+    "active_diagnostics": null,
+    "active_ok": null,
+    "error": null,
+    "status": "failed"
+  },
+  "comparison": {
+    "recovery_episode_first_sample_at_full_brightness_and_matching_palettes": 3752,
+    "baseline_within_one_grade_sample": 3797,
+    "candidate_within_one_grade_sample": 3773,
+    "baseline_sampled_recovery_frames": 45,
+    "candidate_sampled_recovery_frames": 21,
+    "note": "Read-only samples, up to 8-frame spacing; not exact transition timing. Both runs timeout; no summon, victory, full battle regression or hardware acceptance."
+  },
+  "host_tests": {
+    "passed": 21,
+    "log": "host.log"
+  }
+}

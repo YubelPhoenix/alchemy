@@ -1,0 +1,2 @@
+Focused pytest: 36 passed, 4 skipped, 30 warnings. Skipped tests require historical Pass245 tree.
+Full ROM build and overlay capacity/growth checks passed.

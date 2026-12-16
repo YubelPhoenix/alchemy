@@ -1,0 +1,300 @@
+{
+  "matches": [
+    [
+      742,
+      true
+    ],
+    [
+      930,
+      true
+    ],
+    [
+      1500,
+      true
+    ],
+    [
+      1746,
+      true
+    ],
+    [
+      1962,
+      true
+    ],
+    [
+      8448,
+      true
+    ]
+  ],
+  "events": [
+    {
+      "frame": 4470,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4482,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4494,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4506,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4518,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4530,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4542,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4554,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4566,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4578,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4590,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4602,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4614,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 4626,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 5754,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5766,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5778,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5790,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5802,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5814,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5826,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5838,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5850,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5862,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5874,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5886,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 5898,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6258,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6270,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6282,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6294,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6306,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6318,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6330,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6342,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6354,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6366,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6378,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6390,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6402,
+      "actor": 128,
+      "ability": 529
+    },
+    {
+      "frame": 6942,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 6954,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 6966,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 6978,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 6990,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7002,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7014,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7026,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7038,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7050,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7062,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7074,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7086,
+      "actor": 0,
+      "ability": 90
+    },
+    {
+      "frame": 7098,
+      "actor": 0,
+      "ability": 90
+    }
+  ]
+}

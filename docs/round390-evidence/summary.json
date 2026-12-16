@@ -1,0 +1,247 @@
+{
+  "east": {
+    "completion_pass": true,
+    "rgb_checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "samples": 290,
+    "beats_observed": 8,
+    "window_overlap_findings": 0,
+    "geometry_review_beats": 8,
+    "unknown": {
+      "principal sprite rectangles intersect; inspect opaque pixels": 8
+    },
+    "background_review": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 126,
+      "clearance_px": 18
+    },
+    "gait": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 896,
+            "last": 928,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "depart_final_xyz": [
+      295.99652099609375,
+      -32.0,
+      431.1660614013672
+    ],
+    "depart_actor_absent": true,
+    "depart_max_sampled_upward_delta": 1.0
+  },
+  "north": {
+    "completion_pass": true,
+    "rgb_checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "samples": 290,
+    "beats_observed": 8,
+    "window_overlap_findings": 0,
+    "geometry_review_beats": 8,
+    "unknown": {
+      "principal sprite rectangles intersect; inspect opaque pixels": 8,
+      "ACTOR_TOLBI_EMPYROR: missing or ambiguous OAM match": 1
+    },
+    "background_review": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 120,
+      "clearance_px": 18
+    },
+    "gait": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 948,
+            "last": 984,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1904,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "depart_final_xyz": [
+      296.0001220703125,
+      -32.0,
+      432.1307373046875
+    ],
+    "depart_actor_absent": true,
+    "depart_max_sampled_upward_delta": 1.0
+  },
+  "south": {
+    "completion_pass": true,
+    "rgb_checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "samples": 290,
+    "beats_observed": 8,
+    "window_overlap_findings": 0,
+    "geometry_review_beats": 8,
+    "unknown": {
+      "principal sprite rectangles intersect; inspect opaque pixels": 8
+    },
+    "background_review": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 129,
+      "clearance_px": 18
+    },
+    "gait": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 892,
+            "last": 924,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "depart_final_xyz": [
+      295.99652099609375,
+      -32.0,
+      431.1660614013672
+    ],
+    "depart_actor_absent": true,
+    "depart_max_sampled_upward_delta": 1.0
+  },
+  "west": {
+    "completion_pass": true,
+    "rgb_checkpoints": [
+      802,
+      921,
+      1947
+    ],
+    "samples": 290,
+    "beats_observed": 8,
+    "window_overlap_findings": 0,
+    "geometry_review_beats": 8,
+    "unknown": {
+      "principal sprite rectangles intersect; inspect opaque pixels": 8
+    },
+    "background_review": {
+      "status": "candidate",
+      "proximity": [],
+      "unknown": [],
+      "dialogue_samples": 123,
+      "clearance_px": 18
+    },
+    "gait": {
+      "ACTOR_TOLBI_EMPYROR": {
+        "status": "candidate",
+        "problems": [],
+        "unknown": [],
+        "runs": [
+          {
+            "first": 896,
+            "last": 928,
+            "poses": [
+              15,
+              18,
+              30
+            ],
+            "full_cycle": false
+          },
+          {
+            "first": 1680,
+            "last": 1900,
+            "poses": [
+              15,
+              18,
+              21,
+              24,
+              27,
+              30
+            ],
+            "full_cycle": true
+          }
+        ]
+      }
+    },
+    "depart_final_xyz": [
+      295.99652099609375,
+      -32.0,
+      431.1660614013672
+    ],
+    "depart_actor_absent": true,
+    "depart_max_sampled_upward_delta": 1.0
+  }
+}

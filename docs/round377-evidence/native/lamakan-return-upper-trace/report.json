@@ -1,0 +1,268 @@
+{
+  "scenario": "Lamakan optional clue on a return visit",
+  "rom_sha256": "6beb2a20d4f5c4ed671ddcce07224752466c168bdf49bb40f329b5701f813e8a",
+  "elf_sha256": "9e9de61d2cd4f29c6350c4430f46b73ff7682d11d6cdb408593196e3cd6c6b1f",
+  "scenario_sha256": "c153a8909a104d7e484aa2cb546472796f5277f0a168d1145133b04917f51308",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      224
+    ],
+    "flags": [
+      "0xa99",
+      "0xa9a"
+    ],
+    "clear": [
+      "0xa98",
+      "0xaa7",
+      "0xaa8",
+      "0xaca",
+      "0xacb",
+      "0xacc",
+      "0xacd"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa98": 0,
+            "0xa9a": 1,
+            "0xacb": 0,
+            "0xacc": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xacb": 0,
+          "0xacc": 0
+        },
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 224.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xacb": 1,
+            "0xacc": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0
+        },
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 832,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 224.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "upper-trace-revealed"
+      },
+      "file": "upper-trace-revealed.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "UP",
+        "hold": 0.3,
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "upper-trace-dialogue"
+      },
+      "file": "upper-trace-dialogue.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 30,
+        "wait": 0.75
+      },
+      "presses": 2
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa98": 0,
+            "0xa9a": 1,
+            "0xacb": 1,
+            "0xacc": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1
+        },
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 1035,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 223.75006103515625,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "upper-trace-recorded"
+      },
+      "file": "upper-trace-recorded.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/lamakan-return-upper-trace.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 92,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 136.0,
+    "y": 0.0,
+    "z": 224.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 92,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 1035,
+      "x": 136.0,
+      "y": 0.0,
+      "z": 223.75006103515625,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "147869d899459e5f6150b4fe2c77f8e0aa33d567c86da99f7d897c199adfc835",
+    "inputs": 40
+  }
+}

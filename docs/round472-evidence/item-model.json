@@ -1,0 +1,55 @@
+{
+  "status": "static_pass",
+  "scope": "executed ordinary consumed item; not eligibility, hit, other use types or target selection",
+  "item": 227,
+  "ability": 268,
+  "result": "last_removed",
+  "inventory_after": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "actions_after": [
+    {
+      "unit": 2,
+      "kind": 3,
+      "parameter": 0,
+      "target": 384,
+      "range": 0
+    },
+    {
+      "unit": 0,
+      "kind": 2,
+      "parameter": -1,
+      "target": 384,
+      "range": 1
+    },
+    {
+      "unit": 1,
+      "kind": 3,
+      "parameter": 0,
+      "target": 384,
+      "range": 0
+    }
+  ],
+  "sources": {
+    "src/game/game/inventory.c": "dbe0ff9cb95da229bb9cd04ca7ed41b64378d8b0166e1092cccaaacdb30c2b29",
+    "src/game/game_internal.h": "1a87ca9c4a62ab873251a28f6842603f8947185388676b053a8b2743686dbffc",
+    "src/battle/battle/staging.c": "172dcac2a271c3ca2d560856d03a1d03a9e28abdfbafa836bbcc1b8b91b0cb0e",
+    "src/game/item_table.c": "d7cdcedc2b423e5dadedbfb5e402d17a484c022e2cded42f46e345b271ce201e",
+    "src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "include/game/item.h": "00d79b04987e6b5b16e183c85efe68be335b6f43887cc9d5eb7d91bd2819e66b"
+  }
+}

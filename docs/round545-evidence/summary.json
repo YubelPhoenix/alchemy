@@ -1,0 +1,33 @@
+{
+  "round": 545,
+  "base": "4dcc7ccd0ae9e2b909ab012d13052d532b3a2915",
+  "category": "existing content",
+  "rom_sha256": "0e6986403b9bb6d47e8338d6805287e3c96bfaebc0ca6d6869ef20b97fe115bc",
+  "elf_sha256": "db934d8fab1de97aea5d7ab66c763a0f3eab74b3efcced50372fdc415435b0c0",
+  "scope": "R545: F2 optional accounts annex built using Map Factory and Quest Factory; 32 new walkable floor cells, native three-push Move gate, optional ledger clue using existing message row 13375. 190 diagnostic steps across three scenarios, including 115-step original quest regression and save/reload plus reset-side escape; 53 pixel-identical replay checkpoints. No new shared allocation, no elevation or battle, no natural or author acceptance. Northroad overlay free 2060 B (12 B above reserve); five historical scope-test failures match R544 test names. docs/round545-evidence/summary.json.",
+  "native": {
+    "puzzle": 53,
+    "reverse_reset": 22,
+    "original_quest": 115,
+    "exact_pixel_checks": 53,
+    "gif_frames": 183,
+    "seeded_only": true
+  },
+  "static": {
+    "legacy_tests_passed": 13,
+    "historical_failures": 5,
+    "same_failing_names_on_baseline": true,
+    "new_floor": 32,
+    "protected_complement": true,
+    "northroad_free_bytes": 2060,
+    "reserve_bytes": 2048,
+    "flag_allocation_errors": 0,
+    "flag_allocation_warnings": 8
+  },
+  "limitations": [
+    "No genuine elevation, new combat, public entrance, permanent quest consequence or release acceptance.",
+    "No new shared enemy/formation/text/flag IDs; local actor slot 9 and local examine index 200 only.",
+    "Three unsuccessful initial puzzle controller attempts retained; corrected input passed. Initial overlay reserve failed by 4 bytes; shadowed fallback removed and rebuild passed.",
+    "Claude review and new validator pending; no merge or remote CI."
+  ]
+}

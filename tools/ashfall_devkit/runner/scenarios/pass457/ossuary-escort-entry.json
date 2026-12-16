@@ -1,0 +1,91 @@
+{
+  "name": "Ossuary revised guardian escort formation entry",
+  "note": "Diagnostic: both inscriptions and register earned by seeded flags. Original field prompt and controller input; not natural playthrough. Solo base save not balance acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 2,
+    "xz": [
+      320,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xad0",
+      "0xad1",
+      "0xad6"
+    ],
+    "clear": [
+      "0xad7",
+      "0xad8",
+      "0xad9"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad6": 1,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 32768
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 405,
+        "flags": {
+          "0xad7": 1,
+          "0xad8": 0,
+          "0xad9": 0
+        },
+        "sequence_result": 0
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "battle_checkpoint": "ossuary-escort-battle"
+    }
+  ]
+}

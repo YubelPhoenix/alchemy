@@ -1,0 +1,722 @@
+[
+  {
+    "id": 9672,
+    "context": "MsgSuhallaInteriorsLetMeKnowIfYouHave",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Tell me if you need\\nanything. I will help\\nwhere I can.{end_wait}",
+    "after": "Tell me if you need\\nanything. I'll help\\nwhere I can.{end_wait}",
+    "before_block": "msgctxt \"MsgSuhallaInteriorsLetMeKnowIfYouHave\"\nmsgid \"09672\"\nmsgstr \"\"\n\"Tell me if you need\\n\"\n\"anything. I will help\\n\"\n\"where I can.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSuhallaInteriorsLetMeKnowIfYouHave\"\nmsgid \"09672\"\nmsgstr \"Tell me if you need\\nanything. I'll help\\nwhere I can.{end_wait}\""
+  },
+  {
+    "id": 9703,
+    "context": "MsgSuhallaGrownUpsSayTheSandstormsAttack",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "The adults say the storms\\nattack people. But how\\ncan a storm choose?{page_break}It is only wind and sand.\\nIsn't it?{end_wait}",
+    "after": "The adults say the storms\\nattack people. But how\\ncan a storm choose?{page_break}It's only wind and sand.\\nIsn't it?{end_wait}",
+    "before_block": "msgctxt \"MsgSuhallaGrownUpsSayTheSandstormsAttack\"\nmsgid \"09703\"\nmsgstr \"\"\n\"The adults say the storms\\n\"\n\"attack people. But how\\n\"\n\"can a storm choose?{page_break}It is only wind and sand.\\n\"\n\"Isn't it?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSuhallaGrownUpsSayTheSandstormsAttack\"\nmsgid \"09703\"\nmsgstr \"The adults say the storms\\nattack people. But how\\ncan a storm choose?{page_break}It's only wind and sand.\\nIsn't it?{end_wait}\""
+  },
+  {
+    "id": 9714,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We do not know. When we\\nwoke, we were here\\nin these beds.{end_wait}",
+    "after": "We don't know. We woke\\nup here, in these beds.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09714\"\nmsgstr \"\"\n\"We do not know. When we\\n\"\n\"woke, we were here\\n\"\n\"in these beds.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09714\"\nmsgstr \"We don't know. We woke\\nup here, in these beds.{end_wait}\""
+  },
+  {
+    "id": 9738,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Enough. Get some rest.\\nWe will take it from here.{end_wait}",
+    "after": "Enough. Get some rest.\\nWe'll take it from here.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09738\"\nmsgstr \"\"\n\"Enough. Get some rest.\\n\"\n\"We will take it from here.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09738\"\nmsgstr \"Enough. Get some rest.\\nWe'll take it from here.{end_wait}\""
+  },
+  {
+    "id": 9757,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Suhalla is a small village.\\nThis is our only shop.\\nWe have little left.{page_break}But look around.\\nWe keep what we can\\nfor those who pass.{end_wait}",
+    "after": "This is Suhalla's only\\nshop. Our shelves are\\na little bare.{page_break}Still, have a look.\\nWe keep what we can\\nfor travelers.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09757\"\nmsgstr \"Suhalla is a small village.\\nThis is our only shop.\\nWe have little left.{page_break}But look around.\\nWe keep what we can\\nfor those who pass.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09757\"\nmsgstr \"This is Suhalla's only\\nshop. Our shelves are\\na little bare.{page_break}Still, have a look.\\nWe keep what we can\\nfor travelers.{end_wait}\""
+  },
+  {
+    "id": 9760,
+    "context": "MsgSuhallaBusyEverSince",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "The storms have kept us\\nbusy. More travelers\\nneed food and shelter.{page_break}I am glad we can help,\\nbut I wish they had not\\nbeen driven here.{end_wait}",
+    "after": "The storms have kept us\\nbusy. More travelers\\nneed food and shelter.{page_break}I'm glad we can help.\\nI just wish they'd made\\nit home safely.{end_wait}",
+    "before_block": "msgctxt \"MsgSuhallaBusyEverSince\"\nmsgid \"09760\"\nmsgstr \"\"\n\"The storms have kept us\\n\"\n\"busy. More travelers\\n\"\n\"need food and shelter.{page_break}I am glad we can help,\\n\"\n\"but I wish they had not\\n\"\n\"been driven here.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSuhallaBusyEverSince\"\nmsgid \"09760\"\nmsgstr \"The storms have kept us\\nbusy. More travelers\\nneed food and shelter.{page_break}I'm glad we can help.\\nI just wish they'd made\\nit home safely.{end_wait}\""
+  },
+  {
+    "id": 9771,
+    "context": "MsgSuhallaInteriorsWhenThatCycloneThrewUsInto",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "When the cyclone lifted\\nus from the ground, I\\nthought we were finished.{page_break}I am grateful to be\\nalive. Nothing else\\nmatters right now.{end_wait}",
+    "after": "When the cyclone lifted\\nus off the ground, I\\nthought we were done for.{page_break}I'm just glad to be\\nalive. Nothing else\\nmatters right now.{end_wait}",
+    "before_block": "msgctxt \"MsgSuhallaInteriorsWhenThatCycloneThrewUsInto\"\nmsgid \"09771\"\nmsgstr \"\"\n\"When the cyclone lifted\\n\"\n\"us from the ground, I\\n\"\n\"thought we were finished.{page_break}I am grateful to be\\n\"\n\"alive. Nothing else\\n\"\n\"matters right now.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSuhallaInteriorsWhenThatCycloneThrewUsInto\"\nmsgid \"09771\"\nmsgstr \"When the cyclone lifted\\nus off the ground, I\\nthought we were done for.{page_break}I'm just glad to be\\nalive. Nothing else\\nmatters right now.{end_wait}\""
+  },
+  {
+    "id": 9777,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We cannot reach Babi\\nLighthouse without\\ncrossing this desert.{end_wait}",
+    "after": "We can't reach Babi\\nLighthouse without\\ncrossing this desert.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09777\"\nmsgstr \"\"\n\"We cannot reach Babi\\n\"\n\"Lighthouse without\\n\"\n\"crossing this desert.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09777\"\nmsgstr \"We can't reach Babi\\nLighthouse without\\ncrossing this desert.{end_wait}\""
+  },
+  {
+    "id": 9781,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Search the desert again,\\nor go on to Lalivero?\\nWe are losing time.{end_wait}",
+    "after": "Search the desert again,\\nor go on to Lalivero?\\nWe're losing time.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09781\"\nmsgstr \"Search the desert again,\\nor go on to Lalivero?\\nWe are losing time.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09781\"\nmsgstr \"Search the desert again,\\nor go on to Lalivero?\\nWe're losing time.{end_wait}\""
+  },
+  {
+    "id": 9787,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then let us go to\\nthe gate first.{end_wait}",
+    "after": "Let's go to the gate\\nfirst.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09787\"\nmsgstr \"Then let us go to\\nthe gate first.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09787\"\nmsgstr \"Let's go to the gate\\nfirst.{end_wait}\""
+  },
+  {
+    "id": 9821,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We cannot know yet.\\nBut someone forced\\nthis passage.{end_wait}",
+    "after": "We can't know yet.\\nBut someone forced\\nthis passage.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09821\"\nmsgstr \"\"\n\"We cannot know yet.\\n\"\n\"But someone forced\\n\"\n\"this passage.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09821\"\nmsgstr \"We can't know yet.\\nBut someone forced\\nthis passage.{end_wait}\""
+  },
+  {
+    "id": 9822,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "And {actor_name:7} is still\\nmissing. We cannot\\nforget her.{end_wait}",
+    "after": "And {actor_name:7} is still\\nmissing. Don't forget\\nabout her.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09822\"\nmsgstr \"\"\n\"And {actor_name:7} is still\\n\"\n\"missing. We cannot\\n\"\n\"forget her.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09822\"\nmsgstr \"And {actor_name:7} is still\\nmissing. Don't forget\\nabout her.{end_wait}\""
+  },
+  {
+    "id": 9829,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then we cannot\\nwaste another moment.{end_wait}",
+    "after": "Then we'd better hurry.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09829\"\nmsgstr \"\"\n\"Then we cannot\\n\"\n\"waste another moment.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09829\"\nmsgstr \"Then we'd better hurry.{end_wait}\""
+  },
+  {
+    "id": 9855,
+    "context": "MsgVenusLighthouseIfKradenHadntBeenThereWe",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Without Kraden, we would\\nhave been killed.{end_wait}",
+    "after": "We'd be dead if it\\nweren't for Kraden.{end_wait}",
+    "before_block": "msgctxt \"MsgVenusLighthouseIfKradenHadntBeenThereWe\"\nmsgid \"09855\"\nmsgstr \"\"\n\"Without Kraden, we would\\n\"\n\"have been killed.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVenusLighthouseIfKradenHadntBeenThereWe\"\nmsgid \"09855\"\nmsgstr \"We'd be dead if it\\nweren't for Kraden.{end_wait}\""
+  },
+  {
+    "id": 9895,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Faran went after them?\\nHe should not have\\ngone alone.{end_wait}",
+    "after": "Faran went after them?\\nHe shouldn't have\\ngone alone.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09895\"\nmsgstr \"\"\n\"Faran went after them?\\n\"\n\"He should not have\\n\"\n\"gone alone.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09895\"\nmsgstr \"Faran went after them?\\nHe shouldn't have\\ngone alone.{end_wait}\""
+  },
+  {
+    "id": 9900,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Even they are urging\\nus on, {actor_name:1}. Come on!{end_wait}",
+    "after": "Even they're telling us\\nto go, {actor_name:1}. Come on!{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09900\"\nmsgstr \"\"\n\"Even they are urging\\n\"\n\"us on, {actor_name:1}. Come on!{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09900\"\nmsgstr \"Even they're telling us\\nto go, {actor_name:1}. Come on!{end_wait}\""
+  },
+  {
+    "id": 9902,
+    "context": "MsgLaliveroTheyWereTerribleWeWereNo",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "They were stronger than\\nwe expected. We could\\nnot hold them back.{end_wait}",
+    "after": "They were stronger than\\nwe expected. We couldn't\\nhold them back.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroTheyWereTerribleWeWereNo\"\nmsgid \"09902\"\nmsgstr \"\"\n\"They were stronger than\\n\"\n\"we expected. We could\\n\"\n\"not hold them back.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroTheyWereTerribleWeWereNo\"\nmsgid \"09902\"\nmsgstr \"They were stronger than\\nwe expected. We couldn't\\nhold them back.{end_wait}\""
+  },
+  {
+    "id": 9917,
+    "context": "MsgLaliveroCursesWeCouldntStopActorAnd",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We could not stop them.\\nWe could not protect\\n{actor_name:7}.{end_wait}",
+    "after": "We couldn't stop them.\\nWe couldn't protect\\n{actor_name:7}.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroCursesWeCouldntStopActorAnd\"\nmsgid \"09917\"\nmsgstr \"\"\n\"We could not stop them.\\n\"\n\"We could not protect\\n\"\n\"{actor_name:7}.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroCursesWeCouldntStopActorAnd\"\nmsgid \"09917\"\nmsgstr \"We couldn't stop them.\\nWe couldn't protect\\n{actor_name:7}.{end_wait}\""
+  },
+  {
+    "id": 9918,
+    "context": "MsgLaliveroWhatDoTheyPlanToDo",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "What will they do with\\n{actor_name:7} in the ruins?{page_break}No. I cannot bear to\\nimagine what they might\\nintend.{end_wait}",
+    "after": "What will they do with\\n{actor_name:7} in the ruins?{page_break}No, I don't even want\\nto think about it.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroWhatDoTheyPlanToDo\"\nmsgid \"09918\"\nmsgstr \"\"\n\"What will they do with\\n\"\n\"{actor_name:7} in the ruins?{page_break}No. I cannot bear to\\n\"\n\"imagine what they might\\n\"\n\"intend.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroWhatDoTheyPlanToDo\"\nmsgid \"09918\"\nmsgstr \"What will they do with\\n{actor_name:7} in the ruins?{page_break}No, I don't even want\\nto think about it.{end_wait}\""
+  },
+  {
+    "id": 9923,
+    "context": "MsgLaliveroITriedToStepInFront",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I stepped in front\\nof the attackers.{page_break}Then I saw the fire.\\nI froze. I could not\\nmake myself move.{end_wait}",
+    "after": "I stepped in front\\nof the attackers.{page_break}Then I saw the fire.\\nMy legs just wouldn't\\nmove.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroITriedToStepInFront\"\nmsgid \"09923\"\nmsgstr \"\"\n\"I stepped in front\\n\"\n\"of the attackers.{page_break}Then I saw the fire.\\n\"\n\"I froze. I could not\\n\"\n\"make myself move.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroITriedToStepInFront\"\nmsgid \"09923\"\nmsgstr \"I stepped in front\\nof the attackers.{page_break}Then I saw the fire.\\nMy legs just wouldn't\\nmove.{end_wait}\""
+  },
+  {
+    "id": 9925,
+    "context": "MsgBabiLighthouseThereWasABigFightThat",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "There was a fight here.\\nThe strangers forced\\ntheir way into the ruins.{page_break}We could not stop them.\\nNow the work has ceased,\\nand no one feels safe.{end_wait}",
+    "after": "The strangers fought\\ntheir way into the\\nruins.{page_break}Nobody's gone back to\\nwork since. We're all\\nafraid they'll return.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiLighthouseThereWasABigFightThat\"\nmsgid \"09925\"\nmsgstr \"\"\n\"There was a fight here.\\n\"\n\"The strangers forced\\n\"\n\"their way into the ruins.{page_break}We could not stop them.\\n\"\n\"Now the work has ceased,\\n\"\n\"and no one feels safe.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiLighthouseThereWasABigFightThat\"\nmsgid \"09925\"\nmsgstr \"The strangers fought\\ntheir way into the\\nruins.{page_break}Nobody's gone back to\\nwork since. We're all\\nafraid they'll return.{end_wait}\""
+  },
+  {
+    "id": 9932,
+    "context": "MsgLaliveroInteriorsIfActorCantUseHerPowers",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "If {actor_name:7} cannot call on\\nher gifts now, what use\\nare they to her?{end_wait}",
+    "after": "If {actor_name:7} can't use\\nher gifts now, what good\\nare they to her?{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsIfActorCantUseHerPowers\"\nmsgid \"09932\"\nmsgstr \"\"\n\"If {actor_name:7} cannot call on\\n\"\n\"her gifts now, what use\\n\"\n\"are they to her?{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsIfActorCantUseHerPowers\"\nmsgid \"09932\"\nmsgstr \"If {actor_name:7} can't use\\nher gifts now, what good\\nare they to her?{end_wait}\""
+  },
+  {
+    "id": 9942,
+    "context": "MsgLaliveroInteriorsActorIfThePowerThatYou",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "{actor_name:7}, if your power is\\nreal, then use it now.{page_break}Please escape. I do not\\nknow how much longer\\nwe can wait.{end_wait}",
+    "after": "{actor_name:7}, if your power is\\nreal, then use it now.{page_break}Please get away. I don't\\nknow how much longer\\nwe can wait.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsActorIfThePowerThatYou\"\nmsgid \"09942\"\nmsgstr \"\"\n\"{actor_name:7}, if your power is\\n\"\n\"real, then use it now.{page_break}Please escape. I do not\\n\"\n\"know how much longer\\n\"\n\"we can wait.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsActorIfThePowerThatYou\"\nmsgid \"09942\"\nmsgstr \"{actor_name:7}, if your power is\\nreal, then use it now.{page_break}Please get away. I don't\\nknow how much longer\\nwe can wait.{end_wait}\""
+  },
+  {
+    "id": 9946,
+    "context": "MsgLaliveroInteriorsEvenThoughSheFellOutOf",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "She fell from the sky\\nand suffered no wound.{page_break}They cannot hold\\n{actor_name:7} forever.{end_wait}",
+    "after": "She fell out of the sky\\nwithout a scratch.{page_break}They can't hold\\n{actor_name:7} forever.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsEvenThoughSheFellOutOf\"\nmsgid \"09946\"\nmsgstr \"\"\n\"She fell from the sky\\n\"\n\"and suffered no wound.{page_break}They cannot hold\\n\"\n\"{actor_name:7} forever.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsEvenThoughSheFellOutOf\"\nmsgid \"09946\"\nmsgstr \"She fell out of the sky\\nwithout a scratch.{page_break}They can't hold\\n{actor_name:7} forever.{end_wait}\""
+  },
+  {
+    "id": 9950,
+    "context": "MsgLaliveroInteriorsIWonderHowActorKnewAbout",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "How did {actor_name:7} know of\\nthe caves beneath the\\nruins?{page_break}Her visions cannot\\nall be true... can they?{end_wait}",
+    "after": "How did {actor_name:7} know of\\nthe caves beneath the\\nruins?{page_break}Her visions can't all\\nbe true... can they?{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsIWonderHowActorKnewAbout\"\nmsgid \"09950\"\nmsgstr \"\"\n\"How did {actor_name:7} know of\\n\"\n\"the caves beneath the\\n\"\n\"ruins?{page_break}Her visions cannot\\n\"\n\"all be true... can they?{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsIWonderHowActorKnewAbout\"\nmsgid \"09950\"\nmsgstr \"How did {actor_name:7} know of\\nthe caves beneath the\\nruins?{page_break}Her visions can't all\\nbe true... can they?{end_wait}\""
+  },
+  {
+    "id": 9952,
+    "context": "MsgLaliveroInteriorsItsSoPainfulToEvenThink",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "It hurts to imagine\\nanything happening to\\n{actor_name:7}.{page_break}I would take her place\\nwithout hesitation.{end_wait}",
+    "after": "I hate thinking about\\nwhat might happen to\\n{actor_name:7}.{page_break}I'd trade places with\\nher in a heartbeat.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsItsSoPainfulToEvenThink\"\nmsgid \"09952\"\nmsgstr \"\"\n\"It hurts to imagine\\n\"\n\"anything happening to\\n\"\n\"{actor_name:7}.{page_break}I would take her place\\n\"\n\"without hesitation.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsItsSoPainfulToEvenThink\"\nmsgid \"09952\"\nmsgstr \"I hate thinking about\\nwhat might happen to\\n{actor_name:7}.{page_break}I'd trade places with\\nher in a heartbeat.{end_wait}\""
+  },
+  {
+    "id": 9963,
+    "context": "MsgLaliveroWantStayLet",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Stay if you wish. Your\\ncoin is welcome here.{page_break}But if you are a warrior,\\nwhy are you not searching\\nfor {actor_name:7}?{end_wait}",
+    "after": "You're welcome to stay.\\nWe've got room.{page_break}But if you're a warrior,\\nshouldn't you be looking\\nfor {actor_name:7}?{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroWantStayLet\"\nmsgid \"09963\"\nmsgstr \"\"\n\"Stay if you wish. Your\\n\"\n\"coin is welcome here.{page_break}But if you are a warrior,\\n\"\n\"why are you not searching\\n\"\n\"for {actor_name:7}?{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroWantStayLet\"\nmsgid \"09963\"\nmsgstr \"You're welcome to stay.\\nWe've got room.{page_break}But if you're a warrior,\\nshouldn't you be looking\\nfor {actor_name:7}?{end_wait}\""
+  },
+  {
+    "id": 9967,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I should return to work.\\nStanding here will not\\nhelp her.{end_wait}",
+    "after": "I'd better get back to\\nwork. Standing here\\nwon't help her.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"09967\"\nmsgstr \"\"\n\"I should return to work.\\n\"\n\"Standing here will not\\n\"\n\"help her.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"09967\"\nmsgstr \"I'd better get back to\\nwork. Standing here\\nwon't help her.{end_wait}\""
+  },
+  {
+    "id": 10026,
+    "context": "MsgBabiLighthouseIDoNotMeanToDoubt",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I do not doubt you,\\n{actor_name:1}, but I fear\\nwhat waits beyond.{page_break}If this door stays shut,\\nwe may lose her.{end_wait}",
+    "after": "I believe you,\\n{actor_name:1}. I'm just afraid\\nof what's down there.{page_break}If this door stays shut,\\nwe may lose her.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiLighthouseIDoNotMeanToDoubt\"\nmsgid \"10026\"\nmsgstr \"\"\n\"I do not doubt you,\\n\"\n\"{actor_name:1}, but I fear\\n\"\n\"what waits beyond.{page_break}If this door stays shut,\\n\"\n\"we may lose her.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiLighthouseIDoNotMeanToDoubt\"\nmsgid \"10026\"\nmsgstr \"I believe you,\\n{actor_name:1}. I'm just afraid\\nof what's down there.{page_break}If this door stays shut,\\nwe may lose her.{end_wait}\""
+  },
+  {
+    "id": 10027,
+    "context": "MsgBabiLighthouseNobodyThinksTheDoorCanBe",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "No one believes this door\\ncan be opened. I am\\nstarting to doubt it too.{page_break}I never saw them pass\\nthrough. I only heard\\nwhat others claimed.{end_wait}",
+    "after": "Can this door really be\\nopened? I'm starting\\nto have my doubts.{page_break}I never saw them go in.\\nThat's just what I've\\nheard from others.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiLighthouseNobodyThinksTheDoorCanBe\"\nmsgid \"10027\"\nmsgstr \"\"\n\"No one believes this door\\n\"\n\"can be opened. I am\\n\"\n\"starting to doubt it too.{page_break}I never saw them pass\\n\"\n\"through. I only heard\\n\"\n\"what others claimed.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiLighthouseNobodyThinksTheDoorCanBe\"\nmsgid \"10027\"\nmsgstr \"Can this door really be\\nopened? I'm starting\\nto have my doubts.{page_break}I never saw them go in.\\nThat's just what I've\\nheard from others.{end_wait}\""
+  },
+  {
+    "id": 10029,
+    "context": "MsgBabiLighthouseThisIsAllAHugeWaste",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "This waiting is useless.\\nIf we do not find\\n{actor_name:7} soon,{page_break}her life may be lost\\nbeyond that door.{end_wait}",
+    "after": "What are we waiting for?\\nWe've got to find\\n{actor_name:7}.{page_break}She could be dying\\nbehind that door.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiLighthouseThisIsAllAHugeWaste\"\nmsgid \"10029\"\nmsgstr \"\"\n\"This waiting is useless.\\n\"\n\"If we do not find\\n\"\n\"{actor_name:7} soon,{page_break}her life may be lost\\n\"\n\"beyond that door.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiLighthouseThisIsAllAHugeWaste\"\nmsgid \"10029\"\nmsgstr \"What are we waiting for?\\nWe've got to find\\n{actor_name:7}.{page_break}She could be dying\\nbehind that door.{end_wait}\""
+  },
+  {
+    "id": 10035,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I cannot explain it.\\nOur Psynergy answered\\nwhere strength could not.{end_wait}",
+    "after": "I can't explain it.\\nPsynergy worked where\\nstrength alone failed.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10035\"\nmsgstr \"\"\n\"I cannot explain it.\\n\"\n\"Our Psynergy answered\\n\"\n\"where strength could not.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10035\"\nmsgstr \"I can't explain it.\\nPsynergy worked where\\nstrength alone failed.{end_wait}\""
+  },
+  {
+    "id": 10036,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We found the way.\\nThat is what matters!{end_wait}",
+    "after": "We found the way.\\nThat's what matters!{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10036\"\nmsgstr \"\"\n\"We found the way.\\n\"\n\"That is what matters!{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10036\"\nmsgstr \"We found the way.\\nThat's what matters!{end_wait}\""
+  },
+  {
+    "id": 10037,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "There is no time\\nfor explanations now.{end_wait}",
+    "after": "There's no time\\nto explain.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10037\"\nmsgstr \"\"\n\"There is no time\\n\"\n\"for explanations now.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10037\"\nmsgstr \"There's no time\\nto explain.{end_wait}\""
+  },
+  {
+    "id": 10045,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "If you cannot open it,\\nyou cannot follow us.\\nIt is too dangerous.{end_wait}",
+    "after": "If you can't open it,\\nyou can't follow us.\\nIt's too dangerous.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10045\"\nmsgstr \"\"\n\"If you cannot open it,\\n\"\n\"you cannot follow us.\\n\"\n\"It is too dangerous.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10045\"\nmsgstr \"If you can't open it,\\nyou can't follow us.\\nIt's too dangerous.{end_wait}\""
+  },
+  {
+    "id": 10046,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then leave the rest\\nto us. We will go on.{end_wait}",
+    "after": "Leave the rest to us.\\nWe'll go on.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10046\"\nmsgstr \"\"\n\"Then leave the rest\\n\"\n\"to us. We will go on.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10046\"\nmsgstr \"Leave the rest to us.\\nWe'll go on.{end_wait}\""
+  },
+  {
+    "id": 10048,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "We cannot open the door.\\nFollowing you would only\\nput you at risk.{end_wait}",
+    "after": "We can't open the door.\\nWe'd only put you at\\nrisk if we followed.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10048\"\nmsgstr \"\"\n\"We cannot open the door.\\n\"\n\"Following you would only\\n\"\n\"put you at risk.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10048\"\nmsgstr \"We can't open the door.\\nWe'd only put you at\\nrisk if we followed.{end_wait}\""
+  },
+  {
+    "id": 10049,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "The door will not admit\\nus. We cannot follow\\nyou beyond it.{end_wait}",
+    "after": "The door won't open\\nfor us. We can't follow\\nyou beyond it.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10049\"\nmsgstr \"\"\n\"The door will not admit\\n\"\n\"us. We cannot follow\\n\"\n\"you beyond it.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10049\"\nmsgstr \"The door won't open\\nfor us. We can't follow\\nyou beyond it.{end_wait}\""
+  },
+  {
+    "id": 10051,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "But we cannot leave\\n{actor_name:7} in their hands,\\neven if it is dangerous.{end_wait}",
+    "after": "But we can't leave\\n{actor_name:7} with them, no\\nmatter how dangerous it is.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10051\"\nmsgstr \"\"\n\"But we cannot leave\\n\"\n\"{actor_name:7} in their hands,\\n\"\n\"even if it is dangerous.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10051\"\nmsgstr \"But we can't leave\\n{actor_name:7} with them, no\\nmatter how dangerous it is.{end_wait}\""
+  },
+  {
+    "id": 10059,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Go now, {actor_name:1}.\\nWe will wait for your\\nreturn.{end_wait}",
+    "after": "Go now, {actor_name:1}.\\nWe'll wait for you here.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10059\"\nmsgstr \"\"\n\"Go now, {actor_name:1}.\\n\"\n\"We will wait for your\\n\"\n\"return.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10059\"\nmsgstr \"Go now, {actor_name:1}.\\nWe'll wait for you here.{end_wait}\""
+  },
+  {
+    "id": 10060,
+    "context": "MsgBabiLighthouseIBegOfYouIsaacPlease",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Please, {actor_name:1}. Bring\\n{actor_name:7} back to us.\\nWe have no one else.{end_wait}",
+    "after": "Please, {actor_name:1}. Bring\\n{actor_name:7} back to us.\\nYou're our only hope.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiLighthouseIBegOfYouIsaacPlease\"\nmsgid \"10060\"\nmsgstr \"\"\n\"Please, {actor_name:1}. Bring\\n\"\n\"{actor_name:7} back to us.\\n\"\n\"We have no one else.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiLighthouseIBegOfYouIsaacPlease\"\nmsgid \"10060\"\nmsgstr \"Please, {actor_name:1}. Bring\\n{actor_name:7} back to us.\\nYou're our only hope.{end_wait}\""
+  },
+  {
+    "id": 10337,
+    "context": "MsgLaliveroDoNotWorryAboutSheba",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Do not lose hope for\\n{actor_name:7}. I pray you can\\nfind {actor_name:6} as well.{end_wait}",
+    "after": "Don't lose hope for\\n{actor_name:7}. I pray you can\\nfind {actor_name:6} as well.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroDoNotWorryAboutSheba\"\nmsgid \"10337\"\nmsgstr \"\"\n\"Do not lose hope for\\n\"\n\"{actor_name:7}. I pray you can\\n\"\n\"find {actor_name:6} as well.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroDoNotWorryAboutSheba\"\nmsgid \"10337\"\nmsgstr \"Don't lose hope for\\n{actor_name:7}. I pray you can\\nfind {actor_name:6} as well.{end_wait}\""
+  },
+  {
+    "id": 10432,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "You're staying?{page_break}I am glad. For once,\\nwe need people to stay,\\nnot more heroes to lose.{end_wait}",
+    "after": "You're staying?{page_break}I'm glad. For once,\\nwe need people to stay,\\nnot more heroes to lose.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"10432\"\nmsgstr \"You're staying?{page_break}I am glad. For once,\\nwe need people to stay,\\nnot more heroes to lose.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"10432\"\nmsgstr \"You're staying?{page_break}I'm glad. For once,\\nwe need people to stay,\\nnot more heroes to lose.{end_wait}\""
+  },
+  {
+    "id": 10467,
+    "context": "MsgLaliveroInteriorsImWorriedThatWeWontGet",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I fear we will not be\\npaid now that the work\\nhas stopped.{end_wait}",
+    "after": "I don't think we'll be\\npaid now that the work\\nhas stopped.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsImWorriedThatWeWontGet\"\nmsgid \"10467\"\nmsgstr \"\"\n\"I fear we will not be\\n\"\n\"paid now that the work\\n\"\n\"has stopped.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsImWorriedThatWeWontGet\"\nmsgid \"10467\"\nmsgstr \"I don't think we'll be\\npaid now that the work\\nhas stopped.{end_wait}\""
+  },
+  {
+    "id": 10471,
+    "context": "MsgLaliveroInteriorsYouAreLeavingAfterAllArent",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "So you are leaving us...{page_break}You will always be\\nwelcome in Lalivero.{end_wait}",
+    "after": "So you're leaving us...{page_break}You'll always be welcome\\nin Lalivero.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroInteriorsYouAreLeavingAfterAllArent\"\nmsgid \"10471\"\nmsgstr \"\"\n\"So you are leaving us...{page_break}You will always be\\n\"\n\"welcome in Lalivero.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroInteriorsYouAreLeavingAfterAllArent\"\nmsgid \"10471\"\nmsgstr \"So you're leaving us...{page_break}You'll always be welcome\\nin Lalivero.{end_wait}\""
+  },
+  {
+    "id": 10486,
+    "context": "MsgLaliveroDidntKnowTime",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I did not understand the\\nnoise at first.{page_break}Then I saw the beacon\\nflare, and everyone\\nran into the street.{end_wait}",
+    "after": "I didn't know what the\\nnoise was at first.{page_break}Then I saw the beacon\\nflare, and everyone\\nran into the street.{end_wait}",
+    "before_block": "msgctxt \"MsgLaliveroDidntKnowTime\"\nmsgid \"10486\"\nmsgstr \"\"\n\"I did not understand the\\n\"\n\"noise at first.{page_break}Then I saw the beacon\\n\"\n\"flare, and everyone\\n\"\n\"ran into the street.{end_wait}\"",
+    "after_block": "msgctxt \"MsgLaliveroDidntKnowTime\"\nmsgid \"10486\"\nmsgstr \"I didn't know what the\\nnoise was at first.{page_break}Then I saw the beacon\\nflare, and everyone\\nran into the street.{end_wait}\""
+  },
+  {
+    "id": 11811,
+    "context": "MsgWeyardSarahListAccepted",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Thank you. I will wait\\nhere. Do not pay anyone on\\nmy behalf.{end_wait}",
+    "after": "Thanks. I'll wait here.\\nDon't pay anyone for me.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListAccepted\"\nmsgid \"11811\"\nmsgstr \"Thank you. I will wait\\nhere. Do not pay anyone on\\nmy behalf.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListAccepted\"\nmsgid \"11811\"\nmsgstr \"Thanks. I'll wait here.\\nDon't pay anyone for me.{end_wait}\""
+  },
+  {
+    "id": 11812,
+    "context": "MsgWeyardSarahListDeclined",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I will not follow that\\nlead until I know more.{end_wait}",
+    "after": "Then I'll wait until I\\nknow more about that lead.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListDeclined\"\nmsgid \"11812\"\nmsgstr \"Then I will not follow that\\nlead until I know more.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListDeclined\"\nmsgid \"11812\"\nmsgstr \"Then I'll wait until I\\nknow more about that lead.{end_wait}\""
+  },
+  {
+    "id": 11815,
+    "context": "MsgWeyardSarahListWithdraw",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I understand. I will leave\\nthe matter alone for now.{end_wait}",
+    "after": "All right. I'll leave it\\nalone for now.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListWithdraw\"\nmsgid \"11815\"\nmsgstr \"I understand. I will leave\\nthe matter alone for now.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListWithdraw\"\nmsgid \"11815\"\nmsgstr \"All right. I'll leave it\\nalone for now.{end_wait}\""
+  },
+  {
+    "id": 11819,
+    "context": "MsgWeyardSarahListDecision",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I will not buy another\\nname. If I find her, I want\\nto hear the truth from her.{page_break}Not from a stranger who\\nwants my money.{end_wait}",
+    "after": "I won't buy another name.\\nIf I find her, I want to\\nhear it from her.{page_break}Not from a stranger who\\nwants my money.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListDecision\"\nmsgid \"11819\"\nmsgstr \"I will not buy another\\nname. If I find her, I want\\nto hear the truth from her.{page_break}Not from a stranger who\\nwants my money.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListDecision\"\nmsgid \"11819\"\nmsgstr \"I won't buy another name.\\nIf I find her, I want to\\nhear it from her.{page_break}Not from a stranger who\\nwants my money.{end_wait}\""
+  },
+  {
+    "id": 11822,
+    "context": "MsgWeyardSarahListDocksPromise",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "If he comes back, I will\\nwarn the others here. No\\none should pay for that.{end_wait}",
+    "after": "If he comes back, I'll\\nwarn the others. Nobody\\nshould pay for that.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahListDocksPromise\"\nmsgid \"11822\"\nmsgstr \"If he comes back, I will\\nwarn the others here. No\\none should pay for that.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahListDocksPromise\"\nmsgid \"11822\"\nmsgstr \"If he comes back, I'll\\nwarn the others. Nobody\\nshould pay for that.{end_wait}\""
+  },
+  {
+    "id": 11860,
+    "context": "MsgWeyardAltinHoldMia",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I did not take it.\\nThere was another woman.\\nShe looked just like me.{end_wait}",
+    "after": "I didn't take it.\\nThere was another woman.\\nShe looked just like me.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinHoldMia\"\nmsgid \"11860\"\nmsgstr \"I did not take it.\\nThere was another woman.\\nShe looked just like me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinHoldMia\"\nmsgid \"11860\"\nmsgstr \"I didn't take it.\\nThere was another woman.\\nShe looked just like me.{end_wait}\""
+  },
+  {
+    "id": 11867,
+    "context": "MsgWeyardAltinHoldApology",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "The miner vouches for you.\\nI am sorry I turned you\\naway. What do you need?{end_wait}",
+    "after": "The miner vouches for you.\\nI'm sorry I turned you\\naway. What do you need?{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAltinHoldApology\"\nmsgid \"11867\"\nmsgstr \"The miner vouches for you.\\nI am sorry I turned you\\naway. What do you need?{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAltinHoldApology\"\nmsgid \"11867\"\nmsgstr \"The miner vouches for you.\\nI'm sorry I turned you\\naway. What do you need?{end_wait}\""
+  },
+  {
+    "id": 11873,
+    "context": "MsgWeyardGateDressingsDeclined",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I will make do.\\nIf you change your mind,\\nyou know where to find me.{end_wait}",
+    "after": "Then I'll make do.\\nIf you change your mind,\\nyou know where to find me.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardGateDressingsDeclined\"\nmsgid \"11873\"\nmsgstr \"Then I will make do.\\nIf you change your mind,\\nyou know where to find me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardGateDressingsDeclined\"\nmsgid \"11873\"\nmsgstr \"Then I'll make do.\\nIf you change your mind,\\nyou know where to find me.{end_wait}\""
+  },
+  {
+    "id": 13286,
+    "context": "MsgSarahAshResolve",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I will ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}",
+    "after": "Then I'll ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}",
+    "before_block": "msgctxt \"MsgSarahAshResolve\"\nmsgid \"13286\"\nmsgstr \"Then I will ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahAshResolve\"\nmsgid \"13286\"\nmsgstr \"Then I'll ask every\\nboat that comes in.\\nDid you see them or not?{end_wait}\""
+  },
+  {
+    "id": 13325,
+    "context": "MsgCaerVarethCaerVarethResidential0",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "My daughter leaves flowers\\nat the palace gate.{page_break}I have not the heart to\\ntell her why it stays shut.{end_wait}",
+    "after": "My daughter leaves flowers\\nat the palace gate.{page_break}I don't have the heart\\nto tell her why it stays\\nshut.{end_wait}",
+    "before_block": "msgctxt \"MsgCaerVarethCaerVarethResidential0\"\nmsgid \"13325\"\nmsgstr \"My daughter leaves flowers\\nat the palace gate.{page_break}I have not the heart to\\ntell her why it stays shut.{end_wait}\"",
+    "after_block": "msgctxt \"MsgCaerVarethCaerVarethResidential0\"\nmsgid \"13325\"\nmsgstr \"My daughter leaves flowers\\nat the palace gate.{page_break}I don't have the heart\\nto tell her why it stays\\nshut.{end_wait}\""
+  },
+  {
+    "id": 13435,
+    "context": "MsgCaerRefugeIsaac",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "A writ cannot feed someone.\\nWhat would it take?{end_wait}",
+    "after": "A writ can't feed anyone.\\nWhat would it take?{end_wait}",
+    "before_block": "msgctxt \"MsgCaerRefugeIsaac\"\nmsgid \"13435\"\nmsgstr \"A writ cannot feed someone.\\nWhat would it take?{end_wait}\"",
+    "after_block": "msgctxt \"MsgCaerRefugeIsaac\"\nmsgid \"13435\"\nmsgstr \"A writ can't feed anyone.\\nWhat would it take?{end_wait}\""
+  },
+  {
+    "id": 13437,
+    "context": "MsgCaerRefugeShort",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Keep what little you have.\\nI will find another way.{end_wait}",
+    "after": "Keep what little you have.\\nI'll find another way.{end_wait}",
+    "before_block": "msgctxt \"MsgCaerRefugeShort\"\nmsgid \"13437\"\nmsgstr \"Keep what little you have.\\nI will find another way.{end_wait}\"",
+    "after_block": "msgctxt \"MsgCaerRefugeShort\"\nmsgid \"13437\"\nmsgstr \"Keep what little you have.\\nI'll find another way.{end_wait}\""
+  },
+  {
+    "id": 13438,
+    "context": "MsgCaerRefugeDecline",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I will ask at the\\nnext house. No shame in it.{end_wait}",
+    "after": "Then I'll ask at the\\nnext house. No shame in it.{end_wait}",
+    "before_block": "msgctxt \"MsgCaerRefugeDecline\"\nmsgid \"13438\"\nmsgstr \"Then I will ask at the\\nnext house. No shame in it.{end_wait}\"",
+    "after_block": "msgctxt \"MsgCaerRefugeDecline\"\nmsgid \"13438\"\nmsgstr \"Then I'll ask at the\\nnext house. No shame in it.{end_wait}\""
+  },
+  {
+    "id": 13475,
+    "context": "MsgVarethiaReturnMother",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "The court will hear me\\nnow? I still have his coat.\\nI will take it with me.{end_wait}",
+    "after": "The court will hear me\\nnow? I still have his coat.\\nI'll take it with me.{end_wait}",
+    "before_block": "msgctxt \"MsgVarethiaReturnMother\"\nmsgid \"13475\"\nmsgstr \"The court will hear me\\nnow? I still have his coat.\\nI will take it with me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVarethiaReturnMother\"\nmsgid \"13475\"\nmsgstr \"The court will hear me\\nnow? I still have his coat.\\nI'll take it with me.{end_wait}\""
+  },
+  {
+    "id": 13510,
+    "context": "MsgJezeraSarahIsaac",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "They are people, not ants.\\nDid anyone look afraid?{end_wait}",
+    "after": "They're people, not ants.\\nDid anyone look afraid?{end_wait}",
+    "before_block": "msgctxt \"MsgJezeraSarahIsaac\"\nmsgid \"13510\"\nmsgstr \"They are people, not ants.\\nDid anyone look afraid?{end_wait}\"",
+    "after_block": "msgctxt \"MsgJezeraSarahIsaac\"\nmsgid \"13510\"\nmsgstr \"They're people, not ants.\\nDid anyone look afraid?{end_wait}\""
+  },
+  {
+    "id": 13512,
+    "context": "MsgJezeraSarahDismiss",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I have the wrong\\nwitness. I will ask\\nthe guards myself.{end_wait}",
+    "after": "Then I've asked the wrong\\nperson. I'll ask the\\nguards myself.{end_wait}",
+    "before_block": "msgctxt \"MsgJezeraSarahDismiss\"\nmsgid \"13512\"\nmsgstr \"Then I have the wrong\\nwitness. I will ask\\nthe guards myself.{end_wait}\"",
+    "after_block": "msgctxt \"MsgJezeraSarahDismiss\"\nmsgid \"13512\"\nmsgstr \"Then I've asked the wrong\\nperson. I'll ask the\\nguards myself.{end_wait}\""
+  },
+  {
+    "id": 13513,
+    "context": "MsgJezeraSarahIsaacChoice",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I will help if I can.\\nDo not wait for me.{end_wait}",
+    "after": "I'll help if I can.\\nDon't wait for me.{end_wait}",
+    "before_block": "msgctxt \"MsgJezeraSarahIsaacChoice\"\nmsgid \"13513\"\nmsgstr \"I will help if I can.\\nDo not wait for me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgJezeraSarahIsaacChoice\"\nmsgid \"13513\"\nmsgstr \"I'll help if I can.\\nDon't wait for me.{end_wait}\""
+  },
+  {
+    "id": 13651,
+    "context": "MsgSarahKegareAltinQuestion",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Wait. Who is injured?\\nI can help carry them.{end_wait}",
+    "after": "Wait. Who's injured?\\nI can help carry them.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinQuestion\"\nmsgid \"13651\"\nmsgstr \"Wait. Who is injured?\\nI can help carry them.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinQuestion\"\nmsgid \"13651\"\nmsgstr \"Wait. Who's injured?\\nI can help carry them.{end_wait}\""
+  },
+  {
+    "id": 13652,
+    "context": "MsgSarahKegareAltinEvasion",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "They are my friends.\\nYou would not know them.{end_wait}",
+    "after": "They're my friends.\\nYou wouldn't know them.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinEvasion\"\nmsgid \"13652\"\nmsgstr \"They are my friends.\\nYou would not know them.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinEvasion\"\nmsgid \"13652\"\nmsgstr \"They're my friends.\\nYou wouldn't know them.{end_wait}\""
+  },
+  {
+    "id": 13653,
+    "context": "MsgSarahKegareAltinIsaac",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Sarah, that is not Mia.\\nShe is using her face.{end_wait}",
+    "after": "Sarah, that's not Mia.\\nShe's using her face.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinIsaac\"\nmsgid \"13653\"\nmsgstr \"Sarah, that is not Mia.\\nShe is using her face.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinIsaac\"\nmsgid \"13653\"\nmsgstr \"Sarah, that's not Mia.\\nShe's using her face.{end_wait}\""
+  },
+  {
+    "id": 13656,
+    "context": "MsgSarahKegareAltinIsaacEnd",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Sarah, stay with him.\\nWe will sort this out.{end_wait}",
+    "after": "Sarah, stay with him.\\nWe'll sort this out.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinIsaacEnd\"\nmsgid \"13656\"\nmsgstr \"Sarah, stay with him.\\nWe will sort this out.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinIsaacEnd\"\nmsgid \"13656\"\nmsgstr \"Sarah, stay with him.\\nWe'll sort this out.{end_wait}\""
+  },
+  {
+    "id": 13659,
+    "context": "MsgSarahKegareAltinNotYet",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Not yet. I will go\\nback and see him.{end_wait}",
+    "after": "Not yet. I'll go\\nback and see him.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinNotYet\"\nmsgid \"13659\"\nmsgstr \"Not yet. I will go\\nback and see him.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinNotYet\"\nmsgid \"13659\"\nmsgstr \"Not yet. I'll go\\nback and see him.{end_wait}\""
+  },
+  {
+    "id": 13665,
+    "context": "MsgSarahEmpyrorIsaac",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "If you know where she is,\\nwhy not help us?{end_wait}",
+    "after": "If you know where she is,\\nwhy won't you help us?{end_wait}",
+    "before_block": "msgctxt \"MsgSarahEmpyrorIsaac\"\nmsgid \"13665\"\nmsgstr \"If you know where she is,\\nwhy not help us?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahEmpyrorIsaac\"\nmsgid \"13665\"\nmsgstr \"If you know where she is,\\nwhy won't you help us?{end_wait}\""
+  },
+  {
+    "id": 13667,
+    "context": "MsgSarahEmpyrorSarah",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "A name is not proof.\\nI will ask the people\\nwho raised her.{end_wait}",
+    "after": "A name isn't proof.\\nI'll ask the people\\nwho raised her.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahEmpyrorSarah\"\nmsgid \"13667\"\nmsgstr \"A name is not proof.\\nI will ask the people\\nwho raised her.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahEmpyrorSarah\"\nmsgid \"13667\"\nmsgstr \"A name isn't proof.\\nI'll ask the people\\nwho raised her.{end_wait}\""
+  },
+  {
+    "id": 13669,
+    "context": "MsgSarahEmpyrorSarahEnd",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Of course. I would\\nwant the same.{end_wait}",
+    "after": "Of course. I'd want\\nthe same.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahEmpyrorSarahEnd\"\nmsgid \"13669\"\nmsgstr \"Of course. I would\\nwant the same.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahEmpyrorSarahEnd\"\nmsgid \"13669\"\nmsgstr \"Of course. I'd want\\nthe same.{end_wait}\""
+  },
+  {
+    "id": 13671,
+    "context": "MsgSarahEmpyrorRecallSarah",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Perhaps. But I will\\nlook for them, not\\nchase her answers.{end_wait}",
+    "after": "Maybe. But I'll look\\nfor them myself, not\\nchase her answers.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahEmpyrorRecallSarah\"\nmsgid \"13671\"\nmsgstr \"Perhaps. But I will\\nlook for them, not\\nchase her answers.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahEmpyrorRecallSarah\"\nmsgid \"13671\"\nmsgstr \"Maybe. But I'll look\\nfor them myself, not\\nchase her answers.{end_wait}\""
+  }
+]

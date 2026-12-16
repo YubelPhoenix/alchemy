@@ -1,0 +1,1 @@
+{"scenario": "Pass457 Ash Jenna chosen upper detour and exit gate diagnostic", "ok": false, "error": "expect: flag 0xacc != 1"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

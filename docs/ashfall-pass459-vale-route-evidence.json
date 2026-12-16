@@ -1,0 +1,438 @@
+{
+  "prior_records": 1177,
+  "summary": {
+    "total": 1207,
+    "included_report_bytes": 953,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 874,
+      "failed": 304,
+      "running": 29
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence. Pass459 Parish TLA art 1158\u20131160: exact-build connected hearing and two local traversal/visual captures. Rejected preview and initial bank invocation retained separately. Pass459 wage retry/QoL 1161\u20131169: eight exact-build native diagnostic passes, one input-limit failure retained; cursor trace and build logs supplementary. Historical archives remain required. Pass459 closure verification 1170\u20131174: initial Waystation inventory assertion failure retained, corrected 95-step route, Altmiller 136-step puzzle, 21-step actual-save Draught and 12-step rescue (diagnostic relocation). Broad host run interrupted; no suite pass claimed. Pass459 hard-gate verification 1175\u20131177: fresh Survey guardian victory and reward reload; Ossuary earned gallery/register then byte-exact Continue into actual guardian, Spirit Armlet and crypt Vigil Ring. Prior archives required; not natural campaign starts. Pass459 Vale walkthrough: all new route reports retained, ten successful byte-exact native segments from blank cartridge through first Felix rescue scene; full prologue still open."
+  },
+  "new_records": [
+    {
+      "index": 1178,
+      "sha256": "106c01d521a0f393514645c32aacfe8bdfd17b84ad46f27c8bc7336b1f4da6fc",
+      "scenario": "natural-storm-menu-save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-natural-felix/000/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1179,
+      "sha256": "7df17452e5578bb31f83a777a658c23435b845413679ea3b7aa5b1226405cbc6",
+      "scenario": "natural-storm-house-to-east-path",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-natural-felix/001/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1180,
+      "sha256": "2a0167844bed83da2eaa046027d345cd40c182f15b7ce3174094231497bc5084",
+      "scenario": "natural-storm-garet-join-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-natural-felix/002/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1181,
+      "sha256": "65a92ab889c320892fd0bc904f4553e887510b849ea575d3916419569e6f275c",
+      "scenario": "natural-storm-boulder-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-natural-felix/003/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1182,
+      "sha256": "ff9a41f5b5caaec8e7960a3b3d7176df1fe190796c05f6a74a08ee31a23695cf",
+      "scenario": "natural-storm-felix-rescue",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-natural-felix/004/report.json",
+      "error": "walk_to did not reach (56,760) within 6: (60.6,640.8)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1183,
+      "sha256": "ec62c5a94960af56f21398d6bd86bfb4b79cc974b1e589de017b7220a4777349",
+      "scenario": "vale-stairs-east-probe",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-bridge-east/report.json",
+      "error": null,
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1184,
+      "sha256": "530bdce81954f05eed001807ffaea01af46a280e955b89c7600cf1f55c827e1f",
+      "scenario": "vale-stairs-bridge-probe",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-bridge-probe/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '../kit/mgba-headless/mgba_host'",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1185,
+      "sha256": "9284ed1699452be3b8fcf3403f18ee7418a37bc46bf657fa99e9f0964a185e80",
+      "scenario": "vale-stairs-bridge-probe",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-bridge-probe2/report.json",
+      "error": "walk_to did not reach (200,566) within 5: (202.9,552.7)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1186,
+      "sha256": "e8067f60a270a74956d7829596ad272d813538874ed557e5bd1f0ecb9b8a85d5",
+      "scenario": "natural-storm-felix-central-detour",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-central/report.json",
+      "error": "walk_to did not reach (328,920) within 6: (304.6,916.6)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1187,
+      "sha256": "34c95e114f2649c3e1511f16a5ef3e8cfcfe7806174f40a370241e5df8b50afd",
+      "scenario": "vale-cottage-detour",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage/report.json",
+      "error": null,
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1188,
+      "sha256": "b88266f2051e857a460d098d4efdeb37ccd4addb695cbcb61ec32aa1376c9a83",
+      "scenario": "vale-cottage-south-exit",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-exit/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1189,
+      "sha256": "12ac3e963432e3dd7a7442677ab05bab80b7de875efb92d24bda65a7112cd550",
+      "scenario": "vale-cottage-first-monster",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-monster/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1190,
+      "sha256": "508b20b3c089f7c2054a0bf1a3a7c61941969d8cf15366df114f9d4d009a0e90",
+      "scenario": "vale-cottage-second-monster",
+      "historical_status": "running",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-monster2/report.json",
+      "error": null,
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1191,
+      "sha256": "59427cfe6eddb913f4f939d47b21243b7ba15f178dfaba600b816ff1a1de9d44",
+      "scenario": "vale-cottage-second-monster-flag",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-monster2-flag/report.json",
+      "error": "save message still open",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1192,
+      "sha256": "508b20b3c089f7c2054a0bf1a3a7c61941969d8cf15366df114f9d4d009a0e90",
+      "scenario": "vale-cottage-second-monster",
+      "historical_status": "running",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-monster2-rerun/report.json",
+      "error": null,
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1193,
+      "sha256": "6d9a3fe3464ffe553b8cf361d1db056de2d478143d749be19292d22f20fd40eb",
+      "scenario": "vale-cottage-second-monster-flag-settled",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-monster2-settled/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1194,
+      "sha256": "07fab7784ffbc324f8286f977870802b65408e6f56dc77cdca350ef542975d05",
+      "scenario": "vale-cottage-survivor",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-survivor/report.json",
+      "error": "walk_to did not reach (152,360) within 6: (253.3,357.9)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1195,
+      "sha256": "62ebef4dc45ff569d2a03d05ccd57b1dd1e0337cb715b78590124caad044023e",
+      "scenario": "vale-cottage-survivor-detour",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-survivor2/report.json",
+      "error": "expect: flag 0x839 != 1",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1196,
+      "sha256": "704d6b4c94aca2cd81e1c55ecbe99a5ec83e3fa66fde5a694b3a5711518c890f",
+      "scenario": "vale-cottage-survivor-outcome",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-cottage-survivor3/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1197,
+      "sha256": "e3b343c438b29b110e1db111cedf75dc40e27421545dfb4bec8c3dedbd88a63d",
+      "scenario": "natural-storm-felix-east-detour",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-east/report.json",
+      "error": "walk_to did not reach (440,760) within 6: (456.9,728.6)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1198,
+      "sha256": "6a5a97c3e3f2ccb5c6c359c3eb2eb49d718023ce8c28d687309c66aec32e6e98",
+      "scenario": "vale-east-stair-descent",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-east-stair/report.json",
+      "error": "walk_to did not reach (328,760) within 6: (334.3,745.0)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1199,
+      "sha256": "efa4d097ab6642aca1eb9fedd9112ea226412bd09d58b4e272c611609b6707a7",
+      "scenario": "vale-felix-rescue-event",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-event/report.json",
+      "error": "until {'flags': {'0x83a': 1}} not reached in 100 presses: ['flag 0x83a != 1']",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1200,
+      "sha256": "cc949f3710bb2a457519fa8b887ef668cd42a289bfe8c241df7190770f5b99c6",
+      "scenario": "vale-felix-rescue-event-tolerance",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-event-tol/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1201,
+      "sha256": "c2f25e0bda8f667526c3bdef7885dcea0df2239cf2468b4e4055abdfc0c9990f",
+      "scenario": "natural-storm-felix-scripted-west",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-scripted-west/report.json",
+      "error": "walk_to did not reach (104,616) within 4: (98.4,612.2)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1202,
+      "sha256": "ebcb133e845d2bea9175a2eb3a008c0ae7cb55ae278c9679afa0525549aab8ca",
+      "scenario": "vale-south-stairs-felix",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-south-monster/report.json",
+      "error": null,
+      "evidence_tier": "Blank-cartridge linked native chain segment; controller input and byte-exact native saves, verified hashes."
+    },
+    {
+      "index": 1203,
+      "sha256": "13d3bf9b7f311a1e8e769820c52633224fa14ecfb6179113dad816a54d88737c",
+      "scenario": "vale-felix-rescue-south-trigger",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-south-trigger/report.json",
+      "error": "walk_to did not reach (136,1080) within 5: (139.8,1072.6)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1204,
+      "sha256": "944f771b94318b4d33edd9177e48c1b97870665ba8cf6ec229243557eb15dc15",
+      "scenario": "vale-felix-rescue-walkthrough",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-walkthrough-final/report.json",
+      "error": "until {'flags': {'0x83a': 1}} not reached in 70 presses: ['flag 0x83a != 1']",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1205,
+      "sha256": "2712dd63cca6bb0fb00936ddf6d3c8a9713ad38da3a805454a93878a0712d575",
+      "scenario": "vale-walkthrough-west",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-walkthrough-west/report.json",
+      "error": "walk_to did not reach (24,760) within 6: (32.7,680.8)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1206,
+      "sha256": "fab51d9d34bba19083d04047faf57387a2ef1d6f65e605f361752d6e5fbc9c64",
+      "scenario": "storm-rescue-west-waterfall-route",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-waterfall/report.json",
+      "error": "walk_to did not reach (104,712) within 6: (93.5,616.7)",
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    },
+    {
+      "index": 1207,
+      "sha256": "4e0b51589e290cf9cf6391d845ad5f9fc1a713371cff468cc7746fcda8f5ad13",
+      "scenario": "vale-west-stair-descent",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/hard-gate-felix-west-stair/report.json",
+      "error": null,
+      "evidence_tier": "Retained route probe or interrupted native run; not an acceptance claim."
+    }
+  ],
+  "verified_chain": [
+    {
+      "report": "pass459-evidence/hard-gate-natural-felix/000/report.json",
+      "report_sha256": "106c01d521a0f393514645c32aacfe8bdfd17b84ad46f27c8bc7336b1f4da6fc",
+      "input_save_sha256": null,
+      "output_save_sha256": "30f7c7dba91b60d66e691a70b69325ead921ae5939dcc444ffb41488fad79fdb",
+      "native_save": "pass459-evidence/hard-gate-natural-felix/000/native-save-13.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-natural-felix/001/report.json",
+      "report_sha256": "7df17452e5578bb31f83a777a658c23435b845413679ea3b7aa5b1226405cbc6",
+      "input_save_sha256": "30f7c7dba91b60d66e691a70b69325ead921ae5939dcc444ffb41488fad79fdb",
+      "output_save_sha256": "d4a34dcb1a40a55678952ecdbca7444c58fbcc00079d4f3f621c089cb767c337",
+      "native_save": "pass459-evidence/hard-gate-natural-felix/001/native-save-6.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-natural-felix/002/report.json",
+      "report_sha256": "2a0167844bed83da2eaa046027d345cd40c182f15b7ce3174094231497bc5084",
+      "input_save_sha256": "d4a34dcb1a40a55678952ecdbca7444c58fbcc00079d4f3f621c089cb767c337",
+      "output_save_sha256": "222eb1178921b15a4f7ede6e97912c0c3c9792a6f31651a9837147cf26724d30",
+      "native_save": "pass459-evidence/hard-gate-natural-felix/002/native-save-31.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-natural-felix/003/report.json",
+      "report_sha256": "65a92ab889c320892fd0bc904f4553e887510b849ea575d3916419569e6f275c",
+      "input_save_sha256": "222eb1178921b15a4f7ede6e97912c0c3c9792a6f31651a9837147cf26724d30",
+      "output_save_sha256": "e8250b60da1e062d9042653cf42106927e2af63ce464e3d5edd99c02f4c6653b",
+      "native_save": "pass459-evidence/hard-gate-natural-felix/003/native-save-12.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-cottage-survivor3/report.json",
+      "report_sha256": "704d6b4c94aca2cd81e1c55ecbe99a5ec83e3fa66fde5a694b3a5711518c890f",
+      "input_save_sha256": "e8250b60da1e062d9042653cf42106927e2af63ce464e3d5edd99c02f4c6653b",
+      "output_save_sha256": "f8844568128a9d9726326b73e069cbdd7fab9c039e19b740149e0c68ddf4e7f5",
+      "native_save": "pass459-evidence/hard-gate-felix-cottage-survivor3/native-save-22.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-cottage-monster/report.json",
+      "report_sha256": "12ac3e963432e3dd7a7442677ab05bab80b7de875efb92d24bda65a7112cd550",
+      "input_save_sha256": "f8844568128a9d9726326b73e069cbdd7fab9c039e19b740149e0c68ddf4e7f5",
+      "output_save_sha256": "653456521b3a91d96f3a9d74aaf4137a964eb9f8df64451ae86e186326315df9",
+      "native_save": "pass459-evidence/hard-gate-felix-cottage-monster/native-save-18.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-cottage-monster2-settled/report.json",
+      "report_sha256": "6d9a3fe3464ffe553b8cf361d1db056de2d478143d749be19292d22f20fd40eb",
+      "input_save_sha256": "653456521b3a91d96f3a9d74aaf4137a964eb9f8df64451ae86e186326315df9",
+      "output_save_sha256": "72586b98d6ec2a3626a5e19be002f2bb7234cbfcea33d34f7c7eaae755d5233b",
+      "native_save": "pass459-evidence/hard-gate-felix-cottage-monster2-settled/native-save-11.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-cottage-exit/report.json",
+      "report_sha256": "b88266f2051e857a460d098d4efdeb37ccd4addb695cbcb61ec32aa1376c9a83",
+      "input_save_sha256": "72586b98d6ec2a3626a5e19be002f2bb7234cbfcea33d34f7c7eaae755d5233b",
+      "output_save_sha256": "29ddef126577cbf5f7477a8268bc785cd42e87aa569effc6de4592f7b402dfbc",
+      "native_save": "pass459-evidence/hard-gate-felix-cottage-exit/native-save-6.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-south-monster/report.json",
+      "report_sha256": "ebcb133e845d2bea9175a2eb3a008c0ae7cb55ae278c9679afa0525549aab8ca",
+      "input_save_sha256": "29ddef126577cbf5f7477a8268bc785cd42e87aa569effc6de4592f7b402dfbc",
+      "output_save_sha256": "81decfb2ca86dba3e80d1dc26281016d151003b285f7408ab3744f113126f3b4",
+      "native_save": "pass459-evidence/hard-gate-felix-south-monster/native-save-8.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    },
+    {
+      "report": "pass459-evidence/hard-gate-felix-event-tol/report.json",
+      "report_sha256": "cc949f3710bb2a457519fa8b887ef668cd42a289bfe8c241df7190770f5b99c6",
+      "input_save_sha256": "81decfb2ca86dba3e80d1dc26281016d151003b285f7408ab3744f113126f3b4",
+      "output_save_sha256": "99e164432d5ab493ab4e38845855f6c69aae0915cba4234e39c6523e605826b9",
+      "native_save": "pass459-evidence/hard-gate-felix-event-tol/native-save-12.sav",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7"
+    }
+  ]
+}

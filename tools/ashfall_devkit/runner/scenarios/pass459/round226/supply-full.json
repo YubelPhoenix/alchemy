@@ -1,0 +1,63 @@
+{
+  "name": "Round226 supply cache full bag refusal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      168,
+      424
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c",
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb9f": 0
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "shot": "full-bag"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "east": {
+    "completion": true,
+    "dialogue_beats": 8,
+    "review_beats": 1,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "max_y": 0.0,
+    "min_y": -32.0,
+    "max_height_change_per_sample": 2.0,
+    "last_present": [
+      295.98828125,
+      -32.0,
+      431.7200012207031
+    ],
+    "absent_at_end": true,
+    "samples": 265,
+    "stride": 4
+  },
+  "west": {
+    "completion": true,
+    "dialogue_beats": 8,
+    "review_beats": 1,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "max_y": 0.0,
+    "min_y": -32.0,
+    "max_height_change_per_sample": 2.0,
+    "last_present": [
+      295.98828125,
+      -32.0,
+      431.7200012207031
+    ],
+    "absent_at_end": true,
+    "samples": 265,
+    "stride": 4
+  },
+  "north": {
+    "completion": true,
+    "dialogue_beats": 8,
+    "review_beats": 1,
+    "checkpoints": [
+      802,
+      921,
+      1833
+    ],
+    "max_y": 0.0,
+    "min_y": -32.0,
+    "max_height_change_per_sample": 2.0,
+    "last_present": [
+      295.9756164550781,
+      -32.0,
+      432.05909729003906
+    ],
+    "absent_at_end": true,
+    "samples": 251,
+    "stride": 4
+  },
+  "south": {
+    "completion": true,
+    "dialogue_beats": 8,
+    "review_beats": 1,
+    "checkpoints": [
+      802,
+      921,
+      1890
+    ],
+    "max_y": 0.0,
+    "min_y": -32.0,
+    "max_height_change_per_sample": 3.0,
+    "last_present": [
+      295.9957580566406,
+      -32.0,
+      431.1861877441406
+    ],
+    "absent_at_end": true,
+    "samples": 265,
+    "stride": 4
+  }
+}

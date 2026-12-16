@@ -1,0 +1,74 @@
+{
+  "name": "Altin mining book original examine trigger",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsD",
+    "entrance": 7,
+    "xz": [
+      56,
+      712
+    ],
+    "flags": [
+      "0x909",
+      "0x8fd",
+      "0x8fe",
+      "0x907"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsD",
+        "near": [
+          56,
+          712,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "bookcase"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "bookcase-search"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "book-title"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "book-revision"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_CottageRoomsD"
+      }
+    }
+  ]
+}

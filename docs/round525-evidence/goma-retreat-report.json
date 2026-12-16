@@ -1,0 +1,260 @@
+{
+  "scenario": "goma-bridge-retreat",
+  "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+  "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3",
+  "scenario_sha256": "f252044d5c6b167f8a93bd2adc970b0b9c244c81ed2c0ec947ab2bb1eb81a61d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GomaCaveBridge",
+    "entrance": 2,
+    "xz": [
+      552,
+      312
+    ],
+    "flags": [
+      "0x865",
+      "0xaab"
+    ],
+    "clear": [
+      "0xaac",
+      "0xaad",
+      "0xab5"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GomaCaveBridge",
+          "flags": {
+            "0xaab": 1,
+            "0xaac": 0,
+            "0xaad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xaab": 1,
+          "0xaac": 0,
+          "0xaad": 0
+        },
+        "scene": 29,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 552.0,
+        "y": -32.0,
+        "z": 312.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.4,
+        "wait": 1.1
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "guard-trigger"
+      },
+      "file": "guard-trigger.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "choice-ready"
+      },
+      "file": "choice-ready.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.15,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "no-selected"
+      },
+      "file": "no-selected.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "wait": 1.2
+      },
+      "presses": 1
+    },
+    {
+      "i": 9,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "scene": "SceneId_GomaCaveBridge",
+          "near": [
+            552,
+            312,
+            8
+          ],
+          "flags": {
+            "0xaab": 1,
+            "0xaac": 0,
+            "0xaad": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xaab": 1,
+          "0xaac": 0,
+          "0xaad": 0
+        },
+        "scene": 29,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 1201,
+        "x": 552.0,
+        "y": -32.0,
+        "z": 312.9861297607422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "retreated"
+      },
+      "file": "retreated.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/scenarios/goma-bridge-retreat.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 29,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 552.0,
+    "y": -32.0,
+    "z": 312.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 11,
+    "state": {
+      "flags": {},
+      "scene": 29,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 1201,
+      "x": 552.0,
+      "y": -32.0,
+      "z": 312.9861297607422,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "5346debcea480d8af489d4e4908695ab8bc12dd255b53ed7d4f38219fcd7f989",
+    "inputs": 40
+  }
+}

@@ -1,0 +1,5 @@
+# Pass 457 — Hall of Fractured Worlds
+Parent 36137033f55540076c7a3d6f64446d03eefaf7bb. Official checkpoint 456; open pass 457.
+Pass457 Hall of Fractured Worlds: 44x42 composite Vale/Kalay room fragments, 489 reachable cells, independent discovery flags 0xb70/0xb71, Crossbone–Hall–Maze reciprocal links, legacy Maze/Memory bypass. Native report 710 passes 20 diagnostic steps: both discoveries and exit to Maze; report 709 verifies Crossbone entry but fails later walk, 708 short entry input fails. Full natural route, locked gate, return, save/reload and two donor-object visual candidates remain open. No Harmel route or battle changes.
+Correct donor lighting/blending and inspect two heuristic map candidates; native locked gate, reciprocal transitions and Save/Continue; continue Forsaken Archive, Wraith, Harmel and mandatory gameplay.
+Native TBS assets; no TLA imports. 3 source tests, 8185 story contracts, 1569 layout entries, 280 protected messages pass; native graphics scan 51 maps zero definite errors. Two original dialogue replacements 09609/09617, four additions. No music, Worldforge, merge or remote writes.

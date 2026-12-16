@@ -1,0 +1,18 @@
+{
+  "status": "static_pass",
+  "map_row": 280,
+  "constants": {
+    "CV_SMOKE_X": 608,
+    "CV_SMOKE_Z": 216,
+    "CV_SMOKE_SPRITE": 222,
+    "CV_SMOKE_ANIMATION": 1,
+    "CV_SMOKE_CADENCE": 64,
+    "CV_SMOKE_LIFETIME": 20,
+    "CV_SMOKE_SCALE": 32768,
+    "CV_SMOKE_MIN_FREE": 10
+  },
+  "asset_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+  "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+  "header_sha256": "ac8446185920cdf923341de68d7821fd3c3e10640e86d98f2df864835ea977cb",
+  "runtime_status": "requires scene adapter"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "name": "Curated civic neighborhood review",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/Ashfall-Round318-Alderwatch.png": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29",
+    "/mnt/data/round322/final2/After.png": "dc5ca82d8bb1e276f74b341d4a2756859e557a636bc39f7e0e102a8df56d11e3"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "alderwatch_target",
+      "kind": "composition",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "reference_rect": [
+        16,
+        48,
+        544,
+        560
+      ],
+      "candidate_rect": [
+        16,
+        48,
+        544,
+        448
+      ],
+      "reference": {
+        "grid": [
+          34,
+          35
+        ],
+        "tiles": 1190,
+        "unique_tiles": 722,
+        "dominant_share": 0.08571428571428572,
+        "low_variety_window_share": 0.0,
+        "windows": 930,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "candidate": {
+        "grid": [
+          34,
+          28
+        ],
+        "tiles": 952,
+        "unique_tiles": 195,
+        "dominant_share": 0.1092436974789916,
+        "low_variety_window_share": 0.0,
+        "windows": 720,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "excess": {
+        "dominant_share": 0.023529411764705882,
+        "low_variety_window_share": 0.0
+      },
+      "limits": {
+        "low_variety_window_share": 0.04,
+        "dominant_share": 0.1
+      },
+      "review_reasons": [],
+      "status": "static_pass",
+      "note": "Exact tile repetition heuristic; crops are authored, not semantic building, vegetation or aesthetic recognition."
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "1d48032e66730826af771f70cd06f2c6ba9c7971f0a33627bccd99e923dd3233"
+}

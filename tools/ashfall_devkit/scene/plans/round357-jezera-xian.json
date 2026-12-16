@@ -1,0 +1,86 @@
+{
+  "name": "Xian_JezeraReliefDispute",
+  "doc": "Optional pre-Altin witnessed exchange; no change to relief or mandatory flags.",
+  "actors": [
+    "ACTOR_WEYARD_BURGUNDY",
+    "ACTOR_WEYARD_KEGARE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_JEZERA_KEGARE_XIAN_MET",
+  "beats": [
+    {
+      "camera": [
+        296,
+        416
+      ]
+    },
+    {
+      "face": "ACTOR_WEYARD_BURGUNDY",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_BURGUNDY",
+      "msg": "MsgJezeraXianJezera",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_WEYARD_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgJezeraXianKegare",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_BURGUNDY",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_BURGUNDY",
+      "msg": "MsgJezeraXianScorn",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraXianIsaac",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_BURGUNDY",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_BURGUNDY",
+      "msg": "MsgJezeraXianReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_BURGUNDY",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgJezeraXianIsaacReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_BURGUNDY",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

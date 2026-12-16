@@ -1,0 +1,536 @@
+[
+  {
+    "name": "rock-face",
+    "review": {
+      "source": "alderwatch/exterior",
+      "rect": [
+        6,
+        4,
+        1,
+        2
+      ],
+      "sha256": "100b60e285506c940ca99a95d18b644d61e3249b90a5b83db26e5f0c853e372d",
+      "art": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "gate-stair",
+    "review": {
+      "source": "alderwatch/exterior",
+      "rect": [
+        19,
+        38,
+        2,
+        1
+      ],
+      "sha256": "3aa7462e7dcb30e4e2a116c763ca648c713e13f0bd460e2318c2fb88f31b1efb",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "red-maple",
+    "review": {
+      "source": "alderwatch/exterior",
+      "rect": [
+        1,
+        32,
+        5,
+        4
+      ],
+      "sha256": "388c6e35547593954e52b5525d679b9c7b703d9d990c96ae66632eaaa75c8f4e",
+      "art": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          4,
+          2
+        ],
+        [
+          1,
+          4,
+          3
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          1,
+          -1,
+          1
+        ],
+        [
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          -1,
+          3
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          -1
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          4,
+          -1
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          5,
+          3
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "flowering-sapling",
+    "review": {
+      "source": "alderwatch/exterior",
+      "rect": [
+        7,
+        33,
+        3,
+        4
+      ],
+      "sha256": "6cf84fae235f47aaceca05ee7bab1151ede1bf3faf3774cfaba8ecb6e6e5ef10",
+      "art": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          -1,
+          3
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  }
+]

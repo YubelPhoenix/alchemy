@@ -1,0 +1,146 @@
+{
+  "name": "R340 connected witness earned follow-up",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Lalivero",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "requires_symbols": [
+    "MsgSarahAshFollowupIsaac",
+    "MsgSarahAshFollowupSarah"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xbb4": 1,
+          "0xbb5": 0,
+          "0xa0a": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        176,
+        232
+      ],
+      "tol": 5
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "greeting"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbb5": 1
+        }
+      },
+      "max": 16,
+      "hold": 0.15,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 90,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xbb4": 1,
+          "0xbb5": 1,
+          "0x8ee": 0,
+          "0x8e7": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbb4",
+          "0xbb5",
+          "0x8ee"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xbb4": 1,
+          "0xbb5": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "shot": "persisted"
+    }
+  ]
+}

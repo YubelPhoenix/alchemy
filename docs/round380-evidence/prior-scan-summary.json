@@ -1,0 +1,339 @@
+{
+  "counts": {
+    "all prose entries": 10417,
+    "early/system-range": 1701,
+    "early/system-range vanilla-identical": 575,
+    "early/system-range matched": 169,
+    "early/system-range matched vanilla-identical": 93,
+    "early/system-range cannot": 25,
+    "early/system-range cannot vanilla-identical": 17,
+    "early/system-range modified-or-new": 1126,
+    "early/system-range matched modified-or-new": 76,
+    "early/system-range cannot modified-or-new": 8,
+    "dialogue-range": 8716,
+    "dialogue-range modified-or-new": 7458,
+    "dialogue-range vanilla-identical": 1258,
+    "dialogue-range matched": 1425,
+    "dialogue-range matched modified-or-new": 1256,
+    "dialogue-range matched vanilla-identical": 169,
+    "dialogue-range cannot": 152,
+    "dialogue-range cannot modified-or-new": 146,
+    "dialogue-range cannot vanilla-identical": 6,
+    "protected matched": 19
+  },
+  "catalogue": 13674,
+  "changed_prose": 125,
+  "changed_matched": 31,
+  "recent": [
+    {
+      "id": "03639",
+      "context": "MsgTolbiTossLuckyMedal",
+      "scope": "early/system-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you would",
+      "dialogue": "If you toss a Lucky\\nMedal and you get\\nreally lucky,{page_break}you'll get a better\\nprize than you\\nwould with a coin.{end_wait}"
+    },
+    {
+      "id": "05491",
+      "context": "MsgImilFeelLikeGrownUpWhen",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I am",
+      "dialogue": "I feel like a grown-up\\nwhen I am serving as\\na healer. It feels great.{end_wait}"
+    },
+    {
+      "id": "05521",
+      "context": "MsgMercurySavedMeAgain",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I would",
+      "dialogue": "You came back for me.\\nThank you. I thought I\\nwould have to go alone.{end_wait}"
+    },
+    {
+      "id": "05680",
+      "context": "MsgMercuryLighthouseIKnewItWouldWorkBut",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it would; it would",
+      "dialogue": "I knew it would work, but\\nI never knew it would\\nwork this well!{page_break}I feel ten years younger!{end_wait}"
+    },
+    {
+      "id": "05707",
+      "context": "MsgMercuryCatchUpLostOpportunity",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I have",
+      "dialogue": "I have to catch up\\non lost opportunity!\\nIt's time for business!{end_wait}"
+    },
+    {
+      "id": "05720",
+      "context": "MsgImilMiaWillBeLeavingWithYou",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "{actor_name:4} is coming with\\nyou, then?{page_break}Tell her to visit us\\nwhen she can. I will have\\na hot meal waiting.{end_wait}"
+    },
+    {
+      "id": "05746",
+      "context": "MsgImilIWillBeAKindGirl",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "I will be a kind girl,\\nlike {actor_name:4}.{page_break}Come back sometime\\nand see me all grown up.\\nI want you to.{end_wait}"
+    },
+    {
+      "id": "06045",
+      "context": "MsgFuchinTempleIWillTrainToBecomeA",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "they will",
+      "dialogue": "I want to master Ki.\\nOne day I could teach\\nthe younger monks.{page_break}I wonder if they will\\nlisten to me.{end_wait}"
+    },
+    {
+      "id": "06359",
+      "context": "MsgAltinItsGoingToTakeALot",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I have",
+      "dialogue": "First the mud, then the\\nfloorboards. I have\\nwork for a week!{end_wait}"
+    },
+    {
+      "id": "06669",
+      "context": "MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it would",
+      "dialogue": "How nice it would be\\nif I could see the\\nfuture.{end_wait}"
+    },
+    {
+      "id": "06671",
+      "context": "MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you will",
+      "dialogue": "With Reveal, you will find\\noases with your mind,\\nnot with your eyes.{end_wait}"
+    },
+    {
+      "id": "06779",
+      "context": "MsgKalayHammetBusinessSkill",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "cannot; what is",
+      "dialogue": "Hammet built this town\\non trade, not fear.{page_break}What good is a full cart\\nif hungry people cannot\\nafford what is in it?{end_wait}"
+    },
+    {
+      "id": "09041",
+      "context": "MsgBabiPalaceIfSomethingHappensToBabiWhat",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "what will",
+      "dialogue": "If something happens to\\nBabi, what will become of\\nTolbi?{page_break}Just thinking about\\nit frightens me.{end_wait}"
+    },
+    {
+      "id": "10675",
+      "context": "MsgBabiPalaceTheresABookEntitledTheHeart",
+      "scope": "dialogue-range",
+      "origin": "vanilla-identical",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "Do not",
+      "dialogue": "There's a book entitled\\n\\\"The Heart of the\\nColosso Warrior.\\\"{page_break}\\\"Do your best! Do not\\nbet on Lucky Guess!\\\"\\n...So the book says.{end_wait}"
+    },
+    {
+      "id": "11600",
+      "context": "MsgWeyardHeartReturnAnswer",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you have",
+      "dialogue": "Nothing worth keeping.\\nI trust you have not\\nspoken to her about it?{end_wait}"
+    },
+    {
+      "id": "11808",
+      "context": "MsgWeyardSarahListOffer",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "A man offered me a list.\\nHe swore my sketch\\nmatched a passenger.{page_break}I nearly paid him.\\nI will not be fooled again.{end_wait}"
+    },
+    {
+      "id": "11809",
+      "context": "MsgWeyardSarahListAsk",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "it is",
+      "dialogue": "Ask the sailor with the\\ngreen bandana. Would he\\nknow if it is real?{end_wait}"
+    },
+    {
+      "id": "12071",
+      "context": "MsgWeyardAltinManifestAnonymous",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "we are",
+      "dialogue": "Xian sent us food!\\nTell them we are grateful.\\nNo giver was named.{end_wait}"
+    },
+    {
+      "id": "12183",
+      "context": "MsgWeyardHeartMapLeverageReply",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will; I am",
+      "dialogue": "You think I enjoy this?\\nI will not let her\\ndecide I am useless.{end_wait}"
+    },
+    {
+      "id": "12186",
+      "context": "MsgWeyardLamakanSurveyFound",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "We have",
+      "dialogue": "We have seen enough.\\nWe follow the trail\\ntoward Kalay.{end_wait}"
+    },
+    {
+      "id": "12850",
+      "context": "MsgRiftFracturedVale",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "there is",
+      "dialogue": "This room looks like\\nVale, but there is no\\none inside.{end_wait}"
+    },
+    {
+      "id": "12870",
+      "context": "MsgWeyardAjaCargoGuardReply",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "I will warn the drivers.\\nThey can travel together\\nif the road is unsafe.{end_wait}"
+    },
+    {
+      "id": "12871",
+      "context": "MsgWeyardAjaCargoGuardAfter",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will; cannot",
+      "dialogue": "I will warn each driver\\nbefore they set out.\\nWe cannot lose more food.{end_wait}"
+    },
+    {
+      "id": "12872",
+      "context": "MsgWeyardAjaCargoCaravanAfter",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "I will help load the carts.\\nIf we count together,\\nno sack can go unnoticed.{page_break}The drivers can tell us\\nwhere a load went missing\\nwhen they come back.{end_wait}"
+    },
+    {
+      "id": "12876",
+      "context": "MsgWeyardShebaRequestAccept",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I am",
+      "dialogue": "Thank you. Tell them\\nI am still here.{end_wait}"
+    },
+    {
+      "id": "12894",
+      "context": "MsgWeyardSarahShebaPromiseLate",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I will",
+      "dialogue": "Then no names.\\nI will start with the\\npeople of Lalivero.{end_wait}"
+    },
+    {
+      "id": "12896",
+      "context": "MsgWeyardAltinSupplyThreat",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "you are",
+      "dialogue": "Thieves! They were\\nwaiting for this cargo.{page_break}Stay close. Guard if\\nyou are wounded.\\nBreak their formation.{end_wait}"
+    },
+    {
+      "id": "12899",
+      "context": "MsgWeyardAltinSupplyKalayReply",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I am; I will; cannot",
+      "dialogue": "I am glad you saved them.\\nI will file a copy.{page_break}I cannot say who changed\\nthe route. Take yours to\\nthe docks, too.{end_wait}"
+    },
+    {
+      "id": "12905",
+      "context": "MsgWeyardDockAltinDocketAccepted",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "We will; what is",
+      "dialogue": "Understood. We will\\ncheck what is actually\\nin each crate.{end_wait}"
+    },
+    {
+      "id": "12907",
+      "context": "MsgWeyardXianMiaNameClaim",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "I am; they have; do not",
+      "dialogue": "I am glad they have food.\\nBut do not let them\\nthank me for your work.{end_wait}"
+    },
+    {
+      "id": "13221",
+      "context": "MsgHeartReturnFear",
+      "scope": "dialogue-range",
+      "origin": "modified-or-new",
+      "changed_since_R371": true,
+      "heart_canon_protected": false,
+      "matches": "does not; I will; I will",
+      "dialogue": "You saw her with the\\nguard. She does not\\nask twice.{page_break}I will not crawl back\\nempty-handed. I will\\nfind where it leads.{end_wait}"
+    }
+  ]
+}

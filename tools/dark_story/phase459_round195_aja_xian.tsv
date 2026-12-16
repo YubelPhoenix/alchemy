@@ -1,0 +1,12 @@
+# Round195 optional midgame Aja bargain and earned Tolbi contrast.
+13249	MsgAjaXianMerchantConcern	If all our silk leaves,\nwhat will we trade for\nfood next month?{end_wait}
+13250	MsgAjaXianOffer	Half your stock, then.\nMy guards will take it to\nKalay at my expense.{end_wait}
+13251	MsgAjaXianMerchantRoad	And if the road closes?\nWe cannot afford to lose\nanother cart.{end_wait}
+13252	MsgAjaXianGuarantee	Then I lose the escort.\nYou keep your advance.{end_wait}
+13253	MsgAjaXianIsaac	Why take that risk?{end_wait}
+13254	MsgAjaXianCalculation	Because a village that\nstops weaving earns me\nnothing next year.{end_wait}
+13255	MsgAjaXianMerchantTerms	Half. No more.\nAnd I choose the drivers.{end_wait}
+13256	MsgAjaXianAgreement	Agreed. Tell the weavers\nthey can start at dawn.{end_wait}
+13257	MsgAjaXianRepeat	A guard who expects pay\nwill keep a road open.\nA hungry one will not.{end_wait}
+13258	MsgAjaTolbiXianEchoIsaac	In Xian you paid for\nthe escort yourself.\nWhy not here?{end_wait}
+13259	MsgAjaTolbiXianEchoAja	I did not buy those\nlooms. This man already\nput his land at risk.{end_wait}

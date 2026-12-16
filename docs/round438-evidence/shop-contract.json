@@ -1,0 +1,41 @@
+{
+  "schema": 2,
+  "name": "R438 ordinary Herb resale",
+  "budgets": [],
+  "equipment": [],
+  "routes": [
+    {
+      "name": "capital-shop-resale",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 100,
+      "initial": {
+        "Isaac": {
+          "xp": 0,
+          "bag": [
+            {
+              "item": 180,
+              "quantity": 3,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "sale",
+          "requires": [],
+          "steps": [
+            {
+              "sell": "Isaac",
+              "slot": 0,
+              "quantity": 2
+            }
+          ],
+          "checkpoints": []
+        }
+      ]
+    }
+  ]
+}

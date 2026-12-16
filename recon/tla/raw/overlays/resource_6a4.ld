@@ -1,0 +1,48 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/entry.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/scene_tables.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x02008054)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/lever.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s032c.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/scene_events.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s0538.o"(.text)
+        "*/games/tla/src/field/common/scene_set_arrival_flags.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/lighton.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x0200879c)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/lightset.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x02008930)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/dist.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x02008b48)
+        "*/resource_6a4_overlay.o"(.text.x02008d08)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s0de0.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x02008e80)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s1010.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s105c.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x02009080)
+        "*/resource_6a4_overlay.o"(.text.x020097a8)
+        "*/resource_6a4_overlay.o"(.text.x02009a78)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/light.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/lightcue.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s1e78.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s2040.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x0200a16c)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s23b0.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x0200a4a8)
+        "*/games/tla/src/field/common/effect/advance_motion.o"(.text)
+        "*/resource_6a4_overlay.o"(.text.x0200a640)
+        "*/resource_6a4_overlay.o"(.text.x0200a7d8)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/s2888.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/import.o"(.text)
+        "*/games/tla/src/graphics/field/cached_a.o"(.rodata)
+        "*/games/tla/src/graphics/field/cached_b.o"(.rodata)
+        "*/games/tla/src/graphics/field/cached_c.o"(.rodata)
+        "*/games/tla/src/scene/jupiter_lighthouse_aerie/data.o"(.data)
+    }
+    .bss : { "*/resource_6a4_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

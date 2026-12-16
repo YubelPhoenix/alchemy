@@ -1,0 +1,135 @@
+{
+  "name": "pass457-beacon-relic-court",
+  "note": "Diagnostic fixture; ordinary movement, lower seal and upper gallery traversal; not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralBeacon",
+    "entrance": 0,
+    "xz": [
+      200,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon"
+      }
+    },
+    {
+      "shot": "relic-entry"
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "shot": "venus-relic"
+    },
+    {
+      "walk_to": [
+        136,
+        376
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        136,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "shot": "beacon-approach"
+    },
+    {
+      "walk_to": [
+        72,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "shot": "west-gallery"
+    },
+    {
+      "walk_to": [
+        136,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        136,
+        376
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        200,
+        376
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "walk_to": [
+        200,
+        336
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "causeway-return"
+    }
+  ]
+}

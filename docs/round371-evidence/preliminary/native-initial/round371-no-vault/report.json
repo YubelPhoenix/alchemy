@@ -1,0 +1,169 @@
+{
+  "scenario": "R371 no-vault",
+  "rom_sha256": "5c2e83fb6f5c92136c1be88a10da3259249eb155a48fafa0bbd530929b571c45",
+  "elf_sha256": "d16ac6b7e414d51d3e874477b49ee45813671110d7deca7ba182639477d48612",
+  "scenario_sha256": "b7afb969fa3327f2e8bbeff5163f2b246b7b548c277ebd940ccd48e5f61eff09",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xcfa",
+      "0xbcd",
+      "0x110",
+      "0x9a7",
+      "0xcf9"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xcf9": 0,
+            "0xbcd": 0
+          },
+          "actor_present": {
+            "37": false
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbcd": 0,
+          "0xcf9": 0
+        },
+        "scene": 135,
+        "entrance": 1,
+        "sequence_result": 2,
+        "frame": 691,
+        "x": 264.0,
+        "y": 0.0,
+        "z": 308.0,
+        "facing": 16384,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "37": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "control"
+      },
+      "file": "control.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ash365/tools/ashfall_devkit/runner/scenarios/round371-no-vault.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 135,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 583,
+    "x": 264.0,
+    "y": 0.0,
+    "z": 308.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 135,
+      "entrance": 1,
+      "sequence_result": 2,
+      "frame": 691,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 308.0,
+      "facing": 16384,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 7,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "c0a75b1cc40c12f280907fdbba10d0283f3d934ea1c0e14c1789e830ff2e7cc8",
+    "inputs": 32
+  }
+}

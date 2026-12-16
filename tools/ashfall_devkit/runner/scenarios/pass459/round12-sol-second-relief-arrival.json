@@ -1,0 +1,97 @@
+{
+  "name": "sol-second-relief-arrival",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumMaze",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        376,
+        56
+      ],
+      "map": "Field_Map012",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "tol": 5,
+      "budget": 150,
+      "max_random_battles": 8
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 14
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "second-relief-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x81a",
+          "0xf02",
+          "0x821"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 14,
+        "flags": {
+          "0xf02": 1,
+          "0x821": 0
+        }
+      }
+    }
+  ]
+}

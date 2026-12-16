@@ -1,0 +1,93 @@
+{
+  "name": "Mogall escort firsthand freight testimony",
+  "note": "Diagnostic: seeded post-ape, treated traveler, cloth read. Actual controller interaction, not natural rescue progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      136,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0xb00",
+      "0xb22"
+    ],
+    "clear": [
+      "0xa96",
+      "0xafe",
+      "0xb23"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_MogallForestKillerApe",
+    "MsgWeyardMogallFreightPriority"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xa96": 0
+        }
+      }
+    },
+    {
+      "shot": "clearing"
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "freight-priority"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1
+        }
+      },
+      "max": 15,
+      "hold": 0.15,
+      "wait": 0.7,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xa97": 1
+        }
+      }
+    },
+    {
+      "shot": "escort-complete"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_VEYLAN_BURGUNDY
+   0.0s  ACTOR_VEYLAN_BURGUNDY says MsgMoonlightVeylanVisitor
+   2.5s  ACTOR_PARTY_LEADER says MsgMoonlightVeylanIsaac
+   5.0s  wait 12 frames
+   5.2s  ACTOR_VEYLAN_BURGUNDY says MsgMoonlightVeylanReply
+   7.7s  ACTOR_VEYLAN_BURGUNDY asks MsgMoonlightVeylanChoice: yes -> 1 beats, no -> 1 beats (longer branch timed)
+about 12.7 s; ok

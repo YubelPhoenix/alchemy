@@ -1,0 +1,257 @@
+{
+  "scenario": "Lamakan optional Dune Sentinel \u2014 decline",
+  "rom_sha256": "6beb2a20d4f5c4ed671ddcce07224752466c168bdf49bb40f329b5701f813e8a",
+  "elf_sha256": "9e9de61d2cd4f29c6350c4430f46b73ff7682d11d6cdb408593196e3cd6c6b1f",
+  "scenario_sha256": "eba3620e44f0a35f3a1939d0d51f78244c5083a70db137a9e78c082c463f213a",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      232
+    ],
+    "flags": [
+      "0xa07",
+      "0x90a",
+      "0xa04",
+      "0xa98",
+      "0xa99",
+      "0xa9a",
+      "0xb80",
+      "0xacb",
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xacc",
+      "0xaca",
+      "0xacd",
+      "0xace",
+      "0xacf",
+      "0xaa7",
+      "0xaa8"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xacb": 1,
+            "0xacc": 0,
+            "0xacf": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0,
+          "0xacf": 0
+        },
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.3,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "sentinel-offer"
+      },
+      "file": "sentinel-offer.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 722,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 223.50523376464844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 264
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "pre": "RIGHT",
+        "max": 35,
+        "wait": 0.8,
+        "shots": true,
+        "reject_menu": true
+      },
+      "presses": 6
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_LamakanDesertCave",
+          "flags": {
+            "0xacc": 1,
+            "0xace": 0,
+            "0xacf": 0
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xacc": 1,
+          "0xace": 0,
+          "0xacf": 0
+        },
+        "scene": 92,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 1196,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 223.50523376464844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "trace-without-battle"
+      },
+      "file": "trace-without-battle.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459-lamakan-sentinel-decline.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 92,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 136.0,
+    "y": 0.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 92,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 1196,
+      "x": 136.0,
+      "y": 0.0,
+      "z": 223.50523376464844,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "6abd5d2d0a419b16df5622fa4e41c18b5fa09331b261992dae525a7d2fcf7f4c",
+    "inputs": 58
+  }
+}

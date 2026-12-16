@@ -1,0 +1,2 @@
+Rebuilt games/tbs/src/graphics/sprite/spr_490.png: 3 frames
+PASS: identical occupied-pixel mask, transparent index 0, opaque black index 1, all three facings, deterministic regeneration 4826904ed4a7be7b24db698ea4e91754bafd98c0e8650b597d5beffc997ebd86

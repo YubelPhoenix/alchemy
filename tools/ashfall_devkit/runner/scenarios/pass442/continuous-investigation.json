@@ -1,0 +1,862 @@
+{
+  "name": "continuous-investigation",
+  "note": "Diagnostic Mournhollow entrance; all clue flags clear at boot; actual four physical clues, reconstruction, save/reload; not natural world unlock.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      232,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        152
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        104,
+        152
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        104,
+        136
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        88,
+        136
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowRecords",
+        "near": [
+          88,
+          184,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "records-entry"
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "walk_to": [
+        184,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "records-clue"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowRecords",
+        "flags": {
+          "0xadd": 1,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "records-read"
+    },
+    {
+      "walk_to": [
+        184,
+        184
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "walk_to": [
+        88,
+        184
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          88,
+          136,
+          16
+        ],
+        "flags": {
+          "0xadd": 1
+        }
+      }
+    },
+    {
+      "shot": "records-return"
+    },
+    {
+      "walk_to": [
+        104,
+        136
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        104,
+        152
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        152,
+        152
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        152,
+        120
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        248,
+        120
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowCottage",
+        "near": [
+          104,
+          200,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "cottage-entry"
+    },
+    {
+      "walk_to": [
+        104,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowCottage"
+    },
+    {
+      "walk_to": [
+        120,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowCottage"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "cottage-clue"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowCottage",
+        "flags": {
+          "0xade": 1,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "cottage-read"
+    },
+    {
+      "walk_to": [
+        120,
+        200
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowCottage"
+    },
+    {
+      "walk_to": [
+        104,
+        200
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowCottage"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          248,
+          120,
+          16
+        ],
+        "flags": {
+          "0xade": 1
+        }
+      }
+    },
+    {
+      "shot": "cottage-return"
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        328,
+        168
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        344,
+        168
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        408,
+        296
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowHome",
+        "near": [
+          152,
+          216,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "home-entry"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowHome"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowHome"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "home-clue"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowHome",
+        "flags": {
+          "0xadf": 1,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "home-read"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowHome"
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowHome"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          408,
+          296,
+          16
+        ],
+        "flags": {
+          "0xadf": 1
+        }
+      }
+    },
+    {
+      "shot": "home-return"
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        344,
+        168
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        376,
+        168
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        376,
+        120
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        408,
+        120
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowProvisioner",
+        "near": [
+          152,
+          248,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "provisioner-entry"
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        200,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        200,
+        184
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "provisioner-clue"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowProvisioner",
+        "flags": {
+          "0xae0": 1,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "provisioner-read"
+    },
+    {
+      "walk_to": [
+        200,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          408,
+          120,
+          16
+        ],
+        "flags": {
+          "0xae0": 1
+        }
+      }
+    },
+    {
+      "shot": "provisioner-return"
+    },
+    {
+      "walk_to": [
+        408,
+        184
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        344,
+        184
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        344,
+        232
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "walk_to": [
+        200,
+        232
+      ],
+      "tol": 4,
+      "budget": 75,
+      "expect_scene": "SceneId_Mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xadd": 1,
+          "0xade": 1,
+          "0xadf": 1,
+          "0xae0": 1,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "all-clues"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.8
+    },
+    {
+      "shot": "memorial"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.8
+    },
+    {
+      "shot": "cargo-choice"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "fate-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "shot": "fate-no"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "dialogue": "closed",
+        "flags": {
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "reconstructed"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xadd",
+          "0xade",
+          "0xadf",
+          "0xae0",
+          "0xae1",
+          "0xae2",
+          "0xae3"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xadd": 1,
+          "0xade": 1,
+          "0xadf": 1,
+          "0xae0": 1,
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "native-reload"
+    }
+  ]
+}

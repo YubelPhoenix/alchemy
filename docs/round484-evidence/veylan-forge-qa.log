@@ -1,0 +1,14 @@
+{
+ "status": "failed",
+ "summary": {
+  "port_veylan": [
+   "incomplete_buildings"
+  ],
+  "veylan_storehouse": [],
+  "veylan_lodging": [],
+  "veylan_netmaker": [],
+  "veylan_quay_home": [],
+  "veylan_pilot_home": []
+ },
+ "flags": "not_applicable"
+}

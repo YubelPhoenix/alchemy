@@ -1,0 +1,12 @@
+# Blackmere ration reconciliation, two baseline Xian restaurant exchanges
+06730	MsgXianDoPlanCrossDesertWarrior	Are you crossing\nLamakan, warrior?{end_now}
+06736	MsgXianInteriorsHotFoodIsGoodForCrossing	Eat before you cross\nLamakan Desert.{page_break}Heat makes it easy to\nforget how hungry you are.{end_wait}
+12749	MsgWeyardBlackmereYardTally	The clerk has your report.{page_break}I counted every sack\nthat reached this yard.\nTake my tally to him.{end_wait}
+12750	MsgWeyardBlackmereYardRepeat	You have my tally. The\ndispatch worker keeps\na separate record.{end_wait}
+12751	MsgWeyardBlackmereDispatchTally	Here is my receipt for the\nsacks sent to the yard.{page_break}No names on it. Let the\nclerk compare the counts.{end_wait}
+12752	MsgWeyardBlackmereDispatchRepeat	The receipt is yours.\nThe yard porter counted\nwhat actually arrived.{end_wait}
+12753	MsgWeyardBlackmereRationCompare	The two counts agree. The\nfood was never lost. Those\nshares are still in stock.{end_wait}
+12754	MsgWeyardBlackmereRationReleased	I cannot restore\ntheir names.{page_break}But I can release\nthe held shares as\nemergency rations.{page_break}I will keep the\nreceipt separate.{end_wait}
+12755	MsgWeyardBlackmereRationNeedTallies	Bring me the yard tally\nand the dispatch receipt.{page_break}Then I can account\nfor the held stock.{end_wait}
+12756	MsgWeyardBlackmereElderRationReceived	They gave me\nenough for today.{page_break}I can go home without\ntelling my family to wait.{end_wait}
+12757	MsgWeyardBlackmereElderRationThought	One meal. I wish it could\nalways be this simple.{end_wait}

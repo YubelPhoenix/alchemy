@@ -1,0 +1,5 @@
+# Mandatory Mogall freight testimony and earned Xian identity confrontation
+06756	MsgXianWarriorWelcome	You came back. Come in.\nHsu is here.{end_wait}
+12906	MsgWeyardMogallFreightPriority	The last freight clerk\ngave the marked wagons\nfirst claim on supplies.{page_break}Those without the right\npapers had to wait.{end_wait}
+12907	MsgWeyardXianMiaNameClaim	Helping them is good.\nBut you have no right\nto give them my name.{end_wait}
+12908	MsgWeyardXianKegareNameClaim	Then let them decide\nwhich of us they want\nto remember.{end_wait}

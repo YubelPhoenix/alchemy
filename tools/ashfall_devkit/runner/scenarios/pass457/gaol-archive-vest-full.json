@@ -1,0 +1,85 @@
+{
+  "name": "gaol-archive-vest-full",
+  "note": "Diagnostic archive entry with earned evidence seeded; native reward, repeat and Save/Continue, no stat acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolArchive",
+    "entrance": 1,
+    "xz": [
+      200,
+      40
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaa9",
+      "0xaaa",
+      "0xab0",
+      "0xab1",
+      "0xab2"
+    ],
+    "clear": [
+      "0xab3",
+      "0xab4",
+      "0xac9"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xaa9": 1,
+          "0xaaa": 1,
+          "0xab0": 1,
+          "0xab1": 1,
+          "0xab2": 1,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        },
+        "item_count": {
+          "0xfd": 0,
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 0,
+          "0xac9": 0
+        },
+        "item_count": {
+          "0xfd": 0,
+          "0xb6": 0
+        }
+      },
+      "max": 20,
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "shot": "full-inventory-result"
+    }
+  ]
+}

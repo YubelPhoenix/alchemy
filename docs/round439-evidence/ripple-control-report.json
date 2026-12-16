@@ -1,0 +1,77 @@
+{
+  "scenario": "capital-ripple-control",
+  "rom_sha256": "c7219071a40b6b918278f90f384c64c8a3a8d8d95a02657bfe21cf35ecdd8380",
+  "elf_sha256": "3259d88250278d87bf2dc2c730abec3370928e71a5418e050d377298726057ab",
+  "scenario_sha256": "3939859ca66d6c8ba0ee89e30852745dae42126dc20dd3acd33b928d29d28c39",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      416,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 416.0,
+    "y": 0.0,
+    "z": 120.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "peak_ripple": 0,
+  "positive_samples": 0,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "menu_clock_ticks": 0,
+  "status": "passed"
+}

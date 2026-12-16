@@ -1,0 +1,40 @@
+{
+  "frames": 134,
+  "rgb_checkpoints": [
+    [
+      "goma-bridge-retreat-final",
+      801,
+      "113b555681b71faa0073f6192e8095f17bfd1ef700f8e08f7377a76d848bb536"
+    ],
+    [
+      "goma-bridge-retreat-final",
+      918,
+      "68258d96dc2d64e8c7653ab05525218ad7a6e62ac19df483fafdd974349093f0"
+    ],
+    [
+      "goma-bridge-retreat-final",
+      969,
+      "f264d163421d407fa47a5da8ecc999652238129d8414c08e65a349da4d8d0ac2"
+    ],
+    [
+      "goma-bridge-retreat-final",
+      1309,
+      "101750c248373af1b12a8d3e0101e120cb2e8c1575afbfedbc121fa97591fe37"
+    ],
+    [
+      "goma-bridge-guard-final",
+      711,
+      "dc7dcab8f54b51ea11a468c3779dbae0bd577dbea0eeb5bb323b4e206e5198d9"
+    ],
+    [
+      "goma-bridge-guard-final",
+      801,
+      "113b555681b71faa0073f6192e8095f17bfd1ef700f8e08f7377a76d848bb536"
+    ],
+    [
+      "goma-bridge-guard-final",
+      1134,
+      "9d79075ea7604904602cc9cc495c2666f4a8500122a6c406216f4282b5b9d82d"
+    ]
+  ]
+}

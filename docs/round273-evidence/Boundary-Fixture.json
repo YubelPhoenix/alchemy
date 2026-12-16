@@ -1,0 +1,76 @@
+{
+  "id": "boundary_fixture",
+  "label": "BoundaryFixture",
+  "library": "veylan",
+  "composite": true,
+  "size": [
+    12,
+    10
+  ],
+  "sections": [
+    {
+      "name": "base",
+      "rect": [
+        0,
+        0,
+        12,
+        10
+      ],
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "grass"
+        },
+        {
+          "op": "path",
+          "terrain": "path",
+          "points": [
+            [
+              0,
+              5
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "width": 1
+        },
+        {
+          "op": "boundary",
+          "terrain": "water",
+          "reviewed_sha256": "c948d40a96456bf7063237bae9febc93f2ae19849d23acdc3ff4d6ff542f26ae"
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            0,
+            5,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 1,
+      "y": 5
+    }
+  ],
+  "settlement_review": {
+    "entry_id": 1,
+    "edge_exits": [
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "id": 1
+      }
+    ]
+  }
+}

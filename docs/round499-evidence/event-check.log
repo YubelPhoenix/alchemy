@@ -1,0 +1,7 @@
+   0.0s  face ACTOR_DESERT_HEART toward=ACTOR_PARTY_LEADER frames=0
+   0.0s  ACTOR_DESERT_HEART says MsgDarkHeartShock
+   2.5s  ACTOR_PARTY_LEADER says MsgDarkHeartIsaacName
+   5.0s  ACTOR_DESERT_HEART says MsgDarkHeartSameFace
+   7.5s  ACTOR_PARTY_LEADER says MsgDarkHeartIsaacReady
+  10.0s  ACTOR_DESERT_HEART says MsgDarkHeartBeaten
+about 12.5 s; ok

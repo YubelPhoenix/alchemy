@@ -1,0 +1,1 @@
+{"ok": true, "error": null, "observed": [{"frame": 13286, "ability": 1, "nextslot": 4, "pp": 18, "targets": [0], "round": 14, "phase": 0, "shot": "low-pp-13286-attack-next4.png"}, {"frame": 13835, "ability": 176, "nextslot": 5, "pp": 4, "targets": [0], "round": 15, "phase": 0, "shot": "after-fallback-13835-next5.png"}]}

@@ -1,0 +1,136 @@
+{
+  "name": "Round105 Deadbeard and Demon Mail earned",
+  "note": "Diagnostic foot of left staircase on actual Field_Map117; not a natural pier-to-ship route. Actual battle and chest on boosted fixture.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_PirateShip",
+    "entrance": 1,
+    "xz": [
+      184,
+      600
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8d1",
+      "0xee6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_PirateShip",
+        "flags": {
+          "0x8d1": 0,
+          "0xee6": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 1.4,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 302,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "deadbeard"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_PirateShip",
+        "sequence_result": 1,
+        "flags": {
+          "0x8d1": 1,
+          "0xee6": 0
+        }
+      }
+    },
+    {
+      "shot": "reward-appears"
+    },
+    {
+      "walk_to": [
+        216,
+        504
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "reward-dialogue"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8d1": 1,
+          "0xee6": 1
+        },
+        "item_count": {
+          "0x53": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8d1",
+          "0xee6"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_PirateShip",
+        "flags": {
+          "0x8d1": 1,
+          "0xee6": 1
+        },
+        "item_count": {
+          "0x53": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

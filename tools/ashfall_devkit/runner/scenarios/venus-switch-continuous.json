@@ -1,0 +1,20 @@
+{
+ "name":"Venus statue first-to-second-to-first route selection",
+ "start":{"mode":"diagnostic","scene":"SceneId_VenusLighthouseGroundFloor","entrance":20,"xz":[456,424],"flags":["0x982"],"clear":["0x983"]},
+ "steps":[
+  {"expect":{"scene":"SceneId_VenusLighthouseGroundFloor","flags":{"0x982":1,"0x983":0}}},
+  {"press":"UP","hold":0.05,"wait":0.4},
+  {"press":"A","hold":0.18,"wait":1},
+  {"shot":"switch-second-prompt"},
+  {"until":{"flags":{"0x982":0,"0x983":1}},"press":"A","max":12,"wait":0.7},
+  {"wait":6},
+  {"shot":"second-path"},
+  {"expect":{"flags":{"0x982":0,"0x983":1}}},
+  {"press":"A","hold":0.18,"wait":1},
+  {"shot":"switch-first-prompt"},
+  {"until":{"flags":{"0x982":1,"0x983":0}},"press":"A","max":12,"wait":0.7},
+  {"wait":6},
+  {"shot":"first-path-restored"},
+  {"expect":{"scene":"SceneId_VenusLighthouseGroundFloor","flags":{"0x982":1,"0x983":0}}}
+ ]
+}

@@ -1,0 +1,2307 @@
+{
+  "scenario": "Suhalla Ash Jenna native rhythm trace",
+  "rom_sha256": "8c53ab9eded37b860718de6eb790d5800758ab37274c912abeeee44b4ff9729c",
+  "elf_sha256": "f239a28bd15797adbc399d690ea1d860865bd928c87a7a6b744e9c9606211679",
+  "scenario_sha256": "2d79ad5e497b9fd072384c044c62aadf24456f486d353ef38e96c2d27d885dcc",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      184,
+      414
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xa56",
+      "0xa46",
+      "0xa57"
+    ],
+    "clear": [
+      "0x8e2",
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "actor_xz": {
+            "12": [
+              184,
+              388
+            ]
+          },
+          "flags": {
+            "0xa57": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa57": 1
+        },
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 184.0,
+        "y": 128.0,
+        "z": 414.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 497,
+        "ppMax": 98,
+        "hp": 497,
+        "pp": 98,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "12": [
+          184.0,
+          388.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.16,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 169,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 735,
+        "x": 184.0,
+        "y": 128.0,
+        "z": 408.5144348144531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 497,
+        "ppMax": 98,
+        "hp": 497,
+        "pp": 98,
+        "talk_actor": 12,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "greet"
+      },
+      "file": "greet.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.8,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 11
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 387,
+          "flags": {
+            "0x8e4": 1,
+            "0x8e2": 0,
+            "0xa57": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 0,
+          "0x8e4": 1,
+          "0xa57": 1
+        },
+        "scene": 510,
+        "entrance": 387,
+        "sequence_result": 0,
+        "frame": 1473,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 497,
+        "ppMax": 98,
+        "hp": 497,
+        "pp": 98,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "battle-entry"
+      },
+      "file": "battle-entry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "fixture_scope": "synthetic level 30 four-Djinn party; native menus and read-only battle memory after boot",
+  "source_save_sha256": "db2e376d4a4a89cc92d3f8d78d5d5e8b19db7bc1ecbc5842289394f8b857623e",
+  "fixture_sha256": "db2e376d4a4a89cc92d3f8d78d5d5e8b19db7bc1ecbc5842289394f8b857623e",
+  "trace_tool_sha256": "1536073afa5e43aa30f775d49bdcdeb5d8618cce31942c9958441e6dcf2113c7",
+  "actions": [
+    {
+      "round": 1,
+      "frame": 2235,
+      "ability": 226,
+      "targets": [
+        1
+      ],
+      "memory": 0,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 374,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 177,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 259,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 358,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 183,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "shot": "round-1-ability-226-frame-2235.png"
+    },
+    {
+      "round": 1,
+      "frame": 2481,
+      "ability": 223,
+      "targets": [
+        3
+      ],
+      "memory": 32,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 374,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 177,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 259,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 273,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": -2
+      },
+      "shot": "round-1-ability-223-frame-2481.png"
+    },
+    {
+      "round": 2,
+      "frame": 3024,
+      "ability": 223,
+      "targets": [
+        1
+      ],
+      "memory": 0,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 307,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 132,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 259,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 283,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -2,
+        "2": 0,
+        "3": -2
+      },
+      "shot": "round-2-ability-223-frame-3024.png"
+    },
+    {
+      "round": 2,
+      "frame": 3420,
+      "ability": 226,
+      "targets": [
+        1
+      ],
+      "memory": 64,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 211,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 132,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 259,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 283,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -2,
+        "2": 0,
+        "3": -2
+      },
+      "shot": "round-2-ability-226-frame-3420.png"
+    },
+    {
+      "round": 3,
+      "frame": 3915,
+      "ability": 53,
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "memory": 0,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 149,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 132,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 259,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 293,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -2,
+        "2": 0,
+        "3": -2
+      },
+      "shot": "round-3-ability-53-frame-3915.png"
+    },
+    {
+      "round": 3,
+      "frame": 4407,
+      "ability": 223,
+      "targets": [
+        1
+      ],
+      "memory": 16,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 63,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 88,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 180,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 124,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 93,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -4,
+        "2": 0,
+        "3": -2
+      },
+      "shot": "round-3-ability-223-frame-4407.png"
+    },
+    {
+      "round": 4,
+      "frame": 5148,
+      "ability": 223,
+      "targets": [
+        2
+      ],
+      "memory": 0,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 63,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 88,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 122,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 93,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 103,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -4,
+        "2": -2,
+        "3": -2
+      },
+      "shot": "round-4-ability-223-frame-5148.png"
+    },
+    {
+      "round": 4,
+      "frame": 5502,
+      "ability": 1,
+      "targets": [
+        1
+      ],
+      "memory": 64,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 0,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 88,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 122,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 93,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 103,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": -4,
+        "2": -2,
+        "3": -2
+      },
+      "shot": "round-4-ability-1-frame-5502.png"
+    },
+    {
+      "round": 5,
+      "frame": 6217,
+      "ability": 226,
+      "targets": [
+        3
+      ],
+      "memory": 0,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 497,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 0,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 177,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 122,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 93,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 0,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 137,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": 0,
+        "2": -2,
+        "3": -2
+      },
+      "shot": "round-5-ability-226-frame-6217.png"
+    },
+    {
+      "round": 5,
+      "frame": 6391,
+      "ability": 52,
+      "targets": [
+        0
+      ],
+      "memory": 32,
+      "party": [
+        {
+          "inventory": {
+            "9": 1,
+            "84": 1,
+            "124": 1,
+            "151": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 0,
+          "level": 30,
+          "hp": 447,
+          "hp_max": 497,
+          "pp": 98,
+          "pp_max": 98,
+          "attack": 369,
+          "defense": 228,
+          "agility": 132,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "6": 1,
+            "82": 1,
+            "123": 1,
+            "152": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 1,
+          "level": 30,
+          "hp": 0,
+          "hp_max": 453,
+          "pp": 123,
+          "pp_max": 123,
+          "attack": 377,
+          "defense": 177,
+          "agility": 117,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "63": 1,
+            "112": 1,
+            "142": 1,
+            "170": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 2,
+          "level": 30,
+          "hp": 122,
+          "hp_max": 259,
+          "pp": 246,
+          "pp_max": 246,
+          "attack": 210,
+          "defense": 93,
+          "agility": 316,
+          "enemy_id": null
+        },
+        {
+          "inventory": {
+            "64": 1,
+            "113": 1,
+            "141": 1,
+            "171": 1,
+            "182": 4,
+            "186": 2,
+            "189": 2
+          },
+          "unit": 3,
+          "level": 30,
+          "hp": 0,
+          "hp_max": 358,
+          "pp": 226,
+          "pp_max": 226,
+          "attack": 250,
+          "defense": 183,
+          "agility": 142,
+          "enemy_id": null
+        }
+      ],
+      "guards": {
+        "0": 1,
+        "1": 0,
+        "2": 1,
+        "3": 0
+      },
+      "haunt": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "defense_stages": {
+        "0": 0,
+        "1": 0,
+        "2": -2,
+        "3": 0
+      },
+      "shot": "round-5-ability-52-frame-6391.png"
+    }
+  ],
+  "rounds": [
+    [
+      {
+        "member": 0,
+        "command": 3
+      },
+      {
+        "member": 1,
+        "command": 0
+      },
+      {
+        "member": 2,
+        "command": 3
+      },
+      {
+        "member": 3,
+        "command": 0
+      }
+    ],
+    [
+      {
+        "member": 0,
+        "command": 3
+      },
+      {
+        "member": 1,
+        "command": 0
+      },
+      {
+        "member": 2,
+        "command": 3
+      },
+      {
+        "member": 3,
+        "command": 0
+      }
+    ],
+    [
+      {
+        "member": 0,
+        "command": 3
+      },
+      {
+        "member": 1,
+        "command": 0
+      },
+      {
+        "member": 2,
+        "command": 3
+      },
+      {
+        "member": 3,
+        "command": 0
+      }
+    ],
+    [
+      {
+        "member": 0,
+        "command": 3
+      },
+      {
+        "member": 1,
+        "command": 0
+      },
+      {
+        "member": 2,
+        "command": 3
+      },
+      {
+        "member": 3,
+        "command": 0
+      }
+    ],
+    [
+      {
+        "member": 0,
+        "command": 3
+      },
+      {
+        "member": 2,
+        "command": 3
+      },
+      {
+        "member": 3,
+        "command": 0
+      }
+    ]
+  ],
+  "attackers": [
+    1,
+    3
+  ],
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 169,
+    "entrance": 0,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 184.0,
+    "y": 128.0,
+    "z": 414.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 497,
+    "ppMax": 98,
+    "hp": 497,
+    "pp": 98,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "loop_progress": {
+    "index": 5,
+    "presses": 11,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 387,
+      "sequence_result": 0,
+      "frame": 1361,
+      "x": 184.0,
+      "y": 128.0,
+      "z": 408.5144348144531,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 497,
+      "ppMax": 98,
+      "hp": 497,
+      "pp": 98,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    },
+    "unmet": []
+  },
+  "initial_battle": {
+    "active": true,
+    "scene": 510,
+    "formation": 387,
+    "playback_phase": 0,
+    "party": [
+      {
+        "inventory": {
+          "9": 1,
+          "84": 1,
+          "124": 1,
+          "151": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 0,
+        "level": 30,
+        "hp": 497,
+        "hp_max": 497,
+        "pp": 98,
+        "pp_max": 98,
+        "attack": 369,
+        "defense": 228,
+        "agility": 132,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "6": 1,
+          "82": 1,
+          "123": 1,
+          "152": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 1,
+        "level": 30,
+        "hp": 453,
+        "hp_max": 453,
+        "pp": 123,
+        "pp_max": 123,
+        "attack": 377,
+        "defense": 177,
+        "agility": 117,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "63": 1,
+          "112": 1,
+          "142": 1,
+          "170": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 2,
+        "level": 30,
+        "hp": 259,
+        "hp_max": 259,
+        "pp": 246,
+        "pp_max": 246,
+        "attack": 210,
+        "defense": 124,
+        "agility": 316,
+        "enemy_id": null
+      },
+      {
+        "inventory": {
+          "64": 1,
+          "113": 1,
+          "141": 1,
+          "171": 1,
+          "182": 4,
+          "186": 2,
+          "189": 2
+        },
+        "unit": 3,
+        "level": 30,
+        "hp": 358,
+        "hp_max": 358,
+        "pp": 226,
+        "pp_max": 226,
+        "attack": 250,
+        "defense": 183,
+        "agility": 142,
+        "enemy_id": null
+      }
+    ],
+    "enemies": [
+      {
+        "inventory": {},
+        "unit": 128,
+        "level": 33,
+        "hp": 2800,
+        "hp_max": 2800,
+        "pp": 300,
+        "pp_max": 300,
+        "attack": 250,
+        "defense": 130,
+        "agility": 140,
+        "enemy_id": 8
+      }
+    ]
+  },
+  "frames": [
+    [
+      1602,
+      "frame-001602.png"
+    ],
+    [
+      1797,
+      "frame-001797.png"
+    ],
+    [
+      1821,
+      "frame-001821.png"
+    ],
+    [
+      1845,
+      "frame-001845.png"
+    ],
+    [
+      1869,
+      "frame-001869.png"
+    ],
+    [
+      1893,
+      "frame-001893.png"
+    ],
+    [
+      1917,
+      "frame-001917.png"
+    ],
+    [
+      1941,
+      "frame-001941.png"
+    ],
+    [
+      1965,
+      "frame-001965.png"
+    ],
+    [
+      1989,
+      "frame-001989.png"
+    ],
+    [
+      2013,
+      "frame-002013.png"
+    ],
+    [
+      2037,
+      "frame-002037.png"
+    ],
+    [
+      2061,
+      "frame-002061.png"
+    ],
+    [
+      2085,
+      "frame-002085.png"
+    ],
+    [
+      2109,
+      "frame-002109.png"
+    ],
+    [
+      2133,
+      "frame-002133.png"
+    ],
+    [
+      2157,
+      "frame-002157.png"
+    ],
+    [
+      2181,
+      "frame-002181.png"
+    ],
+    [
+      2205,
+      "frame-002205.png"
+    ],
+    [
+      2229,
+      "frame-002229.png"
+    ],
+    [
+      2253,
+      "frame-002253.png"
+    ],
+    [
+      2277,
+      "frame-002277.png"
+    ],
+    [
+      2301,
+      "frame-002301.png"
+    ],
+    [
+      2325,
+      "frame-002325.png"
+    ],
+    [
+      2349,
+      "frame-002349.png"
+    ],
+    [
+      2373,
+      "frame-002373.png"
+    ],
+    [
+      2397,
+      "frame-002397.png"
+    ],
+    [
+      2421,
+      "frame-002421.png"
+    ],
+    [
+      2445,
+      "frame-002445.png"
+    ],
+    [
+      2469,
+      "frame-002469.png"
+    ],
+    [
+      2493,
+      "frame-002493.png"
+    ],
+    [
+      2517,
+      "frame-002517.png"
+    ],
+    [
+      2541,
+      "frame-002541.png"
+    ],
+    [
+      2565,
+      "frame-002565.png"
+    ],
+    [
+      2589,
+      "frame-002589.png"
+    ],
+    [
+      2613,
+      "frame-002613.png"
+    ],
+    [
+      2637,
+      "frame-002637.png"
+    ],
+    [
+      2850,
+      "frame-002850.png"
+    ],
+    [
+      2874,
+      "frame-002874.png"
+    ],
+    [
+      2898,
+      "frame-002898.png"
+    ],
+    [
+      2922,
+      "frame-002922.png"
+    ],
+    [
+      2946,
+      "frame-002946.png"
+    ],
+    [
+      2970,
+      "frame-002970.png"
+    ],
+    [
+      2994,
+      "frame-002994.png"
+    ],
+    [
+      3018,
+      "frame-003018.png"
+    ],
+    [
+      3042,
+      "frame-003042.png"
+    ],
+    [
+      3066,
+      "frame-003066.png"
+    ],
+    [
+      3090,
+      "frame-003090.png"
+    ],
+    [
+      3114,
+      "frame-003114.png"
+    ],
+    [
+      3138,
+      "frame-003138.png"
+    ],
+    [
+      3162,
+      "frame-003162.png"
+    ],
+    [
+      3186,
+      "frame-003186.png"
+    ],
+    [
+      3210,
+      "frame-003210.png"
+    ],
+    [
+      3234,
+      "frame-003234.png"
+    ],
+    [
+      3258,
+      "frame-003258.png"
+    ],
+    [
+      3282,
+      "frame-003282.png"
+    ],
+    [
+      3306,
+      "frame-003306.png"
+    ],
+    [
+      3330,
+      "frame-003330.png"
+    ],
+    [
+      3354,
+      "frame-003354.png"
+    ],
+    [
+      3378,
+      "frame-003378.png"
+    ],
+    [
+      3402,
+      "frame-003402.png"
+    ],
+    [
+      3426,
+      "frame-003426.png"
+    ],
+    [
+      3450,
+      "frame-003450.png"
+    ],
+    [
+      3474,
+      "frame-003474.png"
+    ],
+    [
+      3498,
+      "frame-003498.png"
+    ],
+    [
+      3522,
+      "frame-003522.png"
+    ],
+    [
+      3735,
+      "frame-003735.png"
+    ],
+    [
+      3759,
+      "frame-003759.png"
+    ],
+    [
+      3783,
+      "frame-003783.png"
+    ],
+    [
+      3807,
+      "frame-003807.png"
+    ],
+    [
+      3831,
+      "frame-003831.png"
+    ],
+    [
+      3855,
+      "frame-003855.png"
+    ],
+    [
+      3879,
+      "frame-003879.png"
+    ],
+    [
+      3903,
+      "frame-003903.png"
+    ],
+    [
+      3927,
+      "frame-003927.png"
+    ],
+    [
+      3951,
+      "frame-003951.png"
+    ],
+    [
+      3975,
+      "frame-003975.png"
+    ],
+    [
+      3999,
+      "frame-003999.png"
+    ],
+    [
+      4023,
+      "frame-004023.png"
+    ],
+    [
+      4047,
+      "frame-004047.png"
+    ],
+    [
+      4071,
+      "frame-004071.png"
+    ],
+    [
+      4095,
+      "frame-004095.png"
+    ],
+    [
+      4119,
+      "frame-004119.png"
+    ],
+    [
+      4143,
+      "frame-004143.png"
+    ],
+    [
+      4167,
+      "frame-004167.png"
+    ],
+    [
+      4191,
+      "frame-004191.png"
+    ],
+    [
+      4215,
+      "frame-004215.png"
+    ],
+    [
+      4239,
+      "frame-004239.png"
+    ],
+    [
+      4263,
+      "frame-004263.png"
+    ],
+    [
+      4287,
+      "frame-004287.png"
+    ],
+    [
+      4311,
+      "frame-004311.png"
+    ],
+    [
+      4335,
+      "frame-004335.png"
+    ],
+    [
+      4359,
+      "frame-004359.png"
+    ],
+    [
+      4383,
+      "frame-004383.png"
+    ],
+    [
+      4407,
+      "frame-004407.png"
+    ],
+    [
+      4431,
+      "frame-004431.png"
+    ],
+    [
+      4455,
+      "frame-004455.png"
+    ],
+    [
+      4479,
+      "frame-004479.png"
+    ],
+    [
+      4503,
+      "frame-004503.png"
+    ],
+    [
+      4527,
+      "frame-004527.png"
+    ],
+    [
+      4551,
+      "frame-004551.png"
+    ],
+    [
+      4575,
+      "frame-004575.png"
+    ],
+    [
+      4788,
+      "frame-004788.png"
+    ],
+    [
+      4812,
+      "frame-004812.png"
+    ],
+    [
+      4836,
+      "frame-004836.png"
+    ],
+    [
+      4860,
+      "frame-004860.png"
+    ],
+    [
+      4884,
+      "frame-004884.png"
+    ],
+    [
+      4908,
+      "frame-004908.png"
+    ],
+    [
+      4932,
+      "frame-004932.png"
+    ],
+    [
+      4956,
+      "frame-004956.png"
+    ],
+    [
+      4980,
+      "frame-004980.png"
+    ],
+    [
+      5004,
+      "frame-005004.png"
+    ],
+    [
+      5028,
+      "frame-005028.png"
+    ],
+    [
+      5052,
+      "frame-005052.png"
+    ],
+    [
+      5076,
+      "frame-005076.png"
+    ],
+    [
+      5100,
+      "frame-005100.png"
+    ],
+    [
+      5124,
+      "frame-005124.png"
+    ],
+    [
+      5148,
+      "frame-005148.png"
+    ],
+    [
+      5172,
+      "frame-005172.png"
+    ],
+    [
+      5196,
+      "frame-005196.png"
+    ],
+    [
+      5220,
+      "frame-005220.png"
+    ],
+    [
+      5244,
+      "frame-005244.png"
+    ],
+    [
+      5268,
+      "frame-005268.png"
+    ],
+    [
+      5292,
+      "frame-005292.png"
+    ],
+    [
+      5316,
+      "frame-005316.png"
+    ],
+    [
+      5340,
+      "frame-005340.png"
+    ],
+    [
+      5364,
+      "frame-005364.png"
+    ],
+    [
+      5388,
+      "frame-005388.png"
+    ],
+    [
+      5412,
+      "frame-005412.png"
+    ],
+    [
+      5436,
+      "frame-005436.png"
+    ],
+    [
+      5460,
+      "frame-005460.png"
+    ],
+    [
+      5484,
+      "frame-005484.png"
+    ],
+    [
+      5508,
+      "frame-005508.png"
+    ],
+    [
+      5532,
+      "frame-005532.png"
+    ],
+    [
+      5556,
+      "frame-005556.png"
+    ],
+    [
+      5580,
+      "frame-005580.png"
+    ],
+    [
+      5604,
+      "frame-005604.png"
+    ],
+    [
+      5779,
+      "frame-005779.png"
+    ],
+    [
+      5803,
+      "frame-005803.png"
+    ],
+    [
+      5827,
+      "frame-005827.png"
+    ],
+    [
+      5851,
+      "frame-005851.png"
+    ],
+    [
+      5875,
+      "frame-005875.png"
+    ],
+    [
+      5899,
+      "frame-005899.png"
+    ],
+    [
+      5923,
+      "frame-005923.png"
+    ],
+    [
+      5947,
+      "frame-005947.png"
+    ],
+    [
+      5971,
+      "frame-005971.png"
+    ],
+    [
+      5995,
+      "frame-005995.png"
+    ],
+    [
+      6019,
+      "frame-006019.png"
+    ],
+    [
+      6043,
+      "frame-006043.png"
+    ],
+    [
+      6067,
+      "frame-006067.png"
+    ],
+    [
+      6091,
+      "frame-006091.png"
+    ],
+    [
+      6115,
+      "frame-006115.png"
+    ],
+    [
+      6139,
+      "frame-006139.png"
+    ],
+    [
+      6163,
+      "frame-006163.png"
+    ],
+    [
+      6187,
+      "frame-006187.png"
+    ],
+    [
+      6211,
+      "frame-006211.png"
+    ],
+    [
+      6235,
+      "frame-006235.png"
+    ],
+    [
+      6259,
+      "frame-006259.png"
+    ],
+    [
+      6283,
+      "frame-006283.png"
+    ],
+    [
+      6307,
+      "frame-006307.png"
+    ],
+    [
+      6331,
+      "frame-006331.png"
+    ],
+    [
+      6355,
+      "frame-006355.png"
+    ],
+    [
+      6379,
+      "frame-006379.png"
+    ],
+    [
+      6403,
+      "frame-006403.png"
+    ],
+    [
+      6427,
+      "frame-006427.png"
+    ],
+    [
+      6451,
+      "frame-006451.png"
+    ],
+    [
+      6475,
+      "frame-006475.png"
+    ],
+    [
+      6499,
+      "frame-006499.png"
+    ],
+    [
+      6523,
+      "frame-006523.png"
+    ],
+    [
+      6547,
+      "frame-006547.png"
+    ],
+    [
+      6571,
+      "frame-006571.png"
+    ]
+  ],
+  "observed_rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "budgeted_actions": 9
+}

@@ -1,0 +1,170 @@
+{
+  "name": "adult-unrescued-reward",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0,
+          "0x842": 1
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0x7f"
+      ]
+    },
+    {
+      "walk_to": [
+        408,
+        312
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "max": 160,
+      "reject_menu": true,
+      "wait": 1.1
+    },
+    {
+      "shot": "strangers-event-completed"
+    },
+    {
+      "walk_to": [
+        92,
+        288
+      ],
+      "map": "Field_Map004",
+      "avoid": [
+        [
+          232,
+          232
+        ],
+        [
+          92,
+          268
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "shot": "fence-first-message"
+    },
+    {
+      "free": true,
+      "max": 50,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0x7f": 0
+        },
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb10",
+          "0xb11",
+          "0x842"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0x7f": 0
+        }
+      }
+    }
+  ]
+}

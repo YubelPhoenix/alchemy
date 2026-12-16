@@ -1,0 +1,5 @@
+WARNING resource_3b1.elf: 31956/32768 bytes, 812 bytes free
+ADVISORY resource_44f.elf: 30684/32768 bytes, 2084 bytes free
+WARNING resource_3b1.elf: 31956/32768 bytes, 812 bytes free
+ADVISORY resource_44f.elf: 30684/32768 bytes, 2084 bytes free
+ADVISORY resource_44f.elf     used=30684 free= 2084 growth=new

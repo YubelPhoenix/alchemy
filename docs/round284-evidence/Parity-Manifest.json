@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "name": "R284 pixel parity controls",
+  "comparisons": [
+    {
+      "id": "simple-editor-parity",
+      "kind": "map_render",
+      "baseline": {
+        "path": "/tmp/r277-simple-final/forge-render.png",
+        "sha256": "6434fd3e9388c15c40eeb432b7952d465ae20116ebd51732b9cb079f827e3f18"
+      },
+      "candidate": {
+        "path": "/tmp/r277-simple-final/editor-before.png",
+        "sha256": "6434fd3e9388c15c40eeb432b7952d465ae20116ebd51732b9cb079f827e3f18"
+      },
+      "context": "R277 archived detached matching editor and Map Factory render, not native",
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "capital-editor-parity",
+      "kind": "map_render",
+      "baseline": {
+        "path": "/tmp/r277-animated-final/forge-render.png",
+        "sha256": "f78f2455d38120f86b9a2f4839bddb9edf0879fbb51f2203ea5d98f55c860890"
+      },
+      "candidate": {
+        "path": "/tmp/r277-animated-final/editor-before.png",
+        "sha256": "f78f2455d38120f86b9a2f4839bddb9edf0879fbb51f2203ea5d98f55c860890"
+      },
+      "context": "R277 archived detached matching editor and Map Factory render, not native",
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "synthetic-replay",
+      "kind": "synthetic_frame",
+      "baseline": {
+        "path": "/mnt/data/round284/Synthetic-Live.png",
+        "sha256": "3d8eea0c6ad28a0ba8660178a9a559b60fa1e8fcbfca421b041530b54612dc99"
+      },
+      "candidate": {
+        "path": "/mnt/data/round284/Synthetic-Replay.png",
+        "sha256": "3d8eea0c6ad28a0ba8660178a9a559b60fa1e8fcbfca421b041530b54612dc99"
+      },
+      "context": "Same synthetic mGBA cartridge, input timeline and frame count, R284 diagnostic only",
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    }
+  ],
+  "texture_reviews": [
+    {
+      "id": "paving-after",
+      "kind": "map_render",
+      "image": {
+        "path": "/mnt/data/round273/Terrain-Repeat-After.png",
+        "sha256": "fcfe05621e965008c4b0489b769dd56f2732e2f31743436c604011a90c63a4e4"
+      },
+      "rect": [
+        0,
+        0,
+        192,
+        160
+      ],
+      "tile_size": 16,
+      "max_seam_share": 0.05
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Northern Waystation (Pass 398). One scenario per line: file under scenarios/, then the ci-fixtures save it patches.
+northroad-exits-roundtrip.json goma-bridge-early.sav
+northroad-npc-mind-read.json goma-bridge-early.sav
+northroad-winter-yes-inspection.json goma-bridge-early.sav
+northroad-winter-no-inspection.json goma-bridge-early.sav
+northroad-packs-save-reload.json goma-bridge-early.sav
+northroad-wood-before-allocation.json goma-bridge-early.sav
+northroad-wood-continuous.json goma-bridge-early.sav
+northroad-wood-full-bag.json goma-bridge-early.sav
+northroad-wood-return.json goma-bridge-early.sav

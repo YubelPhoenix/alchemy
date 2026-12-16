@@ -1,0 +1,155 @@
+{
+  "name": "Round110 Gaol register south approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolArchive",
+    "entrance": 1,
+    "xz": [
+      200,
+      40
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaa9",
+      "0xaaa",
+      "0xab0",
+      "0xab1",
+      "0xab2"
+    ],
+    "clear": [
+      "0xab3",
+      "0xab4",
+      "0xac9"
+    ],
+    "clear_inventory": "party"
+  },
+  "requires_symbols": [
+    "MsgWeyardGaolVestFound",
+    "MsgWeyardGaolArchiveReward"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xaa9": 1,
+          "0xaaa": 1,
+          "0xab2": 1,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        },
+        "item_count": {
+          "0xfd": 0,
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "shot": "approach-before-input"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "shot": "facing-cabinet"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "register"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "rewarded"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xab3",
+          "0xab4",
+          "0xac9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Round105 stale first-floor return must not grant clearance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleFirstFloor",
+    "entrance": 5,
+    "xz": [
+      712,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8c8",
+      "0x8d2"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleFirstFloor",
+        "flags": {
+          "0x8c8": 0,
+          "0x8d2": 0
+        }
+      }
+    },
+    {
+      "shot": "uncleared"
+    }
+  ]
+}

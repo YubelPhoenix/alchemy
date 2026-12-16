@@ -1,0 +1,14 @@
+{
+  "name":"Pass459 Parish imported TLA southern grove",
+  "note":"Diagnostic southern approach; actual native traversal on existing road above the blocked imported trees. No claims of natural campaign acceptance.",
+  "start":{"mode":"diagnostic","scene":"SceneId_ForsakenParish","entrance":1,"xz":[152,432],"flags":["0x96f","0x89f","0x8e2","0x845"]},
+  "steps":[
+    {"wait":2},
+    {"expect":{"scene":"SceneId_ForsakenParish","near":[152,432,4]}},
+    {"shot":"tla-south-grove"},
+    {"walk_to":[232,432],"tol":6,"budget":40},
+    {"shot":"south-road"},
+    {"walk_to":[152,432],"tol":6,"budget":40},
+    {"expect":{"scene":"SceneId_ForsakenParish","near":[152,432,6]}}
+  ]
+}

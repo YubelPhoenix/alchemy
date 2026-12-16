@@ -1,0 +1,59 @@
+{
+  "name": "Xian_ReliefIdentityDirection",
+  "doc": "Round162: only the existing safe staged Mia branch uses camera and actor direction. Native caller retains the event wrapper, temporary actor lifecycle, flags, and portrait-only fallback.",
+  "map": "Field_Map072",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_WEYARD_KEGARE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        288,
+        448
+      ]
+    },
+    {
+      "face": "ACTOR_MIA",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_MIA",
+      "frames": 8
+    },
+    {
+      "anim": "ACTOR_MIA",
+      "name": "SHAKE_HEAD"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardXianMiaNameClaim"
+    },
+    {
+      "wait": 16
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 12
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgWeyardXianKegareNameClaim"
+    },
+    {
+      "wait": 20
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_MIA",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

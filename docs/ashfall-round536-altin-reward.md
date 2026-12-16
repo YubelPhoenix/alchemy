@@ -1,0 +1,6 @@
+# R536 — Altin route supply reward
+- Clean R535 base, R533 ancestry verified; exact baseline diagnostic confirms full inventory retains reward but requires manual item discard. Prior R10 scoped gate already met; improve interaction, not repeat claim acceptance.
+- Local Altin overlay invokes native PartyInventory_GiveItem for the existing Smoke Bomb. Existing eligibility, dialogue, flag and reward count retained; no new shared allocation. Existing C transaction tests updated; one obsolete expected-failure marker removed.
+- English build passes; 8531 static story contracts, five host passes, one historical 12899 wording failure and one expected failure. Read-only allocation check zero errors/eight warnings (Claude validator still pending).
+- Campaignforge: 87 final diagnostic steps, refuse and Save/Continue, exchange one Herb, repeat and save/reload; normal acquisition and unearned control. 62-step exact replay and 24 RGB matches; 163 frame-numbered native samples. First decline attempt accidentally exchanged due to extra B; retained failed report, corrected inputs.
+- Existing miner speech window partially occludes actor; no Kegare restitution replay or natural Altin/Kalay progression, no remote CI. No main merge. Next principal-character cinematic/encounter work. Evidence: docs/round536-evidence/summary.json.

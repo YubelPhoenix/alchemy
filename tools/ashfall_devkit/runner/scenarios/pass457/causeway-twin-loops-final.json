@@ -1,0 +1,247 @@
+{
+  "name": "causeway-twin-loops-final",
+  "note": "Diagnostic fixture: prior causeway dialogue seen, encounters suppressed solely for geometry isolation. Native movement only; visit both new loops, probe pool and outer boundary, travel to Beacon and back then Fountain.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCauseway",
+    "entrance": 0,
+    "xz": [
+      120,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8f3",
+      "0x8f5",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        184,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "shot": "east-walk"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "x": {
+          "min": 178,
+          "max": 190
+        },
+        "z": {
+          "min": 162,
+          "max": 174
+        }
+      }
+    },
+    {
+      "shot": "east-pool-blocks"
+    },
+    {
+      "walk_to": [
+        184,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        56,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        56,
+        200
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "shot": "west-walk"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.65,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "x": {
+          "min": 50,
+          "max": 62
+        },
+        "z": {
+          "min": 194,
+          "max": 206
+        }
+      }
+    },
+    {
+      "shot": "west-pool-blocks"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "x": {
+          "min": 48,
+          "max": 62
+        }
+      }
+    },
+    {
+      "shot": "west-void-blocks"
+    },
+    {
+      "walk_to": [
+        56,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        88
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        64
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "beacon-arrival"
+    },
+    {
+      "walk_to": [
+        200,
+        336
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "causeway-return"
+    },
+    {
+      "walk_to": [
+        120,
+        264
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        288
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralFountain"
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFountain"
+      }
+    },
+    {
+      "shot": "fountain-return"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Round105 Fifth floor guard victory and automatic east entrance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleFifthFloor",
+    "entrance": 1,
+    "xz": [
+      712,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8cc",
+      "0x8d6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleFifthFloor",
+        "flags": {
+          "0x8cc": 0,
+          "0x8d6": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 296,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "guards"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleFloodgate",
+        "sequence_result": 4,
+        "flags": {
+          "0x8cc": 1,
+          "0x8d6": 0
+        }
+      }
+    },
+    {
+      "shot": "side-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8cc",
+          "0x8d6"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsleFloodgate",
+        "flags": {
+          "0x8cc": 1,
+          "0x8d6": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "note": "Diagnostic corridor approach with boosted party. Actual battle, side-room entry, and Save/Continue; not natural dungeon or balance acceptance."
+}

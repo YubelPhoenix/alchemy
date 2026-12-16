@@ -1,0 +1,146 @@
+{
+  "name": "round67-kikuichimonji-reward",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_UmbralRitual",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0x18",
+        "0x19"
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach-chest"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 20,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "shot": "blade-awarded"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 20,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x919",
+          "0x8f8",
+          "0x8f9"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "shot": "blade-continue"
+    }
+  ]
+}

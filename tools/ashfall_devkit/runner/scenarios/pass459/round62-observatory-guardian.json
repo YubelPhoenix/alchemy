@@ -1,0 +1,204 @@
+{
+  "name": "round62-observatory-guardian",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 1,
+    "xz": [
+      328,
+      228
+    ],
+    "flags": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcea": 1,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        },
+        "item_count": {
+          "0xac": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "guardian-challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 409,
+        "flags": {
+          "0xcef": 1,
+          "0xcf0": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "battle_checkpoint": "lens-sentinel"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 240,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xcef": 0,
+          "0xcf0": 1
+        },
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "shot": "victory-field"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xceb": 0,
+          "0xcf0": 1
+        },
+        "item_count": {
+          "0xac": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 20,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xceb": 1,
+          "0xcf0": 1
+        },
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "shot": "astral-circlet"
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcea",
+          "0xceb",
+          "0xcf0"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xceb": 1,
+          "0xcf0": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xac": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-persisted"
+    }
+  ]
+}

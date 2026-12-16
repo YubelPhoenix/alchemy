@@ -1,0 +1,42 @@
+{
+  "name": "Eldermere door 2",
+  "note": "Native reciprocal door diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 3,
+    "xz": [
+      232,
+      280
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermereIn02"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadEldermere",
+        "entrance": 3
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

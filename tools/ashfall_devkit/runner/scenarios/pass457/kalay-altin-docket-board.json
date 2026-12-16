@@ -1,0 +1,99 @@
+{
+  "name": "Altin filed docket permits ticket handover",
+  "note": "Diagnostic earlier flags and preloaded one native ticket item (offline fixture), not a natural purchase or continuous route.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5",
+      "0xb38",
+      "0xb7e",
+      "0xb7f"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xb76",
+      "0xb77"
+    ],
+    "coins": 150,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7e": 1,
+          "0xb7f": 1,
+          "0xb76": 0,
+          "0xb77": 0
+        },
+        "coins": 150,
+        "item_count": {
+          "0xeb": 1
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.35,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.5,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "cargo-accepted"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x8a5": 1,
+          "0x8a7": 1,
+          "0xb38": 1,
+          "0xb7e": 1,
+          "0xb7f": 1,
+          "0xb76": 0,
+          "0xb77": 0
+        },
+        "coins": 150,
+        "item_count": {
+          "0xeb": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ticket-handed-over"
+    }
+  ]
+}

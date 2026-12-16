@@ -1,0 +1,442 @@
+{
+  "status": "proposed, not scope authorization",
+  "checkpoint": 456,
+  "pass_open": 457,
+  "policy": "No new feature/location/character scope unless user authorizes. Existing committed content remains required; no assignment closed or deferred without explicit decision. Completion -> content freeze -> release candidate; no release acceptance until natural full game, character arcs, approved music, ship and geography gates, visual/collision, persistence and regression acceptance.",
+  "assignments": [
+    {
+      "id": "alderwatch",
+      "name": "Alderwatch",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "blackmere",
+      "name": "Blackmere",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "waystation",
+      "name": "Northern Waystation",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "mournhollow",
+      "name": "Mournhollow",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "parish",
+      "name": "Forsaken Parish",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "veilrest",
+      "name": "Veilrest",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "survey",
+      "name": "Kalay Survey Cavern",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "gaol",
+      "name": "Forgotten Gaol",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "ossuary",
+      "name": "Ossuary",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "aqueduct",
+      "name": "Sunken Aqueduct",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "observatory",
+      "name": "Buried Observatory",
+      "proposed_priority": "scope decision required",
+      "reason": "Preserve assignment and ownership. Unfinished/provisional expansion: user approval needed before deferral; no new expansion while completing committed content.",
+      "official_status": "open"
+    },
+    {
+      "id": "hollow-roots",
+      "name": "Hollow Roots",
+      "proposed_priority": "scope decision required",
+      "reason": "Preserve assignment and ownership. Unfinished/provisional expansion: user approval needed before deferral; no new expansion while completing committed content.",
+      "official_status": "open"
+    },
+    {
+      "id": "forbidden-sanctum",
+      "name": "Forbidden Sanctum",
+      "proposed_priority": "scope decision required",
+      "reason": "Preserve assignment and ownership. Unfinished/provisional expansion: user approval needed before deferral; no new expansion while completing committed content.",
+      "official_status": "open"
+    },
+    {
+      "id": "aja",
+      "name": "Aja",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "ash-jenna",
+      "name": "Ash Jenna",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "kegare",
+      "name": "Kegare",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "heart",
+      "name": "??? Heart",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "mystery",
+      "name": "???",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "vale",
+      "name": "Vale and disaster",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "sol",
+      "name": "Sol Sanctum",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "vault",
+      "name": "Vault",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "goma",
+      "name": "Goma Cave",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "bilibin",
+      "name": "Bilibin",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "tret",
+      "name": "Kolima/Tret",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "mercury",
+      "name": "Imil/Mercury Lighthouse",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "mogall",
+      "name": "Mogall Forest",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "fuchin",
+      "name": "Fuchin Temple",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "altin",
+      "name": "Altin",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "lamakan",
+      "name": "Lamakan Desert",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "kalay",
+      "name": "Kalay and cargo",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "tolbi",
+      "name": "Tolbi and Colosso",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "altmiller",
+      "name": "Altmiller Cave",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "babi",
+      "name": "Babi Lighthouse",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "gondowan",
+      "name": "Gondowan/Suhalla",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "lalivero",
+      "name": "Lalivero",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "venus",
+      "name": "Venus Lighthouse",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "ending",
+      "name": "Ending / Lost Age bridge",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "formations",
+      "name": "Bosses and formations",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "gear",
+      "name": "Equipment and rewards",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "abilities",
+      "name": "Physical techniques / Psynergy / summons",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture and collision",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "music",
+      "name": "Music and audio",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "sprites",
+      "name": "Sprites and voices",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "dialogue",
+      "name": "Dialogue presentation",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "native",
+      "name": "Native QA / tools",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "integration",
+      "name": "Genuine Git integration",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "continuity",
+      "name": "Narrative continuity audit",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "tracker",
+      "name": "Master tracker",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "rift",
+      "name": "Umbral Rift",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "wraith",
+      "name": "Vengeful Wraith",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "side-areas",
+      "name": "Existing Golden Sun optional areas",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "map-editor",
+      "name": "Map editor and export acceptance",
+      "proposed_priority": "polish / enabling tool",
+      "reason": "Recover and preserve editor; player-facing completion does not depend on original editor if existing tools meet every map acceptance gate. Do not close recovery assignment.",
+      "official_status": "open"
+    },
+    {
+      "id": "legacy-audit",
+      "name": "Historical technical worklist",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "release",
+      "name": "Release and sequel portability",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e1",
+      "name": "Maritime E1: ship acquisition and voyage",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e2",
+      "name": "Maritime E2: ownership and save persistence",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e3",
+      "name": "Maritime E3: Port Veylan harbor",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e4",
+      "name": "Maritime E4: northern Varethia campaign",
+      "proposed_priority": "scope decision required",
+      "reason": "Preserve assignment and ownership. Unfinished/provisional expansion: user approval needed before deferral; no new expansion while completing committed content.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e5",
+      "name": "Maritime E5: southern Namaris campaign",
+      "proposed_priority": "scope decision required",
+      "reason": "Preserve assignment and ownership. Unfinished/provisional expansion: user approval needed before deferral; no new expansion while completing committed content.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e6",
+      "name": "Maritime E6: TLA terrain import and overview",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    },
+    {
+      "id": "maritime-e7",
+      "name": "Maritime E7: maritime side content and balance",
+      "proposed_priority": "release requirement",
+      "reason": "Complete the currently committed content and functional/quality acceptance; optional enhancements beyond acceptance are polish, not a new blocker.",
+      "official_status": "open"
+    }
+  ]
+}

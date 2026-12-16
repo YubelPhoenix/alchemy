@@ -1,0 +1,55 @@
+{
+  "id": "moonlight_inn",
+  "label": "MoonlightInn",
+  "note": "Moonlit village candidate: hearth and overnight lodging; unregistered interior.",
+  "library": "harbor_interior",
+  "size": [
+    17,
+    13
+  ],
+  "seed": 428,
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        15,
+        11
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "room_04",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 7,
+      "y": 10
+    }
+  ],
+  "npcs": [
+    {
+      "x": 9,
+      "y": 7
+    }
+  ]
+}

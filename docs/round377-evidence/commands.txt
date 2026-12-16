@@ -1,0 +1,11 @@
+/tmp/buildkit/build-local.sh /tmp/ashfall /tmp/buildkit/tools
+python tools/ashfall_devkit/narrativeforge.py docs/round377-evidence/narrative-plan.json --out docs/round377-evidence/narrative.json
+for f in tools/ashfall_devkit/scene/plans/round377*.json; do python tools/ashfall_devkit/scene/eventforge.py check "$f"; python tools/ashfall_devkit/scene/eventforge.py c "$f"; done
+python tools/dark_story/check_heart_canon.py
+python tools/dark_story/check_story_contract.py
+python tools/dark_story/verify_effective_catalogue.py --report docs/round377-evidence/catalogue.json
+python -m pytest -q tools/qa/test_round377_editorial.py tools/qa/test_pass457_lamakan_detour.py tools/qa/test_pass458_lamakan_approach.py tools/qa/test_pass457_tolbi_cost.py tools/qa/test_pass457_sarah_late_tracks.py tools/qa/test_pass457_ash_warning_chain.py tools/ashfall_devkit/scene/test_eventforge.py
+python tools/qa/beat_validator.py
+python tools/qa/encounter_ledger.py
+python tools/qa/tracker_report.py --check
+python tools/qa/master_tracker.py audit

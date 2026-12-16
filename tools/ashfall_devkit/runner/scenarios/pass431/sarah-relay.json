@@ -1,0 +1,87 @@
+{
+  "name": "Sarah anonymous archive relay",
+  "note": "Diagnostic post-Venus start; no natural completion or battle claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      176,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xaf1"
+    ],
+    "clear": [
+      "0xb19",
+      "0x8ee",
+      "0x8e6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xaf1": 1,
+          "0xb19": 0,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb19": 1
+        }
+      },
+      "max": 24,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "relay-complete"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb19": 1,
+          "0x8ee": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "spar-deferred"
+    }
+  ]
+}

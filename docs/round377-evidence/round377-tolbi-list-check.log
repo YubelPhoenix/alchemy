@@ -1,0 +1,4 @@
+   0.0s  ACTOR_TOLBI_SARAH says MsgWeyardSarahListOffer
+   2.5s  ACTOR_TOLBI_SARAH says MsgWeyardSarahListAsk
+   5.0s  ACTOR_TOLBI_SARAH asks MsgWeyardSarahListChoice: yes -> 1 beats, no -> 1 beats (longer branch timed)
+about 10.0 s; ok

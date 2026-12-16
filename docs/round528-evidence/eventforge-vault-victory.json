@@ -1,0 +1,111 @@
+{
+  "name": "Vault_SarahVictoryStaging",
+  "doc": "Existing return: parent positions actors before transition and owns pending, reward and departure flags. Existing Sarah voice/mugshot wrapper retained.",
+  "scene": "SceneId_Vault",
+  "map": "Field_Map017",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_VAULT_SARAH"
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_PARTY_LEADER": [
+        392,
+        360
+      ],
+      "ACTOR_VAULT_SARAH": [
+        424,
+        360
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "3": [
+        280,
+        326,
+        496,
+        390
+      ]
+    }
+  },
+  "beats": [
+    {
+      "camera": [
+        392,
+        388
+      ]
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_VAULT_SARAH"
+    },
+    {
+      "face": "ACTOR_VAULT_SARAH",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_VAULT_SARAH",
+      "msg": "MsgDarkSarahVaultBeaten",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "walk": "ACTOR_VAULT_SARAH",
+      "to": [
+        440,
+        360
+      ]
+    },
+    {
+      "walk": "ACTOR_VAULT_SARAH",
+      "to": [
+        440,
+        280
+      ]
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": false,
+    "actor_bounds": {
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_VAULT_SARAH": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "3": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          23
+        ],
+        "visible": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_VAULT_SARAH"
+        ],
+        "occluders": [
+          [
+            48,
+            -16,
+            88,
+            23
+          ]
+        ]
+      }
+    }
+  }
+}

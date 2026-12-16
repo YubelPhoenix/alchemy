@@ -1,0 +1,36 @@
+#include "types.h"
+
+struct PuzzleCell {
+  u8 kind;
+  u8 blocked;
+  u8 state;
+  u8 occupied;
+};
+
+struct SceneState {
+  struct PuzzleCell cells[88];
+  u8 unk160[4];
+  s16 firstId;
+  s16 endId;
+  u16 tileEntry;
+  s8 redrawA;
+  s8 redrawB;
+  s16 originX;
+  s16 originZ;
+};
+
+extern struct SceneState gSceneState;
+
+void Func_0200567c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+
+static __inline__ void Map_Copy(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+  /* FAKEMATCH: forwarded inline; see scene_call.h. */
+  Func_0200567c(a, b, c, d, e, f);
+}
+
+void Func_020046c8(void) {
+  if (gSceneState.redrawB != 0) {
+    Map_Copy(0, 12, 1, 1, gSceneState.originX + 7, gSceneState.originZ - 2);
+    gSceneState.redrawB = 0;
+  }
+}

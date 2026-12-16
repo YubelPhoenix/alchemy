@@ -1,0 +1,47 @@
+{
+ "map": "Field_FabSepulcherF2",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 4,
+   "gz": 25,
+   "metatile": 7,
+   "similarity": 1.0,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H4_invisible_straight_barrier",
+   "cls": "probable",
+   "gx": 4,
+   "gz": 17,
+   "run": 4,
+   "axis": "x",
+   "why": "4 collinear blocked cells whose art is walkable elsewhere"
+  },
+  {
+   "kind": "H4_invisible_straight_barrier",
+   "cls": "probable",
+   "gx": 4,
+   "gz": 18,
+   "run": 4,
+   "axis": "x",
+   "why": "4 collinear blocked cells whose art is walkable elsewhere"
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 7,
+   "gz": 23,
+   "metatile": 16,
+   "why": "metatile 16 is walkable in 15/16 placements but blocked here",
+   "walkable_neighbours": 2,
+   "also": [
+    "H6_blocked_but_art_matches_open_neighbour"
+   ]
+  }
+ ],
+ "missed_known": []
+}

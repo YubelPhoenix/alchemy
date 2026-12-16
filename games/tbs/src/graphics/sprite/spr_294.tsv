@@ -1,0 +1,4 @@
+anim	frame 0 6, hold
+anim	frame 0 60, hold
+anim	frame 1 6, play 3
+anim	frame 2 60, hold

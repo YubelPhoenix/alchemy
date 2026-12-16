@@ -1,0 +1,91 @@
+{
+  "name": "round122-earned-caravan-correct-npc",
+  "note": "Actual native cartridge from earned filing, relocation within Kalay only; no quest flags added.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      328,
+      158
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "actor_xz": {
+          "11": [
+            328,
+            134
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "talk-first"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 26,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xb76": 1,
+          "0xb77": 1,
+          "0xa70": 1,
+          "0xa38": 0,
+          "0xb2f": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb76",
+          "0xb77",
+          "0xa70"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xb76": 1,
+          "0xb77": 1,
+          "0xa70": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

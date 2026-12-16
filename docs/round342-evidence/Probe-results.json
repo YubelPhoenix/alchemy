@@ -1,0 +1,310 @@
+[
+  {
+    "name": "Prop1-1-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-1-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-1-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-1-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-1-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-2-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-2-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-2-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-2-SW",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-3-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-3-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-3-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-4-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-4-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-4-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-4-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-5-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-5-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-5-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop1-5-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop2-1-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop3-1-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop4-1-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-E",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-N",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-NE",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-S",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-SW",
+    "passed": 0,
+    "failed": 0,
+    "unverified": 1,
+    "observed": 0
+  },
+  {
+    "name": "Prop5-1-W",
+    "passed": 1,
+    "failed": 0,
+    "unverified": 0,
+    "observed": 0
+  }
+]

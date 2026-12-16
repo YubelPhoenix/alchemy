@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 312, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 306, in main
+    r=capture(a,json.loads(Path(a.plan).read_text()),json.loads(Path(a.route).read_text()),json.loads(Path(a.scenario).read_text()))
+  File "/tmp/ashfall/tools/ashfall_devkit/scene/native_cinematic.py", line 229, in capture
+    if problem: raise ValueError(problem)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: SceneId_Altin uses Field_Map075, not Field_Map077

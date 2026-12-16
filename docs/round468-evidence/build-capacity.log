@@ -1,0 +1,7 @@
+ADVISORY resource_44f.elf: 30300/32768 bytes, 2468 bytes free
+ADVISORY resource_44f.elf: 30300/32768 bytes, 2468 bytes free
+ADVISORY resource_44f.elf     used=30300 free= 2468 growth=new
+OK       resource_3c0.elf     used=16272 free=16496 growth=+8482 B
+4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081  out/tbs-en/tbs-en.gba
+4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081  out/tbs-en/tbs-en.gba
+bd30b0549d722fb64a4e13d60e8abf7958d7366476b6e410ddba6245f25dd364  out/tbs-en/tbs-en.elf

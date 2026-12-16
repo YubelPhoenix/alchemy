@@ -1,0 +1,876 @@
+{
+ "status": "passed",
+ "evidence": "STATIC (collision model, tables, composite limits); native play is the runner scenario",
+ "maps": [
+  {
+   "spec": "caer_vareth_in05",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "reachable_cells": 56
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.32,
+      "occupied_share": 0.654,
+      "largest_open_square": 5,
+      "placements": 1,
+      "prefab_use": {
+       "room_01": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      17,
+      16
+     ],
+     "metatiles": 227,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in01",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "reachable_cells": 56
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.32,
+      "occupied_share": 0.654,
+      "largest_open_square": 5,
+      "placements": 1,
+      "prefab_use": {
+       "room_01": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      17,
+      16
+     ],
+     "metatiles": 227,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in04",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       10
+      ]
+     ],
+     "reachable_cells": 30
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.367,
+      "occupied_share": 0.668,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_03": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      14,
+      14
+     ],
+     "metatiles": 197,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in03",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "reachable_cells": 56
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.32,
+      "occupied_share": 0.654,
+      "largest_open_square": 5,
+      "placements": 1,
+      "prefab_use": {
+       "room_01": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      17,
+      16
+     ],
+     "metatiles": 227,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 9
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 1936
+    },
+    "islands": {
+     "status": "warning",
+     "found": [
+      {
+       "cells": 6,
+       "at": [
+        14,
+        20
+       ]
+      },
+      {
+       "cells": 9,
+       "at": [
+        29,
+        32
+       ]
+      },
+      {
+       "cells": 6,
+       "at": [
+        44,
+        32
+       ]
+      }
+     ]
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {
+      "tolbi_house_b": 2,
+      "tolbi_dome": 2,
+      "tolbi_cottage": 1,
+      "tolbi_house": 1,
+      "tolbi_inn": 1,
+      "tolbi_shop": 1
+     },
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.0,
+      "occupied_share": 0.108,
+      "largest_open_square": 13,
+      "placements": 26,
+      "prefab_use": {
+       "tolbi_house_b": 2,
+       "tolbi_dome": 2,
+       "tolbi_cottage": 1,
+       "tolbi_house": 1,
+       "palm_grove": 3,
+       "palm": 14,
+       "fountain": 1,
+       "tolbi_inn": 1,
+       "tolbi_shop": 1
+      },
+      "mean_nearest_neighbour": 5.32,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      52,
+      42
+     ],
+     "metatiles": 264,
+     "metatile_limit": 4095,
+     "shapes": 17,
+     "shape_limit": 256,
+     "actors": 9,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in07",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       12
+      ],
+      [
+       4,
+       13
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       9,
+       13
+      ],
+      [
+       11,
+       4
+      ],
+      [
+       12,
+       3
+      ],
+      [
+       12,
+       4
+      ],
+      [
+       13,
+       3
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       14,
+       10
+      ]
+     ],
+     "reachable_cells": 51
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.285,
+      "occupied_share": 0.764,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_04": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      16
+     ],
+     "metatiles": 240,
+     "metatile_limit": 4095,
+     "shapes": 13,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in06",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       10
+      ]
+     ],
+     "reachable_cells": 30
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.367,
+      "occupied_share": 0.668,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_03": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      14,
+      14
+     ],
+     "metatiles": 197,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in02",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       5
+      ],
+      [
+       4,
+       4
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       10,
+       10
+      ]
+     ],
+     "reachable_cells": 30
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.367,
+      "occupied_share": 0.668,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_03": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      14,
+      14
+     ],
+     "metatiles": 197,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  },
+  {
+   "spec": "caer_vareth_in08",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       12,
+       13
+      ],
+      [
+       13,
+       13
+      ]
+     ],
+     "reachable_cells": 56
+    },
+    "islands": {
+     "status": "passed",
+     "found": []
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.32,
+      "occupied_share": 0.654,
+      "largest_open_square": 5,
+      "placements": 1,
+      "prefab_use": {
+       "room_01": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      17,
+      16
+     ],
+     "metatiles": 227,
+     "metatile_limit": 4095,
+     "shapes": 6,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    }
+   }
+  }
+ ],
+ "flags": {
+  "status": "passed",
+  "generated": 0,
+  "outside_owner_range": {},
+  "duplicate_values": {},
+  "duplicates": 0,
+  "note": "duplicates predating the generators are listed as a warning, not caused here"
+ },
+ "summary": {
+  "caer_vareth_in05": [],
+  "caer_vareth_in01": [],
+  "caer_vareth_in04": [],
+  "caer_vareth_in03": [],
+  "caer_vareth": [
+   "islands"
+  ],
+  "caer_vareth_in07": [],
+  "caer_vareth_in06": [],
+  "caer_vareth_in02": [],
+  "caer_vareth_in08": []
+ }
+}

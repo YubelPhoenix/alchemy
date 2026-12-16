@@ -1,0 +1,91 @@
+{
+  "name": "Crossbone existing Catch Nut approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsle",
+    "entrance": 1,
+    "xz": [
+      344,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xfd7"
+    ],
+    "shortcut_l": "0x94"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb5"
+      ]
+    },
+    {
+      "wait": 1
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "shot": "facing"
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 2.5
+    },
+    {
+      "shot": "cast"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.6
+    },
+    {
+      "shot": "result"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xfd7": 1
+        },
+        "item_delta": {
+          "0xb5": 1
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.12,
+      "wait": 2.5
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xfd7": 1
+        },
+        "item_delta": {
+          "0xb5": 1
+        }
+      }
+    },
+    {
+      "shot": "duplicate-control"
+    }
+  ]
+}

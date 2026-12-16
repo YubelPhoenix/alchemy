@@ -1,0 +1,69 @@
+{
+  "name": "Altin_SarahRoadExchange",
+  "doc": "Pre-Kalay optional contact; no medicine, flood, or relief mutation.",
+  "actors": [
+    "ACTOR_WEYARD_SARAH_ALTIN",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_SARAH_ALTIN_MET",
+  "beats": [
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahAltinOpening",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahAltinIsaac",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahAltinAnswer",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahAltinWarning",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahAltinReply",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "dir": "EAST",
+      "frames": 12
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Round73 Heart-side audience",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      376,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c",
+      "0xa02"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "walk_to": [
+        376,
+        168
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "heart-side-start"
+    },
+    {
+      "shot": "heart-addresses-mystery"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 389,
+        "flags": {
+          "0xa0c": 1,
+          "0x8dc": 0
+        },
+        "sequence_result": 0
+      },
+      "press": "A",
+      "max": 200,
+      "wait": 0.6,
+      "hold": 0.12,
+      "shots": true
+    },
+    {
+      "wait": 10
+    }
+  ]
+}

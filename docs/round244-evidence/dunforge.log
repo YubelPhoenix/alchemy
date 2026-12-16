@@ -1,0 +1,68 @@
+{
+ "dungeon": "dunrath_citadel",
+ "seed": 244,
+ "out": "/tmp/r244-dunforge",
+ "floors": [
+  "dunrath_citadel_f1",
+  "dunrath_citadel_f2",
+  "dunrath_citadel_f3"
+ ],
+ "report": {
+  "floors": [
+   {
+    "floor": 1,
+    "rooms": 6,
+    "reachable_rooms": 6,
+    "roles": [
+     "entry",
+     "cells",
+     "storage",
+     "archive",
+     "key",
+     "storage"
+    ],
+    "links": 7,
+    "loops": 2,
+    "reachable_cells": 448,
+    "warnings": []
+   },
+   {
+    "floor": 2,
+    "rooms": 6,
+    "reachable_rooms": 6,
+    "roles": [
+     "entry",
+     "storage",
+     "archive",
+     "cells",
+     "storage",
+     "treasure"
+    ],
+    "links": 7,
+    "loops": 2,
+    "reachable_cells": 390,
+    "warnings": []
+   },
+   {
+    "floor": 3,
+    "rooms": 6,
+    "reachable_rooms": 6,
+    "roles": [
+     "entry",
+     "archive",
+     "cells",
+     "storage",
+     "archive",
+     "boss"
+    ],
+    "links": 7,
+    "loops": 2,
+    "reachable_cells": 513,
+    "warnings": []
+   }
+  ],
+  "problems": [],
+  "status": "passed",
+  "evidence": "STATIC (collision model and room graph); native play is the runner scenario"
+ }
+}

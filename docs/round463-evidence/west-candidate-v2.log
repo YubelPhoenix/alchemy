@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "error": null,
+  "speakers": [
+    16,
+    17
+  ],
+  "metrics": {
+    "first": {
+      "samples": 120,
+      "unknown_frames": [],
+      "clipped_samples": 0,
+      "peak_pair_overlap": 0,
+      "peak_window_overlap": 0,
+      "candlekeeper_x": [
+        160.01724243164062
+      ]
+    },
+    "second": {
+      "samples": 120,
+      "unknown_frames": [],
+      "clipped_samples": 0,
+      "peak_pair_overlap": 0,
+      "peak_window_overlap": 0,
+      "candlekeeper_x": [
+        160.01724243164062
+      ]
+    }
+  },
+  "anchor_restored": true
+}

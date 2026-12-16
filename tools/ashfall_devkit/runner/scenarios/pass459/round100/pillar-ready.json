@@ -1,0 +1,79 @@
+{
+  "name": "Round100 Vault Cave pillar-ready",
+  "note": "Diagnostic puzzle state; not natural progression. No memory writes after startup.",
+  "requires_symbols": [
+    "MsgVaultCavePillarExtinguished",
+    "MsgVaultCavePillarWaterClue",
+    "MsgVaultCaveSwitchAlreadySet"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VaultCaveMouth",
+    "entrance": 5,
+    "xz": [
+      280,
+      200
+    ],
+    "flags": [],
+    "clear": [
+      "0x9aa",
+      "0x207"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VaultCaveMouth",
+        "flags": {
+          "0x9aa": 0,
+          "0x207": 0
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "feedback"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VaultCaveMouth",
+        "flags": {
+          "0x9aa": 0,
+          "0x207": 0
+        }
+      }
+    },
+    {
+      "shot": "after"
+    }
+  ]
+}

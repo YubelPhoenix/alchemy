@@ -1,0 +1,3 @@
+R475 baseline failure: 13274 MsgObservatoryRelayOpen: unapproved effective text drift
+UNREGISTERED: 13274 MsgObservatoryRelayOpen 'A hidden channel shines.\\nThe archive shutter\\nslides open.{end_wait}' "The archive shutter and\\nthe ascent's service door\\nslide open.{end_wait}"
+UNREGISTERED: 13277 MsgObservatoryRelayReady 'Light now reaches the\\narchive. The shutter\\nis open.{end_wait}' 'Light reaches the archive\\nand the ascent chamber.\\nBoth shutters are open.{end_wait}'

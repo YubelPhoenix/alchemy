@@ -1,0 +1,408 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "1",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -16,
+          -34
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        256,
+        332
+      ],
+      "world_envelopes": {
+        "ACTOR_TOLBI_SARAH": [
+          208,
+          264,
+          240,
+          298
+        ]
+      }
+    },
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          16,
+          -34
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        256,
+        332
+      ],
+      "world_envelopes": {
+        "ACTOR_TOLBI_EMPYROR": [
+          240,
+          248,
+          272,
+          298
+        ]
+      }
+    },
+    {
+      "beat": "3",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          -16,
+          -60,
+          16,
+          -26
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        256,
+        332
+      ],
+      "world_envelopes": {
+        "ACTOR_PARTY_LEADER": [
+          240,
+          272,
+          272,
+          306
+        ]
+      }
+    },
+    {
+      "beat": "5",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "7",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "9",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "11",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "13",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "15",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "17",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "19",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          0,
+          -52,
+          16,
+          -26
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -84,
+          0,
+          -58
+        ],
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -32,
+          -42
+        ]
+      }
+    },
+    {
+      "beat": "20",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_TOLBI_EMPYROR": [
+          -16,
+          -100,
+          0,
+          -58
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        256,
+        332
+      ],
+      "world_envelopes": {
+        "ACTOR_TOLBI_EMPYROR": [
+          240,
+          232,
+          256,
+          274
+        ]
+      }
+    },
+    {
+      "beat": "21",
+      "branch": [],
+      "camera": [
+        256,
+        332
+      ],
+      "boxes": {
+        "ACTOR_TOLBI_SARAH": [
+          -48,
+          -68,
+          -16,
+          -34
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        256,
+        332
+      ],
+      "world_envelopes": {
+        "ACTOR_TOLBI_SARAH": [
+          208,
+          264,
+          240,
+          298
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 163,
+      "unmodeled": [
+        "11: player dialogue time",
+        "13: player dialogue time",
+        "15: player dialogue time",
+        "17: player dialogue time",
+        "19: player dialogue time",
+        "5: player dialogue time",
+        "7: player dialogue time",
+        "9: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_TOLBI_SARAH": [
+          232,
+          296
+        ],
+        "ACTOR_TOLBI_EMPYROR": [
+          248,
+          256
+        ],
+        "ACTOR_PARTY_LEADER": [
+          264,
+          304
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

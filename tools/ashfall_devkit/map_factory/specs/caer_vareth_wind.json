@@ -1,0 +1,74 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-breeze",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "capital-breeze",
+      "kind": "wind",
+      "at": [
+        592,
+        320
+      ],
+      "radius": 160,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "dawn",
+        "day",
+        "dusk",
+        "night"
+      ],
+      "rgb": [
+        160,
+        160,
+        160
+      ],
+      "transition_frames": 150,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Local wind drives two existing particle families; no extra sprite, palette, fog or blend.",
+  "wind": {
+    "period": 1200,
+    "segment": 150,
+    "velocity_knots": [
+      0,
+      16384,
+      40960,
+      24576,
+      0,
+      -24576,
+      -40960,
+      -16384,
+      0
+    ],
+    "consumers": [
+      "chimney-smoke",
+      "garden-fireflies"
+    ]
+  }
+}

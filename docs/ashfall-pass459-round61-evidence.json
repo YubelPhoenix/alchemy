@@ -1,0 +1,107 @@
+{
+  "round": 61,
+  "base": "ddf8d6be7125511870b7d23e52ca8824565b6e5e",
+  "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+  "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+  "reports": {
+    "native/closed": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "876a9662835afa2f2db40a9f6e75f305387944a332b1781bf8fb0bbd5dec6042",
+      "archive_path": "native/closed/report.json"
+    },
+    "native/force": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "991a443c65633a03da39ba6715878f8ba4ff1c566fd0c058d891b8e676482aef",
+      "archive_path": "native/force/report.json"
+    },
+    "native/move": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "154afc49adb7e1fdf12b7efa632c657e15e79fbc4cccd9e518c05466d72ddc45",
+      "archive_path": "native/move/report.json"
+    },
+    "native/open": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "387764e6151ccab7566094aa8fcfdeb0ae4f9e00ef5db3d9a05cc9c82d5b77a5",
+      "archive_path": "native/open/report.json"
+    },
+    "native/reveal": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "13186ff8abf1ae4cefbfcacb75455c3abeb195e7ca82bf154d03bf3ec9d079e8",
+      "archive_path": "native/reveal/report.json"
+    },
+    "native/wrong-move": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7064eecba5dee0bc2ca27259226cae388a812b8888d49bc68e432abffe02626",
+      "elf_sha256": "55d7d5cfc05160ca8164663c55663990d7f3b6c5b06439a77913a2f07710c72f",
+      "report_sha256": "7707598b4533f9f269fd6c61d2daf8ae2053f54abcb71ea38c99c9388ee63f26",
+      "archive_path": "native/wrong-move/report.json"
+    },
+    "native-final/closed": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "ea7d030788a0db82d5a74da4da677a6973a599151cdcfec095f27dabcef83870",
+      "archive_path": "native-final/closed/report.json"
+    },
+    "native-final/force": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "97436c77995a5b0d49ec4549a58574ec883cc1c72f1f9223cff6fe6f81499377",
+      "archive_path": "native-final/force/report.json"
+    },
+    "native-final/move": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "312e88bea4ce0663c2b935dfd8c9924a5dfaf7b2b1f5d8f182c3a0670e576c3b",
+      "archive_path": "native-final/move/report.json"
+    },
+    "native-final/open": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "53e7e3d9d8801869cf3831b3e6319d9420b7cfac4fd404a923f8fa54bce05103",
+      "archive_path": "native-final/open/report.json"
+    },
+    "native-final/reveal": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "de37f89e2c62990be8e5e298ac238fd70ed83e2eb0d998b282671da1de713e9f",
+      "archive_path": "native-final/reveal/report.json"
+    },
+    "native-final/wrong-move": {
+      "status": "passed",
+      "classification": "diagnostic (patched start, ordinary controller input)",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "363dc9cf819746f16c1ad9212b18c070b279f1be1cb68c8d8cec8393fb31ceba",
+      "archive_path": "native-final/wrong-move/report.json"
+    }
+  },
+  "base_fixture_sha256": "0856a3a7ec4b1a6e3d20d0d544a55659333eae9d7dfb7ac3ececf1617b0f83e8",
+  "host_checks": "2 exact-source tests, including all six order permutations and encoded collision before/after; 8409 story contracts, layout 0 errors; 2-map graphics audit 0 errors",
+  "limitations": "Independent diagnostic starts. Intermediate build retained. Final tests do not establish natural arrival, guardian victory/retry, complete puzzle journey from a clean start, or visual acceptance."
+}

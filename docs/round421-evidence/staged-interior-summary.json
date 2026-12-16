@@ -1,0 +1,40 @@
+[
+  {
+    "case": "gaol-day",
+    "ok": true,
+    "error": null,
+    "palettes": {
+      "field": "fbc92a3514b33292986b186ef9436b2d837681347c0bf925818ab0e3ca57f1ac",
+      "battle": null
+    }
+  },
+  {
+    "case": "gaol-night",
+    "ok": true,
+    "error": null,
+    "palettes": {
+      "field": "fbc92a3514b33292986b186ef9436b2d837681347c0bf925818ab0e3ca57f1ac",
+      "battle": null
+    }
+  },
+  {
+    "case": "gaol-identical",
+    "ok": true
+  },
+  {
+    "case": "sanctum-day",
+    "ok": false,
+    "error": "Fail('dialogue still open after max presses')",
+    "palettes": null
+  },
+  {
+    "case": "sanctum-night",
+    "ok": false,
+    "error": "Fail('dialogue still open after max presses')",
+    "palettes": null
+  },
+  {
+    "case": "sanctum-identical",
+    "ok": false
+  }
+]

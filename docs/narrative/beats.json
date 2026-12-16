@@ -1,0 +1,2233 @@
+{
+  "schema": 1,
+  "about": "Narrative beat ledger. Content (threads, beats, concealment decisions, invariants) is owned by the narrative owner (GPT/Ayre) and the author; tools/qa/beat_validator.py checks it. Seeded empty by the tooling change: only the protected file hashes and the concealment and invariant entries named in the approved design are recorded, with no reveal scheduled.",
+  "protected": [
+    {
+      "path": "tools/dark_story/approved_mystery_prebattle.txt",
+      "sha256": "38b8164176c55090cf1729e6a126202fbc00eb649c25b96ede2c0f6bc5785ef2"
+    },
+    {
+      "path": "tools/dark_story/phase118_mystery_leader.tsv",
+      "sha256": "4370e85c284608203c72e1df8453632bc6632bafd00a36f17c9dd55de2deb5c7"
+    },
+    {
+      "path": "tools/dark_story/heart_canon_pass14.json",
+      "sha256": "a37f2e4d200ca2461ecce890221867aded967d1909f5c87cfc64dc31074a7fbd"
+    }
+  ],
+  "concealed": [
+    {
+      "subject": "masanari",
+      "terms": [
+        "Masanari"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "yatagarasu",
+      "terms": [
+        "Yatagarasu"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "mystery-identity",
+      "terms": [
+        "Empyror",
+        "High Empyror"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "jezera",
+      "terms": [
+        "Jezera"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "convergence",
+      "terms": [],
+      "reveal_beat": null,
+      "approved_by": null
+    }
+  ],
+  "invariants": [
+    {
+      "id": "isaac-pursuit-gap",
+      "text": "Isaac's pursuit gap is preserved; to be worded by the narrative owner."
+    }
+  ],
+  "threads": [
+    {
+      "id": "rift-throne-aftermath",
+      "name": "Heart and ??? after the paired throne battle",
+      "beats": [
+        {
+          "status": "implemented",
+          "reveals": [],
+          "fires_on": {
+            "scene": "umbral_rift.c"
+          },
+          "evidence": [
+            "docs/ashfall-round156-throne-aftermath.md",
+            "tools/qa/test_round156_throne_aftermath.py",
+            "tools/qa/test_pass459_heart_veilrest.py"
+          ],
+          "regressions": [],
+          "id": "rift-aftermath-apology",
+          "route": "optional",
+          "summary": "After the paired optional throne victory, Heart apologizes to her commander and looks away before answering the reprimand.",
+          "messages": [
+            11137,
+            11138,
+            11139
+          ],
+          "requires": [],
+          "must_precede": [
+            "rift-aftermath-order"
+          ]
+        },
+        {
+          "status": "implemented",
+          "reveals": [],
+          "fires_on": {
+            "scene": "umbral_rift.c"
+          },
+          "evidence": [
+            "docs/ashfall-round156-throne-aftermath.md",
+            "tools/qa/test_round156_throne_aftermath.py",
+            "tools/qa/test_pass459_heart_veilrest.py"
+          ],
+          "regressions": [],
+          "id": "rift-aftermath-suhalla-debt",
+          "route": "conditional",
+          "condition": "Verified paired throne victory and FLAG_DARK_HEART_BEATEN; the advance and retreat also require normal victory-return actor anchors.",
+          "summary": "Heart invokes the earned Suhalla duel and challenges Isaac; if normal anchors are loaded she steps toward him.",
+          "messages": [
+            12985
+          ],
+          "requires": [
+            "rift-aftermath-apology"
+          ],
+          "must_precede": [
+            "rift-aftermath-order"
+          ]
+        },
+        {
+          "status": "implemented",
+          "reveals": [],
+          "fires_on": {
+            "scene": "umbral_rift.c"
+          },
+          "evidence": [
+            "docs/ashfall-round156-throne-aftermath.md",
+            "tools/qa/test_round156_throne_aftermath.py",
+            "tools/qa/test_pass459_heart_veilrest.py"
+          ],
+          "regressions": [],
+          "id": "rift-aftermath-order",
+          "route": "optional",
+          "summary": "The commander refuses Heart permission to finish Isaac. Heart obeys; any advance is reversed before the pair depart.",
+          "messages": [
+            12986,
+            11153,
+            11154
+          ],
+          "requires": [
+            "rift-aftermath-apology"
+          ],
+          "must_precede": []
+        }
+      ]
+    },
+    {
+      "id": "aja-palace-negotiation",
+      "name": "Aja exploits military supply dependence",
+      "beats": [
+        {
+          "status": "implemented",
+          "route": "optional",
+          "reveals": [],
+          "fires_on": {
+            "scene": "babi_palace.c"
+          },
+          "evidence": [
+            "docs/ashfall-round158-aja-staging.md",
+            "docs/aja/palace-round158-beats.json",
+            "tools/qa/test_round158_aja_staging.py"
+          ],
+          "regressions": [],
+          "id": "aja-palace-demand",
+          "summary": "Aja offers grain for military route records; the quartermaster reacts to the demand.",
+          "messages": [
+            11384,
+            11385,
+            11386
+          ],
+          "requires": [],
+          "must_precede": [
+            "aja-palace-concession"
+          ]
+        },
+        {
+          "status": "implemented",
+          "route": "optional",
+          "reveals": [],
+          "fires_on": {
+            "scene": "babi_palace.c"
+          },
+          "evidence": [
+            "docs/ashfall-round158-aja-staging.md",
+            "docs/aja/palace-round158-beats.json",
+            "tools/qa/test_round158_aja_staging.py"
+          ],
+          "regressions": [],
+          "id": "aja-palace-concession",
+          "summary": "Isaac objects, Aja calmly redirects the pressure to the officer, who hesitates and grants the records; the existing optional witness flag is set.",
+          "messages": [
+            11387,
+            11388,
+            11389,
+            11390
+          ],
+          "requires": [
+            "aja-palace-demand"
+          ],
+          "must_precede": []
+        }
+      ]
+    },
+    {
+      "id": "ash-landfall-rumor",
+      "name": "Ash Jenna exploits the mistaken Tolbi rumor",
+      "beats": [
+        {
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Original pre-Colosso landfall gates: crossing, Lamakan finale, campaign search decision, neither rumor interview nor decoy already complete, decoy actor present.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay_tolbi_docks.c"
+          },
+          "evidence": [
+            "docs/ashfall-round160-ash-landfall-staging.md",
+            "docs/ash_jenna/landfall-round160-beats.json",
+            "tools/qa/test_round160_ash_landfall_staging.py",
+            "tools/qa/test_pass459_ash_landfall.py"
+          ],
+          "regressions": [],
+          "id": "ash-landfall-witness-refusal",
+          "summary": "Ash Jenna demands the rumor be repeated; the witness shakes his head and denies eyewitness knowledge.",
+          "messages": [
+            12966,
+            13121
+          ],
+          "requires": [],
+          "must_precede": [
+            "ash-landfall-mockery"
+          ]
+        },
+        {
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Original pre-Colosso landfall gates: crossing, Lamakan finale, campaign search decision, neither rumor interview nor decoy already complete, decoy actor present.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay_tolbi_docks.c"
+          },
+          "evidence": [
+            "docs/ashfall-round160-ash-landfall-staging.md",
+            "docs/ash_jenna/landfall-round160-beats.json",
+            "tools/qa/test_round160_ash_landfall_staging.py",
+            "tools/qa/test_pass459_ash_landfall.py"
+          ],
+          "regressions": [],
+          "id": "ash-landfall-mockery",
+          "summary": "Isaac recognizes the manipulation; Ash Jenna mocks his reaction and turns away before departing. No interview credit or new knowledge of Jenna.",
+          "messages": [
+            12967,
+            12968
+          ],
+          "requires": [
+            "ash-landfall-witness-refusal"
+          ],
+          "must_precede": []
+        }
+      ]
+    },
+    {
+      "id": "kegare-xian-identity",
+      "name": "Kegare appropriates Mia’s name in Xian",
+      "beats": [
+        {
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing optional pre-Colosso relief availability, completed crate placement, Mia in party; physical direction only on successful temporary actor stage.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c"
+          },
+          "evidence": [
+            "docs/ashfall-round162-kegare-xian-staging.md",
+            "docs/kegare/xian-round162-beats.json",
+            "tools/qa/test_round162_kegare_xian_staging.py",
+            "tools/qa/test_pass457_mogall_xian_identity.py"
+          ],
+          "regressions": [],
+          "id": "xian-mia-rejects-name-claim",
+          "summary": "Mia rejects misuse of her name despite recognizing the benefit of the relief supplies.",
+          "messages": [
+            12907
+          ],
+          "requires": [],
+          "must_precede": [
+            "xian-kegare-dismisses-name-claim"
+          ]
+        },
+        {
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing optional pre-Colosso relief availability, completed crate placement, Mia in party; physical direction only on successful temporary actor stage.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c"
+          },
+          "evidence": [
+            "docs/ashfall-round162-kegare-xian-staging.md",
+            "docs/kegare/xian-round162-beats.json",
+            "tools/qa/test_round162_kegare_xian_staging.py",
+            "tools/qa/test_pass457_mogall_xian_identity.py"
+          ],
+          "regressions": [],
+          "id": "xian-kegare-dismisses-name-claim",
+          "summary": "Kegare dismisses Mia’s objection, turning toward Isaac when physical staging is available; relief and attribution remain independent.",
+          "messages": [
+            12908
+          ],
+          "requires": [
+            "xian-mia-rejects-name-claim"
+          ],
+          "must_precede": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-road-watch",
+      "name": "Sarah follows the Xian road watch",
+      "beats": [
+        {
+          "id": "sarah-road-watch-tolbi",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earned Xian witness report not yet relayed; optional Sarah Tolbi talk.",
+          "summary": "Isaac delivers the road watch clue to Sarah at Tolbi if missed in Kalay.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xb2b"
+          },
+          "messages": [
+            12664,
+            12665,
+            12666
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round185-sarah-watch-payoff.md",
+            "tools/qa/test_round185_sarah_watch.py"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-road-watch-payoff",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "First post-Venus Sarah eyewitness report, Xian witness earned and previously relayed.",
+          "summary": "Sarah reports that two travelers found shelter by the lamp; no proof of missing people’s fate.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xb39"
+          },
+          "messages": [
+            13216,
+            13217,
+            13218
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round185-sarah-watch-payoff.md",
+            "tools/qa/test_pass457_sarah_lalivero_return.py"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-altin-road-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After drained Altin, before Lamakan and first Kalay arrival; prior Vault meeting.",
+          "summary": "Sarah helps in town and investigates travelers; Isaac asks questions and warns about desert.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c",
+            "flag": "0xbc1"
+          },
+          "messages": [
+            13561,
+            13562,
+            13563,
+            13564,
+            13565
+          ],
+          "requires": [],
+          "must_precede": [
+            "sarah-altin-road-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round359-sarah-midgame.md",
+            "tools/qa/test_round359_sarah_altin.py"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-altin-road-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "First Sarah Kalay discussion and witnessed Altin encounter.",
+          "summary": "Sarah reports that the westbound travelers did not see the girl.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay.c"
+          },
+          "messages": [
+            13566
+          ],
+          "requires": [
+            "sarah-altin-road-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round359-sarah-midgame.md",
+            "tools/qa/test_round359_sarah_altin.py"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "heart-kalay-confidence",
+      "name": "Heart privately asks Isaac for time",
+      "beats": [
+        {
+          "id": "heart-kalay-private-confidence",
+          "status": "implemented",
+          "route": "optional",
+          "summary": "Heart asks Isaac for privacy. Yes and no persist and alter the existing Suhalla reunion response; neither changes mandatory progression, independent Survey evidence, or the duel.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay.c",
+            "flag": "0xa2e"
+          },
+          "messages": [
+            13221,
+            13222,
+            13223,
+            13224,
+            13225
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round189-heart-confidence.md",
+            "tools/qa/test_round189_heart_confidence.py",
+            "docs/ashfall-round374-heart-choice.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-venus-eyewitness",
+      "name": "Sarah hears the Venus Lighthouse eyewitness report",
+      "beats": [
+        {
+          "id": "sarah-venus-eyewitness-response",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "First optional Lalivero conversation after the party returns from Venus; eyewitness report not already shared.",
+          "summary": "Isaac reports Sheba’s fall and Felix’s attempt to reach her. Sarah resolves to search for both without knowing their fate.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xb39"
+          },
+          "messages": [
+            12742,
+            12743,
+            12788,
+            12789
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round193-sanctum-sarah.md",
+            "tools/qa/test_pass457_sarah_venus_report.py"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "aja-xian-silk-bargain",
+      "name": "Aja uses negotiated supply leverage before Altin",
+      "beats": [
+        {
+          "id": "aja-xian-bargain",
+          "status": "verified",
+          "route": "optional",
+          "summary": "Aja offers a protected advance and escort for half the village stock, the silk merchant retains his own drivers, Isaac questions her risk. The witness flag is earned after the bargain.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xb91"
+          },
+          "messages": [
+            13249,
+            13250,
+            13251,
+            13252,
+            13253,
+            13254,
+            13255,
+            13256
+          ],
+          "requires": [],
+          "must_precede": [
+            "aja-tolbi-xian-contrast"
+          ],
+          "evidence": [
+            "docs/ashfall-round195-aja-xian.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round195/xian-south.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round195/xian-north.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "aja-tolbi-xian-contrast",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing optional Tolbi docks encounter and previously witnessed Xian bargain (0xb91 set).",
+          "summary": "Isaac contrasts the Xian escort offer with the Tolbi merchant’s predicament; Aja distinguishes a negotiated investment from the debtor’s prior deed. No claim about the Altin employer.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay_tolbi_docks.c",
+            "flag": "0xb91"
+          },
+          "messages": [
+            13258,
+            13259
+          ],
+          "requires": [
+            "aja-xian-bargain"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round195-aja-xian.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round195/tolbi-carried.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round195/tolbi-unearned.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "kegare-lalivero-farewell",
+      "name": "Mia retains agency and holds Kegare accountable",
+      "beats": [
+        {
+          "id": "kegare-lalivero-accountable-farewell",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Optional Lalivero Kegare challenge accepted and victory earned; trust callback only with existing trust flag.",
+          "summary": "Mia retains her choices even if Psynergy is sealed, recognizes Kegare’s loneliness but challenges her harmful conduct. The prior trust request to share Kegare’s name remains conditional.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0x8e9"
+          },
+          "messages": [
+            10821,
+            10886,
+            10932,
+            10933,
+            11248,
+            11249,
+            11252,
+            11253
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round197-kegare-farewell.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round197/trust-farewell.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round197/unseen-farewell.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "aja-kegare-xian-escort",
+      "name": "Aja and Kegare negotiate relief transport",
+      "beats": [
+        {
+          "id": "aja-kegare-xian-escort-bargain",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Earlier optional Xian silk bargain witnessed, crate placement complete and Mia confrontation resolved, both actors available at original positions and leader in validated orchard approach.",
+          "summary": "Aja offers one guard for a day; Isaac questions what happens on a blocked road, and Aja instructs the carts to turn back if unsafe. Kegare seeks recognition independently. Relief flag set after exchange; no physical escort simulation or concealed identity reveal.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xa3f"
+          },
+          "messages": [
+            13260,
+            13261,
+            13262,
+            13394,
+            13395,
+            13263,
+            13264
+          ],
+          "requires": [
+            "aja-xian-bargain",
+            "xian-kegare-dismisses-name-claim"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round203-aja-kegare.md",
+            "tools/ashfall_devkit/scene/plans/round203-aja-kegare.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round203/aja-kegare.json",
+            "docs/ashfall-round236-xian-exchange.md",
+            "tools/ashfall_devkit/scene/plans/round236-aja-kegare.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round236/connected-south.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-ash-lalivero",
+      "name": "Sarah challenges Ash Jenna’s taunt",
+      "beats": [
+        {
+          "id": "sarah-ash-lalivero-exchange",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing post-Venus Ash Jenna farewell triggered while Sarah remains at her ordinary anchor and Ash Jenna is present at her ordinary anchor.",
+          "summary": "Sarah asks whether survivors came ashore; Ash Jenna denies seeing them and tries to undermine Sarah’s resolve. Sarah refuses to abandon the search. No new eyewitness proof or identity reveal.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xa0a"
+          },
+          "messages": [
+            13284,
+            13285,
+            13286,
+            13287,
+            13288
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round212-sarah-ash.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round212/exchange.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round212/sarah-departed.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-ash-lalivero-followup",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Player witnessed optional Sarah/Ash exchange, then speaks to Sarah before her departure; old coda completion does not prove witness.",
+          "summary": "Isaac names the attempt to discourage Sarah. She commits to meeting the next boat herself; no claim about survivors or identities.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xbb5"
+          },
+          "messages": [
+            13485,
+            13486
+          ],
+          "requires": [
+            "sarah-ash-lalivero-exchange"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round340-sarah-connected.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-aja-tolbi",
+      "name": "Sarah questions Aja about the harbor",
+      "beats": [
+        {
+          "id": "sarah-aja-tolbi-exchange",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Aja dock negotiation witnessed; Sarah list request active, verified and not closed; Sarah not defeated, Colosso not over, both actors at ordinary encounter anchors.",
+          "summary": "Sarah asks about missing travelers; Aja distinguishes hired workers from testimony, and Sarah asserts her independence. No claim of new eyewitness evidence or confirmed identity. Aja departs before the original list report.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xa5d"
+          },
+          "messages": [
+            13289,
+            13290,
+            13291,
+            13292,
+            13293
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round216-sarah-aja.md",
+            "tools/ashfall_devkit/scene/plans/round216-sarah-aja.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round216/exchange.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round216/aja-approach.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-heart-survey",
+      "name": "Sarah and Heart in the excavation",
+      "beats": [
+        {
+          "id": "sarah-heart-survey-exchange",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Crew returned tools, records compared, tunnel survey and Heart return completed, Sarah Kalay spar completed; before Colosso and later Heart/Rift beats; not previously seen.",
+          "summary": "Heart recognizes and threatens Isaac, restraining herself for her present objective. Isaac challenges her grievance, Sarah directly asks Isaac to let her question Heart and Isaac warns her; then Sarah proposes a practical bargain; Heart dismisses her as a liability. Sarah resolves to investigate independently. No concealed identity, fragment origin, or mandatory dependency is established.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "survey_excavation_scene.inc",
+            "flag": "0xb9e"
+          },
+          "messages": [
+            13358,
+            13359,
+            13360,
+            13361,
+            13362,
+            13363,
+            13364,
+            13365,
+            13366,
+            13367
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round222-survey-relationships.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round222/sarah-heart.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round222/heart-approach.json",
+            "docs/ashfall-round225-survey-continuity.md",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round225/sarah-heart.json",
+            "tools/ashfall_devkit/runner/scenarios/pass459/round225/heart-approach.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "hollow-crown-succession",
+      "name": "Hollow Crown — royal burial testimony",
+      "beats": [
+        {
+          "id": "hollow-crown-caretaker",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Dunrath record 0xba2 earned",
+          "summary": "Caretaker reports both processions and directs Isaac to stonecarver.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_hollow_crown.inc",
+            "flag": "0xba4"
+          },
+          "messages": [
+            13400,
+            13401,
+            13402
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round239-hollow-crown.md",
+            "docs/maritime-redevelopment/round239/evidence/connected-seal.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "hollow-crown-stonecarver",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Caretaker testimony 0xba4 earned",
+          "summary": "Stonecarver describes cutting the same name twice and teaches near-arch Reveal.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_hollow_crown.inc",
+            "flag": "0xba5"
+          },
+          "messages": [
+            13405,
+            13406,
+            13407
+          ],
+          "requires": [
+            "hollow-crown-caretaker"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round239-hollow-crown.md",
+            "docs/maritime-redevelopment/round239/evidence/connected-seal.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "hollow-crown-memorial",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Seal opened 0xba6 after inscription and nearby Reveal",
+          "summary": "Memorial hints at two crowns and the returned king; Isaac questions the claim; Sepulcher clue. No identity established.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_hollow_crown.inc",
+            "flag": "0xba7"
+          },
+          "messages": [
+            13410,
+            13411,
+            13412
+          ],
+          "requires": [
+            "hollow-crown-stonecarver"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round239-hollow-crown.md",
+            "docs/maritime-redevelopment/round239/evidence/connected-seal.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sepulcher-oath",
+      "name": "Sepulcher of Kings — the ancient royal oath",
+      "beats": [
+        {
+          "id": "sepulcher-east",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Hollow Crown proof 0xba7 earned",
+          "summary": "Eastern oath restricts crown to living successors. Isaac recognizes law.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_sepulcher.inc",
+            "flag": "0xba8"
+          },
+          "messages": [
+            13419,
+            13420
+          ],
+          "requires": [
+            "hollow-crown-memorial"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round240-sepulcher.md",
+            "docs/maritime-redevelopment/round240/evidence/connected-rites.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sepulcher-west",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Hollow Crown proof 0xba7 earned",
+          "summary": "Western oath forbids recalling the dead across threshold. Isaac notes their fear.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_sepulcher.inc",
+            "flag": "0xba9"
+          },
+          "messages": [
+            13422,
+            13423
+          ],
+          "requires": [
+            "hollow-crown-memorial"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round240-sepulcher.md",
+            "docs/maritime-redevelopment/round240/evidence/connected-rites.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sepulcher-first-crown",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Both inscriptions and aligned Force earned",
+          "summary": "First-crown oath mentions boundary between lands unseen; Isaac questions returned king. No culprit or identity revealed.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "quest_sepulcher.inc",
+            "flag": "0xbac"
+          },
+          "messages": [
+            13429,
+            13430,
+            13431
+          ],
+          "requires": [
+            "sepulcher-east",
+            "sepulcher-west"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round240-sepulcher.md",
+            "docs/maritime-redevelopment/round240/evidence/connected-rites.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "jezera-optional-aid",
+      "name": "Burgundy visitor — aid and player agency",
+      "beats": [
+        {
+          "id": "jezera-veylan-aid-choice",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing Port Veylan visitor gate: Nythera first meeting flag 0xcfa, not yet received aid 0xcfb",
+          "summary": "Isaac questions the visitor after her attack; she offers a Vial and he can decline. A successful claim sets the existing aid flag; no concealed identity revealed.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "northroad.c",
+            "flag": "0xcfb"
+          },
+          "messages": [
+            13444,
+            13445,
+            13446,
+            13447
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/round244-evidence/accept.json",
+            "docs/round244-evidence/decline-retry.json",
+            "docs/round244-evidence/full-decline.json",
+            "docs/round244-evidence/never.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-suhalla-healing-observation",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing Suhalla visitor after Nythera meeting; guard briefing complete and wounded east guard present; response depends on existing Ply aid flag. Earlier dialogue retained otherwise.",
+          "summary": "The visitor looks toward the wounded guard, suggests healing if unaided, and acknowledges the result if aid was already given. No new quest state or identity disclosure.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_gate.c"
+          },
+          "messages": [
+            13478,
+            13479
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round334-jezera-gate.md",
+            "docs/round334-evidence/hint-control.json",
+            "docs/round334-evidence/healed-control.json",
+            "docs/round334-evidence/never-met-control.json",
+            "docs/round334-evidence/pre-report.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-sarah-tolbi-dispute",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "After Colosso, Isaac has met the burgundy visitor, Sarah has not departed, and the encounter has not been witnessed; the existing Aja anchor is vacant.",
+          "summary": "Sarah asks about missing people; the visitor dismisses humans, Isaac objects and offers Sarah help; Sarah seeks a different witness.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xbba"
+          },
+          "messages": [
+            13508,
+            13509,
+            13510,
+            13511,
+            13512,
+            13513,
+            13514
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/round352-evidence/exchange.json",
+            "docs/round352-evidence/east.json",
+            "docs/round352-evidence/never-met.json",
+            "docs/round352-evidence/sarah-departed.json",
+            "docs/round352-evidence/festival.json",
+            "docs/round352-evidence/repeat.json",
+            "docs/round352-evidence/initial-exchange.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-kegare-lalivero-dispute",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Return to Lalivero after witnessing Kegare help the old man; met the burgundy visitor and before Kegare challenge; talk to the visitor on the eastern street.",
+          "summary": "Jezera mocks Kegare’s familiar human appearance. Isaac distinguishes help given from the false name and challenges her contempt; Kegare remains committed to her disguise.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xbbb"
+          },
+          "messages": [
+            13515,
+            13516,
+            13517,
+            13518,
+            13519,
+            13520,
+            13521
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-kegare-mia-callback"
+          ],
+          "evidence": [
+            "docs/round354-evidence/exchange.json",
+            "docs/round354-evidence/never-met.json",
+            "docs/round354-evidence/unearned-trust.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-kegare-mia-callback",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "First accepted Lalivero challenge after witnessing the Jezera/Kegare dispute.",
+          "summary": "Mia distinguishes the old man’s gratitude from her name; Kegare doubts whether her own name would be accepted. Both prior-introduction branches retain their existing name revelation and battle entry.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13522,
+            13523
+          ],
+          "requires": [
+            "jezera-kegare-lalivero-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/round354-evidence/challenge.json",
+            "docs/round354-evidence/challenge-early.json",
+            "docs/round354-evidence/challenge-unwitnessed.json"
+          ],
+          "regressions": [
+            "docs/round354-evidence/initial-challenge-failure.json",
+            "docs/round354-evidence/intermediate-challenge-failure.json",
+            "docs/round354-evidence/intermediate-battle-unit-failure.json"
+          ]
+        },
+        {
+          "id": "jezera-aja-lalivero-dispute",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Pre-Venus Lalivero, after Suhalla gate and wounded soldiers events, previously met burgundy visitor, before captain execution witness; speak to the relocated visitor.",
+          "summary": "Jezera dismisses control of territory; Aja hints at having led a clan and learned from reaching too far. Isaac asks about her past and questions the captain, then objects to the refugee exclusion. No possession reveal.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xbbc"
+          },
+          "messages": [
+            13524,
+            13525,
+            13526,
+            13527,
+            13528,
+            13529,
+            13530,
+            13531
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-aja-execution-callback"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "jezera-aja-execution-callback",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Witness the existing captain confrontation after Jezera/Aja dispute.",
+          "summary": "Isaac recalls the captain denying the orders earlier; the established outcome and independent knowledge branches are preserved.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13532
+          ],
+          "requires": [
+            "jezera-aja-lalivero-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "jezera-ash-tolbi-dispute",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing post-Colosso Tolbi confrontation and earlier Nythera meeting; both actors present at exact positions.",
+          "summary": "Jezera dismisses attachment; Ash Jenna takes offense; Isaac rejects her threats and turns away, leading to the existing protest.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xbbd"
+          },
+          "messages": [
+            13533,
+            13534,
+            13535,
+            13536
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-ash-tolbi-recall"
+          ],
+          "evidence": [
+            "docs/round356-evidence/exchange.json",
+            "docs/round356-evidence/after-sarah.json",
+            "docs/round356-evidence/never-met.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-ash-tolbi-recall",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing Lalivero conversation, witnessed Tolbi dispute.",
+          "summary": "Ash Jenna recalls Isaac turning away and projects abandonment onto his friends. Original farewell retained for unwitnessed branch; same outcome.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13537
+          ],
+          "requires": [
+            "jezera-ash-tolbi-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/round356-evidence/recall.json",
+            "docs/round356-evidence/no-recall.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-heart-desert-dispute",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Post-Colosso, prior Nythera meeting, Heart undefeated, talk to Jezera.",
+          "summary": "Jezera mocks Heart’s fixation; Isaac rejects being judged by his face and spoken for.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_desert.c",
+            "flag": "0xbbe"
+          },
+          "messages": [
+            13538,
+            13539,
+            13540,
+            13541,
+            13542,
+            13543,
+            13544
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-heart-desert-recall"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "jezera-heart-desert-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing optional Heart challenge after witnessed dispute.",
+          "summary": "Isaac recalls the dispute after the protected recognition dialogue; Heart remains hostile.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_desert.c"
+          },
+          "messages": [
+            13545,
+            13546
+          ],
+          "requires": [
+            "jezera-heart-desert-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "jezera-kegare-xian-dispute",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Pre-Altin Xian relief available, prior Nythera meeting; optional talk to Jezera.",
+          "summary": "Jezera rejects helping humans, Isaac stands up for the relief recipients.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xbbf"
+          },
+          "messages": [
+            13547,
+            13548,
+            13549,
+            13550,
+            13551,
+            13552
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-kegare-xian-recall"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "jezera-kegare-xian-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing Lalivero dispute if earlier Xian contact witnessed.",
+          "summary": "Jezera recalls Kegare carrying supplies in Xian.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13553
+          ],
+          "requires": [
+            "jezera-kegare-xian-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "ash-jenna-mogall-escort-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Completed Mogall escort, earlier Ash meeting, before Lamakan; optional talk.",
+          "summary": "Ash tests Isaac’s willingness to return for someone, then threatens his friendships.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "mogall_forest.c",
+            "flag": "0xbc0"
+          },
+          "messages": [
+            13554,
+            13555,
+            13556,
+            13557,
+            13558,
+            13559
+          ],
+          "requires": [],
+          "must_precede": [
+            "ash-jenna-mogall-escort-recall"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "ash-jenna-mogall-escort-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing Lamakan watch scene and witnessed Mogall confrontation.",
+          "summary": "Ash recalls traveler to challenge Isaac.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lamakan_desert.c"
+          },
+          "messages": [
+            13560
+          ],
+          "requires": [
+            "ash-jenna-mogall-escort-contact"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "aja-commander-courtyard",
+      "name": "Aja and the unnamed commander — caravan dispute",
+      "beats": [
+        {
+          "id": "aja-commander-grain-dispute",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "After Colosso and supply bargain, before Babi audience and Mystery/Rift resolution; once only. No prior pair meeting required.",
+          "summary": "The commander seeks covert passage via Aja’s grain wagons; Aja refuses, Isaac directly challenges the commander over risk to drivers, and the quartermaster receives inspection orders. Later Suhalla witness-only callback; no new caravan mechanics.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "babi_palace.c",
+            "flag": "0xbaf"
+          },
+          "messages": [
+            13448,
+            13449,
+            13450,
+            13451,
+            13452,
+            13453,
+            13454,
+            13455,
+            13456,
+            13457,
+            13458,
+            13506,
+            13507
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/round256-evidence/round256-after-audience.json",
+            "docs/round256-evidence/round256-after-mystery.json",
+            "docs/round256-evidence/round256-aja-reply.json",
+            "docs/round256-evidence/round256-already-met.json",
+            "docs/round256-evidence/round256-encounter.json",
+            "docs/round256-evidence/round256-encounter-north.json",
+            "docs/round256-evidence/round256-no-early-contact.json",
+            "docs/round256-evidence/round256-no-supply.json",
+            "docs/round256-evidence/round256-quartermaster-reply.json",
+            "docs/round256-evidence/round256-supply-arrival.json",
+            "docs/round351-evidence/retry-close-0.json",
+            "docs/round351-evidence/retry-close-1.json",
+            "docs/round351-evidence/retry-supply-new.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "aja-commander-suhalla-callback",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing optional Suhalla command conversation and prior actual courtyard witness (0xbaf).",
+          "summary": "Isaac asks whether the unnamed woman followed the wagons, Aja confirms that no unauthorized passenger was found and grain reached the post.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla.c",
+            "flag": "0xa1b"
+          },
+          "messages": [
+            13504,
+            13505
+          ],
+          "requires": [
+            "aja-commander-grain-dispute"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/round351-evidence/retry-suhalla-0.json",
+            "docs/round351-evidence/retry-suhalla-1.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aja-ash-docks",
+      "name": "Aja and Ash Jenna — dock rumor dispute",
+      "beats": [
+        {
+          "id": "aja-ash-docks-exchange",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing pre-Colosso Aja docks negotiation, after the witnessed landfall decoy, once only; safety anchor available.",
+          "summary": "Ash Jenna pressures the merchant to fabricate a sighting of Jenna. Aja refuses, Isaac intervenes, merchant promises to warn crew; later merchant remembers his warning. No true sighting, rumor credit, new wage gate or duel.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "kalay_tolbi_docks.c",
+            "flag": "0xbb0"
+          },
+          "messages": [
+            13459,
+            13460,
+            13461,
+            13462,
+            13463,
+            13464,
+            13465,
+            13466
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/round260-evidence/already-met-control-report.json",
+            "docs/round260-evidence/connected-report.json",
+            "docs/round260-evidence/exchange-accept-report.json",
+            "docs/round260-evidence/exchange-decline-report.json",
+            "docs/round260-evidence/landfall-accept-report.json",
+            "docs/round260-evidence/landfall-decline-report.json",
+            "docs/round260-evidence/merchant-late-report.json",
+            "docs/round260-evidence/merchant-reply-report.json",
+            "docs/round260-evidence/merchant-unearned-report.json",
+            "docs/round260-evidence/no-decoy-report.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "dunrath-detention-rescue",
+      "name": "Dunrath — optional detention rescue",
+      "beats": [
+        {
+          "id": "dunrath-cell-release",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Existing admission flag and correctly directed Force cast on release post; optional third-floor annex.",
+          "summary": "A guard who disapproves of the imprisonment directs Isaac to free a prisoner; the physical cell passage opens, no evidence about the king or convergence revealed.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "northroad.c",
+            "flag": "0xbb6"
+          },
+          "messages": [
+            13489,
+            13490,
+            13492
+          ],
+          "requires": [],
+          "must_precede": [
+            "dunrath-prisoner-escort"
+          ],
+          "evidence": [
+            "docs/round343-evidence/Rescue-report.json",
+            "docs/round343-evidence/Refusal-report.json"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "dunrath-prisoner-escort",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Cell released; talk to prisoner.",
+          "summary": "Prisoner leaves the cell and the sympathetic guard offers to leave with him at dusk. They remain on this floor; safe departure and regional aftermath are not implemented.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "northroad.c",
+            "flag": "0xbb7"
+          },
+          "messages": [
+            13493,
+            13494,
+            13495,
+            13496
+          ],
+          "requires": [
+            "dunrath-cell-release"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/round343-evidence/Rescue-report.json",
+            "docs/round343-evidence/Save-Review.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "wraith-spoken-recognition",
+      "name": "Wraith — optional spoken recognition",
+      "beats": [
+        {
+          "id": "wraith-maze-spoken",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Maze approach trigger and Wraith present, not already approached or defeated.",
+          "summary": "Wraith addresses Ivan by name. Ivan asks how she knows it; she vanishes.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "umbral_rift.c",
+            "flag": "0xb44"
+          },
+          "messages": [
+            13128,
+            13129
+          ],
+          "requires": [],
+          "must_precede": [
+            "wraith-ritual-reunion"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "wraith-ritual-reunion",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Ritual greeting after spoken Maze encounter, not silent glimpse alone.",
+          "summary": "Ivan recalls the earlier encounter and asks if they have met; he still does not recognize her.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "umbral_rift.c"
+          },
+          "messages": [
+            13146,
+            13147,
+            13148
+          ],
+          "requires": [
+            "wraith-maze-spoken"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/round346-evidence/Spoken-review.json",
+            "docs/round346-evidence/Glimpse-only-final.json",
+            "docs/round346-evidence/Bypass-final.json"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "heart-mystery-imil-light",
+      "title": "Distinct early Heart and High Empyror appearance",
+      "beats": [
+        {
+          "id": "heart-mystery-imil-light-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Cured Imil before Fuchin pair or later progression; no Mia solo/interlude.",
+          "summary": "High Empyror asks about the lit beacon and Psynergy; Heart resents the resemblance; Isaac challenges both.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "imil.c",
+            "flag": "0xbc2"
+          },
+          "messages": [
+            13567,
+            13568,
+            13569,
+            13570,
+            13571,
+            13572
+          ],
+          "requires": [],
+          "must_precede": [
+            "heart-mystery-imil-light-recall"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "heart-mystery-imil-light-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Imil witnessed, first Fuchin or Altin pair encounter.",
+          "summary": "Three changed greeting lines acknowledge earlier contact without skipping the established confrontation.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "fuchin_temple.c"
+          },
+          "messages": [
+            13573,
+            13574,
+            13575
+          ],
+          "requires": [
+            "heart-mystery-imil-light-contact"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "kegare-imil-glimpse",
+      "title": "Kegare concealed early contact",
+      "beats": [
+        {
+          "id": "kegare-imil-glimpse-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Cured Imil after reunion before Mogall, Mia in party.",
+          "summary": "Stranger watches Mia and asks about her place in Imil; Isaac questions her.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "imil.c",
+            "flag": "0xbc3"
+          },
+          "messages": [
+            13576,
+            13577,
+            13578,
+            13579,
+            13580
+          ],
+          "requires": [],
+          "must_precede": [
+            "kegare-imil-glimpse-recall"
+          ],
+          "evidence": [],
+          "regressions": []
+        },
+        {
+          "id": "kegare-imil-glimpse-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Imil contact witnessed, original Mogall transformation.",
+          "summary": "The repeated question lets Isaac recognize the stranger while warning Mia; the transformation remains independent.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "mogall_forest.c"
+          },
+          "messages": [
+            13581,
+            13582
+          ],
+          "requires": [
+            "kegare-imil-glimpse-contact"
+          ],
+          "must_precede": [],
+          "evidence": [],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "kegare-suhalla-road",
+      "title": "Kegare before Lalivero",
+      "beats": [
+        {
+          "id": "kegare-suhalla-road-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After Babi audience and witnessed Mogall mimicry, before gate and Lalivero.",
+          "summary": "Kegare describes being thanked as Mia; Isaac urges her to use her own name.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla.c",
+            "flag": "0xbc4"
+          },
+          "messages": [
+            13583,
+            13584,
+            13585,
+            13586,
+            13587
+          ],
+          "requires": [],
+          "must_precede": [
+            "kegare-suhalla-road-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round362-kegare-suhalla.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "kegare-suhalla-road-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Suhalla exchange witnessed, first accepted challenge.",
+          "summary": "Mia asks whether Kegare returned; Kegare admits leaving the woman waiting for Mia.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13588,
+            13589
+          ],
+          "requires": [
+            "kegare-suhalla-road-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round362-kegare-suhalla.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "jezera-mystery-xian",
+      "title": "Jezera and the High Empyror disagree in Xian",
+      "beats": [
+        {
+          "id": "jezera-mystery-xian-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After Mercury, Nythera and the early pair (Fuchin or initial Altin fallback), before first Altin drain; relief actors absent.",
+          "summary": "The High Empyror demands proof; Jezera mocks the demand; Isaac refuses both.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xbc5"
+          },
+          "messages": [
+            13590,
+            13591,
+            13592,
+            13593,
+            13594,
+            13595,
+            13596
+          ],
+          "requires": [],
+          "must_precede": [
+            "jezera-mystery-xian-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round363-jezera-empyror.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "jezera-mystery-xian-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Witnessed Xian confrontation and existing Jezera/Heart desert conversation.",
+          "summary": "Isaac recalls refusing the High Empyror; Heart refuses to explain her leader.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_desert.c"
+          },
+          "messages": [
+            13597,
+            13598
+          ],
+          "requires": [
+            "jezera-mystery-xian-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round363-jezera-empyror.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "aja-heart-suhalla",
+      "title": "Aja offers Heart safe passage for service",
+      "beats": [
+        {
+          "id": "aja-heart-suhalla-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After Babi audience and witnessed Suhalla command; prior early pair; before gate and Heart challenge.",
+          "summary": "Aja offers guidance in exchange for escort; Heart rejects new service; Isaac explains the bargain.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla.c",
+            "flag": "0xbc6"
+          },
+          "messages": [
+            13599,
+            13600,
+            13601,
+            13602,
+            13603
+          ],
+          "requires": [],
+          "must_precede": [
+            "aja-heart-suhalla-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round364-aja-heart.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "aja-heart-suhalla-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Witnessed Suhalla exchange and later Heart challenge.",
+          "summary": "Isaac recalls Heart refusing a guide; she insists on her own route.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_desert.c"
+          },
+          "messages": [
+            13604,
+            13605
+          ],
+          "requires": [
+            "aja-heart-suhalla-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round364-aja-heart.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "ash-jenna-heart-altin",
+      "title": "Heart rejects Ash Jenna’s attempt to exploit Isaac",
+      "beats": [
+        {
+          "id": "ash-jenna-heart-altin-contact",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Drained Altin, early Ash and pair witnessed, before Lamakan or Kalay.",
+          "summary": "Ash Jenna suggests targeting Isaac’s friends. Heart rejects manipulation and leaves; Isaac challenges both.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c",
+            "flag": "0xbc7"
+          },
+          "messages": [
+            13606,
+            13607,
+            13608,
+            13609,
+            13610,
+            13611,
+            13612,
+            13613,
+            13614
+          ],
+          "requires": [],
+          "must_precede": [
+            "ash-jenna-heart-altin-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round365-ash-heart.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "ash-jenna-heart-altin-recall",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Prior Altin witness, existing Lamakan encounter.",
+          "summary": "Isaac recalls Heart’s refusal. Ash Jenna turns the conversation to his attachment to Jenna.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lamakan_desert.c"
+          },
+          "messages": [
+            13615,
+            13616
+          ],
+          "requires": [
+            "ash-jenna-heart-altin-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round365-ash-heart.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "ash-jenna-kegare-xian",
+      "title": "Ash Jenna challenges Kegare’s borrowed attachment",
+      "beats": [
+        {
+          "id": "ash-jenna-kegare-xian-contact",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "After Xian relief, both early meetings witnessed, before first Altin drain; Jezera/Empyror encounter not active.",
+          "summary": "Ash Jenna suggests exploiting Mia’s appearance; Kegare refuses her help. Isaac distinguishes Kegare’s actions from Mia’s identity.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xbc8"
+          },
+          "messages": [
+            13617,
+            13618,
+            13619,
+            13620,
+            13621,
+            13622,
+            13623
+          ],
+          "requires": [],
+          "must_precede": [
+            "ash-jenna-kegare-xian-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round366-ash-kegare.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "ash-jenna-kegare-xian-recall",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Prior Xian witness, existing Altin supplies incident.",
+          "summary": "Kegare defends continuing to use Mia’s face; Isaac disputes her claim to borrowed trust.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c"
+          },
+          "messages": [
+            13624,
+            13625
+          ],
+          "requires": [
+            "ash-jenna-kegare-xian-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round366-ash-kegare.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "ash-jenna-empyror-altin",
+      "title": "The High Empyror anticipates Ash Jenna’s demand",
+      "beats": [
+        {
+          "id": "ash-jenna-empyror-altin-contact",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "The existing drained Altin Ash Jenna/Heart conversation, after Heart’s departure and before Lamakan, with the Empyror actor allocated.",
+          "summary": "The High Empyror anticipates Ash Jenna asking Isaac to leave Jenna in Lamakan, and Isaac’s refusal. Ash Jenna disputes her authority; Isaac questions her knowledge.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c",
+            "flag": "0xbc9"
+          },
+          "messages": [
+            13626,
+            13627,
+            13628,
+            13629,
+            13630
+          ],
+          "requires": [],
+          "must_precede": [
+            "ash-jenna-empyror-altin-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round367-ash-empyror.md",
+            "docs/round367-evidence/montage.png"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "ash-jenna-empyror-altin-recall",
+          "status": "verified",
+          "route": "conditional",
+          "condition": "Earlier Altin forecast witnessed; existing Lamakan finale refusal.",
+          "summary": "Isaac recognizes the fulfilled prediction and questions how the stranger could have known.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lamakan_desert.c"
+          },
+          "messages": [
+            13631
+          ],
+          "requires": [
+            "ash-jenna-empyror-altin-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round367-ash-empyror.md",
+            "docs/round367-evidence/montage.png"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "heart-kegare-suhalla",
+      "title": "Heart rejects a borrowed face",
+      "beats": [
+        {
+          "id": "heart-kegare-suhalla-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After existing Aja–Heart command exchange, before desert, only if Kegare road actor is available.",
+          "summary": "Heart rejects a borrowed appearance; Kegare values the welcome Mia receives. Isaac challenges the cost to Mia. Kegare returns to her road anchor.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla.c",
+            "flag": "0xbca"
+          },
+          "messages": [
+            13632,
+            13633,
+            13634,
+            13635,
+            13636,
+            13637,
+            13640,
+            13641
+          ],
+          "requires": [],
+          "must_precede": [
+            "heart-kegare-suhalla-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round368-heart-kegare.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "heart-kegare-suhalla-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earlier exchange witnessed; existing desert confrontation.",
+          "summary": "Isaac recognizes Heart’s desire for her own face; she wants Matthew to see what he did.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "suhalla_desert.c"
+          },
+          "messages": [
+            13638,
+            13639
+          ],
+          "requires": [
+            "heart-kegare-suhalla-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round368-heart-kegare.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "kegare-empyror-xian",
+      "title": "The miner’s last medicine",
+      "beats": [
+        {
+          "id": "kegare-empyror-xian-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After Xian relief, earlier pair and Kegare contact; before Altin, when other orchard encounters are not active.",
+          "summary": "The High Empyror predicts the miner’s offer. Isaac challenges Kegare to leave the medicine. No identity disclosure.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "xian.c",
+            "flag": "0xbcb"
+          },
+          "messages": [
+            13642,
+            13643,
+            13644,
+            13645,
+            13646,
+            13647,
+            13648
+          ],
+          "requires": [],
+          "must_precede": [
+            "kegare-empyror-xian-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round369-kegare-empyror.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "kegare-empyror-xian-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earlier exchange witnessed; original Altin supplies incident.",
+          "summary": "Isaac recognizes the specific prediction; Kegare defends accepting the offer. Original consequences remain.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c"
+          },
+          "messages": [
+            13649,
+            13650
+          ],
+          "requires": [
+            "kegare-empyror-xian-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round369-kegare-empyror.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-kegare-altin",
+      "title": "The false healer and the investigator",
+      "beats": [
+        {
+          "id": "sarah-kegare-altin-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Original Altin supplies incident, Sarah’s pre-Kalay actor available and not yet spoken to.",
+          "summary": "Sarah offers to help the alleged injured friends; Isaac identifies the impersonation. Sarah questions the miner while Kegare refuses her help. Original medicine loss remains.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c",
+            "flag": "0xbcc"
+          },
+          "messages": [
+            13651,
+            13652,
+            13653,
+            13654,
+            13655,
+            13656,
+            13657
+          ],
+          "requires": [],
+          "must_precede": [
+            "sarah-kegare-altin-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round370-sarah-kegare.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-kegare-altin-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earlier exchange witnessed; original Sarah road meeting; response depends on existing medicine replacement flag.",
+          "summary": "Sarah asks whether the medicine was returned; Isaac answers truthfully. No extra reward, flag or quest completion.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "altin.c"
+          },
+          "messages": [
+            13658,
+            13659,
+            13660,
+            13661
+          ],
+          "requires": [
+            "sarah-kegare-altin-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round370-sarah-kegare.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "sarah-empyror-tolbi",
+      "title": "A name is not proof",
+      "beats": [
+        {
+          "id": "sarah-empyror-tolbi-contact",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "After Babi’s post-Colosso audience; Sarah previously met and present; before Venus lit or return; vacant Aja anchor, no active Jezera exchanges.",
+          "summary": "The concealed High Empyror anticipates the name Sarah learns in Lalivero. Sarah refuses to treat foreknowledge as proof of family; Isaac asks why she will not help, then asserts Sheba’s right to speak for herself.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xbcd"
+          },
+          "messages": [
+            13662,
+            13663,
+            13664,
+            13665,
+            13666,
+            13667,
+            13668,
+            13669
+          ],
+          "requires": [],
+          "must_precede": [
+            "sarah-empyror-tolbi-recall"
+          ],
+          "evidence": [
+            "docs/ashfall-round371-sarah-empyror.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-empyror-tolbi-recall",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earlier exchange witnessed; first post-Venus eyewitness report to Sarah in Lalivero.",
+          "summary": "Isaac recognizes the prediction. Sarah chooses to search for both Felix and Sheba rather than pursue the stranger’s answers. No fate or kinship claim.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c"
+          },
+          "messages": [
+            13670,
+            13671
+          ],
+          "requires": [
+            "sarah-empyror-tolbi-contact"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-round371-sarah-empyror.md"
+          ],
+          "regressions": []
+        }
+      ]
+    }
+  ]
+}

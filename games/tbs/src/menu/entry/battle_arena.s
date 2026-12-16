@@ -1,0 +1,7 @@
+	.include "games/tbs/src/system/overlay.inc"
+	overlay_veneer BattleArena_RunRoundResult
+	overlay_veneer BattleArena_GetEntrances
+	overlay_veneer BattleArena_GetExits
+	overlay_veneer BattleArena_SelectActorTemplates
+	overlay_veneer BattleArena_GetTriggers
+	overlay_veneer Scene_GetExitRegions

@@ -1,0 +1,47 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/apojii_islands/entry.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/resource_679_overlay.o"(.text.x0200807e)
+        "*/games/tla/src/field/common/object/prepare_object.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/object.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/resource_679_overlay.o"(.text.x0200815a)
+        "*/games/tla/src/scene/apojii_islands/s015c.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/scene_tables.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s0360.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_a.o"(.text)
+        "*/resource_679_overlay.o"(.text.x020083e8)
+        "*/resource_679_overlay.o"(.text.x02008540)
+        "*/games/tla/src/scene/apojii_islands/events_b.o"(.text)
+        "*/resource_679_overlay.o"(.text.x020086bc)
+        "*/games/tla/src/scene/apojii_islands/events_c.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s07a4.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_d.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s0d90.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_e.o"(.text)
+        "*/resource_679_overlay.o"(.text.x02008ef8)
+        "*/games/tla/src/scene/apojii_islands/events_f.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/prepare.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s1054.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_g.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s10d8.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_h.o"(.text)
+        "*/resource_679_overlay.o"(.text.x020091a8)
+        "*/games/tla/src/scene/apojii_islands/events_i.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/s1464.o"(.text)
+        "*/resource_679_overlay.o"(.text.x020095f8)
+        "*/games/tla/src/scene/apojii_islands/s17bc.o"(.text)
+        "*/resource_679_overlay.o"(.text.x020097f8)
+        "*/resource_679_overlay.o"(.text.x02009940)
+        "*/games/tla/src/scene/apojii_islands/s1ad8.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/events_j.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/import.o"(.text)
+        "*/games/tla/src/scene/apojii_islands/data.o"(.data)
+        "*/games/tla/src/graphics/field/tiles679.o"(.rodata)
+    }
+    .bss : { "*/resource_679_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

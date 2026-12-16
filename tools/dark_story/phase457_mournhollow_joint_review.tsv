@@ -1,0 +1,11 @@
+# Mournhollow and Ossuary joint evidence review; Bilibin food inspection revisions
+10646	MsgBilibinLooksLikeEggSoupSoftEggs	Egg soup. It smells good\nenough to make Isaac\nforget the long walk.{end_wait}
+10647	MsgBilibinFreshOmelettesBilibinoOmelettesUseWild	Fresh omelettes with\nwild mushrooms.\nThey smell wonderful.{end_wait}
+12761	MsgWeyardMournhollowJointIsaac	The burial register is\nmissing three names.{page_break}The delivery records\ndon't tell us where\nthe families went.{end_wait}
+12762	MsgWeyardMournhollowJointClerk	We can prove two\nwrongs, not that they\nbefell the same people.{page_break}I will keep the accounts\nside by side, but\nnever join the names.{end_wait}
+12763	MsgWeyardMournhollowJointRepeat	Both accounts are safe.{page_break}I have left the missing\nnames blank. No one will\nfill them with guesses.{end_wait}
+12764	MsgWeyardMournhollowJointFamily	I thought the clerk would\ntell me to stop looking.{page_break}I can go on searching.\nThat is something, at\nleast.{end_wait}
+12765	MsgWeyardMournhollowJointFamilyMind	Sometimes I wake when\nthe wind rattles the door.\nI think they are home.{end_wait}
+12766	MsgWeyardMournhollowJointRewardOffer	You look worn out. Take\na Hard Nut from my bag.\nI still have one left.{end_wait}
+12767	MsgWeyardMournhollowJointRewardFull	Your bags are full. I'll\nkeep the Hard Nut here.{end_wait}
+12768	MsgWeyardMournhollowJointReward	Isaac received a Hard Nut!{end_wait}

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 2150, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 2138, in main
+    r, _ = check(spec, out)
+           ~~~~~^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 1922, in check
+    b.build(); W, H = b.m.W, b.m.H
+    ~~~~~~~^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 547, in build
+    getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 1173, in op_furnish_outdoor
+    placed=assetforge.furnish_outdoor(self,op['props'],zone,op.get('elevation',self.elev),op['count'],
+                                      rng.randrange(2**32), (sec['name'],i,'assetforge_outdoor'),op.get('reserved',[]),
+                                      focus=op.get('focus'),radius=op.get('radius'),surfaces=op.get('surfaces'),
+                                      min_distinct=op.get('min_distinct',1),exact_palette=op.get('exact_palette',False))
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py", line 553, in furnish_outdoor
+    candidate=exact_palette_trial(trial,p,r,budget.get('max_palette_rows',14))
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/assetforge.py", line 462, in exact_palette_trial
+    mapfab.need(comp is not None and not comp.fixed and not comp.vrow_home,
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                'assetforge: exact palette planning requires fresh composite')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 49, in need
+    raise FabError(msg)
+mapfab.FabError: assetforge: exact palette planning requires fresh composite

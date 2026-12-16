@@ -1,0 +1,223 @@
+{
+  "name": "round96-silt-boots-equip",
+  "note": "Diagnostic inventory substitution from native unequipped Vigil save; actual equip, unequip, and native Save/Continue; not acquisition evidence.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 2,
+    "xz": [
+      424,
+      136
+    ],
+    "flags": [
+      "0xb84",
+      "0xb06",
+      "0xad8"
+    ]
+  },
+  "steps": [
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item"
+    },
+    {
+      "shot": "field-menu-right"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_count": {
+          "0x104": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "shot": "boots-equipped-save"
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu-remove"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item-remove"
+    },
+    {
+      "shot": "field-menu-right-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions-remove"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped-remove"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_count": {
+          "0x104": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "item_count": {
+          "0x104": 1
+        },
+        "flags": {
+          "0xb84": 1
+        }
+      }
+    },
+    {
+      "shot": "boots-removed-reload"
+    }
+  ]
+}

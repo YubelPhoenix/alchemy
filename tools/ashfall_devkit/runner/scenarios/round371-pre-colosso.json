@@ -1,0 +1,50 @@
+{
+  "name": "R371 pre-colosso",
+  "note": "Seeded diagnostic, not natural campaign; physical contact and native save.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0xcf9"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xcfa",
+      "0xbcd",
+      "0x110",
+      "0x9a7",
+      "0x950"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x950": 0,
+          "0xbcd": 0
+        },
+        "actor_present": {
+          "37": false
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

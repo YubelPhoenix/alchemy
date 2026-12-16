@@ -1,0 +1,292 @@
+{
+  "schema": 2,
+  "name": "R299 explicit resource routes",
+  "budgets": [],
+  "equipment": [],
+  "routes": [
+    {
+      "name": "Hypothetical combat and supply budget; no earned route",
+      "roster": [
+        "Isaac",
+        "Mia"
+      ],
+      "coins": 0,
+      "initial": {
+        "Isaac": {
+          "xp": 258229,
+          "bag": [
+            {
+              "item": 2,
+              "quantity": 1,
+              "equipped": true
+            },
+            {
+              "item": 180,
+              "quantity": 3,
+              "equipped": false
+            }
+          ]
+        },
+        "Mia": {
+          "xp": 282055,
+          "bag": []
+        }
+      },
+      "stages": [
+        {
+          "id": "warden",
+          "requires": [],
+          "steps": [
+            {
+              "enemy": 178,
+              "count": 1,
+              "survivors": [
+                "Isaac"
+              ]
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "min_level": 36,
+              "max_level": 36
+            },
+            {
+              "character": "Mia",
+              "min_level": 35,
+              "max_level": 35
+            }
+          ]
+        },
+        {
+          "id": "supply",
+          "requires": [
+            "warden"
+          ],
+          "steps": [
+            {
+              "shop": 38,
+              "item": 181,
+              "quantity": 2,
+              "recipient": "Isaac"
+            },
+            {
+              "shop": 38,
+              "item": 227,
+              "quantity": 3,
+              "recipient": "Mia"
+            }
+          ],
+          "checkpoints": [
+            {
+              "min_coins": 1500
+            },
+            {
+              "character": "Isaac",
+              "item": 181,
+              "min_quantity": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Declared Survey reward full-bag retry; isolated fixture",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 0,
+      "initial": {
+        "Isaac": {
+          "xp": 232463,
+          "bag": [
+            {
+              "item": 181,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            },
+            {
+              "item": 1,
+              "quantity": 1,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "retry",
+          "requires": [],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/survey_cavern.c",
+                "line": 113,
+                "item": 260
+              },
+              "expect": "full"
+            },
+            {
+              "consume": "Isaac",
+              "item": 181,
+              "quantity": 1
+            },
+            {
+              "grant": {
+                "source": "src/scene/survey_cavern.c",
+                "line": 113,
+                "item": 260
+              },
+              "expect": "received"
+            },
+            {
+              "equip": "Isaac",
+              "item": 260
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "equipped": 260
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Declared two boots acquisition and swap; isolated fixture",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 0,
+      "initial": {
+        "Isaac": {
+          "xp": 232463,
+          "bag": []
+        }
+      },
+      "stages": [
+        {
+          "id": "survey",
+          "requires": [],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/survey_cavern.c",
+                "line": 113,
+                "item": 260
+              },
+              "expect": "received"
+            },
+            {
+              "equip": "Isaac",
+              "item": 260
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "equipped": 260
+            }
+          ]
+        },
+        {
+          "id": "dispatch",
+          "requires": [
+            "survey"
+          ],
+          "steps": [
+            {
+              "grant": {
+                "source": "src/scene/gondowan_cave.c",
+                "line": 394,
+                "item": 261
+              },
+              "expect": "received"
+            },
+            {
+              "equip": "Isaac",
+              "item": 261
+            }
+          ],
+          "checkpoints": [
+            {
+              "character": "Isaac",
+              "equipped": 261
+            },
+            {
+              "character": "Isaac",
+              "item": 260,
+              "min_quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

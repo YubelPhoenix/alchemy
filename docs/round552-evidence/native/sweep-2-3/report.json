@@ -1,0 +1,109 @@
+{
+  "scenario": "R552 fixed viewport 2-3",
+  "rom_sha256": "b0364170b20a2796a267d67a3298f3b2629a7ac16dfcd5d88afd370e4870e400",
+  "elf_sha256": "dda45b4d82b9c03b98b056d748395b55b19fecfae84f9131005f77dd4086087f",
+  "scenario_sha256": "298ea7cf3b6b4a860fb0e5fd9d10b2fae5032ef2448f699c979031c05d9d51c1",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      584,
+      328
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "shot": "viewport"
+      },
+      "file": "viewport.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r552/native/sweep-2-3/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 584.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 0,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 631,
+      "x": 584.0,
+      "y": 0.0,
+      "z": 328.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "47257a32b692048f30f5e6927c06e29a031a66ea7dd6377d2c015697335ccf23",
+    "inputs": 32
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "vale-dialogue-07219-reunion-retry",
+  "requires_symbols": [
+    "MsgValeYoureLeavingAgainSoon"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsA",
+    "entrance": 6,
+    "flags": [
+      "0x87a",
+      "0x901",
+      "0x20"
+    ],
+    "clear": [
+      "0x834",
+      "0x81d"
+    ],
+    "xz": [
+      816,
+      522
+    ]
+  },
+  "steps": [
+    {
+      "until": {
+        "flags": {
+          "0x81d": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 200,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 120,
+      "reject_menu": true,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsA",
+        "flags": {
+          "0x81d": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reunion-end"
+    }
+  ]
+}

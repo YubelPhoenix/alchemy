@@ -1,0 +1,1 @@
+harvest.py map_191 --tsv /tmp/r503-props.tsv --sheet /tmp/r503-props.png: zero building candidates; prefab sheet max() empty failure. Rejected; existing reviewed Crossbone prop library used with native footprint checks.

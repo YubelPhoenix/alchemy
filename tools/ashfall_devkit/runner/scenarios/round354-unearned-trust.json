@@ -1,0 +1,96 @@
+{
+  "name": "R354 unearned-trust",
+  "note": "Private diagnostic, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      364,
+      184
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa21",
+      "0xa1c",
+      "0xbbb",
+      "0xa2b"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "29": true
+        },
+        "flags": {
+          "0xbbb": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "shot": "control"
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "29": [
+            376,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 29
+      }
+    },
+    {
+      "shot": "ordinary"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbbb": 0
+        }
+      }
+    }
+  ]
+}

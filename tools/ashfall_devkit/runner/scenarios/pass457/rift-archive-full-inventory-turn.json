@@ -1,0 +1,80 @@
+{
+  "name": "Pass457 Forsaken Archive full party inventory reward control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralArchive",
+    "entrance": 0,
+    "xz": [
+      312,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8dd",
+      "0xb72",
+      "0xb73"
+    ],
+    "clear": [
+      "0xb74"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "full-inventory"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "reject_menu": true,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "shot": "claim-preserved"
+    }
+  ]
+}

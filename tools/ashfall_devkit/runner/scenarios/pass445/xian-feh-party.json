@@ -1,0 +1,64 @@
+{
+  "name": "xian-feh-party",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 8,
+    "xz": [
+      200,
+      656
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x895",
+      "0x8b2"
+    ],
+    "clear": [
+      "0x8b3"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "feh-page1"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.5
+    },
+    {
+      "shot": "feh-page2"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

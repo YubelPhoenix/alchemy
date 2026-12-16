@@ -1,0 +1,44 @@
+{
+  "name": "R48 Jenei access exit 1",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraAccess",
+    "entrance": 1,
+    "xz": [
+      232,
+      424
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraAccess"
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "shot": "arrival"
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+# Golden Sun: The Broken Seal ☀️ (tbs) and The Lost Age ⚓️ (tla), in six
+# languages each: ja en de es fr it. `make tbs-en` builds one edition into
+# out/tbs-en/tbs-en.gba; `make compare-tbs-en` also checks it against
+# rom.sha1. Every rule the ROM is built by is in this file.
+
+ifneq ($(words $(CURDIR)),1)
+$(error The checkout path "$(CURDIR)" contains a space, which make cannot build from: move or rename it so the path has none)
+endif
+
+GAMES    := tbs tla
+LANGS    := ja en de es fr it
+EDITIONS := $(foreach game,$(GAMES),$(addprefix $(game)-,$(LANGS)))
+TBS      := $(filter tbs-%,$(EDITIONS))
+TLA      := $(filter tla-%,$(EDITIONS))
+
+CPUS := $(shell sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
+JOBS ?= $(CPUS)
+SHA1 := $(shell { command -v sha1sum || command -v shasum; } 2>/dev/null) -c
+MAKEFLAGS += --no-print-directory
+.SUFFIXES:
+# Keep every file the build makes, overlay ELFs and objects included: the
+# matching aids read them (as pret keeps its intermediates).
+.SECONDARY:
+
+.DEFAULT_GOAL := help
+.PHONY: help all compare $(EDITIONS) $(addprefix compare-,$(EDITIONS)) compare-tbs compare-tla compare-editions clean
+
+help:
+	@printf '%s\n' \
+	  'make bootstrap          build the pinned compilers and tools into tools/out' \
+	  'make tbs-en             build one edition: tbs or tla, then ja en de es fr it' \
+	  'make compare-tbs-en     build one edition and check it against rom.sha1' \
+	  'make compare-tbs        the six ☀️ editions, which need no ROM' \
+	  'make compare-editions   all twelve editions; ⚓️ needs your own ROMs in roms/' \
+	  'make modern             the six ☀️ editions'\'' C through a current GCC (MODERN_CC)' \
+	  'make test               test the C build tools' \
+	  'make devtools           build the optional reconstruction tools (requires Rust)' \
+	  'make progress           DONE code and data in each edition built' \
+	  'make land               on main before committing: all twelve, the tests, the measurement'
+
+# Each edition builds in its own make, so its variables below are set once;
+# the tools are built first, once. GNU Make 3.81, macOS's make, busy-waits
+# when a parallel make waits for a job, so there each edition builds serially
+# while the editions still build side by side.
+SERIAL := $(if $(filter 3.%,$(MAKE_VERSION)),-j1)
+$(EDITIONS): tools
+	@$(MAKE) $(SERIAL) -f Makefile EDITION=$@ rom
+
+$(addprefix compare-,$(EDITIONS)): compare-%: %
+	@grep -F ' out/$*/$*.gba' rom.sha1 | $(SHA1) -
+
+compare-tbs: $(addprefix compare-,$(TBS))
+compare-tla: $(addprefix compare-,$(TLA))
+compare-editions: compare-tbs compare-tla
+compare: compare-tbs-ja
+
+# make modern: the six ☀️ editions' C through a current GCC (MODERN_CC).
+ifndef EDITION
+.PHONY: modern
+modern: $(addprefix modern-,$(TBS))
+modern-%: tools
+	@$(MAKE) $(SERIAL) -f Makefile EDITION=$* modern
+endif
+
+clean:
+	rm -rf out
+	find games recon -type f \( $(foreach suffix,$(ASSET_SUFFIXES),-name '*.$(suffix)' -o -name '*.$(suffix).d' -o) -false \) -delete
+
+# --- Tools ---------------------------------------------------------------
+
+TOOLS    := tools/out
+DEVTOOLS := alchemy-devtools/target/release/alchemy-devtools
+COMPILER := tools/out/compilers
+
+XGCC   := $(COMPILER)/xgcc -B$(COMPILER)/
+CPP    := $(COMPILER)/cpp0
+AGBCC  := $(COMPILER)/agbcc/old_agbcc
+ARMCC  := $(COMPILER)/gcc2952_arm
+CCAS   := $(COMPILER)/as
+CCASFLAGS := -marm7tdmi
+PREFIX := arm-none-eabi-
+AS      := $(PREFIX)as
+LD      := $(PREFIX)ld
+OBJCOPY := $(PREFIX)objcopy
+NM      := $(PREFIX)nm
+LIBGCC  := tools/out/compiler-runtime/libgcc.a
+
+AGSGFX  := $(TOOLS)/ags-graphics
+WAV2AGS := $(TOOLS)/ags-audio
+MID2AGS := $(TOOLS)/ags-music
+PO2AGS  := $(TOOLS)/ags-text
+OBJLIST := $(TOOLS)/ags-objects
+SCANINC := $(TOOLS)/ags-deps
+OVLPACK := $(TOOLS)/ags-overlays
+GBAFIX  := $(TOOLS)/ags-header
+
+# --- Assets (A1) ---------------------------------------------------------
+# A picture or table is built beside its source, in every edition the same:
+# games/.../NAME.FORM[.CODEC] from NAME.png, or from NAME.tsv for a table
+# form. ags-graphics reads the form and codec from the file name it writes.
+
+PICTURE_FORMS := 1bpp 4bpp 4bpp16x16 4bpp16x32 4bpp32x8 4bpp32x16 4bpp32x32 4bpp64x64 \
+                 8bpp 8bpp8x16 8bpp16x16 8bpp64x64 bitmap font frames gbapal glyphs icon4 icons strips
+TABLE_FORMS   := blocks delta0 delta1 delta2 icons4 parts plane script spriteblocks sprites table
+CODECS        := lz plz mtf d7 hlz
+FORMS         := $(PICTURE_FORMS) $(TABLE_FORMS)
+ASSET_SUFFIXES := $(FORMS) $(foreach form,$(FORMS),$(addprefix $(form).,$(CODECS))) \
+                  $(addprefix bitmaps.,$(CODECS)) bin grid.lz tilemap.lz collision.lz
+
+# Every file an encoder reads is a prerequisite: a compressed asset's packer
+# patch (NAME_patch.tsv, W3) where it has one, and whatever else a recipe
+# reads (a part list's parts, a sprite bank's sprites), which ags-graphics
+# lists in NAME.FORM[.CODEC].d beside what it writes, as a compiler's -MMD.
+.SECONDEXPANSION:
+PATCH := $$$$(wildcard $$$$(basename $$$$(basename $$$$@))_patch.tsv)
+
+$(foreach form,$(PICTURE_FORMS),$(eval %.$(form): %.png $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
+$(foreach form,$(PICTURE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.png $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@)))
+$(foreach form,$(TABLE_FORMS),$(eval %.$(form): %.tsv $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
+$(foreach form,$(TABLE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.tsv $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@)))
+
+# An animation whose frames differ in size, so that no one sheet holds them:
+# NAME.bitmaps.CODEC from NAME_00.png, NAME_01.png and on, each frame's
+# pixels in turn.
+FRAME_RUN := $$$$(wildcard $$$$(basename $$$$(basename $$$$@))_[0-9][0-9].png)
+$(foreach codec,$(CODECS),$(eval %.bitmaps.$(codec): %_00.png $(FRAME_RUN) $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
+
+# A map's grid: map.txt, one cell per square, builds the three planes the
+# game reads.
+%.grid.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
+
+# A background's tile map as the screen shows it, and the world map's
+# collision tiles as the game reads them: text grids, like map.txt.
+%.tilemap.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
+%.collision.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
+
+# Sound samples: NAME.pcm8.bin from NAME.pcm8.wav, NAME.bin from NAME.pcm4.
+%.pcm8.bin: %.pcm8.wav $(WAV2AGS) ; $(WAV2AGS) $< $@
+%.bin: %.pcm4 $(WAV2AGS) ; $(WAV2AGS) $< $@
+
+# --- One edition ---------------------------------------------------------
+
+ifdef EDITION
+GAME  := $(word 1,$(subst -, ,$(EDITION)))
+LANG  := $(word 2,$(subst -, ,$(EDITION)))
+BUILD := out/$(EDITION)
+ROM   := $(BUILD)/$(EDITION).gba
+ELF   := $(BUILD)/$(EDITION).elf
+
+UPPER_tbs := TBS
+UPPER_tla := TLA
+UPPER_ja := JA
+UPPER_en := EN
+UPPER_de := DE
+UPPER_es := ES
+UPPER_fr := FR
+UPPER_it := IT
+DEFINE := $(UPPER_$(GAME))_EDITION_$(UPPER_$(LANG))
+
+# The cartridge's last address: objcopy fills the image to it with zeros.
+ROM_END_tbs := 0x08800000
+ROM_END_tla := 0x09000000
+
+INCLUDES := -Igames/$(GAME)/include \
+            $(addprefix -Igames/$(GAME)/include/,battle field game graphics lib menu sound system)
+
+# Game C (K1, K2): alchemy-gcc's GCC of July 2000, one option set per game.
+CFLAGS_tbs := -O2 -mthumb -mthumb-interwork -nostdinc -fcall-used-r4
+CFLAGS_tla := -O2 -mthumb -nostdinc -fcall-used-r4 \
+              -mtune=arm9tdmi -mthumb-split-constants -mthumb-call-via-lr -mthumb-slow-loads
+CFLAGS := $(CFLAGS_$(GAME)) $(INCLUDES) -D$(DEFINE)=1 -I$(BUILD)
+
+# The sound and flash libraries: pret's old_agbcc. ARM C: GCC 2.95.2.
+CPPFLAGS_ARM := -lang-c -nostdinc '-Acpu(arm)' '-Amachine(arm)' -D__CHAR_UNSIGNED__ -D__OPTIMIZE__ \
+                -D__ARM_ARCH_4T__ -D__APCS_32__ -D__ARMEL__ -Darm_elf -D__ELF__
+CPPFLAGS_AGBCC := $(CPPFLAGS_ARM) -Igames/$(GAME)/include -D__GNUC__=2 -D__GNUC_MINOR__=9 \
+                  -D__GNUC_PATCHLEVEL__=0 -D__THUMBEL__ -Dthumb -D__thumb__ -D$(DEFINE)=1 -I$(BUILD)
+CPPFLAGS_ARMCC := $(CPPFLAGS_ARM) -Igames/$(GAME)/include $(filter-out -Igames/$(GAME)/include,$(INCLUDES)) \
+                  -D__GNUC__=2 -D__GNUC_MINOR__=95 -D__GNUC_PATCHLEVEL__=2 -Darm -D__arm__ -D$(DEFINE)=1 -I$(BUILD)
+SOUND_C := games/tbs/src/sound/audio.c games/tbs/src/sound/tables.c games/tbs/src/sound/engine.c \
+           games/tla/src/sound/sound.c games/tla/src/sound/tables.c \
+           $(wildcard games/tla/src/sound/engine.c games/tla/src/sound/tail.c games/tla/src/sound/music_track_*.c)
+FLASH_C := $(foreach game,$(GAMES),$(addprefix games/$(game)/src/system/save/,flash.c sst.c atmel.c program_flash_sector.c))
+ARM_C   := games/tbs/src/window/glyph_arm.c games/tbs/src/field/update.c games/tbs/src/field/vertices.c \
+           games/tla/src/graphics/tile/metatile.c
+
+ASFLAGS := -mcpu=arm7tdmi -mthumb-interwork
+EDITION_ASFLAGS := --defsym $(DEFINE)=1 -I$(BUILD) $(ASFLAGS)
+
+# The object list: each game's objects.tsv gives each edition its linker
+# fragments under $(BUILD)/ld, which its one main.ld includes.
+LD_SCRIPT := games/$(GAME)/main.ld
+LDFLAGS := --defsym $(DEFINE)=1 -L $(BUILD)/ld -T $(LD_SCRIPT)
+ifeq ($(GAME),tbs)
+OVERLAY_SCRIPT = -L $(BUILD)/ld/$* -T games/tbs/src/system/overlay/overlay.ld
+OVERLAY_SOURCE = $(wildcard games/tbs/src/system/overlay/ovl_$*.s)
+$(BUILD)/objects.mk: games/tbs/objects.tsv games/tbs/overlays.tsv $(OBJLIST)
+	$(OBJLIST) games/tbs/objects.tsv games/tbs/overlays.tsv $(LANG) $(BUILD)
+else
+OVERLAY_SCRIPT = -T recon/tla/raw/overlays/resource_$*.ld
+OVERLAY_SOURCE = recon/tla/raw/overlays/resource_$*_overlay.s
+OVERLAY_ROM := $(BUILD)/baserom.gba
+$(BUILD)/objects.mk: games/tla/objects.tsv $(wildcard recon/tla/raw/overlays/*.ld) $(OBJLIST)
+	$(OBJLIST) games/tla/objects.tsv recon/tla/raw/overlays $(LANG) $(BUILD)
+endif
+include $(BUILD)/objects.mk
+
+# The source an object is built from: NAME.c, NAME.s, NAME.S or NAME.mid.
+source = $(firstword $(wildcard $(1).c $(1).s $(1).S $(1).mid))
+OVERLAY_OBJS := $(foreach id,$(OVERLAYS),$(OVERLAY_OBJS_$(id)))
+OBJS := $(sort $(MAIN_OBJS) $(OVERLAY_OBJS))
+SRCS := $(foreach object,$(OBJS:$(BUILD)/obj/%.o=%),$(call source,$(object)))
+
+# The overlays' packed streams go into the main image through one source,
+# so it is assembled once the overlays are linked against the main image.
+STREAM := $(BUILD)/obj/games/$(GAME)/src/system/overlay/overlays.o
+LINKED := $(filter-out $(STREAM),$(MAIN_OBJS))
+
+# Restore source-controlled Gotterkanone art before dependency scanning or
+# assembling its graphics object. The checked RLE bytes are generated locally.
+ifeq ($(GAME),tbs)
+GOTTERKANONE_RLE := games/tbs/src/battle_anim/parts/gotterkanone.rle
+$(GOTTERKANONE_RLE): games/tbs/src/battle_anim/parts/gotterkanone.rle.bz2.b64 tools/dark_story/build_gotterkanone_asset.py
+	python3 tools/dark_story/build_gotterkanone_asset.py
+$(BUILD)/obj/games/tbs/src/graphics/battle_anims/battle_anims.o: $(GOTTERKANONE_RLE)
+$(BUILD)/deps.mk: $(GOTTERKANONE_RLE)
+# The Umbral Rift's music is composed in code (an original piece). Make it a
+# real prerequisite before dependency scanning discovers its MIDI object.
+UMBRAL_MIDI := games/tbs/sound/songs/mus_umbral_rift.mid
+$(UMBRAL_MIDI): tools/music/compose_umbral_rift.py tools/music/install_umbral_rift_music.py
+	python3 tools/music/install_umbral_rift_music.py
+$(BUILD)/deps.mk: $(UMBRAL_MIDI)
+endif
+
+$(BUILD)/deps.mk: $(BUILD)/objects.mk $(SCANINC) $(SRCS)
+	$(SCANINC) $@ $(BUILD) $(BUILD)/obj $(INCLUDES) -I$(BUILD) -G text/ -G overlays/ -G baserom.gba -- $(SRCS)
+# Read once the object list is: the scan needs its sources.
+ifneq ($(wildcard $(BUILD)/objects.mk),)
+include $(BUILD)/deps.mk
+-include $(wildcard $(addsuffix .d,$(filter $(addprefix %.,$(ASSET_SUFFIXES)),$(DEPENDENCIES))))
+endif
+
+.PHONY: rom
+rom: $(ROM)
+
+# Generate the approved native antagonist themes with symbolic relocations.
+ANTAGONIST_MUSIC := games/tbs/sound/songs/mus_ashfall_antagonists.s
+$(ANTAGONIST_MUSIC): tools/music/install_antagonist_themes.py tools/music-auditions/build_auditions.py
+	python3 tools/music/install_antagonist_themes.py
+$(BUILD)/deps.mk: $(ANTAGONIST_MUSIC)
+ifeq ($(EDITION),tbs-en)
+.PHONY: weyard-dialogue-layout
+weyard-dialogue-layout:
+	python3 tools/dark_story/check_weyard_layout.py games/tbs/text/en.po
+	python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
+$(ROM): | weyard-dialogue-layout
+$(BUILD)/text/stamp: | weyard-dialogue-layout
+endif
+
+$(ROM): $(ELF) $(GBAFIX)
+	$(OBJCOPY) -O binary --pad-to $(ROM_END_$(GAME)) $< $@
+	$(GBAFIX) $@ --silent
+
+$(ELF): $(LINKED) $(STREAM) $(LIBGCC) $(LD_SCRIPT)
+	$(LD) -Map $(BUILD)/$(EDITION).map --no-warn-mismatch $(LDFLAGS) -o $@ $(LINKED) $(STREAM) $(LIBGCC)
+
+# The main image without its overlays: the addresses they link against.
+$(BUILD)/symbols.elf: $(LINKED) $(LIBGCC) $(LD_SCRIPT)
+	$(LD) --unresolved-symbols=ignore-all --no-warn-mismatch $(LDFLAGS) -o $@ $(LINKED) $(LIBGCC)
+
+# An overlay links at 0x2008000 against the main image's symbols, less the
+# names it defines itself; its image is packed as Camelot's packer did.
+.SECONDEXPANSION:
+$(BUILD)/overlays/resource_%.elf: $(BUILD)/overlays/resource_%_overlay.o $$(OVERLAY_OBJS_$$*) $(BUILD)/symbols.elf $(LIBGCC)
+	$(NM) -g --defined-only $< $(OVERLAY_OBJS_$*) $(LIBGCC) | awk 'NF == 3 { print $$3 }' > $(@:.elf=.own)
+	$(OBJCOPY) --extract-symbol --strip-symbols=$(@:.elf=.own) $(BUILD)/symbols.elf $(@:.elf=.symbols.elf)
+	$(LD) --no-warn-mismatch -n $(OVERLAY_SCRIPT) -Map $(@:.elf=.map) -R $(@:.elf=.symbols.elf) -o $@ $< $(OVERLAY_OBJS_$*) $(LIBGCC)
+
+# Check the fixed TBS overlay RAM reservation before compression, including BSS.
+ifeq ($(GAME),tbs)
+OVERLAY_CAPACITY_CHECK := tools/ags-overlays/check_capacity.py
+.PHONY: overlay-capacity
+# Also screen the full registered set when the ROM is already up to date.
+# The order-only prerequisite avoids rebuilding a byte-identical ROM.
+overlay-capacity: $(addprefix $(BUILD)/overlays/resource_,$(addsuffix .elf,$(OVERLAYS)))
+	python3 $(OVERLAY_CAPACITY_CHECK) $^
+ifeq ($(EDITION),tbs-en)
+	python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json $^
+endif
+$(ROM): | overlay-capacity
+endif
+$(BUILD)/overlays/resource_%.lz: $(BUILD)/overlays/resource_%.elf $(OVLPACK) $(OVERLAY_CAPACITY_CHECK)
+	$(if $(OVERLAY_CAPACITY_CHECK),python3 $(OVERLAY_CAPACITY_CHECK) $<)
+	$(OBJCOPY) -O binary $< $(@:.lz=.bin)
+	$(OVLPACK) $(@:.lz=.bin) $@
+
+$(BUILD)/overlays/resource_%_overlay.o: $$(OVERLAY_SOURCE) $(OVERLAY_ROM)
+	@mkdir -p $(@D)
+	$(AS) $(EDITION_ASFLAGS) -o $@ $(or $(filter %.s,$^),/dev/null)
+
+# The edition's messages (A6). Japanese glyphs follow the editable font map.
+CHARMAP_tbs := games/tbs/src/graphics/font/charmap_ja.tsv
+CHARMAP_tla := games/tla/src/graphics/font/charmap_tla_ja.tsv
+CHARMAP := $(if $(filter ja,$(LANG)),$(CHARMAP_$(GAME)))
+# ags-text rewrites a file only when its contents change, so a .po edit
+# recompiles only what it affects; the stamp records when it last ran.
+$(BUILD)/text/messages.inc $(BUILD)/text/msg_ids.h: $(BUILD)/text/stamp ;
+$(BUILD)/text/stamp: games/$(GAME)/text/$(LANG).po $(PO2AGS) $(CHARMAP)
+	@mkdir -p $(@D)
+	$(PO2AGS) $< $(@D)/messages.inc $(if $(CHARMAP),--charmap $(CHARMAP))
+	$(PO2AGS) $< $(@D)/msg_ids.h --header $(if $(filter tbs,$(GAME)),--as-value)
+	@touch $@
+
+# ⚓️'s scaffolds read the edition's own ROM (O1), checked against rom.sha1.
+$(BUILD)/baserom.gba: roms/$(EDITION).gba
+	@mkdir -p $(@D)
+	grep -F ' out/$(EDITION)/$(EDITION).gba' rom.sha1 | sed 's| out/.*| $<|' | $(SHA1) - > /dev/null
+	ln -sf $(CURDIR)/$< $@
+
+# --- Objects -------------------------------------------------------------
+
+$(BUILD)/obj/%.o: %.c
+	@mkdir -p $(@D)
+	$(XGCC) $(CFLAGS) -S -o $(@:.o=.s) $<
+	$(CCAS) $(CCASFLAGS) -mthumb -mthumb-interwork -o $@ $(@:.o=.s)
+
+$(addprefix $(BUILD)/obj/,$(SOUND_C:.c=.o) $(FLASH_C:.c=.o)): $(BUILD)/obj/%.o: %.c
+	@mkdir -p $(@D)
+	$(CPP) $(CPPFLAGS_AGBCC) $< $(@:.o=.i)
+	$(AGBCC) $(@:.o=.i) -dumpbase $(<F) -mthumb-interwork $(if $(filter $(FLASH_C),$<),-O,-O2) -o $(@:.o=.s)
+	$(CCAS) $(CCASFLAGS) -mthumb -mthumb-interwork -o $@ $(@:.o=.s)
+
+$(addprefix $(BUILD)/obj/,$(ARM_C:.c=.o)): $(BUILD)/obj/%.o: %.c
+	@mkdir -p $(@D)
+	$(CPP) $(CPPFLAGS_ARMCC) $< $(@:.o=.i)
+	$(ARMCC) $(@:.o=.i) -dumpbase $(<F) -O2 -mthumb-interwork -fomit-frame-pointer -fcall-used-r4 -o $(@:.o=.s)
+	$(CCAS) $(CCASFLAGS) -mthumb-interwork -o $@ $(@:.o=.s)
+
+# Appended editor-map objects need their generated assets even when an existing
+# build's dependency scan has not yet picked up the new object list.
+ifeq ($(GAME),tbs)
+ASHFALL_PASS361_MAPS := $(addprefix games/tbs/src/map/map_editor_,parishexterior parishhall veilrestexterior veilrestinfirmary parishreaderhome parishshelter parishmenderhome parishpantry veilrestfamilyhome veilrestprovisioner veilrestkitchen veilrestlodging aqueductgallery aqueductregulator)
+$(foreach d,$(ASHFALL_PASS361_MAPS),$(eval $(BUILD)/obj/$(d)/map.o: $(addprefix $(d)/,metatiles.delta1.lz shapes.table.lz map.grid.lz tileset_anims.script.lz blend.script.lz palette.gbapal.lz)))
+# Map Factory outputs can be registered after the dependency scan was created.
+# Use the actual incbin list, including optional animation/blend resources.
+ASHFALL_FAB_MAPS := $(wildcard games/tbs/src/map/fab_*/map.s) games/tbs/src/map/map_191/map.s games/tbs/src/map/map_editor_mournholloweasthome/map.s
+$(foreach s,$(ASHFALL_FAB_MAPS),$(eval $(BUILD)/obj/$(s:.s=.o): $(shell sed -n 's/^[[:space:]]*\.incbin "\([^"]*\)".*/\1/p' $(s))))
+endif
+
+$(BUILD)/obj/%.o: %.s
+	@mkdir -p $(@D)
+	$(AS) $(EDITION_ASFLAGS) -o $@ $<
+
+$(BUILD)/obj/%.o: %.S
+	@mkdir -p $(@D)
+	$(CPP) -lang-asm -nostdinc -D$(DEFINE)=1 -I$(BUILD) $< $(@:.o=.i)
+	$(AS) $(EDITION_ASFLAGS) -o $@ $(@:.o=.i)
+
+$(BUILD)/obj/%.o: %.mid $(MID2AGS)
+	@mkdir -p $(@D)
+	$(MID2AGS) $< $(@:.o=.s)
+	$(AS) $(ASFLAGS) -o $@ $(@:.o=.s)
+
+# --- make modern (Goal, point 5) -------------------------------------------
+# The same C through a current GCC, as pret's `make modern`: every file
+# must compile, with no match expected. Errors stop it; warnings are the
+# humanizing pass's to read.
+
+MODERN_CC ?= arm-none-eabi-gcc
+# Older current GCC releases do not know this separate diagnostic's name.
+MODERN_DECLARATION_TYPE_ERROR := $(shell $(MODERN_CC) -Werror -Werror=declaration-missing-parameter-type \
+                               -x c -fsyntax-only /dev/null >/dev/null 2>&1 && \
+                               printf '%s' '-Werror=declaration-missing-parameter-type')
+MODERN_CFLAGS := -mthumb-interwork -mcpu=arm7tdmi -mabi=apcs-gnu -O2 -fno-toplevel-reorder -std=gnu89 \
+                 -ffreestanding -nostdinc -fno-zero-initialized-in-bss -fno-tree-loop-distribute-patterns \
+                 -DMODERN=1 -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter \
+                 -Wno-missing-field-initializers -Wno-pointer-sign -fdiagnostics-plain-output \
+                 -Werror=implicit-int -Werror=missing-parameter-type $(MODERN_DECLARATION_TYPE_ERROR) \
+                 $(INCLUDES) -D$(DEFINE)=1 -I$(BUILD)
+MODERN_OBJS := $(patsubst %.c,$(BUILD)/modern/%.o,$(filter %.c,$(SRCS)))
+
+.PHONY: modern
+modern: $(MODERN_OBJS)
+
+$(BUILD)/modern/%.o: %.c | $(BUILD)/text/msg_ids.h
+	@mkdir -p $(@D)
+	$(MODERN_CC) $(if $(filter $(ARM_C),$<),-marm,-mthumb) $(MODERN_CFLAGS) \
+	    $(if $(filter $(SOUND_C) $(FLASH_C),$<),,-fcall-used-r4) -MMD -MP -c -o $@ $<
+# Read only when building modern: as included makefiles, make would check
+# every one before any other build, which slowed a ROM build by minutes.
+ifneq ($(filter modern,$(MAKECMDGOALS)),)
+-include $(MODERN_OBJS:.o=.d)
+endif
+endif
+
+ifndef EDITION
+# --- Toolchain (K1) --------------------------------------------------------
+# `make bootstrap` builds the pinned compilers from source into
+# tools/out/compilers, as pret installs agbcc: alchemy-gcc's three C generators,
+# GAS 2.10 from GNU's archive (it assembles their output), and the eight
+# libgcc members the games link, from alchemy-gcc's own sources.
+
+TOOLCHAIN := tools/out/toolchain
+-include alchemy-gcc/config/host.mk
+SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo shasum -a 256)
+GAS_SHA256 := fd7d227c0dd15cf5448385e56b8ad8313cd491839834b57c0c086ac7b7819a15
+GAS_CFLAGS := -O2 -std=gnu89 -D_POSIX_C_SOURCE=200809L -DNSIG=32 -Wno-implicit-int \
+              -Wno-implicit-function-declaration -Wno-int-conversion -Wno-incompatible-pointer-types -fcommon
+
+.PHONY: bootstrap compilers tools test
+bootstrap: tools compilers $(CCAS) $(LIBGCC)
+compilers: $(COMPILER)/xgcc
+
+$(COMPILER)/xgcc:
+	$(MAKE) -C alchemy-gcc
+	$(MAKE) -C alchemy-gcc generated-check
+	$(MAKE) -C alchemy-gcc/arm probe
+	@mkdir -p $(COMPILER)/agbcc
+	cp alchemy-gcc/build/gcc/xgcc alchemy-gcc/build/gcc/cpp0 alchemy-gcc/build/gcc/tradcpp0 alchemy-gcc/build/gcc/cc1 $(COMPILER)/
+	cp alchemy-gcc/arm/build/gcc/cc1 $(COMPILER)/gcc2952_arm
+	cp alchemy-gcc/agbcc/gcc/old_agbcc $(COMPILER)/agbcc/old_agbcc
+
+$(TOOLCHAIN)/binutils-2.10.tar.gz:
+	@mkdir -p $(@D)
+	curl --fail --location --silent --show-error -o $@.download https://ftp.gnu.org/gnu/binutils/binutils-2.10.tar.gz
+	echo '$(GAS_SHA256)  $@.download' | $(SHA256) -c -
+	mv $@.download $@
+
+# tc-arm.c's rotate_left shifts a 32-bit value by 32 when n is 0, which is
+# undefined; Apple clang at -O2 then rejects every ARM immediate. Masking the
+# count gives the rotation the macro means and changes no output.
+# The arm-elf assembler builds no lexer, but its configure stops unless
+# running lex leaves a lex.yy.c: `touch` is the stand-in its own Makefile uses.
+$(CCAS): $(TOOLCHAIN)/binutils-2.10.tar.gz
+	rm -rf $(TOOLCHAIN)/binutils-2.10 $(TOOLCHAIN)/gas
+	tar -xzf $< -C $(TOOLCHAIN)
+	sed -i.orig 's/v >> (32 - n))/v >> ((32 - n) \& 31))/' $(TOOLCHAIN)/binutils-2.10/gas/config/tc-arm.c
+	grep -q 'v >> ((32 - n) & 31))' $(TOOLCHAIN)/binutils-2.10/gas/config/tc-arm.c
+	mkdir -p $(TOOLCHAIN)/gas
+	cd $(TOOLCHAIN)/gas && LEX='touch lex.yy.c' CC='$(CC) $(HOST_MODEL)' CFLAGS='$(GAS_CFLAGS)' \
+	    ../binutils-2.10/configure --target=arm-elf --build=i686-unknown-linux-gnu \
+	    --host=i686-unknown-linux-gnu --disable-nls --disable-shared
+	env -u MAKEFLAGS -u MFLAGS make -C $(TOOLCHAIN)/gas MAKEINFO=true all-gas
+	@mkdir -p $(@D)
+	cp $(TOOLCHAIN)/gas/gas/as-new $@
+
+# libgcc: Thumb, no interworking (K1), each member from the source and the
+# -DL<member> switch GCC's own library rules (gcc/config/arm/t-arm-elf) give it.
+LIBGCC_WORK := $(TOOLCHAIN)/libgcc
+LIBGCC_MEMBERS := _call_via_rX _addsub_df _si_to_df _df_to_si _pack_df _unpack_df _thenan_df _lshrdi3
+LIBGCC_CFLAGS := -O2 -mthumb -mcpu=arm7tdmi -nostdinc -DCROSS_COMPILE -DIN_GCC -DIN_LIBGCC2 \
+                 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -fno-inline -isystem $(CURDIR)/alchemy-gcc/gcc/ginclude
+LIBGCC_INCLUDES := -I$(CURDIR)/alchemy-gcc/gcc -I$(CURDIR)/alchemy-gcc/gcc/config -I$(CURDIR)/alchemy-gcc/include
+LIBGCC_CC := $(CURDIR)/$(COMPILER)/xgcc -B$(CURDIR)/$(COMPILER)/ $(LIBGCC_CFLAGS)
+LIBGCC_TOOLS := | $(COMPILER)/xgcc $(CCAS)
+
+$(LIBGCC): $(addprefix $(LIBGCC_WORK)/,$(addsuffix .o,$(LIBGCC_MEMBERS)))
+	@mkdir -p $(@D)
+	rm -f $@
+	cd $(LIBGCC_WORK) && $(PREFIX)ar crsD $(CURDIR)/$@ $(notdir $^)
+
+$(LIBGCC_WORK)/_call_via_rX.o: alchemy-gcc/gcc/config/arm/lib1funcs.asm $(LIBGCC_TOOLS)
+	@mkdir -p $(@D)
+	cp $< $(@D)/lib1funcs.asm
+	cd $(@D) && $(LIBGCC_CC) $(LIBGCC_INCLUDES) -DL_call_via_rX -xassembler-with-cpp lib1funcs.asm -c -o $(@F)
+
+$(LIBGCC_WORK)/dp-bit.c: alchemy-gcc/gcc/config/fp-bit.c
+	@mkdir -p $(@D)
+	printf '#ifndef __ARMEB__\n#define FLOAT_BIT_ORDER_MISMATCH\n#define FLOAT_WORD_ORDER_MISMATCH\n#endif\n' > $@
+	cat $< >> $@
+
+LIBGCC_DPBIT := _addsub_df _si_to_df _df_to_si _pack_df _unpack_df _thenan_df
+$(addprefix $(LIBGCC_WORK)/,$(addsuffix .o,$(LIBGCC_DPBIT))): $(LIBGCC_WORK)/%.o: $(LIBGCC_WORK)/dp-bit.c $(LIBGCC_TOOLS)
+	cd $(@D) && $(LIBGCC_CC) $(LIBGCC_INCLUDES) -DFINE_GRAINED_LIBRARIES -DL$* $(CURDIR)/$< -c -o $(@F)
+
+$(LIBGCC_WORK)/_lshrdi3.o: alchemy-gcc/gcc/libgcc2.c $(LIBGCC_TOOLS)
+	@mkdir -p $(@D)
+	cp alchemy-gcc/config/arm/tconfig.h alchemy-gcc/config/arm/tm.h $(@D)/
+	cd $(@D) && $(LIBGCC_CC) -I. $(LIBGCC_INCLUDES) -DL_lshrdi3 $(CURDIR)/$< -c -o $(@F)
+
+# --- Tools and tests -------------------------------------------------------
+
+tools:
+	$(MAKE) -f tools/Makefile
+
+test: tools format-check
+	$(MAKE) -f tools/Makefile test
+
+# ☀️'s C is as clang-format writes it (AGENTS.md S3), and so is the C ⚓️ took
+# from it: the headers in include's folders, the sound library, the save code
+# and a few files beside them. Without clang-format installed the check says so
+# and is skipped.
+CLANG_FORMAT ?= clang-format
+FORMATTED := $(shell git ls-files 'games/tbs/*.c' 'games/tbs/*.h' 'games/tla/include/*/*.h' \
+               games/tla/src/sound/sound.c games/tla/src/sound/tables.c 'games/tla/src/system/save/*.c' \
+               games/tla/src/battle/wait_sync.c games/tla/src/game/ratios_second_input.c \
+               games/tla/src/window/glow_update_sine.c games/tla/src/graphics/display/glyph_widths.h \
+               games/tla/src/graphics/lucky_dice/tables.h games/tla/src/graphics/slots/reel_tables.h)
+.PHONY: format-check
+format-check:
+	@if command -v $(CLANG_FORMAT) >/dev/null; then \
+	  $(CLANG_FORMAT) --dry-run -Werror $(FORMATTED); \
+	else echo "format-check: $(CLANG_FORMAT) not found, skipped"; fi
+
+# Reconstruction work is optional. Normal builds use only the C tools above.
+CARGO ?= cargo
+.PHONY: devtools test-devtools progress land
+devtools:
+	@test -f alchemy-devtools/Cargo.toml || { echo 'Initialize Alchemy Devtools with: git submodule update --init alchemy-devtools' >&2; exit 1; }
+	$(CARGO) build --locked --release --manifest-path alchemy-devtools/Cargo.toml -p alchemy-devtools
+
+test-devtools: devtools
+	ALCHEMY_ROOT=$(CURDIR) $(CARGO) test --locked --release --workspace --manifest-path alchemy-devtools/Cargo.toml
+
+progress: devtools
+	$(DEVTOOLS) progress
+	$(DEVTOOLS) progress --humanity
+
+# Before landing on main: all twelve editions, the current-GCC build, both
+# test suites, then the measurement the pre-push hook sends for CI (C3).
+land: compare-editions modern test test-devtools
+	$(DEVTOOLS) progress
+endif

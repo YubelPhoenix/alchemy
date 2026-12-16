@@ -1,0 +1,19 @@
+{
+ "apojii": {
+  "cells": 291,
+  "bbox_px": [
+   9888,
+   4096,
+   10528,
+   4832
+  ]
+ },
+ "counts": {
+  "exterior": 62053,
+  "gaia_falls_rim": 20727,
+  "land": 25689,
+  "reserved": 4096,
+  "sea": 34885,
+  "unknown": 6
+ }
+}

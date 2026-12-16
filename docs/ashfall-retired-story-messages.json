@@ -1,0 +1,178 @@
+{
+  "policy": "Retired by Pass 457 independent audit. Preserve historic IDs and protected text in situ; never reconnect these entries. Renaming or clearing protected catalogue slots requires author approval.",
+  "source": "docs/ashfall-pass457-narrative-audit.md",
+  "messages": {
+    "MsgDarkRiftApproachIsaac": {
+      "id": 11192,
+      "protected": true
+    },
+    "MsgDarkRiftApproachIvan": {
+      "id": 11191,
+      "protected": true
+    },
+    "MsgDarkRiftFountain002": {
+      "id": 10999,
+      "protected": true
+    },
+    "MsgDarkRiftFountain005": {
+      "id": 11002,
+      "protected": true
+    },
+    "MsgDarkRiftMaze007": {
+      "id": 11014,
+      "protected": true
+    },
+    "MsgDarkRiftPost009": {
+      "id": 11141,
+      "protected": true
+    },
+    "MsgDarkRiftPost024": {
+      "id": 11156,
+      "protected": true
+    },
+    "MsgDarkRiftPre027": {
+      "id": 11063,
+      "protected": true
+    },
+    "MsgDarkRiftPre032": {
+      "id": 11068,
+      "protected": true
+    },
+    "MsgDarkRiftPre033": {
+      "id": 11069,
+      "protected": true
+    },
+    "MsgDarkRiftPre034": {
+      "id": 11070,
+      "protected": true
+    },
+    "MsgDarkRiftPre035": {
+      "id": 11071,
+      "protected": true
+    },
+    "MsgDarkRiftPre036": {
+      "id": 11072,
+      "protected": true
+    },
+    "MsgDarkRiftPre037": {
+      "id": 11073,
+      "protected": true
+    },
+    "MsgDarkRiftPre044": {
+      "id": 11080,
+      "protected": true
+    },
+    "MsgDarkRiftPre045": {
+      "id": 11081,
+      "protected": true
+    },
+    "MsgDarkRiftPre046": {
+      "id": 11082,
+      "protected": true
+    },
+    "MsgDarkRiftPre062": {
+      "id": 11098,
+      "protected": true
+    },
+    "MsgDarkRiftPre063": {
+      "id": 11099,
+      "protected": true
+    },
+    "MsgDarkRiftPre064": {
+      "id": 11100,
+      "protected": true
+    },
+    "MsgDarkRiftPre069": {
+      "id": 11105,
+      "protected": true
+    },
+    "MsgDarkRiftPre072": {
+      "id": 11108,
+      "protected": true
+    },
+    "MsgDarkRiftPre073": {
+      "id": 11109,
+      "protected": true
+    },
+    "MsgDarkRiftPre074": {
+      "id": 11110,
+      "protected": true
+    },
+    "MsgDarkRiftPre075": {
+      "id": 11111,
+      "protected": true
+    },
+    "MsgDarkRiftPre079": {
+      "id": 11115,
+      "protected": true
+    },
+    "MsgDarkRiftPre083": {
+      "id": 11119,
+      "protected": true
+    },
+    "MsgDarkRiftPre084": {
+      "id": 11120,
+      "protected": true
+    },
+    "MsgDarkRiftPre085": {
+      "id": 11121,
+      "protected": true
+    },
+    "MsgDarkRiftPre086": {
+      "id": 11122,
+      "protected": true
+    },
+    "MsgDarkRiftPre092": {
+      "id": 11128,
+      "protected": true
+    },
+    "MsgDarkRiftPre096": {
+      "id": 11132,
+      "protected": true
+    },
+    "MsgDarkRiftSeal013": {
+      "id": 11171,
+      "protected": true
+    },
+    "MsgDarkRiftSeal014": {
+      "id": 11172,
+      "protected": true
+    },
+    "MsgDarkRiftSeal017": {
+      "id": 11175,
+      "protected": true
+    },
+    "MsgWeyardFragmentResult": {
+      "id": 11591,
+      "protected": false
+    },
+    "MsgWeyardMysteryHeartExplain": {
+      "id": 11551,
+      "protected": false
+    },
+    "MsgWeyardMysteryHeartRefusalAnswer": {
+      "id": 11634,
+      "protected": false
+    },
+    "MsgWeyardMysteryHeartReturnAnswer": {
+      "id": 11627,
+      "protected": false
+    },
+    "MsgWeyardMysteryIsaacEarly": {
+      "id": 11550,
+      "protected": false
+    },
+    "MsgWeyardMysterySurveyAnswer": {
+      "id": 11553,
+      "protected": false
+    },
+    "MsgWeyardMysterySurveyIsaac": {
+      "id": 11552,
+      "protected": false
+    },
+    "MsgWeyardPairBreakRoadAnswer": {
+      "id": 11671,
+      "protected": false
+    }
+  }
+}

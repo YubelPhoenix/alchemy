@@ -1,0 +1,95 @@
+{
+  "name": "kolima-road-warning-after-rebuilding",
+  "note": "Diagnostic late warning case: rebuilding already done, public decision set. All dialogue native, inspect captured pages for callback.",
+  "requires_symbols": [
+    "MsgWeyardKolimaRebuildReturn",
+    "MsgWeyardKolimaRoadWarningVillage"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kolima",
+    "entrance": 1,
+    "xz": [
+      104,
+      336
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x843",
+      "0x845",
+      "0x847",
+      "0xa71",
+      "0xa72",
+      "0xa73",
+      "0xa57",
+      "0xa7e",
+      "0xa7f"
+    ],
+    "clear": [],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kolima",
+        "flags": {
+          "0xa73": 1,
+          "0xa7e": 1,
+          "0xa7f": 1
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          104,
+          328,
+          8
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.3,
+      "max": 18,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa73": 1,
+          "0xa7e": 1,
+          "0xa7f": 1
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "completed"
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "scenario": "R488 field-cross",
+  "rom_sha256": "dd7cc03da2a44e70ee59f185f1f125d219d0d5dd699912c73f0106b882554004",
+  "elf_sha256": "39ef64734fc019d86b624f9e55c9697fbe1bd8b6629b1a0864e82b1b5d1e6db4",
+  "scenario_sha256": "575a79a943751e23635cf96a69434b9ee0e541d6ae971499d03aa9f5c3a51b81",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      568,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "height": [
+            30,
+            34
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 568.0,
+        "y": 32.0,
+        "z": 208.0,
+        "facing": 49152,
+        "coins": 200,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "aisle"
+      },
+      "file": "aisle.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.65,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "west-crop"
+      },
+      "file": "west-crop.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "RIGHT",
+        "hold": 1.3,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "east-crop"
+      },
+      "file": "east-crop.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.65,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "return"
+      },
+      "file": "return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/round488/native/field-cross/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 568.0,
+    "y": 32.0,
+    "z": 208.0,
+    "facing": 49152,
+    "coins": 200,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 805,
+      "x": 569.5347747802734,
+      "y": 32.0,
+      "z": 208.0,
+      "facing": 32768,
+      "coins": 200,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "862c165ed4d7f702c07abb268178f8a403a862796b3bd911da4c57e90084eac9",
+    "inputs": 38
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "4a086dd0d6",
+  "replacements": [
+    {
+      "id": "06155",
+      "context": "MsgXianInteriorsTheMulberryHarvestIsOverNow",
+      "original": "The mulberry harvest is\\nover. Now there is much\\nfood for the caterpillars!{page_break}The cocoon threads will\\nbecome silk.{page_break}Merchants will buy a lot\\nwhen they come.{end_wait}",
+      "revised": "The mulberry harvest is\\nover. We have enough\\nleaves for the silkworms.{page_break}Their cocoons give us\\nthe silk we sell.{page_break}If the merchants come,\\nwe can buy food again.{end_wait}",
+      "reason": "Preserve harvest, silk production and trade; make economic dependence concrete."
+    },
+    {
+      "id": "06157",
+      "context": "MsgXianInteriorsSoonMasterHammetWillComeHe",
+      "original": "Soon, Master Hammet will\\ncome. He will buy \\nmuch silk.{end_wait}",
+      "revised": "Master Hammet should\\ncome for our silk soon.\\nWe cannot afford delays.{end_wait}",
+      "reason": "Preserve expected arrival and silk trade; foreshadow disruption without claiming knowledge of captivity."
+    },
+    {
+      "id": "06711",
+      "context": "MsgXianInteriorsMerchantsBringUsCoinsTheyMust",
+      "original": "Merchants bring us coins.\\nThey must bring\\nthem soon.{page_break}We need them to buy\\nfood for winter.{end_wait}",
+      "revised": "The merchants pay for\\nour silk. We need them\\nback on the road.{page_break}Without that money,\\nwhat will we eat\\nthis winter?{end_wait}",
+      "reason": "Farm worker articulates the same winter food stakes in natural speech."
+    },
+    {
+      "id": "06712",
+      "context": "MsgXianInteriorsWhyDoesMasterHammetNotCome",
+      "original": "Why does Master Hammet\\nnot come? We need him.{end_wait}",
+      "revised": "Why has Master Hammet\\nnot come? We were\\ncounting on him.{end_wait}",
+      "reason": "Keep uncertainty and reliance on Hammet."
+    },
+    {
+      "id": "06717",
+      "context": "MsgXianInteriorsNoneCanPassThroughLamakanThis",
+      "original": "None can pass through\\nLamakan. This is very,\\nvery sad.{end_wait}",
+      "revised": "No one can cross\\nLamakan now. I worry\\nwho is still out there.{end_wait}",
+      "reason": "Keep impassable desert and give the resident a human concern."
+    },
+    {
+      "id": "06726",
+      "context": "MsgXianHsusInjuryTaughtGoodLesson",
+      "original": "Hsu's injury taught a\\ngood lesson.{page_break}Even kung fu is no\\ngood against boulders.{end_wait}",
+      "revised": "Hsu trained for years,\\nand still a falling rock\\nnearly took his life.{page_break}Kung fu cannot protect\\nus from everything.{end_wait}",
+      "reason": "Merchant expresses the existing lesson rather than treating Hsu as an object lesson."
+    },
+    {
+      "id": "06734",
+      "context": "MsgXianWeHaveFewCustomersThese",
+      "original": "We have few customers\\nthese days.{page_break}Customers can't come\\nif Silk Road is\\ncompletely blocked.{end_wait}",
+      "revised": "There are hardly any\\ncustomers left.{page_break}As long as Silk Road\\nis blocked, no travelers\\nwill reach our inn.{end_wait}",
+      "reason": "Same blocked-road business consequence, expressed as mounting isolation."
+    },
+    {
+      "id": "06735",
+      "context": "MsgXianInteriorsWhenLamakanDesertBurnsItIs",
+      "original": "When Lamakan Desert\\nburns, it is bad\\nfor Xian.{page_break}Xian cannot sell silk.\\nThe villagers cannot\\nsurvive winter.{end_wait}",
+      "revised": "Lamakan is burning.\\nOur silk cannot reach\\nthe merchants.{page_break}If the road stays shut,\\nwe will have nothing\\nfor the winter.{end_wait}",
+      "reason": "Retain economic and winter survival stakes without asserting a new casualty."
+    }
+  ],
+  "new_messages": [
+    "12633",
+    "12634"
+  ]
+}

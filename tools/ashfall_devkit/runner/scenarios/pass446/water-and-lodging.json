@@ -1,0 +1,595 @@
+{
+  "name": "Veilrest communal water: refuse, accept, borrow, draw, deliver, rest, native save and reload",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      392,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd",
+      "0xaeb",
+      "0xaf9"
+    ],
+    "coins": 20,
+    "injure": {
+      "hp": 8,
+      "pp": 4
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xafa": 0,
+          "0xafb": 0,
+          "0xafc": 0,
+          "0xafd": 0
+        },
+        "coins": 20,
+        "hp": 8,
+        "pp": 4
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestKitchen"
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "cook-request"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.7
+    },
+    {
+      "shot": "request-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 0,
+          "0xafb": 0,
+          "0xafc": 0,
+          "0xafd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.1
+    },
+    {
+      "shot": "request-second"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2.1
+    },
+    {
+      "shot": "second-choice"
+    },
+    {
+      "shot": "yes-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 0,
+          "0xafc": 0,
+          "0xafd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "accepted"
+    },
+    {
+      "walk_to": [
+        72,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest"
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        360
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        408,
+        360
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestLodging"
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 0,
+          "0xafd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "bucket-borrowed"
+    },
+    {
+      "walk_to": [
+        136,
+        248
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest"
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        360
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "water-drawn"
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        392,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        392,
+        184
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestKitchen"
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "water-delivered"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "walk_to": [
+        72,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest"
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        360
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        408,
+        360
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestLodging"
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "lodging-ready"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "inn-prompt"
+    },
+    {
+      "until": {
+        "coins": 14
+      },
+      "press": "A",
+      "max": 12,
+      "wait": 0.8,
+      "hold": 0.12
+    },
+    {
+      "expect": {
+        "coins": 14,
+        "hp": "max",
+        "pp": "max"
+      }
+    },
+    {
+      "wait": 12
+    },
+    {
+      "shot": "after-wake"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        },
+        "coins": 14,
+        "hp": "max",
+        "pp": "max"
+      }
+    },
+    {
+      "shot": "rested"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xafa",
+          "0xafb",
+          "0xafc",
+          "0xafd"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VeilrestLodging",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        },
+        "coins": 14
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "name": "natural-storm-felix-central-detour",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x837": 1,
+          "0x838": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "shot": "boulder-start"
+    },
+    {
+      "walk_to": [
+        88,
+        552
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        248,
+        552
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        248,
+        616
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        264,
+        616
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        264,
+        632
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        376,
+        632
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        376,
+        664
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        664
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        728
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        360,
+        728
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        360,
+        760
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        328,
+        760
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        328,
+        824
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        824
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        920
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        328,
+        920
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        328,
+        936
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        232,
+        936
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        232,
+        920
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        920
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        984
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        984
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1000
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        1000
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        1048
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        40,
+        1048
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        40,
+        1064
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        136,
+        1064
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.35,
+      "wait": 0.8
+    },
+    {
+      "until": {
+        "flags": {
+          "0x83a": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 70
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40
+    },
+    {
+      "shot": "felix-attempt"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x837",
+          "0x838",
+          "0x83a"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1
+        }
+      }
+    },
+    {
+      "shot": "felix-after-continue"
+    }
+  ],
+  "note": "From native Boulder save, attempt central descent rather than blocked eastern path."
+}

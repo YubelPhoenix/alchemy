@@ -1,0 +1,67 @@
+{
+  "name": "hollow-roots-east",
+  "note": "Diagnostic seeded setup, native inputs; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF2",
+    "entrance": 1,
+    "xz": [
+      440,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF2"
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.5
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "shot": "east-cast"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf4": 1,
+          "0xcf5": 0
+        }
+      }
+    },
+    {
+      "shot": "east-cleared"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "powered": {
+    "ok": true,
+    "error": null,
+    "pre_phase": 3,
+    "during_phase": 6,
+    "resume_phases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "reading_clock_ticks": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "control_returned": true,
+    "opening_sequence": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "ready": {
+    "ok": true,
+    "error": null,
+    "pre_phase": 12,
+    "during_phase": 6,
+    "resume_phases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "reading_clock_ticks": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "control_returned": true,
+    "opening_sequence": [
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6
+    ]
+  },
+  "locked": {
+    "ok": true,
+    "error": null,
+    "pre_phase": null,
+    "during_phase": null,
+    "resume_phases": [],
+    "reading_clock_ticks": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "control_returned": true,
+    "opening_sequence": [
+      null
+    ]
+  },
+  "control": {
+    "ok": true,
+    "error": null,
+    "pre_phase": 3,
+    "during_phase": 9,
+    "resume_phases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "reading_clock_ticks": 0,
+    "held_engine_frames": 600,
+    "held_clock_ticks": 600,
+    "control_returned": true,
+    "opening_sequence": [
+      3,
+      2,
+      1,
+      0,
+      15
+    ]
+  }
+}

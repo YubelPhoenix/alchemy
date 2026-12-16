@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "R344 native one-time rescue supply",
+  "before": "/mnt/data/r344-progression/Reward-native/native-save-2.sav",
+  "after": "/mnt/data/r344-progression/Reward-native/native-save-11.sav",
+  "slot": 0,
+  "contract": {
+    "before_flags": {
+      "FLAG_DUNRATH_RESCUE_SUPPLIES": false
+    },
+    "require_flags": {
+      "FLAG_DUNRATH_RESCUE_SUPPLIES": true,
+      "FLAG_DUNRATH_PRISONER_RESCUED": true
+    },
+    "preserve_flags": [
+      "FLAG_DUNRATH_CELL_RELEASED",
+      "FLAG_DUNRATH_RECORDS_ADMITTED"
+    ],
+    "coin_delta": 0,
+    "item_deltas": {
+      "ITEM_SLEEP_BOMB": 1
+    },
+    "require_items": {
+      "ITEM_SLEEP_BOMB": 1
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "name": "round60-veilrest-donation",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestInfirmary",
+    "entrance": 1,
+    "xz": [
+      184,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaeb"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            120,
+            88
+          ]
+        },
+        "flags": {
+          "0xaeb": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "caregiver-request"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "donation-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaeb": 1
+        },
+        "item_delta": {
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        232
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        248
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest"
+      }
+    },
+    {
+      "shot": "left-infirmary"
+    },
+    {
+      "walk_to": [
+        184,
+        184
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        184,
+        216
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestFamilyHome",
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ]
+        },
+        "flags": {
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        168
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        168
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        168
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        144
+      ],
+      "tol": 4,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "daughter-home"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaeb"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VeilrestFamilyHome",
+        "flags": {
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ]
+        },
+        "item_delta": {
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "reunion-continued"
+    }
+  ]
+}

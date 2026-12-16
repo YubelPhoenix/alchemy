@@ -1,0 +1,139 @@
+{
+  "name": "refuge-named",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      72,
+      104
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d",
+      "0xb9a"
+    ],
+    "clear": [
+      "0xbae"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn06",
+        "actor_present": {
+          "8": true,
+          "9": false
+        },
+        "flags": {
+          "0xbae": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbae"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70,
+        "actor_present": {
+          "9": true
+        }
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        168,
+        136
+      ],
+      "tol": 5,
+      "budget": 70,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "resident-testimony"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70
+      }
+    }
+  ]
+}

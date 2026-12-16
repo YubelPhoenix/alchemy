@@ -1,0 +1,59 @@
+{
+  "scope": "Six append-only diagnostic native reports. Historical archives and evidence indexes remain authoritative and unchanged. These are not natural campaign acceptance.",
+  "reports": [
+    {
+      "directory": "lamakan-sentinel-decline",
+      "report_sha256": "1d2319da51e03d7f879cedc8c18363c3d02757416c82cfbdfa180c6db6f175f0",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "eba3620e44f0a35f3a1939d0d51f78244c5083a70db137a9e78c082c463f213a"
+    },
+    {
+      "directory": "lamakan-sentinel-victory",
+      "report_sha256": "26aaea54e03a84066745c19b6d2e442675b06744567b5d07549ed2ee4171f24c",
+      "status": "failed",
+      "error": "fight ended defeat, wanted victory",
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "55c13f65f5f0fe988a9389696d636788e72796914edd007157c4d380b6b90cbb"
+    },
+    {
+      "directory": "lamakan-sentinel-four-party",
+      "report_sha256": "2f1cd37fe47891bf8c35dcc055e470731eec942a57b8fa0b4dd45f20edd438c8",
+      "status": "failed",
+      "error": "walk_to did not reach (136,216) within 5: (136.0,223.4)",
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "55c13f65f5f0fe988a9389696d636788e72796914edd007157c4d380b6b90cbb"
+    },
+    {
+      "directory": "lamakan-sentinel-final",
+      "report_sha256": "1ea25586b600fbe44620f9a6bbcba94d9ee0871aacd48b0ef68b85840ee4bdc4",
+      "status": "failed",
+      "error": "expect: flag 0xacc != 1",
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "6957e7471ad3a415afda8921c5f43e5d3f59cf6c02e5cbdc53d87b4c6aad4719"
+    },
+    {
+      "directory": "lamakan-sentinel-final2",
+      "report_sha256": "4f89029647f5c122ff4d8b7bf8fa643831978b0f9de5e7fe96e405559ee45d7a",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "924a6d19aae9711e26bb312e1536668b3a823333d1eca7b249a43845f12f9a78"
+    },
+    {
+      "directory": "lamakan-sentinel-legacy",
+      "report_sha256": "973933c2c7520220e0c7c32919d527f7a15b77587feee49f6fc419a93a8181a3",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "6ce5de0a4d19926fa426a5474cc004da119a46076a8fa1f49f5bcc46b2e3de63",
+      "elf_sha256": "8ee66ef04cc7a5abbc78425013fbf624c9384a529c9090d5a99ddb33c3473886",
+      "scenario_sha256": "c153a8909a104d7e484aa2cb546472796f5277f0a168d1145133b04917f51308"
+    }
+  ]
+}

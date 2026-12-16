@@ -1,0 +1,185 @@
+{
+  "name": "rift-fractured-discoveries",
+  "note": "Diagnostic entry near west fragment; previous Crossbone entry verified separately. Walk both interiors without seeding discovery flags, then actual gate.",
+  "requires_symbols": [
+    "SceneId_UmbralFractured",
+    "MsgRiftFracturedGate"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      120,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        120,
+        248
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "vale-fragment"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "vale-discovery"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        520,
+        248
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "kalay-fragment"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "kalay-discovery"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        376,
+        120
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "seal-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 1.15,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        }
+      }
+    },
+    {
+      "shot": "maze-arrival"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/shrine_of_the_sea_god/entry.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/s00b8.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event0.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/scene_tables.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/exits.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event7.o"(.text)
+        "*/resource_654_overlay.o"(.text.x02008568)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event9.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/s063c.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/s0688.o"(.text)
+        "*/resource_654_overlay.o"(.text.x0200887c)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/eventa.o"(.text)
+        "*/resource_654_overlay.o"(.text.x02008994)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event1.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event2.o"(.text)
+        "*/games/tla/src/field/common/effect/advance_motion.o"(.text)
+        "*/resource_654_overlay.o"(.text.x02009340)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event3.o"(.text)
+        "*/resource_654_overlay.o"(.text.x02009474)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event4.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event5.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/event6.o"(.text)
+        "*/resource_654_overlay.o"(.text.x02009d24)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/eventb.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/eventc.o"(.text)
+        "*/resource_654_overlay.o"(.text.x0200ad50)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/evente.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/eventf.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/s3598.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/eventg.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/import.o"(.text)
+        "*/games/tla/src/scene/shrine_of_the_sea_god/data.o"(.data)
+    }
+    .bss : { "*/resource_654_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

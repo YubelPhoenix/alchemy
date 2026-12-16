@@ -1,0 +1,74 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kolima",
+    "entrance": 1,
+    "xz": [
+      232,
+      112
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x843"
+    ],
+    "clear": [
+      "0x845"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kolima",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 16384
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.22,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "revised"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.3
+    },
+    {
+      "shot": "second-page"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ],
+  "name": "kolima-healer"
+}

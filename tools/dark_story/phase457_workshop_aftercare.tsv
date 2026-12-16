@@ -1,0 +1,6 @@
+# Preserve Tolbi Spring mechanics; Blackmere workshop joint reward aftermath.
+03640	MsgTolbiSpringTolbiSpringHasMysteriousPowersStand	They say the spring has\nmysterious powers.{page_break}Turn your back to it.\nThrow a coin and aim\nfor the target.{end_wait}
+03643	message	If I were to risk a toss,\nI'd use a Lucky Medal.\nCoins are hard to spare.{end_wait}
+03646	message	No? I understand.\nI'll try a little longer\nbefore I go home.{end_wait}
+12794	MsgWeyardWorkshopJointAfter	Use what I gave you.\nI will keep repairing\nwhat the roads break.{end_wait}
+12795	MsgWeyardWorkshopJointMind	I can mend a broken cart.\nI wish I could help find\nthe missing families.{end_wait}

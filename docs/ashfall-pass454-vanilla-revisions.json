@@ -1,0 +1,63 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "5faf2222ef",
+  "replacements": [
+    {
+      "id": "09774",
+      "context": "MsgSuhallaSandstorm",
+      "original": "A sandstorm!{end_wait}",
+      "revised": "A sandstorm ahead!{end_wait}",
+      "reason": "Iodem spots an immediate physical threat."
+    },
+    {
+      "id": "09775",
+      "context": "message",
+      "original": "There'll be trouble\\nif we get caught up\\nin one of those...{end_wait}",
+      "revised": "If that wind takes us,\nwe may lose one another\nin the desert.{end_wait}",
+      "reason": "Preserve danger of being caught; acknowledge separation."
+    },
+    {
+      "id": "09776",
+      "context": "message",
+      "original": "But something is wrong...\\nWhy are there so many?{end_wait}",
+      "revised": "Something is wrong.\nThere should not be\nthis many storms.{end_wait}",
+      "reason": "Preserve anomalous frequency without revealing the monsters early."
+    },
+    {
+      "id": "09777",
+      "context": "message",
+      "original": "If we don't get past\\nhere, we'll never make\\nit to Babi Lighthouse.{end_wait}",
+      "revised": "We cannot reach Babi\nLighthouse without\ncrossing this desert.{end_wait}",
+      "reason": "Retain destination and obstacle; no alternate route implied."
+    },
+    {
+      "id": "09778",
+      "context": "message",
+      "original": "We must step carefully\\nif we hope to escape\\nthe desert.{end_wait}",
+      "revised": "Watch the ground ahead.\nWe must get through\nwithout losing anyone.{end_wait}",
+      "reason": "Retain Iodem’s cautious guidance and concern for party safety."
+    },
+    {
+      "id": "09781",
+      "context": "message",
+      "original": "Should we search the\\ndesert once more or\\npress on to Lalivero?{end_wait}",
+      "revised": "Do we search the desert\nonce more, or go on\nto Lalivero?{end_wait}",
+      "reason": "Preserve explicit search-or-progress choice."
+    },
+    {
+      "id": "09784",
+      "context": "message",
+      "original": "But I must carry out\\nBabi's orders...{end_wait}",
+      "revised": "But I am bound by\nBabi's orders.{end_wait}",
+      "reason": "Preserve Iodem’s duty and tension between his orders and the party’s priorities."
+    },
+    {
+      "id": "09786",
+      "context": "message",
+      "original": "We can leave {actor_name:7} to\\nthe soldiers at the\\ngate.{end_wait}",
+      "revised": "We can ask the soldiers\nat the gate to look\nfor {actor_name:7}.{end_wait}",
+      "reason": "Retain assignment of Sheba search to soldiers without guaranteeing success."
+    }
+  ],
+  "additions": []
+}

@@ -1,0 +1,748 @@
+{
+  "name": "Capital exterior lighting and fountain animation",
+  "status": "static_pass",
+  "default_global_clock_enabled": false,
+  "policy_counts": {
+    "town": 31,
+    "dungeon": 37
+  },
+  "scene_policies": [
+    {
+      "scene": "NorthroadCaerVareth",
+      "expected": "town",
+      "actual": "town",
+      "status": "static_pass"
+    }
+  ],
+  "maps": [
+    {
+      "row": 280,
+      "label": "Field_FabCaerVareth",
+      "issues": [],
+      "unresolved": [],
+      "samples": [
+        {
+          "tick": 0,
+          "pixel_sha256": "f0cbf7308c4a08bf3602a4821bf61534ba1dffd579604e96e754b606892f8e70",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 0,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 0,
+            "writtenTiles": 0,
+            "changedTiles": 0,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 1,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 67,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 133,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 183,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 201,
+                "timer": 0,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 251,
+                "timer": 0,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 0,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 1,
+          "pixel_sha256": "f0cbf7308c4a08bf3602a4821bf61534ba1dffd579604e96e754b606892f8e70",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 1,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 16,
+            "writtenTiles": 33,
+            "changedTiles": 0,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 83,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 145,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 187,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 213,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 255,
+                "timer": 9,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 1,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 6,
+          "pixel_sha256": "de3282c1c6c1a2c7eb11b3a29883dd8cbbae96bbf7abbd3273022be5a2839c17",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 6,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 23,
+            "writtenTiles": 33,
+            "changedTiles": 7,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 99,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 145,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 187,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 225,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 255,
+                "timer": 4,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 6,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 16,
+          "pixel_sha256": "c67b47b7a6f67a3af7d37ed3c856a42c58cda9b2e0625863988350fcc9219783",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 16,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 46,
+            "writtenTiles": 33,
+            "changedTiles": 33,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 33,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 131,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 157,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 191,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 249,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 259,
+                "timer": 4,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 16,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 31,
+          "pixel_sha256": "6796903dea42e818194084ec3664dd3b464b94827110041dd9b4175bcc3cfbdd",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 31,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 81,
+            "writtenTiles": 33,
+            "changedTiles": 33,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 49,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 115,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 181,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 199,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 237,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 259,
+                "timer": 9,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 31,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        },
+        {
+          "tick": 61,
+          "pixel_sha256": "fdcf31958a8f38a6ba770283a0e66cf63abad59980cf22605558f2b253a6ef33",
+          "size": [
+            832,
+            608
+          ],
+          "animation": {
+            "ticks": 61,
+            "channelScanEnd": 260,
+            "earlyScanEnd": false,
+            "channels": 6,
+            "pausedChannels": [],
+            "frameCopies": 146,
+            "writtenTiles": 33,
+            "changedTiles": 5,
+            "channelState": [
+              {
+                "channel": 0,
+                "start": 1,
+                "cursor": 17,
+                "timer": 14,
+                "paused": false
+              },
+              {
+                "channel": 1,
+                "start": 67,
+                "cursor": 83,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 2,
+                "start": 133,
+                "cursor": 169,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 3,
+                "start": 183,
+                "cursor": 195,
+                "timer": 9,
+                "paused": false
+              },
+              {
+                "channel": 4,
+                "start": 201,
+                "cursor": 213,
+                "timer": 4,
+                "paused": false
+              },
+              {
+                "channel": 5,
+                "start": 251,
+                "cursor": 255,
+                "timer": 9,
+                "paused": false
+              }
+            ]
+          },
+          "blend": {
+            "ticks": 61,
+            "control": "0x0000",
+            "effect": "none",
+            "firstTargets": [],
+            "secondTargets": [],
+            "alpha": null,
+            "brightness": null,
+            "delayRemaining": 0,
+            "cursor": null,
+            "active": false,
+            "stopped": false,
+            "registerWrites": 0
+          }
+        }
+      ],
+      "channels": [
+        {
+          "channel": 0,
+          "initially_paused": false,
+          "sources": [
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1543,
+            1544,
+            1545,
+            1546,
+            1547,
+            1548,
+            1549,
+            1550,
+            1551,
+            1568,
+            1569,
+            1570,
+            1571,
+            1572,
+            1573,
+            1574,
+            1575,
+            1576,
+            1577,
+            1578,
+            1579,
+            1580,
+            1581,
+            1582,
+            1583,
+            1600,
+            1601,
+            1602,
+            1603,
+            1604,
+            1605,
+            1606,
+            1607,
+            1608,
+            1609,
+            1610,
+            1611,
+            1612,
+            1613,
+            1614,
+            1615,
+            1632,
+            1633,
+            1634,
+            1635,
+            1636,
+            1637,
+            1638,
+            1639,
+            1640,
+            1641,
+            1642,
+            1643,
+            1644,
+            1645,
+            1646,
+            1647
+          ],
+          "destinations": [
+            20,
+            21,
+            22,
+            23,
+            52,
+            53,
+            54,
+            55,
+            84,
+            85,
+            86,
+            87,
+            116,
+            117,
+            118,
+            119
+          ],
+          "termination": "loop",
+          "commands": 17,
+          "wait_frames": 60,
+          "cycle_commands": 17,
+          "cycle_wait_frames": 60
+        },
+        {
+          "channel": 1,
+          "initially_paused": false,
+          "sources": [
+            1664,
+            1665,
+            1666,
+            1667,
+            1696,
+            1697,
+            1698,
+            1699,
+            1728,
+            1729,
+            1730,
+            1731,
+            1760,
+            1761,
+            1762,
+            1763
+          ],
+          "destinations": [
+            543,
+            575,
+            607,
+            639
+          ],
+          "termination": "loop",
+          "commands": 17,
+          "wait_frames": 20,
+          "cycle_commands": 17,
+          "cycle_wait_frames": 20
+        },
+        {
+          "channel": 2,
+          "initially_paused": false,
+          "sources": [
+            1792,
+            1793,
+            1794,
+            1795,
+            1824,
+            1825,
+            1826,
+            1827,
+            1856,
+            1857,
+            1858,
+            1859
+          ],
+          "destinations": [
+            671,
+            703,
+            735
+          ],
+          "termination": "loop",
+          "commands": 13,
+          "wait_frames": 40,
+          "cycle_commands": 13,
+          "cycle_wait_frames": 40
+        },
+        {
+          "channel": 3,
+          "initially_paused": false,
+          "sources": [
+            1668,
+            1669,
+            1670,
+            1671,
+            1672,
+            1673,
+            1674,
+            1675
+          ],
+          "destinations": [
+            669,
+            670
+          ],
+          "termination": "loop",
+          "commands": 5,
+          "wait_frames": 40,
+          "cycle_commands": 5,
+          "cycle_wait_frames": 40
+        },
+        {
+          "channel": 4,
+          "initially_paused": false,
+          "sources": [
+            1552,
+            1553,
+            1554,
+            1555,
+            1584,
+            1585,
+            1586,
+            1587,
+            1616,
+            1617,
+            1618,
+            1619
+          ],
+          "destinations": [
+            1213,
+            1245,
+            1277
+          ],
+          "termination": "loop",
+          "commands": 13,
+          "wait_frames": 20,
+          "cycle_commands": 13,
+          "cycle_wait_frames": 20
+        },
+        {
+          "channel": 5,
+          "initially_paused": false,
+          "sources": [
+            1556,
+            1557,
+            1558,
+            1559,
+            1560,
+            1588,
+            1589,
+            1590,
+            1591,
+            1592
+          ],
+          "destinations": [
+            1044,
+            1045,
+            1046,
+            1047,
+            1048
+          ],
+          "termination": "loop",
+          "commands": 3,
+          "wait_frames": 20,
+          "cycle_commands": 3,
+          "cycle_wait_frames": 20
+        }
+      ],
+      "blend": {
+        "termination": "absent"
+      },
+      "shared_destinations": {},
+      "distinct_raw_frames": 5,
+      "status": "static_pass"
+    }
+  ],
+  "inputs": {
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/scene_ids.h": "2dc1bf2410b9746a9bab13ab1e88f58795cbf92d5b5da4e7eca9a08c978ff493",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/field/tile_animation.c": "f1bb597485783f0def0c6cdb48242ebdb9e87554fb5bad3981813f32ed093478",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/maps.c": "0037dfbd168143d1d6b1ec49b4029fe16bd2516957ecc74c88056700763a5c23",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/field/scenes.s": "9f680a95d5e4877844a87c1d880afec48d37efc42730f6b6165a0a8212b2b30f",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/graphics/tileset/palettes/pal_25.png": "53b0aaf5e230ebb7ede1c9678180e890e9c01f834ff9cd6710df8163e5dead54",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/graphics/tileset/set_51/tiles_a.png": "1f604b53524095d0449a1f151fd4e548413ecd9756043f6c8366245000b29d8b",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/graphics/tileset/set_51/tiles_b.png": "8650d79a196b69354f84c30e15af1255250c4d652378063a5a950a359bbb5855",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/graphics/tileset/set_51/tiles_c.png": "c5f1b2e073dd58552d65c105cb9b6de93f776199b719cc0cc82dddb0a549d3ca",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/graphics/tileset/set_51/tiles_d.png": "a5e06f4ed191add105bf10461cb853864495f6f3225e7d16681b2cdac05b8e25",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/blend.tsv": "48332fe667bc51ac4a51ba0efe734441c90def55c60a26d7db275ecbbcf42f15",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/map.s": "5dad001123fd5f66ccf5449ff943dce65d938d60b9b448f0220f9b07bd891db5",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/map.txt": "43278eb04a38111227f888ccbe0368998a1e92b0aaa3194ed03dea5f90f74bfe",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/metatiles.tsv": "9de782dc1b4d9424935b33df81cc2968a5edfaa967c9bb3c61e7e6df3640d5a6",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/shapes.tsv": "e2aa96c58d8e3eb36f78313cab4b9e12b6b14ff81f75729cd0846f7fecb96c90",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/map/fab_caer_vareth/tileset_anims.tsv": "2e5acb8bc9a1b9c046e69ced41072435aabc8526677461cedba6fd2d8e85a7d0",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/resource/directory.s": "e6ee8d30bdf915397c4cbffc614631579aea286e7be9b1d76e39da9429492043"
+  },
+  "missing_inputs": [],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Source membership and deterministic 4bpp script flows; raw sample pixels exclude scene effects, actors, weather and actual palette ownership. Default macro is not a built ROM configuration."
+}

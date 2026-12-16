@@ -1,0 +1,2 @@
+40d69c9c9eb06e3be4edd5980fd3aef65f7562116bfa9e602dfe6989c4777cfa  /mnt/data/r427/tbs-en.gba
+0fdd72cd8bf26e45ba2c03c0852e7801498a36390fb94dc1274a6a0857f9e74b  /mnt/data/r427/tbs-en.elf

@@ -1,0 +1,745 @@
+{
+ "map": "Field_FabSdkSettlementBenchmark",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 5,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 1.0,
+   "walkable_neighbours": 4,
+   "why": "blocked cell art matches an adjacent walkable cell (100%); 4 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 3,
+   "gz": 22,
+   "metatile": 118,
+   "similarity": 0.93,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 18,
+   "gz": 5,
+   "metatile": 118,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 23,
+   "gz": 5,
+   "metatile": 205,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 2,
+   "gz": 10,
+   "metatile": 70,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 5,
+   "gz": 10,
+   "metatile": 75,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 14,
+   "gz": 21,
+   "metatile": 159,
+   "similarity": 0.918,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 21,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 26,
+   "gz": 21,
+   "metatile": 205,
+   "similarity": 0.918,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (92%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 6,
+   "gz": 5,
+   "metatile": 107,
+   "similarity": 0.914,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 14,
+   "gz": 5,
+   "metatile": 107,
+   "similarity": 0.914,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 5,
+   "gz": 12,
+   "metatile": 83,
+   "similarity": 0.914,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (91%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 10,
+   "gz": 23,
+   "metatile": 72,
+   "similarity": 0.895,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 28,
+   "gz": 9,
+   "metatile": 83,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 28,
+   "gz": 10,
+   "metatile": 83,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 2,
+   "gz": 11,
+   "metatile": 77,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 5,
+   "gz": 11,
+   "metatile": 83,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 31,
+   "gz": 22,
+   "metatile": 83,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 31,
+   "gz": 23,
+   "metatile": 83,
+   "similarity": 0.891,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 2,
+   "gz": 20,
+   "metatile": 118,
+   "similarity": 0.883,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (88%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 7,
+   "gz": 20,
+   "metatile": 133,
+   "similarity": 0.883,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (88%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 14,
+   "gz": 23,
+   "metatile": 83,
+   "similarity": 0.875,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (88%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 18,
+   "gz": 9,
+   "metatile": 118,
+   "similarity": 0.871,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (87%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 21,
+   "gz": 25,
+   "metatile": 118,
+   "similarity": 0.871,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (87%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 28,
+   "gz": 5,
+   "metatile": 175,
+   "similarity": 0.844,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (84%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 31,
+   "gz": 18,
+   "metatile": 175,
+   "similarity": 0.844,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (84%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 14,
+   "gz": 22,
+   "metatile": 83,
+   "similarity": 0.801,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (80%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 9,
+   "gz": 5,
+   "metatile": 4,
+   "why": "metatile 4 is walkable in 51/54 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 26,
+   "gz": 9,
+   "metatile": 72,
+   "why": "metatile 72 is walkable in 6/8 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 16,
+   "gz": 10,
+   "metatile": 2,
+   "why": "metatile 2 is walkable in 55/56 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 16,
+   "gz": 13,
+   "metatile": 4,
+   "why": "metatile 4 is walkable in 51/54 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 24,
+   "gz": 17,
+   "metatile": 4,
+   "why": "metatile 4 is walkable in 51/54 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 29,
+   "gz": 22,
+   "metatile": 72,
+   "why": "metatile 72 is walkable in 6/8 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 17,
+   "gz": 27,
+   "metatile": 6,
+   "why": "metatile 6 is walkable in 48/50 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 3,
+   "gz": 28,
+   "metatile": 6,
+   "why": "metatile 6 is walkable in 48/50 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 6,
+   "gz": 28,
+   "metatile": 8,
+   "why": "metatile 8 is walkable in 61/62 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H1_blocked_but_same_art_walkable",
+   "cls": "probable",
+   "gx": 32,
+   "gz": 29,
+   "metatile": 7,
+   "why": "metatile 7 is walkable in 67/68 placements but blocked here",
+   "walkable_neighbours": 4
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 22,
+   "gz": 8,
+   "metatile": 72,
+   "similarity": 0.773,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (77%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 25,
+   "gz": 24,
+   "metatile": 72,
+   "similarity": 0.773,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (77%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 19,
+   "gz": 10,
+   "metatile": 235,
+   "similarity": 0.742,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (74%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 22,
+   "gz": 26,
+   "metatile": 235,
+   "similarity": 0.742,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (74%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 5,
+   "gz": 6,
+   "metatile": 111,
+   "similarity": 0.734,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 13,
+   "gz": 6,
+   "metatile": 111,
+   "similarity": 0.734,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 4,
+   "gz": 13,
+   "metatile": 95,
+   "similarity": 0.734,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 21,
+   "gz": 10,
+   "metatile": 238,
+   "similarity": 0.727,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 9,
+   "gz": 13,
+   "metatile": 44,
+   "similarity": 0.727,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 24,
+   "gz": 26,
+   "metatile": 238,
+   "similarity": 0.727,
+   "walkable_neighbours": 3,
+   "why": "blocked cell art matches an adjacent walkable cell (73%); 3 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 19,
+   "gz": 5,
+   "metatile": 118,
+   "similarity": 0.719,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 22,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 0.719,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (72%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 23,
+   "gz": 8,
+   "metatile": 225,
+   "similarity": 0.676,
+   "why": "blocked cell collinear with flagged cell (22,8); art 68% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 26,
+   "gz": 24,
+   "metatile": 225,
+   "similarity": 0.676,
+   "why": "blocked cell collinear with flagged cell (25,24); art 68% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 22,
+   "gz": 5,
+   "metatile": 118,
+   "similarity": 0.637,
+   "why": "blocked cell collinear with flagged cell (23,5); art 64% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 25,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 0.637,
+   "why": "blocked cell collinear with flagged cell (26,21); art 64% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 18,
+   "gz": 8,
+   "metatile": 118,
+   "similarity": 0.605,
+   "why": "blocked cell collinear with flagged cell (18,9); art 61% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 10,
+   "gz": 13,
+   "metatile": 44,
+   "similarity": 0.605,
+   "why": "blocked cell collinear with flagged cell (9,13); art 61% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 21,
+   "gz": 24,
+   "metatile": 118,
+   "similarity": 0.605,
+   "why": "blocked cell collinear with flagged cell (21,25); art 61% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 2,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 0.508,
+   "why": "blocked cell collinear with flagged cell (2,20); art 51% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 7,
+   "gz": 21,
+   "metatile": 133,
+   "similarity": 0.508,
+   "why": "blocked cell collinear with flagged cell (7,20); art 51% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 4,
+   "gz": 6,
+   "metatile": 93,
+   "similarity": 0.492,
+   "why": "blocked cell collinear with flagged cell (5,6); art 49% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 12,
+   "gz": 6,
+   "metatile": 93,
+   "similarity": 0.492,
+   "why": "blocked cell collinear with flagged cell (13,6); art 49% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 20,
+   "gz": 10,
+   "metatile": 237,
+   "similarity": 0.492,
+   "why": "blocked cell collinear with flagged cell (19,10); art 49% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 3,
+   "gz": 13,
+   "metatile": 93,
+   "similarity": 0.492,
+   "why": "blocked cell collinear with flagged cell (4,13); art 49% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 23,
+   "gz": 26,
+   "metatile": 237,
+   "similarity": 0.492,
+   "why": "blocked cell collinear with flagged cell (22,26); art 49% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 3,
+   "gz": 20,
+   "metatile": 118,
+   "similarity": 0.48,
+   "why": "blocked cell collinear with flagged cell (2,20); art 48% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 6,
+   "gz": 20,
+   "metatile": 118,
+   "similarity": 0.469,
+   "why": "blocked cell collinear with flagged cell (7,20); art 47% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 28,
+   "gz": 6,
+   "metatile": 83,
+   "similarity": 0.457,
+   "why": "blocked cell collinear with flagged cell (28,5); art 46% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 31,
+   "gz": 19,
+   "metatile": 83,
+   "similarity": 0.457,
+   "why": "blocked cell collinear with flagged cell (31,18); art 46% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 2,
+   "gz": 12,
+   "metatile": 70,
+   "similarity": 0.375,
+   "why": "blocked cell collinear with flagged cell (2,11); art 38% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 10,
+   "gz": 24,
+   "metatile": 72,
+   "similarity": 0.375,
+   "why": "blocked cell collinear with flagged cell (10,23); art 38% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 18,
+   "gz": 6,
+   "metatile": 118,
+   "similarity": 0.352,
+   "why": "blocked cell collinear with flagged cell (18,5); art 35% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 21,
+   "gz": 22,
+   "metatile": 118,
+   "similarity": 0.352,
+   "why": "blocked cell collinear with flagged cell (21,21); art 35% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 23,
+   "gz": 6,
+   "metatile": 133,
+   "similarity": 0.324,
+   "why": "blocked cell collinear with flagged cell (23,5); art 32% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 26,
+   "gz": 22,
+   "metatile": 133,
+   "similarity": 0.324,
+   "why": "blocked cell collinear with flagged cell (26,21); art 32% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 20,
+   "gz": 5,
+   "metatile": 118,
+   "similarity": 0.312,
+   "why": "blocked cell collinear with flagged cell (19,5); art 31% like an open neighbour"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 23,
+   "gz": 21,
+   "metatile": 118,
+   "similarity": 0.312,
+   "why": "blocked cell collinear with flagged cell (22,21); art 31% like an open neighbour"
+  },
+  {
+   "kind": "H5_isolated_walkable_island",
+   "cls": "heuristic",
+   "gx": 3,
+   "gz": 11,
+   "cells": 4,
+   "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+  },
+  {
+   "kind": "H5_isolated_walkable_island",
+   "cls": "heuristic",
+   "gx": 3,
+   "gz": 21,
+   "cells": 6,
+   "why": "6-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+  },
+  {
+   "kind": "H5_isolated_walkable_island",
+   "cls": "heuristic",
+   "gx": 6,
+   "gz": 21,
+   "cells": 1,
+   "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+  }
+ ],
+ "missed_known": []
+}

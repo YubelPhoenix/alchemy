@@ -1,0 +1,181 @@
+{
+  "scenario": "R367 Lamakan finale 1",
+  "rom_sha256": "1ea4cca0d4b40b23f7777f7158741aedb1ce0ebd2f0f0bd10e06f620d33e66b3",
+  "elf_sha256": "bf31cd5673c6644036cc92a499dc7e289aa508d8c43491ba651b369f2199db50",
+  "scenario_sha256": "82823a61faa941137e89611ec880257c2833288e1a1b3429e5b268bd615a4611",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertManticore",
+    "entrance": 3,
+    "xz": [
+      168,
+      248
+    ],
+    "flags": [
+      "0x881",
+      "0xa20",
+      "0x3",
+      "0x89f",
+      "0x8e2",
+      "0xbc0",
+      "0xbc7",
+      "0x90a",
+      "0x8b9",
+      "0xbc9"
+    ],
+    "clear": [
+      "0xa07",
+      "0xa98"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa07": 1
+          }
+        },
+        "max": 65,
+        "wait": 1.2,
+        "hold": 0.15,
+        "shots": true
+      },
+      "presses": 36
+    },
+    {
+      "i": 1,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 6,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa07": 1,
+            "0x90a": 1,
+            "0xbc9": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0x90a": 1,
+          "0xa07": 1,
+          "0xbc9": 1
+        },
+        "scene": 91,
+        "entrance": 3,
+        "sequence_result": 2,
+        "frame": 3539,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 248.0,
+        "facing": 0,
+        "coins": 903,
+        "hpMax": 110,
+        "ppMax": 27,
+        "hp": 84,
+        "pp": 7,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "complete"
+      },
+      "file": "complete.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ash365/tools/ashfall_devkit/runner/scenarios/round367-finale-1.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 91,
+    "entrance": 3,
+    "sequence_result": 2,
+    "frame": 556,
+    "x": 168.0,
+    "y": -32.0,
+    "z": 248.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 3,
+    "state": {
+      "flags": {},
+      "scene": 91,
+      "entrance": 3,
+      "sequence_result": 2,
+      "frame": 3539,
+      "x": 168.0,
+      "y": -32.0,
+      "z": 248.0,
+      "facing": 0,
+      "coins": 903,
+      "hpMax": 110,
+      "ppMax": 27,
+      "hp": 84,
+      "pp": 7,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "3c4c29f1707b1003e69aec37f803634cd03197d84ad0aea9f36dba1328a9a733",
+    "inputs": 102
+  }
+}

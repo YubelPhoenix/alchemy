@@ -1,0 +1,212 @@
+{
+  "donor_reviews": [
+    {
+      "source": "fab_rift_fractured",
+      "rect": [
+        9,
+        23,
+        4,
+        2
+      ],
+      "sha256": "3b8763338d6516cfaf6fdd726c83a150cf13aafa4e9362ef866edc1673bf03c7",
+      "rgb_sha256": "4ee178bd0c18eb31bd44caf09f7e42e8b8cdf7ecb6089f568174ce48461dfcb6",
+      "status": "review-required",
+      "note": "Native ground-only artwork; inspect recipient joins separately."
+    },
+    {
+      "source": "fab_rift_fractured",
+      "rect": [
+        32,
+        22,
+        2,
+        2
+      ],
+      "sha256": "f802055ae0385a683eb58648b87ada271074317eaaf9949ac770f744fca8b73d",
+      "rgb_sha256": "814152abc1d7bbc1e72139bd51f955d9b1e44a40bc09e1fdb5972cb84a586e03",
+      "status": "review-required",
+      "note": "Native ground-only artwork; inspect recipient joins separately."
+    }
+  ],
+  "edits": [
+    {
+      "x": 14,
+      "y": 23,
+      "pattern": "VVVV",
+      "old": 9,
+      "new": 59
+    },
+    {
+      "x": 15,
+      "y": 23,
+      "pattern": "VVVR",
+      "old": 9,
+      "new": 297
+    },
+    {
+      "x": 16,
+      "y": 23,
+      "pattern": "VRRR",
+      "old": 9,
+      "new": 298
+    },
+    {
+      "x": 27,
+      "y": 23,
+      "pattern": "RRRK",
+      "old": 9,
+      "new": 299
+    },
+    {
+      "x": 28,
+      "y": 23,
+      "pattern": "RKKK",
+      "old": 9,
+      "new": 300
+    },
+    {
+      "x": 29,
+      "y": 23,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 210
+    },
+    {
+      "x": 30,
+      "y": 23,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 208
+    },
+    {
+      "x": 15,
+      "y": 24,
+      "pattern": "VVVV",
+      "old": 9,
+      "new": 74
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "pattern": "VVRV",
+      "old": 9,
+      "new": 301
+    },
+    {
+      "x": 17,
+      "y": 24,
+      "pattern": "VRRR",
+      "old": 9,
+      "new": 302
+    },
+    {
+      "x": 27,
+      "y": 24,
+      "pattern": "RRKK",
+      "old": 9,
+      "new": 303
+    },
+    {
+      "x": 28,
+      "y": 24,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 204
+    },
+    {
+      "x": 29,
+      "y": 24,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 206
+    },
+    {
+      "x": 13,
+      "y": 25,
+      "pattern": "VVVV",
+      "old": 9,
+      "new": 60
+    },
+    {
+      "x": 14,
+      "y": 25,
+      "pattern": "VVVR",
+      "old": 9,
+      "new": 304
+    },
+    {
+      "x": 15,
+      "y": 25,
+      "pattern": "VVVR",
+      "old": 9,
+      "new": 297
+    },
+    {
+      "x": 16,
+      "y": 25,
+      "pattern": "VRRR",
+      "old": 9,
+      "new": 298
+    },
+    {
+      "x": 28,
+      "y": 25,
+      "pattern": "RKKK",
+      "old": 9,
+      "new": 300
+    },
+    {
+      "x": 29,
+      "y": 25,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 210
+    },
+    {
+      "x": 30,
+      "y": 25,
+      "pattern": "KKKK",
+      "old": 9,
+      "new": 208
+    },
+    {
+      "x": 10,
+      "y": 26,
+      "pattern": "RVVV",
+      "old": 9,
+      "new": 305
+    },
+    {
+      "x": 13,
+      "y": 26,
+      "pattern": "VRRR",
+      "old": 9,
+      "new": 302
+    },
+    {
+      "x": 30,
+      "y": 26,
+      "pattern": "RRKK",
+      "old": 9,
+      "new": 306
+    },
+    {
+      "x": 31,
+      "y": 26,
+      "pattern": "RKKK",
+      "old": 9,
+      "new": 307
+    }
+  ],
+  "refused": [
+    [
+      12,
+      26,
+      "nonempty or nonflat protected cell"
+    ]
+  ],
+  "metatiles": [
+    297,
+    308
+  ],
+  "row": 252
+}

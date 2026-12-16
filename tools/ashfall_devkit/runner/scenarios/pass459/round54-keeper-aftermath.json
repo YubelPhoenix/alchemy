@@ -1,0 +1,70 @@
+{
+  "name": "Nythera keeper aftermath",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightMeetingHouse",
+    "entrance": 1,
+    "xz": [
+      168,
+      160
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd",
+      "0xcff",
+      "0xb41"
+    ],
+    "clear": [
+      "0xcfe",
+      "0xb42"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb41": 1
+        },
+        "actor_xz": {
+          "8": [
+            168,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "keeper-aftermath"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

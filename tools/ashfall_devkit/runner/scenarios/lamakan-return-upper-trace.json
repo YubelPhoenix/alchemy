@@ -1,0 +1,80 @@
+{
+  "name": "Lamakan optional clue on a return visit",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      224
+    ],
+    "flags": [
+      "0xa99",
+      "0xa9a"
+    ],
+    "clear": [
+      "0xa98",
+      "0xaa7",
+      "0xaa8",
+      "0xaca",
+      "0xacb",
+      "0xacc",
+      "0xacd"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xacb": 0,
+          "0xacc": 0
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0
+        }
+      }
+    },
+    {
+      "shot": "upper-trace-revealed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 1.0
+    },
+    {
+      "shot": "upper-trace-dialogue"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1
+        }
+      }
+    },
+    {
+      "shot": "upper-trace-recorded"
+    }
+  ]
+}

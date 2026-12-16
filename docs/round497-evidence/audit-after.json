@@ -1,0 +1,37 @@
+{
+ "map": "Field_FabGaolDetention",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 6,
+   "gz": 28,
+   "metatile": 4,
+   "similarity": 1.0,
+   "walkable_neighbours": 4,
+   "why": "blocked cell art matches an adjacent walkable cell (100%); 4 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 34,
+   "gz": 28,
+   "metatile": 4,
+   "similarity": 1.0,
+   "walkable_neighbours": 4,
+   "why": "blocked cell art matches an adjacent walkable cell (100%); 4 walkable neighbours"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 35,
+   "gz": 6,
+   "metatile": 4,
+   "similarity": 0.891,
+   "walkable_neighbours": 4,
+   "why": "blocked cell art matches an adjacent walkable cell (89%); 4 walkable neighbours"
+  }
+ ],
+ "missed_known": []
+}

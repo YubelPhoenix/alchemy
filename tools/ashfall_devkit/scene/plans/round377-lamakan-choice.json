@@ -1,0 +1,42 @@
+{
+  "name": "R377_lamakan_choice",
+  "doc": "Existing scene branch excerpt; parent choreography, flag gates and battle code unchanged. Not an integrated replacement.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_LAMAKAN_ASH_JENNA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshFelixQuestion"
+    },
+    {
+      "say": "ACTOR_LAMAKAN_ASH_JENNA",
+      "msg": "MsgWeyardAshFelixLeverage"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshFelixAnswer"
+    },
+    {
+      "say": "ACTOR_LAMAKAN_ASH_JENNA",
+      "msg": "MsgWeyardAshCaveBait"
+    },
+    {
+      "ask": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardAshCaveChoice",
+      "yes": [
+        {
+          "say": "ACTOR_LAMAKAN_ASH_JENNA",
+          "msg": "MsgWeyardAshSearchAccepted"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_LAMAKAN_ASH_JENNA",
+          "msg": "MsgWeyardAshSearchRefused"
+        }
+      ]
+    }
+  ]
+}

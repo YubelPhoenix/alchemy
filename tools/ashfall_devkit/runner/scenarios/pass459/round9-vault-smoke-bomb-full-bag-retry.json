@@ -1,0 +1,256 @@
+{
+  "name": "vault-smoke-bomb-full-bag-retry",
+  "requires_symbols": [
+    "SceneId_LogRoomsA",
+    "MsgWeyardVaultSmokeFound"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LogRoomsA",
+    "entrance": 13,
+    "xz": [
+      676,
+      432
+    ],
+    "flags": [
+      "0x859",
+      "0x853",
+      "0x856"
+    ],
+    "clear": [
+      "0x855",
+      "0x854",
+      "0xb0d"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 0
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xe2"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "shifted-crate"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 0
+        },
+        "item_count": {
+          "0xe2": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "walk_to": [
+        676,
+        432
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0d": 1
+        }
+      },
+      "press": "A",
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x859",
+          "0xb0d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 1
+        },
+        "item_count": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "retry-continued"
+    }
+  ]
+}

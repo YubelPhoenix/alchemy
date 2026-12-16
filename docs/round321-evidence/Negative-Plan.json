@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Detached multilayer market stall",
+  "base": {
+    "path": "../round320-evidence/Landscape-Spec.json",
+    "sha256": "50656833f31204b86e0a7b1042a2fa126f0cd037b2391cfa6a0a04cc379824ea"
+  },
+  "seeds": [
+    321
+  ],
+  "section_id": "multilayer_market",
+  "clusters": [],
+  "palette_strategy": "tile_exact",
+  "multilayer_features": [
+    {
+      "source": "map_119",
+      "source_rect": [
+        21,
+        9,
+        3,
+        3
+      ],
+      "seed": [
+        22,
+        10
+      ],
+      "source_elevation": 4,
+      "at": [
+        16,
+        11
+      ],
+      "surfaces": [
+        "grass",
+        "cobble"
+      ],
+      "reviewed_sha256": "55e29352003f8a1b2fdf1b3d6e149414a21802c5140a8b89bdcf4663199f88c6",
+      "max_edge_excess": 4
+    }
+  ]
+}

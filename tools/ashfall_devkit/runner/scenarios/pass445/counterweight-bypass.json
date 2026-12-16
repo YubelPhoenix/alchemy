@@ -1,0 +1,118 @@
+{
+  "name": "counterweight-bypass",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 1,
+    "xz": [
+      232,
+      408
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb20",
+      "0xb21"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        232,
+        376
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        232,
+        312
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        280,
+        312
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        328,
+        312
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernSanctuary"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "entrance": 1,
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        }
+      }
+    },
+    {
+      "shot": "sanctuary-arrival"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernAncient"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 14
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "entrance": 2,
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        }
+      }
+    },
+    {
+      "shot": "reciprocal-return"
+    }
+  ]
+}

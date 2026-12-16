@@ -1,0 +1,160 @@
+{
+  "name": "Pass457 Mournhollow correct reconstruction and repeat after full north turn (menu-guarded)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      200,
+      240
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0"
+    ],
+    "clear": [
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardMournhollowCompareCargo",
+    "MsgWeyardMournhollowCompareFate"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          200,
+          240,
+          3
+        ],
+        "flags": {
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.8
+    },
+    {
+      "shot": "memorial"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.8
+    },
+    {
+      "shot": "cargo-choice"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "fate-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "shot": "fate-no"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 80,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "dialogue": "closed",
+        "flags": {
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "reconstructed"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 80,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {}
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xae1": 1,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    }
+  ]
+}

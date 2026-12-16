@@ -1,0 +1,7 @@
+	.include "games/tbs/src/system/overlay.inc"
+	overlay_veneer ColosseumAzartMatch_Initialize
+	overlay_veneer ColosseumAzartMatch_GetEntrances
+	overlay_veneer ColosseumAzartMatch_GetExits
+	overlay_veneer ColosseumAzartMatch_GetActorTemplates
+	overlay_veneer ColosseumAzartMatch_GetTriggers
+	overlay_veneer ColosseumAzartMatch_GetRegions

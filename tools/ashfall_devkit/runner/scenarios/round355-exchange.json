@@ -1,0 +1,178 @@
+{
+  "name": "R355 exchange",
+  "note": "Private diagnostic start; not natural campaign arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      272,
+      416
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8",
+      "0xa1a",
+      "0xa1b",
+      "0xa38",
+      "0xcfa"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xbbc"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_xz": {
+          "26": [
+            216,
+            416
+          ],
+          "27": [
+            200,
+            416
+          ],
+          "28": [
+            248,
+            416
+          ]
+        },
+        "flags": {
+          "0xbbc": 0,
+          "0xa1d": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbbc": 1
+        }
+      },
+      "max": 30,
+      "wait": 0.9,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbbc": 1,
+          "0xa1d": 0
+        },
+        "actor_xz": {
+          "26": [
+            216,
+            416
+          ],
+          "27": [
+            200,
+            416
+          ]
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbbc",
+          "0xa1d",
+          "0xcfa"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xbbc": 1,
+          "0xa1d": 0,
+          "0xcfa": 1
+        },
+        "actor_xz": {
+          "28": [
+            248,
+            416
+          ]
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 6,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbbc": 1,
+          "0xa1d": 0
+        }
+      }
+    }
+  ]
+}

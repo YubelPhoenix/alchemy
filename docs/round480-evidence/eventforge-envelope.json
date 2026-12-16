@@ -1,0 +1,12 @@
+{
+  "problems": [],
+  "unknown": [],
+  "paths": 1,
+  "evidence": "STATIC authored route/anchor/rectangle checks; native visual and movement review required",
+  "home": [
+    536,
+    248
+  ],
+  "radius_bound_px": 10,
+  "scope": "static hypothetical envelope, not generated scripted scene or native wandering"
+}

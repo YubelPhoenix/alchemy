@@ -1,0 +1,104 @@
+{
+  "name": "round60-veilrest-home-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestFamilyHome",
+    "entrance": 1,
+    "xz": [
+      168,
+      144
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ]
+        },
+        "flags": {
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "daughter-home"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "daughter-home-mind"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaeb"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VeilrestFamilyHome",
+        "flags": {
+          "0xaeb": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "9": [
+            168,
+            120
+          ]
+        }
+      }
+    }
+  ]
+}

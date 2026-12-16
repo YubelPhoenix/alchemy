@@ -1,0 +1,382 @@
+/// @file
+/// Enemy units, the active party, coins and counters, and summons.
+// Part of game.c.
+
+#include "heart_campaign.h"
+#include "../game_internal.h"
+#include "sarah_stage.h"
+
+// The letter that tells apart enemies of one kind: digits from 1 abroad, the
+// alphabet in Japan.
+#if (LANGUAGE != LANGUAGE_JAPANESE)
+#define ENEMY_SUFFIX_FIRST '1' ///< suffix 0's character
+#define ENEMY_SUFFIX_LAST 8    ///< the last suffix shown, '9'
+#else
+#define ENEMY_SUFFIX_FIRST 'A' ///< suffix 0's character
+#define ENEMY_SUFFIX_LAST 25   ///< the last suffix shown, 'Z'
+#endif
+
+/// Fills battle unit `unitId` (0x80 to 0x86) with enemy `enemyId`: stats, name
+/// with its suffix letter, the items it carries, rewards and elements. The
+/// Djinn the party fights (ENEMY_VENUS_DJINNI_QUARTZ to
+/// ENEMY_JUPITER_DJINNI_LUFF) are put on the party's side, so that a beaten
+/// Djinni is not felled as an enemy is: the battle gives the downed pose, greys
+/// out and releases only BATTLE_SIDE_ENEMY units (BattleMotion_ShowDowned,
+/// BattlePlayback_Run, BattleObject_DestroyTemporaryObject), so the Djinni
+/// takes a party member's held pose instead,
+/// a knock-out says `<unit> goes down!` as for a party member, and the
+/// formation's suffix letters pass it by. Returns 0 for an id out of range, 1
+/// otherwise; enemy ids 173 to 250, past the table's 165 rows but within the
+/// check, are filled from row 0. Called by the battle set-up (Battle_Run,
+/// BattleFormation_BuildEnemyList) and by BattleAbility_ApplyToTarget when an
+/// enemy calls for help.
+/// Sarah keeps up with the party she meets, from her second fight on: a
+/// party stronger than her fight was tuned for raises her Attack and HP, a
+/// weaker one leaves her stage's figures. Her Attack is set so a plain blow
+/// takes about 30 percent of the party's average max HP (26 with three
+/// actions a round; Battle_CalculateAttackDamage: half of Attack minus
+/// Defense), so her heavier techniques threaten a member, and her HP so the party's plain attacks, a quarter
+/// more for Psynergy and Djinn, need about her fight's planned rounds.
+static void Sarah_MatchParty(struct Unit *unit, const struct SarahStage *stage) {
+  s32 count = Party_CountMembers();
+  s32 i, hp = 0, def = 0, atk = 0, wanted, perHit, rounds;
+
+  if (count <= 0)
+    return;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_Get(gSaveBlock.party[i]);
+
+    hp += member->hpMax;
+    def += member->def;
+    atk += member->atk;
+  }
+  hp /= count;
+  def /= count;
+  atk /= count;
+  // A plain blow: 30 percent of the average max HP with two actions a round,
+  // 26 percent with three; Vaulting Strike (power 18) near half.
+  wanted = def + hp * (stage->turns >= 3 ? 52 : 60) / 100;
+  if (wanted > 999)
+    wanted = 999;
+  if (wanted > unit->baseAttack)
+    unit->baseAttack = wanted;
+  rounds = stage->turns >= 3 ? 10 : (stage->hp >= 3000 ? 9 : 8);
+  perHit = (atk - stage->def) / 2;
+  if (perHit > 0) {
+    wanted = count * perHit * rounds * 5 / 4;
+    if (wanted > 9999)
+      wanted = 9999;
+    if (wanted > unit->baseHp) {
+      unit->baseHp = wanted;
+      unit->hp = wanted;
+      unit->hpMax = wanted;
+    }
+  }
+}
+
+s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
+  struct Unit *unit;
+  const struct EnemyDefinition *enemy;
+  u16 name[15];
+  s32 i;
+  u32 index;
+  s32 q;
+  s32 count;
+
+  index = enemyId - ENEMY_ID_FIRST;
+  if (unitId <= 127)
+    return 0;
+  if (unitId > 134)
+    return 0;
+  if (index > 242)
+    return 0;
+  unit = Unit_Get(unitId);
+  Iwram_ClearWords(unit, BATTLE_UNIT_SIZE);
+  if (index > ENEMY_ROW_LAST)
+    index = 0;
+  enemy = &gEnemy_Definitions[index];
+  unit->level = enemy->level;
+  unit->baseHp = enemy->hp;
+  unit->hp = enemy->hp;
+  unit->hpMax = enemy->hp;
+  unit->basePp = enemy->pp;
+  unit->pp = enemy->pp;
+  unit->ppMax = enemy->pp;
+  unit->hpGauge = 0x4000;
+  unit->ppGauge = 0x4000;
+  unit->baseAttack = enemy->atk;
+  unit->baseDefense = enemy->def;
+  unit->baseAgility = enemy->agi;
+  unit->baseLuck = enemy->luck;
+  unit->baseActionCount = enemy->turns;
+  if (index == ENEMY_ROW_SARAH) {
+    // Sarah grows with each of her four fights; the row holds the last.
+    const struct SarahStage *stage =
+        &gSarahStages[(GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT0) != 0) |
+                      ((GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT1) != 0) << 1)];
+
+    unit->level = stage->level;
+    unit->baseHp = stage->hp;
+    unit->hp = stage->hp;
+    unit->hpMax = stage->hp;
+    unit->baseAttack = stage->atk;
+    unit->baseDefense = stage->def;
+    unit->baseAgility = stage->agi;
+    unit->baseLuck = stage->luck;
+    unit->baseActionCount = stage->turns;
+    if (stage != &gSarahStages[0])
+      Sarah_MatchParty(unit, stage);
+  }
+  unit->baseHpRegen = enemy->hpRegen;
+  unit->basePpRegen = enemy->ppRegen;
+  // The "???" commander's name is its own message: row 0's is Ash Jenna's.
+  // Umbral Rift: "???" (row 152) shares that name; Heart (row 165) takes
+  // her own row 101's name.
+  Message_DecodeRawFar(index == ENEMY_ROW_MYSTERY_LEADER || index == ENEMY_ROW_MYSTERY_CAMPAIGN || index == 152
+                           ? MsgDarkMystery25
+                           : (index == 165 || index == ENEMY_ROW_HEART_CAMPAIGN || index == ENEMY_ROW_HEART_GONDOWAN) ? 101 + MsgEnemyName
+                           : index == ENEMY_ROW_ASH_JENNA_BILIBIN ? MsgEnemyName
+                           : (index == ENEMY_ROW_KEGARE_MOGALL || index == ENEMY_ROW_KEGARE_ALTIN) ? MsgEnemyMiaDouble
+                           : index == ENEMY_ROW_KEGARE_CAMPAIGN ? 104 + MsgEnemyName
+                           : index == 166 ? MsgEnemyVengefulWraith
+                           : index == ENEMY_ROW_MENARDI_ATROPOS ? MsgEnemyMenardiAtropos
+                           : (index == ENEMY_ROW_AJA || index == ENEMY_ROW_AJA_XIAN || index == ENEMY_ROW_AJA_KALAY) ? MsgEnemyAja
+                           : index == ENEMY_ROW_SURVEY_GOLEM ? MsgSurveyRiftGolem
+                           : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
+                           : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
+                           : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName
+                           : index == ENEMY_ROW_OSSUARY_GHOST_GUARD ? MsgEnemyGraveKeeper
+                           : index == ENEMY_ROW_OSSUARY_GHOST_MAGE ? MsgEnemyBoneScribe
+                           : index >= ENEMY_ROW_BLIGHTCAP && index <= ENEMY_ROW_RITE_WARDEN
+                               ? MsgEnemyBlightcap + index - ENEMY_ROW_BLIGHTCAP
+                                          : index + MsgEnemyName,
+                       name, 15);
+  for (i = 0; i < 14 && name[i] != 0; i++)
+    unit->name[i] = name[i];
+  // Enemies of one kind are told apart by a letter after the name; past the
+  // last letter the name stays bare.
+  if (suffix <= ENEMY_SUFFIX_LAST) {
+    unit->name[i] = ENEMY_SUFFIX_FIRST + suffix;
+    i++;
+  }
+  unit->name[i] = 0;
+  unit->name[14] = 0;
+  count = 0;
+  for (i = 0; i < 4; i++) {
+    if (enemy->items[i] != 0) {
+      // Only the Vault Bandit's confiscated bomb is absent. His herb and
+      // the accomplices' supplies remain; never change other encounters.
+      if (enemyId == ENEMY_BANDIT && enemy->items[i] == ITEM_SMOKE_BOMB &&
+          GameFlag_Get(FLAG_WEYARD_VAULT_SMOKE_SECURED))
+        continue;
+      for (q = 0; q < enemy->counts[i]; q++) {
+        if (count < INVENTORY_SLOTS)
+          unit->inventory[count++] = enemy->items[i];
+      }
+    }
+  }
+  if (index == ENEMY_ROW_SARAH) {
+    // Sarah carries as many Potions as her fight allows; her row holds the
+    // most.
+    const struct SarahStage *stage =
+        &gSarahStages[(GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT0) != 0) |
+                      ((GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT1) != 0) << 1)];
+
+    for (i = stage->potions; i < INVENTORY_SLOTS; i++)
+      unit->inventory[i] = 0;
+  }
+  unit->aiActionIndex = enemy->aiActionIndex;
+  unit->classId = 0;
+  unit->id = enemyId;
+#ifdef UBFIX
+  Unit_CalculateBaseElements(unitId, unit->baseElement);
+#else
+  Unit_CalculateBaseElements(unitId, (s16 (*)[2])unit->baseElement);
+#endif
+  Unit_Calculate(unitId);
+  unit->side = BATTLE_SIDE_ENEMY;
+  switch (unit->id) {
+  case ENEMY_VENUS_DJINNI_QUARTZ:
+  case ENEMY_VENUS_DJINNI_VINE:
+  case ENEMY_MERCURY_DJINNI_SLEET:
+  case ENEMY_MERCURY_DJINNI_SPRITZ:
+  case ENEMY_MERCURY_DJINNI_HAIL:
+  case ENEMY_MERCURY_DJINNI_DEW:
+  case ENEMY_MARS_DJINNI_FORGE:
+  case ENEMY_MARS_DJINNI_CORONA:
+  case ENEMY_MARS_DJINNI_FLASH:
+  case ENEMY_JUPITER_DJINNI_BREEZE:
+  case ENEMY_JUPITER_DJINNI_ZEPHYR:
+  case ENEMY_JUPITER_DJINNI_SQUALL:
+  case ENEMY_JUPITER_DJINNI_LUFF:
+    unit->side = BATTLE_SIDE_PARTY;
+    break;
+  }
+  return 1;
+}
+
+// The party: the FLAG_IN_PARTY flags say who is in it, and
+// gSaveBlock.party lists them in order.
+
+/// Returns the number of party members, counted from its FLAG_IN_PARTY flags.
+s32 Party_CountMembers(void) {
+  s32 unitId;
+  s32 count;
+
+  count = 0;
+  unitId = 0;
+  do {
+    if (GameFlag_Get(FLAG_IN_PARTY(unitId)) != 0)
+      count++;
+    unitId++;
+  } while (unitId <= PIERS);
+  return count;
+}
+
+/// Adds character `unitId` to the end of the party: sets its game flag and
+/// appends it to gSaveBlock.party unless it is already listed.
+/// Returns the party size. Called by the events where a character joins, by
+/// the party member chooser and the File Screen, and by the debug presets.
+s32 Party_AddMember(s32 unitId) {
+  s32 partySize = Party_CountMembers();
+  s32 partyIndex;
+
+  GameFlag_Set(FLAG_IN_PARTY(unitId));
+  partyIndex = 0;
+  while (partyIndex < partySize) {
+    if (gSaveBlock.party[partyIndex] == unitId)
+      return partySize;
+    partyIndex++;
+  }
+  gSaveBlock.party[partyIndex] = unitId;
+  return partySize + 1;
+}
+
+/// Takes character `unitId` out of the party: clears its game flag and closes
+/// the gap it leaves in gSaveBlock.party. Returns the party size.
+/// Called by the events where a character leaves, by the party member chooser
+/// and the File Screen, and by the debug presets.
+s32 Party_RemoveMember(s32 unitId) {
+  s32 partySize = Party_CountMembers();
+  s32 removedIndex;
+  s32 partyIndex;
+
+  GameFlag_Clear(FLAG_IN_PARTY(unitId));
+  for (removedIndex = 0; removedIndex < partySize; removedIndex++) {
+    if (gSaveBlock.party[removedIndex] == unitId)
+      break;
+  }
+  for (partyIndex = removedIndex; partyIndex < partySize - 1; partyIndex++)
+    gSaveBlock.party[partyIndex] = gSaveBlock.party[partyIndex + 1];
+  return Party_CountMembers();
+}
+
+/// Writes the party members to `unitIds`, ending with BATTLE_UNIT_LIST_END, and
+/// returns how many there are. Every screen that lists the party starts here:
+/// the menus, the shops, the inn and the party inventory searches.
+s32 Party_ListMembers(s16 *unitIds) {
+  s32 count = 0;
+
+  if (unitIds != NULL) {
+    s32 index;
+
+    count = Party_CountMembers();
+    index = 0;
+    if (count != 0) {
+      do {
+        *unitIds++ = gSaveBlock.party[index];
+        index++;
+      } while (index != count);
+    }
+    *unitIds = BATTLE_UNIT_LIST_END;
+  }
+  return count;
+}
+
+/// Adds `amount` to the party's coins, kept between 0 and 999999, and returns
+/// the new total. Called by the shops, the inn and the sanctum to charge,
+/// by the battle spoils to pay, and by the Lucky Dice game.
+s32 Party_AdjustCoins(s32 amount) {
+  s32 value;
+  struct SaveBlock *work;
+  struct SaveBlock *store;
+
+  work = &gSaveBlock;
+  value = work->coins;
+  value += amount;
+  store = work;
+  if (value > 999999) {
+    value = 999999;
+  }
+  if (value < 0) {
+    value = 0;
+  }
+  work = store;
+  work->coins = value;
+  return value;
+}
+
+/// The party's Djinn recovery table as the summon list reads it: a mask of
+/// summons, bit n for summon n.
+struct TradeFlags {
+  /// Bit n set: the party's Djinn meet summon n's requirement, as
+  /// BattleSummon_UpdateAvailability last worked it out.
+  u32 flags;
+};
+
+/// Each adds `amount` to a save block counter, kept between 0 and `max`, and
+/// returns the new value. The shops call the two: each purchase adds its
+/// price to the credit, and each Game Ticket given spends credit and counts
+/// one more gift.
+#define PARTY_DEFINE_ADJUST(name, field, max)                                  \
+  s32 name(s32 amount) {                                                       \
+    s32 value;                                                                 \
+    struct SaveBlock *progress = &gSaveBlock;                                  \
+                                                                               \
+    value = progress->field;                                                   \
+    value += amount;                                                           \
+    if (value > max)                                                           \
+      value = max;                                                             \
+    if (value < 0)                                                             \
+      value = 0;                                                               \
+    progress->field = value;                                                   \
+    return value;                                                              \
+  }
+
+PARTY_DEFINE_ADJUST(Party_AdjustShopCredit, shopCredit, 999999)
+PARTY_DEFINE_ADJUST(Party_AdjustShopGifts, shopGifts, 28)
+
+/// Writes the summons whose bit is set in the first word of the party's Djinn
+/// table to `output`, in menu order, ending with SUMMON_END. Returns how many.
+/// Called by BattleSummonMenu_Run to list the battle's Summon command.
+/// The bits are those BattleSummon_UpdateAvailability sets at the battle's
+/// start and each round. `output` needs room for 17 bytes: up to 16 summons
+/// and SUMMON_END.
+s32 Summon_ListLearned(u8 *output) {
+  u8 *source = (u8 *)gSummon_OrderList;
+  u8 *end = (u8 *)gSummon_OrderList + 15;
+  s32 count = 0;
+
+  do {
+    u8 value = *source++;
+    if ((((struct TradeFlags *)Djinn_GetRecoveryTable(0))->flags &
+         (1 << value)) != 0) {
+      *output++ = value;
+      count++;
+    }
+  } while (source <= end);
+  *output = SUMMON_END;
+  return count;
+}
+
+/// Returns summon `summonId`'s definition, or NULL past the sixteenth. Reached
+/// only through GAME.S, as SummonDefinition_Get.
+const struct SummonDefinition *SummonDefinition_GetNear(u32 summonId) {
+  if (summonId > 15)
+    return NULL;
+  return &gSummon_DefinitionTable[summonId];
+}
+
+#undef ENEMY_SUFFIX_FIRST
+#undef ENEMY_SUFFIX_LAST
+#undef PARTY_DEFINE_ADJUST

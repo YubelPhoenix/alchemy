@@ -1,0 +1,1 @@
+day {"ok": true, "error": null, "peak_ripple": 1, "anchor_span": null, "positive_samples": 291, "held_engine_frames": 600, "held_clock_ticks": 600, "menu_clock_ticks": 0, "rom_sha256": "5267b2b89e3813ab891756432225107672705f899f8c78ede7504c91e9601872", "elf_sha256": "11d1069fa8093b812dbf08b8fec1f6b01c5dda35604c13dd9f6a237b64cb992a"}

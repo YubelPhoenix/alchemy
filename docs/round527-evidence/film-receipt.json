@@ -1,0 +1,143 @@
+{
+  "rom_sha256": "fba18d0b28997df20a9d3c54fe817e0e13fe891b8d3ba3abe5282aa36cf8df23",
+  "elf_sha256": "db426921311ed9590b414f766c16d92f04669bb2e191e7536b540d407b91d88f",
+  "samples": [
+    106,
+    1
+  ],
+  "rgb_checks": [
+    {
+      "session": 0,
+      "frame": 802,
+      "shot": "approach",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 826,
+      "shot": "facing",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 985,
+      "shot": "cast",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1040,
+      "shot": "prompt-a",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1095,
+      "shot": "prompt-b",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1150,
+      "shot": "prompt-c",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1205,
+      "shot": "prompt-d",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1260,
+      "shot": "picker",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1315,
+      "shot": "drop-confirm",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1370,
+      "shot": "after-confirm",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1437,
+      "shot": "decline-result",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1467,
+      "shot": "nut-restored",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1626,
+      "shot": "retry-cast",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1681,
+      "shot": "ra",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1736,
+      "shot": "rb",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1791,
+      "shot": "rc",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1846,
+      "shot": "rd",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1901,
+      "shot": "re",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 1956,
+      "shot": "select-discard",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 2011,
+      "shot": "confirm-discard",
+      "rgb_match": true
+    },
+    {
+      "session": 0,
+      "frame": 2084,
+      "shot": "retry-result",
+      "rgb_match": true
+    },
+    {
+      "session": 1,
+      "frame": 742,
+      "shot": "continue",
+      "rgb_match": true
+    }
+  ],
+  "source": "Exact Campaignforge controller replay; native saves and frames, no live writes; label outside viewport."
+}

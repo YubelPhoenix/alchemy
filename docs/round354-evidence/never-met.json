@@ -1,0 +1,173 @@
+{
+  "scenario": "R354 never-met",
+  "rom_sha256": "e24fbfdd7503fba6c035edf91bc05c069269d57fe5d42dc18127804ab30c3c8f",
+  "elf_sha256": "5a658035ee93def917b9d09d804f41253720a1766cf20f78bb63f94e2a16e6f0",
+  "scenario_sha256": "34091435ad6dcee736128a66fc30af2dc185394b6463a89d329e856f985724f7",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      364,
+      184
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa2b"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa21",
+      "0xa1c",
+      "0xbbb",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_present": {
+            "29": false
+          },
+          "flags": {
+            "0xbbb": 0,
+            "0xcfa": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbbb": 0,
+          "0xcfa": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 1,
+        "frame": 691,
+        "x": 364.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 16384,
+        "coins": 1033,
+        "hpMax": 120,
+        "ppMax": 29,
+        "hp": 74,
+        "pp": 5,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_present": {
+        "29": null
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "control"
+      },
+      "file": "control.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall-r349/tools/ashfall_devkit/runner/scenarios/round354-never-met.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 1,
+    "frame": 583,
+    "x": 364.0,
+    "y": 0.0,
+    "z": 184.0,
+    "facing": 16384,
+    "coins": 1033,
+    "hpMax": 120,
+    "ppMax": 29,
+    "hp": 74,
+    "pp": 5,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 178,
+      "entrance": 1,
+      "sequence_result": 1,
+      "frame": 691,
+      "x": 364.0,
+      "y": 0.0,
+      "z": 184.0,
+      "facing": 16384,
+      "coins": 1033,
+      "hpMax": 120,
+      "ppMax": 29,
+      "hp": 74,
+      "pp": 5,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "f5663693946e345f37b66e41b800f8f638b9a42ef47bfe6f5b26e8342b396346",
+    "inputs": 32
+  }
+}

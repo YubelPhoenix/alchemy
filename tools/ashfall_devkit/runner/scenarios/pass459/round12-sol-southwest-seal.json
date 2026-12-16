@@ -1,0 +1,132 @@
+{
+  "name": "sol-southwest-seal",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        288,
+        168
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        288,
+        232
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        232
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        200
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.4,
+      "wait": 6
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x80d": 1,
+          "0x813": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "southwest-seal-lit"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x818",
+          "0x80d",
+          "0x813"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x818": 1,
+          "0x80d": 1,
+          "0x813": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Colosso stage guidance replacements; preserve mechanics.
+08323	MsgColossoDoYourBest	Keep your eyes ahead.\nDo your best out there!{end_wait}
+08331	MsgColossoObjectiveStageClear	Clear a path as quickly\nas you can. Hesitate,\nand you lose time.{end_wait}
+08349	MsgColossoMainThingStage	Keep your head as you\nmake your way through\nthe maze.{page_break}Panic, and you may lose\nyour way.{end_wait}

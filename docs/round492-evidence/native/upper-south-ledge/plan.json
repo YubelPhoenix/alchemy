@@ -1,0 +1,35 @@
+{
+  "name": "R492 Alderwatch upper-south-ledge",
+  "map": "Field_Alderwatch_Exterior",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "xz": [
+      72,
+      552
+    ]
+  },
+  "probes": [
+    {
+      "name": "upper-south-ledge",
+      "from": [
+        4,
+        34
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

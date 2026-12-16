@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "R299 progression route review",
+  "stages": [
+    {
+      "id": "positive",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round299-evidence/Route-Manifest.json"
+      }
+    },
+    {
+      "id": "negative",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round299-evidence/Negative-Manifest.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "positive",
+        "negative"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "author"
+    }
+  ]
+}

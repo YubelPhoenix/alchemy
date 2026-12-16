@@ -1,0 +1,4 @@
+# Pass457: Tolbi gambling and ticket scarcity, baseline-identical replacements.
+03613	MsgTolbiSpringIDontWantToStopPlaying	I don't want to stop\nplaying Lucky Dice, but\nI can't spend anymore!{end_wait}
+08113	MsgTolbiSpringILikePlayingLuckyDiceBut	Lucky Dice is fun, but\nmy pay won't stretch to\nanother round.{end_wait}
+08700	MsgTolbiSpringTheresNoWayPoorSoldiersLike	I spend the whole day\nguarding the arena, and\nI can't afford a seat!{end_wait}

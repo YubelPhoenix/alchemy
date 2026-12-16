@@ -1,0 +1,9 @@
+{
+  "status": "failed",
+  "cases": [],
+  "errors": [
+    "invalid initial state: named"
+  ],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+}

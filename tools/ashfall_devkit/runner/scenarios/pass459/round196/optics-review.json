@@ -1,0 +1,156 @@
+{
+  "name": "round196-optics-review",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      280,
+      280
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce7",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xce8",
+      "0xce9"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8e"
+  },
+  "steps": [
+    {
+      "walk_to": [
+        280,
+        224
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "meridian"
+    },
+    {
+      "walk_to": [
+        280,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        520,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "gallery"
+    },
+    {
+      "walk_to": [
+        648,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        196
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        616,
+        196
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        616,
+        120
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "collimator"
+    },
+    {
+      "walk_to": [
+        616,
+        196
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        196
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        424
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "reveal-instrument"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0
+        }
+      }
+    }
+  ],
+  "note": "Diagnostic late party from Round121 victory with equipped Orb of Force added before run; all three lens flags initially clear. Move and Force use native shortcuts; Reveal selected via Ivan native Psynergy menu. Controller inputs only after boot."
+}

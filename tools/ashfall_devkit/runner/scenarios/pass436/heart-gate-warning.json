@@ -1,0 +1,87 @@
+{
+  "name": "heart-gate-warning",
+  "note": "Independent diagnostic start with prior choice seeded; original wounded guards scene and warning progression unchanged. Inspect captures for conditional new report.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 1,
+    "xz": [
+      120,
+      400
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x950",
+      "0x9a0",
+      "0x9b0",
+      "0x9b5",
+      "0xb1a",
+      "0xb1b"
+    ],
+    "clear": [
+      "0x89f",
+      "0x897",
+      "0xaa2",
+      "0xaa3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "dialogue": "closed",
+        "flags": {
+          "0x89f": 0,
+          "0xb1a": 1,
+          "0xb1b": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0x89f": 1
+        }
+      },
+      "max": 65,
+      "wait": 1.4,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 10,
+      "wait": 1,
+      "hold": 0.15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "dialogue": "closed",
+        "flags": {
+          "0x89f": 1,
+          "0xaa2": 1,
+          "0xaa3": 0,
+          "0xb1a": 1,
+          "0xb1b": 1
+        }
+      }
+    },
+    {
+      "shot": "gate-complete"
+    }
+  ]
+}

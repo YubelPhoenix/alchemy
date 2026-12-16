@@ -1,0 +1,18 @@
+{
+  "name": "R376_dock_relief",
+  "doc": "Existing dialogue branch review, not replacement of runtime parent event; actual flags, movement, camera and battle remain in existing C.",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_CHECKING_TICKETS"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardDockAltinDocketReport"
+    },
+    {
+      "say": "ACTOR_CHECKING_TICKETS",
+      "msg": "MsgWeyardDockAltinDocketAccepted"
+    }
+  ]
+}

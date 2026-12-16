@@ -1,0 +1,36 @@
+{
+  "id": "nythera",
+  "name": "Nythera",
+  "group": "Settlements",
+  "tracker_known": "Previously untracked assignment recovered from postmerge tracker: Claude exterior, atmosphere and smooth fog; GPT Jezera; preserve inhabitants/lore.",
+  "tracker_next": "Claude to complete exterior and smooth animated fog with native and author approval; GPT Jezera narrative separate.",
+  "purpose": "Permanently moonlit refuge with separate optional Jenei light-manipulation facility; preserve approved canon.",
+  "player_objective": "Explore the village and optional reflected-light facility; preserve existing Jezera first-visit encounter.",
+  "why_the_party_visits": "Optional exploration; Jezera arc remains separate from local facility story.",
+  "entrances": "OPEN: native world entry, five door routes and facility entrance to be rechecked on exact current build.",
+  "exits": "OPEN: verify reciprocal return paths after Claude exterior changes.",
+  "required_progression": "OPEN: preserve existing reflected-light progression and containment; verify connected route.",
+  "quest_and_puzzle_dependencies": "OPEN: verify existing facility puzzle state dependencies; no new gates authorized.",
+  "npc_interactions": "Cloaked feminine nonhuman inhabitants; Jezera first-visit encounter and hidden identity preserved.",
+  "encounters": "Existing first-visit Jezera encounter; no new encounter authorized by environment assignment.",
+  "rewards": "OPEN: verify existing facility rewards from current source.",
+  "environmental_animations": "OPEN: smooth animated fog required; rejected granular fog not accepted.",
+  "narrative_connections": "Jenei precursor facility, not Grave Eclipse or Eclipse Tower; Jezera narrative GPT-owned.",
+  "persistence": "OPEN: exact-build save/continue and existing anchors.",
+  "architecture_review": "OPEN: Claude owns exterior and atmosphere; compare TBS/TLA donors and obtain author visual approval.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Granular fog rejected by author; smooth animated fog and visual approval outstanding.",
+      "status": "open",
+      "evidence": "docs/ashfall-pass459-claude-nythera-exterior.md; docs/ashfall-nythera-fog-design.md"
+    }
+  ]
+}

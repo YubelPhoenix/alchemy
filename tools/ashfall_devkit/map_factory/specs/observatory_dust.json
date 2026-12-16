@@ -1,0 +1,1 @@
+{"map":"fab_observatory_exterior","rect":[8,27,14,7],"sand_metatiles":[4,5,33,88],"dust":{"sprite":222,"animation":1,"cadence_frames":8,"lifetime_frames":20,"scale_q16":32768,"maximum_live":1,"minimum_free_actors":8}}

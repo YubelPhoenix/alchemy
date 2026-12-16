@@ -1,0 +1,53 @@
+commit 386f8fbec5ef15c068330ed33de05f401b9ffd06
+Author: Ashfall Development <ashfall-development@users.noreply.github.com>
+Date:   Fri Dec 11 16:04:18 2026 +0000
+
+    Round 173: make Kegare Lalivero duel build on prior encounters
+
+diff --git a/games/tbs/src/scene/lalivero.c b/games/tbs/src/scene/lalivero.c
+index 04248c3bd7..5ba33b9e6f 100644
+--- a/games/tbs/src/scene/lalivero.c
++++ b/games/tbs/src/scene/lalivero.c
+@@ -1792,10 +1792,10 @@ static void Lalivero_TalkToKegare(void) {
+     GameFlag_Set(FLAG_DARK_KEGARE_MET);
+     if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+     if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
+-    Event_SetMessageId(MsgWeyardEarlyKegareRecall);
+-    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+-    Event_SetMessageId(MsgWeyardEarlyKegareRecallMia);
+-    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
++      Event_SetMessageId(MsgWeyardKegareReunionOpening);
++      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
++      Event_SetMessageId(MsgWeyardKegareReunionForest);
++      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+     } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
+       Event_SetMessageId(MsgWeyardKegareTrustBattle);
+       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+@@ -1805,7 +1805,10 @@ static void Lalivero_TalkToKegare(void) {
+       Event_SetMessageId(MsgDarkKegareIsaac);
+       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+     }
+-    Event_SetMessageId(MsgDarkKegareName);
++    // The earlier disguise was witnessed, but her real name was not.
++    Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
++        GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
++        MsgWeyardKegareReunionName : MsgDarkKegareName);
+     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+     if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
+       Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
+@@ -1856,9 +1859,13 @@ static void Lalivero_TalkToKegare(void) {
+       }
+       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+     }
+-    Event_SetMessageId(MsgDarkKegareMiaRefutes);
++    Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
++        GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
++        MsgWeyardKegareReunionMia : MsgDarkKegareMiaRefutes);
+     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+-    Event_SetMessageId(MsgDarkKegareThreatens);
++    Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
++        GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
++        MsgWeyardKegareReunionThreat : MsgDarkKegareThreatens);
+     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+   }
+   Event_SetMessageId(MsgDarkKegareMiaResolves);

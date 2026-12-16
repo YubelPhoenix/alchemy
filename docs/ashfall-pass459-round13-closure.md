@@ -1,0 +1,3 @@
+# Pass 459 Round 13 closure
+
+Frozen checklist: 16/41 passed; 15 technical items open; 10 author approvals outstanding. No assignment accepted. No game source changed. Menardi and departure (`sol-02`, `sol-04`) are green. `sol-03` dialogue readbacks and `sol-05` approval remain. The complete byte-exact lineage has 53 segments to post-Sol Vale, 52 to the world map. Retain all 50 reports (28 passed, of which 12 are the canonical continuation; 22 failed). Total evidence 1453. No main merge. Full CI outstanding. The planned independent diagnostic tasks did not finish in this round; prioritize the four Sol dialogue readbacks and earned Vault progression next. No repeated route discovery from blank cartridge.

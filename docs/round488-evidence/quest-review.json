@@ -1,0 +1,130 @@
+{
+  "status": "static_pass",
+  "cases": [
+    {
+      "name": "fresh",
+      "states": 7,
+      "transitions": 23,
+      "goals_reached": [
+        "named",
+        "sealed"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": [],
+      "goal_witnesses": {
+        "named": [
+          {
+            "npc": "petitioner",
+            "kind": "talk",
+            "answers": [
+              "yes"
+            ],
+            "messages": [
+              "offer",
+              "accepted"
+            ]
+          },
+          {
+            "npc": "miller",
+            "kind": "talk",
+            "answers": [],
+            "messages": [
+              "witness"
+            ]
+          },
+          {
+            "npc": "clerk",
+            "kind": "talk",
+            "answers": [],
+            "messages": [
+              "ledger"
+            ]
+          },
+          {
+            "npc": "petitioner",
+            "kind": "talk",
+            "answers": [
+              "yes"
+            ],
+            "messages": [
+              "choose",
+              "named"
+            ]
+          }
+        ],
+        "sealed": [
+          {
+            "npc": "petitioner",
+            "kind": "talk",
+            "answers": [
+              "yes"
+            ],
+            "messages": [
+              "offer",
+              "accepted"
+            ]
+          },
+          {
+            "npc": "miller",
+            "kind": "talk",
+            "answers": [],
+            "messages": [
+              "witness"
+            ]
+          },
+          {
+            "npc": "clerk",
+            "kind": "talk",
+            "answers": [],
+            "messages": [
+              "ledger"
+            ]
+          },
+          {
+            "npc": "petitioner",
+            "kind": "talk",
+            "answers": [
+              "no"
+            ],
+            "messages": [
+              "choose",
+              "sealed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "legacy_named",
+      "states": 1,
+      "transitions": 3,
+      "goals_reached": [
+        "named"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": [],
+      "goal_witnesses": {
+        "named": []
+      }
+    },
+    {
+      "name": "legacy_sealed",
+      "states": 1,
+      "transitions": 3,
+      "goals_reached": [
+        "sealed"
+      ],
+      "errors": [],
+      "limits": [],
+      "required_routes": [],
+      "goal_witnesses": {
+        "sealed": []
+      }
+    }
+  ],
+  "errors": [],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+}

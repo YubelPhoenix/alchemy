@@ -1,0 +1,16 @@
+{
+  "name": "Northroad firewood acceptance before allocation",
+  "start": {"mode":"diagnostic", "scene":"SceneId_NorthroadHome", "entrance":1, "xz":[152,168], "flags":["0x96f","0x89f","0x8e2"], "clear":["0xa82","0xa83","0xab6","0xab7","0xab8"]},
+  "requires_symbols":["MsgWeyardNorthroadWoodChoice"],
+  "steps":[
+    {"expect":{"scene":"SceneId_NorthroadHome","flags":{"0xa82":0,"0xa83":0,"0xab6":0,"0xab7":0,"0xab8":0}}},
+    {"press":"RIGHT","hold":0.12,"wait":0.5},
+    {"expect":{"facing":0}},
+    {"press":"A","hold":0.18,"wait":1.8},
+    {"expect":{"dialogue":"open","talk_actor":8}},
+    {"shot":"request"},
+    {"free":true,"max":14,"wait":0.9},
+    {"expect":{"dialogue":"closed","flags":{"0xa82":0,"0xa83":0,"0xab6":1,"0xab7":0,"0xab8":0}}},
+    {"shot":"accepted"}
+  ]
+}

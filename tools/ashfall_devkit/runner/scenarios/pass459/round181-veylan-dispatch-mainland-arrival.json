@@ -1,0 +1,155 @@
+{
+  "name": "round181-veylan-dispatch-mainland-arrival",
+  "note": "Byte-exact native mainland landing save from round181_veylan_voyage.py; no restamping or flag patching.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "walk_to": [
+        6184,
+        3000
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        6184,
+        2996
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        6176,
+        2996
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        6176,
+        2992
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        6168,
+        2992
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        6168,
+        2932
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        5996,
+        2930
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        5996,
+        2900
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_Lalivero"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb8b": 1,
+          "0xb47": 0,
+          "0xb8c": 0,
+          "0xb15": 0
+        }
+      }
+    },
+    {
+      "shot": "native-lalivero-arrival"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb8b",
+          "0xb47",
+          "0xb8c",
+          "0xb15"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb8b": 1,
+          "0xb47": 0,
+          "0xb8c": 0,
+          "0xb15": 0
+        }
+      }
+    }
+  ]
+}

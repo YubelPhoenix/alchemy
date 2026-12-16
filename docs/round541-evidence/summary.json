@@ -1,0 +1,39 @@
+{
+  "base": "8b826c3016186e4ab62b470468c4cc559102909e",
+  "scope": "Existing Suhalla Heart row169 only: current attack-ranked Heartrender, Isaac tie preference; direct pursuit unchanged. No new allocations. Synthetic level30, four-Djinn each, native Defend inputs, two casts; no naturally earned balance or outcome claim.",
+  "rom_sha256": "012410fc975e89d036f7743373c6cab0e8aee06f5be53eba18f65f9526e20c7d",
+  "elf_sha256": "a14153b54f4876fca0151124d8f0fd8fbd6b1ae13cf9c982661656cfca67a67e",
+  "baseline_rom_sha256": "ce5d9d2e728232b490cfd0ac4713315ea2b5b5987f77faa35ac4694959faed62",
+  "base_cartridge_sha256": "c7bdb817159da358f092a826ea3424b726c468196c4dbe657661316432f2dc64",
+  "fixture_sha256": "db2e376d4a4a89cc92d3f8d78d5d5e8b19db7bc1ecbc5842289394f8b857623e",
+  "native_guard_rounds": 5,
+  "casts_per_run": 2,
+  "repeat_run_rgb_matches": 112,
+  "timeline_replay_matches": 15,
+  "timeline_replay_checks": 15,
+  "gif_samples": 66,
+  "host_tests": 4,
+  "static_story_contracts": 8531,
+  "alloc_errors": 0,
+  "alloc_warnings": 8,
+  "new_shared_allocations": 0,
+  "limits": [
+    "R540 baseline second Heartrender occurs after Isaac attack stage returns to zero; not proof of wasted repeated debuff. R541 redirects two casts to higher current attack Garet, first lands -2 stage, displayed loss 95; baseline Isaac loss 93. No observed native mid-debuff redirection; host tests verify rank after changed attack, tie, downed and absent candidates.",
+    "Guard-only five rounds, not victory/defeat or counterplay efficacy. Neutral damage estimate ignores abilities and healing; no natural level/djinn proof. No broad battle rendering, performance, CI or forge capability acceptance.",
+    "Initial incomplete controller timeline replay failed 0/15; old guard helper bypasses recorded key changes. Raw keys captured in repeat probe and independently verified 15/15. GIF shows two sampled cast windows, not entire battle."
+  ],
+  "artifacts": {
+    "Ashfall-R541-native-contact-sheet.png": {
+      "bytes": 167309,
+      "sha256": "f8ae2a1a99edcfc153fba106f652621ba68a2fd8bea21184e81298ffd650bbd7"
+    },
+    "Ashfall-R541-native-heartrender.gif": {
+      "bytes": 2838373,
+      "sha256": "04898f0e6c797e1621762e0e6f0873cc94098ef0604f7159c154e9227135ba43"
+    },
+    "Ashfall-R541-native-overview.png": {
+      "bytes": 59624,
+      "sha256": "1338df1deb11d472f719a5b3ed3b25976a5a7421dc6be7a0008369a46a37673e"
+    }
+  }
+}

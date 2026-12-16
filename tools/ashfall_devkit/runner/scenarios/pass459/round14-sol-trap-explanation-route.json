@@ -1,0 +1,100 @@
+{
+  "name": "sol-trap-explanation-route",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        648,
+        232
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        680,
+        232
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        680,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        680,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.4,
+      "wait": 6
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x812": 1,
+          "0x30b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "shot": "trap-explanation-complete"
+    }
+  ]
+}

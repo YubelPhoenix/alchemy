@@ -1,0 +1,97 @@
+{
+  "name": "round122-worker-accept-north",
+  "note": "Diagnostic: post-curse native optional worker; cargo report and accepted letter seeded, independent cargo account initially absent.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_McCoyPalaceGrounds",
+    "entrance": 1,
+    "xz": [
+      135,
+      177
+    ],
+    "flags": [
+      "0x845",
+      "0x85e",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa6f",
+      "0xadb"
+    ],
+    "clear": [
+      "0xb76",
+      "0xb77",
+      "0xa70"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "first-dialogue"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.85,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb76": 1,
+          "0xb77": 0,
+          "0xa6f": 1,
+          "0xadb": 1
+        },
+        "coins": 100
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb76",
+          "0xa6f",
+          "0xadb"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_McCoyPalaceGrounds",
+        "flags": {
+          "0xb76": 1,
+          "0xb77": 0,
+          "0xa6f": 1,
+          "0xadb": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

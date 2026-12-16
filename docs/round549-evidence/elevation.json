@@ -1,0 +1,238 @@
+{
+  "name": "R549 Sepulcher two graded approaches, height and native Save/Continue",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      88,
+      472
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "crypt-lower"
+    },
+    {
+      "walk_to": [
+        88,
+        424
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "south-approach"
+    },
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "raised-gallery"
+    },
+    {
+      "walk_to": [
+        88,
+        344
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "raised-east-approach"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xba8",
+          "0xba9",
+          "0xbaa",
+          "0xbab",
+          "0xbac",
+          "0xbad"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "height": [
+          31,
+          33
+        ],
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "shot": "raised-reloaded"
+    },
+    {
+      "walk_to": [
+        168,
+        344
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "archive-lower"
+    },
+    {
+      "walk_to": [
+        104,
+        344
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "east-ascent"
+    },
+    {
+      "walk_to": [
+        88,
+        376
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        472
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [],
+      "tol": 4,
+      "budget": 180
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "flags": {
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "shot": "return-lower"
+    }
+  ]
+}

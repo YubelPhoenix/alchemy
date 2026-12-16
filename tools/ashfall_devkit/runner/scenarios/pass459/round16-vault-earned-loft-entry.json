@@ -1,0 +1,140 @@
+{
+  "name": "vault-earned-loft-entry",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        692,
+        434
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.4,
+      "times": 1
+    },
+    {
+      "remember_items": [
+        "0xe2"
+      ]
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0d": 1
+        }
+      },
+      "press": "A",
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb0d": 1
+        },
+        "item_delta": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "smoke-secured"
+    },
+    {
+      "walk_to": [
+        720,
+        424
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "loft-arrival"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA",
+        "entrance": 15,
+        "flags": {
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    }
+  ]
+}

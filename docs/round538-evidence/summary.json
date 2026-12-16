@@ -1,0 +1,85 @@
+{
+  "rom_sha256": "9340b0b56634b551bc50b4dc57b679e0173efd7890024d6e6402efe55891ec56",
+  "elf_sha256": "2d248cf7eeca8d5e73d5499c809b46c898ac3614ff79bde664e017dc46b61dea",
+  "cases": [
+    "east-keyed",
+    "north-keyed",
+    "east-open",
+    "east-no-key",
+    "east-traverse-final",
+    "east-spawn-16-final",
+    "east-spawn-17-final",
+    "east-spawn-18-final"
+  ],
+  "total_steps": 42,
+  "rgb_checks": [
+    [
+      "east-keyed",
+      802
+    ],
+    [
+      "east-keyed",
+      904
+    ],
+    [
+      "north-keyed",
+      802
+    ],
+    [
+      "north-keyed",
+      904
+    ],
+    [
+      "east-open",
+      802
+    ],
+    [
+      "east-open",
+      904
+    ],
+    [
+      "east-no-key",
+      802
+    ],
+    [
+      "east-no-key",
+      904
+    ],
+    [
+      "east-traverse-final",
+      802
+    ],
+    [
+      "east-traverse-final",
+      904
+    ],
+    [
+      "east-traverse-final",
+      961
+    ],
+    [
+      "east-spawn-16-final",
+      778
+    ],
+    [
+      "east-spawn-17-final",
+      778
+    ],
+    [
+      "east-spawn-18-final",
+      778
+    ]
+  ],
+  "gif_samples": 73,
+  "sample_stride_frames": 4,
+  "scope": "Seeded diagnostic starts, controller only after loading; no natural rescue or remote CI.",
+  "base_commit": "3aebc98824bd0087d5b885712b2ed389eb25832a",
+  "baseline_rom_sha256": "ab949cd6dc14014eae171601cca897fe791cc64d9a699c89dbc248f921c35450",
+  "story_contracts": 8531,
+  "focused_tests": 4,
+  "root_cause": "During initialization approach callback writes stepTrigger 41 at F670. Field_CountRequests skips ScreenTransition_Start. Fixed helper does not queue a request; callback waits until transitionActive.",
+  "limitations": [
+    "All runs seeded; complete natural rescue, Catch pickup, patrol path and persistence across natural exits remain open.",
+    "No remote CI or Claude independent acceptance. No shared allocations or main merge."
+  ]
+}

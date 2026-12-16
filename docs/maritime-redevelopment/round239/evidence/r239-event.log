@@ -1,0 +1,5 @@
+   0.0s  face ACTOR_FIRST_PLACED toward=ACTOR_PARTY_LEADER
+   0.0s  ACTOR_FIRST_PLACED says MsgHollowCrownKeeper
+   2.5s  ACTOR_PARTY_LEADER says MsgHollowCrownIsaacKeeper
+   5.0s  ACTOR_FIRST_PLACED says MsgHollowCrownKeeperReply
+about 7.5 s; ok

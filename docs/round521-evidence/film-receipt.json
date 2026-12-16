@@ -1,0 +1,37 @@
+{
+  "rom_sha256": "f006d5078d18f530899af151ac5896d96c4f2b1eed0047046924ca34affc0665",
+  "elf_sha256": "930e607427a3259ba59b75578fd79782882d0c0f5aadede2db75557465696612",
+  "session": 0,
+  "interval": [
+    802,
+    2157
+  ],
+  "stride": 12,
+  "sampled_frames": 114,
+  "rgb_checkpoints_verified": [
+    802,
+    826,
+    985,
+    1040,
+    1095,
+    1150,
+    1205,
+    1260,
+    1315,
+    1370,
+    1437,
+    1467,
+    1540,
+    1699,
+    1754,
+    1809,
+    1864,
+    1919,
+    1974,
+    2029,
+    2084,
+    2157
+  ],
+  "source": "Campaignforge exact recorded ordinary controller inputs; label outside viewport",
+  "session_1_continue": "verified in full Campaignforge route replay"
+}

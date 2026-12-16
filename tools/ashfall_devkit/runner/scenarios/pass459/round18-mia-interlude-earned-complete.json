@@ -1,0 +1,185 @@
+{
+  "name": "mia-interlude-earned-complete",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        224,
+        160
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "until": {
+        "flags": {
+          "0x889": 1,
+          "0x88b": 1
+        }
+      },
+      "press": "A",
+      "max": 35,
+      "wait": 0.6
+    },
+    {
+      "shot": "mia-interlude-start"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x889": 1,
+          "0x88b": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "or_battle": true
+    },
+    {
+      "shot": "mia-first-battle"
+    },
+    {
+      "fight": {
+        "start_seconds": 30,
+        "max_seconds": 180,
+        "settle": 5,
+        "plan": [
+          "psy:1"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "sequence_result": 3
+      }
+    },
+    {
+      "shot": "mia-first-victory"
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "or_battle": true
+    },
+    {
+      "fight": {
+        "start_seconds": 30,
+        "max_seconds": 300,
+        "settle": 5,
+        "plan": [
+          "psy:1"
+        ]
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "sequence_result": 2
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0x88a": 1,
+          "0x889": 0,
+          "0x88b": 0
+        }
+      },
+      "press": "A",
+      "max": 120,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x88a": 1,
+          "0x889": 0,
+          "0x88b": 0,
+          "0x855": 1
+        }
+      }
+    },
+    {
+      "shot": "mia-interlude-complete"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x88a": 1,
+          "0x889": 0,
+          "0x88b": 0,
+          "0x855": 1
+        }
+      }
+    }
+  ]
+}

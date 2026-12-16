@@ -1,0 +1,485 @@
+{
+  "name": "Suhalla_HeartKegareNorth",
+  "doc": "R368 continuation only after Aja returns to captain; Kegare returns to existing independent road anchor.",
+  "actors": [
+    "ACTOR_WEYARD_HEART",
+    "ACTOR_WEYARD_KEGARE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "map": "Field_Map150",
+  "beats": [
+    {
+      "camera": [
+        176,
+        208
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE",
+      "to": [
+        208,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgHeartKegareSuhallaQuestion",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgHeartKegareSuhallaIdentify",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgHeartKegareSuhallaChoice",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_WEYARD_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgHeartKegareSuhallaAnswer",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgHeartKegareSuhallaHeart",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "toward": "ACTOR_WEYARD_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE",
+      "msg": "MsgHeartKegareSuhallaKegare",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_KEGARE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgHeartKegareSuhallaIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgHeartKegareSuhallaEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "dir": "EAST",
+      "frames": 8
+    },
+    {
+      "walk": "ACTOR_WEYARD_KEGARE",
+      "to": [
+        216,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE",
+      "dir": "SOUTH",
+      "frames": 0
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_HEART": [
+        176,
+        184
+      ],
+      "ACTOR_WEYARD_KEGARE": [
+        216,
+        184
+      ],
+      "ACTOR_PARTY_LEADER": [
+        144,
+        168
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "3": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "5": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "7": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "9": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "11": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "13": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "15": [
+        64,
+        144,
+        288,
+        256
+      ],
+      "17": [
+        64,
+        144,
+        288,
+        256
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": [
+      176,
+      208
+    ],
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_HEART": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_KEGARE": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "3": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "5": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "7": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "9": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "11": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "13": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "15": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "17": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "19": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -76,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_WEYARD_KEGARE",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  },
+  "scene": "SceneId_Suhalla"
+}

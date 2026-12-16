@@ -1,0 +1,54 @@
+{
+  "name": "R552 farm-walk",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      568,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "south"
+    },
+    {
+      "press": "UP",
+      "hold": 1.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "mid"
+    },
+    {
+      "press": "UP",
+      "hold": 1.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "north"
+    },
+    {
+      "press": "DOWN",
+      "hold": 2.0,
+      "wait": 0.1
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

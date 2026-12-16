@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": "AssertionError({'xyz': [136.00070190429688, 0.0, 88.0], 'facing': 11968, 'kind': 1, 'oam_attrs': [8244, 32872, 2340], 'sprite_rect': [104, 52, 136, 84], 'sprite_size': [32, 32], 'oam_matches': 1, 'oam_slots': [2], 'animation': {'number': 1, 'resource': 164, 'frame': 0, 'base': 0, 'timer': 32}, 'queued_oam_slots': [2]})",
+  "speakers": null,
+  "metrics": null,
+  "anchor_restored": null
+}

@@ -1,0 +1,3 @@
+# Preserve Colosso rules and add explicit optional approach.
+08405	MsgColossoWarriorsEnterFinalsWithoutAny	No warrior may bring\npersonal equipment into\nthe finals.{end_wait}
+08374	MsgColossoYourGoalInStageSimple	Every moment counts.\nFind the shortest path\nthrough this stage.{end_wait}

@@ -1,0 +1,17 @@
+{
+ "id": "tf_village",
+ "label": "TfVillage",
+ "note": "Townforge thatch-village demonstration (library preview); not integrated, not campaign content.",
+ "seed": 11,
+ "size": [44, 34],
+ "library": "thatch",
+ "interior_library": "vale_interior",
+ "family": {"prefix": "Northroad", "scene_file": "games/tbs/src/scene/northroad.c",
+            "tables": "games/tbs/src/scene/northroad_scene_tables.inc", "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"},
+ "districts": [
+  {"name": "lanes", "kind": "residential"},
+  {"name": "green", "kind": "commercial", "buildings": ["vault_inn", "bilibin_shop", "bilibin_cottage", "vault_house", "bilibin_inn"]}
+ ],
+ "vegetation": 0.7,
+ "npcs": 2
+}

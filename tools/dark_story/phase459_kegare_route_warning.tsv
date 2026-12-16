@@ -1,0 +1,11 @@
+# Kalay caravan dialogue and voluntary warning relay
+13024	MsgWeyardKegareRouteOffer	She was asking about us.\nThe drivers might tell her\nwhere we're going.{end_wait}
+13025	MsgWeyardKegareRouteChoice	Warn the caravan families\nwithout naming our route?{end_now}
+13026	MsgWeyardKegareRouteAccept	Find the woman who waits\nfor Hammet. She can warn\nthe drivers quietly.{end_wait}
+13027	MsgWeyardKegareRouteDecline	All right. If she comes\nback, I'll say nothing.{end_wait}
+13028	MsgWeyardKegareRouteRelay	Even if you know the face,\ncheck with the driver\nbefore naming a route.{end_wait}
+13029	MsgWeyardKegareRouteReply	My sister knows the men.\nI'll ask her to speak\nto the drivers.{end_wait}
+13030	MsgWeyardKegareRouteRepeat	A stranger asked for the\nnext wagon this morning.\nI sent for my sister.{end_wait}
+13031	MsgWeyardKegareRouteThought	If she comes back,\nI will send for the\nother traders first.{end_wait}
+13032	MsgWeyardKegareRouteMia	I warned the families.\nThey know to ask their\nown people, not my face.{end_wait}
+13033	MsgWeyardKegareRouteAnswer	How touching.\nAnd when they call for\nyou, which of us comes?{end_wait}

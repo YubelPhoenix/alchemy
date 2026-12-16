@@ -1,0 +1,31 @@
+{
+  "name": "GondowanCave_HeartPostDialogue",
+  "doc": "Gondowan required encounter; battle and flag guarded by caller.",
+  "actors": [
+    "ACTOR_GONDOWAN_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_GONDOWAN_HEART",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_GONDOWAN_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_GONDOWAN_HEART",
+      "msg": "MsgHeartGondowanAfter",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgHeartGondowanIsaacAfter",
+      "window": "above"
+    }
+  ],
+  "map": "Field_GondowanPassage"
+}

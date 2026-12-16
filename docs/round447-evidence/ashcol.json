@@ -1,0 +1,71 @@
+{
+ "map": "Field_FabObservatoryDesertSummit",
+ "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+ "findings": [
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "probable",
+   "gx": 16,
+   "gz": 11,
+   "metatile": 41,
+   "similarity": 0.809,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (81%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 19,
+   "gz": 13,
+   "metatile": 44,
+   "similarity": 0.82,
+   "why": "blocked cell collinear with flagged cell (18,13); art 82% like an open neighbour"
+  },
+  {
+   "kind": "H6_blocked_but_art_matches_open_neighbour",
+   "cls": "heuristic",
+   "gx": 18,
+   "gz": 13,
+   "metatile": 51,
+   "similarity": 0.766,
+   "walkable_neighbours": 2,
+   "why": "blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours"
+  },
+  {
+   "kind": "H7_barrier_continuation",
+   "cls": "heuristic",
+   "gx": 17,
+   "gz": 11,
+   "metatile": 14,
+   "similarity": 0.496,
+   "why": "blocked cell collinear with flagged cell (16,11); art 50% like an open neighbour"
+  },
+  {
+   "kind": "H5_isolated_walkable_island",
+   "cls": "heuristic",
+   "gx": 15,
+   "gz": 11,
+   "cells": 1,
+   "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+  },
+  {
+   "kind": "H2_walkable_but_same_art_blocked",
+   "cls": "heuristic",
+   "gx": 11,
+   "gz": 15,
+   "metatile": 12,
+   "why": "metatile 12 is blocked in 6/7 placements but walkable here",
+   "walkable_neighbours": 2
+  },
+  {
+   "kind": "H2_walkable_but_same_art_blocked",
+   "cls": "heuristic",
+   "gx": 19,
+   "gz": 15,
+   "metatile": 14,
+   "why": "metatile 14 is blocked in 6/7 placements but walkable here",
+   "walkable_neighbours": 2
+  }
+ ],
+ "missed_known": []
+}

@@ -1,0 +1,163 @@
+{
+  "name": "round83-victory",
+  "note": "Diagnostic late-game Vale save; ordinary controller inputs after boot; no natural arrival or battle balance claim. Overlevelled party for victory routing only. Revised Vale dialogue.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Vale",
+    "entrance": 18,
+    "xz": [
+      400,
+      832
+    ],
+    "flags": [
+      "0x87a",
+      "0x950"
+    ],
+    "clear": [
+      "0x8e1",
+      "0x8e3",
+      "0x8e0",
+      "0x109"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.25,
+      "max": 6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "scene": "SceneId_Vale"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 386,
+        "flags": {
+          "0x8e1": 0,
+          "0x8e3": 1,
+          "0x8e0": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "battle-entry"
+    },
+    {
+      "shot": "battle"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Vale",
+        "dialogue": "open",
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5,
+      "max": 250
+    },
+    {
+      "wait": 3
+    },
+    {
+      "shot": "victory-taunt-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "shot": "victory-taunt-2"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Vale",
+        "entrance": 18,
+        "sequence_result": 1,
+        "flags": {
+          "0x8e1": 1,
+          "0x8e3": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 250
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "dialogue": "closed",
+        "flags": {
+          "0x8e1": 1,
+          "0x8e3": 0,
+          "0x8e0": 0
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8e1",
+          "0x8e3"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x8e1": 1,
+          "0x8e3": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

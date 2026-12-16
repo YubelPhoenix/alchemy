@@ -1,0 +1,100 @@
+{
+  "name": "vale-cottage-south-exit",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x838": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        456,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.8,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "shot": "southern-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87d",
+          "0x87e",
+          "0x838",
+          "0x83a"
+        ]
+      }
+    }
+  ],
+  "note": "From the actual boulder save; follows modeled rock detours with no collision edits; native trial."
+}

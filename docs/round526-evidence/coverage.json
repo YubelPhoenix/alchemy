@@ -1,0 +1,7 @@
+{
+  "fixed_camera_stops": 37,
+  "ordinary_behavior_0_floor_cells": 539,
+  "covered_by_player_center_proximity": 539,
+  "missing": [],
+  "method": "Recorded player position within 108 horizontal and 54 vertical pixels of floor tile center; geometric proxy, not measured camera register or pixel-exhaustive visibility."
+}

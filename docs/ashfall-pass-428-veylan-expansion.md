@@ -1,0 +1,18 @@
+# Pass 428 — Port Veylan district expansion (diagnostic candidate)
+
+Recovered exact Pass427 `af7fc408d0b310984c798080c90c948f821a74f4`, tree `6e381d3a08e39834746dec6d2c7669a814de37be`, from genuine cumulative bundle, with separate Claude head `19cbb7da766f9e2c0bae6ab9e8f5c1dfcd243622`; archived main `d9c078ed3e413fb0d8f4f5342b702fcf4c14a13e` unchanged. No saved Pass428 source found in recovered workspace/library or remote branch/commit searches. No main merge or remote write. Live main not reverified.
+
+## Implementation
+- Claude's Map Factory and scene generator used to expand 36x30 Port Veylan (scene 259/map 244), with 18 prefab placements, a second building, cargo enclosure, paths, vegetation and two additional residents (porter and innkeeper). Uses native TBS Tolbi Docks and Vale donor art, not a new TLA import. Preserves prior TLA donor proof. Lodging map 246, scene 261, reciprocal doorway 2 and exterior entrance 3; native inn service 15, provisional 12 coins, keeper dialogue and Mind Read definition. Prior register/storehouse and pier preserved. No new quest flags; original quest flags 0xb16–0xb18 retained. No edits to existing plot dialogue or original maps. All naval and extended-world diagnostic switches remain off.
+- Static map check: pass, 621 reachable cells, 39 targets, no unreachable triggers/targets or prefab damage. New lodging static check pass. Distinct architecture, clipped grove edges, repetitive roofs and interior, patterned grass, port/world shore orientation still need work. Static reachability is not full collision acceptance.
+
+## Actual mGBA 0.10.5 diagnostic evidence
+ROM SHA256 `1eb3bb1bb4029bafd14defc4850fb25a54ad5b31b93cd8f6711c251bda9d08a0`; ELF `8c780b324558b473a4eaffca7f352c2c83ba467208fd590118d1d6692a0e5a06`. Initial clean build timed out; incremental resumed and passed. Actual screenshots and step reports in evidence. Patched diagnostic starts, ordinary key input and read-only state; not natural campaign acceptance.
+- Existing register quest 84 steps PASS: decline/accept, reciprocal storehouse, 100→120 coins, reward once, save/power cycle and no duplicate.
+- Pier 11 steps PASS: walk and west water-edge block (one edge, not full sweep).
+- New lodging 30 steps PASS: reciprocal door, native paid rest 80→68 coins, HP17/PP4→45/16, native save and power cycle, returned to exterior scene 259 entrance 3. Initial test failed at save schema after rest/return, retained report; corrected test schema, reran entire scenario successfully.
+- Existing Waystation rest control 28 steps PASS, 72 coins at exit; checks shared inn path was not broken. No broad campaign regression claim.
+- Map Factory 17 tests pass; scene/quest pytest 67 pass, 8 skipped. Earlier unittest invocation found no tests for pytest modules, retained logs. Master 55/55 open, 77 warnings/0 errors. Only master checkpoint incremented, original rows and 15 manifests unchanged. No new character arc or regional gameplay this pass.
+
+## Next
+Gated reciprocal world entry/return from verified Varethia shore (land 7912,3928, water 7888,3928; inland 7920,3928; provisional site 7928,3940), preserve persistent owned/parked ship and avoid ending-related Lalivero wharf. No world link added here, no new legitimate ship acquisition or cross-scene persistence evidence; prior Pass426 pilot evidence retained. Namaris needs connected route (none of 28 surveyed docks verified connected), ten sites remain provisional. Continue distinct harbor districts, shop, native Mind Read, full architecture/terrain/collision and natural entrance/quest/save testing. Return to balanced workstreams 30/25/15/10/10/10; keep Claude's Alderwatch area2, Lamakan, Tret and Aja issues open. Keep all original assignments and sequel canon. No release approval.

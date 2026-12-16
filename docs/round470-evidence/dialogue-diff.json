@@ -1,0 +1,92 @@
+[
+  {
+    "id": 13250,
+    "context": "MsgAjaXianOffer",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Half your stock, then.\\nMy guards will take it to\\nKalay at my expense.{end_wait}",
+    "after": "Half your stock. Keep your\\nlooms running. I'll pay\\nfor the escort to Kalay.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianOffer\"\nmsgid \"13250\"\nmsgstr \"Half your stock, then.\\nMy guards will take it to\\nKalay at my expense.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianOffer\"\nmsgid \"13250\"\nmsgstr \"Half your stock. Keep your\\nlooms running. I'll pay\\nfor the escort to Kalay.{end_wait}\""
+  },
+  {
+    "id": 13251,
+    "context": "MsgAjaXianMerchantRoad",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "And if the road closes?\\nWe cannot afford to lose\\nanother cart.{end_wait}",
+    "after": "And if the road closes?\\nWe can't afford to lose\\nanother cart.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianMerchantRoad\"\nmsgid \"13251\"\nmsgstr \"And if the road closes?\\nWe cannot afford to lose\\nanother cart.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianMerchantRoad\"\nmsgid \"13251\"\nmsgstr \"And if the road closes?\\nWe can't afford to lose\\nanother cart.{end_wait}\""
+  },
+  {
+    "id": 13252,
+    "context": "MsgAjaXianGuarantee",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Then I lose the escort.\\nYou keep your advance.{end_wait}",
+    "after": "The loss is mine.\\nYour advance stays yours.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianGuarantee\"\nmsgid \"13252\"\nmsgstr \"Then I lose the escort.\\nYou keep your advance.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianGuarantee\"\nmsgid \"13252\"\nmsgstr \"The loss is mine.\\nYour advance stays yours.{end_wait}\""
+  },
+  {
+    "id": 13254,
+    "context": "MsgAjaXianCalculation",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Because a village that\\nstops weaving earns me\\nnothing next year.{end_wait}",
+    "after": "I want silk next year,\\nnot a village selling\\nits looms for firewood.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianCalculation\"\nmsgid \"13254\"\nmsgstr \"Because a village that\\nstops weaving earns me\\nnothing next year.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianCalculation\"\nmsgid \"13254\"\nmsgstr \"I want silk next year,\\nnot a village selling\\nits looms for firewood.{end_wait}\""
+  },
+  {
+    "id": 13256,
+    "context": "MsgAjaXianAgreement",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Agreed. Tell the weavers\\nthey can start at dawn.{end_wait}",
+    "after": "Your drivers, my guards.\\nTell the weavers they can\\nstart at dawn.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianAgreement\"\nmsgid \"13256\"\nmsgstr \"Agreed. Tell the weavers\\nthey can start at dawn.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianAgreement\"\nmsgid \"13256\"\nmsgstr \"Your drivers, my guards.\\nTell the weavers they can\\nstart at dawn.{end_wait}\""
+  },
+  {
+    "id": 13257,
+    "context": "MsgAjaXianRepeat",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "A guard who expects pay\\nwill keep a road open.\\nA hungry one will not.{end_wait}",
+    "after": "Pay your guards on time.\\nA hungry guard has no\\nreason to stay loyal.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaXianRepeat\"\nmsgid \"13257\"\nmsgstr \"A guard who expects pay\\nwill keep a road open.\\nA hungry one will not.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaXianRepeat\"\nmsgid \"13257\"\nmsgstr \"Pay your guards on time.\\nA hungry guard has no\\nreason to stay loyal.{end_wait}\""
+  },
+  {
+    "id": 13258,
+    "context": "MsgAjaTolbiXianEchoIsaac",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "In Xian you paid for\\nthe escort yourself.\\nWhy not here?{end_wait}",
+    "after": "In Xian you took the\\nrisk yourself. Why make\\nhim bear it here?{end_wait}",
+    "before_block": "msgctxt \"MsgAjaTolbiXianEchoIsaac\"\nmsgid \"13258\"\nmsgstr \"In Xian you paid for\\nthe escort yourself.\\nWhy not here?{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaTolbiXianEchoIsaac\"\nmsgid \"13258\"\nmsgstr \"In Xian you took the\\nrisk yourself. Why make\\nhim bear it here?{end_wait}\""
+  },
+  {
+    "id": 13259,
+    "context": "MsgAjaTolbiXianEchoAja",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "I did not buy those\\nlooms. This man already\\nput his land at risk.{end_wait}",
+    "after": "Their looms were theirs.\\nHis home was at stake.\\nHe chose what to keep.{end_wait}",
+    "before_block": "msgctxt \"MsgAjaTolbiXianEchoAja\"\nmsgid \"13259\"\nmsgstr \"I did not buy those\\nlooms. This man already\\nput his land at risk.{end_wait}\"",
+    "after_block": "msgctxt \"MsgAjaTolbiXianEchoAja\"\nmsgid \"13259\"\nmsgstr \"Their looms were theirs.\\nHis home was at stake.\\nHe chose what to keep.{end_wait}\""
+  },
+  {
+    "id": 11378,
+    "context": "MsgWeyardAjaTolbiAja03",
+    "issues": "N2,N3,N8",
+    "kind": "spoken cadence",
+    "before": "Send the men to me.\\nI have grain to move.{page_break}I will pay them myself.\\nYour debts, however,\\nare still your own.{end_wait}",
+    "after": "Send the men to me.\\nI have grain to move.{page_break}I'll pay them myself.\\nYour debts are still\\nyours to settle.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardAjaTolbiAja03\"\nmsgid \"11378\"\nmsgstr \"Send the men to me.\\nI have grain to move.{page_break}I will pay them myself.\\nYour debts, however,\\nare still your own.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardAjaTolbiAja03\"\nmsgid \"11378\"\nmsgstr \"Send the men to me.\\nI have grain to move.{page_break}I'll pay them myself.\\nYour debts are still\\nyours to settle.{end_wait}\""
+  }
+]

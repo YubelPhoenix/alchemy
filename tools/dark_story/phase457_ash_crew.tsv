@@ -1,0 +1,6 @@
+# Tolbi and Colosso vanilla revisions; earned Ash warning consequences.
+08517	MsgColossoWallIHeardBabiGotTheLog	They say Babi saw the\nlogs in Kolima Forest.\nNow we roll them here.{end_wait}
+12796	MsgWeyardAshCrewRoadThought	My hands are shaking.\nWe have been hauling\nstone since dawn.{page_break}Why does Babi need\nthe beacon so soon?{end_wait}
+12797	MsgWeyardAshCrewStoneThought	There was a cave in\nthe quarry. I remember\na cold draft inside.{page_break}We should take turns\nwatching the road.{end_wait}
+12798	MsgWeyardAshCrewRoadTalk	If you hear a message\nfor one of us, bring it\nto the whole crew.{end_wait}
+12799	MsgWeyardAshCrewStoneTalk	We can finish the work\nwithout sending a man\nup the road alone.{end_wait}

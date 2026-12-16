@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "error": null,
+  "attempts": [
+    0,
+    19
+  ],
+  "deferrals": [
+    0,
+    7
+  ],
+  "effect_peak": [
+    0,
+    1
+  ],
+  "minimum_resources": {
+    "free_actors": 58,
+    "free_sprites": 59,
+    "free_animations": 59,
+    "free_entries": 88,
+    "free_blocks": 142,
+    "longest_free_run": 142
+  },
+  "sampled_affine_matrix_counter_max": 1,
+  "engine": 600,
+  "clock": 600,
+  "menu_clock": 0
+}

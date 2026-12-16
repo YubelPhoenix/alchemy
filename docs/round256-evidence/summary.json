@@ -1,0 +1,118 @@
+{
+  "base": "68fb04e924",
+  "rom_sha256": "bbca1b088ccfdad439f65b8bdcef0f3b0d3c94b3b7a945e720111cb00abb55a5",
+  "elf_sha256": "b9d4ed212470ce80dd1df2de6174b56ff4b5d56014691347f23d5fb3bd50dbab",
+  "reports": [
+    {
+      "scenario": "round167-aja-palace-supply",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round167-aja-palace-supply.json"
+    },
+    {
+      "scenario": "round168-aja-east",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round168-aja-east.json"
+    },
+    {
+      "scenario": "round168-aja-north",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round168-aja-north.json"
+    },
+    {
+      "scenario": "round256-after-audience",
+      "ok": true,
+      "steps": 3,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-after-audience.json"
+    },
+    {
+      "scenario": "round256-after-mystery",
+      "ok": true,
+      "steps": 3,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-after-mystery.json"
+    },
+    {
+      "scenario": "round256-aja-reply",
+      "ok": true,
+      "steps": 8,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-aja-reply.json"
+    },
+    {
+      "scenario": "round256-already-met",
+      "ok": true,
+      "steps": 3,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-already-met.json"
+    },
+    {
+      "scenario": "round256-encounter",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-encounter.json"
+    },
+    {
+      "scenario": "round256-encounter-east",
+      "ok": false,
+      "steps": 6,
+      "error": "expect: talk actor 11 != 12",
+      "evidence": "docs/round256-evidence/round256-encounter-east.json"
+    },
+    {
+      "scenario": "round256-encounter-north",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-encounter-north.json"
+    },
+    {
+      "scenario": "round256-no-early-contact",
+      "ok": true,
+      "steps": 3,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-no-early-contact.json"
+    },
+    {
+      "scenario": "round256-no-supply",
+      "ok": true,
+      "steps": 3,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-no-supply.json"
+    },
+    {
+      "scenario": "round256-quartermaster-reply",
+      "ok": true,
+      "steps": 8,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-quartermaster-reply.json"
+    },
+    {
+      "scenario": "round256-supply-arrival",
+      "ok": true,
+      "steps": 14,
+      "error": null,
+      "evidence": "docs/round256-evidence/round256-supply-arrival.json"
+    }
+  ],
+  "passing_steps": 115,
+  "passing_scenarios": 13,
+  "total_scenarios": 14,
+  "native_scope": "Seeded diagnostic fixtures; no natural campaign or author visual approval. East approach selected the quartermaster. No actual caravan routing or supply delivery change.",
+  "replay": {
+    "frames": 170,
+    "reference_matches": {
+      "approach": true,
+      "commander-demand": true,
+      "consequence": true
+    },
+    "rom_sha256": "bbca1b088ccfdad439f65b8bdcef0f3b0d3c94b3b7a945e720111cb00abb55a5"
+  }
+}

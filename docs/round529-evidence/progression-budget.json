@@ -1,0 +1,36 @@
+{
+  "source": "docs/round501-evidence/progression-plan.json",
+  "sha256": "4348f881c446a63bb0c90a0909c69dd5a2ec96687d3ab736b53b938fd74068e7",
+  "budgets": [
+    {
+      "name": "one Aja Xian victory",
+      "ledger": [
+        {
+          "step": 0,
+          "coins_before": 0,
+          "coins_after": 650,
+          "levels": {
+            "Isaac": 18,
+            "Garet": 18,
+            "Ivan": 18,
+            "Mia": 18
+          },
+          "enemy": 183,
+          "defeats": 1,
+          "xp_each": 1500,
+          "nominal_coin_gain": 650,
+          "coin_gain": 650
+        }
+      ],
+      "coins": 650,
+      "party_xp": {
+        "Isaac": 21500,
+        "Garet": 21500,
+        "Ivan": 21500,
+        "Mia": 21500
+      },
+      "problems": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,211 @@
+{
+  "scenario": "r448-native-summon-0-dusk",
+  "rom_sha256": "8d0dc8f4b4c655e2757c4f8ddcc3c199c59a2815c789ebbe21da2a6da4798e66",
+  "elf_sha256": "06a2e6f22d8824c23e3e8e79171854194c2453526367d73604bd272346b5b826",
+  "scenario_sha256": "da2d4dc7c89ab30aee7aec65874135658b70fd7b8e20a2771b4e3747b6d13b83",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0x3",
+      "0x873"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0x160",
+      "0x161",
+      "0x162",
+      "0x163",
+      "0x15f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 2,
+    "frame": 556,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 16384,
+    "coins": 120,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "queued": [
+    {
+      "unit": 0,
+      "kind": 6,
+      "parameter": 0,
+      "target": 384,
+      "range": 6
+    }
+  ],
+  "model": {
+    "status": "static_pass",
+    "scope": "ordinary party explicit target result; dispatch and recovery scheduling only",
+    "summon": 0,
+    "ability": "ABILITY_VENUS",
+    "required": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "availability_mask": 1,
+    "menu_order": [
+      0
+    ],
+    "standby": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "result": "ready",
+    "consumed": [
+      {
+        "element": 0,
+        "index": 0,
+        "unit": 0,
+        "turns": -2
+      }
+    ],
+    "after_dispatch": [
+      {
+        "element": 0,
+        "index": 0,
+        "unit": 0,
+        "turns": -2
+      }
+    ],
+    "after_recovery": [
+      {
+        "element": 0,
+        "index": 0,
+        "unit": 0,
+        "turns": 2
+      }
+    ],
+    "used": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "boost": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "sources": {
+      "games/tbs/src/game/summons.c": "b689cc0371f18fe1744442505b459c817e2b0c3800640efbabff01a62967e350",
+      "games/tbs/src/battle/battle/turn.c": "5edc39b758807a6e8a15c91ed8ab9729948669af0ff7c9c47b2052be039c4cb7",
+      "games/tbs/src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+      "games/tbs/src/battle/battle/setup.c": "b3be854eee93a60f9213b147724fa270beeddf431992a95423e5e7d86129783a",
+      "games/tbs/include/battle/battle_party.h": "650979fa6528dcfade67892926441957542657c2ce9997129dcedb44af519d11",
+      "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+      "games/tbs/src/window/screens/summon_menu.c": "4e3a2601642a3dea12398b87eea2c00218936abe83d957acf6505986d452454d",
+      "games/tbs/src/game/game/party.c": "e920f4597c8e40e5f16a2a9822364f470b2d767362d0283b7d1cd6918573048d"
+    }
+  },
+  "dispatch_samples": 162,
+  "recovery_samples": 83,
+  "hp_before": [
+    {
+      "hp_max": 161,
+      "pp_max": 19,
+      "hp": 161,
+      "pp": 19,
+      "unit": 0
+    }
+  ],
+  "hp_after": [
+    {
+      "hp_max": 161,
+      "pp_max": 19,
+      "hp": 114,
+      "pp": 19,
+      "unit": 0
+    }
+  ],
+  "boost_after": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "clock_delta": 664,
+  "frame_delta": 664,
+  "active_engine_delta": 634,
+  "settled": {
+    "engine": 600,
+    "clock": 600,
+    "misses": 0,
+    "source_matches": 601,
+    "grade_matches": 601,
+    "resource_restored": true,
+    "obj_hashes": 1
+  },
+  "settled_ok": true,
+  "status": "passed"
+}

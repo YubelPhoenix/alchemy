@@ -1,0 +1,110 @@
+{
+ "formations": 424,
+ "next_formation": 424,
+ "enemy_rows": 186,
+ "next_enemy_row": 186,
+ "next_free": {
+  "ayre": {
+   "enemy_row": 186,
+   "formation": 424
+  },
+  "claude": {
+   "enemy_row": 224,
+   "formation": 470
+  }
+ },
+ "ashfall_formations": {
+  "380": "Mia's first interlude near Imil: three hired thieves.",
+  "381": "Mia's first interlude near Imil: the Thief Chief and a hired thief.",
+  "382": "Mia alone against Menardi on the Mercury Lighthouse.",
+  "383": "Isaac alone against Mia on the Mercury Lighthouse.",
+  "384": "Kegare, the Mia-mimicking Water Adept, in Tolbi.",
+  "385": "Heart (Chalice), in Kolima.",
+  "386": "Ash Jenna, the optional super boss in Vale.",
+  "387": "Ash Jenna, at Suhalla Gate.",
+  "388": "\"???\", the Jupiter commander in Vale.",
+  "389": "Umbral Rift: \"???\" at full strength with Heart at her side.",
+  "390": "390, Umbral Rift: the Vengeful Wraith (Dark Dawn's Karis), alone.",
+  "391": "391: Menardi Atropos alone, independent of all existing encounters.",
+  "392": "392: Aja alone, diagnostic only; not assigned to a scene or zone.",
+  "393": "393: Suhalla campaign Heart; keep original formation 385 unchanged.",
+  "394": "394: Lalivero campaign Kegare, original formation 384 preserved.",
+  "395": "395: road to Babi campaign solo test; original formation 388 retained.",
+  "396": "396: Rift Golem, the Survey Cavern sanctuary guardian.",
+  "397": "397: Ash Jenna's barricade hirelings. Existing early-game records.",
+  "398": "398: a Living Statue and a Calamar, guarding the Lifting Gem.",
+  "399": "399: desert scavengers guarding the exposed trail (scripted only).",
+  "400": "400: three independent cargo looters at the eastern bridge. Early-game thieves: ",
+  "401": "401: a Cave Troll and two Calamar in the Survey Cavern alcove.",
+  "402": "402: fixed Gnome pair and Mauler for Tret's weakened roots.",
+  "403": "403: third water beast with a Calamar in the flooded gallery.",
+  "404": "404: Dune Sentinel, preview-only solo encounter.",
+  "405": "405: Ossuary guardian, Lich with independent defensive/disruptive escorts.",
+  "406": "406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.",
+  "407": "407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.",
+  "408": "408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.",
+  "409": "409: OBSERVATORY_GUARDIAN, explicit encounter only.",
+  "410": "410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.",
+  "411": "411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.",
+  "412": "412: Mercury: Cuttle and two Oozes; fixed low-floor group",
+  "413": "413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group",
+  "414": "414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group",
+  "415": "415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group",
+  "416": "416: Tret's branches: a Gnome and two Wild Mushrooms.",
+  "417": "417: Fuchin's cave: Death Head and two Spirits.",
+  "418": "418: Nythera receiver defenses, scripted only. Existing enemy rows.",
+  "419": "419: Forgotten Gaol: Fiendish Ghoul and Ghost Mage, central lock defense.",
+  "420": "420: Xian Aja rematch (scripted only).",
+  "422": "421 remains empty and reserved for Claude's spectator duel. 422: mandatory Mogal",
+  "423": ""
+ },
+ "ashfall_enemy_rows": {
+  "164": "(no name message) ???, Heart's Dark Adept leader: Vale's last optional super bos",
+  "165": "Row 165: Heart at \"???\"'s side in the Umbral Rift (Golden Sun: Ashfall). Same ab",
+  "166": "Row 166 (ENEMY_ROW_VENGEFUL_WRAITH): the Vengeful Wraith, Golden Sun: Dark Dawn'",
+  "167": "Row 167: Menardi Atropos, optional Harmel superboss.",
+  "168": "Row 168: Aja, first encounter restrained balance trial. Not approved or release-",
+  "169": "Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.",
+  "170": "Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.",
+  "171": "Row 171: campaign solo test, retain all eight scripted ability slots.",
+  "172": "Row 172: Rift Golem, Survey Cavern sanctuary guardian.",
+  "173": "Row 173: Dune Sentinel, experimental desert survey guardian.",
+  "174": "Row 174: Blightcap, dungeon combat candidate; no equipment drops.",
+  "175": "Row 175: Rot Creeper, dungeon combat candidate; no equipment drops.",
+  "176": "Row 176: Root Warden, dungeon combat candidate; no equipment drops.",
+  "177": "Row 177: Lens Sentinel, dungeon combat candidate; no equipment drops.",
+  "178": "Row 178: Rite Warden, dungeon combat candidate; no equipment drops.",
+  "179": "Row 179: Aja's Altin hired thief; no changes to Vault/Goma thieves.",
+  "180": "Row 180: paid crew leader; limited supplies, no rare equipment drop.",
+  "181": "Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers. ",
+  "182": "Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks.",
+  "183": "Row 183: Aja's Xian rematch, provisional midgame tuning; separate from Alderwatc",
+  "184": "Row 184: Kegare's first confrontation; separate from Lalivero. Provisional early",
+  "185": "Row 185: compulsory early Ash Jenna. Separate from Suhalla and Vale. Provisional"
+ },
+ "claims": {
+  "402": "Tret root defense",
+  "406": "Hollow Roots",
+  "407": "Hollow Roots",
+  "408": "Hollow Roots",
+  "409": "Buried Observatory",
+  "410": "Forbidden Sanctum",
+  "412": "Mercury Cuttle group",
+  "413": "Mercury Spirit group",
+  "414": "Venus ward group",
+  "415": "Venus golem group",
+  "416": "Tret branch infestation",
+  "417": "Fuchin spirit group"
+ },
+ "flag_ranges": {
+  "GPT": [
+   "0xb13",
+   "0xcff"
+  ],
+  "Claude": [
+   "0xd00",
+   "0xebf"
+  ]
+ },
+ "problems": []
+}

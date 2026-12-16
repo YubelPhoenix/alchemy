@@ -1,0 +1,332 @@
+{
+  "name": "round180-fractured-ancient-court",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      456,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df",
+      "0xb43"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.95,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "shot": "south-arrival"
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "remember_items": [
+        "0x19"
+      ]
+    },
+    {
+      "walk_to": [
+        376,
+        600
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        424,
+        600
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        472,
+        600
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        536,
+        600
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        536,
+        584
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "shot": "ancient-court"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0,
+          "0xb43": 0
+        }
+      }
+    },
+    {
+      "shot": "memory-page1"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "memory-page2"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0,
+          "0xb43": 0
+        },
+        "coins_delta": 0,
+        "item_delta": {
+          "0x19": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb70",
+          "0xb71",
+          "0xb43"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0,
+          "0xb43": 0
+        },
+        "near": [
+          536,
+          584,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "after-continue"
+    },
+    {
+      "walk_to": [
+        568,
+        584
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        568,
+        520
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        472,
+        520
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        424,
+        520
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        376,
+        520
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "walk_to": [
+        376,
+        600
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_UmbralFractured",
+      "map": "Field_FabRiftFractured",
+      "avoid_behaviors": [
+        1,
+        40,
+        41
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0,
+          "0xb43": 0
+        },
+        "coins_delta": 0,
+        "item_delta": {
+          "0x19": 0
+        }
+      }
+    },
+    {
+      "shot": "return-court"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0,
+          "0xb43": 0
+        }
+      }
+    }
+  ]
+}

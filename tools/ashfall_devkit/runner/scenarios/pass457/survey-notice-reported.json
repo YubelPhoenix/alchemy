@@ -1,0 +1,66 @@
+{
+  "name": "survey-notice-reported",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernEntrance",
+    "entrance": 1,
+    "xz": [
+      120,
+      220
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa50",
+      "0xa52",
+      "0xa6c"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "notice"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 18,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa50": 1,
+          "0xa52": 1,
+          "0xa6c": 1
+        }
+      }
+    },
+    {
+      "shot": "return-control"
+    }
+  ]
+}

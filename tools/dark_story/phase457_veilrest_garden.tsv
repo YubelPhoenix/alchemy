@@ -1,0 +1,12 @@
+# Veilrest medicinal garden and caravan consequences.
+04632	message	If the bridge is gone,\nwhat will become of\nthe caravan?{end_wait}
+04637	message	We cannot shelter here.\nThe mountain is still\ncoming down.{end_wait}
+04639	message	We have no other road.\nWe head north.{end_wait}
+N9917	MsgVeilrestGardenNeed	The medicinal beds need\nclean water and the\ninfirmary's guidance.{end_wait}
+N9918	MsgVeilrestGardenTended	This bed is tended.\nLeave the roots intact.{end_wait}
+N9919	MsgVeilrestGardenWest	You clear the dead leaves\nand water the mint beds.{end_wait}
+N9920	MsgVeilrestGardenEast	You water the fever herbs\nand sort the good shoots.{end_wait}
+N9921	MsgVeilrestGardenRepeat	The next harvest belongs\nto the infirmary.{end_wait}
+N9922	MsgVeilrestGardenHint	Tend both medicinal beds\nbefore packing the herbs.{end_wait}
+N9923	MsgVeilrestGardenFull	The caretaker has left\na vial. Make room for it.{end_wait}
+N9924	MsgVeilrestGardenReward	You pack the herbs for\nthe infirmary. A vial\nwas left for your road.{end_wait}

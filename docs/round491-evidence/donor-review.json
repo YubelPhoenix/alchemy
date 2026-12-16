@@ -1,0 +1,511 @@
+[
+  {
+    "name": "retaining-rock",
+    "review": {
+      "source": "map_editor_parishexterior",
+      "rect": [
+        11,
+        13,
+        1,
+        2
+      ],
+      "sha256": "41133f364720bc636090670d5f56dd38c5985af6a7b988f284d8029c9e35f8fb",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "ochre-tree",
+    "review": {
+      "source": "map_editor_parishexterior",
+      "rect": [
+        0,
+        28,
+        3,
+        4
+      ],
+      "sha256": "95f478f07b6bf3ac774c9e7987033f44bd6c340f8fed4f10c50ed641f21c130d",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          2,
+          2,
+          -1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "olive-tree",
+    "review": {
+      "source": "map_editor_parishexterior",
+      "rect": [
+        6,
+        28,
+        3,
+        4
+      ],
+      "sha256": "e59cca84607a3bf3b467686100f22018693eab23d3256c5ab3f5c373d89a7642",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          2,
+          -1,
+          2
+        ],
+        [
+          2,
+          -1,
+          3
+        ],
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          2,
+          2,
+          -1
+        ],
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          3
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  },
+  {
+    "name": "lower-lantern",
+    "review": {
+      "source": "map_editor_parishexterior",
+      "rect": [
+        21,
+        15,
+        1,
+        2
+      ],
+      "sha256": "d879fba1c407c828a63435078a0226055465127ddc9ca1fba4f9d16427ab7aa8",
+      "art": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          1
+        ]
+      ],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [
+        [
+          2,
+          -1,
+          0
+        ],
+        [
+          2,
+          -1,
+          1
+        ],
+        [
+          2,
+          0,
+          -1
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  }
+]

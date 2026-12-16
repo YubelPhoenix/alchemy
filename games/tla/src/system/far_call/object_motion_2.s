@@ -1,0 +1,51 @@
+.syntax unified
+	.thumb
+	.include "games/tla/src/system/overlay.inc"
+	.global BattleEffect_GetResourceIdFar
+	.thumb_func
+BattleEffect_GetResourceIdFar:
+	overlay_veneer Func_080d1eac
+	.global Event_ClearInvalidPackedValuesFar
+	.thumb_func
+Event_ClearInvalidPackedValuesFar:
+	overlay_veneer Event_ClearValidPackedIds
+	.global BattleEffect_InitializeSlotsFar
+	.thumb_func
+BattleEffect_InitializeSlotsFar:
+	overlay_veneer BattleEffect_InitializeSlots
+	.global BattleEffect_ClearActiveSlotsAndScheduleUpdatesFar
+	.thumb_func
+BattleEffect_ClearActiveSlotsAndScheduleUpdatesFar:
+	overlay_veneer BattleEffect_ClearActiveSlotsAndScheduleUpdates
+	.global Motion_LaunchFromFocusedObjectFar
+	.thumb_func
+Motion_LaunchFromFocusedObjectFar:
+	overlay_veneer Func_080d3070
+	.global ObjectMotion_OffsetPositionAndResetFar
+	.thumb_func
+ObjectMotion_OffsetPositionAndResetFar:
+	overlay_veneer ObjectMotion_OffsetPositionAndReset
+	.global ObjectMotion_CommitPositionAndActivateFar
+	.thumb_func
+ObjectMotion_CommitPositionAndActivateFar:
+	overlay_veneer ObjectMotion_CommitPositionAndActivate
+	.global Object_LinkObjectAndSetCallbackFar
+	.thumb_func
+Object_LinkObjectAndSetCallbackFar:
+	overlay_veneer Object_LinkObjectAndSetCallback
+	.global BattleEffect_PauseObjectFar
+	.thumb_func
+BattleEffect_PauseObjectFar:
+	overlay_veneer BattleEffect_PauseObject
+	.global BattleEffect_ResumeObjectFar
+	.thumb_func
+BattleEffect_ResumeObjectFar:
+	overlay_veneer BattleEffect_ResumeObject
+	.global ObjectTable_FindActiveByValueFar
+	.thumb_func
+ObjectTable_FindActiveByValueFar:
+	overlay_veneer ObjectTable_FindActiveByValue
+	.global ObjectTable_ReadActiveValueFar
+	.thumb_func
+ObjectTable_ReadActiveValueFar:
+	overlay_veneer ObjectTable_ReadActiveValue

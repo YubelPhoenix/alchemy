@@ -1,0 +1,50 @@
+[
+  {
+    "context": "MsgWeyardHeartReturnSecret",
+    "id": 11594,
+    "before": "Please. If she asks,\\ndo not tell her I\\ncame back here.{end_wait}",
+    "after": "If she asks about me,\\nyou saw nothing.\\nIs that understood?{end_wait}"
+  },
+  {
+    "context": "MsgHeartReturnFear",
+    "id": 13221,
+    "before": "You saw her with the\\nguard. She does not\\nask twice.{page_break}I have to find something\\nworth bringing back.{end_wait}",
+    "after": "You saw her with the\\nguard. She does not\\nask twice.{page_break}I will not crawl back\\nempty-handed. I will\\nfind where it leads.{end_wait}"
+  },
+  {
+    "context": "MsgHeartReturnPlea",
+    "id": 13222,
+    "before": "Will you keep this\\nbetween us, Isaac?{end_now}",
+    "after": "This concerns me alone.\\nCan you keep it that way?{end_now}"
+  },
+  {
+    "context": "MsgHeartReturnTrust",
+    "id": 13223,
+    "before": "Thank you. I wish I\\ncould give you a better\\nreason to trust me.{end_wait}",
+    "after": "Good. I was beginning\\nto doubt your judgment.{end_wait}"
+  },
+  {
+    "context": "MsgHeartReturnRefuse",
+    "id": 13224,
+    "before": "I cannot demand that\\nof you. Just... give me\\na little time.{end_wait}",
+    "after": "Then I shall manage\\nwithout your discretion.{end_wait}"
+  },
+  {
+    "context": "MsgWeyardHeartReturnAnswer",
+    "id": 11600,
+    "before": "Nothing I could use.\\nPlease, Isaac. Do not\\ntell her I went back.{end_wait}",
+    "after": "Nothing worth keeping.\\nI trust you have not\\nspoken to her about it?{end_wait}"
+  },
+  {
+    "context": "MsgWeyardHeartIndependenceAnswer",
+    "id": 11613,
+    "before": "She has spared me once.\\nI cannot go back to her\\nempty-handed again.{page_break}I needed something\\nworth bringing her.{end_wait}",
+    "after": "She spared my life.\\nI owe her results,\\nnot my humiliation.{page_break}I meant to find something\\nwithout her standing\\nover me.{end_wait}"
+  },
+  {
+    "context": "MsgWeyardHeartMapLeverageReply",
+    "id": 12183,
+    "before": "If I find something she\\nneeds, I may live another\\nday. That is all.{end_wait}",
+    "after": "You think I enjoy this?\\nI will not let her\\ndecide I am useless.{end_wait}"
+  }
+]

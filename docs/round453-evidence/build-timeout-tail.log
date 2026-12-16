@@ -1,0 +1,15 @@
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_37e.elf out/tbs-en/overlays/resource_37e.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_37e.bin out/tbs-en/overlays/resource_37e.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_387.elf
+resource_37c.elf: 344/32768 bytes, 32424 bytes free
+resource_380.elf: 20324/32768 bytes, 12444 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_37b.elf out/tbs-en/overlays/resource_37b.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_37b.bin out/tbs-en/overlays/resource_37b.lz
+resource_37f.elf: 9888/32768 bytes, 22880 bytes free
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_388.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_37a.elf out/tbs-en/overlays/resource_37a.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_37a.bin out/tbs-en/overlays/resource_37a.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_389.elf
+resource_385.elf: 6880/32768 bytes, 25888 bytes free
+make[1]: *** [Makefile:293: out/tbs-en/overlays/resource_389.lz] Terminated
+make: *** [Makefile:47: tbs-en] Terminated

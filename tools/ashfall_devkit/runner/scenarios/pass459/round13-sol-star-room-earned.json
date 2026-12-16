@@ -1,0 +1,110 @@
+{
+  "name": "sol-star-room-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        288,
+        120
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumElementalStarRoom"
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5,
+      "max": 70,
+      "shots": true
+    },
+    {
+      "until": {
+        "flags": {
+          "0x819": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5,
+      "max": 40
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "star-room-arrival"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x819",
+          "0x888"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x819": 1,
+          "0x888": 1
+        }
+      }
+    }
+  ]
+}

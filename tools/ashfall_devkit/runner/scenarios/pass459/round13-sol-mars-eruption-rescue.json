@@ -1,0 +1,110 @@
+{
+  "name": "sol-mars-eruption-rescue",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumEruption"
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumLunaSolRooms"
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 350,
+      "shots": true
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0x83f": 1,
+          "0x814": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 120,
+      "shots": true
+    },
+    {
+      "shot": "wise-one-rescue"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83f",
+          "0x814",
+          "0x888"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x83f": 1,
+          "0x814": 1,
+          "0x888": 1
+        }
+      }
+    }
+  ]
+}

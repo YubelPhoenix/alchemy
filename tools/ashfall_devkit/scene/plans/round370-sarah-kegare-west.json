@@ -1,0 +1,435 @@
+{
+  "name": "Altin_SarahKegareWest",
+  "doc": "R370 witness-gated extension of the existing medicine incident; Sarah returns to her original anchor; modeled approach west",
+  "actors": [
+    "ACTOR_WEYARD_SARAH_ALTIN",
+    "ACTOR_WEYARD_KEGARE_ALTIN",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_MAN_WATERS_SUBSIDED"
+  ],
+  "map": "Field_Map077",
+  "beats": [
+    {
+      "camera": [
+        168,
+        320
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_SARAH_ALTIN",
+      "to": [
+        200,
+        280
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahKegareAltinQuestion",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "msg": "MsgSarahKegareAltinEvasion",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahKegareAltinIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahKegareAltinOffer",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "msg": "MsgSarahKegareAltinRefusal",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahKegareAltinIsaacEnd",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "toward": "ACTOR_MAN_WATERS_SUBSIDED",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_SARAH_ALTIN",
+      "msg": "MsgSarahKegareAltinSarahEnd",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "walk": "ACTOR_WEYARD_SARAH_ALTIN",
+      "to": [
+        200,
+        272
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_SARAH_ALTIN",
+      "dir": "SOUTH",
+      "frames": 0
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_SARAH_ALTIN": [
+        200,
+        272
+      ],
+      "ACTOR_WEYARD_KEGARE_ALTIN": [
+        152,
+        296
+      ],
+      "ACTOR_PARTY_LEADER": [
+        136,
+        296
+      ],
+      "ACTOR_MAN_WATERS_SUBSIDED": [
+        176,
+        296
+      ]
+    },
+    "clearance_px": 10,
+    "speaker_safe_rects": {
+      "3": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "5": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "7": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "9": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "11": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "13": [
+        48,
+        240,
+        288,
+        368
+      ],
+      "15": [
+        48,
+        240,
+        288,
+        368
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_SARAH_ALTIN": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_KEGARE_ALTIN": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "3": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "5": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "7": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "9": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "11": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "13": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            -65,
+            0,
+            -25,
+            40
+          ]
+        ]
+      },
+      "15": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN",
+          "ACTOR_WEYARD_KEGARE_ALTIN",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "16": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_SARAH_ALTIN"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  }
+}

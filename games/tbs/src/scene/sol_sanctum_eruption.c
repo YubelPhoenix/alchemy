@@ -1,0 +1,2013 @@
+/// @file
+/// Elemental Star Room (SceneId_SolSanctumEruption), the chamber of
+/// SceneId_SolSanctumElementalStarRoom (sol_sanctum_elemental_star_room.c) as
+/// it collapses once the Mars Star is taken: one event, with no triggers of
+/// its own.
+///
+/// SolSanctumEruption_Initialize plays it on arrival at
+/// SOL_SANCTUM_ERUPTION_FROM_SOL_SANCTUM_ELEMENTAL_STAR_ROOM, in two parts:
+/// - SolSanctumEruption_PlayHostageEvent: the chamber quakes, the Wise One
+///   appears and stills it, and Saturos's group leaves with Jenna and Kraden,
+///   rising out of the chamber one by one. Jenna leaves the party.
+/// - SolSanctumEruption_PlayWiseOneRescue: the Wise One has Isaac keep the Mars
+///   Star, then sends Isaac and Garet away in a white flash. It sets
+///   FLAG_SOL_SANCTUM_ERUPTED, which every room of Sol Sanctum tests from then
+///   on, and FLAG_SOL_SANCTUM_STAR_ROOM_COLLAPSED, and takes
+///   SOL_SANCTUM_ERUPTION_TO_SOL_SANCTUM_LUNA_SOL_ROOMS to the Luna and Sol
+///   rooms (SceneId_SolSanctumLunaSolRooms).
+///
+/// The effects are the event's own. Sixteen blue crystals thrown out in a ring
+/// (SolSanctumEruption_ThrowEruptionRing) become embers launched from a pool at
+/// a varying rate (SolSanctumEruption_StepEmbers and
+/// SolSanctumEruption_UpdateEmberFrequency, tasks the first part adds and
+/// the second removes); once Saturos's group starts to leave
+/// (FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING), they fall silently. The
+/// breaking floor's cells flicker by task until the Wise One holds them,
+/// ten arcs of light rise at each of the chamber's four corners as the Wise One
+/// tells of the stars (SolSanctumEruption_RaiseElementalArcs), and the Wise One
+/// glows through a cycle of palettes.
+///
+/// Saturos's group and their hostages leave one by one from the platform where
+/// the party arrived (SolSanctumEruption_RaiseAndShrinkActor): each walks
+/// onto it, rises 30 pixels at full size, then rises on as he shrinks away,
+/// over a shadow that shrinks with him: the platform's actor,
+/// ACTOR_PLATFORM_SHADOW, draws that shadow.
+
+#include "script_operands.h"
+#include "save_block.h"
+#include "unit/scene/sol_sanctum_eruption.h"
+#include "unit/scene/common/effect_psynergy.h"
+#include "unit/scene/common/sol_sanctum_elemental_star_ring_setup.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "unit/field/field.h"
+#include "unit/runtime/runtime.h"
+#include "battle.h"
+#include "debug.h"
+#include "field.h"
+#include "game.h"
+#include "graphics.h"
+#include "menu.h"
+#include "minigame.h"
+#include "sound.h"
+#include "system.h"
+#include "resource.h"
+#include "sol_sanctum_eruption.h"
+#include "types.h"
+#include "animspr.h"
+#include "event_layer.h"
+#include "event_inline.h"
+#include "ash_warp.h"
+#include "iwram_call.h"
+#include "field_effect.h"
+#include "text/msg_ids.h"
+#include "scene_tables.h"
+#include "actor_script.h"
+#include "actor.h"
+#include "heap_slots.h"
+#include "vram_cache.h"
+#include "fixed_math.h"
+#include "palbuf.h"
+#include "macros.h"
+#include "flags.h"
+#include "songs.h"
+#include "heap.h"
+#include "io_reg.h"
+#include "audio_engine_symbols.h"
+#include "item_ids.h"
+#include "fx_work.h"
+
+/// Saturos's group has started to leave, and the embers fall without their
+/// sound.
+/// ★ Named from the game: "Please...can we go now?"
+/// (MsgSolSanctumKradenCouldThatBeThe)
+#define FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING FLAG_SCENE_TEMP_46
+
+static void SolSanctumEruption_RaiseAndShrinkActor(s32 actorId);
+static void SolSanctumEruption_ThrowEruptionRing(void);
+static void SolSanctumEruption_ResetEmberEmission(void);
+static void SolSanctumEruption_StepEmbers(void);
+static void SolSanctumEruption_UpdateEmberFrequency(void);
+static void SolSanctumEruption_PlayWiseOneRescue(void);
+static void SolSanctumEruption_PlaceBeforeStar(s32 actorId);
+static void SolSanctumEruption_DrawFirstCollapseTiles(s32 alternate);
+static void SolSanctumEruption_DrawSecondCollapseTiles(s32 alternate);
+static void SolSanctumEruption_FlickerFirstCollapseTiles(void);
+static void SolSanctumEruption_FlickerSecondCollapseTiles(void);
+static void SolSanctumEruption_RaiseElementalArcs(u32 corner);
+static void SolSanctumEruption_UpdateElementalArcs(void);
+static void SolSanctumEruption_FadeCameraTo(s32 x, s32 z);
+static void SolSanctumEruption_RestoreCornerCellAttributes(void);
+static void SolSanctumEruption_SetMaterializationTint(s32 enabled, s32 frames,
+                                                      s32 waitFrames);
+static void SolSanctumEruption_FlashMaterializingActor(struct Actor *actor);
+static void SolSanctumEruption_SpawnEffectPair(struct Actor *parent);
+static void SolSanctumEruption_UpdateWiseOnePalette(void);
+
+// Scene flags, cleared on every ordinary arrival:
+// - FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING: set as Saturos's group starts to
+//   leave; from then on the embers fall without their sound (SE_GLITTER).
+
+/// The four corners of the chamber where SolSanctumEruption_RaiseElementalArcs
+/// raises lights, in the order the Wise One's event visits them.
+enum SolSanctumEruptionCorner {
+  CHAMBER_NORTHWEST = 0,
+  CHAMBER_SOUTHWEST = 1,
+  CHAMBER_NORTHEAST = 2,
+  CHAMBER_SOUTHEAST = 3
+};
+
+enum {
+  /// ★ Named from the game: "Could that be . . . the Wise One?!?"
+  /// (MsgSolSanctumKradenCouldThatBeThe)
+  ACTOR_WISE_ONE = ACTOR_ALEX + 1,
+  /// The sixteen crystals thrown out in a ring.
+  /// ★ Named from what the player sees: a blue crystal that bursts into
+  /// sparkles (its render)
+  ACTOR_FIRST_CRYSTAL = ACTOR_WISE_ONE + 1,
+  CRYSTAL_COUNT = 16
+};
+
+enum { ACTOR_ELEMENTAL_STAR = 22 };
+
+#define ELEMENTAL_ARC_SCALE_X_DECREASE 7372
+#define EMBER_EMISSION_DISABLED 999
+#define ARC_SCAN_STILL_ACTIVE 888
+
+const struct SceneEntrance *SolSanctumEruption_GetEntrances(void) {
+  return gSolSanctumEruption_Entrances;
+}
+
+const struct SceneExitRegion *SolSanctumEruption_GetRegions(void) {
+  return NULL;
+}
+
+const u32 *SolSanctumEruption_GetExits(void) {
+  return gSolSanctumEruption_Exits;
+}
+
+/// Returns Garet and Jenna, then the platform's shadow
+/// (ACTOR_PLATFORM_SHADOW), Kraden, Saturos, Menardi, Felix masked and
+/// unmasked, a reserved slot, the Wise One (ACTOR_WISE_ONE) and sixteen crystals (from
+/// ACTOR_FIRST_CRYSTAL), all placed off the map until the event moves
+/// them.
+const struct ActorTemplate *SolSanctumEruption_GetActorTemplates(void) {
+  return gSolSanctumEruption_ActorTemplates;
+}
+
+/// Returns the empty trigger table: the scene is one event.
+const struct Trigger *SolSanctumEruption_GetTriggers(void) {
+  return gSolSanctumEruption_Triggers;
+}
+
+/// Stages Saturos, Menardi and Felix around Jenna and Kraden.
+static inline void SolSanctumEruption_PlaceHostageGroup(void) {
+  Actor_SetPosition(ACTOR_JENNA, PIXELS(475), PIXELS(332));
+  Actor_SetPosition(ACTOR_KRADEN, PIXELS(491), PIXELS(332));
+  Actor_SetPosition(ACTOR_MENARDI, PIXELS(459), PIXELS(348));
+  Actor_SetPosition(ACTOR_SATUROS, PIXELS(507), PIXELS(348));
+  Actor_SetPosition(ACTOR_FELIX, PIXELS(471), PIXELS(306));
+}
+
+/// Elemental Star Room, collapsing: the Wise One stills the first quake,
+/// Saturos's group argues over the Mars Star and leaves with Jenna and Kraden
+/// as hostages, and the Wise One then rescues Isaac and Garet. Called by
+/// SolSanctumEruption_Initialize at
+/// SOL_SANCTUM_ERUPTION_FROM_SOL_SANCTUM_ELEMENTAL_STAR_ROOM, the cut from
+/// SceneId_SolSanctumElementalStarRoom. Sets
+/// FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING, plays
+/// SolSanctumEruption_PlayWiseOneRescue and then removes Jenna from the party.
+static void SolSanctumEruption_PlayHostageEvent(void) {
+  void Actor_ShowEmote();
+  void PaletteFade_ApplyTarget();
+  void Event_PlaySong();
+
+  struct Actor *actor;
+  struct WeatherWork *sparkles;
+#ifndef UBFIX
+  struct WeatherWork **particleWorkSlot;
+  struct FieldWork **fieldWorkSlot;
+#endif
+
+#ifdef UBFIX
+  sparkles = gWeatherWork;
+#else
+  particleWorkSlot = &gWeatherWork;
+  sparkles = *particleWorkSlot;
+#endif
+  Event_Start();
+  sparkles->stopped = 0;
+  // Reopen the chamber during the first quake and stage the two groups.
+  Event_PlaySong(SE_RUMBLE);
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(232), PIXELS(156));
+  Actor_SetPosition(ACTOR_GARET, PIXELS(218), PIXELS(172));
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH + FACING_STEP, 0);
+  SolSanctumEruption_PlaceHostageGroup();
+  Actor_SetSpritePriority(ACTOR_WISE_ONE, 1);
+#ifndef UBFIX
+  // UB: these are separate work-pointer globals. The native sequence reaches
+  // the field heap slot through the particle heap slot; named globals add
+  // four bytes and change this event's register allocation in tbs-en.
+  fieldWorkSlot = (struct FieldWork **)((u8 *)particleWorkSlot - 8);
+#endif
+  FieldCamera_MoveTo(PIXELS(232), -1, PIXELS(156), 0);
+  MapGrid_CenterOnFollowedPoint();
+#ifdef UBFIX
+  gFieldWork->transitionFrames = 8;
+#else
+  (*fieldWorkSlot)->transitionFrames = 8;
+#endif
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(4);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(4);
+  SolSanctumEruption_ThrowEruptionRing();
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(16);
+  Event_PlaySong(SE_CLATTER);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(4);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(4);
+  Event_WaitFrames(4);
+  Event_PlaySong(SE_CLATTER);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(48);
+  Event_WaitFrames(48);
+  Actor_Jump(ACTOR_PARTY_LEADER, 6, 0);
+  Actor_Jump(ACTOR_GARET, 6, 20);
+  // Off screen, Menardi: "What happened?" Saturos: "Not again!" Jenna: the
+  // water's gone. Felix: without the Elemental Stars the chamber is
+  // collapsing. Kraden: is this the "terrible retribution"?
+  SolSanctumEruption_SetMaterializationTint(1, 20, 20);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 40);
+  Event_SetMessageId(MsgSolSanctumJennaWhatHappened);
+  Event_ShowMessageThenWait(ACTOR_MENARDI, 0, 20);
+  Event_ShowMessageAndWait(ACTOR_SATUROS, 0);
+  SolSanctumEruption_SetMaterializationTint(1, 20, 0);
+  FieldEvent_ShowMessageThenWait(ACTOR_JENNA, 0, 20);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 0);
+  FieldEvent_ShowMessageThenWait(ACTOR_FELIX, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_KRADEN, 0, 20);
+  Actor_LinkPair(ACTOR_PARTY_LEADER, ACTOR_GARET, 0);
+  Event_WaitFrames(40);
+  Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH + FACING_STEP, 30);
+  SolSanctumEruption_SetMaterializationTint(1, 20, 0);
+  Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_WaitFrames(20);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 20);
+  // The Wise One, a floating rock, appears over the chamber and the quake
+  // stops.
+  actor = Actor_GetById(ACTOR_WISE_ONE);
+  Actor_SetSpriteFlags(actor, 0);
+  Actor_SetPosition(ACTOR_WISE_ONE, PIXELS(325), PIXELS(302));
+  actor = Actor_GetById(ACTOR_WISE_ONE);
+  actor->motionFlags = 5;
+  sparkles->stopped = 1;
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Event_WaitFrames(150);
+  // Menardi: "It's over... But what was it?" Jenna: "What is that?!?"
+  // Saturos: "No!" The camera pans to the Wise One.
+  FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 20);
+  Event_ShowMessage(ACTOR_JENNA, 0);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 10);
+  Actor_LinkPair(ACTOR_PARTY_LEADER, ACTOR_GARET, 20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 10);
+  SolSanctumEruption_PlaceHostageGroup();
+  FieldCamera_SetSpeed(PIXELS(32) / 5, PIXELS(4) / 5);
+  FieldCamera_MoveTo(PIXELS(328), -1, PIXELS(299), 1);
+  FieldCamera_WaitForArrival();
+  Event_PlaySong(SE_MAP_TRANSITION);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(20, 20, 20),
+                          PALETTES_OBJECTS);
+  PaletteFade_StartInterpolation(20);
+  WaitFrames(20);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_OBJECTS);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(200);
+  // Garet: "That rock... It's floating... Do you know what it is?" Yes:
+  // "Yeah, I know it's a rock, stupid!" No: someone is lifting it with
+  // Psynergy. Kraden: "Could that be... the Wise One?!?"
+  Event_OpenMessage(SPEAKER_PORTRAIT_LEFT | ACTOR_GARET, 0);
+  if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+    Event_SetMessageId(MsgSolSanctumIKnowItsARock);
+  } else {
+    Event_SetMessageId(MsgSolSanctumSomeoneIsLiftingIt);
+  }
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_LEFT | ACTOR_GARET, 0, 80);
+  Event_SetMessageId(MsgSolSanctumKradenCouldThatBeThe);
+  FieldEvent_ShowMessageThenWait(ACTOR_KRADEN, 0, 20);
+  SolSanctumEruption_SetMaterializationTint(1, 20, 0);
+  sparkles->stopped = 0;
+  Event_PlaySong(SE_RUMBLE);
+  MapGrid_SetShake(PIXELS(1), PIXELS(2), Q16_ONE);
+  Event_WaitFrames(80);
+  sparkles->stopped = 1;
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  SolSanctumEruption_SetMaterializationTint(0, 20, 60);
+  // Felix: "Such power... It's frightening." Garet: "!!!" Jenna: "Gods..."
+  FieldEvent_ShowMessageThenWait(ACTOR_FELIX, 0, 30);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_NORTHWEST, 40);
+  SolSanctumEruption_SetMaterializationTint(1, 20, 20);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_LEFT | ACTOR_GARET, 0, 30);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_EAST + FACING_STEP, 40);
+  SolSanctumEruption_SetMaterializationTint(1, 20, 20);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_JENNA, 0, 30);
+  // Embers start to rain from the Wise One.
+  SolSanctumEruption_ResetEmberEmission();
+  Task_AddFrame(SolSanctumEruption_StepEmbers, TASK_PASS_FRAME);
+  Task_AddFrame(SolSanctumEruption_UpdateEmberFrequency, TASK_PASS_FRAME);
+  Event_WaitFrames(240);
+  // Saturos: "It must be the guardian of the Elemental Stars!" The camera
+  // moves to his group, all facing west.
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 30);
+  SolSanctumEruption_PlaceHostageGroup();
+  Actor_FaceDirection(ACTOR_JENNA, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_WEST, 0);
+  actor = Actor_GetById(ACTOR_JENNA);
+  FieldCamera_MoveTo(actor->x.part.pixel * PIXELS(1), -1,
+                     actor->z.part.pixel * PIXELS(1), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(40);
+  Actor_RunRepeatedMotion(ACTOR_FELIX, 2);
+  Event_WaitFrames(20);
+  // Felix: they should escape while they can. Menardi: not without the Mars
+  // Star. Saturos sides with Felix and agrees to leave it.
+  Event_ShowMessage(ACTOR_FELIX, 0);
+  Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
+  FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 10);
+  Actor_LinkPair(ACTOR_SATUROS, ACTOR_MENARDI, 40);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 10);
+  // Jenna: "What about Isaac and Garet? You can't just leave them here!"
+  Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHEAST + FACING_STEP, 40);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_JENNA, 0, 10);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 40);
+  Actor_LinkPair(ACTOR_SATUROS, ACTOR_MENARDI, 40);
+  Actor_ShowEmote(ACTOR_SATUROS, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 40);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 10);
+  // Saturos: "Forget about them." Menardi: they might survive. Saturos: "So
+  // what do you suggest we do?" Menardi: take Jenna, and they will bring the
+  // Star to get her back.
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 10);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_WEST, 10);
+  Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
+  FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 10);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 40);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 10);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_SOUTH + FACING_STEP, 20);
+  // Saturos: "Either way, Kraden must come with us."
+  Actor_SetAnimationAndWait(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 10);
+  Actor_ShowEmote(ACTOR_FELIX, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+  // Felix steps forward: Saturos is breaking their promise. Saturos: conditions
+  // have changed. Felix will not let them hurt Jenna; Kraden offers himself
+  // in her place.
+  Actor_SetSpeed(ACTOR_FELIX, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_FELIX, 471, 314);
+  Actor_StartRepeatedMotion(ACTOR_FELIX, 3);
+  FieldEvent_ShowMessageThenWait(ACTOR_FELIX, 0, 10);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 10);
+  Actor_StartRepeatedMotion(ACTOR_FELIX, 3);
+  FieldEvent_ShowMessageThenWait(ACTOR_FELIX, 0, 10);
+  Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
+  FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_KRADEN, 0, 10);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 20);
+  // Saturos: "you cannot help Jenna now." Menardi: if they leave her, she
+  // will die; is that what Felix wants?
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 30);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_EAST, 20);
+  Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
+  Event_WaitFrames(30);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  Event_WaitFrames(30);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 30);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_SHAKE_HEAD);
+  Event_WaitFrames(10);
+  FieldEvent_ShowMessageThenWait(ACTOR_MENARDI, 0, 10);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTH + FACING_STEP, 20);
+  Actor_RunRepeatedMotion(ACTOR_FELIX, 2);
+  Event_WaitFrames(20);
+  Actor_LinkPair(ACTOR_SATUROS, ACTOR_MENARDI, 0);
+  Event_WaitFrames(30);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_NOD);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_RunRepeatedMotion(ACTOR_FELIX, 1);
+  Event_WaitFrames(30);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_WEST, 0);
+  Event_WaitFrames(40);
+  Actor_ShowEmote(ACTOR_FELIX, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(60);
+  Event_WaitFrames(30);
+  // Saturos: "Let's go, Felix. Something is watching us." Jenna:
+  // "Felix... please." Saturos: "Please... can we leave?"
+  Actor_SetAnimationAndWait(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_SATUROS, 0, 30);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTHEAST + FACING_STEP, 20);
+  Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_JENNA, 0, 40);
+  Actor_ShowEmote(ACTOR_FELIX, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+  Actor_SetAnimationAndWait(ACTOR_FELIX, ANIM_NOD);
+  Actor_ShowEmote(ACTOR_SATUROS, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Actor_ShowEmote(ACTOR_MENARDI, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
+  Actor_RunRepeatedMotion(ACTOR_SATUROS, 2);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 60);
+  Actor_SetAnimationAndWait(ACTOR_FELIX, ANIM_NOD);
+  Event_WaitFrames(40);
+  Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Actor_ShowEmote(ACTOR_KRADEN, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
+  Actor_LinkPair(ACTOR_SATUROS, ACTOR_MENARDI, 20);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_NOD);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_SetSpeed(ACTOR_SATUROS, PIXELS(3) / 5, PIXELS(3) / 10);
+  Actor_SetSpeed(ACTOR_MENARDI, PIXELS(3) / 5, PIXELS(3) / 10);
+  Actor_WalkTo(ACTOR_MENARDI, 475, 348);
+  Actor_WalkTo(ACTOR_SATUROS, 491, 348);
+  Actor_WaitForMoveById(ACTOR_MENARDI);
+  Actor_WaitForMoveById(ACTOR_SATUROS);
+  Import_ActorSetAnimation(ACTOR_MENARDI, ANIM_STAND);
+  Import_ActorSetAnimation(ACTOR_SATUROS, ANIM_STAND);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTHEAST + FACING_STEP, 10);
+  // Menardi: "Let's make haste!" She shoves Jenna, who stumbles away.
+  Actor_ShowEmote(ACTOR_MENARDI, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+  Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
+  Event_ShowMessage(SPEAKER_PORTRAIT_RIGHT | ACTOR_MENARDI, 0);
+  Actor_SetSpeed(ACTOR_MENARDI, PIXELS(8) / 5, PIXELS(4) / 5);
+  Actor_SetSpeed(ACTOR_JENNA, PIXELS(6) / 5, PIXELS(3) / 5);
+  Actor_WalkToAndWait(ACTOR_MENARDI, 475, 338);
+  actor = Actor_GetById(ACTOR_MENARDI);
+  actor->steeringFlags = 254 & actor->steeringFlags;
+  Actor_WalkToAndWait(ACTOR_MENARDI, 475, 348);
+  Actor_RunRepeatedMotion(ACTOR_JENNA, 1);
+  Actor_Jump(ACTOR_JENNA, 4, 0);
+  Actor_WalkToAndWait(ACTOR_JENNA, 459, 316);
+  Actor_SetSpeed(ACTOR_JENNA, PIXELS(1) / 2, PIXELS(1) / 4);
+  // Felix: "Hey, don't push my sister!" Menardi: "You owe us your life!"
+  // Saturos: "Menardi!"
+  Actor_ShowEmote(ACTOR_FELIX, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+  Actor_StartRepeatedMotion(ACTOR_FELIX, 3);
+  FieldEvent_ShowMessageThenWait(ACTOR_FELIX, 0, 30);
+  Actor_RunRepeatedMotion(ACTOR_MENARDI, 1);
+  Event_WaitFrames(20);
+  actor->steeringFlags |= 1;
+  Actor_SetSpeed(ACTOR_MENARDI, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_MENARDI, 475, 332);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTHWEST + FACING_STEP, 20);
+  Event_ShowMessage(SPEAKER_PORTRAIT_RIGHT | ACTOR_MENARDI, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_StartRepeatedMotion(ACTOR_SATUROS, 2);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
+  Actor_ShowEmote(ACTOR_MENARDI, EMOTE_IN_FRONT | EMOTE_WINCE, 20);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_SOUTHEAST + FACING_STEP, 20);
+  Actor_SetAnimationAndWait(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTHWEST + FACING_STEP, 20);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  Actor_SetAnimationAndWait(ACTOR_FELIX, ANIM_NOD);
+  Event_WaitFrames(20);
+  Actor_WalkTo(ACTOR_JENNA, 432, 316);
+  Actor_WalkToAndWait(ACTOR_FELIX, 422, 311);
+  Import_ActorSetAnimation(ACTOR_JENNA, ANIM_STAND);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTHEAST + FACING_STEP, 20);
+  // Felix leads Jenna aside. Saturos: "Master Kraden, you will be joining us,
+  // of course!" All gather under the departure point.
+  Actor_RunRepeatedMotion(ACTOR_SATUROS, 2);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTH + FACING_STEP, 20);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_LEFT | ACTOR_SATUROS, 0, 40);
+  Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_NORTHWEST + FACING_STEP, 30);
+  Actor_SetSpeed(ACTOR_KRADEN, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_WalkToAndWait(ACTOR_KRADEN, 491, 296);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 40);
+  Actor_SetSpeed(ACTOR_SATUROS, PIXELS(1), PIXELS(1) / 2);
+  Actor_SetSpeed(ACTOR_MENARDI, PIXELS(1), PIXELS(1) / 2);
+  Actor_SetSpeed(ACTOR_FELIX, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_SATUROS, 471, 308);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_SOUTH + FACING_STEP, 0);
+  Actor_WalkToAndWait(ACTOR_MENARDI, 455, 308);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTH, 0);
+  Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_NORTH + FACING_STEP, 0);
+  FieldCamera_SetSpeed(PIXELS(1) / 2, PIXELS(1) / 16);
+  FieldCamera_MoveTo(PIXELS(472), -1, PIXELS(300), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(40);
+  GameFlag_Set(FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING);
+  // One by one they rise out of the chamber: Saturos, Kraden, Menardi, then
+  // Jenna ("Isaac, Garet! Don't die!") and Felix, and last Saturos, who
+  // regrets leaving the Mars Star.
+  Actor_SetSpeed(ACTOR_SATUROS, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_SetSpeed(ACTOR_MENARDI, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
+  SolSanctumEruption_RaiseAndShrinkActor(ACTOR_KRADEN);
+  Actor_SetAnimationAndWait(ACTOR_MENARDI, ANIM_NOD);
+  SolSanctumEruption_RaiseAndShrinkActor(ACTOR_MENARDI);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_WEST + FACING_STEP, 40);
+  Actor_StartRepeatedMotion(ACTOR_JENNA, 2);
+  FieldEvent_ShowMessageThenWait(SPEAKER_PORTRAIT_RIGHT | ACTOR_JENNA, 0, 40);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_SOUTHEAST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTHWEST + FACING_STEP, 30);
+  Actor_FaceDirection(ACTOR_FELIX, FACING_NORTHEAST, 0);
+  SolSanctumEruption_RaiseAndShrinkActor(ACTOR_JENNA);
+  // Felix walks to the portal and goes up through it like the others.
+  Actor_SetSpeed(ACTOR_FELIX, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_FELIX, 471, 290);
+  SolSanctumEruption_RaiseAndShrinkActor(ACTOR_FELIX);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_SOUTHWEST + FACING_STEP, 40);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 30);
+  Actor_SetAnimationAndWait(ACTOR_SATUROS, ANIM_SHAKE_HEAD);
+  Event_WaitFrames(20);
+  FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 30);
+  SolSanctumEruption_RaiseAndShrinkActor(ACTOR_SATUROS);
+  SolSanctumEruption_PlayWiseOneRescue();
+  Party_RemoveMemberRestored(JENNA);
+}
+
+/// Lifts one departing actor and shrinks it together with its shadow on
+/// the platform (ACTOR_PLATFORM_SHADOW).
+static void SolSanctumEruption_RaiseAndShrinkActor(s32 actorId) {
+  struct Actor *actor;
+  struct Actor *shadow;
+  struct Actor *target;
+  u8 frame;
+
+  shadow = Actor_GetById(ACTOR_PLATFORM_SHADOW);
+  shadow->scaleX = Q16_ONE;
+  shadow->scaleY = Q16_ONE;
+  Actor_SetPositionAndReset(actorId, 471, 290);
+  Actor_FaceDirection(actorId, FACING_NORTH, 0);
+  Event_WaitFrames(10);
+  Actor_SetPosition(ACTOR_PLATFORM_SHADOW, PIXELS(471), PIXELS(290));
+  actor = Actor_GetById(actorId);
+  target = Actor_GetById(actorId);
+  Actor_SetSpriteFlags(target, 0);
+  Actor_SetSpriteColorById(actorId, SPRITE_COLOR_BLINK);
+  actor->motionFlags = 0;
+  Event_PlaySong(SE_ASCEND);
+  // Rise at full size, then shrink the actor and its shadow together.
+  frame = 0;
+  do {
+    actor->y.fixed += PIXELS(1) / 2;
+    Event_WaitFrames(1);
+    frame++;
+  } while (frame != 60);
+  Event_PlaySong(SE_WARP);
+  frame = 0;
+  do {
+    actor->y.fixed += PIXELS(1) / 10;
+    actor->scaleX -= Q16_ONE / 100;
+    actor->scaleY -= Q16_ONE / 100;
+    shadow->scaleX -= Q16_ONE / 100;
+    shadow->scaleY -= Q16_ONE / 100;
+    Event_WaitFrames(1);
+    frame++;
+  } while (frame != 90);
+  Actor_SetPosition(actorId, 0, 0);
+  Actor_SetPosition(ACTOR_PLATFORM_SHADOW, 0, 0);
+}
+
+UNUSED static void SolSanctumEruption_UnusedCallbackA(void) {}
+
+/// Unused: a second empty function nothing calls.
+UNUSED static void SolSanctumEruption_UnusedCallbackB(void) {}
+
+/// Plays the collapse after the cut from the Elemental Star Room. It plays at
+/// SOL_SANCTUM_ERUPTION_FROM_SOL_SANCTUM_ELEMENTAL_STAR_ROOM, the cut from the
+/// Elemental Star Room (SceneId_SolSanctumElementalStarRoom). Called by
+/// SceneManager_Run once the actors exist.
+s32 SolSanctumEruption_Initialize(void) {
+  if (gSaveBlock.entrance ==
+      SOL_SANCTUM_ERUPTION_FROM_SOL_SANCTUM_ELEMENTAL_STAR_ROOM) {
+    FieldEffect_InitializeSparkles();
+    SolSanctumEruption_PlayHostageEvent();
+  }
+  return 0;
+}
+
+/// Keeps a flying ember sprite rotated a quarter-turn from its facing. Run by
+/// each ember's actor script, gEruption_EmberScript.
+static s32 SolSanctumEruption_AlignEmberToHeading(struct Actor *interpreter) {
+  struct Actor *actor = interpreter;
+  actor->sprite->rotation = actor->facing + 0x4000;
+  return 1;
+}
+
+/// Launches sixteen crystals outward, then resets their actors for ember
+/// emission.
+static void SolSanctumEruption_ThrowEruptionRing(void) {
+  struct Actor *actor;
+  struct Actor *spun;
+  u32 crystalIndex;
+  s32 angle;
+  struct Sprite *sprite;
+  s32 offsetX;
+  s32 offsetZ;
+
+  for (crystalIndex = 16; crystalIndex <= 31; crystalIndex++) {
+    actor = Actor_GetById(crystalIndex);
+    Actor_Stop(crystalIndex);
+    Actor_SetSpriteFlags(actor, 0);
+    Actor_SelectAnimation(actor, 2);
+    actor->sprite->image.priority = 0;
+    actor->motionFlags = 0;
+    actor->speedLimit = PIXELS(8);
+    actor->acceleration = PIXELS(3) / 4;
+    actor->scaleX = 9 * Q16_ONE / 5;
+    actor->scaleY = 9 * Q16_ONE / 5;
+    actor->x.fixed = PIXELS(232);
+    actor->y.fixed = PIXELS(20);
+    actor->z.fixed = PIXELS(132);
+  }
+  Sound_PlaySong(SE_CRASH);
+  for (crystalIndex = 0; crystalIndex <= 15; crystalIndex++) {
+    spun = Actor_GetById(crystalIndex + 16);
+    sprite = spun->sprite;
+    angle = crystalIndex << 12;
+    sprite->rotation = angle - 0x4000;
+    offsetX = Iwram_MulQ16(Trig_Cos(angle), PIXELS(256));
+    offsetZ = Iwram_MulQ16(Trig_Sin(angle), PIXELS(256));
+    FieldActor_SetMoveTarget(spun, spun->x.fixed + offsetX, spun->y.fixed,
+                             spun->z.fixed + offsetZ);
+  }
+  Event_WaitFrames(20);
+  Actor_WaitForMoveById(ACTOR_FIRST_CRYSTAL);
+  for (crystalIndex = 16; crystalIndex <= 31; crystalIndex++) {
+    actor = Actor_GetById(crystalIndex);
+    Actor_Stop(crystalIndex);
+    actor->scaleX = Q16_ONE;
+    actor->scaleY = Q16_ONE;
+    actor->x.fixed = 0;
+    actor->y.fixed = 0;
+    actor->z.fixed = 0;
+    SET_VELOCITY(actor, 0, 0, 0);
+    actor->targetX = ACTOR_NO_TARGET;
+    actor->targetY = ACTOR_NO_TARGET;
+    actor->targetZ = ACTOR_NO_TARGET;
+  }
+}
+
+/// Resets the sixteen ember slots and their emission timers.
+static void SolSanctumEruption_ResetEmberEmission(void) {
+  s32 *stateSlot;
+  u32 emberIndex;
+
+  gEmberMask = 63;
+  gEmberTimer = 0;
+  gEmberLevel = 0;
+  gEmberLevelTimer = 120;
+  stateSlot = gEmberState;
+  for (emberIndex = 0; emberIndex < 16; emberIndex++) {
+    *stateSlot++ = 0;
+  }
+}
+
+/// Retires landed embers and launches new ones, shaking the map. It launches
+/// the next free one at the current frequency, shaking the map after each. Run
+/// each frame as a task that SolSanctumEruption_PlayHostageEvent adds and
+/// SolSanctumEruption_PlayWiseOneRescue removes.
+static void SolSanctumEruption_StepEmbers(void) {
+  struct WeatherWork *sparkles;
+  s32 shakePixels;
+  s32 shakeTimer;
+  u8 emberIndex;
+  struct Actor *landedEmber;
+  struct Actor *ember;
+  s16 angle;
+  s32 x;
+  s32 z;
+
+  sparkles = gWeatherWork;
+  shakePixels = (u32)gEmberTimer / 10;
+  if (shakePixels != 0) {
+    sparkles->stopped = 0;
+    MapGrid_SetShake(shakePixels * PIXELS(1), shakePixels * PIXELS(1), Q16_ONE);
+  } else {
+    sparkles->stopped = 1;
+    MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  }
+  shakeTimer = gEmberTimer;
+  if (shakeTimer != 0)
+    gEmberTimer = shakeTimer - 3;
+
+  for (emberIndex = 0; emberIndex < 16; emberIndex++) {
+    if (gEmberState[emberIndex] != 0) {
+      landedEmber = Actor_GetById(emberIndex + 16);
+      if (landedEmber->targetX == ACTOR_NO_TARGET &&
+          landedEmber->targetZ == ACTOR_NO_TARGET) {
+        gEmberState[emberIndex]++;
+        if (gEmberState[emberIndex] == 2)
+          Actor_SelectAnimation(landedEmber, 3);
+        if (gEmberState[emberIndex] == 19) {
+          landedEmber->x.fixed = 0;
+          landedEmber->y.fixed = 0;
+          landedEmber->z.fixed = 0;
+          SET_VELOCITY(landedEmber, 0, 0, 0);
+          landedEmber->targetX = ACTOR_NO_TARGET;
+          landedEmber->targetY = ACTOR_NO_TARGET;
+          landedEmber->targetZ = ACTOR_NO_TARGET;
+          Actor_SetSpriteColor(landedEmber, SPRITE_COLOR_HIDDEN);
+        } else if (gEmberState[emberIndex] == 20) {
+          gEmberState[emberIndex] = 0;
+        }
+      }
+    }
+  }
+
+  if (gEmberMask == EMBER_EMISSION_DISABLED)
+    return;
+  if (gEmberMask & gFrameCount)
+    return;
+  for (emberIndex = 0; emberIndex < 16; emberIndex++) {
+    angle = Math_RemainderUnsigned(Import_RandomNext(), 0xffff);
+    ember = Actor_GetById(emberIndex + 16);
+    if (gEmberState[emberIndex] == 0) {
+      if (GameFlag_Get(FLAG_SOL_SANCTUM_ERUPTION_SATUROS_LEAVING) == 0)
+        Sound_PlaySong(SE_GLITTER);
+      gEmberState[emberIndex] = 1;
+      ember->motionFlags = 0;
+      ember->speedLimit = PIXELS(8);
+      ember->acceleration = PIXELS(1);
+      Actor_SetSpriteFlags(ember, 0);
+      ember->sprite->image.priority = 1;
+      Actor_SelectAnimation(ember, 2);
+      Actor_StartScript(ember, gEruption_EmberScript);
+      ember->x.fixed =
+          Iwram_MulQ16(Trig_Cos((u16)angle),
+                       (((u32)(Import_RandomNext() << 8) >> 16) << 16) +
+                           PIXELS(256)) +
+          PIXELS(325);
+      ember->y.fixed = 0;
+      ember->z.fixed =
+          Iwram_MulQ16(Trig_Sin((u16)angle),
+                       (((u32)(Import_RandomNext() << 8) >> 16) << 16) +
+                           PIXELS(256)) +
+          PIXELS(302);
+      x = Iwram_MulQ16(Trig_Cos((u16)angle),
+                       ((Import_RandomNext() & 63) << 16) + PIXELS(8));
+      z = Iwram_MulQ16(Trig_Sin((u16)angle),
+                       ((Import_RandomNext() & 63) << 16) + PIXELS(8));
+      FieldActor_SetMoveTarget(ember, x + PIXELS(325), 0, z + PIXELS(286));
+      Actor_SetSpriteColor(ember, SPRITE_COLOR_NORMAL);
+      gEmberTimer = 30;
+      return;
+    }
+  }
+}
+
+/// Varies the ember emission interval and its duration. Run each frame as a
+/// task beside SolSanctumEruption_StepEmbers.
+static void SolSanctumEruption_UpdateEmberFrequency(void) {
+  u32 emissionLevel;
+
+  if (gEmberLevelTimer != 0) {
+    gEmberLevelTimer--;
+    return;
+  }
+  if (gEmberLevel != 0) {
+    gEmberLevel--;
+  } else {
+    gEmberLevel = (u32)(Import_RandomNext() << 2) >> 16;
+  }
+  emissionLevel = gEmberLevel;
+  switch (emissionLevel) {
+  case 3:
+    gEmberMask = emissionLevel;
+    gEmberLevelTimer = ((u32)(Import_RandomNext() * 20) >> 16) + 40;
+    break;
+  case 2:
+    gEmberMask = 15;
+    gEmberLevelTimer = ((u32)(Import_RandomNext() * 40) >> 16) + 80;
+    break;
+  case 1:
+    gEmberMask = 63;
+    gEmberLevelTimer = ((u32)(Import_RandomNext() * 80) >> 16) + 160;
+    break;
+  default:
+    gEmberMask = 127;
+    gEmberLevelTimer = ((u32)(Import_RandomNext() * 160) >> 16) + 320;
+    break;
+  }
+}
+
+/// Ends the Wise One's palette animation and clears its attached effect.
+static inline void SolSanctumEruption_FinishMaterialization(void) {
+  Actor_SetAnimationAndWait(ACTOR_WISE_ONE, 3);
+  Task_Remove(SolSanctumEruption_UpdateWiseOnePalette);
+  WaitFrames(1);
+  Actor_SetSpriteColorById(ACTOR_WISE_ONE, SPRITE_COLOR_NORMAL);
+}
+
+/// Elemental Star Room, collapsing: left behind, Isaac and Garet face the Wise
+/// One, which makes the Mars Star glow, warns them of Alchemy's threat and
+/// sends them out as the volcano erupts. Isaac keeps the Star. Called by
+/// SolSanctumEruption_PlayHostageEvent. Sets FLAG_SOL_SANCTUM_ERUPTED and
+/// FLAG_SOL_SANCTUM_STAR_ROOM_COLLAPSED and takes
+/// SOL_SANCTUM_ERUPTION_TO_SOL_SANCTUM_LUNA_SOL_ROOMS, to the rooms of Sol and
+/// Luna (SOL_SANCTUM_LUNA_SOL_ROOMS_FROM_SOL_SANCTUM_ERUPTION).
+static void SolSanctumEruption_PlayWiseOneRescue(void) {
+  struct WeatherWork *sparkles;
+  struct Actor *wiseOne;
+  struct Actor *center;
+  struct Actor *leader;
+  struct Actor *starOrigin;
+  struct Actor *garet;
+  struct Sprite *leaderSprite;
+  struct Sprite *garetSprite;
+  struct Actor *star;
+  struct Sprite *starSprite;
+  u8 *iconPixels;
+  u8 crystalIndex;
+  u32 frame;
+  s32 flickerDelay;
+
+  sparkles = gWeatherWork;
+  wiseOne = Actor_Get(ACTOR_WISE_ONE);
+  // Clear the ember actors and bring Isaac and Garet back into view.
+  Task_Remove(SolSanctumEruption_UpdateEmberFrequency);
+  gEmberMask = 3;
+  Event_WaitFrames(80);
+  Event_PlaySong(SONG_FADE_OUT_BGM);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(40);
+  Event_WaitFrames(40);
+  Task_Remove(SolSanctumEruption_StepEmbers);
+  for (crystalIndex = 0; crystalIndex < CRYSTAL_COUNT; crystalIndex++) {
+    Actor_SetPosition(ACTOR_FIRST_CRYSTAL + crystalIndex, 0, 0);
+  }
+  WaitFrames(1);
+  Actor_SetPosition(ACTOR_WISE_ONE, 0, 0);
+  SolSanctumEruption_PlaceBeforeStar(ACTOR_PARTY_LEADER);
+  SolSanctumEruption_PlaceBeforeStar(ACTOR_GARET);
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  Event_WaitFrames(80);
+  SolSanctumEruption_RestoreCornerCellAttributes();
+  center = FieldCamera_GetActor();
+  center->motionFlags = 0;
+  center->x.fixed = PIXELS(231);
+  center->z.fixed = PIXELS(144);
+  center->targetX = ACTOR_NO_TARGET;
+  center->targetY = ACTOR_NO_TARGET;
+  center->targetZ = ACTOR_NO_TARGET;
+  center->y.fixed = 0;
+  center->velocityX = 0;
+  center->velocityZ = 0;
+  WaitFrames(4);
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(4);
+  Actor_SetSpritePriority(ACTOR_PARTY_LEADER, 3);
+  Actor_SetSpritePriority(ACTOR_GARET, 3);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(40);
+  Event_WaitFrames(40);
+
+  leader = Actor_Get(ACTOR_PARTY_LEADER);
+  garet = Actor_Get(ACTOR_GARET);
+  leaderSprite = leader->sprite;
+  garetSprite = garet->sprite;
+  for (frame = 0; frame < 20; frame++) {
+    leaderSprite->rotation += 0x100;
+    garetSprite->rotation -= 0x100;
+    leader->x.fixed += PIXELS(3) / 8;
+    garet->x.fixed -= PIXELS(3) / 8;
+    WaitFrames(1);
+  }
+  Event_WaitFrames(40);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2), PIXELS(1));
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(2), PIXELS(1));
+  Actor_Get(ACTOR_PARTY_LEADER)->sprite->rotation = 0;
+  Actor_Get(ACTOR_GARET)->sprite->rotation = 0;
+  Actor_Jump(ACTOR_PARTY_LEADER, 6, 0);
+  Actor_Jump(ACTOR_GARET, 6, 0);
+  Actor_SetDestination(ACTOR_PARTY_LEADER, 246, 150);
+  Actor_SetPositionAndCommit(ACTOR_GARET, 220, 150);
+  Actor_SetSpritePriority(ACTOR_PARTY_LEADER, 2);
+  Actor_SetSpritePriority(ACTOR_GARET, 2);
+  Actor_Get(ACTOR_PARTY_LEADER)->priorityFlags |= ACTOR_PRIORITY_AUTOMATIC;
+  Actor_Get(ACTOR_GARET)->priorityFlags |= ACTOR_PRIORITY_AUTOMATIC;
+  Actor_Stop(ACTOR_PARTY_LEADER);
+  Actor_Stop(ACTOR_GARET);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHEAST, 0);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH + FACING_STEP, 0);
+  Event_WaitFrames(80);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+  Event_WaitFrames(60);
+
+  // Garet: "Well, this turned out badly, wouldn't you say?" Yes: "It's a
+  // miracle we survived." No: "How can you be so calm?"
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_SetMessageId(MsgSolSanctumWellTurnedBadly);
+  Event_OpenMessage(ACTOR_GARET, 0);
+  if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+    Actor_SetAnimationAndWait(ACTOR_GARET, ANIM_NOD);
+    Event_SetMessageId(MsgSolSanctumWellTurnedBadly + 1);
+  } else {
+    Actor_RunRepeatedMotion(ACTOR_GARET, 1);
+    Event_SetMessageId(MsgSolSanctumWellTurnedBadly + 2);
+  }
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 60);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_Jump(ACTOR_GARET, 2, 0);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(40);
+  // Garet: "Jenna and Kraden are gone!"
+  Event_SetMessageId(MsgSolSanctumFriendsGone);
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 10);
+  Actor_Jump(ACTOR_PARTY_LEADER, 2, 0);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHEAST, 0);
+  Event_WaitFrames(60);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(80);
+  Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+  Event_WaitFrames(10);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  // Garet: "You don't think they'll hurt Jenna and Kraden, do you?" Either
+  // way, he trusts Felix to look after them.
+  Event_OpenMessage(ACTOR_GARET, 0);
+  if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+    Event_WaitFrames(10);
+    Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+    Event_WaitFrames(10);
+    Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+    Event_WaitFrames(60);
+    Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+    Event_WaitFrames(10);
+    Import_ActorSetAnimation(ACTOR_GARET, ANIM_SHAKE_HEAD);
+    Event_SetMessageId(MsgSolSanctumThanksALot);
+  } else {
+    Event_WaitFrames(10);
+    Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+    Event_WaitFrames(10);
+    Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+    Event_WaitFrames(60);
+    Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+    Event_WaitFrames(10);
+    Import_ActorSetAnimation(ACTOR_GARET, ANIM_SHAKE_HEAD);
+    Event_SetMessageId(MsgSolSanctumTheyllBeSafe);
+  }
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 40);
+  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
+  Actor_SetAnimationAndWait(ACTOR_GARET, ANIM_NOD);
+  Event_WaitFrames(40);
+
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHWEST + FACING_STEP, 0);
+  // Pan around the chamber before another tremor interrupts the conversation.
+  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
+  FieldCamera_MoveTo(PIXELS(284), -1, PIXELS(92), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHWEST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH + FACING_STEP, 0);
+  FieldCamera_SetSpeed(PIXELS(3) / 2, PIXELS(3) / 16);
+  FieldCamera_MoveTo(PIXELS(127), -1, PIXELS(162), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHEAST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+  FieldCamera_SetSpeed(PIXELS(4), PIXELS(1) / 2);
+  FieldCamera_MoveTo(PIXELS(304), -1, PIXELS(294), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+  FieldCamera_SetSpeed(PIXELS(1), PIXELS(1) / 8);
+  FieldCamera_MoveTo(PIXELS(400), -1, PIXELS(215), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(60);
+  FieldCamera_SetSpeed(PIXELS(4), PIXELS(1) / 2);
+  FieldCamera_MoveTo(PIXELS(273), -1, PIXELS(145), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(20);
+  // Garet: "This really is terrible..." and they have a long way to go.
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_SetMessageId(MsgSolSanctumThisIsTerrible);
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH + FACING_STEP, 0);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(60);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(10);
+  FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 10);
+  Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+  Event_WaitFrames(10);
+
+  // A violent tremor throws them aside.
+  Event_PlaySong(MUS_DANGER);
+  SolSanctumEruption_SetMaterializationTint(1, 4, 0);
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(5), PIXELS(5), Q16_ONE);
+  Event_WaitFrames(10);
+  SolSanctumEruption_SetMaterializationTint(0, 40, 0);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2), PIXELS(1));
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(2), PIXELS(1));
+  Actor_Jump(ACTOR_PARTY_LEADER, 6, 0);
+  Actor_Jump(ACTOR_GARET, 6, 0);
+  Actor_SetDestination(ACTOR_PARTY_LEADER, 243, 144);
+  Actor_SetDestination(ACTOR_GARET, 202, 144);
+  Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
+  Event_WaitFrames(20);
+  sparkles->stopped = 1;
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  Event_WaitFrames(60);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(80);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(2) / 5, PIXELS(1) / 5);
+  Actor_WalkTo(ACTOR_GARET, 220, 150);
+  Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 246, 150);
+  Import_ActorSetAnimation(ACTOR_GARET, ANIM_STAND);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHWEST + FACING_STEP, 0);
+  Event_WaitFrames(60);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  // Garet: "We're in big trouble..." Yes: "Let's get out of here..." No:
+  // "Quit acting so tough!"
+  Event_OpenMessage(ACTOR_GARET, 0);
+  if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+    Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+    Event_WaitFrames(10);
+    Actor_SetAnimationAndWait(ACTOR_GARET, ANIM_NOD);
+  } else {
+    Actor_FaceDirection(ACTOR_GARET, FACING_EAST + FACING_STEP, 0);
+    Event_WaitFrames(10);
+    Import_ActorSetAnimation(ACTOR_GARET, ANIM_SHAKE_HEAD);
+    Event_SetMessageId(MsgSolSanctumQuitActingTough);
+  }
+  Event_WaitFrames(20);
+  Event_ShowMessage(ACTOR_GARET, 0);
+
+  // The Wise One drifts in from the west, unseen by Isaac; Garet walks off
+  // and calls him: "I'm over here. Come on, we've gotta go."
+  Actor_SetPosition(ACTOR_WISE_ONE, PIXELS(110), PIXELS(152));
+  WaitFrames(1);
+  Actor_SetSpeed(ACTOR_WISE_ONE, PIXELS(6) / 5, PIXELS(3) / 5);
+  Actor_SetDestination(ACTOR_WISE_ONE, 171, 152);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_EAST, 0);
+  Actor_SetSpriteFlags(Actor_Get(ACTOR_WISE_ONE), 1);
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkTo(ACTOR_GARET, 217, 182);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHWEST + FACING_STEP, 0);
+  Event_WaitFrames(10);
+  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
+  FieldCamera_MoveTo(PIXELS(217), -1, PIXELS(176), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(20);
+  Actor_SetAttachedEffect(ACTOR_PARTY_LEADER,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(20);
+  Actor_Jump(ACTOR_PARTY_LEADER, 2, 0);
+  Event_WaitFrames(10);
+  Actor_Jump(ACTOR_PARTY_LEADER, 4, 0);
+  Event_WaitFrames(30);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Import_ActorSetAnimation(ACTOR_GARET, ANIM_STAND);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHEAST, 0);
+  Event_WaitFrames(4);
+  Actor_SetPositionAndReset(ACTOR_GARET, 231, 175);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST, 0);
+  Event_SetMessageId(MsgSolSanctumOverHere);
+  Event_ShowMessage(ACTOR_GARET, 0);
+  Event_WaitFrames(40);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 0);
+  Event_WaitFrames(60);
+  Actor_StartRepeatedMotion(ACTOR_GARET, 1);
+  Actor_SetAttachedEffect(ACTOR_GARET,
+                          ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
+  Event_WaitFrames(40);
+
+  SolSanctumEruption_SetMaterializationTint(1, 20, 0);
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  Event_WaitFrames(40);
+  Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
+  Actor_StartRepeatedMotion(ACTOR_GARET, 2);
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  PaletteFade_StartInterpolation(40);
+  sparkles->stopped = 1;
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  Event_WaitFrames(120);
+  // The Wise One: "Why are you standing there?" and "This place has become
+  // dangerous..." A jolt; Garet: "You're the dangerous one!"
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(20);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(100);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(20);
+  SolSanctumEruption_SetMaterializationTint(1, 10, 0);
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  Event_WaitFrames(20);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2), PIXELS(1));
+  Actor_SetSpeed(ACTOR_GARET, PIXELS(2), PIXELS(1));
+  Actor_Get(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_Get(ACTOR_GARET)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_Jump(ACTOR_PARTY_LEADER, 4, 0);
+  Actor_Jump(ACTOR_GARET, 4, 0);
+  Actor_SetDestination(ACTOR_PARTY_LEADER, 256, 150);
+  Actor_SetDestination(ACTOR_GARET, 231, 180);
+  Actor_WaitForMoveById(ACTOR_GARET);
+  SolSanctumEruption_SetMaterializationTint(0, 40, 0);
+  Event_WaitFrames(20);
+  Actor_Get(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_Get(ACTOR_GARET)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_WaitFrames(40);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
+  Event_WaitFrames(40);
+  Event_ShowMessage(ACTOR_GARET, 0);
+  Event_WaitFrames(20);
+  Actor_ShowEmote(ACTOR_WISE_ONE, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
+  Event_WaitFrames(60);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH + FACING_STEP, 0);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST + FACING_STEP, 0);
+  Event_WaitFrames(10);
+
+  // The floor by the Wise One starts to break up; the Wise One glows and
+  // holds it together with Psynergy.
+  Event_PlaySong(SE_TREMOR);
+  Task_AddFrame(SolSanctumEruption_FlickerFirstCollapseTiles, TASK_PASS_FRAME);
+  Event_WaitFrames(10);
+  Actor_ShowEmote(ACTOR_WISE_ONE, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  Event_WaitFrames(40);
+  FieldCamera_SetSpeed(PIXELS(1), PIXELS(1) / 8);
+  FieldCamera_MoveTo(PIXELS(186), -1, PIXELS(166), 1);
+  Actor_SetDestination(ACTOR_WISE_ONE, 130, 113);
+  Actor_WaitForMoveById(ACTOR_WISE_ONE);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(20);
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(30, 12, 4), PALETTES_BG);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(20);
+  Scene_StartEventPsynergy();
+  Actor_SetAnimationAndWait(ACTOR_WISE_ONE, 2);
+  for (frame = 0; frame < 40; frame++) {
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+  }
+  Task_AddFrame(SolSanctumEruption_UpdateWiseOnePalette, TASK_PASS_FRAME);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  PaletteFade_StartInterpolation(60);
+  Event_WaitFrames(30);
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  Task_Remove(SolSanctumEruption_FlickerFirstCollapseTiles);
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  flickerDelay = 16;
+  while (flickerDelay--) {
+    SolSanctumEruption_DrawFirstCollapseTiles(0);
+    WaitFrames(flickerDelay);
+    SolSanctumEruption_DrawFirstCollapseTiles(1);
+    WaitFrames(flickerDelay);
+  }
+  SolSanctumEruption_DrawFirstCollapseTiles(0);
+  sparkles->stopped = 1;
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  SolSanctumEruption_FinishMaterialization();
+  Event_WaitFrames(60);
+  // The Wise One: "The volcano will soon erupt... I cannot hold it long."
+  // and, after drifting closer, "You must leave this place."
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(40);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(60);
+  FieldCamera_SetSpeed(PIXELS(1), PIXELS(1) / 8);
+  FieldCamera_MoveTo(PIXELS(218), -1, PIXELS(181), 1);
+  Actor_SetSpeed(ACTOR_WISE_ONE, PIXELS(1), PIXELS(1) / 2);
+  Actor_SetDestination(ACTOR_WISE_ONE, 169, 151);
+  Actor_WaitForMoveById(ACTOR_WISE_ONE);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_EAST + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH + FACING_STEP, 0);
+  Event_WaitFrames(40);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_NORTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(10);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST + FACING_STEP, 0);
+  FieldCamera_MoveTo(PIXELS(224), -1, PIXELS(158), 1);
+  FieldCamera_WaitForArrival();
+  // Lights rise at the chamber's first corner. The Wise One: the Elemental
+  // Djinn have returned; "Take out the Elemental Star..." Refusing, "Isaac
+  // cannot resist."
+  SolSanctumEruption_RaiseElementalArcs(CHAMBER_NORTHWEST);
+  Actor_RunRepeatedMotion(ACTOR_WISE_ONE, 2);
+  Event_WaitFrames(20);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(40);
+  Event_OpenMessage(ACTOR_WISE_ONE, 0);
+  if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+    Event_WaitFrames(40);
+  } else {
+    FieldMessage_Show(MsgSolSanctumCannotResist, 1);
+    Event_WaitFrames(40);
+  }
+
+  starOrigin = Actor_Get(ACTOR_PARTY_LEADER);
+  // Lift the Mars Star icon and pulse its scale during the Wise One's effect.
+  star =
+      FieldActor_Create(ACTOR_ELEMENTAL_STAR, starOrigin->x.fixed,
+                        starOrigin->y.fixed + PIXELS(36), starOrigin->z.fixed);
+  if (star != NULL) {
+    iconPixels = AllocHeapSlot(HEAP_SLOT_GLYPH_TRANSFER, 0x608);
+    starSprite = star->sprite;
+    starSprite->flags = 0;
+    starSprite->count = 0;
+    starSprite->image.fullColor = 0;
+    starSprite->image.palette = 0;
+    starSprite->image.priority = 1;
+    Icon_DrawItem(ITEM_MARS_STAR);
+    VramCache_Load(starSprite->slot, 128, iconPixels + 0x400);
+    FreeHeapSlot(HEAP_SLOT_GLYPH_TRANSFER);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_ARMS_RAISED);
+    ItemDisplay_ShowPicture(star, 3);
+    Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_LEADER_ARMS_RAISED);
+  }
+  SolSanctumEruption_SetMaterializationTint(1, 20, 0);
+  for (frame = 0; frame < 24; frame++) {
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+    star->scaleX = 2 * Q16_ONE / 5;
+    star->scaleY = 2 * Q16_ONE / 5;
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+    star->scaleX = Q16_ONE;
+    star->scaleY = Q16_ONE;
+  }
+  Actor_SetSpriteColorById(ACTOR_WISE_ONE, SPRITE_COLOR_NORMAL);
+  SolSanctumEruption_SetMaterializationTint(0, 20, 0);
+  // The Wise One: "Return it to its bag." and the Elemental Stars are moving
+  // away from here.
+  Event_SetMessageId(MsgSolSanctumReturnStarToBag);
+  FieldEvent_ShowMessageThenWait(ACTOR_WISE_ONE, 0, 20);
+  if (star != NULL) {
+    Actor_Release(star);
+  }
+  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
+  Event_WaitFrames(20);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 60);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(40);
+
+  // The camera visits the other three corners as lights rise there. The Wise
+  // One: the magma flows freely, there will be no chamber for the Stars to
+  // return to, and the world is exposed to Alchemy. Garet: "Alchemy? A
+  // threat?"
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTH, 0);
+  FieldCamera_SetSpeed(PIXELS(4), PIXELS(1) / 2);
+  SolSanctumEruption_FadeCameraTo(232, 464);
+  SolSanctumEruption_RaiseElementalArcs(CHAMBER_SOUTHWEST);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  SolSanctumEruption_FadeCameraTo(711, 144);
+  SolSanctumEruption_RaiseElementalArcs(CHAMBER_NORTHEAST);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  SolSanctumEruption_FadeCameraTo(711, 464);
+  SolSanctumEruption_RaiseElementalArcs(CHAMBER_SOUTHEAST);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_EAST + FACING_STEP, 0);
+  Actor_SetPosition(ACTOR_GARET, PIXELS(582), PIXELS(345));
+  Event_WaitFrames(20);
+  Event_ShowMessage(ACTOR_GARET, 0);
+  Actor_SetPosition(ACTOR_GARET, PIXELS(231), PIXELS(180));
+  Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST + FACING_STEP, 0);
+  WaitFrames(20);
+  // Back with the party, the Wise One: misused, Alchemy is dangerous; its
+  // power is released if the Stars light the four lighthouses.
+  SolSanctumEruption_FadeCameraTo(219, 171);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(10);
+  Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 2);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(20);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(40);
+
+  sparkles->stopped = 0;
+  MapGrid_SetShake(PIXELS(4), PIXELS(4), Q16_ONE);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(30, 12, 4), PALETTES_BG);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(20);
+  // The floor breaks up again in two places; the Wise One floats to each and
+  // holds it together.
+  Event_PlaySong(SE_TREMOR);
+  Task_AddFrame(SolSanctumEruption_FlickerSecondCollapseTiles, TASK_PASS_FRAME);
+  Event_WaitFrames(20);
+  FieldCamera_SetSpeed(PIXELS(1), PIXELS(1) / 8);
+  FieldCamera_MoveTo(PIXELS(184), -1, PIXELS(132), 1);
+  Actor_Jump(ACTOR_PARTY_LEADER, 6, 0);
+  Actor_Jump(ACTOR_GARET, 6, 0);
+  Actor_Get(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_Get(ACTOR_GARET)->steeringFlags &= ~ACTOR_FACES_MOTION;
+  Actor_SetDestination(ACTOR_PARTY_LEADER, 245, 145);
+  Actor_SetDestination(ACTOR_GARET, 215, 168);
+  Actor_WaitForMoveById(ACTOR_GARET);
+  Event_WaitFrames(80);
+  Actor_Get(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_Get(ACTOR_GARET)->steeringFlags |= ACTOR_FACES_MOTION;
+  Actor_SetDestination(ACTOR_WISE_ONE, 184, 87);
+  Actor_WaitForMoveById(ACTOR_WISE_ONE);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTH, 0);
+  Event_WaitFrames(20);
+  Actor_SetAnimationAndWait(ACTOR_WISE_ONE, 2);
+  for (frame = 0; frame < 40; frame++) {
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+  }
+  Task_AddFrame(SolSanctumEruption_UpdateWiseOnePalette, TASK_PASS_FRAME);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  PaletteFade_StartInterpolation(60);
+  Event_WaitFrames(30);
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  Task_Remove(SolSanctumEruption_FlickerSecondCollapseTiles);
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  flickerDelay = 8;
+  while (flickerDelay--) {
+    SolSanctumEruption_DrawSecondCollapseTiles(0);
+    WaitFrames(flickerDelay);
+    SolSanctumEruption_DrawSecondCollapseTiles(1);
+    WaitFrames(flickerDelay);
+  }
+  SolSanctumEruption_DrawSecondCollapseTiles(0);
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  SolSanctumEruption_FinishMaterialization();
+  Event_WaitFrames(60);
+
+  MapGrid_SetShake(PIXELS(4), PIXELS(4), Q16_ONE);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(30, 12, 4), PALETTES_BG);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(20);
+  Event_PlaySong(SE_TREMOR);
+  Task_AddFrame(SolSanctumEruption_FlickerFirstCollapseTiles, TASK_PASS_FRAME);
+  Event_WaitFrames(40);
+  Actor_SetPositionAndCommit(ACTOR_WISE_ONE, 127, 110);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTH, 0);
+  Event_WaitFrames(20);
+  Actor_SetAnimationAndWait(ACTOR_WISE_ONE, 2);
+  for (frame = 0; frame < 40; frame++) {
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+  }
+  Task_AddFrame(SolSanctumEruption_UpdateWiseOnePalette, TASK_PASS_FRAME);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  PaletteFade_StartInterpolation(60);
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  Event_WaitFrames(30);
+  Task_Remove(SolSanctumEruption_FlickerFirstCollapseTiles);
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  flickerDelay = 8;
+  while (flickerDelay--) {
+    SolSanctumEruption_DrawFirstCollapseTiles(0);
+    WaitFrames(flickerDelay);
+    SolSanctumEruption_DrawFirstCollapseTiles(1);
+    WaitFrames(flickerDelay);
+  }
+  SolSanctumEruption_DrawFirstCollapseTiles(0);
+  MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
+  Event_PlaySong(SE_TREMOR);
+  Event_PlaySong(MUS_ERUPTION);
+  MapGrid_SetShake(PIXELS(4), PIXELS(4), Q16_ONE);
+  PaletteFade_ApplyTarget(PALETTE_TINT_CUSTOM | RGB(30, 12, 4), PALETTES_BG);
+  PaletteFade_StartInterpolation(20);
+  Event_WaitFrames(20);
+  Event_PlaySong(SE_TREMOR);
+  Task_AddFrame(SolSanctumEruption_FlickerSecondCollapseTiles, TASK_PASS_FRAME);
+  SolSanctumEruption_FinishMaterialization();
+  Event_WaitFrames(60);
+  Actor_SetPositionAndCommit(ACTOR_WISE_ONE, 184, 87);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTH, 0);
+  Event_WaitFrames(10);
+  SolSanctumEruption_FinishMaterialization();
+  Event_PlaySong(SE_RUMBLE);
+  Event_WaitFrames(100);
+  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
+  Event_WaitFrames(60);
+  // The Wise One: "It's erupting... Flee, now!" Garet: "But how..." The Wise
+  // One: "I will help you..." It glows and the chamber fades to white.
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Actor_RunRepeatedMotion(ACTOR_GARET, 3);
+  Event_ShowMessage(ACTOR_GARET, 0);
+  Event_WaitFrames(20);
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
+  Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_WaitFrames(20);
+  Event_ShowMessage(ACTOR_WISE_ONE, 0);
+  Event_WaitFrames(20);
+  for (frame = 0; frame < 40; frame++) {
+    SolSanctumEruption_FlashMaterializingActor(wiseOne);
+    WaitFrames(1);
+  }
+  Task_AddFrame(SolSanctumEruption_UpdateWiseOnePalette, TASK_PASS_FRAME);
+  Event_WaitFrames(20);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_OBJECTS);
+  // Fade the chamber away, stop its effects and leave through the rescue exit.
+  PaletteFade_StartInterpolation(60);
+  WaitFrames(100);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_BG);
+  PaletteFade_StartInterpolation(60);
+  WaitFrames(60);
+  Task_Remove(SolSanctumEruption_UpdateWiseOnePalette);
+  sparkles->stopped = 1;
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Scene_EndEventPsynergy();
+  GameFlag_Set(FLAG_SOL_SANCTUM_ERUPTED);
+  GameFlag_Set(FLAG_SOL_SANCTUM_STAR_ROOM_COLLAPSED);
+  Import_EventSetExitRequest(
+      SOL_SANCTUM_ERUPTION_TO_SOL_SANCTUM_LUNA_SOL_ROOMS);
+  // Flag 0x100 marks nothing: it is set nowhere else and read nowhere, by no
+  // table, script or function, and render probe flag-reads, watching every
+  // flag test and every byte and nibble read in the maps after the
+  // eruption, sees none.
+  GameFlag_Set(0x100);
+}
+
+/// Places an actor before the star, facing south, and draws it above the
+/// chamber floor.
+static void SolSanctumEruption_PlaceBeforeStar(s32 actorId) {
+  struct Actor *actor;
+
+  actor = Actor_GetById(actorId);
+  Import_ActorSetPosition(actorId, PIXELS(232), PIXELS(125));
+  actor->facing = FACING_SOUTH;
+  Actor_SetSpritePriority(actorId, 3);
+}
+
+/// Selects the first collapsing tile patch and redraws the map.
+static void SolSanctumEruption_DrawFirstCollapseTiles(s32 alternate) {
+  if (alternate != 0) {
+    s32 cellSize;
+    cellSize = 1;
+    MapGrid_CopyCellsTo(8, 47, 64, 7, cellSize, cellSize);
+    MapGrid_CopyCellsTo(7, 48, 63, 8, 2, cellSize);
+    MapGrid_CopyCellsTo(7, 49, 63, 9, 2, cellSize);
+  } else {
+    s32 cellSize;
+    cellSize = 1;
+    MapGrid_CopyCellsTo(56, 0, 64, 7, cellSize, cellSize);
+    MapGrid_CopyCellsTo(56, 0, 63, 8, cellSize, cellSize);
+    MapGrid_CopyCellsTo(56, 0, 63, 9, 2, cellSize);
+    MapGrid_CopyCellsTo(58, 25, 64, 8, cellSize, cellSize);
+  }
+  MapGrid_CenterOnFollowedPoint();
+}
+
+/// Selects the second collapsing tile patch and redraws the map.
+static void SolSanctumEruption_DrawSecondCollapseTiles(s32 alternate) {
+  if (alternate != 0) {
+    s32 patchSize;
+    patchSize = 2;
+    MapGrid_CopyCellsTo(9, 45, 65, 5, patchSize, patchSize);
+    MapGrid_CopyCellsTo(11, 46, 67, 6, 1, patchSize);
+  } else {
+    s32 patchSize;
+    patchSize = 2;
+    MapGrid_CopyCellsTo(89, 2, 65, 5, patchSize, patchSize);
+    MapGrid_CopyCellsTo(102, 32, 67, 6, 1, patchSize);
+  }
+  MapGrid_CenterOnFollowedPoint();
+}
+
+/// Randomly alternates the first tile patch on even frames. Run each frame as
+/// a task while the floor breaks up, until the Wise One holds it.
+static void SolSanctumEruption_FlickerFirstCollapseTiles(void) {
+  if ((gFrameCount & 1) == 0) {
+    if ((u32)Math_RemainderUnsigned(Import_RandomNext(), 100) > 50) {
+      SolSanctumEruption_DrawFirstCollapseTiles(1);
+    } else {
+      SolSanctumEruption_DrawFirstCollapseTiles(0);
+    }
+  }
+}
+
+/// Randomly alternates the second tile patch on even frames, as the first.
+static void SolSanctumEruption_FlickerSecondCollapseTiles(void) {
+  if ((gFrameCount & 1) == 0) {
+    if ((u32)Math_RemainderUnsigned(Import_RandomNext(), 100) > 50) {
+      SolSanctumEruption_DrawSecondCollapseTiles(1);
+    } else {
+      SolSanctumEruption_DrawSecondCollapseTiles(0);
+    }
+  }
+}
+
+/// Stages and raises ten arc effects at one of the four chamber positions.
+static void SolSanctumEruption_RaiseElementalArcs(u32 corner) {
+  void Actor_ShowEmote(s32, s32, s32);
+  void PaletteFade_ApplyTarget(s32, s32);
+  void Event_PlaySong(s32);
+
+  u32 arcIndex, clear;
+  s32 x, y, z;
+  s32 *origin;
+  struct Actor *actor;
+  struct Sprite *sprite;
+
+  for (arcIndex = 0; arcIndex <= 15; arcIndex++)
+    Actor_ReleaseById(arcIndex + ACTOR_FIRST_CRYSTAL);
+  switch (corner) {
+  case CHAMBER_NORTHWEST:
+    PaletteFade_ApplyTarget(PALETTE_TINT_BLEND | RGB(18, 14, 14), PALETTES_BG);
+    break;
+  case CHAMBER_SOUTHWEST:
+    PaletteFade_ApplyTarget(PALETTE_TINT_BLEND | RGB(18, 14, 18), PALETTES_BG);
+    break;
+  case CHAMBER_NORTHEAST:
+    PaletteFade_ApplyTarget(PALETTE_TINT_BLEND | RGB(14, 18, 18), PALETTES_BG);
+    break;
+  case CHAMBER_SOUTHEAST:
+    PaletteFade_ApplyTarget(PALETTE_TINT_BLEND | RGB(18, 18, 14), PALETTES_BG);
+    break;
+  }
+  PaletteFade_StartInterpolation(60);
+  Event_PlaySong(SE_RISING_CHIMES);
+  arcIndex = 0;
+  clear = arcIndex;
+  for (origin = &gEruption_ArcOrigins[0]; arcIndex <= 9;
+       arcIndex++, origin += 2) {
+    x = origin[0];
+    y = origin[1];
+    z = 0;
+    switch (corner) {
+    case CHAMBER_NORTHWEST:
+      x += PIXELS(232);
+      z = PIXELS(144);
+      break;
+    case CHAMBER_SOUTHWEST:
+      x += PIXELS(232);
+      z = PIXELS(464);
+      break;
+    case CHAMBER_NORTHEAST:
+      x += PIXELS(711);
+      z = PIXELS(144);
+      break;
+    case CHAMBER_SOUTHEAST:
+      x += PIXELS(711);
+      z = PIXELS(464);
+      break;
+    }
+    gArcEffectTimers[arcIndex] = clear;
+    actor = FieldActor_Create(SPRITE_PARTICLE, x, y, z);
+    gArcEffects[arcIndex] = actor;
+    actor->motionFlags = clear;
+    sprite = actor->sprite;
+    sprite->flags = clear;
+    sprite->image.priority = 1;
+    Actor_SelectAnimation(actor, 6);
+    WaitFrames(6);
+  }
+  if (corner == CHAMBER_NORTHWEST) {
+    Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+    Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
+  }
+  WaitFrames(20);
+  Task_AddFrame(SolSanctumEruption_UpdateElementalArcs, TASK_PASS_FRAME);
+  Event_PlaySong(SE_GLITTER);
+  gArcEffectTimers[0] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[1] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[2] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[3] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[4] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[5] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[6] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[7] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[8] = 1;
+  WaitFrames(6);
+  gArcEffectTimers[9] = 1;
+  WaitFrames(6);
+  for (;;) {
+    for (arcIndex = 0; arcIndex <= 9; arcIndex++) {
+      if (gArcEffectTimers[arcIndex] != 0) {
+        arcIndex = ARC_SCAN_STILL_ACTIVE;
+        break;
+      }
+    }
+    if (arcIndex != ARC_SCAN_STILL_ACTIVE)
+      break;
+    WaitFrames(1);
+  }
+  WaitFrames(40);
+  Task_Remove(SolSanctumEruption_UpdateElementalArcs);
+  PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  PaletteFade_StartInterpolation(40);
+}
+
+/// Stretches each active arc for eight frames, then lifts it out of view. Run
+/// each frame as a task while SolSanctumEruption_RaiseElementalArcs runs.
+static void SolSanctumEruption_UpdateElementalArcs(void) {
+
+  u32 arcIndex;
+  s32 age;
+  struct Actor *actor;
+
+  for (arcIndex = 0; arcIndex <= 9; arcIndex++) {
+    age = gArcEffectTimers[arcIndex];
+    if (age != 0) {
+      actor = gArcEffects[arcIndex];
+      if ((u32)age <= 8) {
+        actor->scaleX += -ELEMENTAL_ARC_SCALE_X_DECREASE;
+        actor->scaleY += Q16_ONE / 2;
+        actor->y.fixed += PIXELS(3) / 10;
+        actor->targetY += PIXELS(3) / 10;
+      } else {
+        actor->y.fixed += PIXELS(20);
+        actor->targetY += PIXELS(20);
+      }
+      age = gArcEffectTimers[arcIndex] + 1;
+      gArcEffectTimers[arcIndex] = age;
+      if ((u32)age > 14) {
+        gArcEffectTimers[arcIndex] = 0;
+      }
+    }
+  }
+}
+
+/// Fades out, moves the camera and its focus actor, then fades back in.
+static void SolSanctumEruption_FadeCameraTo(s32 x, s32 z) {
+  struct Actor *center;
+
+  center = FieldCamera_GetActor();
+  z *= PIXELS(1);
+  x *= PIXELS(1);
+  FieldCamera_MoveWithinMapBounds(x, -1, z, 1);
+  PaletteFade_SetTarget(RGB(0, 0, 0), PALETTES_ALL);
+  PaletteFade_StartInterpolation(20);
+  WaitFrames(40);
+  center->x.fixed = x;
+  center->z.fixed = z;
+  center->targetX = ACTOR_NO_TARGET;
+  center->targetZ = ACTOR_NO_TARGET;
+  center->velocityX = 0;
+  center->velocityZ = 0;
+  WaitFrames(5);
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(5);
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(20);
+  WaitFrames(30);
+}
+
+/// Restores eight corner-cell metatile behaviors from the chamber templates.
+static void SolSanctumEruption_RestoreCornerCellAttributes(void) {
+
+  MapGrid_CopyCellAttributes(14, 8, 1, 1, 10, 0);
+  MapGrid_CopyCellAttributes(14, 28, 1, 1, 11, 0);
+  MapGrid_CopyCellAttributes(44, 8, 1, 1, 12, 0);
+  MapGrid_CopyCellAttributes(44, 28, 1, 1, 13, 0);
+  MapGrid_CopyCellAttributes(13, 8, 1, 1, 14, 8);
+  MapGrid_CopyCellAttributes(13, 28, 1, 1, 14, 28);
+  MapGrid_CopyCellAttributes(43, 8, 1, 1, 44, 8);
+  MapGrid_CopyCellAttributes(43, 28, 1, 1, 44, 28);
+}
+
+/// Fades the sprite palette into or out of the materialization tint.
+static void SolSanctumEruption_SetMaterializationTint(s32 enabled, s32 frames,
+                                                      s32 waitFrames) {
+  if (enabled == 1) {
+    Sound_PlaySong(SE_MATERIALIZE);
+    PaletteFade_SetTarget(PALETTE_TINT_CUSTOM | RGB(18, 18, 14), PALETTES_BG);
+  } else {
+    Sound_PlaySong(SONG_FADE_OUT_ACTION_SE);
+    PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_BG);
+  }
+  PaletteFade_StartInterpolation(frames);
+  if (waitFrames != 0) {
+    Event_WaitFrames(waitFrames);
+  }
+}
+
+/// Flashes the palette and spawns paired vertical effects every sixteen frames.
+static void SolSanctumEruption_FlashMaterializingActor(struct Actor *actor) {
+  if ((gFrameCount & 2) != 0) {
+    Actor_SetColorMode(actor, 7);
+  } else {
+    Actor_SetColorMode(actor, 0);
+  }
+  if ((gFrameCount & 15) == 0) {
+    SolSanctumEruption_SpawnEffectPair(actor);
+  }
+}
+
+/// Cycles six palettes while spawning the actor's vertical effects.
+static void SolSanctumEruption_CycleActorPalette(struct Actor *actor) {
+  if (gFrameCount & 1) {
+    Actor_SetColorMode(actor, Math_RemainderUnsigned(gFrameCount >> 1, 6));
+  }
+  if ((gFrameCount & 15) == 0) {
+    SolSanctumEruption_SpawnEffectPair(actor);
+  }
+}
+
+#include "common/effect_vertical.h"
+
+/// Creates two vertical effects sharing the parent position and cached tiles.
+static void SolSanctumEruption_SpawnEffectPair(struct Actor *parent) {
+  struct Actor *pair[2];
+  struct Actor *child;
+  struct Sprite *sprite;
+  struct FieldEffectWork *effectWork = gFieldEffectWork;
+  s32 effectIndex;
+
+  Sound_PlaySong(SE_ERUPTION_COLUMNS);
+  for (effectIndex = 0; effectIndex < 2; ++effectIndex) {
+    child = FieldActor_Create(SPRITE_GOLDEN_RINGS, parent->x.fixed,
+                              parent->y.fixed, parent->z.fixed);
+    pair[effectIndex] = child;
+    if (child != NULL) {
+      child->groundHeight = parent->groundHeight;
+      sprite = child->sprite;
+      child->motionFlags = 0;
+      child->timer = 0;
+      child->linkedActor = parent;
+      if (sprite != NULL) {
+        Sprite_StartAnim(sprite, 0);
+        sprite->flags = 0;
+        VramCache_FreeEntry(sprite->slot);
+        sprite->slot = effectWork->tileSlot;
+        sprite->retainCacheEntry = 1;
+        sprite->image.tile =
+            (gVramCacheEntries[sprite->slot].offset >> 5) & 0x3ff;
+        sprite->image.fullColor = 0;
+        sprite->image.shape = 1;
+        sprite->image.size = 2;
+        sprite->entries[0]->frame = 0;
+      }
+    }
+  }
+  pair[0]->update = FieldEffect_AnimateVerticalNegative;
+  pair[0]->sprite->image.priority =
+      Actor_GetById(ACTOR_WISE_ONE)->sprite->image.priority;
+  {
+    struct Actor *wiseOne = Actor_GetById(ACTOR_WISE_ONE);
+    struct Actor *risingEffect = pair[1];
+
+    risingEffect->sprite->image.priority = wiseOne->sprite->image.priority;
+    risingEffect->update = FieldEffect_AnimateVerticalPositive;
+    risingEffect->priorityFlags = 2;
+  }
+}
+
+#include "common/effect_psynergy.h"
+
+/// Cycles the Wise One's palette while it glows. Run each frame as a task
+/// that SolSanctumEruption_PlayWiseOneRescue adds and
+/// SolSanctumEruption_FinishMaterialization removes.
+static void SolSanctumEruption_UpdateWiseOnePalette(void) {
+  SolSanctumEruption_CycleActorPalette(Actor_GetById(ACTOR_WISE_ONE));
+}
+
+#include "common/sol_sanctum_elemental_star_ring_setup.h"
+
+s32 gEruption_ArcOriginsHead[] = {
+    SC_SET(SW_VELOCITY_Y, PIXELS(6)),
+    SC_LABEL(1),
+    SC_ADD(SW_SCALE_X, 2621),
+    SC_ADD(SW_SCALE_Y, 2621),
+    SC_WAIT(1),
+    SC_LOOP(18, SC_TO(1)),
+    SC_SET(SW_SCALE_X, Q16_ONE),
+    SC_SET(SW_SCALE_Y, Q16_ONE),
+    SC_END,
+};
+
+// clang-format off
+s32 gEruption_ArcOrigins[] = {
+    -PIXELS(6), 0,
+    PIXELS(10), PIXELS(10),
+    PIXELS(8), PIXELS(25),
+    PIXELS(4), PIXELS(30),
+    -PIXELS(5), PIXELS(20),
+    PIXELS(2), PIXELS(5),
+    -PIXELS(6), PIXELS(35),
+    -PIXELS(8), PIXELS(15),
+    PIXELS(2), PIXELS(40),
+    -PIXELS(2), PIXELS(15),
+};
+
+struct SceneEntrance gSolSanctumEruption_Entrances[] = {
+    { ENTRANCE_DEFAULT, CONDITION_ALWAYS, 472, 0, 322, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { SCENE_TABLE_END },
+};
+
+u32 gSolSanctumEruption_Exits[] = {
+    SCENE_EXITS(SolSanctumEruption),
+    SCENE_EXIT(SOL_SANCTUM_ERUPTION_TO_SOL_SANCTUM_LUNA_SOL_ROOMS, SolSanctumLunaSolRooms, SOL_SANCTUM_LUNA_SOL_ROOMS_FROM_SOL_SANCTUM_ERUPTION),
+    SCENE_EXITS_END,
+};
+
+struct ActorTemplate gSolSanctumEruption_ActorTemplates[] = {
+    { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { ACTOR_JENNA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_KRADEN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SATUROS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MENARDI, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_FELIX_MASKED, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_FELIX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    // Reserved slot: preserve the Wise One and crystal actor IDs.
+    { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { 0xfc, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { 0xd8, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END },
+};
+
+struct Trigger gSolSanctumEruption_Triggers[] = {
+    { TRIGGERS_END },
+};
+
+/// Unused: a copy of the Elemental Star room's cell animation
+/// (gSolSanctumElementalStarRoom_StarCells), nine steps of a 3-by-4 picture;
+/// nothing in the eruption plays it.
+u16 gSolSanctumEruption_UnusedStarCells[] = {
+    MAPGRID_ANIMATION_STEP(59, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(62, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(65, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(68, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(71, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(74, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(77, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(80, 40, 3, 4, 6), MAPGRID_ANIMATION_STEP(83, 40, 3, 4, 0), MAPGRID_ANIMATION_STEPS_END,
+};
+
+s32 gEruption_EmberScript[] = {
+    SC_CALL(SolSanctumEruption_AlignEmberToHeading),
+    SC_END,
+};
+
+u8 gSolSanctum_RingDrift[][3] = {
+    { 4, 4, 4 },
+    { 4, 0, 3 },
+    { 4, 0, 4 },
+    { 4, 0, 4 },
+    { 3, 0, 4 },
+    { 4, 6, 4 },
+    { 6, 0, 4 },
+    { 4, 0, 3 },
+    { 2, 0, 1 },
+    { 2, 0, 2 },
+};
+
+u8 gSolSanctum_RingSwing[][3] = {
+    { 1, 1, 2 },
+    { 1, 0, 2 },
+    { 1, 0, 2 },
+    { 1, 0, 1 },
+    { 1, 0, 2 },
+    { 1, 1, 2 },
+    { 1, 0, 2 },
+    { 1, 0, 2 },
+    { 1, 0, 2 },
+    { 1, 0, 2 },
+};
+
+s8 gSolSanctum_RingDirection[][3] = {
+    { 1, 1, 1 },
+    { 1, 0, 1 },
+    { 1, 0, 1 },
+    { -1, 0, 1 },
+    { -1, 0, -1 },
+    { 1, 1, 1 },
+    { -1, 0, -1 },
+    { -1, 0, -1 },
+    { -1, 0, -1 },
+    { -1, 0, -1 },
+};
+
+s32 gSolSanctumRing_MaxScales[] = {
+    3 * Q16_ONE / 5, 4 * Q16_ONE / 5, 7 * Q16_ONE / 10, 3 * Q16_ONE / 5, 4 * Q16_ONE / 5, 3 * Q16_ONE / 5, 7 * Q16_ONE / 10, 3 * Q16_ONE / 5,
+    3 * Q16_ONE / 5, 7 * Q16_ONE / 10,
+};
+
+s32 gSolSanctumRing_ScaleSteps[] = {
+    655, 458, 655, 458, 655, 458, 655, 655,
+    524, 655,
+};
+// clang-format on

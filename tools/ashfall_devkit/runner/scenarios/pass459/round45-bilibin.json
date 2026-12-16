@@ -1,0 +1,72 @@
+{
+  "name": "Round45 bilibin",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      80,
+      232
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xcfb"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "actor_present": {
+          "24": true
+        },
+        "flags": {
+          "0xcfa": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "24": [
+            56,
+            232
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 24
+      }
+    },
+    {
+      "shot": "encounter"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

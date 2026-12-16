@@ -1,0 +1,1364 @@
+{
+  "reach": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 359,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 9,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+    }
+  },
+  "heights": {
+    "0": 236,
+    "32": 111
+  },
+  "entries": [
+    {
+      "id": 1,
+      "x": 14,
+      "y": 21,
+      "pixel": [
+        232,
+        344
+      ],
+      "height": 0
+    },
+    {
+      "id": 2,
+      "x": 5,
+      "y": 10,
+      "pixel": [
+        88,
+        168
+      ],
+      "height": 32
+    },
+    {
+      "id": 3,
+      "x": 15,
+      "y": 9,
+      "pixel": [
+        248,
+        152
+      ],
+      "height": 32
+    },
+    {
+      "id": 4,
+      "x": 25,
+      "y": 18,
+      "pixel": [
+        408,
+        296
+      ],
+      "height": 0
+    },
+    {
+      "id": 5,
+      "x": 25,
+      "y": 9,
+      "pixel": [
+        408,
+        152
+      ],
+      "height": 32
+    },
+    {
+      "id": 6,
+      "x": 34,
+      "y": 11,
+      "pixel": [
+        552,
+        184
+      ],
+      "height": 32
+    }
+  ],
+  "trigger_ids": {
+    "3": 1,
+    "5": 1,
+    "2": 1,
+    "6": 1,
+    "50": 1,
+    "4": 1,
+    "51": 1,
+    "1": 2
+  },
+  "stairs": [
+    6,
+    16,
+    31
+  ],
+  "changes": [
+    388,
+    127,
+    132
+  ],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 30,
+      "gz": 6,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 25,
+      "gz": 7,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 6,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 13,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 18,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 22,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 23,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 24,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 26,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 27,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 29,
+      "gz": 8,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 9,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 34,
+      "gz": 9,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 18,
+      "gz": 10,
+      "metatile": 945,
+      "why": "metatile 945 is walkable in 13/15 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 26,
+      "gz": 10,
+      "metatile": 945,
+      "why": "metatile 945 is walkable in 13/15 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 33,
+      "gz": 10,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 25/44 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 12,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 12,
+      "gz": 12,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 11,
+      "gz": 13,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 35,
+      "gz": 16,
+      "metatile": 231,
+      "why": "metatile 231 is walkable in 97/100 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 21,
+      "gz": 20,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 19,
+      "gz": 21,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 21,
+      "gz": 21,
+      "metatile": 943,
+      "why": "metatile 943 is walkable in 26/32 placements but blocked here"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 22,
+      "gz": 8,
+      "run": 3,
+      "axis": "x",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 35,
+      "gz": 21,
+      "cells": 3,
+      "why": "3-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 1,
+      "gz": 13,
+      "cells": 1,
+      "why": "1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "imports": [
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25116
+      ],
+      "palette": 2,
+      "palette_squared_error": 4386
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25116
+      ],
+      "absolute": 512,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25117
+      ],
+      "palette": 2,
+      "palette_squared_error": 5152
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25117
+      ],
+      "absolute": 514,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25148
+      ],
+      "palette": 6,
+      "palette_squared_error": 2369
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25148
+      ],
+      "absolute": 516,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25149
+      ],
+      "palette": 6,
+      "palette_squared_error": 2679
+    },
+    {
+      "source": [
+        0,
+        10,
+        3,
+        25149
+      ],
+      "absolute": 517,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25118
+      ],
+      "palette": 2,
+      "palette_squared_error": 3954
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25118
+      ],
+      "absolute": 519,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25119
+      ],
+      "palette": 2,
+      "palette_squared_error": 3746
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25119
+      ],
+      "absolute": 520,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25150
+      ],
+      "palette": 6,
+      "palette_squared_error": 2957
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25150
+      ],
+      "absolute": 521,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25151
+      ],
+      "palette": 6,
+      "palette_squared_error": 2161
+    },
+    {
+      "source": [
+        0,
+        9,
+        3,
+        25151
+      ],
+      "absolute": 522,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25180
+      ],
+      "palette": 6,
+      "palette_squared_error": 1122
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25180
+      ],
+      "absolute": 523,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25181
+      ],
+      "palette": 6,
+      "palette_squared_error": 1255
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25181
+      ],
+      "absolute": 524,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25212
+      ],
+      "palette": 6,
+      "palette_squared_error": 1323
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25212
+      ],
+      "absolute": 525,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25213
+      ],
+      "palette": 6,
+      "palette_squared_error": 1461
+    },
+    {
+      "source": [
+        0,
+        10,
+        4,
+        25213
+      ],
+      "absolute": 526,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25182
+      ],
+      "palette": 6,
+      "palette_squared_error": 543
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25182
+      ],
+      "absolute": 527,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25183
+      ],
+      "palette": 6,
+      "palette_squared_error": 1041
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25183
+      ],
+      "absolute": 528,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25214
+      ],
+      "palette": 6,
+      "palette_squared_error": 1707
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25214
+      ],
+      "absolute": 529,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25215
+      ],
+      "palette": 6,
+      "palette_squared_error": 1752
+    },
+    {
+      "source": [
+        0,
+        9,
+        4,
+        25215
+      ],
+      "absolute": 530,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        726
+      ],
+      "palette": 2,
+      "palette_squared_error": 3572
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        726
+      ],
+      "absolute": 531,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        759
+      ],
+      "palette": 2,
+      "palette_squared_error": 3049
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        759
+      ],
+      "absolute": 532,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        25144
+      ],
+      "palette": 6,
+      "palette_squared_error": 2188
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        25144
+      ],
+      "absolute": 533,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        25145
+      ],
+      "palette": 7,
+      "palette_squared_error": 4457
+    },
+    {
+      "source": [
+        0,
+        13,
+        1,
+        25145
+      ],
+      "absolute": 534,
+      "palette": 7
+    },
+    {
+      "source": [
+        1,
+        13,
+        1,
+        49319
+      ],
+      "palette": 0,
+      "palette_squared_error": 18
+    },
+    {
+      "source": [
+        1,
+        13,
+        1,
+        49319
+      ],
+      "absolute": 1028,
+      "palette": 0
+    },
+    {
+      "source": [
+        2,
+        13,
+        1,
+        49319
+      ],
+      "palette": 0,
+      "palette_squared_error": 18
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        727
+      ],
+      "palette": 2,
+      "palette_squared_error": 3204
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        727
+      ],
+      "absolute": 535,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        25146
+      ],
+      "palette": 7,
+      "palette_squared_error": 4540
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        25146
+      ],
+      "absolute": 536,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        25147
+      ],
+      "palette": 7,
+      "palette_squared_error": 4240
+    },
+    {
+      "source": [
+        0,
+        14,
+        1,
+        25147
+      ],
+      "absolute": 537,
+      "palette": 7
+    },
+    {
+      "source": [
+        1,
+        14,
+        1,
+        49312
+      ],
+      "palette": 6,
+      "palette_squared_error": 330
+    },
+    {
+      "source": [
+        1,
+        14,
+        1,
+        49312
+      ],
+      "absolute": 1029,
+      "palette": 6
+    },
+    {
+      "source": [
+        1,
+        14,
+        1,
+        1049
+      ],
+      "palette": 7,
+      "palette_squared_error": 249
+    },
+    {
+      "source": [
+        1,
+        14,
+        1,
+        1049
+      ],
+      "absolute": 1032,
+      "palette": 7
+    },
+    {
+      "source": [
+        2,
+        14,
+        1,
+        12448
+      ],
+      "palette": 6,
+      "palette_squared_error": 402
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25208
+      ],
+      "palette": 6,
+      "palette_squared_error": 2168
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25208
+      ],
+      "absolute": 538,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25209
+      ],
+      "palette": 6,
+      "palette_squared_error": 2834
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25209
+      ],
+      "absolute": 539,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25112
+      ],
+      "palette": 6,
+      "palette_squared_error": 2039
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25112
+      ],
+      "absolute": 540,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25113
+      ],
+      "palette": 7,
+      "palette_squared_error": 4372
+    },
+    {
+      "source": [
+        0,
+        13,
+        2,
+        25113
+      ],
+      "absolute": 541,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25210
+      ],
+      "palette": 7,
+      "palette_squared_error": 4581
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25210
+      ],
+      "absolute": 542,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25211
+      ],
+      "palette": 7,
+      "palette_squared_error": 5283
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25211
+      ],
+      "absolute": 543,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25114
+      ],
+      "palette": 0,
+      "palette_squared_error": 4268
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25114
+      ],
+      "absolute": 545,
+      "palette": 0
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25115
+      ],
+      "palette": 7,
+      "palette_squared_error": 4323
+    },
+    {
+      "source": [
+        0,
+        14,
+        2,
+        25115
+      ],
+      "absolute": 549,
+      "palette": 7
+    },
+    {
+      "source": [
+        1,
+        14,
+        2,
+        1081
+      ],
+      "palette": 7,
+      "palette_squared_error": 646
+    },
+    {
+      "source": [
+        1,
+        14,
+        2,
+        1081
+      ],
+      "absolute": 1033,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        13,
+        3,
+        25176
+      ],
+      "palette": 6,
+      "palette_squared_error": 2156
+    },
+    {
+      "source": [
+        0,
+        13,
+        3,
+        25176
+      ],
+      "absolute": 551,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        13,
+        3,
+        25177
+      ],
+      "palette": 7,
+      "palette_squared_error": 4346
+    },
+    {
+      "source": [
+        0,
+        13,
+        3,
+        25177
+      ],
+      "absolute": 552,
+      "palette": 7
+    },
+    {
+      "source": [
+        1,
+        13,
+        3,
+        24662
+      ],
+      "palette": 6,
+      "palette_squared_error": 108
+    },
+    {
+      "source": [
+        1,
+        13,
+        3,
+        24662
+      ],
+      "absolute": 1034,
+      "palette": 6
+    },
+    {
+      "source": [
+        1,
+        13,
+        3,
+        24694
+      ],
+      "palette": 6,
+      "palette_squared_error": 285
+    },
+    {
+      "source": [
+        1,
+        13,
+        3,
+        24694
+      ],
+      "absolute": 1035,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        14,
+        3,
+        25178
+      ],
+      "palette": 7,
+      "palette_squared_error": 4456
+    },
+    {
+      "source": [
+        0,
+        14,
+        3,
+        25178
+      ],
+      "absolute": 553,
+      "palette": 7
+    },
+    {
+      "source": [
+        0,
+        14,
+        3,
+        25179
+      ],
+      "palette": 7,
+      "palette_squared_error": 4747
+    },
+    {
+      "source": [
+        0,
+        14,
+        3,
+        25179
+      ],
+      "absolute": 554,
+      "palette": 7
+    },
+    {
+      "source": [
+        1,
+        14,
+        3,
+        24596
+      ],
+      "palette": 2,
+      "palette_squared_error": 498
+    },
+    {
+      "source": [
+        1,
+        14,
+        3,
+        24596
+      ],
+      "absolute": 1036,
+      "palette": 2
+    },
+    {
+      "source": [
+        1,
+        14,
+        3,
+        24628
+      ],
+      "palette": 2,
+      "palette_squared_error": 1081
+    },
+    {
+      "source": [
+        1,
+        14,
+        3,
+        24628
+      ],
+      "absolute": 1037,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        13,
+        4,
+        643
+      ],
+      "palette": 2,
+      "palette_squared_error": 5107
+    },
+    {
+      "source": [
+        0,
+        13,
+        4,
+        643
+      ],
+      "absolute": 555,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        13,
+        4,
+        771
+      ],
+      "palette": 2,
+      "palette_squared_error": 5215
+    },
+    {
+      "source": [
+        0,
+        13,
+        4,
+        771
+      ],
+      "absolute": 556,
+      "palette": 2
+    },
+    {
+      "source": [
+        1,
+        13,
+        4,
+        24598
+      ],
+      "absolute": 1038,
+      "palette": 6
+    },
+    {
+      "source": [
+        1,
+        13,
+        4,
+        24630
+      ],
+      "palette": 6,
+      "palette_squared_error": 30
+    },
+    {
+      "source": [
+        1,
+        13,
+        4,
+        24630
+      ],
+      "absolute": 1039,
+      "palette": 6
+    },
+    {
+      "source": [
+        0,
+        14,
+        4,
+        770
+      ],
+      "palette": 2,
+      "palette_squared_error": 5058
+    },
+    {
+      "source": [
+        0,
+        14,
+        4,
+        770
+      ],
+      "absolute": 557,
+      "palette": 2
+    },
+    {
+      "source": [
+        0,
+        14,
+        4,
+        642
+      ],
+      "palette": 2,
+      "palette_squared_error": 5016
+    },
+    {
+      "source": [
+        0,
+        14,
+        4,
+        642
+      ],
+      "absolute": 558,
+      "palette": 2
+    },
+    {
+      "source": [
+        1,
+        14,
+        4,
+        25686
+      ],
+      "palette": 6,
+      "palette_squared_error": 108
+    },
+    {
+      "source": [
+        1,
+        14,
+        4,
+        25686
+      ],
+      "absolute": 1040,
+      "palette": 6
+    },
+    {
+      "source": [
+        1,
+        14,
+        4,
+        25718
+      ],
+      "palette": 6,
+      "palette_squared_error": 285
+    },
+    {
+      "source": [
+        1,
+        14,
+        4,
+        25718
+      ],
+      "absolute": 1041,
+      "palette": 6
+    }
+  ]
+}

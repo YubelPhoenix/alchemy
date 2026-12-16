@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "independent composition review",
+  "comparisons": [],
+  "composition_reviews": [
+    {
+      "id": "incremental",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "limits": {
+        "low_variety_window_share": 0.065,
+        "dominant_share": 0.13
+      },
+      "reference": {
+        "image": {
+          "path": "/mnt/data/round318/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          48,
+          544,
+          560
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/round318/selection/After.png",
+          "sha256": "e11e48b27a9720a0d2688626f76b099f731cb18ec9dfca9f21d48a2cdb92b1f7"
+        },
+        "rect": [
+          16,
+          48,
+          544,
+          480
+        ]
+      }
+    },
+    {
+      "id": "alderwatch_target",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "limits": {
+        "low_variety_window_share": 0.04,
+        "dominant_share": 0.1
+      },
+      "reference": {
+        "image": {
+          "path": "/mnt/data/round318/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          48,
+          544,
+          560
+        ]
+      },
+      "candidate": {
+        "image": {
+          "path": "/mnt/data/round318/selection/After.png",
+          "sha256": "e11e48b27a9720a0d2688626f76b099f731cb18ec9dfca9f21d48a2cdb92b1f7"
+        },
+        "rect": [
+          16,
+          48,
+          544,
+          480
+        ]
+      }
+    }
+  ]
+}

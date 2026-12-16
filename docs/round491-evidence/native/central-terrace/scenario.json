@@ -1,0 +1,119 @@
+{
+  "name": "R491 central-terrace",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "xz": [
+      280,
+      264
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "lower-plaza"
+    },
+    {
+      "walk_to": [
+        280,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "walk_to": [
+        216,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        216,
+        216
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "central-belvedere"
+    },
+    {
+      "walk_to": [
+        216,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        280,
+        184
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        280,
+        264
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "central-return"
+    }
+  ]
+}

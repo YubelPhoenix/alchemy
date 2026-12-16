@@ -1,0 +1,174 @@
+{
+  "name": "Blackmere ration courtyard connected approach",
+  "note": "Diagnostic post-Venus control. Walk new paved northern approach and existing yard entrance with native input; no new gates.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      248,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere"
+      }
+    },
+    {
+      "shot": "central-street"
+    },
+    {
+      "walk_to": [
+        392,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Blackmere",
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ]
+    },
+    {
+      "shot": "ration-yard-approach"
+    },
+    {
+      "walk_to": [
+        392,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Blackmere",
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ]
+    },
+    {
+      "shot": "ration-yard-interior"
+    },
+    {
+      "walk_to": [
+        392,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Blackmere",
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ]
+    },
+    {
+      "walk_to": [
+        248,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Blackmere",
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "near": [
+          248,
+          136,
+          7
+        ]
+      }
+    },
+    {
+      "shot": "returned-to-street"
+    }
+  ]
+}

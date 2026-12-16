@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "name": "Multilayer market feature independent composition review",
+  "status": "unverified",
+  "inputs": {
+    "/mnt/data/Ashfall-Round318-Alderwatch.png": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29",
+    "/mnt/data/round321/positive/After.png": "6e22fe2f45580e26b9ff6a375afb8bb84227f9cf222636ed92af8cbf88419568"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "alderwatch_target",
+      "kind": "composition",
+      "context": "same full-border-excluded 16px interior scale; diagnostic limits, not author acceptance",
+      "tile_size": 16,
+      "window_size": 5,
+      "max_window_unique": 4,
+      "reference_rect": [
+        16,
+        48,
+        544,
+        560
+      ],
+      "candidate_rect": [
+        16,
+        48,
+        544,
+        480
+      ],
+      "reference": {
+        "grid": [
+          34,
+          35
+        ],
+        "tiles": 1190,
+        "unique_tiles": 722,
+        "dominant_share": 0.08571428571428572,
+        "low_variety_window_share": 0.0,
+        "windows": 930,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "candidate": {
+        "grid": [
+          34,
+          30
+        ],
+        "tiles": 1020,
+        "unique_tiles": 210,
+        "dominant_share": 0.2019607843137255,
+        "low_variety_window_share": 0.028205128205128206,
+        "windows": 780,
+        "low_variety_windows": 22,
+        "low_variety_window_origins": [
+          [
+            29,
+            10
+          ],
+          [
+            21,
+            11
+          ],
+          [
+            22,
+            11
+          ],
+          [
+            22,
+            12
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            28,
+            21
+          ],
+          [
+            29,
+            21
+          ],
+          [
+            28,
+            22
+          ],
+          [
+            29,
+            22
+          ],
+          [
+            26,
+            23
+          ],
+          [
+            27,
+            23
+          ],
+          [
+            28,
+            23
+          ],
+          [
+            29,
+            23
+          ],
+          [
+            26,
+            24
+          ],
+          [
+            27,
+            24
+          ],
+          [
+            28,
+            24
+          ],
+          [
+            29,
+            24
+          ],
+          [
+            16,
+            25
+          ],
+          [
+            26,
+            25
+          ],
+          [
+            27,
+            25
+          ],
+          [
+            28,
+            25
+          ],
+          [
+            29,
+            25
+          ]
+        ]
+      },
+      "excess": {
+        "dominant_share": 0.11624649859943978,
+        "low_variety_window_share": 0.028205128205128206
+      },
+      "limits": {
+        "low_variety_window_share": 0.04,
+        "dominant_share": 0.1
+      },
+      "review_reasons": [
+        "dominant_share exceeds reference-relative review limit"
+      ],
+      "status": "unverified",
+      "note": "Exact tile repetition heuristic; crops are authored, not semantic building, vegetation or aesthetic recognition."
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "34de31ac7bc265db28beaf1973ed2b6e54365737d270b67a93fdf5da6f8b9c40"
+}

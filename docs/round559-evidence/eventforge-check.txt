@@ -1,0 +1,6 @@
+   0.0s  face ACTOR_KALAY_AJA toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_KALAY_AJA frames=8
+   0.0s  ACTOR_KALAY_AJA says MsgAjaKalayGateDemand
+   2.5s  ACTOR_PARTY_LEADER says MsgAjaKalayGateIsaac
+   5.0s  ACTOR_KALAY_AJA says MsgAjaKalayGateThreat
+about 7.5 s; ok

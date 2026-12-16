@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "error": null,
+  "speakers": [
+    16,
+    17
+  ],
+  "clock_paused": true,
+  "control_returned": true
+}

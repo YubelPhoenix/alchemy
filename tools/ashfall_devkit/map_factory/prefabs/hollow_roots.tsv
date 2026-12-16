@@ -1,0 +1,9 @@
+# Hollow Roots library. Floor 1 is Goma Cave (map_021, its walls drawn by the cavern op); floors 2-3 are inside the
+# roots in the Tret Tree interior style (map_046). Vines are map_046's layer-2 props, laid with the overlay op.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	floor	map_021	8	8	1	1				Goma Cave floor
+prefab	vine_hang	map_046	6	2	2	3	vine,prop		0	Tret vine hanging down a wall face
+prefab	vine_creep	map_046	13	4	4	2	vine,prop		0	Tret vine creeping along a wall foot
+prefab	vine_low	map_046	4	10	4	3	vine,prop		0	Tret vine spilling out at floor level
+prefab	rocks	map_021	24	9	2	2	rock,prop,exclude=0:1:1:1		0	Goma Cave rock pile (layer 1, over floor)
+prefab	pebble	map_021	20	11	1	1	rock,prop		0	Goma Cave pebbles (layer 1, over floor)

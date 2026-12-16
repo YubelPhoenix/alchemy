@@ -1,0 +1,510 @@
+{
+  "scenario": "R560 Altin Kegare attack",
+  "rom_sha256": "aff0fd0012e6025c6e569c8d26038b20245744e03a782bbdf518f4500cb8587b",
+  "elf_sha256": "6bbd3bf50b16ad43affe027318a8185f9b5818a0985e721165d233ad969c17bb",
+  "scenario_sha256": "f2810475c9d45b2b2b3aded80b08a5d4476666c459c58b204b8af8907ccb6137",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltinPeakWestExit",
+    "entrance": 4,
+    "xz": [
+      73,
+      190
+    ],
+    "flags": [
+      "0x909",
+      "0xf08",
+      "0xa21",
+      "0xa05",
+      "0x873",
+      "0xb7e"
+    ],
+    "clear": [
+      "0xb7c",
+      "0xb7d",
+      "0xbde",
+      "0xbdf",
+      "0x90a",
+      "0x87a",
+      "0x950",
+      "0xa0f"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AltinPeakWestExit",
+          "flags": {
+            "0xbde": 0,
+            "0xbdf": 1,
+            "0xb7e": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb7e": 1,
+          "0xbde": 0,
+          "0xbdf": 1
+        },
+        "scene": 87,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 628,
+        "x": 73.0,
+        "y": 0.0,
+        "z": 190.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 266,
+        "pp": 59,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 1.35,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "opening"
+      },
+      "file": "opening.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.6,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 8
+    },
+    {
+      "i": 4,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 425,
+          "flags": {
+            "0xbde": 0,
+            "0xbdf": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbde": 0,
+          "0xbdf": 1
+        },
+        "scene": 510,
+        "entrance": 425,
+        "sequence_result": 0,
+        "frame": 1256,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 266,
+        "pp": 59,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "battle_checkpoint": "altin-kegare-entry"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 425,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4,
+              "235": 1
+            },
+            "unit": 0,
+            "level": 17,
+            "hp": 266,
+            "hp_max": 266,
+            "pp": 59,
+            "pp_max": 59,
+            "attack": 146,
+            "defense": 92,
+            "agility": 78,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "2": 1,
+              "75": 1,
+              "119": 1,
+              "145": 1,
+              "180": 4
+            },
+            "unit": 1,
+            "level": 17,
+            "hp": 233,
+            "hp_max": 233,
+            "pp": 60,
+            "pp_max": 60,
+            "attack": 161,
+            "defense": 72,
+            "agility": 70,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "55": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 2,
+            "level": 17,
+            "hp": 139,
+            "hp_max": 139,
+            "pp": 168,
+            "pp_max": 168,
+            "attack": 56,
+            "defense": 50,
+            "agility": 155,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "57": 1,
+              "92": 1,
+              "136": 1,
+              "166": 1,
+              "180": 4
+            },
+            "unit": 3,
+            "level": 17,
+            "hp": 198,
+            "hp_max": 198,
+            "pp": 148,
+            "pp_max": 148,
+            "attack": 106,
+            "defense": 75,
+            "agility": 78,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 16,
+            "hp": 1100,
+            "hp_max": 1100,
+            "pp": 48,
+            "pp_max": 48,
+            "attack": 102,
+            "defense": 42,
+            "agility": 72,
+            "enemy_id": 195
+          }
+        ]
+      },
+      "file": "altin-kegare-entry.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "fight": {
+          "ending": "victory",
+          "max_seconds": 300,
+          "settle": 5
+        }
+      },
+      "battle": {
+        "ending": "victory",
+        "sequence_result": 1,
+        "formation": 425,
+        "seconds": 27.192,
+        "game_seconds": 137.317,
+        "result_before": 0,
+        "return_scene": 87
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "until": {
+          "scene": "SceneId_AltinPeakWestExit",
+          "flags": {
+            "0xbde": 1,
+            "0xbdf": 0
+          }
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7,
+        "max": 40,
+        "shots": true
+      },
+      "presses": 2
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "victory"
+      },
+      "file": "victory.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xbde",
+            "0xbdf",
+            "0xb7e"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-11.png",
+      "file_saved": "save-done-11.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "e7d4afe6c9d11ec9a9569de2b6c868e5c87e823b4444298f5f17869fa64847b6",
+        "after_sha256": "249178a09cdcff2eaf1e25a6a29caf9188d079edb8f3dcaa54c6cba2e93f32a3",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              7,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "e7d4afe6c9d11ec9a9569de2b6c868e5c87e823b4444298f5f17869fa64847b6"
+        },
+        "file": "native-save-11.sav"
+      },
+      "saved_file": {
+        "scene": 87,
+        "flags": {
+          "0xbde": 1,
+          "0xbdf": 0,
+          "0xb7e": 1
+        },
+        "coins": 320
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "reload": {
+          "scene": "SceneId_AltinPeakWestExit",
+          "flags": {
+            "0xbde": 1,
+            "0xbdf": 0,
+            "0xb7e": 1
+          }
+        }
+      },
+      "input_save_sha256": "249178a09cdcff2eaf1e25a6a29caf9188d079edb8f3dcaa54c6cba2e93f32a3",
+      "state": {
+        "flags": {},
+        "scene": 87,
+        "entrance": 94,
+        "sequence_result": 1,
+        "frame": 633,
+        "x": 72.77487182617188,
+        "y": 0.0,
+        "z": 189.44992065429688,
+        "facing": 9024,
+        "coins": 320,
+        "hpMax": 266,
+        "ppMax": 59,
+        "hp": 138,
+        "pp": 59,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "until": {
+          "scene": "SceneId_WorldMap"
+        },
+        "press": "DOWN",
+        "max": 12,
+        "hold": 0.8,
+        "wait": 0.6,
+        "shots": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "world-exit"
+      },
+      "file": "world-exit.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r560/attack.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 87,
+    "entrance": 4,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 73.0,
+    "y": 0.0,
+    "z": 190.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 266,
+    "ppMax": 59,
+    "hp": 266,
+    "pp": 59,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 14,
+    "state": {
+      "flags": {},
+      "scene": 2,
+      "entrance": 52,
+      "sequence_result": 1,
+      "frame": 701,
+      "x": 6920.0,
+      "y": 0.0,
+      "z": 1696.0,
+      "facing": 16384,
+      "coins": 320,
+      "hpMax": 266,
+      "ppMax": 59,
+      "hp": 138,
+      "pp": 59,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "920521897f98e857b15c149aa35a7fc2e2e27c9e0b7559e9026e091a3f916845",
+    "inputs": 402
+  }
+}

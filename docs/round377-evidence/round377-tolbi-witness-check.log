@@ -1,0 +1,10 @@
+   0.0s  face ACTOR_TOLBI_ASH_JENNA toward=ACTOR_PARTY_LEADER
+   0.0s  ACTOR_TOLBI_ASH_JENNA says MsgWeyardAshLeadBait
+   2.5s  ACTOR_GARET says MsgWeyardAshLeadGaret
+   5.0s  face ACTOR_TOLBI_EXCITED_YOUNG_MAN toward=ACTOR_TOLBI_ASH_JENNA
+   5.0s  ACTOR_TOLBI_EXCITED_YOUNG_MAN says MsgWeyardAshLeadDoubt
+   7.5s  ACTOR_TOLBI_ASH_JENNA says MsgWeyardAshLeadReveal
+  10.0s  ACTOR_PARTY_LEADER says MsgWeyardAshLeadIsaac
+  12.5s  face ACTOR_TOLBI_EXCITED_YOUNG_MAN toward=ACTOR_PARTY_LEADER
+  12.5s  ACTOR_TOLBI_EXCITED_YOUNG_MAN says MsgWeyardAshLeadRegret
+about 15.0 s; ok

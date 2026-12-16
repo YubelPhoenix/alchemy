@@ -1,0 +1,53 @@
+{
+  "schema": 2,
+  "id": "observatory-optical-motes",
+  "map": "fab_observatory_desert_hall",
+  "policy": "interior",
+  "clock": "fixed",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "optical-motes",
+      "kind": "dust",
+      "at": [
+        440,
+        280
+      ],
+      "radius": 40,
+      "layer": "ground",
+      "trigger": "quest",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "fixed"
+      ],
+      "rgb": [
+        208,
+        176,
+        112
+      ],
+      "transition_frames": 24,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      },
+      "flag": "FLAG_OBSERVATORY_ALIGNED"
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Local optical motes pilot on existing aligned beam; no puzzle change. Native sparkle asset and bounded adapter."
+}

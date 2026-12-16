@@ -1,0 +1,2278 @@
+{
+  "east-baseline-cinematic": {
+    "receipt_sha256": "e841c979c06583dcd79dae01d0865c36b2f49848b891d2b7d22f7811d930fdc2",
+    "identity": {
+      "rom": "69bc0b4f6bd048150ba7fdd0bf4559823dc295c86589358eb23a1db3de6c766a",
+      "elf": "a30ab820db097238e2e93440524f3fc3aa662c908dbe48834dfe2ba9b7577a3d",
+      "save": "94496c3c0220994693aace2f7270b156055238a109042b9f1e34134689928900",
+      "plan": "c0a6928331f8887255873c715b66d613aed3adecd66b956bfd94f049d6e2aacb",
+      "route": "5ad4882af82dab0afdf28d835f2affd122875281cfb26eb27409801c64c71a92",
+      "scenario": "569764ed1d9766d6f70338ab13ea137bd351b62504a58a465ddab7bbc5f4c000"
+    },
+    "samples": 197,
+    "checkpoints": [
+      802,
+      935,
+      1094,
+      1841
+    ],
+    "dialogue": [
+      {
+        "beat": 8,
+        "message": 13642,
+        "status": "candidate",
+        "sample_count": 9
+      },
+      {
+        "beat": 10,
+        "message": 13643,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 12,
+        "message": 13644,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 14,
+        "message": 13645,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 16,
+        "message": 13646,
+        "status": "candidate",
+        "sample_count": 15
+      },
+      {
+        "beat": 18,
+        "message": 13648,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 20,
+        "message": 13647,
+        "status": "candidate",
+        "sample_count": 15
+      }
+    ],
+    "stages": [
+      {
+        "id": "field_approach",
+        "first": 802,
+        "last": 935,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 35,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 806,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 810,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 814,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 830,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 838,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 846,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 850,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 854,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 858,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 862,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 866,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 870,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 874,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 886,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 890,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 878,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 21
+          },
+          {
+            "frame": 882,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 21
+          },
+          {
+            "frame": 894,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 43
+          },
+          {
+            "frame": 898,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 43
+          },
+          {
+            "frame": 902,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 43
+          },
+          {
+            "frame": 906,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 43
+          },
+          {
+            "frame": 910,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 914,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 918,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 922,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 926,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 930,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 934,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 935,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 20,
+            "unknown_samples": 15,
+            "overlap_samples": 14,
+            "max_overlap_pixels": 43,
+            "peak_frames": [
+              894,
+              898,
+              902,
+              906
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 20,
+            "unknown_samples": 15,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 24,
+            "unknown_samples": 11,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "review"
+      },
+      {
+        "id": "entrance_to_first_dialogue",
+        "first": 935,
+        "last": 1094,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 41,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 938,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 942,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 946,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 950,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 954,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 958,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 962,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 966,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 970,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 974,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 978,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 982,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 986,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 990,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 998,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1002,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1006,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1010,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1014,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1018,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1030,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1034,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1038,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1042,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 935,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 958,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 962,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 966,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 970,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 974,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 978,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 982,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 986,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 990,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          },
+          {
+            "frame": 994,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 1
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 26,
+            "unknown_samples": 15,
+            "overlap_samples": 11,
+            "max_overlap_pixels": 1,
+            "peak_frames": [
+              935,
+              958,
+              962,
+              966,
+              970,
+              974,
+              978,
+              982,
+              986,
+              990,
+              994
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 27,
+            "unknown_samples": 14,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 17,
+            "unknown_samples": 24,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "review"
+      }
+    ]
+  },
+  "east-cinematic": {
+    "receipt_sha256": "0731d3e72e006f731ea0b55832ae3c31ba54322d267a2d12a6ad18d4f9f16ad0",
+    "identity": {
+      "rom": "8c117c99cb6a0f0fbeec9e11b7b50c912144a7305d7c36afe04d2bdea2062db3",
+      "elf": "97a76aad5c66cd14e30497f05cca9d4c1337fc4b5aee86efbf1a4809b5dfa49b",
+      "save": "94496c3c0220994693aace2f7270b156055238a109042b9f1e34134689928900",
+      "plan": "9fad67f5e0b3addf6211f718d106e088428df5ee40e82688e9b023de925db898",
+      "route": "7ac84c72130cba4a44c9970f004a459ec0f5b2f6b26550603717005295eeb25b",
+      "scenario": "f5bfcb688f5fde6c577c5907222586bc21fcddd4fc15da86b5d25a2195f29ff4"
+    },
+    "samples": 231,
+    "checkpoints": [
+      802,
+      1063,
+      1222,
+      1969
+    ],
+    "dialogue": [
+      {
+        "beat": 8,
+        "message": 13642,
+        "status": "candidate",
+        "sample_count": 9
+      },
+      {
+        "beat": 10,
+        "message": 13643,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 12,
+        "message": 13644,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 14,
+        "message": 13645,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 16,
+        "message": 13646,
+        "status": "candidate",
+        "sample_count": 15
+      },
+      {
+        "beat": 18,
+        "message": 13648,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 20,
+        "message": 13647,
+        "status": "candidate",
+        "sample_count": 14
+      }
+    ],
+    "stages": [
+      {
+        "id": "field_approach",
+        "first": 802,
+        "last": 1063,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 67,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 806,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 810,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 814,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 830,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 838,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 846,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 850,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 854,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 858,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 862,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 866,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 870,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 966,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 970,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 974,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 978,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 994,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 998,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1002,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1006,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1014,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1018,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1022,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 874,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 878,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 882,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 886,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 890,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 894,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 898,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 902,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 906,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 910,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 914,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 918,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 922,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 926,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 930,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 934,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 938,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 942,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 946,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 950,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 954,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 958,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          },
+          {
+            "frame": 962,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "pixels": 15
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 44,
+            "unknown_samples": 23,
+            "overlap_samples": 23,
+            "max_overlap_pixels": 15,
+            "peak_frames": [
+              874,
+              878,
+              882,
+              886,
+              890,
+              894,
+              898,
+              902,
+              906,
+              910,
+              914,
+              918,
+              922,
+              926,
+              930,
+              934,
+              938,
+              942,
+              946,
+              950,
+              954,
+              958,
+              962
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 44,
+            "unknown_samples": 23,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 51,
+            "unknown_samples": 16,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "review"
+      },
+      {
+        "id": "entrance_to_first_dialogue",
+        "first": 1063,
+        "last": 1222,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 41,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 1066,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1070,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1074,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1078,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1082,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1090,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1094,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1098,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1102,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1106,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1110,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1114,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1118,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1126,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1130,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1134,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1138,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1142,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1146,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1158,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1162,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1166,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 1170,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 26,
+            "unknown_samples": 15,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 28,
+            "unknown_samples": 13,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 18,
+            "unknown_samples": 23,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "unresolved"
+      }
+    ]
+  },
+  "west-baseline-cinematic": {
+    "receipt_sha256": "f36af95b690e57a43dae5eaaf3dc41726f7dad120a5283cc596649a45b7b8300",
+    "identity": {
+      "rom": "69bc0b4f6bd048150ba7fdd0bf4559823dc295c86589358eb23a1db3de6c766a",
+      "elf": "a30ab820db097238e2e93440524f3fc3aa662c908dbe48834dfe2ba9b7577a3d",
+      "save": "ba0993db6fe580a112e6e5e7f95c82a9377d2aa3b3a5308cdb914276b01185b0",
+      "plan": "20d1e034920f6d034325a78a46e6b951db2542b5f548ae57a13be7be5dcc0bde",
+      "route": "6e45d80d641bd5fe0ef490c5c8d68f62781cf3e9656daa861754b4b1603706f9",
+      "scenario": "9f42dd714c0625fe4b22be0f0a266aadc5ae9cfb03b154acd73f29f4e8464a02"
+    },
+    "samples": 212,
+    "checkpoints": [
+      802,
+      850,
+      1009,
+      1999
+    ],
+    "dialogue": [
+      {
+        "beat": 8,
+        "message": 13642,
+        "status": "candidate",
+        "sample_count": 10
+      },
+      {
+        "beat": 10,
+        "message": 13643,
+        "status": "candidate",
+        "sample_count": 15
+      },
+      {
+        "beat": 12,
+        "message": 13644,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 14,
+        "message": 13645,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 16,
+        "message": 13646,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 18,
+        "message": 13648,
+        "status": "candidate",
+        "sample_count": 15
+      },
+      {
+        "beat": 20,
+        "message": 13647,
+        "status": "candidate",
+        "sample_count": 14
+      }
+    ],
+    "stages": [
+      {
+        "id": "field_approach",
+        "first": 802,
+        "last": 850,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 13,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 806,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 810,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 814,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 822,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 826,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 802,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 86
+          },
+          {
+            "frame": 818,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 6
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 8,
+            "unknown_samples": 5,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 8,
+            "unknown_samples": 5,
+            "overlap_samples": 2,
+            "max_overlap_pixels": 86,
+            "peak_frames": [
+              802
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 10,
+            "unknown_samples": 3,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "review"
+      },
+      {
+        "id": "entrance_to_first_dialogue",
+        "first": 850,
+        "last": 1009,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 41,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 854,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 858,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 862,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 866,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 870,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 874,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 878,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 882,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 886,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 890,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 894,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 898,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 902,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 914,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 918,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 922,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 926,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 930,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 934,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 942,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 946,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 950,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 954,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 26,
+            "unknown_samples": 15,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 28,
+            "unknown_samples": 13,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 18,
+            "unknown_samples": 23,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "unresolved"
+      }
+    ]
+  },
+  "west-cinematic": {
+    "receipt_sha256": "5241a8cae0d14f95f929b1118fa958de9b4bab9ec9ee022bbf7f0f4ccf0aa531",
+    "identity": {
+      "rom": "8c117c99cb6a0f0fbeec9e11b7b50c912144a7305d7c36afe04d2bdea2062db3",
+      "elf": "97a76aad5c66cd14e30497f05cca9d4c1337fc4b5aee86efbf1a4809b5dfa49b",
+      "save": "ba0993db6fe580a112e6e5e7f95c82a9377d2aa3b3a5308cdb914276b01185b0",
+      "plan": "5441dba2619c21fcc7beab12c87ff88511b911d75e9cbc1ba8b792c1b7ca8bc1",
+      "route": "df655667d961299228e944ea57aced6e252f891e335f315372bcac6f3b1f722d",
+      "scenario": "5bea9a48d907405876c3ce8f8a14d8d70d1a14672d6e08868ed316770a234b8f"
+    },
+    "samples": 235,
+    "checkpoints": [
+      802,
+      832,
+      991,
+      1981
+    ],
+    "dialogue": [
+      {
+        "beat": 8,
+        "message": 13642,
+        "status": "candidate",
+        "sample_count": 10
+      },
+      {
+        "beat": 10,
+        "message": 13643,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 12,
+        "message": 13644,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 14,
+        "message": 13645,
+        "status": "candidate",
+        "sample_count": 15
+      },
+      {
+        "beat": 16,
+        "message": 13646,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 18,
+        "message": 13648,
+        "status": "candidate",
+        "sample_count": 14
+      },
+      {
+        "beat": 20,
+        "message": 13647,
+        "status": "candidate",
+        "sample_count": 14
+      }
+    ],
+    "stages": [
+      {
+        "id": "field_approach",
+        "first": 802,
+        "last": 832,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 9,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 806,
+            "actors": [
+              "ACTOR_PARTY_LEADER"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 802,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 86
+          },
+          {
+            "frame": 810,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 814,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 818,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 822,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 826,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 830,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 832,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 8,
+            "unknown_samples": 1,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 8,
+            "unknown_samples": 1,
+            "overlap_samples": 8,
+            "max_overlap_pixels": 86,
+            "peak_frames": [
+              802
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 9,
+            "unknown_samples": 0,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "no_observed_overlap"
+          }
+        ],
+        "status": "review"
+      },
+      {
+        "id": "entrance_to_first_dialogue",
+        "first": 832,
+        "last": 991,
+        "actors": [
+          "ACTOR_PARTY_LEADER",
+          "ACTOR_WEYARD_EMPYROR_FORECAST",
+          "ACTOR_WEYARD_KEGARE_FORECAST"
+        ],
+        "max_gap": 4,
+        "samples": 42,
+        "coverage_problems": [],
+        "unknown": [
+          {
+            "frame": 838,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 842,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 846,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 850,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 854,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 858,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 862,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 866,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 870,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 874,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 878,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 882,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 886,
+            "actors": [
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 894,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 898,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 902,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 906,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 910,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 914,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 926,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 930,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 934,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          },
+          {
+            "frame": 938,
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "reason": "missing or empty mask"
+          }
+        ],
+        "overlaps": [
+          {
+            "frame": 832,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          },
+          {
+            "frame": 834,
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "pixels": 23
+          }
+        ],
+        "clipped": [],
+        "pair_summary": [
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_EMPYROR_FORECAST"
+            ],
+            "known_samples": 28,
+            "unknown_samples": 14,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          },
+          {
+            "actors": [
+              "ACTOR_PARTY_LEADER",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 29,
+            "unknown_samples": 13,
+            "overlap_samples": 2,
+            "max_overlap_pixels": 23,
+            "peak_frames": [
+              832,
+              834
+            ],
+            "status": "review"
+          },
+          {
+            "actors": [
+              "ACTOR_WEYARD_EMPYROR_FORECAST",
+              "ACTOR_WEYARD_KEGARE_FORECAST"
+            ],
+            "known_samples": 19,
+            "unknown_samples": 23,
+            "overlap_samples": 0,
+            "max_overlap_pixels": 0,
+            "peak_frames": [],
+            "status": "unresolved"
+          }
+        ],
+        "status": "review"
+      }
+    ]
+  }
+}

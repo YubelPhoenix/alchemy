@@ -1,0 +1,98 @@
+{
+  "name": "sarah-relief-handover-reverse",
+  "note": "Seeded diagnostic, not continuous natural progression. Actual native NPC interaction.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 0,
+    "xz": [
+      136,
+      316
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xa25",
+      "0xa2a",
+      "0x8ee"
+    ],
+    "clear": [
+      "0xa4a",
+      "0xa7f",
+      "0xa2f",
+      "0x8e5",
+      "0x8e6",
+      "0xb82",
+      "0xb83"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb82": 1
+        },
+        "dialogue": "closed"
+      },
+      "max": 30,
+      "wait": 0.65,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa25": 1,
+          "0xa2a": 1,
+          "0xb82": 1,
+          "0xb83": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "list-collected"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa25",
+          "0xa2a",
+          "0xb82",
+          "0xb83"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb82": 1,
+          "0xb83": 0
+        }
+      }
+    }
+  ]
+}

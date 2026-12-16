@@ -1,0 +1,16 @@
+# Vale tileset (map_002, Vale by day). Rectangles are screen cells; base is the ground height they stand on.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	grass	map_002	19	28	1	1				plain meadow cell
+terrain	grass	map_002	22	46	1	1				plain meadow cell
+terrain	grass	map_002	16	21	1	1				plain meadow cell
+terrain	grass	map_002	17	42	1	1				plain meadow cell
+terrain	grass	map_002	20	33	1	1				plain meadow cell
+terrain	grass	map_002	13	11	1	1				plain meadow cell
+terrain	grass	map_002	8	77	1	1				plain meadow cell
+terrain	grass	map_002	4	68	1	1				plain meadow cell
+prefab	house_thatch_small	map_002	11	35	8	7	house,building,exclude=0:0:1:3	grass	auto	thatched house, door south
+prefab	house_thatch_gable	map_002	19	39	8	8	house,building	grass	auto	gabled thatched house with chimney, door south-west
+prefab	tree_red	map_002	14	44	4	4	tree,vegetation,exclude=0:0:1:4	ground	auto	red-leaved tree
+prefab	tree_teal	map_002	25	48	4	5	tree,vegetation,exclude=0:0:1:5	ground	auto	blue-green tree
+prefab	tree_pair	map_002	15	54	5	5	tree,vegetation,grove	ground	auto	red and blue-green trees together
+prefab	tree_red_b	map_002	25	55	3	5	tree,vegetation	ground	auto	red-leaved tree, fuller

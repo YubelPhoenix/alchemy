@@ -1,0 +1,81 @@
+{
+  "name": "Round111 Lalivero east approach, refusal",
+  "note": "Post-Venus seeded diagnostic, boosted party; optional only. Native report, refusal, retry, actual victory and save.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      200,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x8ed",
+      "0xb39"
+    ],
+    "clear": [
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19",
+      "0x8e8",
+      "0x8eb"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "greeting"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0x8ee": 0,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "refused"
+    }
+  ]
+}

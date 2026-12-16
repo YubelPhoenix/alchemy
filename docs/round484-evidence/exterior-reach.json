@@ -1,0 +1,3641 @@
+[
+  {
+    "town": "Alderwatch",
+    "row": 196,
+    "source": "games/tbs/src/scene/alderwatch_scene_tables.inc",
+    "array": "sAlderwatchEntrances",
+    "start": {
+      "name": "ALDERWATCH_FROM_WORLD_MAP",
+      "pixel": [
+        312,
+        632
+      ],
+      "height": 0,
+      "cell": [
+        19,
+        39
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "ALDERWATCH_FROM_WORLD_MAP",
+        "pixel": [
+          312,
+          632
+        ],
+        "height": 0,
+        "cell": [
+          19,
+          39
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_AFTER_AJA_TEST",
+        "pixel": [
+          344,
+          280
+        ],
+        "height": 0,
+        "cell": [
+          21,
+          17
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_NEAR_AJA_TEST",
+        "pixel": [
+          344,
+          296
+        ],
+        "height": 0,
+        "cell": [
+          21,
+          18
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_INN_RETURN",
+        "pixel": [
+          168,
+          264
+        ],
+        "height": 0,
+        "cell": [
+          10,
+          16
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_ITEM_SHOP_RETURN",
+        "pixel": [
+          280,
+          232
+        ],
+        "height": 0,
+        "cell": [
+          17,
+          14
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_HALL_RETURN",
+        "pixel": [
+          456,
+          264
+        ],
+        "height": 0,
+        "cell": [
+          28,
+          16
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_WEST_HOME_RETURN",
+        "pixel": [
+          104,
+          408
+        ],
+        "height": 0,
+        "cell": [
+          6,
+          25
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_WEAPON_SHOP_RETURN",
+        "pixel": [
+          248,
+          424
+        ],
+        "height": 0,
+        "cell": [
+          15,
+          26
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_EAST_HOME_RETURN",
+        "pixel": [
+          472,
+          392
+        ],
+        "height": 0,
+        "cell": [
+          29,
+          24
+        ],
+        "reachable": true
+      },
+      {
+        "name": "ALDERWATCH_SOUTH_HOME_RETURN",
+        "pixel": [
+          200,
+          568
+        ],
+        "height": 0,
+        "cell": [
+          12,
+          35
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 411,
+    "edge": [
+      {
+        "cell": [
+          19,
+          40
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          20,
+          40
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 7,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 8,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 20,
+        "count": 17,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Northern Waystation",
+    "row": 210,
+    "source": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "array": "sNorthroadWaystationEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        216,
+        392
+      ],
+      "height": 0,
+      "cell": [
+        13,
+        24
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          216,
+          392
+        ],
+        "height": 0,
+        "cell": [
+          13,
+          24
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          136,
+          184
+        ],
+        "height": 0,
+        "cell": [
+          8,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          376,
+          200
+        ],
+        "height": 0,
+        "cell": [
+          23,
+          12
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          120,
+          360
+        ],
+        "height": 0,
+        "cell": [
+          7,
+          22
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 276,
+    "edge": [
+      {
+        "cell": [
+          12,
+          25
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          13,
+          25
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          25
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          25
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 4,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Blackmere",
+    "row": 216,
+    "source": "games/tbs/src/scene/gaol.c",
+    "array": "blackmereEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        232,
+        360
+      ],
+      "height": 0,
+      "cell": [
+        14,
+        22
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          232,
+          360
+        ],
+        "height": 0,
+        "cell": [
+          14,
+          22
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          184,
+          344
+        ],
+        "height": 0,
+        "cell": [
+          11,
+          21
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          88,
+          152
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          9
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          392,
+          120
+        ],
+        "height": 0,
+        "cell": [
+          24,
+          7
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          88,
+          344
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          21
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          392,
+          344
+        ],
+        "height": 0,
+        "cell": [
+          24,
+          21
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 334,
+    "edge": [
+      {
+        "cell": [
+          13,
+          23
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          23
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          23
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          16,
+          23
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Mournhollow",
+    "row": 225,
+    "source": "games/tbs/src/scene/gaol.c",
+    "array": "MournhollowEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        232,
+        344
+      ],
+      "height": 0,
+      "cell": [
+        14,
+        21
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          232,
+          344
+        ],
+        "height": 0,
+        "cell": [
+          14,
+          21
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          88,
+          136
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          8
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          248,
+          120
+        ],
+        "height": 0,
+        "cell": [
+          15,
+          7
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          408,
+          296
+        ],
+        "height": 0,
+        "cell": [
+          25,
+          18
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          408,
+          120
+        ],
+        "height": 0,
+        "cell": [
+          25,
+          7
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          552,
+          136
+        ],
+        "height": 0,
+        "cell": [
+          34,
+          8
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 464,
+    "edge": [
+      {
+        "cell": [
+          14,
+          23
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          23
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 50,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 51,
+        "count": 1,
+        "reachable": false,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Forsaken Parish",
+    "row": 230,
+    "source": "games/tbs/src/scene/gaol.c",
+    "array": "parishEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        280,
+        472
+      ],
+      "height": 0,
+      "cell": [
+        17,
+        29
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          280,
+          472
+        ],
+        "height": 0,
+        "cell": [
+          17,
+          29
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          280,
+          168
+        ],
+        "height": 32,
+        "cell": [
+          17,
+          10
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          120,
+          184
+        ],
+        "height": 32,
+        "cell": [
+          7,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          440,
+          200
+        ],
+        "height": 32,
+        "cell": [
+          27,
+          12
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          104,
+          408
+        ],
+        "height": 0,
+        "cell": [
+          6,
+          25
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          456,
+          408
+        ],
+        "height": 0,
+        "cell": [
+          28,
+          25
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 480,
+    "edge": [
+      {
+        "cell": [
+          12,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          13,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          16,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          17,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          18,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          19,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          20,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          21,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          22,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          23,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          24,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          25,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Veilrest",
+    "row": 232,
+    "source": "games/tbs/src/scene/gaol.c",
+    "array": "veilrestEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        264,
+        456
+      ],
+      "height": 0,
+      "cell": [
+        16,
+        28
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          264,
+          456
+        ],
+        "height": 0,
+        "cell": [
+          16,
+          28
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          280,
+          184
+        ],
+        "height": 0,
+        "cell": [
+          17,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          120,
+          216
+        ],
+        "height": 0,
+        "cell": [
+          7,
+          13
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          104,
+          360
+        ],
+        "height": 0,
+        "cell": [
+          6,
+          22
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          392,
+          184
+        ],
+        "height": 0,
+        "cell": [
+          24,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          408,
+          360
+        ],
+        "height": 0,
+        "cell": [
+          25,
+          22
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 376,
+    "edge": [
+      {
+        "cell": [
+          0,
+          10
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": false
+      },
+      {
+        "cell": [
+          0,
+          11
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": false
+      },
+      {
+        "cell": [
+          0,
+          17
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": false
+      },
+      {
+        "cell": [
+          0,
+          20
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          21
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          22
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          12,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          13,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          29
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          16,
+          29
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          17,
+          29
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          18,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          19,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          20,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          21,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          22,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          6
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          7
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          8
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          9
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          12
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          13
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          14
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          15
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          22
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": false
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 3,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 50,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 51,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 52,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 53,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Port Veylan",
+    "row": 244,
+    "source": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "array": "sNorthroadPortVeylanEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        152,
+        424
+      ],
+      "height": 0,
+      "cell": [
+        9,
+        26
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          152,
+          424
+        ],
+        "height": 0,
+        "cell": [
+          9,
+          26
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          136,
+          200
+        ],
+        "height": 0,
+        "cell": [
+          8,
+          12
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          312,
+          216
+        ],
+        "height": 0,
+        "cell": [
+          19,
+          13
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          56,
+          200
+        ],
+        "height": 0,
+        "cell": [
+          3,
+          12
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          360,
+          168
+        ],
+        "height": 0,
+        "cell": [
+          22,
+          10
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          72,
+          456
+        ],
+        "height": 0,
+        "cell": [
+          4,
+          28
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 567,
+    "edge": [],
+    "events": [
+      {
+        "id": 1,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Nythera",
+    "row": 265,
+    "source": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "array": "sNorthroadMoonlightVillageEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        296,
+        488
+      ],
+      "height": 0,
+      "cell": [
+        18,
+        30
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          296,
+          488
+        ],
+        "height": 0,
+        "cell": [
+          18,
+          30
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          184,
+          184
+        ],
+        "height": 32,
+        "cell": [
+          11,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          440,
+          184
+        ],
+        "height": 32,
+        "cell": [
+          27,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          88,
+          424
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          26
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          472,
+          408
+        ],
+        "height": 0,
+        "cell": [
+          29,
+          25
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          72,
+          184
+        ],
+        "height": 32,
+        "cell": [
+          4,
+          11
+        ],
+        "reachable": true
+      },
+      {
+        "name": "7",
+        "pixel": [
+          216,
+          216
+        ],
+        "height": 0,
+        "cell": [
+          13,
+          13
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 466,
+    "edge": [
+      {
+        "cell": [
+          18,
+          31
+        ],
+        "kind": "event",
+        "behavior": 1,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 7,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Eldermere",
+    "row": 273,
+    "source": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "array": "sNorthroadEldermereEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        24,
+        488
+      ],
+      "height": 0,
+      "cell": [
+        1,
+        30
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          24,
+          488
+        ],
+        "height": 0,
+        "cell": [
+          1,
+          30
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          88,
+          264
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          16
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          232,
+          280
+        ],
+        "height": 0,
+        "cell": [
+          14,
+          17
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          424,
+          264
+        ],
+        "height": 0,
+        "cell": [
+          26,
+          16
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          264,
+          456
+        ],
+        "height": 0,
+        "cell": [
+          16,
+          28
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          392,
+          472
+        ],
+        "height": 0,
+        "cell": [
+          24,
+          29
+        ],
+        "reachable": true
+      },
+      {
+        "name": "7",
+        "pixel": [
+          600,
+          456
+        ],
+        "height": 0,
+        "cell": [
+          37,
+          28
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 985,
+    "edge": [],
+    "events": [
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 2,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 7,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  },
+  {
+    "town": "Caer Vareth",
+    "row": 280,
+    "source": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "array": "sNorthroadCaerVarethEntrances",
+    "start": {
+      "name": "1",
+      "pixel": [
+        88,
+        584
+      ],
+      "height": 0,
+      "cell": [
+        5,
+        36
+      ],
+      "reachable": true
+    },
+    "entries": [
+      {
+        "name": "1",
+        "pixel": [
+          88,
+          584
+        ],
+        "height": 0,
+        "cell": [
+          5,
+          36
+        ],
+        "reachable": true
+      },
+      {
+        "name": "2",
+        "pixel": [
+          104,
+          328
+        ],
+        "height": 0,
+        "cell": [
+          6,
+          20
+        ],
+        "reachable": true
+      },
+      {
+        "name": "3",
+        "pixel": [
+          248,
+          328
+        ],
+        "height": 0,
+        "cell": [
+          15,
+          20
+        ],
+        "reachable": true
+      },
+      {
+        "name": "4",
+        "pixel": [
+          472,
+          328
+        ],
+        "height": 0,
+        "cell": [
+          29,
+          20
+        ],
+        "reachable": true
+      },
+      {
+        "name": "5",
+        "pixel": [
+          584,
+          328
+        ],
+        "height": 0,
+        "cell": [
+          36,
+          20
+        ],
+        "reachable": true
+      },
+      {
+        "name": "6",
+        "pixel": [
+          744,
+          296
+        ],
+        "height": 0,
+        "cell": [
+          46,
+          18
+        ],
+        "reachable": true
+      },
+      {
+        "name": "7",
+        "pixel": [
+          40,
+          552
+        ],
+        "height": 0,
+        "cell": [
+          2,
+          34
+        ],
+        "reachable": true
+      },
+      {
+        "name": "8",
+        "pixel": [
+          248,
+          536
+        ],
+        "height": 0,
+        "cell": [
+          15,
+          33
+        ],
+        "reachable": true
+      },
+      {
+        "name": "9",
+        "pixel": [
+          472,
+          552
+        ],
+        "height": 0,
+        "cell": [
+          29,
+          34
+        ],
+        "reachable": true
+      },
+      {
+        "name": "10",
+        "pixel": [
+          744,
+          520
+        ],
+        "height": 0,
+        "cell": [
+          46,
+          32
+        ],
+        "reachable": true
+      }
+    ],
+    "reachable_cells": 1756,
+    "edge": [
+      {
+        "cell": [
+          0,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          1
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          2
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          3
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          4
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          5
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          6
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          7
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          8
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          9
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          10
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          11
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          12
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          13
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          14
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          15
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          16
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          17
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          18
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          19
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          20
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          21
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          22
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          23
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          24
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          25
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          26
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          27
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          28
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          30
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          32
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          33
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          34
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          35
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          36
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          0,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          1,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          1,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          2,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          2,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          3,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          3,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          4,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          4,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          5,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          5,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          6,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          6,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          7,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          7,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          8,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          8,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          9,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          9,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          10,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          10,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          11,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          11,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          12,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          12,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          13,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          13,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          14,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          15,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          16,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          16,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          17,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          17,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          18,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          18,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          19,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          19,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          20,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          20,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          21,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          21,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          22,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          22,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          23,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          23,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          24,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          24,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          25,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          25,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          26,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          26,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          27,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          27,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          28,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          28,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          29,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          29,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          30,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          30,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          31,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          31,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          32,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          32,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          33,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          34,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          34,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          35,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          35,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          36,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          36,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          37,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          37,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          38,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          38,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          39,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          39,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          40,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          40,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          41,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          41,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          42,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          42,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          43,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          43,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          44,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          44,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          45,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          45,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          46,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          46,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          47,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          47,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          48,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          48,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          49,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          49,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          50,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          50,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          0
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          1
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          2
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          3
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          4
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          5
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          6
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          7
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          8
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          9
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          10
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          11
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          12
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          13
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          14
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          15
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          16
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          17
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          18
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          19
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          20
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          21
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          22
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          23
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          24
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          25
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          26
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          27
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          28
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          29
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          30
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          31
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          32
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          33
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          34
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          35
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          36
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      },
+      {
+        "cell": [
+          51,
+          37
+        ],
+        "kind": "walkable",
+        "behavior": 0,
+        "reached_from_primary": true
+      }
+    ],
+    "events": [
+      {
+        "id": 2,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 3,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 4,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 5,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 6,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 7,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 8,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 9,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      },
+      {
+        "id": 10,
+        "count": 1,
+        "reachable": true,
+        "touchable": true
+      }
+    ],
+    "evidence": "STATIC strict terrain-only reachability; no actors, gate conditions, dynamic state, native confirmation, or proof of exits."
+  }
+]

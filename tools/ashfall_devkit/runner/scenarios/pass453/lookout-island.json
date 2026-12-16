@@ -1,0 +1,90 @@
+{
+  "name": "lookout-island",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiShipMast",
+    "entrance": 0,
+    "xz": [
+      164,
+      348
+    ],
+    "flags": [
+      "0x925",
+      "0x8a0"
+    ],
+    "clear": [
+      "0x93e",
+      "0x927",
+      "0x928"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "lookout-talk"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "lookout-talk-next"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "lookout-mind"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "lookout-mind-next"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

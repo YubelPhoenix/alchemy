@@ -1,0 +1,10 @@
+{
+  "status": "static_pass",
+  "native_status": "unverified",
+  "enemy_rows": 183,
+  "reviewed_rows": 183,
+  "ability_rows": 540,
+  "resolved_slots": 1464,
+  "problems": [],
+  "review_only_rows_without_zero_pp_pressure": []
+}

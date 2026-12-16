@@ -1,0 +1,28 @@
+{
+  "id": "terrain_repeat",
+  "label": "TerrainRepeat",
+  "library": "docs/round273-evidence/Thatch-Seam-Fixture.tsv",
+  "composite": true,
+  "size": [
+    12,
+    10
+  ],
+  "seed": 11,
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "cobble"
+        }
+      ]
+    }
+  ],
+  "terrain_review": {
+    "strict": true,
+    "reviewed": {
+      "cobble": "b6f2b7151d0cce27469bc8a742a35067aa95f39d9728ddfdb0ae344543efcdca"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Nythera cliffside exterior: eastern-home door, in and back (reciprocal entrance 5)",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 5,
+  "xz": [
+   488,
+   568
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     488,
+     568,
+     4
+    ]
+   }
+  },
+  {
+   "shot": "outside"
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 1.4
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightEasternHome"
+   }
+  },
+  {
+   "shot": "inside"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 1.4
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     488,
+     568,
+     12
+    ]
+   }
+  },
+  {
+   "shot": "returned"
+  }
+ ]
+}

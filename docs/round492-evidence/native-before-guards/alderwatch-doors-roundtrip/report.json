@@ -1,0 +1,2660 @@
+{
+  "scenario": "R492 alderwatch-doors-roundtrip",
+  "rom_sha256": "51a7db18108e19aef96c833af83271bc4c764ad73022f42ddcc186f6c6d29306",
+  "elf_sha256": "ae090c12760c786225d3b12e10cf34b244dd3deb4ba13833336903f14ad07a68",
+  "scenario_sha256": "5a0562f80068a75b310307a8a126d14638e1fbe09e11ad424b1babc416be62bf",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      312,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            312,
+            632,
+            8
+          ],
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 312.0,
+        "y": 0.0,
+        "z": 632.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          168,
+          264
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 35,
+        "waypoints": [
+          [
+            328,
+            632
+          ],
+          [
+            328,
+            344
+          ],
+          [
+            312,
+            344
+          ],
+          [
+            312,
+            312
+          ],
+          [
+            280,
+            312
+          ],
+          [
+            280,
+            296
+          ],
+          [
+            264,
+            296
+          ],
+          [
+            264,
+            280
+          ],
+          [
+            248,
+            280
+          ],
+          [
+            248,
+            264
+          ],
+          [
+            168,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1742,
+        "x": 170.76651000976562,
+        "y": 0.0,
+        "z": 266.1319274902344,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          312,
+          632
+        ],
+        [
+          211,
+          323,
+          632
+        ],
+        [
+          211,
+          323,
+          632
+        ],
+        [
+          211,
+          323,
+          597
+        ],
+        [
+          211,
+          323,
+          563
+        ],
+        [
+          211,
+          323,
+          528
+        ],
+        [
+          211,
+          323,
+          496
+        ],
+        [
+          211,
+          323,
+          494
+        ],
+        [
+          211,
+          323,
+          479
+        ],
+        [
+          211,
+          323,
+          479
+        ],
+        [
+          211,
+          323,
+          479
+        ],
+        [
+          211,
+          323,
+          479
+        ],
+        [
+          211,
+          329,
+          479
+        ],
+        [
+          211,
+          329,
+          445
+        ],
+        [
+          211,
+          329,
+          410
+        ],
+        [
+          211,
+          329,
+          376
+        ],
+        [
+          211,
+          329,
+          353
+        ],
+        [
+          211,
+          329,
+          348
+        ],
+        [
+          211,
+          329,
+          348
+        ],
+        [
+          211,
+          318,
+          346
+        ],
+        [
+          211,
+          318,
+          346
+        ],
+        [
+          211,
+          318,
+          322
+        ],
+        [
+          211,
+          318,
+          316
+        ],
+        [
+          211,
+          318,
+          316
+        ],
+        [
+          211,
+          292,
+          314
+        ],
+        [
+          211,
+          284,
+          314
+        ],
+        [
+          211,
+          284,
+          314
+        ],
+        [
+          211,
+          284,
+          302
+        ],
+        [
+          211,
+          284,
+          302
+        ],
+        [
+          211,
+          271,
+          299
+        ],
+        [
+          211,
+          267,
+          298
+        ],
+        [
+          211,
+          267,
+          298
+        ],
+        [
+          211,
+          267,
+          286
+        ],
+        [
+          211,
+          267,
+          286
+        ],
+        [
+          211,
+          256,
+          282
+        ],
+        [
+          211,
+          251,
+          282
+        ],
+        [
+          211,
+          251,
+          282
+        ],
+        [
+          211,
+          251,
+          270
+        ],
+        [
+          211,
+          251,
+          270
+        ],
+        [
+          211,
+          217,
+          266
+        ],
+        [
+          211,
+          183,
+          266
+        ],
+        [
+          211,
+          173,
+          266
+        ],
+        [
+          211,
+          171,
+          266
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchInn",
+          "near": [
+            296,
+            184,
+            10
+          ]
+        },
+        "label": "Inn door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 212,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1906,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "inn-inside"
+      },
+      "file": "inn-inside.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          296,
+          232
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 1935,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          212,
+          296,
+          184
+        ],
+        [
+          211,
+          168,
+          264
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            168,
+            264,
+            12
+          ]
+        },
+        "label": "Inn exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 2055,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "inn-back"
+      },
+      "file": "inn-back.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          280,
+          232
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 10,
+        "waypoints": [
+          [
+            280,
+            264
+          ],
+          [
+            280,
+            232
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 2271,
+        "x": 275.20147705078125,
+        "y": 0.0,
+        "z": 235.9767303466797,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          168,
+          264
+        ],
+        [
+          211,
+          203,
+          264
+        ],
+        [
+          211,
+          237,
+          264
+        ],
+        [
+          211,
+          268,
+          264
+        ],
+        [
+          211,
+          275,
+          264
+        ],
+        [
+          211,
+          275,
+          264
+        ],
+        [
+          211,
+          275,
+          241
+        ],
+        [
+          211,
+          275,
+          236
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchItemShop",
+          "near": [
+            72,
+            184,
+            10
+          ]
+        },
+        "label": "ItemShop door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 213,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2435,
+        "x": 72.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "item_shop-inside"
+      },
+      "file": "item_shop-inside.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          72,
+          232
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 3,
+        "sequence_result": 0,
+        "frame": 2463,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          213,
+          72,
+          184
+        ],
+        [
+          211,
+          280,
+          232
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            280,
+            232,
+            12
+          ]
+        },
+        "label": "ItemShop exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 3,
+        "sequence_result": 0,
+        "frame": 2583,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "item_shop-back"
+      },
+      "file": "item_shop-back.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          456,
+          264
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 14,
+        "waypoints": [
+          [
+            376,
+            232
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            440,
+            248
+          ],
+          [
+            440,
+            264
+          ],
+          [
+            456,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 3,
+        "sequence_result": 0,
+        "frame": 2944,
+        "x": 452.9002685546875,
+        "y": 0.0,
+        "z": 260.8720703125,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          280,
+          232
+        ],
+        [
+          211,
+          315,
+          232
+        ],
+        [
+          211,
+          349,
+          232
+        ],
+        [
+          211,
+          368,
+          232
+        ],
+        [
+          211,
+          372,
+          232
+        ],
+        [
+          211,
+          372,
+          232
+        ],
+        [
+          211,
+          372,
+          243
+        ],
+        [
+          211,
+          372,
+          243
+        ],
+        [
+          211,
+          406,
+          246
+        ],
+        [
+          211,
+          430,
+          246
+        ],
+        [
+          211,
+          436,
+          246
+        ],
+        [
+          211,
+          436,
+          246
+        ],
+        [
+          211,
+          436,
+          258
+        ],
+        [
+          211,
+          436,
+          258
+        ],
+        [
+          211,
+          449,
+          258
+        ],
+        [
+          211,
+          453,
+          258
+        ],
+        [
+          211,
+          453,
+          261
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchHall",
+          "near": [
+            168,
+            200,
+            10
+          ]
+        },
+        "label": "Hall door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 214,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3108,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "hall-inside"
+      },
+      "file": "hall-inside.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "walk_to": [
+          168,
+          248
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 3137,
+        "x": 456.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          214,
+          168,
+          200
+        ],
+        [
+          211,
+          456,
+          264
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            456,
+            264,
+            12
+          ]
+        },
+        "label": "Hall exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 3257,
+        "x": 456.0,
+        "y": 0.0,
+        "z": 264.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "shot": "hall-back"
+      },
+      "file": "hall-back.png"
+    },
+    {
+      "i": 25,
+      "step": {
+        "walk_to": [
+          104,
+          408
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 34,
+        "waypoints": [
+          [
+            456,
+            280
+          ],
+          [
+            424,
+            280
+          ],
+          [
+            424,
+            344
+          ],
+          [
+            408,
+            344
+          ],
+          [
+            408,
+            376
+          ],
+          [
+            392,
+            376
+          ],
+          [
+            392,
+            424
+          ],
+          [
+            104,
+            424
+          ],
+          [
+            104,
+            408
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 4105,
+        "x": 106.84051513671875,
+        "y": 0.0,
+        "z": 410.8900909423828,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          456,
+          264
+        ],
+        [
+          211,
+          456,
+          275
+        ],
+        [
+          211,
+          456,
+          275
+        ],
+        [
+          211,
+          433,
+          275
+        ],
+        [
+          211,
+          428,
+          275
+        ],
+        [
+          211,
+          428,
+          275
+        ],
+        [
+          211,
+          426,
+          309
+        ],
+        [
+          211,
+          426,
+          333
+        ],
+        [
+          211,
+          426,
+          340
+        ],
+        [
+          211,
+          426,
+          340
+        ],
+        [
+          211,
+          414,
+          340
+        ],
+        [
+          211,
+          414,
+          340
+        ],
+        [
+          211,
+          410,
+          364
+        ],
+        [
+          211,
+          410,
+          372
+        ],
+        [
+          211,
+          410,
+          372
+        ],
+        [
+          211,
+          398,
+          372
+        ],
+        [
+          211,
+          398,
+          372
+        ],
+        [
+          211,
+          394,
+          405
+        ],
+        [
+          211,
+          394,
+          418
+        ],
+        [
+          211,
+          394,
+          421
+        ],
+        [
+          211,
+          394,
+          421
+        ],
+        [
+          211,
+          360,
+          421
+        ],
+        [
+          211,
+          325,
+          421
+        ],
+        [
+          211,
+          291,
+          422
+        ],
+        [
+          211,
+          256,
+          422
+        ],
+        [
+          211,
+          222,
+          422
+        ],
+        [
+          211,
+          187,
+          422
+        ],
+        [
+          211,
+          152,
+          422
+        ],
+        [
+          211,
+          118,
+          422
+        ],
+        [
+          211,
+          109,
+          422
+        ],
+        [
+          211,
+          109,
+          422
+        ],
+        [
+          211,
+          109,
+          413
+        ],
+        [
+          211,
+          109,
+          411
+        ],
+        [
+          211,
+          107,
+          411
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchWestHome",
+          "near": [
+            152,
+            232,
+            10
+          ]
+        },
+        "label": "WestHome door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 215,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4269,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "shot": "west_home-inside"
+      },
+      "file": "west_home-inside.png"
+    },
+    {
+      "i": 29,
+      "step": {
+        "walk_to": [
+          152,
+          280
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 5,
+        "sequence_result": 0,
+        "frame": 4296,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 408.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          215,
+          152,
+          232
+        ],
+        [
+          211,
+          104,
+          408
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 30,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            104,
+            408,
+            12
+          ]
+        },
+        "label": "WestHome exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 5,
+        "sequence_result": 0,
+        "frame": 4416,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 408.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 32,
+      "step": {
+        "shot": "west_home-back"
+      },
+      "file": "west_home-back.png"
+    },
+    {
+      "i": 33,
+      "step": {
+        "walk_to": [
+          248,
+          424
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            104,
+            424
+          ],
+          [
+            248,
+            424
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 5,
+        "sequence_result": 0,
+        "frame": 4648,
+        "x": 243.92462158203125,
+        "y": 0.0,
+        "z": 421.8888702392578,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          104,
+          408
+        ],
+        [
+          211,
+          104,
+          419
+        ],
+        [
+          211,
+          104,
+          419
+        ],
+        [
+          211,
+          138,
+          422
+        ],
+        [
+          211,
+          172,
+          422
+        ],
+        [
+          211,
+          207,
+          422
+        ],
+        [
+          211,
+          236,
+          422
+        ],
+        [
+          211,
+          244,
+          422
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 34,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 35,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchWeaponShop",
+          "near": [
+            136,
+            184,
+            10
+          ]
+        },
+        "label": "WeaponShop door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 216,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4814,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "shot": "weapon_shop-inside"
+      },
+      "file": "weapon_shop-inside.png"
+    },
+    {
+      "i": 37,
+      "step": {
+        "walk_to": [
+          136,
+          232
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 4844,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          216,
+          136,
+          184
+        ],
+        [
+          211,
+          248,
+          424
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 38,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 39,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            248,
+            424,
+            12
+          ]
+        },
+        "label": "WeaponShop exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 4964,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 40,
+      "step": {
+        "shot": "weapon_shop-back"
+      },
+      "file": "weapon_shop-back.png"
+    },
+    {
+      "i": 41,
+      "step": {
+        "walk_to": [
+          472,
+          392
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 17,
+        "waypoints": [
+          [
+            472,
+            424
+          ],
+          [
+            472,
+            392
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 6,
+        "sequence_result": 0,
+        "frame": 5348,
+        "x": 469.42431640625,
+        "y": 0.0,
+        "z": 395.9767303466797,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          248,
+          424
+        ],
+        [
+          211,
+          283,
+          424
+        ],
+        [
+          211,
+          317,
+          424
+        ],
+        [
+          211,
+          352,
+          424
+        ],
+        [
+          211,
+          386,
+          424
+        ],
+        [
+          211,
+          421,
+          424
+        ],
+        [
+          211,
+          455,
+          424
+        ],
+        [
+          211,
+          466,
+          424
+        ],
+        [
+          211,
+          469,
+          424
+        ],
+        [
+          211,
+          469,
+          424
+        ],
+        [
+          211,
+          469,
+          401
+        ],
+        [
+          211,
+          469,
+          396
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 42,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 43,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchEastHome",
+          "near": [
+            104,
+            216,
+            10
+          ]
+        },
+        "label": "EastHome door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 217,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5512,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 44,
+      "step": {
+        "shot": "east_home-inside"
+      },
+      "file": "east_home-inside.png"
+    },
+    {
+      "i": 45,
+      "step": {
+        "walk_to": [
+          104,
+          264
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 7,
+        "sequence_result": 0,
+        "frame": 5540,
+        "x": 472.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          217,
+          104,
+          216
+        ],
+        [
+          211,
+          472,
+          392
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 46,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 47,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            472,
+            392,
+            12
+          ]
+        },
+        "label": "EastHome exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 7,
+        "sequence_result": 0,
+        "frame": 5660,
+        "x": 472.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 48,
+      "step": {
+        "shot": "east_home-back"
+      },
+      "file": "east_home-back.png"
+    },
+    {
+      "i": 49,
+      "step": {
+        "walk_to": [
+          200,
+          568
+        ],
+        "map": "alderwatch/exterior",
+        "avoid": [
+          [
+            344,
+            552
+          ],
+          [
+            376,
+            360
+          ],
+          [
+            120,
+            408
+          ],
+          [
+            392,
+            264
+          ],
+          [
+            296,
+            552
+          ],
+          [
+            456,
+            568
+          ],
+          [
+            488,
+            280
+          ],
+          [
+            360,
+            408
+          ],
+          [
+            152,
+            456
+          ],
+          [
+            312,
+            488
+          ]
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_Alderwatch",
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "route": {
+        "cells": 29,
+        "waypoints": [
+          [
+            472,
+            440
+          ],
+          [
+            456,
+            440
+          ],
+          [
+            456,
+            552
+          ],
+          [
+            440,
+            552
+          ],
+          [
+            440,
+            568
+          ],
+          [
+            200,
+            568
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 7,
+        "sequence_result": 0,
+        "frame": 6476,
+        "x": 202.6463165283203,
+        "y": 0.0,
+        "z": 564.7200012207031,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          472,
+          392
+        ],
+        [
+          211,
+          472,
+          427
+        ],
+        [
+          211,
+          472,
+          435
+        ],
+        [
+          211,
+          472,
+          435
+        ],
+        [
+          211,
+          461,
+          435
+        ],
+        [
+          211,
+          461,
+          435
+        ],
+        [
+          211,
+          458,
+          469
+        ],
+        [
+          211,
+          458,
+          503
+        ],
+        [
+          211,
+          458,
+          538
+        ],
+        [
+          211,
+          458,
+          547
+        ],
+        [
+          211,
+          458,
+          547
+        ],
+        [
+          211,
+          446,
+          550
+        ],
+        [
+          211,
+          443,
+          550
+        ],
+        [
+          211,
+          443,
+          550
+        ],
+        [
+          211,
+          443,
+          562
+        ],
+        [
+          211,
+          443,
+          562
+        ],
+        [
+          211,
+          408,
+          562
+        ],
+        [
+          211,
+          373,
+          562
+        ],
+        [
+          211,
+          352,
+          562
+        ],
+        [
+          211,
+          352,
+          562
+        ],
+        [
+          211,
+          352,
+          562
+        ],
+        [
+          211,
+          352,
+          565
+        ],
+        [
+          211,
+          317,
+          565
+        ],
+        [
+          211,
+          283,
+          565
+        ],
+        [
+          211,
+          248,
+          565
+        ],
+        [
+          211,
+          214,
+          565
+        ],
+        [
+          211,
+          205,
+          565
+        ],
+        [
+          211,
+          203,
+          565
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 50,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 51,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AlderwatchSouthHome",
+          "near": [
+            104,
+            200,
+            10
+          ]
+        },
+        "label": "SouthHome door leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 218,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 6641,
+        "x": 104.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 52,
+      "step": {
+        "shot": "south_home-inside"
+      },
+      "file": "south_home-inside.png"
+    },
+    {
+      "i": 53,
+      "step": {
+        "walk_to": [
+          104,
+          248
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 8,
+        "sequence_result": 0,
+        "frame": 6670,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 568.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          218,
+          104,
+          200
+        ],
+        [
+          211,
+          200,
+          568
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 54,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 55,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "near": [
+            200,
+            568,
+            12
+          ]
+        },
+        "label": "SouthHome exit returns outside its door"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 8,
+        "sequence_result": 0,
+        "frame": 6790,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 568.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 56,
+      "step": {
+        "shot": "south_home-back"
+      },
+      "file": "south_home-back.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round492/native/alderwatch-doors-roundtrip/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 211,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 312.0,
+    "y": 0.0,
+    "z": 632.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 56,
+    "state": {
+      "flags": {},
+      "scene": 211,
+      "entrance": 8,
+      "sequence_result": 0,
+      "frame": 6790,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 568.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "03d4cb732a538a149c09d32834e2939669d3d1dcd270a5a38c28fec2a5929d15",
+    "inputs": 286
+  }
+}

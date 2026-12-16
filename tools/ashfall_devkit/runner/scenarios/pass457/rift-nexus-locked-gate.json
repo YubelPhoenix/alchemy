@@ -1,0 +1,68 @@
+{
+  "name": "rift-nexus-locked-gate",
+  "note": "Diagnostic at the north gate, both flags clear. Check lock and nontrapping departure.",
+  "requires_symbols": [
+    "MsgRiftNexusGate",
+    "SceneId_UmbralNexus"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      328,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8f6",
+      "0xb6e",
+      "0xb6f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "dialogue": "open",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 0
+        }
+      }
+    },
+    {
+      "shot": "gate-locked"
+    },
+    {
+      "free": true,
+      "max": 6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "gate-retreat"
+    }
+  ]
+}

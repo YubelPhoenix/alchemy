@@ -1,0 +1,74 @@
+{
+  "name": "Lalivero_SarahAshExchange",
+  "doc": "Optional pre-farewell exchange only while both actors are at their normal post-Venus anchors.",
+  "actors": [
+    "ACTOR_LALIVERO_ASH_JENNA",
+    "ACTOR_LALIVERO_SARAH",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        152,
+        264
+      ]
+    },
+    {
+      "face": "ACTOR_LALIVERO_SARAH",
+      "toward": "ACTOR_LALIVERO_ASH_JENNA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_LALIVERO_ASH_JENNA",
+      "toward": "ACTOR_LALIVERO_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_LALIVERO_SARAH",
+      "msg": "MsgSarahAshQuestion"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_LALIVERO_ASH_JENNA",
+      "msg": "MsgAshSarahReply"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_LALIVERO_SARAH",
+      "msg": "MsgSarahAshResolve"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_LALIVERO_ASH_JENNA",
+      "msg": "MsgAshSarahTaunt"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_LALIVERO_SARAH",
+      "msg": "MsgSarahAshEnd"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_LALIVERO_SARAH",
+      "dir": "SOUTH"
+    },
+    {
+      "face": "ACTOR_LALIVERO_ASH_JENNA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

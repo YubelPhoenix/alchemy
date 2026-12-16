@@ -1,0 +1,81 @@
+{
+  "name": "round75-ash-jenna-lalivero-coda",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      128,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x88d"
+    ],
+    "clear": [
+      "0xa0a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0a": 0
+        },
+        "actor_xz": {
+          "26": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 26
+      }
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa0a": 1
+        }
+      },
+      "press": "A",
+      "max": 120,
+      "hold": 0.16,
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0a": 1
+        }
+      }
+    },
+    {
+      "shot": "coda-complete"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "scenario": "capital-smoke-night",
+  "rom_sha256": "4622353d1a5496574fb3a62d15e209e5933e3ff2dad4f2d0ba6d8f3d86b7f081",
+  "elf_sha256": "bd30b0549d722fb64a4e13d60e8abf7958d7366476b6e410ddba6245f25dd364",
+  "scenario_sha256": "61199d7d131581e9457a53ebfae26f7cfc5b8fb91ee665641617fe3002056364",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      648,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 648.0,
+    "y": 0.0,
+    "z": 248.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "peak_smoke": 1,
+  "positive_samples": 200,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "menu_clock_ticks": 0,
+  "rise_span": 10.0,
+  "complete_lifetimes": 0,
+  "scale_states": [
+    16384,
+    24576,
+    32768,
+    40960
+  ],
+  "error": "AssertionError('native scale envelope differs')",
+  "status": "failed"
+}

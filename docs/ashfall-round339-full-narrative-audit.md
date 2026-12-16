@@ -1,0 +1,123 @@
+# Ashfall — Round 339 narrative audit
+
+Pass 459. Audited committed base `315374f8e9c555da96510c94de0b37d1a5381463` plus the uncommitted Sarah/Ash Jenna candidate (exact patch included; SHA-256 `4e8af8bbdc2751d5807e3e2af6cb79afacf3065ab0febe2bce188dc0f796a3b0`). Audit is read-only with respect to game source after that candidate. No main merge, push, protected canon edit, waiver or natural mandatory run. The current candidate is not yet a completed implementation: witness native diagnostic passed, follow-up navigation failed.
+
+## 1. Scope and actual execution
+
+- `python tools/ashfall_devkit/narrativeforge.py /mnt/data/r339-audit/full-plan.json --out /mnt/data/r339-audit/full-narrativeforge.json` — exit 0. All 99 C scene roots; 504 fingerprinted dependencies, zero changed inputs; 19 encounter groups. This checks only explicitly declared contracts, not all possible chronology.
+- `python tools/ashfall_devkit/narrativeforge.py /mnt/data/r339-audit/expanded-plan.json --out /mnt/data/r339-audit/expanded-narrativeforge.json` — exit 0. Two callback contracts (Sarah/Ash follow-up and Aja/Ash docks merchant callback); nine explicit chronology milestones; eight source-mapped voice samples, 49 sampled message occurrences (alternate introductions counted separately). All static_pass. Not a literary-quality grade. Native/author status unverified by the forge.
+- `python tools/qa/narrative/engine.py report --out /mnt/data/r339-audit/continuity` — exit 0, 2 proven-class, 56 review-class, 1 intentional mystery. `python tools/qa/narrative/engine.py check` — exit 1; both mechanical findings retain raw status, no baseline changes. See adjudication below.
+- `python tools/qa/beat_validator.py` — 18 threads, 31 beats, five concealed subjects, three protected files, zero errors. `python tools/qa/encounter_ledger.py` — 19 indexed groups, zero source/structure errors; incomplete coverage.
+- `python tools/dark_story/check_story_contract.py` — 8,526 static contracts passed; `python tools/dark_story/check_heart_canon.py` — 280 protected messages, zero violations; `python tools/dark_story/verify_effective_catalogue.py --report /mnt/data/r339-audit/catalogue-verification.json` — 13,487 ordered slots, 6,991 registered TSV rows, exact overrides checked, historical null ID 11347 retained.
+- Supplemental read-only inventory uses actual Narrative Continuity Engine displays and full catalogue parser. 99 scene units, 4,652 modeled display occurrences, 4,413 unique modeled contexts, of which 2,738 rewritten, 1,561 added, 114 unchanged (relative to its pinned vanilla parser). Raw direct named references across 139 .c/.inc scene files: 5,703 unique; 1,388 outside modeled display contexts; union 5,801 contexts. The model's name-keyed catalogue parses 6,529 contexts versus 13,487 full numeric slots; neither metric establishes all sequential, numeric, dynamic helper, actor placement, battle or runtime speech coverage. The per-scene inventories are complete outputs of those scans, not manual acceptance of every line. All 21 current location manifest purposes inventoried. Generated quest helper messages manually sampled below because they are a coverage limitation.
+- Host batch: `python -m pytest -q tools/ashfall_devkit/test_narrativeforge.py tools/qa/test_encounter_ledger.py tools/qa/test_narrative_engine.py tools/qa/test_pass457_pursuit_gap.py` — 58 collected; timed out after 44 passing progress marks and one failure mark; no final pytest summary. Strict engine check separately reproduced the two unbaselined findings. No broad test pass claim.
+
+## 2. Mechanical findings: investigate, do not erase
+
+| Finding | Source adjudication | Disposition |
+|---|---|---|
+| `NCE-contradictory-state-MsgVeylanMedicalMainlandOffer-Lalivero_OfferCoastalReliefBoat` | The implication `DISPATCH_ACCEPTED -> EAST_DOCK` is historical, not a permanent state invariant. `quest_veylan_dispatch.inc:28–31` sets accepted at eastern dock; `field/field/naval_pilot.inc:362–363` explicitly sets or clears east-dock according to the landing dock. `lalivero.c:348–362` intentionally tests the mainland return. R238 recorded an earned dispatch, mainland return, Vial collection and eastbound delivery in a 91-step diagnostic after seeded ship eligibility; R338 verified current-build east-berth 0→1→0. | Strong evidence of model false positive. Preserve quest; review temporal/mutable flag semantics. Retain strict failure until model corrected with focused regression. |
+| `NCE-name-before-learned-Heart-MsgSurveyCrewHeartQuestion` | `kalay.c:810` region (MsgWeyardPairKalayMystery) explicitly calls her Heart in Isaac's presence. The same encounter sets `PAIR_SURVEY` at 835. `Kalay_TunnelSurveyAvailable` requires that flag; the tunnel scene sets `TUNNEL_SURVEY` at 890; private return sets `HEART_RETURN` at 1017. `survey_excavation_scene.inc:97–101` gates the question on both latter flags plus compared channel and returned tools. The engine's draft Heart name rule recognizes only the later `DARK_HEART_MET`. | Strong evidence of incomplete knowledge model on normal earned path. Verify all setters and old-save branch before adding approved alternative learned marker. Don't invent another introduction or modify protected speech. |
+
+Both triggering code regions predate the current Sarah patch (which modifies other functions). No claim that all runtime paths are proven. The raw report remains unchanged. The strict gate is NOT green.
+
+### Remaining findings inventory
+
+56 review findings = 39 orphan candidates (23 reserved, 6 debug, 3 enemy names, 1 area label, 6 dialogue candidates), seven character gaps, six mixed vanilla/rewritten scene findings, two Kegare reference-not-shown items, one Sarah family-word heuristic, one duplicate Empyror heuristic. 33 review IDs already in baseline; 23 not in baseline, not necessarily newly introduced. The approved single Empyror line is an intentional mystery; preserve it. Sarah's line `MsgWeyardSarahLaliveroHome` says she is looking for her family but does not state the exact relationship; preserve uncertainty, review surrounding scene, no forced reveal. Orphan dialogue candidates (Heart/Rift recognition, early Heart recall pair, early Kegare recall, early Mystery recall, Sanctum order) require raw references, sequential ID, retired ledger and battle/UI checks before pruning. Reserved or enemy labels are not disposable dialogue. Kegare fact references `MsgWeyardEarlyKegareRecall` and `...Mia` require reconciliation with later approved callback replacements, not automatic restoration.
+
+## 3. Campaign-wide editorial review queue
+
+These are source-based priorities informed by the current story spine, actual source inventories and prior approved evidence, not a connected playthrough or complete manual line edit. Author owns natural campaign and scoped mandatory fixes. No numerical rewrite quota.
+
+| Campaign portion | Keep / actual established material | Remaining editorial and verification question |
+|---|---|---|
+| Vale storm / adulthood | Family, rescue, grief, ordinary life; Ash Jenna superboss optional only | Contrast tragedy with recognizable family warmth. Respect previously accepted progression; remaining ordinary inn / earned return and adult presentation. |
+| Sol Sanctum | Stolen Stars, captivity, Felix receives Stars, no physical Alex intervention; accepted | Protect. No added watcher, no arbitrary reconstruction. |
+| Vault | Ivan's own concerns, local mystery, Sarah's investigation; accepted | Sarah's name acquisition marker absent from draft canon; verify actual first named introduction and optional knowledge without rewriting accepted Vault. |
+| Goma | Bridge and crate action, looters independent, Ivan rejoins | Earned rescue and reward retry; maintain local cause, never make all looters Aja's agents. |
+| Bilibin / McCoy | Local hardship, Ash Jenna lure and fallback, Aja leverage | Confirm alternate first encounters really mutually exclusive; distinguish local problems and children from generic bleakness. |
+| Kolima / Tret | Curse, root defense and Laurel; Holly/ordinary inhabitants | Preserve distinct local identity, real defeat/retry and cure consequences. Hollow Roots is Claude's optional scope. |
+| Imil / Mercury | Mia's life and duty, Menardi exchange, lighthouse event | Mixed-text heuristic is not proof of tonal defect. Preserve healing, agency, original scenes. No Alex insertion. |
+| Mogall | Kegare watches/mimics Mia; rescue choices | Actual first encounter and witness consequences; reconcile obsolete callback anchors and maintain separation from Felix. |
+| Fuchin / Xian | Trial, learning, Heart/??? first contact or Altin alternative, Aja/Kegare relief exchange | Alternate contact static pass; review whether pursuit and local training breathe between antagonist scenes. Protect Xian civilian lines restored earlier. |
+| Altin | Flood recovery, relief route, Kegare impersonation, alternate first pair | Distinguish witnessed medicine incident, supply docket and unproven employer. Native earned continuous route. Avoid rebuilding solved flooding puzzle. |
+| Lamakan / Lama | Original desert, Hama, Ash Jenna second meeting, Manticore | Avoid replaying intro or contradicting fallback; preserve post-Manticore name gate. Active villains fill pursuit gap without direct Felix contact. |
+| Kalay / tunnel / Hammet | Cargo and wages, palace pair, map discrepancy, Heart independent visit, Sarah, revised caravan warning | High exposition density. Aja institutional leverage justified; repeated paperwork handoffs need physical consequences. Mia native speaker branch still open. Heart learned-name model and optional private return important. |
+| Karagol / Tolbi | Ship crossing, docks decoy, Sarah/Aja exchange, Aja/Ash exchange, Colosso | Preserve cheerful gambling and competition. Avoid second introduction. Aja/Ash merchant callback static pass; alternate approaches still open. Ash Jenna absence gap review is not an instruction to add encounters everywhere. |
+| Altmiller / Babi | Fixed cave; Babi motive, Sheba's captivity/release, Aja and commander courtyard | Keep original local purpose and distinct ambition; custody chronology and independence of private requests. Existing courtyard scene static chronology pass; east approach remains issue. |
+| Gondowan / Suhalla | Guard consequences, medicine destruction, reserve choice, Heart challenge, Jezera's optional aid | Prioritize real consequences and credible alternatives; preserve existing treatment flag and R334 branches. No forced romance. Mandatory earned path author-owned. |
+| Lalivero | Sarah's lead, Ash Jenna departure, Kegare confrontation, injured guard and independent relief vessel | R339 candidate witness/follow-up pending native completion. Keep route knowledge and post-Venus chronology gated. Maintain distinction of three original characters and local citizens. |
+| Venus / ending | Isaac/Felix reunion, Sheba's fall, ??? exterior, Garet farewell, Black Orb, original ending | Preserve protected speeches and uncertainty; player must have enough causal evidence without final identity reveal. Ending and final natural play deferred, not passed. |
+
+## 4. Every current location manifest and new regional story
+
+All 21 manifest entries are included in the location inventory. Below are editorial review directions, not acceptance findings; installed source and recent verified accomplishments override older manifest notes. Claude-owned locations remain read-only; deferred and accepted maps not reopened.
+
+| Location | Narrative value / next issue |
+|---|---|
+| Alderwatch | Accepted development: refuge and Aja anchor. Preserve everyday life and current art; only retained earned release checks. |
+| Blackmere | Accepted development: ration injustice, child theft and persistence. Preserve distinct voices and consequences; no blanket rework. |
+| Northern Waystation | Claude: winter refuge/allocation, local need; retain optional arrival and approved doors. |
+| Mournhollow | Deferred: memorial and abandoned settlement; respect review hold. |
+| Forsaken Parish | Deferred: religious conflict, distinct community and hearing; do not rewrite without reopened assignment. |
+| Veilrest | Deferred: displaced sanctuary and family reunion; preserve approval recovery hold. |
+| Forgotten Gaol | Existing detention/intake/archive, lower Move/Force rescue and supply wing; R332 repair proven. Expand prisoner-centered physical rescue and resulting visible freedom; not another annex or investigation-only record. |
+| Ossuary | Claude: burial, guardian, memorial and choice. Preserve existing links with Blackmere/Gaol. |
+| Sunken Aqueduct | Claude: waterworks and deliberate isolation; make restored water the consequence, preserve mechanism and lore. |
+| Hollow Roots | Claude: Kolima aftermath and roots; distinguish residual harm from another generic dark dungeon. |
+| Survey Cavern | Existing crew recovery and Sarah/Heart exchange; name finding above, actual previous meetings, actor approaches and author review. Don't redesign accepted art. |
+| Buried Observatory | Tundaria-inspired tower, four maps, lens/relay; R330 clue update. Instruments should demonstrate historical observations physically, not just another log. Do not equate facility with final convergence explanation. |
+| Forbidden Sanctum | Four rites and guardian installed; use seals and altered architecture to convey why knowledge was confined, not lore monologue. |
+| Umbral Rift / Harmel | R336 assembled bridges, R337 new Nexus supports. Show physical convergence, visible local stabilization and limits. Retain Atropos as optional independent encounter and Wraith canon. |
+| Nythera | Claude exterior; Jezera narrative, Jenei light facility and containment. Permanent moonlight and concealed species; approved first encounter retained. |
+| Eldermere | Named/sealed petition exists, credible immediate stakes. Review actual differing consequences (see below). Keep ordinary agriculture and food, not only levies. |
+| Caer Vareth | Existing hearing, roll, writ, refuge, family return. Need inhabited capital with families visibly able to testify and consequences of competing seals; keep R261 outcome. |
+| Dunrath Citadel | Three floors, gate, clerk, captain and record. R335 furnishings; add actual divided guards, prisoner release, meaningful Psynergy/combat and aftermath, not more copies. |
+| Hollow Crown | Two burials, carver, physical Reveal gate, memorial. Preserve direct clues; expand ruins as evidence rather than third testimony office. |
+| Sepulcher of Kings | Epitaphs, Force, threshold oath and reward; R258 clue. Make royal architecture communicate oath and guarded passage. Keep culprit/destination unconfirmed. |
+| Existing optional areas | Vault Cave, Lunpa and other retained vanilla extras: scoped actual puzzle/reward/voice defects; no mandatory takeover. |
+
+Maritime/Port Veylan: registered return voyage and medical consequence already verified in R238; R338 current ROM route. It has a real supply objective. Do not confuse relief vessel with Lemurian ship. Namaris terrain and access remain Claude-owned provisional development, not new story facts. Regional dedicated sites await geographic coordination.
+
+### Concrete new content findings
+
+**Varethia choice payoff — high priority.** `quest_eldermere_levy.inc:19–26` sets NAMED only for signed branch, both set RESOLVED. `quest_varethia_hearing.inc:9–19` grants the same admission after filed + archive on both. `quest_caer_refuge.inc` shelter contribution is independent; the NAMED flag controls the resident text. `quest_varethia_return.inc:9–22` sets the same return flag with distinct named/sealed text. A full source search for `FLAG_ELDERMERE_LEVY_NAMED` finds these branch reads and the setter, not a branch-specific physical patrol intervention. The existing dialogue has credible stakes (miller risks patrol; sealed evidence harder to win) and genuine differing NPC responses; do not call it entirely fake. But both route costs converge, so deepen tangible protection/obstacle/visible civic consequences without punishing a legitimate choice. This directly addresses Claude's false-choice and paperwork concerns. Use Quest Factory, Progressionforge, Narrativeforge and Eventforge as gameplay work, not new lore or another levy fetch chain.
+
+**Varethia partial answer — protect.** Current messages state two burials, a dead king's voice from sealed vault, two crowns, a guarded threshold and no named culprit. `MsgVarethiaReturnIsaac` says someone *may* have opened it; `MsgVarethiaReturnAgain` explicitly leaves culprit unknown. `MsgVarethiaReturnMother` gives a personal payoff (the son's coat and court hearing). These are genuine incremental clues and stakes. Do not rewrite as if missing. Show them through environment, prisoner actions and public reaction; don't declare Kegare or the commander caused the royal collapse without approval.
+
+**Wraith repetition — editorial review, not canon break.** `UmbralRift_WraithApproach` names Ivan and he asks how she knows his name. `UmbralRift_RitualGreeting` on APPROACHED branch again uses `MsgRiftWraithRitualIvan` (same question), though the intervening recognition line only mentions eyes. Distinguish his continued confusion from a repeated introduction; improve callback only within unprotected text, preserve "Dad...", original protected pages, no early recognition of future Karis. Review natural bypass and prior encounter combinations. No Wraith outside Rift.
+
+**Sarah follow-up — current R339 candidate.** Explicit witness and one-shot follow-up flags, no forced meeting on missed paths. Native witnessed exchange and save/reload passed (19 steps, diagnostic seeded eligibility). Follow-up using that save failed to walk from (120.9,255.5) to (152,260); not verified. Do not claim follow-up complete. Resolve actor traversal/alternate approach and no-witness/departed controls. Candidate and failure receipts retained separately. No unrelated source patch made by audit.
+
+## 5. Original cast and relationship coverage
+
+Narrativeforge coverage: 10 indexed character identities, 45 unordered possible pairings; 14 have one or more indexed co-participation groups, 31 unaudited. Co-participation is not evidence of direct conversation, earned mutual knowledge or chronological order. Zero indexed Wraith and Atropos pair groups despite real encounters; ledger scope incomplete, not evidence that scenes absent. Index relevant encounters before writing more. No requirement for every pair to meet.
+
+| Cast | Current direction / outstanding |
+|---|---|
+| Isaac and party | Maintain practical Isaac, blunt Garet, curious Ivan, firm/caring Mia, excitable Kraden; no one voice or late knowledge in early scene. Pursuit gap and author-owned run. |
+| Aja | Preserve institutional/economic leverage, Yatagarasu canon and concealed identity. Independent scenes with Kegare, Sarah, ???, Ash Jenna already exist; do not duplicate. Make resource outcomes visible and reduce repetitive intermediaries. |
+| Ash Jenna | Cruel familiarity and helplessness, no recruitment/redemption, optional Vale superboss. Bilibin/Lamakan first/second, Tolbi and later medicine/false lead consequence; investigate gap without indiscriminate new appearances. |
+| Kegare | Preserve Mia's agency and impersonation; actual dialogue includes identity, loneliness and medicine restitution, not merely aphorisms. Midgame callback map and native Mia variant still incomplete. |
+| Sarah | Investigator, choice, unanswered family clue. Actual independent scenes with Aja, Ash Jenna and Heart. Finish R339 gated follow-up and earlier native review rather than invent direct Sheba relationship. |
+| ??? Heart | Preserve Matthew hatred, silhouette, restrained coercion. Alternative early meeting and Kalay chronology static pass; name knowledge draft incomplete. Survey and independent reactions still require native and author review. |
+| ??? | Exact displayed name, authority and unknown goal. No premature reveal or extra Empyror uses. Existing Aja courtyard and Heart chain; keep protected Venus speech. |
+| Jezera | Approved first attack/apology, pride and fascination; no romance or revealed identity. Existing aid and R334 actions; audit optional order and independent decisions, not simply more appearances to praise Isaac. |
+| Wraith | Future-Karis developer canon, young Ivan unaware. Ritual greeting repetition above; retain personal encounter and final revelation. |
+| Menardi Atropos | Harmel chapel independent optional route, not original Menardi; index encounter, keep existing canon and dialogue. |
+
+## 6. Claude's original editorial concerns — current assessment
+
+1. Relentless grimness: still a risk in new political locales; preserve original lightness, ordinary commerce, families, children; no global tone rewrite. Varethia sewing coats and seed grain are promising distinct human details. 2. Indistinct voices: eight mapped scenes now sampled, 49 occurrences; no artistic score; broaden source speaker mappings. 3. Repetition: among 4,299 modeled rewritten/added contexts, case-insensitive word matches name/names 117, record/records 35, copy/copies 20, ledger/docket variants 7, exact “I'll keep it here” 2, “A face proves nothing” 0. Prior sample counts had different scope: do not infer a quantitative decrease. Wraith repeated question is a concrete remaining editorial target. 4. Paperwork: Aja's legitimate political tools and Sarah's investigation retained, but Varethia has long petition→roll→writ→roster→inscription chain. Convert some consequences to physical actions, not indiscriminate word deletion. 5. False choices: named/sealed Varethia branch above; reserve costs and earned refusal should remain functional. 6. Villain overload: independent relationships exist and are not all missing; avoid overpopulating mandatory stretches and make interactions consequential. 7. Mystery payoff: Varethia, Observatory, Nythera and Rift already contain partial local answers, but players need visible causal links and limits. No unapproved origin or culprit. 8. Pacing: full natural new-game-to-credits route remains author-owned, not performed. 9. Vanilla dependence: retain original spine, local gameplay variety and charm; six mixed-text findings require contextual editorial judgment, not a quota. Engine coverage counts differ from historical divergence estimates and are not proof of identity or quality.
+
+## 7. Ordered remediation and tracker links
+
+- P0: keep strict narrative gate red until mutable dock and alternate name-knowledge model reconciled with source/legacy evidence. Use existing `continuity-r145-02`, `native-r145-01`, no baseline waiver. Preserve previous successful voyage and Kalay history.
+- P1: complete pending Sarah witness follow-up native route, failure controls, visual staging; `sarah-r145-01/02/03`, `ash-jenna-r145-01`, `continuity-r145-01/03`. Audit doesn't close them.
+- P1: flesh out Varethia physical branch consequence with existing named/sealed flags and visible public aftermath; `eldermere-r233-02`, `caer-vareth-r233-02`, `dunrath-citadel-r233-01`, `hollow-crown-r233-01`, `sepulcher-of-kings-r233-01`. Preserve established partial answer and geographic reservations.
+- P1: source-index remaining first contacts (Aja, Ash Jenna, Kegare, Sarah, Wraith, Atropos), actual knowledge gates and distinct optional repeats; `continuity-r145-01/02`, `dialogue-r145-01/02`, individual character requirements. Explicitly classify echo/hearsay/alternate branch/player-only. Don't invent encounters for missing pair rows.
+- P2: Wraith repeated question and physical convergence payoffs `wraith-r145-01`, `rift-r145-01`; thematic dungeon work using the approved R336–337 direction, no protected dialogue edit.
+- P2: contextual review of six vanilla mixes, seven gap flags and orphan candidates; leave approved art and dialogue untouched unless actual defect. Record true false positives separately and retain unresolved native/author checks.
+- Standing: include new scene contracts at implementation, not separate modernization. No broad tooling redesign; focused corrections only where needed. Author-led mandatory playthrough and final pacing acceptance remain separate.
+
+All 70 assignments retained; no closure based on static audit. Full evidence includes the raw results, scene/dialogue inventories, both plans, candidate patch and native witness/failure reports. Strict narrative gate and timed-out test batch limitations retained. This is a whole-source first-pass audit with selected editorial close reading, not a complete manual audit of every possible line or every branch.

@@ -1,0 +1,188 @@
+{
+  "name": "Altmiller solved wheel to Mystic Draught from native Continue",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_AltmillerCaveDraught",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xaee": 1,
+          "0xf30": 0
+        },
+        "altmiller_rock_state": {
+          "rounds": 3,
+          "phase": 99
+        }
+      }
+    },
+    {
+      "walk_to": [
+        408,
+        216
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        413,
+        170
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        488,
+        170
+      ],
+      "tol": 5,
+      "budget": 30
+    },
+    {
+      "walk_to": [
+        488,
+        157
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        504,
+        157
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "near": [
+          184,
+          216,
+          20
+        ],
+        "flags": {
+          "0xaee": 1
+        }
+      }
+    },
+    {
+      "shot": "draught-chamber"
+    },
+    {
+      "walk_to": [
+        200,
+        195
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        200,
+        140
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        184,
+        136
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.2
+    },
+    {
+      "shot": "draught-interaction"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xf30": 1
+        },
+        "item_count": {
+          "0xed": 1
+        }
+      }
+    },
+    {
+      "shot": "draught-acquired"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaee",
+          "0xf30"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_AltmillerCaveDraught",
+        "flags": {
+          "0xaee": 1,
+          "0xf30": 1
+        },
+        "item_count": {
+          "0xed": 1
+        }
+      }
+    },
+    {
+      "shot": "draught-reload"
+    }
+  ]
+}

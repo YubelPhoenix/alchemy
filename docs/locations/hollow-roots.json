@@ -1,0 +1,48 @@
+{
+ "id": "hollow-roots",
+ "name": "Hollow Roots",
+ "group": "Dungeons",
+ "tracker_known": "Previously established assignment",
+ "tracker_next": "Recover and inspect actual assets, native progression",
+ "purpose": "OPEN: build and verify the approved design (2026-12-06): The sick root system beneath Kolima Forest after the curse is lifted",
+ "player_objective": "OPEN: build and verify the approved design (2026-12-06): Reach the heart of the roots and clear the blight feeding on the curse's residue",
+ "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Kolima's wells taste of rot after Tret is healed; the roots below are still sick",
+ "entrances": "OPEN: build and verify the approved design (2026-12-06): An opening in Kolima Forest (kolima_forest_tree / kolima_forest_glade area); no new world-map icon",
+ "exits": "OPEN: build and verify the approved design (2026-12-06): Back to Kolima Forest",
+ "required_progression": "OPEN: build and verify the approved design (2026-12-06): FLAG_KOLIMA_CURSE_LIFTED",
+ "quest_and_puzzle_dependencies": "OPEN: build and verify the approved design (2026-12-06): Growth vines (bridges, ladders), roots that raise or lower pools across rooms, Reveal for spreading rot",
+ "npc_interactions": "OPEN: build and verify the approved design (2026-12-06): Kolima villagers before and after; traces of Aja's timber surveyors (no Aja scene)",
+ "encounters": "OPEN: build and verify the approved design (2026-12-06): Blight creatures in two rooms; original root-bound guardian (formation from GPT)",
+ "rewards": "OPEN: build and verify the approved design (2026-12-06): Equipment for Kolima's level band; Kolima's wells cleared (village dialogue changes)",
+ "environmental_animations": "OPEN: build and verify the approved design (2026-12-06): Water levels, roots, light shafts",
+ "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Tret and the root defense; Aja's supply campaign (light trace)",
+ "persistence": "OPEN: build and verify the approved design (2026-12-06): Water levels, vines and the guardian stay resolved after save/reload",
+ "architecture_review": "OPEN: build and verify the approved design (2026-12-06): Underground woodland, several levels, ladders and waterfalls (elevation kit), Goma/Kolima art",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "location-specific visual review not yet done",
+   "status": "open",
+   "evidence": ""
+  },
+  {
+   "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
+   "status": "open",
+   "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+  },
+  {
+   "finding": "Pass459 generated source candidates: f2 closed dry bypass, f3 arena paths redesigned; static solver requires two knots, Frost and guardian. Geometry remains flat and bare; no runtime puzzles or entrance registered.",
+   "status": "open",
+   "evidence": "tools/ashfall_devkit/map_factory/specs/hollow_roots/hr_solve.json"
+  }
+ ],
+ "map_inventory": [],
+ "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
+}

@@ -1,0 +1,381 @@
+{
+  "base": "1258e2bf14",
+  "map": "fab_rift_fractured",
+  "TLA_pin": "d2b512611d2aeab7a6ab097ba8372799513cb9f7",
+  "TLA_donor": {
+    "map": 183,
+    "rect": [
+      11,
+      21,
+      6,
+      2
+    ]
+  },
+  "patch": [
+    {
+      "x": 10,
+      "y": 20,
+      "metatile": 72,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 20,
+      "metatile": 74,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 21,
+      "metatile": 59,
+      "fragment": "vale"
+    },
+    {
+      "x": 12,
+      "y": 21,
+      "metatile": 60,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 22,
+      "metatile": 74,
+      "fragment": "vale"
+    },
+    {
+      "x": 12,
+      "y": 22,
+      "metatile": 72,
+      "fragment": "vale"
+    },
+    {
+      "x": 9,
+      "y": 23,
+      "metatile": 59,
+      "fragment": "vale"
+    },
+    {
+      "x": 10,
+      "y": 23,
+      "metatile": 60,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 23,
+      "metatile": 59,
+      "fragment": "vale"
+    },
+    {
+      "x": 12,
+      "y": 23,
+      "metatile": 60,
+      "fragment": "vale"
+    },
+    {
+      "x": 13,
+      "y": 23,
+      "metatile": 59,
+      "fragment": "vale"
+    },
+    {
+      "x": 9,
+      "y": 24,
+      "metatile": 74,
+      "fragment": "vale"
+    },
+    {
+      "x": 10,
+      "y": 24,
+      "metatile": 72,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 24,
+      "metatile": 74,
+      "fragment": "vale"
+    },
+    {
+      "x": 12,
+      "y": 24,
+      "metatile": 72,
+      "fragment": "vale"
+    },
+    {
+      "x": 13,
+      "y": 24,
+      "metatile": 74,
+      "fragment": "vale"
+    },
+    {
+      "x": 10,
+      "y": 25,
+      "metatile": 60,
+      "fragment": "vale"
+    },
+    {
+      "x": 11,
+      "y": 25,
+      "metatile": 59,
+      "fragment": "vale"
+    },
+    {
+      "x": 12,
+      "y": 25,
+      "metatile": 60,
+      "fragment": "vale"
+    },
+    {
+      "x": 35,
+      "y": 20,
+      "metatile": 206,
+      "fragment": "kalay"
+    },
+    {
+      "x": 36,
+      "y": 20,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 34,
+      "y": 21,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 36,
+      "y": 21,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 32,
+      "y": 22,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 33,
+      "y": 22,
+      "metatile": 206,
+      "fragment": "kalay"
+    },
+    {
+      "x": 34,
+      "y": 22,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 36,
+      "y": 22,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 31,
+      "y": 23,
+      "metatile": 210,
+      "fragment": "kalay"
+    },
+    {
+      "x": 32,
+      "y": 23,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 33,
+      "y": 23,
+      "metatile": 210,
+      "fragment": "kalay"
+    },
+    {
+      "x": 34,
+      "y": 23,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 35,
+      "y": 23,
+      "metatile": 210,
+      "fragment": "kalay"
+    },
+    {
+      "x": 32,
+      "y": 24,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 33,
+      "y": 24,
+      "metatile": 206,
+      "fragment": "kalay"
+    },
+    {
+      "x": 34,
+      "y": 24,
+      "metatile": 204,
+      "fragment": "kalay"
+    },
+    {
+      "x": 35,
+      "y": 24,
+      "metatile": 206,
+      "fragment": "kalay"
+    },
+    {
+      "x": 32,
+      "y": 25,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 33,
+      "y": 25,
+      "metatile": 210,
+      "fragment": "kalay"
+    },
+    {
+      "x": 34,
+      "y": 25,
+      "metatile": 208,
+      "fragment": "kalay"
+    },
+    {
+      "x": 20,
+      "y": 36,
+      "metatile": 290,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 21,
+      "y": 36,
+      "metatile": 291,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 22,
+      "y": 36,
+      "metatile": 292,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 23,
+      "y": 36,
+      "metatile": 293,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 24,
+      "y": 36,
+      "metatile": 294,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 25,
+      "y": 36,
+      "metatile": 295,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 20,
+      "y": 37,
+      "metatile": 295,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 21,
+      "y": 37,
+      "metatile": 296,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 22,
+      "y": 37,
+      "metatile": 295,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 23,
+      "y": 37,
+      "metatile": 294,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 24,
+      "y": 37,
+      "metatile": 295,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 25,
+      "y": 37,
+      "metatile": 294,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 20,
+      "y": 38,
+      "metatile": 290,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 21,
+      "y": 38,
+      "metatile": 291,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 22,
+      "y": 38,
+      "metatile": 292,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 23,
+      "y": 38,
+      "metatile": 293,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 24,
+      "y": 38,
+      "metatile": 294,
+      "fragment": "ankohl"
+    },
+    {
+      "x": 25,
+      "y": 38,
+      "metatile": 295,
+      "fragment": "ankohl"
+    }
+  ],
+  "old_tiles": 571,
+  "old_palette_rows": 12,
+  "old_metatiles": 290,
+  "new_metatiles": 297,
+  "budget": {
+    "tiles": 586,
+    "tile_limit": 1024,
+    "palette_rows": 13,
+    "palette_limit": 14,
+    "source_rows": 1,
+    "colour_merge_steps": 0,
+    "sources": [
+      "tla/map_183"
+    ],
+    "animated_tiles": 0,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0
+  },
+  "render_pixel_check": {
+    "changed_cells": 57,
+    "outside_patch_changed_pixels": 0
+  }
+}

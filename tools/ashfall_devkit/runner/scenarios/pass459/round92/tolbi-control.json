@@ -1,0 +1,79 @@
+{
+  "name": "Round92 Tolbi unearned control",
+  "note": "Diagnostic town start with closed prior list task; no natural acquisition. Ordinary controller inputs. Prior spar flags are independent of current refusal.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      232,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa5d"
+    ],
+    "clear": [
+      "0x8ed",
+      "0x950",
+      "0x8ec",
+      "0x8e6",
+      "0xa5b",
+      "0x8e5"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0x8ed": 0,
+          "0x8e5": 0,
+          "0x8ec": 0,
+          "0xa5d": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "reject_menu": true,
+      "max": 60,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "dialogue": "closed",
+        "flags": {
+          "0x8ed": 0,
+          "0x8e6": 0,
+          "0x8e5": 0,
+          "0x8ec": 0,
+          "0xa5d": 1
+        }
+      }
+    },
+    {
+      "shot": "deferred"
+    }
+  ]
+}

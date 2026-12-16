@@ -1,0 +1,900 @@
+diff --git a/games/tbs/include/ashfall_atmosphere_palette_fast.h b/games/tbs/include/ashfall_atmosphere_palette_fast.h
+new file mode 100644
+index 0000000000..85351ec0c2
+--- /dev/null
++++ b/games/tbs/include/ashfall_atmosphere_palette_fast.h
+@@ -0,0 +1,43 @@
++#ifndef ASHFALL_ATMOSPHERE_PALETTE_FAST_H
++#define ASHFALL_ATMOSPHERE_PALETTE_FAST_H
++/* Detached renderer candidate: exact RGB555 endpoints and 16-frame fade
++ * steps. No renderer ownership, IRQ, palette RAM, save, or clock writes.
++ * Callers must verify palette ownership before changing engine buffers.
++ * Grade is 0..256; weight is calculated once per palette, not per entry. */
++static __inline__ unsigned AfPaletteWeight(unsigned grade) {
++  unsigned n = grade > 128u ? grade - 128u : grade;
++  return (n*n*(384u-2u*n)+4096u)>>13;
++}
++static __inline__ unsigned AfPaletteMix(unsigned a,unsigned b,unsigned n) {
++  unsigned d=256u-n;
++  unsigned r=((a&31u)*d+(b&31u)*n+128u)>>8;
++  unsigned g=(((a>>5)&31u)*d+((b>>5)&31u)*n+128u)>>8;
++  unsigned bl=(((a>>10)&31u)*d+((b>>10)&31u)*n+128u)>>8;
++  return r|(g<<5)|(bl<<10);
++}
++static __inline__ unsigned AfPaletteEntry(unsigned day,unsigned grade,unsigned weight,
++                                          unsigned outdoor,unsigned emissive) {
++  unsigned r,g,b,lum,sr,sg,sb,sunset,night;
++  if(!grade) return day;
++  r=day&31u; g=(day>>5)&31u; b=(day>>10)&31u;
++  /* Exact floor(x/7) for 0 <= x <= 220, the full luminance numerator range. */
++  lum=((2u*r+4u*g+b+3u)*293u)>>11;
++  if(emissive && !outdoor) sunset=30u|(21u<<5)|(9u<<10);
++  else {
++    sr=(13u*r+4u*lum+8u)>>4; if(sr>31u) sr=31u;
++    sg=(11u*g+lum+8u)>>4; sb=(9u*b+2u*lum+8u)>>4;
++    sunset=sr|(sg<<5)|(sb<<10);
++  }
++  if(grade<=128u) return AfPaletteMix(day,sunset,weight);
++  if(outdoor) night=((3u*r+3u*lum+8u)>>4)|(((4u*g+4u*lum+8u)>>4)<<5)|(((6u*b+8u*lum+8u)>>4)<<10);
++  else if(emissive) night=31u|(25u<<5)|(11u<<10);
++  else night=((r*9u+8u)>>4)|(((g*11u+8u)>>4)<<5)|(((b*12u+8u)>>4)<<10);
++  return AfPaletteMix(sunset,night,weight);
++}
++/* C signed division truncates toward zero. Negate before shifting so the
++ * ARM arithmetic right shift never rounds a negative delta toward -infinity.
++ * All signed 16-bit channel pairs produce differences in -65535..65535. */
++static __inline__ int AfPaletteStep16(int delta) {
++  return delta<0 ? -(int)((unsigned)(-delta)>>4) : (int)((unsigned)delta>>4);
++}
++#endif
+diff --git a/games/tbs/include/ashfall_day_night.h b/games/tbs/include/ashfall_day_night.h
+index 47b577c906..5e7f9542f6 100644
+--- a/games/tbs/include/ashfall_day_night.h
++++ b/games/tbs/include/ashfall_day_night.h
+@@ -3,7 +3,7 @@
+ 
+ /* Experimental opt-in until native transitions, save/load and battles pass. */
+ #ifndef ASHFALL_DAY_NIGHT
+-#define ASHFALL_DAY_NIGHT 0
++#define ASHFALL_DAY_NIGHT 1
+ #endif
+ 
+ /* Exposed dungeon pilot, shared by field and normal battle lighting.
+@@ -243,6 +243,7 @@ static __inline__ unsigned AshfallBattle_SkyMix(unsigned a, unsigned b,
+ #if ASHFALL_DAY_NIGHT
+ struct PaletteFade;
+ unsigned AshfallLighting_Level(void);
++unsigned AshfallTown_PrepBytes(void);
+ void AshfallLighting_Tick(int world, unsigned *lastLevel);
+ void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst);
+ void AshfallBattle_ApplyNightPalette(int resourceId, unsigned short *palette);
+diff --git a/games/tbs/main.ld b/games/tbs/main.ld
+index 800fa94a36..df75a77eb9 100644
+--- a/games/tbs/main.ld
++++ b/games/tbs/main.ld
+@@ -75,7 +75,7 @@ SECTIONS
+         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
+                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
+                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
+-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1780 :
++                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1800 :
+                                                                           0x080a1000);
+         INCLUDE "rom_main_05.ld"
+         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
+diff --git a/games/tbs/src/field/maps.c b/games/tbs/src/field/maps.c
+index c13e8df11e..7511f78fc0 100644
+--- a/games/tbs/src/field/maps.c
++++ b/games/tbs/src/field/maps.c
+@@ -285,7 +285,7 @@ const struct MapResources gMaps[] = {
+     {{1041, 99, 100, 101, 102, 103}},
+     {{1042, 99, 100, 101, 102, 103}},
+     {{1043, 31, 32, 33, 34, 35}},
+-    {{1044, 410, 334, 335, 336, 337}},
++    {{1044, 1063, 1064, 1065, 1066, 337}},
+     {{1045, 339, 340, 341, 342, 343}},
+     {{1046, 339, 340, 341, 342, 343}},
+     {{1047, 339, 340, 341, 342, 343}},
+diff --git a/games/tbs/src/game/ashfall_lighting.c b/games/tbs/src/game/ashfall_lighting.c
+index 40a23d7adf..15da3c9460 100644
+--- a/games/tbs/src/game/ashfall_lighting.c
++++ b/games/tbs/src/game/ashfall_lighting.c
+@@ -28,6 +28,8 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
+ #include "battle_display.h"
+ #include "farcall/runtime.h"
+ #include "../battle/battle/night_backdrop_palettes.inc"
++#include "ashfall_atmosphere_palette_fast.h"
++#include "iwram_call.h"
+ 
+ #define COLOR_HALF 224
+ /* Experimental exterior policy: settlement exteriors and exposed dungeon maps.
+@@ -36,6 +38,7 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
+ static unsigned AshfallTown_Policy(void) {
+   /* SceneId symbols are linker absolute values, not C case constants. */
+   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
++  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadCaerVareth) return 4;
+   if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return 1;
+   if (ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.sceneId)) return 3;
+   return 0;
+@@ -43,53 +46,84 @@ static unsigned AshfallTown_Policy(void) {
+ 
+ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+                                          unsigned i, unsigned level,
+-                                         unsigned policy) {
+-  /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
+-   * by a visible-pixel audit. No other map gets this slot by default. */
+-  unsigned day = work->palette[i], sunset, night;
+-  unsigned emissive = policy == 2 && i == 95;
+-  if (!level) return day;
+-  sunset = policy == 3 ? AshfallOutdoor_Color(day, 3) : AshfallTown_Color(day, 3, emissive);
+-  if (level <= 128u)
+-    return AshfallBattle_Mix(day, sunset, AshfallBattle_Ease(level));
+-  night = policy == 3 ? AshfallOutdoor_Color(day, 6) : AshfallTown_Color(day, 6, emissive);
+-  return AshfallBattle_Mix(sunset, night, AshfallBattle_Ease(level-128u));
++                                         unsigned policy, unsigned weight) {
++  unsigned emissive = (policy == 2 && i == 95) || (policy == 4 && i == 191);
++  return AfPaletteEntry(work->palette[i], level, weight, policy == 3, emissive);
+ }
+ 
+ static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
+                                      unsigned level, unsigned policy) {
+-  unsigned i, c;
++  unsigned i, c, weight = AfPaletteWeight(level);
+   if (!policy) return;
+   for (i = 0; i < COLOR_HALF; ++i) {
+-    c = AshfallTown_PaletteEntry(work, i, level, policy);
++    c = AshfallTown_PaletteEntry(work, i, level, policy, weight);
+     dst[3*i] = c & 0x7c00;
+     dst[3*i+1] = (c & 0x3e0) << 5;
+     dst[3*i+2] = (c & 31) << 10;
+   }
+ }
+ 
+-/* A clock change may replace only a settled, previously ambient target.
+- * Explicit script tints keep ownership until the engine requests NONE again.
+- * Source palette, OBJ targets, hardware blend and animation scripts are
+- * untouched. The usual palette task queues the updated palette at VBlank. */
++/* Detached trial: 32 colours of palette preparation per field tick.
++ * Separate scene-local scratch, allocated only for eligible outdoor maps.
++ * Do not change any live target/current/delta until all entries validate.
++ * Revalidate both source and previous target at commit so script/weather
++ * changes while a batch was prepared cannot be overwritten. */
++struct AshfallPalettePrep {
++  u16 source[COLOR_HALF], before[COLOR_HALF], after[COLOR_HALF];
++  unsigned grade, cursor, policy;
++};
++unsigned AshfallTown_PrepBytes(void) {
++  return AshfallTown_Policy() ? sizeof(struct AshfallPalettePrep) : 0;
++}
+ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
+   struct PaletteFade *work = gPaletteFadeWork;
++  struct AshfallPalettePrep *prep;
+   unsigned policy = AshfallTown_Policy();
+   unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
+-  unsigned i, c;
+-  if (!policy || !work || *lastLevel == level || work->duration) return;
+-  for (i = 1; i < COLOR_HALF; ++i) {
+-    c = AshfallTown_PaletteEntry(work, i, *lastLevel, policy);
+-    if (work->target[3*i] != (c & 0x7c00) ||
+-        work->target[3*i+1] != ((c & 0x3e0) << 5) ||
+-        work->target[3*i+2] != ((c & 31) << 10)) {
+-      *lastLevel = level;
+-      return;
+-    }
++  unsigned i, j, c, weight, oldWeight, end;
++  u16 *target, *current, *delta;
++  if (!policy || !work) return;
++  prep = (struct AshfallPalettePrep *)(work+1);
++  if (*lastLevel == level || work->duration) { prep->cursor=0; return; }
++  if (prep->cursor && (prep->grade != level || prep->policy != policy)) prep->cursor=0;
++  if (!prep->cursor) { prep->grade=level; prep->policy=policy; }
++  i=prep->cursor;
++  end=i+32; if(end>COLOR_HALF) end=COLOR_HALF;
++  weight=AfPaletteWeight(level); oldWeight=AfPaletteWeight(*lastLevel);
++  for (;i<end;++i) {
++    prep->source[i]=work->palette[i];
++    prep->before[i]=AshfallTown_PaletteEntry(work,i,*lastLevel,policy,oldWeight);
++    prep->after[i]=AshfallTown_PaletteEntry(work,i,level,policy,weight);
++  }
++  prep->cursor=i;
++  if(i<COLOR_HALF) return;
++  prep->cursor=0;
++  /* Source changes restart preparation; target changes yield to script tint
++   * exactly as the previous ambient ownership test did. */
++  for(i=0;i<COLOR_HALF;++i) if(prep->source[i]!=work->palette[i]) return;
++  for(i=1;i<COLOR_HALF;++i) {
++    c=prep->before[i]; j=i*3;
++    if(work->target[j]!=(c&0x7c00) || work->target[j+1]!=((c&0x3e0)<<5) ||
++       work->target[j+2]!=((c&31)<<10)) { *lastLevel=level; return; }
++  }
++  /* All source and target checks passed. Commit atomically within one tick,
++   * preserving the original 16-frame fade and full BG + OBJ delta semantics. */
++  target=work->target; current=work->current; delta=work->delta;
++  for(i=0;i<COLOR_HALF;++i) {
++    c=prep->after[i];
++    /* Fuse target writes with exact channel steps. No second BG pass. */
++    j=c&0x7c00; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
++    j=(c&0x3e0)<<5; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
++    j=(c&31)<<10; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
+   }
+-  AshfallTown_BuildAmbient(work, work->target, level, policy);
+-  PaletteFade_StartInterpolation(16);
+-  *lastLevel = level;
++  /* OBJ is ordinarily settled. Compare all channels before taking the
++   * zero-step shortcut; otherwise preserve the complete original steps. */
++  for(i=0;i<COLOR_HALF*3;++i) if(target[i]!=current[i]) break;
++  if(i==COLOR_HALF*3) Iwram_ClearWords(delta,COLOR_HALF*3*sizeof(u16));
++  else for(i=0;i<COLOR_HALF*3;++i)
++    delta[i]=AfPaletteStep16((s16)target[i]-(s16)current[i]);
++  work->duration=16; work->step=0;
++  *lastLevel=level;
+ }
+ 
+ void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst) {
+diff --git a/games/tbs/src/map/fab_caer_vareth/map.s b/games/tbs/src/map/fab_caer_vareth/map.s
+index 21c049bb32..11d2c6c68c 100644
+--- a/games/tbs/src/map/fab_caer_vareth/map.s
++++ b/games/tbs/src/map/fab_caer_vareth/map.s
+@@ -32,3 +32,19 @@ Field_FabCaerVareth:
+ .LField_FabCaerVareth_MARKERS:
+ 	treasure_spots_end
+ 	.balign 4, 0
++	.global Field_FabCaerVareth_AtmospherePalette
++Field_FabCaerVareth_AtmospherePalette:
++	.incbin "games/tbs/src/map/fab_caer_vareth/palette.gbapal.lz"
++	.balign 4, 0
++	.global Field_FabCaerVareth_AtmosphereTilesA
++Field_FabCaerVareth_AtmosphereTilesA:
++	.incbin "games/tbs/src/map/fab_caer_vareth/tiles_a.4bpp.mtf"
++	.balign 4, 0
++	.global Field_FabCaerVareth_AtmosphereTilesB
++Field_FabCaerVareth_AtmosphereTilesB:
++	.incbin "games/tbs/src/map/fab_caer_vareth/tiles_b.4bpp.mtf"
++	.balign 4, 0
++	.global Field_FabCaerVareth_AtmosphereTilesC
++Field_FabCaerVareth_AtmosphereTilesC:
++	.incbin "games/tbs/src/map/fab_caer_vareth/tiles_c.4bpp.mtf"
++	.balign 4, 0
+diff --git a/games/tbs/src/map/fab_caer_vareth/map.txt b/games/tbs/src/map/fab_caer_vareth/map.txt
+index d8f73e117a..ca1ddc5a34 100644
+--- a/games/tbs/src/map/fab_caer_vareth/map.txt
++++ b/games/tbs/src/map/fab_caer_vareth/map.txt
+@@ -15,9 +15,9 @@ grid:128x128	at:0,0	fill:0:0:0
+ 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 7d:0:8 7e:0:8 7d:0:8 7e:0:8 7d:0:8 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 10a:0:0 108:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 ae:ff:0 af:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 60:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 1:0:1 46:0:6 48:0:6 4a:0:6 4c:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:0 b0:0:0 1:0:1 1:0:1 1:0:1 1:0:1 57:0:6 59:0:6 5b:0:6 5b:0:6 5e:0:6 61:0:6 1:0:1 1:0:1 1:0:1
+ 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 c04f:ff:7 c04f:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 86:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 108:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 1:0:1 1:0:1 1:0:1 1:0:1 50:0:6 1:0:1 1:0:1 54:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1
+ 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 60:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 9b:0:8 9c:0:8 9b:0:8 9c:0:8 8d:0:0 4f:0:0 8d:0:0 b1:ff:0 8d:ff:0 8d:ff:0 b2:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 57:0:6 59:0:6 5b:0:6 5b:0:6 5e:0:6 61:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 89:0:9 61:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1
+-4f:0:0 8d:0:0 4f:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 7e:0:8 7d:0:8 7e:0:8 7d:0:8 4f:0:0 8d:0:0 4f:0:0 b3:ff:0 4f:0:0 8d:0:0 8b:ff:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 101:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 8f:0:9 90:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 9f:0:9 61:0:9 1:0:1 1:0:1 1:0:1 57:0:0 1:0:1 9f:0:0 61:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
+-8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 a1:ff:a 108:0:0 8d:0:0 a4:ff:a a6:f3:b 4f:0:0 8d:0:0 b1:ff:0 8d:0:0 4f:0:0 8b:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 105:0:0 106:0:0 7c:6:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 96:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 a3:0:9 a5:0:9 a7:0:9 1:0:1 1:0:1 91:0:0 6e:0:0 a3:0:0 a5:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+-102:0:0 102:0:0 102:0:0 102:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 a8:ff:a a9:ff:a aa:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 b4:ff:0 a9:ff:0 b5:ff:0 95:ff:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 ab:0:9 ac:0:9 1:0:1 1:0:1 1:0:1 98:0:0 79:0:0 ab:0:0 ac:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++4f:0:0 8d:0:0 4f:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 7e:0:8 7d:0:8 7e:0:8 7d:0:8 4f:0:0 8d:0:0 4f:0:0 b3:ff:0 4f:0:0 8d:0:0 8b:ff:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 101:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 131:0:9 132:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 9f:0:9 61:0:9 1:0:1 1:0:1 1:0:1 57:0:0 1:0:1 9f:0:0 61:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
++8d:0:0 4f:0:0 8d:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 a1:ff:a 108:0:0 8d:0:0 a4:ff:a a6:f3:b 4f:0:0 8d:0:0 b1:ff:0 8d:0:0 4f:0:0 8b:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 105:0:0 106:0:0 7c:6:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 133:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 134:0:9 136:0:9 a7:0:9 1:0:1 1:0:1 91:0:0 6e:0:0 13a:0:0 13c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++102:0:0 102:0:0 102:0:0 102:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 a8:ff:a a9:ff:a aa:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 b4:ff:0 a9:ff:0 b5:ff:0 95:ff:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 135:0:9 ac:0:9 1:0:1 1:0:1 1:0:1 98:0:0 79:0:0 13b:0:0 ac:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 7c:2:7 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 9a:3:a 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 ad:4:a 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 80b6:5:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 27:0:0 2c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+@@ -29,9 +29,9 @@ grid:128x128	at:0,0	fill:0:0:0
+ 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 8d:0:0 dd:ff:0 8d:0:0 4f:0:0 60:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 7d:0:8 7e:0:8 7d:0:8 7e:0:8 7d:0:8 4f:0:0 8d:0:0 4f:0:0 8d:0:0 c04f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 60:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 1:0:1 6e:0:9 bc:0:9 87:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 db:0:0 79:0:0 de:0:0 e0:0:0 61:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:6 59:0:6 5b:0:6 5b:0:6 5e:0:6 61:0:6 1:0:1 1:0:1 1:0:1
+ 4f:0:0 8d:0:0 c0:ff:a 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 60:ff:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 108:0:0 8d:0:0 4f:0:0 8d:0:0 86:ff:a 8d:0:0 4f:ff:0 8d:0:0 4f:ff:0 8d:0:0 104:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:7 4f:0:0 8d:0:0 4f:ff:7 8d:0:0 60:ff:7 8d:0:0 4f:0:0 8d:0:0 1:0:1 be:0:9 79:0:9 c1:0:9 87:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 e3:0:0 e4:0:0 e5:0:0 e6:0:0 e8:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 129:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 63:0:6 64:0:6 65:0:6 66:0:6 68:0:6 69:0:6 1:0:1 1:0:1 1:0:1
+ 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 8d:0:0 804f:ff:d 8d:0:0 8d:ff:0 ee:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 108:0:0 4f:0:0 8d:0:0 4f:0:0 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:7 4f:ff:7 4f:0:0 8d:0:0 70:ff:7 72:ff:7 4f:0:0 8d:0:0 4f:0:0 1:0:1 c3:0:9 c4:0:9 c5:0:9 87:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 64:0:0 65:0:0 1:0:1 68:0:0 ec:0:0 ef:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 89:0:9 61:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 6c:0:6 6d:0:6 6e:0:6 71:0:6 73:0:6 1:0:1 1:0:1 1:0:1
+-4f:0:0 8d:0:0 8d:ff:8 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:0 404f:0:d 404f:0:d 4070:0:d 93:0:e f6:0:f 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 64:0:9 65:0:9 ba:0:9 68:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 f0:0:0 f1:0:0 6e:0:0 f3:0:0 f4:0:0 f7:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 8f:0:9 90:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
+-8d:0:0 8d:0:8 8d:0:8 8d:0:8 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 fa:ff:0 fd:ff:0 fe:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 10b:0:0 105:0:0 106:0:0 7c:a:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 c7:0:9 6e:0:9 c8:0:9 90:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 f8:0:0 fb:0:0 79:0:0 7b:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 96:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+-102:0:0 c9:ff:a ca:ff:a b5:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 80ff:8:0 102:0:0 102:0:0 100:0:10 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 98:0:9 79:0:9 cb:0:9 96:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++4f:0:0 8d:0:0 8d:ff:8 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 4f:ff:0 404f:0:d 404f:0:d 4070:0:d 93:0:e f6:0:f 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 8d:ff:a 8d:0:0 4f:0:0 8d:0:0 8b:ff:a 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 4f:ff:7 75:ff:7 78:ff:7 7a:ff:7 102:0:0 103:0:0 4f:0:0 8d:0:0 1:0:1 64:0:9 65:0:9 ba:0:9 68:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 12e:0:0 130:0:0 6e:0:0 f3:0:0 f4:0:0 f7:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 57:0:9 1:0:1 61:0:9 137:0:9 138:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 6a:0:6 76:0:6 79:0:6 7b:0:6 1:0:1 1:0:1 1:0:1 1:0:1
++8d:0:0 8d:0:8 8d:0:8 8d:0:8 8b:ff:a 4f:0:0 8d:0:0 4f:0:0 104:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 4f:ff:0 fa:ff:0 fd:ff:0 fe:ff:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 8d:0:0 104:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 8d:ff:a 4f:0:0 92:ff:a 93:ff:a 95:ff:a 4f:0:0 8d:0:0 4f:0:0 8d:0:0 4f:0:0 104:0:0 8109:0:0 27:0:0 2c:0:0 10a:0:0 10b:0:0 105:0:0 106:0:0 7c:a:7 106:0:0 107:0:0 108:0:0 8d:0:0 4f:0:0 1:0:1 c7:0:9 6e:0:9 12b:0:9 12c:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 12f:0:0 fb:0:0 79:0:0 7b:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 91:0:9 6e:0:9 71:0:9 94:0:9 139:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
++102:0:0 c9:ff:a ca:ff:a b5:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 80ff:8:0 102:0:0 102:0:0 100:0:10 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 10a:0:0 97:ff:a 99:ff:a 95:ff:a 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 102:0:0 10b:0:0 8109:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 109:0:0 27:0:0 2c:0:0 27:0:0 10a:0:0 10b:0:0 102:0:0 102:0:0 1:0:1 98:0:9 79:0:9 cb:0:9 12d:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 98:0:9 79:0:9 7b:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 106:0:0 106:0:0 ce:7:a cf:f2:b 8d:f2:b 106:0:0 106:0:0 8106:0:0 106:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 106:0:0 9a:9:a 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 8106:0:0 106:0:0 106:0:0 106:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 8106:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 106:0:0 106:0:0 8106:0:0 1:0:1 1:0:1 1:0:1 d0:0:9 d1:0:9 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 2c:0:0 27:0:0 2c:0:0 8027:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+ 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 27:0:0 2c:0:0 27:0:0 802c:0:0 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1 1:0:1
+diff --git a/games/tbs/src/map/fab_caer_vareth/metatiles.tsv b/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
+index f0b2f3408a..9d51e3c30b 100644
+--- a/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
++++ b/games/tbs/src/map/fab_caer_vareth/metatiles.tsv
+@@ -298,3 +298,21 @@ top_left:u16	top_right:u16	bottom_left:u16	bottom_right:u16
+ 0xa08	0x201	0x206	0x221
+ 0x504d	0x504e	0x506d	0x506e
+ 0x544e	0x544d	0x546e	0x546d
++0x2529	0x2527	0x2549	0xb001
++0x2526	0x2524	0xb002	0x2544
++0xb003	0x2564	0x2586	0x2584
++0x2124	0x2126	0x2144	0xb004
++0x2164	0xb005	0x2184	0x2186
++0x2127	0x20e9	0xb006	0x2149
++0x2525	0x2527	0x2545	0xb001
++0x2526	0x2524	0xb002	0x2544
++0xb003	0x2564	0x2586	0x2584
++0x2529	0x2126	0x2549	0xb004
++0x2569	0xb005	0x2589	0x2186
++0x2127	0x2524	0xb006	0x2544
++0x2525	0x2527	0x2545	0xb001
++0x2526	0x2524	0xb002	0x2544
++0xb003	0x2564	0x2586	0x2584
++0x2529	0x2126	0x2549	0xb004
++0x2569	0xb005	0x2589	0x2186
++0x2127	0x2524	0xb006	0x2544
+diff --git a/games/tbs/src/map/fab_caer_vareth/palette.png b/games/tbs/src/map/fab_caer_vareth/palette.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..61d6485fa3f8c2103ff020a238f753f3e6b09c7f
+GIT binary patch
+literal 1086
+zcmcJNS&$Vq6owCu2#gNSsOSJLR}r}=;zeAp`vqs59>t->LF3*CYO9C=x405<3xd*Y
+z8j&T6ON)Y0P~rl%D*?AC0__I<*e_bmTYS=7r-}y)eKVDuq*5p6|LQ-P?RRxFH4bV7
+zfTm8bZGzjI-Rj@B!Nr!{Qx!l1_~W|U0ZdS>V!y^hU(i5utR>BKWHXV-noc}p{4_%*
+z4|PEj%WMFY5-Er+OlsmRm3gL$Jh6q|Yd%<@m{7*3;8exbD3%+)QY9gZ7>(mtC0eIx
+zn&(APSZgE6Em${=7XPTvX(%ER3nnF3Nt_sEG6#o4k4Bg%j<Y1Rc@QFxQlH02n!s3G
+zLl{wlW5!G*tf*mBF4d6lt^{MT5K1}%W3oJR@;-B!j+6E<xJWGaD<$leBh;!eSPl{P
+zBtu3LYq$f(0J0Tqt&EjGG&I2fJ6~w!j0RjrvQ-w%b)f_tq)$k|DN&52bxvb5SKQ>5
+zr50&hmKK~b#D=jBD}<p?(jX+5bD|ZoSshqOFG+lDkjVm_<9cQ1KB~t(GeVKXOf#Bt
+zlE>J(x0>3N*_^qCIz{K_zqN)E8gU_|)H=yhUHsk0o__81|H#zxBxi9(A`=kp2dd^t
+zSKsQA6{Vb1Qa=#YU=Lf*fl)4atei?B)71Ub|91@NSTfWp{L$GqrkgD7^*glu3D9ew
+zhJAbQ*Qam4#{Cay>VF_Kw;XivAp;IQtaad^!G|Al<WW#M`j{cd4n1yIdHC@sj5u-R
+zNl+Pe^5|1eJ?-@B8E2k#_BrRC2emO{&u?qLpu_9D@S<@ScZ~=Ck_ne~PrU4Mbj6id
+zU46~9*FiAp`pHvnxbdd&=38!^dfT+y0Z*TC$DMcGeGj?!zWX0|@S&MNAD;EdqmMoQ
+z1e^WjoViauJrAP!3l=U~{LHibxh2mpUABA$h!<X5`O?d;yc)l@>h(8PuXz*XTW_yj
+z_s+ZP)qC%M@ZpAyA3^f*C!c=y`4^k?<}F`-_4PO3g8A<Itv_trz9aqdr=NfMb?2^;
+WY|{K8{ouE{&7JLCZEMB`v;G3WxDN*a
+
+literal 0
+HcmV?d00001
+
+diff --git a/games/tbs/src/map/fab_caer_vareth/tiles_a.png b/games/tbs/src/map/fab_caer_vareth/tiles_a.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..c740fdc50386ccc62bc985a808b261ad2b7fb96e
+GIT binary patch
+literal 9058
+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
+U<_*_!<NyEw07*qoM6N<$f&^)NiU0rr
+
+literal 0
+HcmV?d00001
+
+diff --git a/games/tbs/src/map/fab_caer_vareth/tiles_b.png b/games/tbs/src/map/fab_caer_vareth/tiles_b.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..c28b869749cec34ac1194149f8973e8177706165
+GIT binary patch
+literal 9420
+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
+Scrw)h0000<MNUMnLSTX;POK#W
+
+literal 0
+HcmV?d00001
+
+diff --git a/games/tbs/src/map/fab_caer_vareth/tiles_c.png b/games/tbs/src/map/fab_caer_vareth/tiles_c.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b61812684d4538df54d75402da496a2a9449500
+GIT binary patch
+literal 7272
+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
+Chvu&U
+
+literal 0
+HcmV?d00001
+
+diff --git a/games/tbs/src/overworld/overworld/color.c b/games/tbs/src/overworld/overworld/color.c
+index 359f88e06f..0797bb65e1 100644
+--- a/games/tbs/src/overworld/overworld/color.c
++++ b/games/tbs/src/overworld/overworld/color.c
+@@ -373,12 +373,16 @@ void PaletteFade_Build(u32 mode, u16 *src, u16 *dst, s32 half) {
+ /// SceneManager_Run on scene load.
+ void PaletteFade_Initialize(void) {
+   struct PaletteFade *work;
++  unsigned bytes=sizeof(*work);
++#if ASHFALL_DAY_NIGHT
++  bytes+=AshfallTown_PrepBytes();
++#endif
+ 
+   // Ashfall's deferred tint effect is disabled; allocate only the original
+   // palette work size. The abandoned cache consumed extra EWRAM in every
+   // location, including the world map, even though nothing updated it.
+-  work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, sizeof(*work));
+-  Dma_Fill32(0, work, sizeof(*work));
++  work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, bytes);
++  Dma_Fill32(0, work, bytes);
+   Dma_Set((void *)BG_PLTT, &work->palette[0],
+           (DMA_ENABLE | DMA_32BIT) << 16 | (COLOR_HALF / 2), REG_DMA3);
+   Dma_Set((void *)OBJ_PLTT, &work->palette[COLOR_HALF],
+diff --git a/games/tbs/src/system/resource/directory.s b/games/tbs/src/system/resource/directory.s
+index b93d099b47..a56035ede5 100644
+--- a/games/tbs/src/system/resource/directory.s
++++ b/games/tbs/src/system/resource/directory.s
+@@ -716,6 +716,10 @@ Resource_DirectoryTable:
+ 	resource Field_FabHollowCrownF2, Field_FabHollowCrownF2
+ 	resource Field_FabSepulcherF1, Field_FabSepulcherF1
+ 	resource Field_FabSepulcherF2, Field_FabSepulcherF2
++	resource Field_FabCaerVareth_AtmospherePalette, Field_FabCaerVareth_AtmospherePalette
++	resource Field_FabCaerVareth_AtmosphereTilesA, Field_FabCaerVareth_AtmosphereTilesA
++	resource Field_FabCaerVareth_AtmosphereTilesB, Field_FabCaerVareth_AtmosphereTilesB
++	resource Field_FabCaerVareth_AtmosphereTilesC, Field_FabCaerVareth_AtmosphereTilesC
+ @ Build timestamp: year, month, day, hour, minute and second, two digits each
+ 	.global Resource_BuildStamp
+ Resource_BuildStamp:

@@ -1,0 +1,119 @@
+{
+  "name": "veylan-pilot-reserve",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadVeylanPilotHome",
+    "entrance": 1,
+    "xz": [
+      88,
+      112
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb16",
+      "0xb17",
+      "0xb18",
+      "0xb2c",
+      "0xb2d"
+    ],
+    "clear": [
+      "0xcf1",
+      "0xcf2"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanPilotHome",
+        "actor_xz": {
+          "8": [
+            88,
+            88
+          ]
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "talk_actor": 8,
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "pilot-offer"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.3
+    },
+    {
+      "shot": "pilot-choice"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.65,
+      "shots": true,
+      "reject_menu": true,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf1": 0,
+          "0xcf2": 1
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "shot": "pilot-reserved"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcf1",
+          "0xcf2"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadVeylanPilotHome",
+        "flags": {
+          "0xcf1": 0,
+          "0xcf2": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "shot": "pilot-continue"
+    }
+  ]
+}

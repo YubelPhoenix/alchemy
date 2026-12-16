@@ -1,0 +1,24 @@
+.......................F..............                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_relay_cue_all_original_branches _____________________
+
+    def test_relay_cue_all_original_branches():
+        plans=[json.loads(p.read_text()) for p in sorted((HERE/'plans').glob('round455-relay-*.json'))]
+        assert len(plans)==3
+        for ev in plans:
+            assert not ef.check(ev)
+            c=ef.to_c(ev)
+            if ev['name']=='Observatory_RelayDark':
+                assert 'Observatory_SetRelayCue' not in c
+            else:
+                assert c.index('Event_Start();')<c.index('Observatory_SetRelayCue(1);')<c.index('FieldMessage_Show(')<c.index('Observatory_SetRelayCue(0);')<c.index('Event_End();')
+                bad=dict(ev,scene='SceneId_ObservatorySummit',map='Field_FabObservatoryDesertSummit')
+                assert any('environment cue' in e for e in ef.check(bad))
+>               with pytest.raises(ef.EventError):ef.to_c(bad)
+                     ^^^^^^
+E               NameError: name 'pytest' is not defined
+
+tools/ashfall_devkit/scene/test_eventforge.py:178: NameError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/scene/test_eventforge.py::test_relay_cue_all_original_branches - NameError: name 'pytest' is not defined
+1 failed, 37 passed in 2.40s

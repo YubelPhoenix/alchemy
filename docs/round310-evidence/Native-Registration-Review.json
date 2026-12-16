@@ -1,0 +1,125 @@
+{
+  "status": "linked-and-booted",
+  "scope": "detached maps registered but no scene routes; title boot only",
+  "rom_sha256": "643ceda96ca3554b535ae431dabab9db51e2bb6d11076c5429c601875d503e92",
+  "elf_sha256": "e65c8f5dde356ad0fc50e84dfc5ff189bca3ea4c776416cf71eebdda70cf3023",
+  "packaged_elf_equal": true,
+  "payloads": [
+    {
+      "id": "df_furnished_review_f1",
+      "kind": "METATILES",
+      "bytes": 35,
+      "sha256": "bb3ae25cf737db6dc6d8fa57ad4120002c9de065a5ebf710b36749213074c482"
+    },
+    {
+      "id": "df_furnished_review_f1",
+      "kind": "SHAPES",
+      "bytes": 6,
+      "sha256": "d48ebae5f6e43212cb9c6f70a48c3bac2a140d56d56c160bba68cee94b5a57dd"
+    },
+    {
+      "id": "df_furnished_review_f1",
+      "kind": "GRID",
+      "bytes": 1183,
+      "sha256": "f4cf530edfc5863d3be1746cb5e8eba4b16c72d20bb31ba70ff2229514dbdb89"
+    },
+    {
+      "id": "df_furnished_review_f1",
+      "kind": "ANIMATION",
+      "bytes": 614,
+      "sha256": "67d33a9c1c832399f7d404fbab7cc6479f822bc1f4ef86a3010181875343b25d"
+    },
+    {
+      "id": "df_furnished_review_f1",
+      "kind": "BLEND",
+      "bytes": 37,
+      "sha256": "bbf7ec7361c55248f32d50360f138a2284db6326d3c6513b60b7c970929ab219"
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "kind": "METATILES",
+      "bytes": 35,
+      "sha256": "bb3ae25cf737db6dc6d8fa57ad4120002c9de065a5ebf710b36749213074c482"
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "kind": "SHAPES",
+      "bytes": 6,
+      "sha256": "d48ebae5f6e43212cb9c6f70a48c3bac2a140d56d56c160bba68cee94b5a57dd"
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "kind": "GRID",
+      "bytes": 1227,
+      "sha256": "3d2ad9c8c8e66ee26d025ec9437b77519c5bc077bdfbea4cf1664031db5b5ef8"
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "kind": "ANIMATION",
+      "bytes": 614,
+      "sha256": "67d33a9c1c832399f7d404fbab7cc6479f822bc1f4ef86a3010181875343b25d"
+    },
+    {
+      "id": "df_furnished_review_f2",
+      "kind": "BLEND",
+      "bytes": 37,
+      "sha256": "bbf7ec7361c55248f32d50360f138a2284db6326d3c6513b60b7c970929ab219"
+    },
+    {
+      "id": "sdk_settlement_benchmark",
+      "kind": "METATILES",
+      "bytes": 1372,
+      "sha256": "6c8dbc0fbb015873987c0a9e42327c2d1d0818d460c4c525c159e9adc4ffcb29"
+    },
+    {
+      "id": "sdk_settlement_benchmark",
+      "kind": "SHAPES",
+      "bytes": 33,
+      "sha256": "5eff98c67008ff33f15e7b5ff5e0f9d4e4d6cfea4536953cf924a8845a523959"
+    },
+    {
+      "id": "sdk_settlement_benchmark",
+      "kind": "GRID",
+      "bytes": 2602,
+      "sha256": "c81a89766cd4ffd6d6220f60bc51d8325a2f33d50c3d86d6531a20e984138954"
+    }
+  ],
+  "frames": [
+    {
+      "session": 0,
+      "frame": 120,
+      "sha256": "fd375fc5027f8c2186d940a2206e2590de832e431b66d77cd6fb2a1c8266f16b",
+      "baseline_match": true
+    },
+    {
+      "session": 0,
+      "frame": 300,
+      "sha256": "6708a70f23afa1971200bfcf9b651f61b06b8a71950e2415074c7e02abead29c",
+      "baseline_match": true
+    },
+    {
+      "session": 0,
+      "frame": 600,
+      "sha256": "b9673ffb0b8dec8845864bd95f5c5522378555500ba32d6d121ba6aa0bec6296",
+      "baseline_match": true
+    },
+    {
+      "session": 1,
+      "frame": 120,
+      "sha256": "fd375fc5027f8c2186d940a2206e2590de832e431b66d77cd6fb2a1c8266f16b",
+      "baseline_match": true
+    },
+    {
+      "session": 1,
+      "frame": 300,
+      "sha256": "6708a70f23afa1971200bfcf9b651f61b06b8a71950e2415074c7e02abead29c",
+      "baseline_match": true
+    },
+    {
+      "session": 1,
+      "frame": 600,
+      "sha256": "b9673ffb0b8dec8845864bd95f5c5522378555500ba32d6d121ba6aa0bec6296",
+      "baseline_match": true
+    }
+  ]
+}

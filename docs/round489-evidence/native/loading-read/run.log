@@ -1,0 +1,1 @@
+{"scenario": "R489 loading-read", "ok": false, "error": "expect: leader facing 49152 != 16384"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

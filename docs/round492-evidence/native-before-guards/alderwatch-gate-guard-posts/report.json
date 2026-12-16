@@ -1,0 +1,499 @@
+{
+  "scenario": "R492 alderwatch-gate-guard-posts",
+  "rom_sha256": "51a7db18108e19aef96c833af83271bc4c764ad73022f42ddcc186f6c6d29306",
+  "elf_sha256": "ae090c12760c786225d3b12e10cf34b244dd3deb4ba13833336903f14ad07a68",
+  "scenario_sha256": "981437048fa747a95655b48d2ac316ae72f25f54b927699cb48134a31995132c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      320,
+      584
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 320.0,
+        "y": 0.0,
+        "z": 584.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "gate-approach"
+      },
+      "file": "gate-approach.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          320,
+          552
+        ],
+        "map": "alderwatch/exterior",
+        "tol": 5,
+        "budget": 20,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            320,
+            552
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 688,
+        "x": 320.0,
+        "y": 0.0,
+        "z": 555.9767303466797,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          320,
+          584
+        ],
+        [
+          211,
+          320,
+          561
+        ],
+        [
+          211,
+          320,
+          556
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "until": {
+          "facing": 32768
+        },
+        "press": "LEFT",
+        "max": 4,
+        "hold": 0.08,
+        "wait": 0.25
+      },
+      "presses": 1
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 775,
+        "x": 316.52056884765625,
+        "y": 0.0,
+        "z": 555.9767303466797,
+        "facing": 34752,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 12,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "left-guard-talk"
+      },
+      "file": "left-guard-talk.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "free": true,
+        "max": 15
+      },
+      "presses": 2
+    },
+    {
+      "i": 8,
+      "step": {
+        "until": {
+          "facing": 0
+        },
+        "press": "RIGHT",
+        "max": 5,
+        "hold": 0.12,
+        "wait": 0.25
+      },
+      "presses": 2
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1008,
+        "x": 327.4916076660156,
+        "y": 0.0,
+        "z": 555.9767303466797,
+        "facing": 63040,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "right-guard-talk"
+      },
+      "file": "right-guard-talk.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "free": true,
+        "max": 15
+      },
+      "presses": 6
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          320,
+          520
+        ],
+        "map": "alderwatch/exterior",
+        "tol": 6,
+        "budget": 25,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            320,
+            520
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1403,
+        "x": 323.0091094970703,
+        "y": 0.0,
+        "z": 523.9411926269531,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          327,
+          556
+        ],
+        [
+          211,
+          327,
+          530
+        ],
+        [
+          211,
+          327,
+          524
+        ],
+        [
+          211,
+          323,
+          524
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "expect": {
+          "near": [
+            320,
+            520,
+            8
+          ],
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1403,
+        "x": 323.0091094970703,
+        "y": 0.0,
+        "z": 523.9411926269531,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "gate-passed"
+      },
+      "file": "gate-passed.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "walk_to": [
+          320,
+          584
+        ],
+        "map": "alderwatch/exterior",
+        "tol": 6,
+        "budget": 25,
+        "expect_scene": "SceneId_Alderwatch"
+      },
+      "route": {
+        "cells": 5,
+        "waypoints": [
+          [
+            320,
+            584
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1500,
+        "x": 323.0091094970703,
+        "y": 0.0,
+        "z": 580.5198211669922,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          323,
+          524
+        ],
+        [
+          211,
+          323,
+          559
+        ],
+        [
+          211,
+          323,
+          576
+        ],
+        [
+          211,
+          323,
+          581
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "shot": "gate-return"
+      },
+      "file": "gate-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round492/native/alderwatch-gate-guard-posts/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 211,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 320.0,
+    "y": 0.0,
+    "z": 584.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 17,
+    "state": {
+      "flags": {},
+      "scene": 211,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1500,
+      "x": 323.0091094970703,
+      "y": 0.0,
+      "z": 580.5198211669922,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "15ccfed0cec37b787c1c3e7c1091d78046875894ddec5e48b3b9cca76be0604a",
+    "inputs": 74
+  }
+}

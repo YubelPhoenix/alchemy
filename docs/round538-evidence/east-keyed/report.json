@@ -1,0 +1,203 @@
+{
+  "scenario": "R538 east-keyed",
+  "rom_sha256": "9340b0b56634b551bc50b4dc57b679e0173efd7890024d6e6402efe55891ec56",
+  "elf_sha256": "2d248cf7eeca8d5e73d5499c809b46c898ac3614ff79bde664e017dc46b61dea",
+  "scenario_sha256": "17d4d9ba9ef7152dcec11ee5e4a69f8fc4209da5f7efcf8a8ac27622251896ab",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressGroundFloor",
+    "entrance": 18,
+    "xz": [
+      696,
+      504
+    ],
+    "flags": [
+      "0x35c"
+    ],
+    "clear": [
+      "0x35a",
+      "0x35b"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_LunpaFortressGroundFloor",
+          "item_count": {
+            "0xea": 1
+          },
+          "flags": {
+            "0x35c": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x35c": 1
+        },
+        "scene": 160,
+        "entrance": 18,
+        "sequence_result": 0,
+        "frame": 689,
+        "x": 696.0,
+        "y": 0.0,
+        "z": 504.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "entry"
+      },
+      "file": "entry.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x35b": 1,
+            "0x35c": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x35b": 1,
+          "0x35c": 1
+        },
+        "scene": 160,
+        "entrance": 18,
+        "sequence_result": 0,
+        "frame": 791,
+        "x": 696.0,
+        "y": 0.0,
+        "z": 475.4438934326172,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "door-open"
+      },
+      "file": "door-open.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r538/east-keyed.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 160,
+    "entrance": 18,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 696.0,
+    "y": 0.0,
+    "z": 504.0,
+    "facing": 16384,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 160,
+      "entrance": 18,
+      "sequence_result": 0,
+      "frame": 791,
+      "x": 696.0,
+      "y": 0.0,
+      "z": 475.4438934326172,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "1c018917be15ae80366c1479b7f83a4df5cd26677464fb9f76cedb12798a5325",
+    "inputs": 34
+  }
+}

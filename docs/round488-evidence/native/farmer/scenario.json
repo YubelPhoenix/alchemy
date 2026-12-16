@@ -1,0 +1,55 @@
+{
+  "name": "R488 farmer",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      536,
+      285
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "yard-before"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "yard-idle"
+    },
+    {
+      "press": "UP",
+      "hold": 0.11,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "farmer-dialogue"
+    }
+  ]
+}

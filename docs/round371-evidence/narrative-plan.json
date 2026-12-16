@@ -1,0 +1,1281 @@
+{
+  "schema": 2,
+  "name": "R371 Sarah and High Empyror",
+  "scenes": [
+    "alderwatch.c",
+    "alpine_crossing_lama_temple.c",
+    "altin.c",
+    "altin_peak.c",
+    "altmiller_cave.c",
+    "babi_lighthouse.c",
+    "babi_palace.c",
+    "bilibin.c",
+    "bilibin_cave.c",
+    "colosseum_azart_match.c",
+    "colosseum_entrance.c",
+    "colosseum_navampa_match.c",
+    "colosseum_satrage_match.c",
+    "cottage_rooms_a.c",
+    "cottage_rooms_b.c",
+    "cottage_rooms_c.c",
+    "crossbone_isle.c",
+    "crossbone_isle_keys.c",
+    "crossbone_isle_stepping_stones.c",
+    "fuchin_temple.c",
+    "gaol.c",
+    "goma_cave_entrance.c",
+    "goma_cave_pillar.c",
+    "goma_cave_pond.c",
+    "goma_cave_stream.c",
+    "gondowan_cave.c",
+    "hammet_palace.c",
+    "imil.c",
+    "imil_fuchin_falls.c",
+    "kalay.c",
+    "kalay_interiors.c",
+    "kalay_tolbi_docks.c",
+    "kolima.c",
+    "kolima_forest_cliff.c",
+    "kolima_forest_entrance.c",
+    "kolima_forest_floodgate.c",
+    "kolima_forest_glade.c",
+    "kolima_forest_tree.c",
+    "lacquer_rooms_b.c",
+    "lalivero.c",
+    "lalivero_interiors.c",
+    "lamakan_desert.c",
+    "lemurian_ship.c",
+    "log_rooms_a.c",
+    "log_rooms_b.c",
+    "log_rooms_c.c",
+    "lunpa.c",
+    "lunpa_fortress.c",
+    "lunpa_fortress_rom.c",
+    "mccoy_palace.c",
+    "mccoy_palace_grounds.c",
+    "mercury_lighthouse.c",
+    "mercury_lighthouse_aerie.c",
+    "mercury_lighthouse_entrance.c",
+    "mogall_forest.c",
+    "northroad.c",
+    "rock_rooms.c",
+    "sanctum.c",
+    "ship_rooms.c",
+    "ship_rooms_rom.c",
+    "sol_sanctum_corridor.c",
+    "sol_sanctum_elemental_star_room.c",
+    "sol_sanctum_entrance.c",
+    "sol_sanctum_eruption.c",
+    "sol_sanctum_luna_sol_rooms.c",
+    "sol_sanctum_maze.c",
+    "sol_sanctum_psynergy_stone.c",
+    "sol_sanctum_statue.c",
+    "stone_rooms.c",
+    "stucco_rooms_b.c",
+    "suhalla.c",
+    "suhalla_desert.c",
+    "suhalla_gate.c",
+    "survey_cavern.c",
+    "timber_rooms_a.c",
+    "tolbi.c",
+    "tolbi_games.c",
+    "tolbi_ship_deck.c",
+    "tolbi_ship_mast.c",
+    "tree_rooms.c",
+    "tret_tree_branch.c",
+    "tunnel_ruins.c",
+    "umbral_rift.c",
+    "vale.c",
+    "vale_cave.c",
+    "vale_eruption.c",
+    "vale_kradens_cottage.c",
+    "vale_plaza.c",
+    "vale_rom.c",
+    "vale_stormy_night.c",
+    "vault.c",
+    "vault_cave.c",
+    "vault_revisit.c",
+    "venus_lighthouse.c",
+    "venus_lighthouse_aerie.c",
+    "venus_lighthouse_rom.c",
+    "west_lunpa_cave.c",
+    "world_map.c",
+    "xian.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "sarah-ash-lalivero",
+      "witness_flag": "FLAG_SARAH_ASH_EXCHANGE_WITNESSED",
+      "callbacks": [
+        "MsgSarahAshFollowupIsaac",
+        "MsgSarahAshFollowupSarah"
+      ],
+      "speaker_bindings": {
+        "MsgSarahAshFollowupIsaac": [
+          "lalivero.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgSarahAshFollowupSarah": [
+          "lalivero.c:ACTOR_LALIVERO_SARAH"
+        ]
+      }
+    },
+    {
+      "encounter": "aja-ash-docks",
+      "witness_flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "callbacks": [
+        "MsgAjaAshDockMerchantAfter"
+      ]
+    },
+    {
+      "encounter": "aja-commander-courtyard",
+      "witness_flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "callbacks": [
+        "MsgAjaCommanderSuhallaAsk",
+        "MsgAjaCommanderSuhallaReply"
+      ],
+      "speaker_bindings": {
+        "MsgAjaCommanderSuhallaAsk": [
+          "suhalla.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAjaCommanderSuhallaReply": [
+          "suhalla.c:ACTOR_WEYARD_AJA"
+        ]
+      }
+    },
+    {
+      "encounter": "jezera-kegare-lalivero",
+      "witness_flag": "FLAG_JEZERA_KEGARE_LALIVERO_MET",
+      "callbacks": [
+        "MsgJezeraKegareChallengeMia",
+        "MsgJezeraKegareChallengeKegare"
+      ]
+    },
+    {
+      "encounter": "jezera-aja-lalivero",
+      "witness_flag": "FLAG_JEZERA_AJA_LALIVERO_MET",
+      "callbacks": [
+        "MsgJezeraAjaExecution"
+      ]
+    },
+    {
+      "encounter": "jezera-ash-tolbi",
+      "witness_flag": "FLAG_JEZERA_ASH_TOLBI_MET",
+      "callbacks": [
+        "MsgJezeraAshRecall"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraAshRecall": [
+          "lalivero.c:ACTOR_LALIVERO_ASH_JENNA"
+        ]
+      }
+    },
+    {
+      "encounter": "jezera-heart-desert",
+      "witness_flag": "FLAG_JEZERA_HEART_DESERT_MET",
+      "callbacks": [
+        "MsgJezeraHeartRecall",
+        "MsgJezeraHeartAnswer"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraHeartRecall": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgJezeraHeartAnswer": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    },
+    {
+      "encounter": "jezera-kegare-xian",
+      "witness_flag": "FLAG_JEZERA_KEGARE_XIAN_MET",
+      "callbacks": [
+        "MsgJezeraXianRecall"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraXianRecall": [
+          "lalivero.c:ACTOR_BURGUNDY_AFTER_VENUS"
+        ]
+      }
+    },
+    {
+      "encounter": "ash-jenna-mogall-escort",
+      "witness_flag": "FLAG_ASH_JENNA_MOGALL_MET",
+      "callbacks": [
+        "MsgAshMogallRecall"
+      ],
+      "speaker_bindings": {
+        "MsgAshMogallRecall": [
+          "lamakan_desert.c:ACTOR_LAMAKAN_ASH_JENNA"
+        ]
+      }
+    },
+    {
+      "encounter": "sarah-altin-road",
+      "witness_flag": "FLAG_SARAH_ALTIN_MET",
+      "callbacks": [
+        "MsgSarahAltinRecall"
+      ],
+      "speaker_bindings": {
+        "MsgSarahAltinRecall": [
+          "kalay.c:ACTOR_SARAH"
+        ]
+      }
+    },
+    {
+      "encounter": "heart-mystery-imil-light",
+      "witness_flag": "FLAG_WEYARD_PAIR_IMIL_MET",
+      "callbacks": [
+        "MsgWeyardImilHeartRecall",
+        "MsgWeyardImilMysteryRecall",
+        "MsgWeyardImilIsaacRecall"
+      ],
+      "speaker_bindings": {
+        "MsgWeyardImilHeartRecall": [
+          "fuchin_temple.c:ACTOR_WEYARD_HEART_EARLY",
+          "altin.c:ACTOR_WEYARD_HEART_ALTIN"
+        ],
+        "MsgWeyardImilMysteryRecall": [
+          "fuchin_temple.c:ACTOR_WEYARD_MYSTERY_EARLY",
+          "altin.c:ACTOR_WEYARD_MYSTERY_ALTIN"
+        ],
+        "MsgWeyardImilIsaacRecall": [
+          "fuchin_temple.c:ACTOR_PARTY_LEADER",
+          "altin.c:ACTOR_PARTY_LEADER"
+        ]
+      }
+    },
+    {
+      "encounter": "kegare-imil-glimpse",
+      "witness_flag": "FLAG_KEGARE_IMIL_GLIMPSE",
+      "callbacks": [
+        "MsgKegareImilMogallRecall",
+        "MsgKegareImilEcho"
+      ],
+      "speaker_bindings": {
+        "MsgKegareImilMogallRecall": [
+          "mogall_forest.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgKegareImilEcho": [
+          "mogall_forest.c:ACTOR_WEYARD_KEGARE_FOREST"
+        ]
+      }
+    },
+    {
+      "encounter": "kegare-suhalla-road",
+      "witness_flag": "FLAG_KEGARE_SUHALLA_MET",
+      "callbacks": [
+        "MsgKegareSuhallaMiaRecall",
+        "MsgKegareSuhallaAnswer"
+      ]
+    },
+    {
+      "encounter": "jezera-mystery-xian",
+      "witness_flag": "FLAG_JEZERA_EMPYROR_XIAN_MET",
+      "callbacks": [
+        "MsgJezeraEmpyrorHeartRecall",
+        "MsgJezeraEmpyrorHeartAnswer"
+      ],
+      "speaker_bindings": {
+        "MsgJezeraEmpyrorHeartRecall": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgJezeraEmpyrorHeartAnswer": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    },
+    {
+      "encounter": "aja-heart-suhalla",
+      "witness_flag": "FLAG_AJA_HEART_SUHALLA_MET",
+      "callbacks": [
+        "MsgAjaHeartRecallIsaac",
+        "MsgAjaHeartRecallReply"
+      ],
+      "speaker_bindings": {
+        "MsgAjaHeartRecallIsaac": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAjaHeartRecallReply": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    },
+    {
+      "encounter": "ash-jenna-heart-altin",
+      "witness_flag": "FLAG_ASH_HEART_ALTIN_MET",
+      "callbacks": [
+        "MsgAshHeartLamakanIsaac",
+        "MsgAshHeartLamakanAsh"
+      ],
+      "speaker_bindings": {
+        "MsgAshHeartLamakanIsaac": [
+          "lamakan_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAshHeartLamakanAsh": [
+          "lamakan_desert.c:ACTOR_LAMAKAN_ASH_JENNA"
+        ]
+      }
+    },
+    {
+      "encounter": "ash-jenna-kegare-xian",
+      "witness_flag": "FLAG_ASH_KEGARE_XIAN_MET",
+      "callbacks": [
+        "MsgAshKegareAltinRecall",
+        "MsgAshKegareAltinAnswer"
+      ],
+      "speaker_bindings": {
+        "MsgAshKegareAltinRecall": [
+          "altin.c:ACTOR_WEYARD_KEGARE_ALTIN"
+        ],
+        "MsgAshKegareAltinAnswer": [
+          "altin.c:ACTOR_PARTY_LEADER"
+        ]
+      }
+    },
+    {
+      "encounter": "ash-jenna-empyror-altin",
+      "witness_flag": "FLAG_ASH_EMPYROR_ALTIN_MET",
+      "callbacks": [
+        "MsgAshEmpyrorLamakanRecall"
+      ],
+      "speaker_bindings": {
+        "MsgAshEmpyrorLamakanRecall": [
+          "lamakan_desert.c:ACTOR_PARTY_LEADER"
+        ]
+      }
+    },
+    {
+      "encounter": "heart-kegare-suhalla",
+      "witness_flag": "FLAG_HEART_KEGARE_SUHALLA_MET",
+      "callbacks": [
+        "MsgHeartKegareDesertRecall",
+        "MsgHeartKegareDesertReply"
+      ],
+      "speaker_bindings": {
+        "MsgHeartKegareDesertRecall": [
+          "suhalla_desert.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgHeartKegareDesertReply": [
+          "suhalla_desert.c:ACTOR_DESERT_HEART"
+        ]
+      }
+    },
+    {
+      "encounter": "kegare-empyror-xian",
+      "witness_flag": "FLAG_KEGARE_EMPYROR_XIAN_MET",
+      "callbacks": [
+        "MsgKegareEmpyrorAltinRecall",
+        "MsgKegareEmpyrorAltinReply"
+      ],
+      "speaker_bindings": {
+        "MsgKegareEmpyrorAltinRecall": [
+          "altin.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgKegareEmpyrorAltinReply": [
+          "altin.c:ACTOR_WEYARD_KEGARE_ALTIN"
+        ]
+      }
+    },
+    {
+      "encounter": "sarah-kegare-altin",
+      "witness_flag": "FLAG_SARAH_KEGARE_ALTIN_MET",
+      "callbacks": [
+        "MsgSarahKegareAltinRecall",
+        "MsgSarahKegareAltinNotYet",
+        "MsgSarahKegareAltinReplaced",
+        "MsgSarahKegareAltinRelief"
+      ],
+      "speaker_bindings": {
+        "MsgSarahKegareAltinRecall": [
+          "altin.c:ACTOR_WEYARD_SARAH_ALTIN"
+        ],
+        "MsgSarahKegareAltinNotYet": [
+          "altin.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgSarahKegareAltinReplaced": [
+          "altin.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgSarahKegareAltinRelief": [
+          "altin.c:ACTOR_WEYARD_SARAH_ALTIN"
+        ]
+      }
+    },
+    {
+      "encounter": "sarah-empyror-tolbi",
+      "witness_flag": "FLAG_SARAH_EMPYROR_TOLBI_MET",
+      "callbacks": [
+        "MsgSarahEmpyrorRecallIsaac",
+        "MsgSarahEmpyrorRecallSarah"
+      ],
+      "speaker_bindings": {
+        "MsgSarahEmpyrorRecallIsaac": [
+          "lalivero.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgSarahEmpyrorRecallSarah": [
+          "lalivero.c:ACTOR_LALIVERO_SARAH"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "exchange",
+      "encounter": "sarah-ash-lalivero",
+      "flag": "FLAG_SARAH_ASH_EXCHANGE_WITNESSED",
+      "anchors": [
+        "lalivero.c:Lalivero_SarahAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_DARK_ASH_JENNA_TOLBI"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_SARAH_LALIVERO_FOUGHT"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "response",
+      "encounter": "sarah-ash-lalivero",
+      "flag": "FLAG_SARAH_ASH_FOLLOWUP_DONE",
+      "anchors": [
+        "lalivero.c:Lalivero_SarahAshFollowup"
+      ],
+      "requires": [
+        "exchange"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "first-pair",
+      "encounter": "heart-pair-first",
+      "flag": "FLAG_WEYARD_PAIR_EARLY",
+      "anchors": [
+        "fuchin_temple.c:FuchinTemple_EarlyPairScene",
+        "altin.c:Altin_MeetEarlyPair"
+      ],
+      "requires": [],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "kalay-pair",
+      "encounter": "heart-pair-kalay",
+      "flag": "FLAG_WEYARD_PAIR_KALAY",
+      "anchors": [
+        "kalay.c:Kalay_TalkToPair"
+      ],
+      "requires": [
+        "first-pair"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "tunnel-return",
+      "encounter": "heart-private-return",
+      "flag": "FLAG_WEYARD_HEART_RETURN",
+      "anchors": [
+        "kalay.c:Kalay_TalkToTunnelHeart"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_TUNNEL_SURVEY"
+      ],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "pair-break",
+      "encounter": "heart-pair-break",
+      "flag": "FLAG_WEYARD_PAIR_BREAK",
+      "anchors": [
+        "kalay.c:Kalay_PairBreak"
+      ],
+      "requires": [
+        "kalay-pair",
+        "tunnel-return"
+      ],
+      "required_flags": [],
+      "forbidden_flags": [
+        "FLAG_COLOSSO_OVER"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "aja-docks",
+      "encounter": "aja-ash-docks",
+      "flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "anchors": [
+        "kalay_tolbi_docks.c:KalayTolbiDocks_AjaAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_ASH_DOCKS_DECOY"
+      ],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-first",
+      "encounter": "jezera-nythera-first",
+      "flag": "FLAG_MOONLIGHT_ATTACK_SEEN",
+      "anchors": [
+        "northroad.c:Northroad_MoonlightFirstArrival"
+      ],
+      "requires": [],
+      "required_flags": [],
+      "forbidden_flags": [],
+      "one_shot": true
+    },
+    {
+      "id": "courtyard-witness",
+      "encounter": "aja-commander-courtyard",
+      "flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "anchors": [
+        "babi_palace.c:BabiPalace_AjaCommanderExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_AJA_SUPPLY_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_DARK_MYSTERY_DONE",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-sarah-tolbi-witness",
+      "encounter": "jezera-sarah-tolbi",
+      "flag": "FLAG_JEZERA_SARAH_TOLBI_MET",
+      "anchors": [
+        "tolbi.c:Tolbi_JezeraSarahExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_SARAH_TOLBI_FOUGHT"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-kegare-witness",
+      "encounter": "jezera-kegare-lalivero",
+      "flag": "FLAG_JEZERA_KEGARE_LALIVERO_MET",
+      "anchors": [
+        "lalivero.c:Lalivero_JezeraKegareExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN",
+        "FLAG_WEYARD_KEGARE_LALIVERO_TRUST"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_DARK_KEGARE_BEATEN",
+        "FLAG_DARK_KEGARE_PENDING",
+        "FLAG_DARK_KEGARE_WON"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-aja-witness",
+      "encounter": "jezera-aja-lalivero",
+      "flag": "FLAG_JEZERA_AJA_LALIVERO_MET",
+      "anchors": [
+        "lalivero.c:Lalivero_JezeraAjaExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED",
+        "FLAG_WEYARD_AJA_EXECUTION_WITNESSED"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-ash-witness",
+      "encounter": "jezera-ash-tolbi",
+      "flag": "FLAG_JEZERA_ASH_TOLBI_MET",
+      "anchors": [
+        "tolbi.c:Tolbi_JezeraAshExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_FINALE_DONE",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_ASH_JENNA_TOLBI"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-heart-witness",
+      "encounter": "jezera-heart-desert",
+      "flag": "FLAG_JEZERA_HEART_DESERT_MET",
+      "anchors": [
+        "suhalla_desert.c:SuhallaDesert_JezeraHeartExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_HEART_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-xian-witness",
+      "encounter": "jezera-kegare-xian",
+      "flag": "FLAG_JEZERA_KEGARE_XIAN_MET",
+      "anchors": [
+        "xian.c:Xian_JezeraReliefDispute"
+      ],
+      "requires": [],
+      "one_shot": true,
+      "required_flags": [
+        "FLAG_MOONLIGHT_ATTACK_SEEN"
+      ],
+      "forbidden_flags": []
+    },
+    {
+      "id": "ash-jenna-mogall-escort-witness",
+      "encounter": "ash-jenna-mogall-escort",
+      "flag": "FLAG_ASH_JENNA_MOGALL_MET",
+      "anchors": [
+        "mogall_forest.c:MogallForest_AshEscortExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_ASH_EARLY",
+        "FLAG_WEYARD_MOGALL_ESCORT_DONE"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+        "FLAG_LAMAKAN_MANTICORE_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "sarah-altin-road-witness",
+      "encounter": "sarah-altin-road",
+      "flag": "FLAG_SARAH_ALTIN_MET",
+      "anchors": [
+        "altin.c:Altin_SarahRoadExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_ALTIN_MINE_SECOND_DRAIN",
+        "FLAG_ALTIN_MINE_THIRD_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_WEYARD_SARAH_VAULT_MET"
+      ],
+      "forbidden_flags": [
+        "FLAG_LAMAKAN_MANTICORE_BEATEN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_SARAH_KALAY_MET",
+        "FLAG_DARK_SARAH_FOUGHT"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "heart-mystery-imil-light-witness",
+      "encounter": "heart-mystery-imil-light",
+      "flag": "FLAG_WEYARD_PAIR_IMIL_MET",
+      "anchors": [
+        "imil.c:Imil_PairLightInquiry"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_SATUROS_BEATEN_AT_MERCURY"
+      ],
+      "forbidden_flags": [
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_NYUNPA_ENLIGHTENED",
+        "FLAG_MOGALL_FOREST_FIRST_APE_SEEN",
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_MIA_SOLO",
+        "FLAG_DARK_MIA_THIEVES_ACTIVE"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "kegare-imil-glimpse-witness",
+      "encounter": "kegare-imil-glimpse",
+      "flag": "FLAG_KEGARE_IMIL_GLIMPSE",
+      "anchors": [
+        "imil.c:Imil_KegareGlimpse"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_SATUROS_BEATEN_AT_MERCURY",
+        "FLAG_DARK_MIA_REUNITED"
+      ],
+      "forbidden_flags": [
+        "FLAG_WEYARD_KEGARE_EARLY",
+        "FLAG_NYUNPA_ENLIGHTENED",
+        "FLAG_MOGALL_FOREST_FIRST_APE_SEEN",
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_MIA_SOLO",
+        "FLAG_DARK_MIA_THIEVES_ACTIVE"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "kegare-suhalla-road-witness",
+      "encounter": "kegare-suhalla-road",
+      "flag": "FLAG_KEGARE_SUHALLA_MET",
+      "anchors": [
+        "suhalla.c:Suhalla_KegareRoadExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_KEGARE_EARLY"
+      ],
+      "forbidden_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_DARK_KEGARE_BEATEN",
+        "FLAG_DARK_KEGARE_PENDING",
+        "FLAG_DARK_KEGARE_WON"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "jezera-mystery-xian-witness",
+      "encounter": "jezera-mystery-xian",
+      "flag": "FLAG_JEZERA_EMPYROR_XIAN_MET",
+      "anchors": [
+        "xian.c:Xian_JezeraEmpyrorExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_MOONLIGHT_ATTACK_SEEN",
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_SATUROS_BEATEN_AT_MERCURY"
+      ],
+      "forbidden_flags": [
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_XIAN_HEARD_HSU_TRAPPED",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_ALTIN_MINE_FIRST_DRAIN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "aja-heart-suhalla-witness",
+      "encounter": "aja-heart-suhalla",
+      "flag": "FLAG_AJA_HEART_SUHALLA_MET",
+      "anchors": [
+        "suhalla.c:Suhalla_AjaHeartExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_WEYARD_AJA_COMMAND_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_DARK_HEART_MET",
+        "FLAG_DARK_HEART_FOUGHT",
+        "FLAG_DARK_HEART_BEATEN",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "ash-jenna-heart-altin-witness",
+      "encounter": "ash-jenna-heart-altin",
+      "flag": "FLAG_ASH_HEART_ALTIN_MET",
+      "anchors": [
+        "altin.c:Altin_AshHeartExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_ALTIN_MINE_SECOND_DRAIN",
+        "FLAG_ALTIN_MINE_THIRD_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_WEYARD_ASH_EARLY",
+        "FLAG_WEYARD_PAIR_EARLY"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+        "FLAG_LAMAKAN_MANTICORE_BEATEN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_HEART_FOUGHT",
+        "FLAG_DARK_HEART_BEATEN",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "ash-jenna-kegare-xian-witness",
+      "encounter": "ash-jenna-kegare-xian",
+      "flag": "FLAG_ASH_KEGARE_XIAN_MET",
+      "anchors": [
+        "xian.c:Xian_AshKegareExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_WEYARD_ASH_EARLY",
+        "FLAG_WEYARD_KEGARE_EARLY",
+        "FLAG_WEYARD_KEGARE_XIAN_RELIEF"
+      ],
+      "forbidden_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_XIAN_HEARD_HSU_TRAPPED",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_DARK_ASH_JENNA_LAMAKAN_MET"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "ash-jenna-empyror-altin-witness",
+      "encounter": "ash-jenna-empyror-altin",
+      "flag": "FLAG_ASH_EMPYROR_ALTIN_MET",
+      "anchors": [
+        "altin.c:Altin_AshEmpyrorExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_ALTIN_MINE_SECOND_DRAIN",
+        "FLAG_ALTIN_MINE_THIRD_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_WEYARD_ASH_EARLY",
+        "FLAG_WEYARD_PAIR_EARLY"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+        "FLAG_LAMAKAN_MANTICORE_BEATEN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_HEART_FOUGHT",
+        "FLAG_DARK_HEART_BEATEN",
+        "FLAG_DARK_RIFT_BEATEN",
+        "FLAG_ASH_HEART_ALTIN_MET"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "heart-kegare-suhalla-witness",
+      "encounter": "heart-kegare-suhalla",
+      "flag": "FLAG_HEART_KEGARE_SUHALLA_MET",
+      "anchors": [
+        "suhalla.c:Suhalla_HeartKegareExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_WEYARD_AJA_COMMAND_WITNESSED",
+        "FLAG_WEYARD_KEGARE_EARLY"
+      ],
+      "forbidden_flags": [
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+        "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+        "FLAG_DARK_HEART_MET",
+        "FLAG_DARK_HEART_FOUGHT",
+        "FLAG_DARK_HEART_BEATEN",
+        "FLAG_DARK_RIFT_BEATEN",
+        "FLAG_AJA_HEART_SUHALLA_MET",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_DARK_KEGARE_BEATEN",
+        "FLAG_DARK_KEGARE_PENDING",
+        "FLAG_DARK_KEGARE_WON",
+        "FLAG_KEGARE_SUHALLA_MET"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "kegare-empyror-xian-witness",
+      "encounter": "kegare-empyror-xian",
+      "flag": "FLAG_KEGARE_EMPYROR_XIAN_MET",
+      "anchors": [
+        "xian.c:Xian_KegareEmpyrorExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_SATUROS_BEATEN_AT_MERCURY",
+        "FLAG_WEYARD_PAIR_EARLY",
+        "FLAG_WEYARD_KEGARE_EARLY",
+        "FLAG_WEYARD_KEGARE_XIAN_RELIEF"
+      ],
+      "forbidden_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_XIAN_HEARD_HSU_TRAPPED",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_DARK_KEGARE_MET",
+        "FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "sarah-kegare-altin-witness",
+      "encounter": "sarah-kegare-altin",
+      "flag": "FLAG_SARAH_KEGARE_ALTIN_MET",
+      "anchors": [
+        "altin.c:Altin_SarahKegareExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_ALTIN_MINE_FIRST_DRAIN",
+        "FLAG_ALTIN_MINE_SECOND_DRAIN",
+        "FLAG_ALTIN_MINE_THIRD_DRAIN",
+        "FLAG_HYDROS_STATUES_DEFEATED",
+        "FLAG_WEYARD_SARAH_VAULT_MET"
+      ],
+      "forbidden_flags": [
+        "FLAG_LAMAKAN_MANTICORE_BEATEN",
+        "FLAG_KALAY_REACHED",
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_SARAH_KALAY_MET",
+        "FLAG_DARK_SARAH_FOUGHT",
+        "FLAG_SARAH_ALTIN_MET"
+      ],
+      "one_shot": true
+    },
+    {
+      "id": "sarah-empyror-tolbi-witness",
+      "encounter": "sarah-empyror-tolbi",
+      "flag": "FLAG_SARAH_EMPYROR_TOLBI_MET",
+      "anchors": [
+        "tolbi.c:Tolbi_SarahEmpyrorExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_WEYARD_SARAH_VAULT_MET"
+      ],
+      "forbidden_flags": [
+        "FLAG_DARK_SARAH_TOLBI_FOUGHT",
+        "FLAG_VENUS_LIGHTHOUSE_LIT",
+        "FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "sarah-ash-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_SarahAshFollowup",
+      "speakers": {
+        "ACTOR_PARTY_LEADER": "isaac",
+        "ACTOR_LALIVERO_SARAH": "sarah"
+      }
+    },
+    {
+      "encounter": "heart-pair-first",
+      "scene": "fuchin_temple.c",
+      "function": "FuchinTemple_EarlyPairScene",
+      "speakers": {
+        "ACTOR_WEYARD_HEART_EARLY": "heart",
+        "ACTOR_WEYARD_MYSTERY_EARLY": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-pair-first",
+      "scene": "altin.c",
+      "function": "Altin_MeetEarlyPair",
+      "speakers": {
+        "ACTOR_WEYARD_HEART_ALTIN": "heart",
+        "ACTOR_WEYARD_MYSTERY_ALTIN": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "aja-ash-docks",
+      "scene": "kalay_tolbi_docks.c",
+      "function": "KalayTolbiDocks_AjaAshExchange",
+      "speakers": {
+        "ACTOR_DOCKS_AJA": "aja",
+        "ACTOR_DOCKS_ASH_DECOY": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "aja-commander-courtyard",
+      "scene": "babi_palace.c",
+      "function": "BabiPalace_AjaCommanderExchange",
+      "speakers": {
+        "ACTOR_COURTYARD_AJA": "aja",
+        "ACTOR_COURTYARD_COMMANDER": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "sarah-aja-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_SarahAjaExchange",
+      "speakers": {
+        "ACTOR_TOLBI_AJA": "aja",
+        "ACTOR_TOLBI_SARAH": "sarah"
+      }
+    },
+    {
+      "encounter": "jezera-nythera-first",
+      "scene": "northroad.c",
+      "function": "Northroad_MoonlightFirstArrival",
+      "speakers": {
+        "ACTOR_MOONLIGHT_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-veylan-aid",
+      "scene": "northroad.c",
+      "function": "Northroad_TalkBurgundyAtVeylan",
+      "speakers": {
+        "ACTOR_VEYLAN_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-sarah-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraSarahExchange",
+      "speakers": {
+        "ACTOR_TOLBI_SARAH": "sarah",
+        "ACTOR_TOLBI_BURGUNDY": "jezera",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-kegare-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraKegareExchange",
+      "speakers": {
+        "ACTOR_BURGUNDY_AFTER_VENUS": "jezera",
+        "ACTOR_KEGARE_AFTER_VENUS": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-aja-lalivero",
+      "scene": "lalivero.c",
+      "function": "Lalivero_JezeraAjaExchange",
+      "speakers": {
+        "ACTOR_BURGUNDY_BEFORE_VENUS": "jezera",
+        "ACTOR_WEYARD_AJA": "aja",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-ash-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_JezeraAshExchange",
+      "speakers": {
+        "ACTOR_TOLBI_BURGUNDY": "jezera",
+        "ACTOR_TOLBI_ASH_JENNA": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-heart-desert",
+      "scene": "suhalla_desert.c",
+      "function": "SuhallaDesert_JezeraHeartExchange",
+      "speakers": {
+        "ACTOR_DESERT_BURGUNDY": "jezera",
+        "ACTOR_DESERT_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-kegare-xian",
+      "scene": "xian.c",
+      "function": "Xian_JezeraReliefDispute",
+      "speakers": {
+        "ACTOR_WEYARD_BURGUNDY": "jezera",
+        "ACTOR_WEYARD_KEGARE": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "ash-jenna-mogall-escort",
+      "scene": "mogall_forest.c",
+      "function": "MogallForest_AshEscortExchange",
+      "speakers": {
+        "ACTOR_THIRD_AREA_ASH_JENNA": "ash-jenna",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "sarah-altin-road",
+      "scene": "altin.c",
+      "function": "Altin_SarahRoadExchange",
+      "speakers": {
+        "ACTOR_WEYARD_SARAH_ALTIN": "sarah",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-mystery-imil-light",
+      "scene": "imil.c",
+      "function": "Imil_PairLightInquiry",
+      "speakers": {
+        "ACTOR_WEYARD_HEART_IMIL": "heart",
+        "ACTOR_WEYARD_MYSTERY_IMIL": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "kegare-imil-glimpse",
+      "scene": "imil.c",
+      "function": "Imil_KegareGlimpse",
+      "speakers": {
+        "ACTOR_WEYARD_KEGARE_IMIL": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "kegare-suhalla-road",
+      "scene": "suhalla.c",
+      "function": "Suhalla_KegareRoadExchange",
+      "speakers": {
+        "ACTOR_WEYARD_KEGARE": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "jezera-mystery-xian",
+      "scene": "xian.c",
+      "function": "Xian_JezeraEmpyrorExchange",
+      "speakers": {
+        "ACTOR_WEYARD_BURGUNDY_XIAN": "jezera",
+        "ACTOR_WEYARD_MYSTERY_XIAN": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "aja-heart-suhalla",
+      "scene": "suhalla.c",
+      "function": "Suhalla_AjaHeartExchange",
+      "speakers": {
+        "ACTOR_WEYARD_AJA": "aja",
+        "ACTOR_WEYARD_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "ash-jenna-heart-altin",
+      "scene": "altin.c",
+      "function": "Altin_AshHeartExchange",
+      "speakers": {
+        "ACTOR_WEYARD_ASH_ROAD": "ash-jenna",
+        "ACTOR_WEYARD_HEART_ROAD": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "ash-jenna-kegare-xian",
+      "scene": "xian.c",
+      "function": "Xian_AshKegareExchange",
+      "speakers": {
+        "ACTOR_WEYARD_ASH_XIAN": "ash-jenna",
+        "ACTOR_WEYARD_KEGARE_XIAN": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "ash-jenna-empyror-altin",
+      "scene": "altin.c",
+      "function": "Altin_AshEmpyrorExchange",
+      "speakers": {
+        "ACTOR_WEYARD_ASH_ROAD": "ash-jenna",
+        "ACTOR_WEYARD_EMPYROR_ROAD": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-kegare-suhalla",
+      "scene": "suhalla.c",
+      "function": "Suhalla_HeartKegareExchange",
+      "speakers": {
+        "ACTOR_WEYARD_HEART": "heart",
+        "ACTOR_WEYARD_KEGARE": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "kegare-empyror-xian",
+      "scene": "xian.c",
+      "function": "Xian_KegareEmpyrorExchange",
+      "speakers": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": "mystery",
+        "ACTOR_WEYARD_KEGARE_FORECAST": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "sarah-kegare-altin",
+      "scene": "altin.c",
+      "function": "Altin_SarahKegareExchange",
+      "speakers": {
+        "ACTOR_WEYARD_SARAH_ALTIN": "sarah",
+        "ACTOR_WEYARD_KEGARE_ALTIN": "kegare",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "sarah-empyror-tolbi",
+      "scene": "tolbi.c",
+      "function": "Tolbi_SarahEmpyrorExchange",
+      "speakers": {
+        "ACTOR_TOLBI_SARAH": "sarah",
+        "ACTOR_TOLBI_EMPYROR": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

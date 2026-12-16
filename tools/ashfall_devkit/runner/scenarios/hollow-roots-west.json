@@ -1,0 +1,67 @@
+{
+  "name": "hollow-roots-west",
+  "note": "Diagnostic seeded setup, native inputs; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF2",
+    "entrance": 1,
+    "xz": [
+      200,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF2"
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.5
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "shot": "west-cast"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf3": 1,
+          "0xcf5": 0
+        }
+      }
+    },
+    {
+      "shot": "west-cleared"
+    }
+  ]
+}

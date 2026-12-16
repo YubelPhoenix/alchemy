@@ -1,0 +1,258 @@
+{
+ "plan": "R480 exact perimeter build prop-31-14-SW",
+ "map": "Field_FabEldermere",
+ "probes": {
+  "prop-31-14-SW": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     498,
+     217
+    ],
+    "results": [
+     "clear",
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    32,
+    13
+   ],
+   "dir": "SW",
+   "start_obs": [
+    520.0,
+    216.0
+   ],
+   "samples": [
+    {
+     "x": 520.0,
+     "y": 0.0,
+     "z": 216.0,
+     "scene": 288,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 511.04930114746094,
+     "y": 0.0,
+     "z": 218.02134704589844,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 500.54840087890625,
+     "y": 0.0,
+     "z": 218.02134704589844,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 490.04750061035156,
+     "y": 0.0,
+     "z": 218.02134704589844,
+     "scene": 288,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 479.78399658203125,
+     "y": 0.0,
+     "z": 219.16941833496094,
+     "scene": 288,
+     "facing": 28672,
+     "dialogue": false
+    },
+    {
+     "x": 472.3585662841797,
+     "y": 0.0,
+     "z": 226.594482421875,
+     "scene": 288,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 471.167236328125,
+     "y": 0.0,
+     "z": 236.7488555908203,
+     "scene": 288,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 465.2893524169922,
+     "y": 0.0,
+     "z": 245.17019653320312,
+     "scene": 288,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 457.8639221191406,
+     "y": 0.0,
+     "z": 252.5952606201172,
+     "scene": 288,
+     "facing": 24576,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [
+    {
+     "actor": 8,
+     "position": [
+      541.0055999755859,
+      245.4270477294922
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      541.97998046875,
+      251.07785034179688
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      536.3426513671875,
+      249.48040771484375
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      531.3076324462891,
+      248.25030517578125
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      535.18017578125,
+      248.28860473632812
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      540.7099456787109,
+      246.8563995361328
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      537.7349395751953,
+      252.1259765625
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      532.9769744873047,
+      251.70059204101562
+     ]
+    },
+    {
+     "actor": 8,
+     "position": [
+      534.1833343505859,
+      249.8938446044922
+     ]
+    }
+   ],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    457.8639221191406,
+    252.5952606201172
+   ],
+   "observed_cell": [
+    28,
+    15
+   ],
+   "enters": null,
+   "trace": [
+    [
+     511.04930114746094,
+     218.02134704589844
+    ],
+    [
+     500.54840087890625,
+     218.02134704589844
+    ],
+    [
+     490.04750061035156,
+     218.02134704589844
+    ],
+    [
+     479.78399658203125,
+     219.16941833496094
+    ],
+    [
+     472.3585662841797,
+     226.594482421875
+    ],
+    [
+     471.167236328125,
+     236.7488555908203
+    ],
+    [
+     465.2893524169922,
+     245.17019653320312
+    ],
+    [
+     457.8639221191406,
+     252.5952606201172
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "a8b44d627db71faef7584429ddda50c502b6205f93af37703279d4bb6ffcb520",
+  "map_sha256": "6a6d4c168443b777180ab77ccf008daa4792a34d405145beaa9dc0ecf34e3f56",
+  "mode": "diagnostic",
+  "rom_sha256": "8d42155bc7e41242342debea66fa499cd3b8b966239386f547956b5b36e8e312",
+  "elf_sha256": "9b1485110ff3399bab9ae523d214977f1b6c7afa2005365659dba15e9aa2f998",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 0,
+  "failed": 0,
+  "unverified": 1,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 0,
+  "untested": [
+   "prop-31-14-SW"
+  ]
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 288,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 583,
+  "x": 520.0,
+  "y": 0.0,
+  "z": 216.0,
+  "facing": 49152,
+  "coins": 200,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

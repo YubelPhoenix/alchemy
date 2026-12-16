@@ -1,0 +1,25 @@
+{
+  "native_cases": 8,
+  "native_passed": 8,
+  "scenario_steps": 108,
+  "native_replay_samples": 292,
+  "rgb_checkpoints": [
+    742,
+    867,
+    1995
+  ],
+  "beat_status": {
+    "13651": "candidate",
+    "13652": "candidate",
+    "13653": "review",
+    "13654": "review",
+    "13655": "review",
+    "13656": "review",
+    "13657": "review"
+  },
+  "overlap_samples": 52,
+  "max_overlap_pixels": 1,
+  "unknown_mask_samples": 4,
+  "native_reviewer_exit": 1,
+  "native_review_notes": "Seven principal dialogue beats observed. Two candidate, five review. Some Isaac/miner masks intersect by 1 pixel. Actor-window rectangle conflicts and four ambiguous OAM frames; no complete cinematic acceptance."
+}

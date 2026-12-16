@@ -1,0 +1,82 @@
+{
+  "scenario": "capital-cat-contact-control",
+  "rom_sha256": "5277bf972c0219a622df100447341dd001b2419c7aff6816156acd80e8535960",
+  "elf_sha256": "73d2e08392920fefdcf08058dced9b518492f6a178b79ddfedec031519df099b",
+  "scenario_sha256": "ddbd6c5004f6f00cfe5c090b903725722e4affd4aa354a18c50d8f863807958c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": [
+    520.0,
+    392.0
+  ],
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 520.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "peak_cat": 1,
+  "min_distance": 0.056365966796875,
+  "near_samples": 96,
+  "leader_radius": 8,
+  "leader_collision": 1,
+  "cat_radius": 8,
+  "cat_flags": 0,
+  "x_range": [
+    488.0,
+    552.0
+  ],
+  "idle_samples": 240,
+  "engine_frames": 600,
+  "clock_ticks": 600,
+  "sample_count": 602,
+  "end": [
+    520.0,
+    392.0
+  ],
+  "status": "passed"
+}

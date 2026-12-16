@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "R419 source-bound Narrativeforge / Eventforge full-dialogue order",
+  "stages": [
+    {
+      "id": "xian-dialogue",
+      "depends_on": [],
+      "check": {
+        "kind": "dialogue_contract",
+        "plan": "docs/round419-evidence/xian-dialogue-contract.json"
+      }
+    },
+    {
+      "id": "tolbi-dialogue",
+      "depends_on": [],
+      "check": {
+        "kind": "dialogue_contract",
+        "plan": "docs/round419-evidence/tolbi-dialogue-contract.json"
+      }
+    },
+    {
+      "id": "kalay-dialogue",
+      "depends_on": [],
+      "check": {
+        "kind": "dialogue_contract",
+        "plan": "docs/round419-evidence/kalay-dialogue-contract.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "xian-dialogue",
+        "tolbi-dialogue",
+        "kalay-dialogue"
+      ],
+      "gate": "native"
+    }
+  ]
+}

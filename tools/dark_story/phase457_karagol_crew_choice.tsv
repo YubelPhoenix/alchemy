@@ -1,0 +1,3 @@
+# Preserve original recruitment and refusal.
+07663	message	Will you stand with us\nand protect the crew?{end_now}
+07666	message	The ship won't sail\nunprotected. Help us if\nyou want to reach Tolbi.{end_wait}

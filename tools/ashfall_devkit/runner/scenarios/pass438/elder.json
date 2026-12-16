@@ -1,0 +1,83 @@
+{
+  "name": "blackmere-ration-elder",
+  "note": "Diagnostic approach, actual talk and Mind Read. No quest flag or reward introduced.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      240,
+      88
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "courtyard"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Blackmere"
+      }
+    }
+  ]
+}

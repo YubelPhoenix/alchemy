@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "R287 progression controls",
+  "stages": [
+    {
+      "id": "progression",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round287-evidence/Progression-Manifest.json"
+      }
+    },
+    {
+      "id": "negative",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round287-evidence/Negative-Manifest.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "progression",
+        "negative"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "visual"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "visual"
+      ],
+      "gate": "author"
+    }
+  ]
+}

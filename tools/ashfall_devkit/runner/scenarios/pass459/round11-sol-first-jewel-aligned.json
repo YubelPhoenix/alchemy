@@ -1,0 +1,206 @@
+{
+  "name": "sol-first-jewel-aligned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumReliefs",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 1,
+        "flags": {
+          "0xf01": 0,
+          "0x81a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        440
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        408
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        392
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        312,
+        392
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        312,
+        360
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        296,
+        360
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        296,
+        328
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        328
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        296
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        264
+      ],
+      "tol": 5,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "walk_to": [
+        280,
+        72
+      ],
+      "tol": 3,
+      "budget": 20,
+      "max_random_battles": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "first-jewel-chest"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 1.0,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xf01": 1,
+          "0x81a": 0
+        },
+        "scene": "SceneId_SolSanctumReliefs",
+        "item_count": {
+          "0xe1": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xf01",
+          "0x81a",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "flags": {
+          "0xf01": 1,
+          "0x81a": 0
+        },
+        "item_count": {
+          "0xe1": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+ERROR: resource_44f.elf: new growth below 2 KiB reserve requires reviewed optimization or baseline update
+WARNING  resource_44f.elf     used=30864 free= 1904 growth=new

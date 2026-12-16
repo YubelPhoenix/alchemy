@@ -1,0 +1,13 @@
+{
+  "base": "de3536b330",
+  "unchanged_text": {
+    "12935": "Take the Vial?\\nNo leaves it here\\nfor the wounded.{end_now}",
+    "13032": "I warned the families.\\nThey know to ask their\\nown people, not my face.{end_wait}",
+    "11376": "His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose his home.\\nI would have done\\nthe same.{end_wait}"
+  },
+  "assertions": [
+    "12935 expects Choose No",
+    "13032 expects another route",
+    "11376 expects He chose to keep"
+  ]
+}

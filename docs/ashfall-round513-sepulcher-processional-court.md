@@ -1,0 +1,7 @@
+# R513 — Sepulcher first-floor processional court
+- Base `0235444ebd382198d958fcce4a3a76485130bdc0`, clean; GPT-owned existing dungeon; no allocations, shared runtime, Nythera, or Claude areas changed.
+- Map Factory hallbrush and Dunforge geometry add a stepped southern court with an alternate west-to-entry path (56 new walk cells, 180 resolved changes; no old walk loss, locked cells unchanged). Rejected stray donor fragments; clean native Crossbone floor and masonry used. Blockout only, author gate before royal dressing.
+- Quest Factory solver retains east/west/descent/weight; original sealed descent intact. Map Factory checks both floors pass; Ashcol zero static findings. Exact English build passes, ROM SHA256 `8f186955ecd29dabbd67b98bb7f75f0a31ca103f83fa2e7b9f8565f87d720868`.
+- Native Campaignforge: 44/44 diagnostic steps, both inscriptions earned, descent opens and F2 entry; 16 fixed-stop shots (not exhaustive viewport coverage), 77 traversal GIF frames with six exact replay matches. Seeded start, no natural campaign or full reward verification.
+- Existing Sepulcher tests updated to honor locked provenance and anchor historical diffs; first run 11 pass/1 mismatch due to unlocked scratch regeneration in locked areas; corrected to compare locked areas to original donors, 12/12 pass. No broad CI run.
+- Preserve guardian, public access coordination and royal dressing as open. No main merge; next rotate to GPT-owned mandatory-route content, author owns natural campaign. Battle timing/heap and allocation integration remain open.

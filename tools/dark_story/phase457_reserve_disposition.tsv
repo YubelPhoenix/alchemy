@@ -1,0 +1,5 @@
+# Independent reserve disposition and Suhalla shop scarcity.
+09757	message	Suhalla is a small village.\nThis is our only shop.\nWe have little left.{page_break}But look around.\nWe keep what we can\nfor those who pass.{end_wait}
+12935	MsgWeyardAjaReserveTakeChoice	Take the Vial?\nChoose No to leave it\nfor the wounded.{end_now}
+12936	MsgWeyardAjaReserveDonated	Thank you. We will keep\nit here for the injured.\nYour share is settled.{end_wait}
+12937	MsgWeyardAjaReserveDonatedRepeat	Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{end_wait}

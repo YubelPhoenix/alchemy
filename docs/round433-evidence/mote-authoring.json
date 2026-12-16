@@ -1,0 +1,20 @@
+{
+  "status": "static_pass",
+  "map_row": 255,
+  "constants": {
+    "OBS_MOTE_X": 440,
+    "OBS_MOTE_Z": 280,
+    "OBS_MOTE_RADIUS": 40,
+    "OBS_MOTE_LIFETIME": 24,
+    "OBS_MOTE_CADENCE": 32,
+    "OBS_MOTE_MIN_FREE": 8,
+    "OBS_MOTE_SPRITE": 285,
+    "OBS_MOTE_ANIMATION": 1,
+    "OBS_MOTE_SCALE": 32768
+  },
+  "asset_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+  "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+  "header_sha256": "539d714f81e8a93a8a3a13bfa46bbe22f3795ba1aa3ac738621376bfe802fb13",
+  "profile_sha256": "7f3c44b6abf23ae2d4bd9da3dd4023f7b54ae199492f93d12fe77bb849b44a83",
+  "runtime_status": "requires scene adapter"
+}

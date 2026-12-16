@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "R496 nominal Heart campaign rewards (not natural balance)",
+  "budgets": [
+    {
+      "name": "single campaign Heart victory",
+      "party": {
+        "Isaac": 20000,
+        "Garet": 20000,
+        "Ivan": 20000,
+        "Mia": 20000
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 169,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

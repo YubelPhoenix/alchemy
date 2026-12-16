@@ -1,0 +1,10 @@
+WARN  unnamed numeric flag 0x4 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x6 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x32 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x33 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x36 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x37 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x38 is in use but not recorded in existing_unnamed (run seed-existing and review)
+WARN  unnamed numeric flag 0x39 is in use but not recorded in existing_unnamed (run seed-existing and review)
+{"named_flags": 1548, "unnamed_literals": 52, "recorded_existing": 45, "reservations": 0, "registered": 321, "messages": 13685, "music_ids": 230}
+allocation check: 0 errors, 8 warnings

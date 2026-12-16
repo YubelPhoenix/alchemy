@@ -1,0 +1,116 @@
+.FF...FF.F.........F.......                                              [100%]
+=================================== FAILURES ===================================
+_____________________________ Pass375.test_routes ______________________________
+
+self = <test_pass375_veilrest.Pass375 testMethod=test_routes>
+
+    def test_routes(self):
+     p=viewer.Project(ROOT); ext=p.load(232); outside=reachable(ext,(16,28)); code=(SC/'gaol.c').read_text(); world=(SC/'world_map.c').read_text()
+     for i,name,door,(x,y),spawn,npc in [(240,'VeilrestFamilyHome',3,(7,12),(4,12),(8,8)),(241,'VeilrestProvisioner',4,(6,21),(9,13),(8,9))]:
+>     self.assertEqual(ext['cells'][y*128+x][1],door);self.assertIn((x,y+1),outside)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: 255 != 3
+
+tools/qa/test_pass375_veilrest.py:10: AssertionError
+_____________________ Pass382Veilrest.test_eastern_routes ______________________
+
+self = <test_pass382_veilrest.Pass382Veilrest testMethod=test_eastern_routes>
+
+    def test_eastern_routes(self):
+     p=viewer.Project(ROOT); ext=p.load(232); outside=reachable(ext,(16,28)); code=(SC/'gaol.c').read_text()
+     self.assertEqual(ext['cells'][20*128+17][1],50);self.assertTrue(adjacent((17,20),outside))
+     for i,name,door,(x,y),spawn,npc in [(242,'VeilrestKitchen',5,(24,10),(4,14),(4,10)),(243,'VeilrestLodging',6,(25,21),(8,15),(9,12))]:
+>     self.assertEqual(ext['cells'][y*128+x][1],door);self.assertIn((x,y+1),outside)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: 255 != 5
+
+tools/qa/test_pass382_veilrest.py:12: AssertionError
+_______________ VeilrestRelief.test_no_exit_or_well_reallocation _______________
+
+self = <test_pass446_veilrest_relief.VeilrestRelief testMethod=test_no_exit_or_well_reallocation>
+
+    def test_no_exit_or_well_reallocation(self):
+     rel='games/tbs/src/map/map_editor_veilrestexterior/map.txt'
+     old=subprocess.check_output(['git','show','1fc79f65d9:'+rel],cwd=ROOT,text=True).splitlines()[1:129]
+     old=[r.split() for r in old]
+     for y in range(self.m.H):
+      for x in range(self.m.W):
+       p,b,z=map(lambda v:int(v,16),old[y][x].split(':'))
+>      if b not in (0,255): self.assertEqual(self.m.cell(0,x,y),(p,b,z))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E      AssertionError: Tuples differ: (32771, 255, 1) != (32771, 2, 0)
+E      
+E      First differing element 1:
+E      255
+E      2
+E      
+E      - (32771, 255, 1)
+E      ?          --  ^
+E      
+E      + (32771, 2, 0)
+E      ?            ^
+
+tools/qa/test_pass446_veilrest_relief.py:20: AssertionError
+_______________ VeilrestRelief.test_reachability_with_residents ________________
+
+self = <test_pass446_veilrest_relief.VeilrestRelief testMethod=test_reachability_with_residents>
+
+    def test_reachability_with_residents(self):
+     m=self.m;blocked={(12,14),(21,11)};start=(16,28);seen={start};q=deque([start])
+     while q:
+      x,y=q.popleft()
+      for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)):
+       n=(x+dx,y+dy)
+       if n in seen or n in blocked or not(0<=n[0]<m.W and 0<=n[1]<m.H):continue
+       if m.cell(0,*n)[1]==0:seen.add(n);q.append(n)
+>    for n in ((17,11),(7,13),(6,22),(24,11),(25,22),(17,21),(21,12)):self.assertIn(n,seen)
+                                                                      ^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: (17, 11) not found in {(15, 21), (25, 23), (18, 17), (20, 20), (22, 17), (27, 13), (17, 12), (28, 12), (14, 22), (17, 21), (19, 18), (3, 22), (9, 17), (11, 14), (9, 26), (11, 23), (13, 8), (15, 14), (13, 26), (15, 23), (26, 23), (16, 22), (18, 19), (25, 25), (20, 22), (22, 19), (12, 18), (17, 14), (19, 11), (30, 11), (14, 24), (17, 23), (4, 23), (3, 24), (9, 19), (11, 16), (10, 20), (13, 19), (18, 12), (15, 25), (26, 25), (16, 24), (18, 21), (2, 25), (20, 15), (22, 12), (14, 8), (20, 24), (22, 21), (12, 20), (3, 17), (5, 14), (30, 13), (24, 24), (14, 26), (3, 26), (4, 25), (11, 9), (9, 21), (24, 12), (13, 12), (8, 25), (10, 22), (13, 21), (15, 18), (16, 17), (18, 14), (7, 14), (16, 26), (18, 23), (7, 23), (12, 13), (23, 13), (14, 10), (22, 23), (21, 25), (12, 22), (14, 19), (23, 22), (3, 19), (28, 9), (9, 14), (5, 25), (32, 9), (10, 15), (13, 14), (25, 13), (10, 24), (13, 23), (24, 23), (25, 22), (2, 20), (18, 16), (1, 21), (16, 28), (31, 10), (20, 19), (22, 16), (21, 18), (12, 15), (14, 12), (28, 11), (22, 25), (12, 24), (14, 21), (23, 24), (3, 21), (10, 8), (19, 20), (10, 17), (26, 13), (16, 12), (10, 26), (30, 12), (25, 24), (16, 21), (18, 18), (2, 22), (20, 12), (6, 22), (20, 21), (22, 18), (21, 20), (12, 17), (14, 14), (12, 26), (14, 23), (3, 23), (4, 22), (19, 13), (10, 10), (27, 26), (13, 9), (17, 25), (19, 22), (8, 22), (13, 18), (11, 18), (10, 19), (16, 14), (28, 25), (25, 26), (16, 23), (6, 15), (20, 14), (21, 13), (15, 27), (6, 24), (20, 23), (22, 20), (21, 22), (12, 19), (14, 7), (4, 15), (3, 25), (4, 24), (17, 18), (19, 15), (8, 15), (10, 12), (17, 27), (10, 21), (9, 23), (11, 20), (2, 17), (26, 12), (2, 26), (15, 20), (22, 13), (21, 15), (23, 12), (14, 9), (20, 25), (18, 25), (21, 24), (12, 21), (14, 18), (3, 18), (27, 12), (4, 26), (19, 17), (10, 14), (11, 13), (25, 12), (8, 26), (10, 23), (9, 25), (11, 22), (29, 12), (31, 9), (15, 22), (20, 18), (14, 11), (21, 26), (12, 23), (23, 23), (30, 10), (27, 23), (17, 22), (19, 19), (10, 16), (9, 18), (11, 15), (10, 25), (11, 24), (2, 21), (20, 11), (31, 11), (15, 24), (18, 20), (19, 12), (10, 9), (27, 25), (11, 8), (17, 24), (19, 21), (10, 18), (9, 20), (11, 17), (5, 22), (13, 20), (15, 17), (20, 13), (15, 26), (26, 26), (16, 25), (18, 22), (21, 21), (7, 22), (4, 14), (22, 22), (17, 17), (19, 14), (8, 14), (10, 11), (5, 15), (17, 26), (19, 23), (8, 23), (9, 22), (11, 19), (32, 8), (24, 13), (29, 9), (13, 22), (15, 19), (24, 22), (16, 18), (18, 15), (7, 15), (15, 28), (16, 27), (7, 24), (21, 23), (22, 15), (27, 11), (28, 10), (22, 24), (3, 20), (19, 16), (10, 13), (9, 15), (11, 12), (17, 28), (32, 10), (11, 21), (15, 12), (29, 11), (13, 24)}
+
+tools/qa/test_pass446_veilrest_relief.py:33: AssertionError
+__________________ VeilrestRelief.test_supply_props_and_road ___________________
+
+self = <test_pass446_veilrest_relief.VeilrestRelief testMethod=test_supply_props_and_road>
+
+    def test_supply_props_and_road(self):
+>    for cell in ((19,10),(20,10),(21,10)):self.assertEqual(self.m.cell(0,*cell)[1],255)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    AssertionError: 0 != 255
+
+tools/qa/test_pass446_veilrest_relief.py:22: AssertionError
+_____________________________ test_art_and_physics _____________________________
+
+    def test_art_and_physics():
+        src=mapfab.Source.get('map_editor_veilrestexterior');before=mapfab.viewer.grid(old(REL+'map.txt'))[1]
+        assert len(before)==len(src.d['cells'])==16384
+>       assert all(a[1:]==b[1:] for a,b in zip(before,src.d['cells']))
+E       assert False
+E        +  where False = all(<generator object test_art_and_physics.<locals>.<genexpr> at 0x7f384c761380>)
+
+tools/qa/test_pass459_round84_veilrest.py:13: AssertionError
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed
+  /mnt/data/ashfall-recovery/ashfall/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass375_veilrest.py::Pass375::test_routes - AssertionError: 255 != 3
+FAILED tools/qa/test_pass382_veilrest.py::Pass382Veilrest::test_eastern_routes - AssertionError: 255 != 5
+FAILED tools/qa/test_pass446_veilrest_relief.py::VeilrestRelief::test_no_exit_or_well_reallocation - AssertionError: Tuples differ: (32771, 255, 1) != (32771, 2, 0)
+
+First differing element 1:
+255
+2
+
+- (32771, 255, 1)
+?          --  ^
+
++ (32771, 2, 0)
+?            ^
+FAILED tools/qa/test_pass446_veilrest_relief.py::VeilrestRelief::test_reachability_with_residents - AssertionError: (17, 11) not found in {(15, 21), (25, 23), (18, 17), (20, 20), (22, 17), (27, 13), (17, 12), (28, 12), (14, 22), (17, 21), (19, 18), (3, 22), (9, 17), (11, 14), (9, 26), (11, 23), (13, 8), (15, 14), (13, 26), (15, 23), (26, 23), (16, 22), (18, 19), (25, 25), (20, 22), (22, 19), (12, 18), (17, 14), (19, 11), (30, 11), (14, 24), (17, 23), (4, 23), (3, 24), (9, 19), (11, 16), (10, 20), (13, 19), (18, 12), (15, 25), (26, 25), (16, 24), (18, 21), (2, 25), (20, 15), (22, 12), (14, 8), (20, 24), (22, 21), (12, 20), (3, 17), (5, 14), (30, 13), (24, 24), (14, 26), (3, 26), (4, 25), (11, 9), (9, 21), (24, 12), (13, 12), (8, 25), (10, 22), (13, 21), (15, 18), (16, 17), (18, 14), (7, 14), (16, 26), (18, 23), (7, 23), (12, 13), (23, 13), (14, 10), (22, 23), (21, 25), (12, 22), (14, 19), (23, 22), (3, 19), (28, 9), (9, 14), (5, 25), (32, 9), (10, 15), (13, 14), (25, 13), (10, 24), (13, 23), (24, 23), (25, 22), (2, 20), (18, 16), (1, 21), (16, 28), (31, 10), (20, 19), (22, 16), (21, 18), (12, 15), (14, 12), (28, 11), (22, 25), (12, 24), (14, 21), (23, 24), (3, 21), (10, 8), (19, 20), (10, 17), (26, 13), (16, 12), (10, 26), (30, 12), (25, 24), (16, 21), (18, 18), (2, 22), (20, 12), (6, 22), (20, 21), (22, 18), (21, 20), (12, 17), (14, 14), (12, 26), (14, 23), (3, 23), (4, 22), (19, 13), (10, 10), (27, 26), (13, 9), (17, 25), (19, 22), (8, 22), (13, 18), (11, 18), (10, 19), (16, 14), (28, 25), (25, 26), (16, 23), (6, 15), (20, 14), (21, 13), (15, 27), (6, 24), (20, 23), (22, 20), (21, 22), (12, 19), (14, 7), (4, 15), (3, 25), (4, 24), (17, 18), (19, 15), (8, 15), (10, 12), (17, 27), (10, 21), (9, 23), (11, 20), (2, 17), (26, 12), (2, 26), (15, 20), (22, 13), (21, 15), (23, 12), (14, 9), (20, 25), (18, 25), (21, 24), (12, 21), (14, 18), (3, 18), (27, 12), (4, 26), (19, 17), (10, 14), (11, 13), (25, 12), (8, 26), (10, 23), (9, 25), (11, 22), (29, 12), (31, 9), (15, 22), (20, 18), (14, 11), (21, 26), (12, 23), (23, 23), (30, 10), (27, 23), (17, 22), (19, 19), (10, 16), (9, 18), (11, 15), (10, 25), (11, 24), (2, 21), (20, 11), (31, 11), (15, 24), (18, 20), (19, 12), (10, 9), (27, 25), (11, 8), (17, 24), (19, 21), (10, 18), (9, 20), (11, 17), (5, 22), (13, 20), (15, 17), (20, 13), (15, 26), (26, 26), (16, 25), (18, 22), (21, 21), (7, 22), (4, 14), (22, 22), (17, 17), (19, 14), (8, 14), (10, 11), (5, 15), (17, 26), (19, 23), (8, 23), (9, 22), (11, 19), (32, 8), (24, 13), (29, 9), (13, 22), (15, 19), (24, 22), (16, 18), (18, 15), (7, 15), (15, 28), (16, 27), (7, 24), (21, 23), (22, 15), (27, 11), (28, 10), (22, 24), (3, 20), (19, 16), (10, 13), (9, 15), (11, 12), (17, 28), (32, 10), (11, 21), (15, 12), (29, 11), (13, 24)}
+FAILED tools/qa/test_pass446_veilrest_relief.py::VeilrestRelief::test_supply_props_and_road - AssertionError: 0 != 255
+FAILED tools/qa/test_pass459_round84_veilrest.py::test_art_and_physics - assert False
+ +  where False = all(<generator object test_art_and_physics.<locals>.<genexpr> at 0x7f384c761380>)
+6 failed, 21 passed, 2 warnings in 2.29s

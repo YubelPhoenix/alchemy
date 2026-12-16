@@ -1,0 +1,8 @@
+Field_FabObservatoryDesertSummit: 7 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance
+  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(16,11)  blocked cell art matches an adjacent walkable cell (81%); 2 walkable neighbours
+  [heuristic] H7_barrier_continuation                      cell=(19,13)  blocked cell collinear with flagged cell (18,13); art 82% like an open neighbour
+  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(18,13)  blocked cell art matches an adjacent walkable cell (77%); 2 walkable neighbours
+  [heuristic] H7_barrier_continuation                      cell=(17,11)  blocked cell collinear with flagged cell (16,11); art 50% like an open neighbour
+  [heuristic] H5_isolated_walkable_island                  cell=(15,11)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)
+  [heuristic] H2_walkable_but_same_art_blocked             cell=(11,15)  metatile 12 is blocked in 6/7 placements but walkable here
+  [heuristic] H2_walkable_but_same_art_blocked             cell=(19,15)  metatile 14 is blocked in 6/7 placements but walkable here

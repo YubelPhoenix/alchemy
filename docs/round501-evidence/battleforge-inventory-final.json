@@ -1,0 +1,28 @@
+{
+ "enemy_rows": 184,
+ "vanilla_rows": 164,
+ "formations": 421,
+ "zones": 126,
+ "ashfall_rows": {
+  "164": "mystery_leader",
+  "165": "Row 165: Heart at \"???\"'s side in the Umbral Rift ",
+  "166": "vengeful_wraith",
+  "167": "menardi_atropos",
+  "168": "aja",
+  "169": "heart_campaign",
+  "170": "kegare_campaign",
+  "171": "mystery_campaign",
+  "172": "survey_golem",
+  "173": "dune_sentinel",
+  "174": "blightcap",
+  "175": "rot_creeper",
+  "176": "root_warden",
+  "177": "lens_sentinel",
+  "178": "rite_warden",
+  "179": "altin_hired_thief",
+  "180": "altin_thief_chief",
+  "181": "ossuary_ghost_guard",
+  "182": "ossuary_ghost_mage",
+  "183": "aja_xian"
+ }
+}

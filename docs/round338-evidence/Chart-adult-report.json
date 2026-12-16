@@ -1,0 +1,2937 @@
+{
+  "ok": true,
+  "records": [
+    {
+      "label": "unowned-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 664,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [],
+      "expected": [],
+      "tile_match": true,
+      "chart_tile": 264,
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 911,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "owned-mainland-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 966,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1255,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "inland-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1585,
+        "x": 6046.661285400391,
+        "y": 0.0,
+        "z": 2974.9398498535156,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1874,
+        "x": 6046.661285400391,
+        "y": 0.0,
+        "z": 2974.9398498535156,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "aboard-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 2546,
+        "x": 6216.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 328,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 2835,
+        "x": 6216.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      }
+    },
+    {
+      "label": "at-sea-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 3079,
+        "x": 6516.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      },
+      "ship_marker": [
+        [
+          128,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          128,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 328,
+      "cursor_away_marker": [
+        [
+          128,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 3368,
+        "x": 6516.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      }
+    },
+    {
+      "label": "sea-after-continue",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 664,
+        "x": 6516.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      },
+      "ship_marker": [
+        [
+          128,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          128,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          128,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 953,
+        "x": 6516.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      }
+    },
+    {
+      "label": "east-moored-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 2846,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "expected": [
+        [
+          152,
+          41
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 3135,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "east-after-continue",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 664,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "expected": [
+        [
+          152,
+          41
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 953,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "east-reboarded-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 984,
+        "x": 7888.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      },
+      "ship_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "expected": [
+        [
+          152,
+          41
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          152,
+          41
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 1271,
+        "x": 7888.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 3
+      }
+    },
+    {
+      "label": "home-return-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 3467,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 3754,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "home-after-continue",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 665,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 952,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    }
+  ],
+  "rom_sha256": "4b47e42d89abbf15fc78df4f779ae784524699ed3c1bff1fca22a67edd2ba833",
+  "elf_sha256": "d103b117de3846e9f9c4458b3310301a0cdb6ec239a27b2c7e874d073bbde397",
+  "start": "diagnostic initial save; native controller input; read-only bus",
+  "pier_slots": {
+    "49": [
+      6216.0,
+      3020.0
+    ],
+    "65": [
+      7896.0,
+      3948.0
+    ]
+  },
+  "inland": [
+    6046.661285400391,
+    2974.9398498535156
+  ],
+  "port_approach": [
+    {
+      "flags": {},
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 1033,
+      "x": 7927.001220703125,
+      "y": 0.0,
+      "z": 3928.0,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    },
+    {
+      "flags": {},
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 1159,
+      "x": 7927.001220703125,
+      "y": 0.0,
+      "z": 3953.5020141601562,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    },
+    {
+      "flags": {},
+      "scene": 259,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1219,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  ],
+  "port_steps": [
+    {
+      "i": 10,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-10.png",
+      "file_saved": "save-done-10.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "b4a107b031859ed583e28e71ecf1e1342515d6f7c10954d2b660480a867a8ae6",
+        "after_sha256": "a4a39b59b38383ef2f67ce5b144abccf0cd300654266ea4c2eacadc8075b27c8",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              6,
+              1
+            ],
+            "after": [
+              8,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              12,
+              1
+            ],
+            "after": [
+              14,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "b4a107b031859ed583e28e71ecf1e1342515d6f7c10954d2b660480a867a8ae6"
+        },
+        "file": "native-save-10.sav"
+      },
+      "saved_file": {
+        "scene": 2,
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "a4a39b59b38383ef2f67ce5b144abccf0cd300654266ea4c2eacadc8075b27c8",
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 604,
+        "x": 6516.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-20.png",
+      "file_saved": "save-done-20.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "a4a39b59b38383ef2f67ce5b144abccf0cd300654266ea4c2eacadc8075b27c8",
+        "after_sha256": "f8740bbc16cc69dea6ae079a5e345aad32c9f20ae0ada0023e5e91896e435957",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              8,
+              2
+            ],
+            "after": [
+              7,
+              3
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              14,
+              2
+            ],
+            "after": [
+              13,
+              3
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "a4a39b59b38383ef2f67ce5b144abccf0cd300654266ea4c2eacadc8075b27c8"
+        },
+        "file": "native-save-20.sav"
+      },
+      "saved_file": {
+        "scene": 2,
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "f8740bbc16cc69dea6ae079a5e345aad32c9f20ae0ada0023e5e91896e435957",
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 604,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 1000,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 1001,
+      "step": {
+        "shot": "arrival"
+      },
+      "file": "arrival.png"
+    },
+    {
+      "i": 1002,
+      "step": {
+        "walk_to": [
+          152,
+          344
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1558,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 348.3623504638672,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          152,
+          424
+        ],
+        [
+          259,
+          152,
+          389
+        ],
+        [
+          259,
+          152,
+          357
+        ],
+        [
+          259,
+          152,
+          348
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1003,
+      "step": {
+        "walk_to": [
+          280,
+          344
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1750,
+        "x": 276.72361755371094,
+        "y": 0.0,
+        "z": 348.3623504638672,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          152,
+          348
+        ],
+        [
+          259,
+          187,
+          348
+        ],
+        [
+          259,
+          221,
+          348
+        ],
+        [
+          259,
+          256,
+          348
+        ],
+        [
+          259,
+          272,
+          348
+        ],
+        [
+          259,
+          277,
+          348
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1004,
+      "step": {
+        "walk_to": [
+          336,
+          344
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1846,
+        "x": 332.2991943359375,
+        "y": 0.0,
+        "z": 348.3623504638672,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          277,
+          348
+        ],
+        [
+          259,
+          311,
+          348
+        ],
+        [
+          259,
+          329,
+          348
+        ],
+        [
+          259,
+          332,
+          348
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1005,
+      "step": {
+        "walk_to": [
+          376,
+          344
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2102,
+        "x": 372.82899475097656,
+        "y": 0.0,
+        "z": 340.3377685546875,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          332,
+          348
+        ],
+        [
+          259,
+          352,
+          348
+        ],
+        [
+          259,
+          352,
+          348
+        ],
+        [
+          259,
+          352,
+          348
+        ],
+        [
+          259,
+          352,
+          348
+        ],
+        [
+          259,
+          352,
+          348
+        ],
+        [
+          259,
+          352,
+          335
+        ],
+        [
+          259,
+          368,
+          335
+        ],
+        [
+          259,
+          368,
+          340
+        ],
+        [
+          259,
+          373,
+          340
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1006,
+      "step": {
+        "walk_to": [
+          392,
+          360
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2189,
+        "x": 388.81529235839844,
+        "y": 0.0,
+        "z": 357.3271179199219,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          373,
+          340
+        ],
+        [
+          259,
+          373,
+          354
+        ],
+        [
+          259,
+          385,
+          354
+        ],
+        [
+          259,
+          389,
+          354
+        ],
+        [
+          259,
+          389,
+          357
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1007,
+      "step": {
+        "walk_to": [
+          456,
+          360
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2293,
+        "x": 452.3361358642578,
+        "y": 0.0,
+        "z": 357.7098083496094,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          389,
+          357
+        ],
+        [
+          259,
+          423,
+          358
+        ],
+        [
+          259,
+          447,
+          358
+        ],
+        [
+          259,
+          452,
+          358
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1008,
+      "step": {
+        "shot": "freight-pier"
+      },
+      "file": "freight-pier.png"
+    },
+    {
+      "i": 1009,
+      "step": {
+        "walk_to": [
+          456,
+          232
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2483,
+        "x": 453.8668975830078,
+        "y": 0.0,
+        "z": 235.30714416503906,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          452,
+          358
+        ],
+        [
+          259,
+          454,
+          323
+        ],
+        [
+          259,
+          454,
+          289
+        ],
+        [
+          259,
+          454,
+          254
+        ],
+        [
+          259,
+          454,
+          239
+        ],
+        [
+          259,
+          454,
+          235
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1010,
+      "step": {
+        "walk_to": [
+          488,
+          232
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2540,
+        "x": 483.8959197998047,
+        "y": 0.0,
+        "z": 235.30714416503906,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          454,
+          235
+        ],
+        [
+          259,
+          478,
+          235
+        ],
+        [
+          259,
+          484,
+          235
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1011,
+      "step": {
+        "walk_to": [
+          488,
+          216
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2583,
+        "x": 485.8093719482422,
+        "y": 0.0,
+        "z": 219.71633911132812,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          484,
+          235
+        ],
+        [
+          259,
+          486,
+          223
+        ],
+        [
+          259,
+          486,
+          220
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1012,
+      "step": {
+        "walk_to": [
+          520,
+          216
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2640,
+        "x": 515.5218048095703,
+        "y": 0.0,
+        "z": 218.18545532226562,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          486,
+          220
+        ],
+        [
+          259,
+          510,
+          218
+        ],
+        [
+          259,
+          516,
+          218
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1013,
+      "step": {
+        "walk_to": [
+          520,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2774,
+        "x": 517.8179473876953,
+        "y": 0.0,
+        "z": 138.54014587402344,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          516,
+          218
+        ],
+        [
+          259,
+          518,
+          184
+        ],
+        [
+          259,
+          518,
+          150
+        ],
+        [
+          259,
+          518,
+          141
+        ],
+        [
+          259,
+          518,
+          139
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1014,
+      "step": {
+        "walk_to": [
+          536,
+          136
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2816,
+        "x": 532.8011474609375,
+        "y": 0.0,
+        "z": 138.54014587402344,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          518,
+          139
+        ],
+        [
+          259,
+          530,
+          139
+        ],
+        [
+          259,
+          533,
+          139
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1015,
+      "step": {
+        "walk_to": [
+          536,
+          120
+        ],
+        "tol": 3,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadPortVeylan"
+      },
+      "end": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2873,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 57344,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          259,
+          533,
+          139
+        ],
+        [
+          259,
+          533,
+          126
+        ],
+        [
+          259,
+          533,
+          123
+        ],
+        [
+          259,
+          534,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 1016,
+      "step": {
+        "expect": {
+          "actor_xz": {
+            "11": [
+              536,
+              104
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2873,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 57344,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "11": [
+          536.0,
+          104.0
+        ]
+      }
+    },
+    {
+      "i": 1017,
+      "step": {
+        "shot": "dedicated-berth"
+      },
+      "file": "dedicated-berth.png"
+    },
+    {
+      "i": 1018,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 1019,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 11,
+          "scene": "SceneId_NorthroadPortVeylan"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2970,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 50496,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 11,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1020,
+      "step": {
+        "shot": "departure-offer"
+      },
+      "file": "departure-offer.png"
+    },
+    {
+      "i": 1021,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 1022,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 1023,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "flags": {
+            "0xb13": 1,
+            "0xb14": 1,
+            "0xb15": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3092,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 50496,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1024,
+      "step": {
+        "shot": "declined-still-at-berth"
+      },
+      "file": "declined-still-at-berth.png"
+    },
+    {
+      "i": 1025,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-1025.png",
+      "file_saved": "save-done-1025.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "f8740bbc16cc69dea6ae079a5e345aad32c9f20ae0ada0023e5e91896e435957",
+        "after_sha256": "022539f7b3a9f838f4c658cdeee91927974e785b49964115cff5cb2424e0c76d",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              7,
+              3
+            ],
+            "after": [
+              5,
+              4
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              13,
+              3
+            ],
+            "after": [
+              8,
+              4
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "f8740bbc16cc69dea6ae079a5e345aad32c9f20ae0ada0023e5e91896e435957"
+        },
+        "file": "native-save-1025.sav"
+      },
+      "saved_file": {
+        "scene": 259,
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 1026,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "022539f7b3a9f838f4c658cdeee91927974e785b49964115cff5cb2424e0c76d",
+      "state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 50496,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 1027,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "flags": {
+            "0xb13": 1,
+            "0xb14": 1,
+            "0xb15": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 122.55368041992188,
+        "facing": 50496,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1028,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 1029,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 1030,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 11
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 716,
+        "x": 533.547119140625,
+        "y": 0.0,
+        "z": 120.07736206054688,
+        "facing": 50752,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 11,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1031,
+      "step": {
+        "shot": "after-continue-offer"
+      },
+      "file": "after-continue-offer.png"
+    },
+    {
+      "i": 1032,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 3
+      }
+    },
+    {
+      "i": 1033,
+      "step": {
+        "expect": {
+          "scene": "SceneId_WorldMap",
+          "flags": {
+            "0xb13": 1,
+            "0xb14": 1,
+            "0xb15": 1
+          },
+          "near": [
+            7912,
+            3928,
+            0.01
+          ]
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 1
+        },
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 887,
+        "x": 7912.0,
+        "y": 0.0,
+        "z": 3928.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1034,
+      "step": {
+        "shot": "actual-moored-ship"
+      },
+      "file": "actual-moored-ship.png"
+    },
+    {
+      "i": 1035,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 1036,
+      "step": {
+        "shot": "boarded-ship"
+      },
+      "file": "boarded-ship.png"
+    },
+    {
+      "i": 30,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-30.png",
+      "file_saved": "save-done-30.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "022539f7b3a9f838f4c658cdeee91927974e785b49964115cff5cb2424e0c76d",
+        "after_sha256": "c3902111cef32005a651f8cd9163b7ba30acca46b55941baafd74914b8a484c2",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              5,
+              4
+            ],
+            "after": [
+              6,
+              5
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              4
+            ],
+            "after": [
+              9,
+              5
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "022539f7b3a9f838f4c658cdeee91927974e785b49964115cff5cb2424e0c76d"
+        },
+        "file": "native-save-30.sav"
+      },
+      "saved_file": {
+        "scene": 2,
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "c3902111cef32005a651f8cd9163b7ba30acca46b55941baafd74914b8a484c2",
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 105,
+        "sequence_result": 0,
+        "frame": 605,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "port_boarding": {
+    "state": {
+      "flags": {
+        "0xb13": 1,
+        "0xb14": 1,
+        "0xb15": 1
+      },
+      "scene": 2,
+      "entrance": 105,
+      "sequence_result": 0,
+      "frame": 984,
+      "x": 7888.0,
+      "y": 0.0,
+      "z": 3928.0,
+      "facing": 32768,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "mode": 3
+    },
+    "parked_hulls": []
+  },
+  "return_legs": [
+    {
+      "expected": [
+        6828,
+        3928
+      ],
+      "actual": [
+        6828.0,
+        3928.0
+      ]
+    },
+    {
+      "expected": [
+        6828,
+        3748
+      ],
+      "actual": [
+        6828.0,
+        3748.0
+      ]
+    },
+    {
+      "expected": [
+        6818,
+        3748
+      ],
+      "actual": [
+        6818.0,
+        3748.0
+      ]
+    },
+    {
+      "expected": [
+        6818,
+        3738
+      ],
+      "actual": [
+        6818.0,
+        3738.0
+      ]
+    },
+    {
+      "expected": [
+        6808,
+        3738
+      ],
+      "actual": [
+        6808.0,
+        3738.0
+      ]
+    },
+    {
+      "expected": [
+        6808,
+        3718
+      ],
+      "actual": [
+        6808.0,
+        3718.0
+      ]
+    },
+    {
+      "expected": [
+        6803,
+        3718
+      ],
+      "actual": [
+        6803.0,
+        3718.0
+      ]
+    },
+    {
+      "expected": [
+        6803,
+        3703
+      ],
+      "actual": [
+        6803.0,
+        3703.0
+      ]
+    },
+    {
+      "expected": [
+        6793,
+        3703
+      ],
+      "actual": [
+        6793.0,
+        3703.0
+      ]
+    },
+    {
+      "expected": [
+        6793,
+        3693
+      ],
+      "actual": [
+        6793.0,
+        3693.0
+      ]
+    },
+    {
+      "expected": [
+        6788,
+        3693
+      ],
+      "actual": [
+        6788.0,
+        3693.0
+      ]
+    },
+    {
+      "expected": [
+        6788,
+        3683
+      ],
+      "actual": [
+        6788.0,
+        3683.0
+      ]
+    },
+    {
+      "expected": [
+        6778,
+        3683
+      ],
+      "actual": [
+        6778.0,
+        3683.0
+      ]
+    },
+    {
+      "expected": [
+        6778,
+        3653
+      ],
+      "actual": [
+        6778.0,
+        3653.0
+      ]
+    },
+    {
+      "expected": [
+        6768,
+        3653
+      ],
+      "actual": [
+        6768.0,
+        3653.0
+      ]
+    },
+    {
+      "expected": [
+        6768,
+        3643
+      ],
+      "actual": [
+        6768.0,
+        3643.0
+      ]
+    },
+    {
+      "expected": [
+        6763,
+        3643
+      ],
+      "actual": [
+        6763.0,
+        3643.0
+      ]
+    },
+    {
+      "expected": [
+        6763,
+        3628
+      ],
+      "actual": [
+        6763.0,
+        3628.0
+      ]
+    },
+    {
+      "expected": [
+        6753,
+        3628
+      ],
+      "actual": [
+        6753.0,
+        3628.0
+      ]
+    },
+    {
+      "expected": [
+        6753,
+        3623
+      ],
+      "actual": [
+        6753.0,
+        3623.0
+      ]
+    },
+    {
+      "expected": [
+        6748,
+        3623
+      ],
+      "actual": [
+        6748.0,
+        3623.0
+      ]
+    },
+    {
+      "expected": [
+        6748,
+        3613
+      ],
+      "actual": [
+        6748.0,
+        3613.0
+      ]
+    },
+    {
+      "expected": [
+        6738,
+        3613
+      ],
+      "actual": [
+        6738.0,
+        3613.0
+      ]
+    },
+    {
+      "expected": [
+        6738,
+        3603
+      ],
+      "actual": [
+        6738.0,
+        3603.0
+      ]
+    },
+    {
+      "expected": [
+        6713,
+        3603
+      ],
+      "actual": [
+        6713.0,
+        3603.0
+      ]
+    },
+    {
+      "expected": [
+        6713,
+        3598
+      ],
+      "actual": [
+        6713.0,
+        3598.0
+      ]
+    },
+    {
+      "expected": [
+        6708,
+        3598
+      ],
+      "actual": [
+        6708.0,
+        3598.0
+      ]
+    },
+    {
+      "expected": [
+        6708,
+        3588
+      ],
+      "actual": [
+        6708.0,
+        3588.0
+      ]
+    },
+    {
+      "expected": [
+        6698,
+        3588
+      ],
+      "actual": [
+        6698.0,
+        3588.0
+      ]
+    },
+    {
+      "expected": [
+        6698,
+        3583
+      ],
+      "actual": [
+        6698.0,
+        3583.0
+      ]
+    },
+    {
+      "expected": [
+        6683,
+        3583
+      ],
+      "actual": [
+        6683.0,
+        3583.0
+      ]
+    },
+    {
+      "expected": [
+        6683,
+        3508
+      ],
+      "actual": [
+        6683.0,
+        3508.0
+      ]
+    },
+    {
+      "expected": [
+        6673,
+        3508
+      ],
+      "actual": [
+        6673.0,
+        3508.0
+      ]
+    },
+    {
+      "expected": [
+        6673,
+        3498
+      ],
+      "actual": [
+        6673.0,
+        3498.0
+      ]
+    },
+    {
+      "expected": [
+        6668,
+        3498
+      ],
+      "actual": [
+        6668.0,
+        3498.0
+      ]
+    },
+    {
+      "expected": [
+        6668,
+        3483
+      ],
+      "actual": [
+        6668.0,
+        3483.0
+      ]
+    },
+    {
+      "expected": [
+        6658,
+        3483
+      ],
+      "actual": [
+        6658.0,
+        3483.0
+      ]
+    },
+    {
+      "expected": [
+        6658,
+        3478
+      ],
+      "actual": [
+        6658.0,
+        3478.0
+      ]
+    },
+    {
+      "expected": [
+        6648,
+        3478
+      ],
+      "actual": [
+        6648.0,
+        3478.0
+      ]
+    },
+    {
+      "expected": [
+        6648,
+        3463
+      ],
+      "actual": [
+        6648.0,
+        3463.0
+      ]
+    },
+    {
+      "expected": [
+        6643,
+        3463
+      ],
+      "actual": [
+        6643.0,
+        3463.0
+      ]
+    },
+    {
+      "expected": [
+        6643,
+        3448
+      ],
+      "actual": [
+        6643.0,
+        3448.0
+      ]
+    },
+    {
+      "expected": [
+        6633,
+        3448
+      ],
+      "actual": [
+        6633.0,
+        3448.0
+      ]
+    },
+    {
+      "expected": [
+        6633,
+        3438
+      ],
+      "actual": [
+        6633.0,
+        3438.0
+      ]
+    },
+    {
+      "expected": [
+        6628,
+        3438
+      ],
+      "actual": [
+        6628.0,
+        3438.0
+      ]
+    },
+    {
+      "expected": [
+        6628,
+        3428
+      ],
+      "actual": [
+        6628.0,
+        3428.0
+      ]
+    },
+    {
+      "expected": [
+        6618,
+        3428
+      ],
+      "actual": [
+        6618.0,
+        3428.0
+      ]
+    },
+    {
+      "expected": [
+        6618,
+        3383
+      ],
+      "actual": [
+        6618.0,
+        3383.0
+      ]
+    },
+    {
+      "expected": [
+        6608,
+        3383
+      ],
+      "actual": [
+        6608.0,
+        3383.0
+      ]
+    },
+    {
+      "expected": [
+        6608,
+        3368
+      ],
+      "actual": [
+        6608.0,
+        3368.0
+      ]
+    },
+    {
+      "expected": [
+        6603,
+        3368
+      ],
+      "actual": [
+        6603.0,
+        3368.0
+      ]
+    },
+    {
+      "expected": [
+        6603,
+        3363
+      ],
+      "actual": [
+        6603.0,
+        3363.0
+      ]
+    },
+    {
+      "expected": [
+        6268,
+        3363
+      ],
+      "actual": [
+        6268.0,
+        3363.0
+      ]
+    },
+    {
+      "expected": [
+        6268,
+        3063
+      ],
+      "actual": [
+        6268.0,
+        3063.0
+      ]
+    },
+    {
+      "expected": [
+        6258,
+        3063
+      ],
+      "actual": [
+        6258.0,
+        3063.0
+      ]
+    },
+    {
+      "expected": [
+        6258,
+        3048
+      ],
+      "actual": [
+        6258.0,
+        3048.0
+      ]
+    },
+    {
+      "expected": [
+        6248,
+        3048
+      ],
+      "actual": [
+        6248.0,
+        3048.0
+      ]
+    },
+    {
+      "expected": [
+        6248,
+        3038
+      ],
+      "actual": [
+        6248.0,
+        3038.0
+      ]
+    },
+    {
+      "expected": [
+        6243,
+        3038
+      ],
+      "actual": [
+        6243.0,
+        3038.0
+      ]
+    },
+    {
+      "expected": [
+        6243,
+        3028
+      ],
+      "actual": [
+        6243.0,
+        3028.0
+      ]
+    },
+    {
+      "expected": [
+        6233,
+        3028
+      ],
+      "actual": [
+        6233.0,
+        3028.0
+      ]
+    },
+    {
+      "expected": [
+        6233,
+        3013
+      ],
+      "actual": [
+        6233.0,
+        3013.0
+      ]
+    },
+    {
+      "expected": [
+        6228,
+        3013
+      ],
+      "actual": [
+        6228.0,
+        3013.0
+      ]
+    },
+    {
+      "expected": [
+        6228,
+        3003
+      ],
+      "actual": [
+        6228.0,
+        3003.0
+      ]
+    },
+    {
+      "expected": [
+        6218,
+        3003
+      ],
+      "actual": [
+        6218.0,
+        3003.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": 13651,
+    "context": "MsgSarahKegareAltinQuestion",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Wait. Who's injured?\\nI can help carry them.{end_wait}",
+    "after": "Where are they?\\nI can help carry them.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinQuestion\"\nmsgid \"13651\"\nmsgstr \"Wait. Who's injured?\\nI can help carry them.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinQuestion\"\nmsgid \"13651\"\nmsgstr \"Where are they?\\nI can help carry them.{end_wait}\""
+  },
+  {
+    "id": 13652,
+    "context": "MsgSarahKegareAltinEvasion",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "They're my friends.\\nYou wouldn't know them.{end_wait}",
+    "after": "They're friends of mine.\\nStay out of this.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinEvasion\"\nmsgid \"13652\"\nmsgstr \"They're my friends.\\nYou wouldn't know them.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinEvasion\"\nmsgid \"13652\"\nmsgstr \"They're friends of mine.\\nStay out of this.{end_wait}\""
+  },
+  {
+    "id": 13653,
+    "context": "MsgSarahKegareAltinIsaac",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Sarah, that's not Mia.\\nShe's using her face.{end_wait}",
+    "after": "Look at me, Sarah.\\nThat's not Mia.\\nShe's using Mia's face.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinIsaac\"\nmsgid \"13653\"\nmsgstr \"Sarah, that's not Mia.\\nShe's using her face.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinIsaac\"\nmsgid \"13653\"\nmsgstr \"Look at me, Sarah.\\nThat's not Mia.\\nShe's using Mia's face.{end_wait}\""
+  },
+  {
+    "id": 13654,
+    "context": "MsgSarahKegareAltinOffer",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Then tell me your name.\\nWhere are your friends?{end_wait}",
+    "after": "Then what's your name?\\nIf your friends are hurt,\\nwe'll go to them.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinOffer\"\nmsgid \"13654\"\nmsgstr \"Then tell me your name.\\nWhere are your friends?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinOffer\"\nmsgid \"13654\"\nmsgstr \"Then what's your name?\\nIf your friends are hurt,\\nwe'll go to them.{end_wait}\""
+  },
+  {
+    "id": 13655,
+    "context": "MsgSarahKegareAltinRefusal",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "I did not ask for you.\\nLeave me alone.{end_wait}",
+    "after": "I don't need an escort.\\nAnd I don't need you.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinRefusal\"\nmsgid \"13655\"\nmsgstr \"I did not ask for you.\\nLeave me alone.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinRefusal\"\nmsgid \"13655\"\nmsgstr \"I don't need an escort.\\nAnd I don't need you.{end_wait}\""
+  },
+  {
+    "id": 13656,
+    "context": "MsgSarahKegareAltinIsaacEnd",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Sarah, stay with him.\\nWe'll sort this out.{end_wait}",
+    "after": "Stay with the miner.\\nWe'll deal with this.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinIsaacEnd\"\nmsgid \"13656\"\nmsgstr \"Sarah, stay with him.\\nWe'll sort this out.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinIsaacEnd\"\nmsgid \"13656\"\nmsgstr \"Stay with the miner.\\nWe'll deal with this.{end_wait}\""
+  },
+  {
+    "id": 13657,
+    "context": "MsgSarahKegareAltinSarahEnd",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Sir, what medicine\\nwill you need?{end_wait}",
+    "after": "Sir, how much medicine\\nwill you need?{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinSarahEnd\"\nmsgid \"13657\"\nmsgstr \"Sir, what medicine\\nwill you need?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinSarahEnd\"\nmsgid \"13657\"\nmsgstr \"Sir, how much medicine\\nwill you need?{end_wait}\""
+  },
+  {
+    "id": 13658,
+    "context": "MsgSarahKegareAltinRecall",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Did he get his\\nmedicine back?{end_wait}",
+    "after": "The miner we met...\\nDid you replace his\\nmedicine?{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinRecall\"\nmsgid \"13658\"\nmsgstr \"Did he get his\\nmedicine back?{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinRecall\"\nmsgid \"13658\"\nmsgstr \"The miner we met...\\nDid you replace his\\nmedicine?{end_wait}\""
+  },
+  {
+    "id": 13661,
+    "context": "MsgSarahKegareAltinRelief",
+    "issues": "N1,N2,N3,N5,N6",
+    "before": "Good. One less thing\\nfor him to worry about.{end_wait}",
+    "after": "Good. He was only\\ntrying to help someone.{end_wait}",
+    "before_block": "msgctxt \"MsgSarahKegareAltinRelief\"\nmsgid \"13661\"\nmsgstr \"Good. One less thing\\nfor him to worry about.{end_wait}\"",
+    "after_block": "msgctxt \"MsgSarahKegareAltinRelief\"\nmsgid \"13661\"\nmsgstr \"Good. He was only\\ntrying to help someone.{end_wait}\""
+  }
+]

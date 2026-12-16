@@ -1,0 +1,87 @@
+{
+  "name": "exterior-side-view",
+  "start": {
+    "mode": "diagnostic",
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa01"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "scene": "SceneId_ObservatoryExterior",
+    "entrance": 1,
+    "xz": [
+      296,
+      264
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "forecourt"
+    },
+    {
+      "walk_to": [
+        104,
+        184
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryExterior",
+      "map": "fab_observatory_exterior",
+      "avoid_behaviors": [
+        1,
+        2
+      ]
+    },
+    {
+      "shot": "western-buttress"
+    },
+    {
+      "walk_to": [
+        136,
+        88
+      ],
+      "tol": 5,
+      "budget": 160,
+      "expect_scene": "SceneId_ObservatoryExterior",
+      "map": "fab_observatory_exterior",
+      "avoid_behaviors": [
+        1,
+        2
+      ]
+    },
+    {
+      "shot": "upper-west-tower"
+    },
+    {
+      "walk_to": [
+        296,
+        264
+      ],
+      "tol": 5,
+      "budget": 160,
+      "expect_scene": "SceneId_ObservatoryExterior",
+      "map": "fab_observatory_exterior",
+      "avoid_behaviors": [
+        1,
+        2
+      ]
+    },
+    {
+      "shot": "return-to-portal"
+    }
+  ]
+}

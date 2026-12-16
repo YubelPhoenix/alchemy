@@ -1,0 +1,68 @@
+{
+  "name": "VeilrestFamilyHome reciprocal native doors (diagnostic exterior start)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 3,
+    "xz": [
+      120,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          120,
+          216,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "exterior"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestFamilyHome",
+        "near": [
+          72,
+          200,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          120,
+          216,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

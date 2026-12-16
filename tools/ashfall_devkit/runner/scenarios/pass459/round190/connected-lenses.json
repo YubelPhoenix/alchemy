@@ -1,0 +1,847 @@
+{
+  "name": "round190-connected-lenses",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      280,
+      472
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce7",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xce8",
+      "0xce9"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8e"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 0,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0
+        }
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "walk_to": [
+        280,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        80,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        80,
+        232
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "west-arrival"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.24,
+      "wait": 0.6
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "press": "RIGHT",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 0,
+          "0xce9": 0,
+          "0xcea": 0
+        },
+        "actor_xz": {
+          "8": [
+            136,
+            232
+          ]
+        }
+      }
+    },
+    {
+      "shot": "move-aligned"
+    },
+    {
+      "walk_to": [
+        80,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        648,
+        196
+      ],
+      "tol": 2,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "force-arrival"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.6
+    },
+    {
+      "press": "R",
+      "hold": 0.35,
+      "wait": 5
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 0,
+          "0xcea": 0
+        },
+        "actor_xz": {
+          "9": [
+            648,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "shot": "force-aligned"
+    },
+    {
+      "walk_to": [
+        648,
+        424
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "reveal-arrival"
+    },
+    {
+      "press": "SELECT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "psynergy-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "ivan-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "ivan-abilities"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "reveal-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 5
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1,
+          "0xcea": 1
+        },
+        "actor_xz": {
+          "8": [
+            136,
+            232
+          ],
+          "9": [
+            648,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "shot": "reveal-aligned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce7",
+          "0xce8",
+          "0xce9",
+          "0xcea"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1,
+          "0xcea": 1
+        },
+        "actor_xz": {
+          "8": [
+            136,
+            232
+          ],
+          "9": [
+            648,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "shot": "reveal-after-continue"
+    },
+    {
+      "walk_to": [
+        648,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        280,
+        280
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "walk_to": [
+        280,
+        72
+      ],
+      "tol": 4,
+      "budget": 140,
+      "expect_scene": "SceneId_ObservatoryHall"
+    },
+    {
+      "shot": "earned-open-gate"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        }
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "lower-arrival"
+    },
+    {
+      "walk_to": [
+        168,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatoryAscent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "ladder-foot"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          12,
+          24
+        ]
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "shot": "climb-grip"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "upper-landing"
+    },
+    {
+      "walk_to": [
+        168,
+        120
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatoryAscent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "upper-door"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcea"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ObservatoryAscent",
+        "height": [
+          31,
+          33
+        ],
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "upper-after-continue"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xcea": 1
+        }
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "shot": "summit-arrival"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          63,
+          65
+        ],
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "upper-vista"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          31,
+          33
+        ]
+      },
+      "press": "DOWN",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 24
+    },
+    {
+      "shot": "middle-vista"
+    },
+    {
+      "walk_to": [
+        264,
+        216
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          -1,
+          1
+        ]
+      },
+      "press": "DOWN",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 24
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          -1,
+          1
+        ],
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        296,
+        248
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "walk_to": [
+        184,
+        248
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "shot": "west-deck"
+    },
+    {
+      "walk_to": [
+        312,
+        248
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "shot": "east-deck"
+    },
+    {
+      "walk_to": [
+        296,
+        248
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "shot": "reward-approach"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcea"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          -1,
+          1
+        ],
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "summit-after-continue"
+    },
+    {
+      "walk_to": [
+        264,
+        232
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          31,
+          33
+        ]
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 24
+    },
+    {
+      "walk_to": [
+        248,
+        216
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatorySummit"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          63,
+          65
+        ]
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 24
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatorySummit",
+        "height": [
+          63,
+          65
+        ],
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "summit-return"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        }
+      },
+      "press": "UP",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "shot": "return-upper"
+    },
+    {
+      "walk_to": [
+        168,
+        168
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatoryAscent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          31,
+          33
+        ]
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "height": [
+          12,
+          24
+        ]
+      },
+      "press": "DOWN",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "shot": "descent-grip"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          0,
+          1
+        ]
+      },
+      "press": "DOWN",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xcea": 1
+        },
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "descended"
+    },
+    {
+      "walk_to": [
+        168,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_ObservatoryAscent"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 1
+        }
+      },
+      "press": "DOWN",
+      "hold": 0.32,
+      "wait": 0.5,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 1
+        }
+      }
+    },
+    {
+      "shot": "hall-return"
+    }
+  ],
+  "note": "Diagnostic late party from Round121 victory with equipped Orb of Force added before run; all three lens flags initially clear. Move and Force use native shortcuts; Reveal selected via Ivan native Psynergy menu. Controller inputs only after boot."
+}

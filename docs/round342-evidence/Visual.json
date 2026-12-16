@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "name": "Caer Vareth northern market and court",
+  "status": "unverified",
+  "inputs": {
+    "/mnt/data/r342-capital/Before.png": "a41d68f8eb1165b6b830bfa33a4e7b68c8cbca9ed374bb1e44f8a61b441c5f06",
+    "/mnt/data/r342-capital/After.png": "f4442ade7c3f24feca51f340d21625670c71fdcac086ecf60688fd21692f37d5",
+    "/mnt/data/r342-capital/Alderwatch-reference.png": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "capital-change",
+      "kind": "map_render",
+      "context": "Native-scale map renders; 113 reviewed changed cells; source scope checked separately",
+      "size": [
+        832,
+        608
+      ],
+      "baseline_pixels_sha256": "14556f5b746b968319be1039c55b6efcc8fe30e6462c8b4352636d3234d14ee0",
+      "candidate_pixels_sha256": "f0cbf7308c4a08bf3602a4821bf61534ba1dffd579604e96e754b606892f8e70",
+      "comparison": {
+        "pixels": 505856,
+        "changed_pixels": 24099,
+        "max_channel_delta": 240,
+        "changed_bbox": [
+          48,
+          32,
+          784,
+          464
+        ],
+        "limits": {
+          "max_changed_pixels": 28928,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "central-buildings",
+          "rect": [
+            0,
+            192,
+            832,
+            192
+          ],
+          "pixels": 159744,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "southern-entrances",
+          "rect": [
+            0,
+            480,
+            832,
+            128
+          ],
+          "pixels": 106496,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    },
+    {
+      "id": "capital-v-alderwatch",
+      "kind": "composition",
+      "context": "Reference-relative exact tile repetition, not visual acceptance",
+      "tile_size": 16,
+      "window_size": 4,
+      "max_window_unique": 2,
+      "reference_rect": [
+        16,
+        16,
+        544,
+        624
+      ],
+      "candidate_rect": [
+        16,
+        16,
+        800,
+        576
+      ],
+      "reference": {
+        "grid": [
+          34,
+          39
+        ],
+        "tiles": 1326,
+        "unique_tiles": 751,
+        "dominant_share": 0.07692307692307693,
+        "low_variety_window_share": 0.0,
+        "windows": 1116,
+        "low_variety_windows": 0,
+        "low_variety_window_origins": []
+      },
+      "candidate": {
+        "grid": [
+          50,
+          36
+        ],
+        "tiles": 1800,
+        "unique_tiles": 203,
+        "dominant_share": 0.13277777777777777,
+        "low_variety_window_share": 0.03159252095422308,
+        "windows": 1551,
+        "low_variety_windows": 49,
+        "low_variety_window_origins": [
+          [
+            30,
+            0
+          ],
+          [
+            31,
+            0
+          ],
+          [
+            32,
+            0
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            38,
+            4
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            45,
+            5
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            45,
+            6
+          ],
+          [
+            46,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            23,
+            11
+          ],
+          [
+            38,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            23,
+            12
+          ],
+          [
+            38,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            23,
+            13
+          ],
+          [
+            38,
+            13
+          ],
+          [
+            23,
+            14
+          ],
+          [
+            23,
+            15
+          ],
+          [
+            23,
+            16
+          ],
+          [
+            23,
+            17
+          ],
+          [
+            23,
+            18
+          ],
+          [
+            18,
+            23
+          ],
+          [
+            18,
+            24
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            18,
+            26
+          ],
+          [
+            18,
+            27
+          ],
+          [
+            8,
+            32
+          ],
+          [
+            23,
+            32
+          ],
+          [
+            38,
+            32
+          ]
+        ]
+      },
+      "excess": {
+        "dominant_share": 0.055854700854700845,
+        "low_variety_window_share": 0.03159252095422308
+      },
+      "limits": {
+        "dominant_share": 0,
+        "low_variety_window_share": 0
+      },
+      "review_reasons": [
+        "dominant_share exceeds reference-relative review limit",
+        "low_variety_window_share exceeds reference-relative review limit"
+      ],
+      "status": "unverified",
+      "note": "Exact tile repetition heuristic; crops are authored, not semantic building, vegetation or aesthetic recognition."
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "97a4bf1bcba1f00bac835488d2f051a896447ac959c9e995ac22a2731ac6edb6"
+}

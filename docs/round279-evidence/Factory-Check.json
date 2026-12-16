@@ -1,0 +1,81 @@
+{
+ "quest": "watch_patrol",
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/src/scene/alderwatch.c",
+  "games/tbs/src/scene/alderwatch_scene_tables.inc",
+  "games/tbs/src/scene/import/alderwatch.s",
+  "games/tbs/src/scene/quest_watch_patrol.inc",
+  "games/tbs/text/en.po"
+ ],
+ "flags": {
+  "bombs_given": "0xbb2",
+  "thanked": "0xbb3",
+  "traded": "0xbb4",
+  "stage_accepted": "0xbb5",
+  "stage_done": "0xbb6",
+  "patrol_pending": "0xbb7",
+  "patrol_won": "0xbb8"
+ },
+ "messages": {
+  "offer": 13476,
+  "accepted": 13477,
+  "declined": 13478,
+  "ready": 13479,
+  "later": 13480,
+  "reward": 13481,
+  "bag_full": 13482,
+  "after": 13483,
+  "relief_thought": 13484,
+  "watch_thanks": 13485,
+  "trade": 13486,
+  "trade_done": 13487,
+  "trade_no": 13488
+ },
+ "errors": [],
+ "warnings": [],
+ "ok": true,
+ "progression_review": {
+  "status": "static_pass",
+  "cases": [
+   {
+    "name": "fresh",
+    "states": 6,
+    "transitions": 21,
+    "goals_reached": [
+     "complete"
+    ],
+    "errors": [],
+    "limits": []
+   },
+   {
+    "name": "full-bag",
+    "states": 9,
+    "transitions": 32,
+    "goals_reached": [
+     "complete"
+    ],
+    "errors": [],
+    "limits": []
+   },
+   {
+    "name": "accepted-old-save",
+    "states": 5,
+    "transitions": 17,
+    "goals_reached": [
+     "complete"
+    ],
+    "errors": [],
+    "limits": []
+   }
+  ],
+  "errors": [],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+ },
+ "paths": {
+  "golden": 7,
+  "decline": 2,
+  "full_bag": 5
+ }
+}

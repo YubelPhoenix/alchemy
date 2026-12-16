@@ -1,0 +1,189 @@
+{
+  "name": "Blackmere accessible ration slip, child Mind Read and reclaim (seeded theft and witness only)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereFamilyHome",
+    "entrance": 1,
+    "xz": [
+      184,
+      168
+    ],
+    "coins": 70,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881",
+      "0xb68",
+      "0xb61",
+      "0xb64",
+      "0xb65",
+      "0xb69"
+    ],
+    "clear": [
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d",
+      "0xb60",
+      "0xb62",
+      "0xb63",
+      "0xb66",
+      "0xb67",
+      "0xb6a",
+      "0xb6b"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "shot": "family-residents"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "ration-slip"
+    },
+    {
+      "free": true,
+      "wait": 1,
+      "max": 6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6a": 1,
+          "0xb6b": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        160
+      ],
+      "tol": 5,
+      "budget": 35,
+      "map": "map_editor_blackmere_familyhome",
+      "avoid": [
+        [
+          152,
+          136
+        ],
+        [
+          200,
+          136
+        ],
+        [
+          104,
+          152
+        ],
+        [
+          232,
+          152
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.5
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "private-motive"
+    },
+    {
+      "free": true,
+      "wait": 1,
+      "max": 12,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 0
+        },
+        "coins": 70,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "confession-after-investigation"
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 16,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 1,
+          "0xb6d": 0,
+          "0xb3d": 0
+        },
+        "coins": 120,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reclaim-after-clues"
+    }
+  ]
+}

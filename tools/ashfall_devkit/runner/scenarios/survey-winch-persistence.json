@@ -1,0 +1,225 @@
+{
+  "name": "survey-winch-persistence",
+  "note": "Diagnostic south approach; open, cross and return; native save, reload, and cross again. Not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      344,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f"
+    ],
+    "clear": [
+      "0xa50",
+      "0xa76"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyCacheNote"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 0,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.25,
+      "max": 3
+    },
+    {
+      "expect": {
+        "x": {
+          "min": 336,
+          "max": 351.99
+        },
+        "z": {
+          "min": 304,
+          "max": 319.99
+        },
+        "facing": 49152,
+        "dialogue": "closed"
+      },
+      "label": "16 px ahead must be winch control (21,18)"
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.6
+    },
+    {
+      "shot": "response"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa50": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.1,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "result"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_SurveyCavernExcavation"
+      }
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "tol": 4,
+      "budget": 20,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          296,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "south-open"
+    },
+    {
+      "walk_to": [
+        344,
+        264
+      ],
+      "tol": 5,
+      "budget": 24,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          264,
+          5
+        ],
+        "flags": {
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "north-crossed"
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "tol": 5,
+      "budget": 24,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          296,
+          5
+        ],
+        "flags": {
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "south-returned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa4f",
+          "0xa50",
+          "0xa76"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    },
+    {
+      "walk_to": [
+        344,
+        264
+      ],
+      "tol": 5,
+      "budget": 24,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          264,
+          5
+        ],
+        "flags": {
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded-crossed"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "town": "caer_vareth",
+ "png": "/mnt/data/round243/civic-preview.png",
+ "doors": 10,
+ "warnings": [
+  "harbor op 4: placed 0 of 1 (no room)"
+ ],
+ "composite": null
+}

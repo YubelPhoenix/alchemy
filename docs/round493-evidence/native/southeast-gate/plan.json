@@ -1,0 +1,35 @@
+{
+  "name": "R493 Blackmere southeast-gate",
+  "map": "Field_EditorBlackmere",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      264,
+      360
+    ]
+  },
+  "probes": [
+    {
+      "name": "southeast-gate",
+      "from": [
+        16,
+        22
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

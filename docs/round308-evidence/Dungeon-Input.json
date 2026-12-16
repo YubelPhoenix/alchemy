@@ -1,0 +1,654 @@
+{
+  "id": "df_furnished_review",
+  "label": "DfFurnishedReview",
+  "owner": "gpt",
+  "note": "Detached R308 furnishing benchmark only; not gameplay.",
+  "seed": 4,
+  "size": [
+    42,
+    40
+  ],
+  "library": "gaol",
+  "floors": 2,
+  "rooms": 4,
+  "loops": 1,
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "entry": {
+    "to": "NorthroadTfHarbor",
+    "entrance": 1
+  },
+  "battle": {
+    "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",
+    "slot": 0,
+    "formation": "FORMATION_GOMA_BRIDGE_GUARD",
+    "enemies": 3,
+    "return_scene": "SceneId_NorthroadDfFurnishedReviewF2",
+    "return_entrance": 2
+  },
+  "reward": {
+    "coins": 120
+  },
+  "enter_hook": {
+    "file": "games/tbs/src/scene/northroad.c",
+    "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+  },
+  "puzzle": false,
+  "architecture": [
+    {
+      "chambers": [
+        {
+          "id": "intake",
+          "role": "entry",
+          "rects": [
+            [
+              5,
+              26,
+              10,
+              7
+            ],
+            [
+              5,
+              23,
+              5,
+              3
+            ]
+          ],
+          "anchor": [
+            9,
+            29
+          ],
+          "points": [
+            {
+              "kind": "clue",
+              "cell": [
+                7,
+                25
+              ],
+              "label": "Intake records"
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "role": "key",
+          "rects": [
+            [
+              5,
+              6,
+              9,
+              8
+            ],
+            [
+              9,
+              14,
+              5,
+              4
+            ]
+          ],
+          "anchor": [
+            10,
+            10
+          ],
+          "points": [
+            {
+              "kind": "clue",
+              "cell": [
+                11,
+                16
+              ],
+              "label": "Archive records"
+            }
+          ]
+        },
+        {
+          "id": "upper",
+          "role": "storage",
+          "rects": [
+            [
+              26,
+              5,
+              10,
+              7
+            ],
+            [
+              30,
+              12,
+              6,
+              5
+            ]
+          ],
+          "anchor": [
+            32,
+            9
+          ]
+        },
+        {
+          "id": "cache",
+          "role": "treasure",
+          "rects": [
+            [
+              27,
+              26,
+              9,
+              7
+            ],
+            [
+              30,
+              22,
+              6,
+              4
+            ]
+          ],
+          "anchor": [
+            31,
+            29
+          ],
+          "points": [
+            {
+              "kind": "reward",
+              "cell": [
+                33,
+                24
+              ],
+              "label": "Supply cache"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "between": [
+            "intake",
+            "archive"
+          ],
+          "rects": [
+            [
+              10,
+              18,
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "between": [
+            "archive",
+            "upper"
+          ],
+          "rects": [
+            [
+              14,
+              8,
+              12,
+              2
+            ]
+          ]
+        },
+        {
+          "between": [
+            "upper",
+            "cache"
+          ],
+          "rects": [
+            [
+              32,
+              17,
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "between": [
+            "intake",
+            "cache"
+          ],
+          "rects": [
+            [
+              15,
+              29,
+              12,
+              2
+            ]
+          ],
+          "closed": [
+            [
+              20,
+              29,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "down": "upper",
+      "furnishing": [
+        {
+          "chamber": "intake",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "archive",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "upper",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "cache",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chambers": [
+        {
+          "id": "intake",
+          "role": "entry",
+          "rects": [
+            [
+              5,
+              26,
+              10,
+              7
+            ],
+            [
+              5,
+              23,
+              5,
+              3
+            ]
+          ],
+          "anchor": [
+            9,
+            29
+          ],
+          "points": [
+            {
+              "kind": "clue",
+              "cell": [
+                7,
+                25
+              ],
+              "label": "Intake records"
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "role": "cells",
+          "rects": [
+            [
+              5,
+              6,
+              9,
+              8
+            ],
+            [
+              9,
+              14,
+              5,
+              4
+            ]
+          ],
+          "anchor": [
+            10,
+            10
+          ],
+          "points": [
+            {
+              "kind": "clue",
+              "cell": [
+                11,
+                16
+              ],
+              "label": "Archive records"
+            }
+          ]
+        },
+        {
+          "id": "upper",
+          "role": "boss",
+          "rects": [
+            [
+              26,
+              5,
+              10,
+              7
+            ],
+            [
+              30,
+              12,
+              6,
+              5
+            ],
+            [
+              26,
+              12,
+              3,
+              3
+            ]
+          ],
+          "anchor": [
+            32,
+            9
+          ],
+          "points": [
+            {
+              "kind": "encounter",
+              "cell": [
+                30,
+                9
+              ],
+              "label": "Guard approach"
+            }
+          ]
+        },
+        {
+          "id": "cache",
+          "role": "treasure",
+          "rects": [
+            [
+              27,
+              26,
+              9,
+              7
+            ],
+            [
+              30,
+              22,
+              6,
+              4
+            ],
+            [
+              24,
+              26,
+              3,
+              2
+            ]
+          ],
+          "anchor": [
+            31,
+            29
+          ],
+          "points": [
+            {
+              "kind": "reward",
+              "cell": [
+                33,
+                24
+              ],
+              "label": "Supply cache"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "between": [
+            "intake",
+            "archive"
+          ],
+          "rects": [
+            [
+              10,
+              18,
+              2,
+              8
+            ]
+          ]
+        },
+        {
+          "between": [
+            "archive",
+            "upper"
+          ],
+          "rects": [
+            [
+              14,
+              8,
+              12,
+              2
+            ]
+          ]
+        },
+        {
+          "between": [
+            "upper",
+            "cache"
+          ],
+          "rects": [
+            [
+              32,
+              17,
+              2,
+              5
+            ]
+          ]
+        },
+        {
+          "between": [
+            "intake",
+            "cache"
+          ],
+          "rects": [
+            [
+              15,
+              29,
+              12,
+              2
+            ]
+          ],
+          "closed": [
+            [
+              20,
+              29,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "furnishing": [
+        {
+          "chamber": "intake",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "archive",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "upper",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        },
+        {
+          "chamber": "cache",
+          "count": 1,
+          "props": [
+            {
+              "source": "map_editor_gaolward",
+              "origin": [
+                12,
+                20
+              ],
+              "w": 1,
+              "h": 1,
+              "cells": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "overhead": [],
+              "reviewed_outdoor": {
+                "sha256": "2095d12cf9ba434239079a7c0b60016f49a689cecdda4c3a1177ec8639ee56f5",
+                "edge_contacts": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

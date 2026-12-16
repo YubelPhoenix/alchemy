@@ -1,0 +1,100 @@
+{
+  "name": "R337 Nexus east support (final south sockets)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      424,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb6e",
+      "0xb6f"
+    ],
+    "clear": [
+      "0xbb2",
+      "0xbb3"
+    ],
+    "shortcut_l": "0x8c",
+    "shortcut_r": "0x8e"
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            232,
+            360
+          ],
+          "11": [
+            408,
+            360
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "shot": "east-before"
+    },
+    {
+      "press": "R",
+      "hold": 0.15,
+      "wait": 3
+    },
+    {
+      "shot": "east-cast"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbb2": 0,
+          "0xbb3": 1
+        },
+        "actor_near": {
+          "11": [
+            392,
+            360,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "east-aligned"
+    },
+    {
+      "walk_to": [
+        408,
+        328
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        328,
+        328
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "shot": "east-crossing"
+    }
+  ]
+}

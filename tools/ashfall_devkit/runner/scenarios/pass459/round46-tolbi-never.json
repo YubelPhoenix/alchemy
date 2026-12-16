@@ -1,0 +1,37 @@
+{
+  "name": "Round46 tolbi-never",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      432,
+      232
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x9a7",
+      "0x950",
+      "0x96f",
+      "0x962",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "actor_present": {
+          "35": false
+        },
+        "flags": {
+          "0xcfa": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,719 @@
+{
+  "name": "survey-five-room-guardian-route",
+  "note": "Diagnostic copied Altin party at actual Survey entrance; all room transitions, winch, guardian and reward are ordinary input. Not natural campaign access.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernEntrance",
+    "entrance": 1,
+    "xz": [
+      152,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa4f",
+      "0xa50",
+      "0xa51",
+      "0xa52",
+      "0xa53",
+      "0xa6b",
+      "0xa76"
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        168,
+        328
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        168,
+        264
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        184,
+        264
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        184,
+        248
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        200,
+        248
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        200,
+        104
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernFlooded"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernFlooded",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "Flooded-arrival"
+    },
+    {
+      "walk_to": [
+        344,
+        472
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "walk_to": [
+        344,
+        72
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernExcavation"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "Excavation-arrival"
+    },
+    {
+      "walk_to": [
+        200,
+        536
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        200,
+        456
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        184,
+        456
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        184,
+        440
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        168,
+        440
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        168,
+        424
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        120,
+        424
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        120,
+        396
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "release-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa4f": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.7,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        408
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        344,
+        408
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        344,
+        320
+      ],
+      "tol": 4,
+      "budget": 30
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "x": {
+          "min": 336,
+          "max": 351.99
+        },
+        "z": {
+          "min": 304,
+          "max": 319.99
+        },
+        "facing": 49152,
+        "dialogue": "closed"
+      },
+      "label": "16 px ahead must be winch control (21,18)"
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.6
+    },
+    {
+      "shot": "response"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa50": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.1,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "result"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_SurveyCavernExcavation"
+      }
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "tol": 4,
+      "budget": 20,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          296,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "south-open"
+    },
+    {
+      "walk_to": [
+        344,
+        264
+      ],
+      "tol": 5,
+      "budget": 24,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "expect": {
+        "near": [
+          344,
+          264,
+          5
+        ],
+        "flags": {
+          "0xa50": 1,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "north-crossed"
+    },
+    {
+      "walk_to": [
+        344,
+        200
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        376,
+        200
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        376,
+        152
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        392,
+        152
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "walk_to": [
+        392,
+        72
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernExcavation"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernAncient"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "Ancient-arrival"
+    },
+    {
+      "walk_to": [
+        248,
+        408
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        248,
+        376
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        280,
+        376
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        280,
+        312
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        328,
+        312
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernSanctuary"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "Sanctuary-arrival"
+    },
+    {
+      "walk_to": [
+        264,
+        344
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        264,
+        296
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        232,
+        296
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "walk_to": [
+        232,
+        232
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernSanctuary"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "warning"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.65,
+      "max": 18
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 396,
+        "sequence_result": 0,
+        "flags": {
+          "0xa51": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "guardian-party-readback"
+    },
+    {
+      "fight": {
+        "max_seconds": 120,
+        "start_seconds": 12,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "entrance": 3,
+        "sequence_result": 1,
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "remember_items": [
+        "0xbd"
+      ]
+    },
+    {
+      "walk_to": [
+        248,
+        128
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-confirmed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa51",
+          "0xa52",
+          "0xa53"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 1
+        },
+        "item_delta": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-reload"
+    }
+  ]
+}

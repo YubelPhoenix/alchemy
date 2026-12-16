@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "id": "caer-vareth-resident-routine",
+  "map": "fab_caer_vareth",
+  "policy": "outdoor",
+  "clock": "cycle",
+  "ownership": "detached",
+  "budget": {
+    "obj": 1,
+    "tiles": 0,
+    "palette": 0,
+    "blend": 0,
+    "audio": 0,
+    "work": 3
+  },
+  "effects": [
+    {
+      "id": "residential-elder",
+      "kind": "routine",
+      "at": [
+        200,
+        344
+      ],
+      "radius": 32,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 1,
+      "phases": [
+        "day"
+      ],
+      "rgb": [
+        32,
+        160,
+        248
+      ],
+      "transition_frames": 1,
+      "intensity": 96,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      },
+      "actor": "ACTOR_FIRST_PLACED",
+      "route": [
+        [
+          200,
+          344
+        ],
+        [
+          216,
+          344
+        ]
+      ]
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Existing talkable resident, no extra sprite or narrative.",
+  "routine": {
+    "period": 512,
+    "speed": 32768,
+    "night_home": true,
+    "contact_clearance": 24,
+    "collision_radius": 14
+  }
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "id": 3898,
+    "context": "MsgValeQuietDay",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "Well, if it isn't\\n{actor_name:1}. Another quiet\\nday. It's always quiet.{end_wait}",
+    "after": "Well, if it isn't {actor_name:1}.\\nIt's just another quiet\\nday in Vale.{end_wait}",
+    "before_block": "msgctxt \"MsgValeQuietDay\"\nmsgid \"03898\"\nmsgstr \"\"\n\"Well, if it isn't\\n\"\n\"{actor_name:1}. Another quiet\\n\"\n\"day. It's always quiet.{end_wait}\"",
+    "after_block": "msgctxt \"MsgValeQuietDay\"\nmsgid \"03898\"\nmsgstr \"Well, if it isn't {actor_name:1}.\\nIt's just another quiet\\nday in Vale.{end_wait}\""
+  },
+  {
+    "id": 4911,
+    "context": "MsgGomaGotWowThatsPrettyImpressive",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "You found it? Impressive.{page_break}Keep looking. There may\\nbe more like it.{end_wait}",
+    "after": "You got it?\\nWow, that's pretty\\nimpressive!{page_break}Keep your eyes peeled\\nfor others like it.{end_wait}",
+    "before_block": "msgctxt \"MsgGomaGotWowThatsPrettyImpressive\"\nmsgid \"04911\"\nmsgstr \"\"\n\"You found it? Impressive.{page_break}Keep looking. There may\\n\"\n\"be more like it.{end_wait}\"",
+    "after_block": "msgctxt \"MsgGomaGotWowThatsPrettyImpressive\"\nmsgid \"04911\"\nmsgstr \"You got it?\\nWow, that's pretty\\nimpressive!{page_break}Keep your eyes peeled\\nfor others like it.{end_wait}\""
+  },
+  {
+    "id": 5418,
+    "context": "MsgImilHiNewInImil",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Hey! You're new here,\\naren't you?{end_now}",
+    "after": "Hi! Are you new in Imil?{end_now}",
+    "before_block": "msgctxt \"MsgImilHiNewInImil\"\nmsgid \"05418\"\nmsgstr \"\"\n\"Hey! You're new here,\\n\"\n\"aren't you?{end_now}\"",
+    "after_block": "msgctxt \"MsgImilHiNewInImil\"\nmsgid \"05418\"\nmsgstr \"Hi! Are you new in Imil?{end_now}\""
+  },
+  {
+    "id": 5427,
+    "context": "MsgImilMiaRunningAroundTownCaring",
+    "issues": "N1,N2",
+    "kind": "editorial revision",
+    "before": "{actor_name:4} tends the sick\\nday and night.{page_break}She needs rest\\nas much as we do.{end_wait}",
+    "after": "{actor_name:4} is out again.\\nI hope she comes in\\nfor a bowl of soup.{end_wait}",
+    "before_block": "msgctxt \"MsgImilMiaRunningAroundTownCaring\"\nmsgid \"05427\"\nmsgstr \"\"\n\"{actor_name:4} tends the sick\\n\"\n\"day and night.{page_break}She needs rest\\n\"\n\"as much as we do.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilMiaRunningAroundTownCaring\"\nmsgid \"05427\"\nmsgstr \"{actor_name:4} is out again.\\nI hope she comes in\\nfor a bowl of soup.{end_wait}\""
+  },
+  {
+    "id": 5435,
+    "context": "MsgImilHesAlwaysExaggeratingThingsBut",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "He exaggerates often.{page_break}But this time\\nI believe him.{end_wait}",
+    "after": "He's always exaggerating\\nthings, but I don't think\\nhe's exaggerating now.{end_wait}",
+    "before_block": "msgctxt \"MsgImilHesAlwaysExaggeratingThingsBut\"\nmsgid \"05435\"\nmsgstr \"\"\n\"He exaggerates often.{page_break}But this time\\n\"\n\"I believe him.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilHesAlwaysExaggeratingThingsBut\"\nmsgid \"05435\"\nmsgstr \"He's always exaggerating\\nthings, but I don't think\\nhe's exaggerating now.{end_wait}\""
+  },
+  {
+    "id": 5446,
+    "context": "MsgMercuryMomsSickGetWhatever",
+    "issues": "N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Mother is sick.{page_break}Tell me what you need.\\nI'll find it.{end_wait}",
+    "after": "Mom's sick, but I can\\nget you whatever you\\nneed...{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryMomsSickGetWhatever\"\nmsgid \"05446\"\nmsgstr \"\"\n\"Mother is sick.{page_break}Tell me what you need.\\n\"\n\"I'll find it.{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryMomsSickGetWhatever\"\nmsgid \"05446\"\nmsgstr \"Mom's sick, but I can\\nget you whatever you\\nneed...{end_wait}\""
+  },
+  {
+    "id": 5452,
+    "context": "MsgImilWereTheOnlyInnThatStays",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "We're open all winter.{page_break}There aren't many guests.\\nYou're welcome to stay.{end_wait}",
+    "after": "We're the only inn that\\nstays open in winter,\\nsince guests are so few.{page_break}We'll wait on you hand\\nand foot, so please\\nstay a while!{end_wait}",
+    "before_block": "msgctxt \"MsgImilWereTheOnlyInnThatStays\"\nmsgid \"05452\"\nmsgstr \"\"\n\"We're open all winter.{page_break}There aren't many guests.\\n\"\n\"You're welcome to stay.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilWereTheOnlyInnThatStays\"\nmsgid \"05452\"\nmsgstr \"We're the only inn that\\nstays open in winter,\\nsince guests are so few.{page_break}We'll wait on you hand\\nand foot, so please\\nstay a while!{end_wait}\""
+  },
+  {
+    "id": 5457,
+    "context": "MsgImilWintersAreToughHereSoIm",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Winter keeps us inside.{page_break}It's good to hear\\na new voice.{end_wait}",
+    "after": "Winters are tough here,\\nso I'm glad to have\\nguests to talk to.{page_break}I'm going to give\\nthem the best service\\nI can!{end_wait}",
+    "before_block": "msgctxt \"MsgImilWintersAreToughHereSoIm\"\nmsgid \"05457\"\nmsgstr \"\"\n\"Winter keeps us inside.{page_break}It's good to hear\\n\"\n\"a new voice.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilWintersAreToughHereSoIm\"\nmsgid \"05457\"\nmsgstr \"Winters are tough here,\\nso I'm glad to have\\nguests to talk to.{page_break}I'm going to give\\nthem the best service\\nI can!{end_wait}\""
+  },
+  {
+    "id": 5458,
+    "context": "MsgImilWeDontGetToEatMany",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "A hot meal sounds\\nlike a feast right now.{end_wait}",
+    "after": "We don't get to eat\\nmany fancy meals in\\nthe winter.{page_break}A tasty stew would\\nbe a real treat!{end_wait}",
+    "before_block": "msgctxt \"MsgImilWeDontGetToEatMany\"\nmsgid \"05458\"\nmsgstr \"\"\n\"A hot meal sounds\\n\"\n\"like a feast right now.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilWeDontGetToEatMany\"\nmsgid \"05458\"\nmsgstr \"We don't get to eat\\nmany fancy meals in\\nthe winter.{page_break}A tasty stew would\\nbe a real treat!{end_wait}\""
+  },
+  {
+    "id": 5466,
+    "context": "MsgImilTheseFolkOkayTheyDont",
+    "issues": "N2,N9",
+    "kind": "vanilla restoration",
+    "before": "They don't seem\\nlike trouble to me.{end_wait}",
+    "after": "These folk are okay!\\nThey don't seem like\\nbad people.{end_wait}",
+    "before_block": "msgctxt \"MsgImilTheseFolkOkayTheyDont\"\nmsgid \"05466\"\nmsgstr \"\"\n\"They don't seem\\n\"\n\"like trouble to me.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilTheseFolkOkayTheyDont\"\nmsgid \"05466\"\nmsgstr \"These folk are okay!\\nThey don't seem like\\nbad people.{end_wait}\""
+  },
+  {
+    "id": 5486,
+    "context": "MsgImilMiaIsAGoodGirlI",
+    "issues": "N2,N3",
+    "kind": "editorial revision",
+    "before": "{actor_name:4} helps everyone.{page_break}She teaches Megan\\nand Justin as well.{page_break}Her last apprentice\\nnever returned.{end_wait}",
+    "after": "{actor_name:4} looks after us.\\nI wish I had a daughter\\nlike her.{page_break}Megan and Justin are\\nlucky to have her\\nas their teacher.{end_wait}",
+    "before_block": "msgctxt \"MsgImilMiaIsAGoodGirlI\"\nmsgid \"05486\"\nmsgstr \"\"\n\"{actor_name:4} helps everyone.{page_break}She teaches Megan\\n\"\n\"and Justin as well.{page_break}Her last apprentice\\n\"\n\"never returned.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilMiaIsAGoodGirlI\"\nmsgid \"05486\"\nmsgstr \"{actor_name:4} looks after us.\\nI wish I had a daughter\\nlike her.{page_break}Megan and Justin are\\nlucky to have her\\nas their teacher.{end_wait}\""
+  },
+  {
+    "id": 5491,
+    "context": "MsgImilFeelLikeGrownUpWhen",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I can change bandages.\\nThe rest will take\\nmore practice.{end_wait}",
+    "after": "I feel like a grown-up\\nwhen I am serving as\\na healer. It feels great.{end_wait}",
+    "before_block": "msgctxt \"MsgImilFeelLikeGrownUpWhen\"\nmsgid \"05491\"\nmsgstr \"\"\n\"I can change bandages.\\n\"\n\"The rest will take\\n\"\n\"more practice.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilFeelLikeGrownUpWhen\"\nmsgid \"05491\"\nmsgstr \"I feel like a grown-up\\nwhen I am serving as\\na healer. It feels great.{end_wait}\""
+  },
+  {
+    "id": 5520,
+    "context": "MsgMercuryLighthouseThisStatueWasntHereBeforeI",
+    "issues": "N7",
+    "kind": "editorial revision",
+    "before": "This statue was moved.{page_break}Alex... why?{end_wait}",
+    "after": "This statue was moved.\\nWho else knows the way\\nthrough this tower?{page_break}I must find out what\\nhappened inside.{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryLighthouseThisStatueWasntHereBeforeI\"\nmsgid \"05520\"\nmsgstr \"\"\n\"This statue was moved.{page_break}Alex... why?{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryLighthouseThisStatueWasntHereBeforeI\"\nmsgid \"05520\"\nmsgstr \"This statue was moved.\\nWho else knows the way\\nthrough this tower?{page_break}I must find out what\\nhappened inside.{end_wait}\""
+  },
+  {
+    "id": 5521,
+    "context": "MsgMercurySavedMeAgain",
+    "issues": "N2,N8",
+    "kind": "editorial revision",
+    "before": "You helped me again.\\nThank you.{end_wait}",
+    "after": "You came back for me.\\nThank you. I thought I\\nwould have to go alone.{end_wait}",
+    "before_block": "msgctxt \"MsgMercurySavedMeAgain\"\nmsgid \"05521\"\nmsgstr \"\"\n\"You helped me again.\\n\"\n\"Thank you.{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercurySavedMeAgain\"\nmsgid \"05521\"\nmsgstr \"You came back for me.\\nThank you. I thought I\\nwould have to go alone.{end_wait}\""
+  },
+  {
+    "id": 5674,
+    "context": "MsgMercuryLighthouseTheLegendsSaidThatIfThe",
+    "issues": "N7",
+    "kind": "editorial revision",
+    "before": "The fountain flows!\\nThe legend was true.{page_break}I thought it was just\\nan old story.{end_wait}",
+    "after": "The old legend said\\nthe fountain would flow\\nwhen the beacon was lit.{page_break}Look! It was true\\nall along!{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryLighthouseTheLegendsSaidThatIfThe\"\nmsgid \"05674\"\nmsgstr \"\"\n\"The fountain flows!\\n\"\n\"The legend was true.{page_break}I thought it was just\\n\"\n\"an old story.{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryLighthouseTheLegendsSaidThatIfThe\"\nmsgid \"05674\"\nmsgstr \"The old legend said\\nthe fountain would flow\\nwhen the beacon was lit.{page_break}Look! It was true\\nall along!{end_wait}\""
+  },
+  {
+    "id": 5680,
+    "context": "MsgMercuryLighthouseIKnewItWouldWorkBut",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "I thought I'd die here.\\nNow I can stand again.{page_break}I should be grateful.\\nWhy am I still afraid?{end_wait}",
+    "after": "I knew it would work, but\\nI never knew it would\\nwork this well!{page_break}I feel ten years younger!{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryLighthouseIKnewItWouldWorkBut\"\nmsgid \"05680\"\nmsgstr \"\"\n\"I thought I'd die here.\\n\"\n\"Now I can stand again.{page_break}I should be grateful.\\n\"\n\"Why am I still afraid?{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryLighthouseIKnewItWouldWorkBut\"\nmsgid \"05680\"\nmsgstr \"I knew it would work, but\\nI never knew it would\\nwork this well!{page_break}I feel ten years younger!{end_wait}\""
+  },
+  {
+    "id": 5704,
+    "context": "MsgImilNowMiaCanLeaveTheVillage",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "With the fountain flowing,\\n{actor_name:4} can leave us.\\nShe has done enough.{end_wait}",
+    "after": "Now, {actor_name:4} can leave\\nthe village without any\\nworries.{end_wait}",
+    "before_block": "msgctxt \"MsgImilNowMiaCanLeaveTheVillage\"\nmsgid \"05704\"\nmsgstr \"With the fountain flowing,\\n{actor_name:4} can leave us.\\nShe has done enough.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilNowMiaCanLeaveTheVillage\"\nmsgid \"05704\"\nmsgstr \"Now, {actor_name:4} can leave\\nthe village without any\\nworries.{end_wait}\""
+  },
+  {
+    "id": 5707,
+    "context": "MsgMercuryCatchUpLostOpportunity",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I have to catch up\\non lost time.\\nBack to business.{end_wait}",
+    "after": "I have to catch up\\non lost opportunity!\\nIt's time for business!{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryCatchUpLostOpportunity\"\nmsgid \"05707\"\nmsgstr \"\"\n\"I have to catch up\\n\"\n\"on lost time.\\n\"\n\"Back to business.{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryCatchUpLostOpportunity\"\nmsgid \"05707\"\nmsgstr \"I have to catch up\\non lost opportunity!\\nIt's time for business!{end_wait}\""
+  },
+  {
+    "id": 5711,
+    "context": "MsgMercuryRecoveredThanksFountain",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I'm fully recovered,\\nthanks to the fountain.\\nBack to work.{end_wait}",
+    "after": "I'm fully recovered,\\nthanks to the fountain!\\nI can get back to work!{end_wait}",
+    "before_block": "msgctxt \"MsgMercuryRecoveredThanksFountain\"\nmsgid \"05711\"\nmsgstr \"\"\n\"I'm fully recovered,\\n\"\n\"thanks to the fountain.\\n\"\n\"Back to work.{end_wait}\"",
+    "after_block": "msgctxt \"MsgMercuryRecoveredThanksFountain\"\nmsgid \"05711\"\nmsgstr \"I'm fully recovered,\\nthanks to the fountain!\\nI can get back to work!{end_wait}\""
+  },
+  {
+    "id": 5720,
+    "context": "MsgImilMiaWillBeLeavingWithYou",
+    "issues": "N1,N2",
+    "kind": "editorial revision",
+    "before": "{actor_name:4} is traveling\\nwith you now, isn't she?{page_break}Please bring her back\\nalive.{end_wait}",
+    "after": "{actor_name:4} is coming with\\nyou, then?{page_break}Tell her to visit us\\nwhen she can. I will have\\na hot meal waiting.{end_wait}",
+    "before_block": "msgctxt \"MsgImilMiaWillBeLeavingWithYou\"\nmsgid \"05720\"\nmsgstr \"\"\n\"{actor_name:4} is traveling\\n\"\n\"with you now, isn't she?{page_break}Please bring her back\\n\"\n\"alive.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilMiaWillBeLeavingWithYou\"\nmsgid \"05720\"\nmsgstr \"{actor_name:4} is coming with\\nyou, then?{page_break}Tell her to visit us\\nwhen she can. I will have\\na hot meal waiting.{end_wait}\""
+  },
+  {
+    "id": 5745,
+    "context": "MsgImilMiaGoingOnJourneyWith",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "{actor_name:4}'s with you now,\\nisn't she?{page_break}Sniff... I'll be the\\nhealer until she's back.{end_wait}",
+    "after": "{actor_name:4}'s going on a\\njourney with you, right?{page_break}Sniff... It makes me sad,\\nbut I'll try to be a\\ngood healer.{end_wait}",
+    "before_block": "msgctxt \"MsgImilMiaGoingOnJourneyWith\"\nmsgid \"05745\"\nmsgstr \"\"\n\"{actor_name:4}'s with you now,\\n\"\n\"isn't she?{page_break}Sniff... I'll be the\\n\"\n\"healer until she's back.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilMiaGoingOnJourneyWith\"\nmsgid \"05745\"\nmsgstr \"{actor_name:4}'s going on a\\njourney with you, right?{page_break}Sniff... It makes me sad,\\nbut I'll try to be a\\ngood healer.{end_wait}\""
+  },
+  {
+    "id": 5746,
+    "context": "MsgImilIWillBeAKindGirl",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "When someone is hurt,\\n{actor_name:4} always helps them.{page_break}When I grow up,\\nI want to be like her.{end_wait}",
+    "after": "I will be a kind girl,\\nlike {actor_name:4}.{page_break}Come back sometime\\nand see me all grown up.\\nI want you to.{end_wait}",
+    "before_block": "msgctxt \"MsgImilIWillBeAKindGirl\"\nmsgid \"05746\"\nmsgstr \"\"\n\"When someone is hurt,\\n\"\n\"{actor_name:4} always helps them.{page_break}When I grow up,\\n\"\n\"I want to be like her.{end_wait}\"",
+    "after_block": "msgctxt \"MsgImilIWillBeAKindGirl\"\nmsgid \"05746\"\nmsgstr \"I will be a kind girl,\\nlike {actor_name:4}.{page_break}Come back sometime\\nand see me all grown up.\\nI want you to.{end_wait}\""
+  },
+  {
+    "id": 7399,
+    "context": "MsgVaultWhyKeepTheStoreOpenIf",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Every hour we stay open\\nwithout a customer is\\nanother hour wasted.{end_wait}",
+    "after": "Why keep the store\\nopen if we don't have\\nany customers?{end_wait}",
+    "before_block": "msgctxt \"MsgVaultWhyKeepTheStoreOpenIf\"\nmsgid \"07399\"\nmsgstr \"Every hour we stay open\\nwithout a customer is\\nanother hour wasted.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultWhyKeepTheStoreOpenIf\"\nmsgid \"07399\"\nmsgstr \"Why keep the store\\nopen if we don't have\\nany customers?{end_wait}\""
+  },
+  {
+    "id": 7405,
+    "context": "MsgVaultWeDontGetALotOf",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Few travelers come\\nthrough here in winter.{page_break}It feels as though spring\\nwill never come.{end_wait}",
+    "after": "We don't get a lot of\\ntravelers in winter.{page_break}Spring seems like such\\na long way off,\\nyou know?{end_wait}",
+    "before_block": "msgctxt \"MsgVaultWeDontGetALotOf\"\nmsgid \"07405\"\nmsgstr \"Few travelers come\\nthrough here in winter.{page_break}It feels as though spring\\nwill never come.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultWeDontGetALotOf\"\nmsgid \"07405\"\nmsgstr \"We don't get a lot of\\ntravelers in winter.{page_break}Spring seems like such\\na long way off,\\nyou know?{end_wait}\""
+  },
+  {
+    "id": 7409,
+    "context": "MsgVaultThereYouSeeTheRoofRepairs",
+    "issues": "N1,N7,N9",
+    "kind": "vanilla restoration",
+    "before": "The roof is fixed, but\\nit can't keep the rain\\nout of our heads.{end_wait}",
+    "after": "There, you see? The roof\\nrepairs are all finished.{end_wait}",
+    "before_block": "msgctxt \"MsgVaultThereYouSeeTheRoofRepairs\"\nmsgid \"07409\"\nmsgstr \"\"\n\"The roof is fixed, but\\n\"\n\"it can't keep the rain\\n\"\n\"out of our heads.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultThereYouSeeTheRoofRepairs\"\nmsgid \"07409\"\nmsgstr \"There, you see? The roof\\nrepairs are all finished.{end_wait}\""
+  },
+  {
+    "id": 7411,
+    "context": "MsgVaultAfterYouveBeenInThisBusiness",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "You learn a few things\\nin this business.{page_break}Hard times do pass.\\nI just hope we can\\nhold out until then.{end_wait}",
+    "after": "After you've been in this\\nbusiness for a while, you\\nstart to understand...{page_break}After hard times, good\\ntimes will come again.{end_wait}",
+    "before_block": "msgctxt \"MsgVaultAfterYouveBeenInThisBusiness\"\nmsgid \"07411\"\nmsgstr \"You learn a few things\\nin this business.{page_break}Hard times do pass.\\nI just hope we can\\nhold out until then.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultAfterYouveBeenInThisBusiness\"\nmsgid \"07411\"\nmsgstr \"After you've been in this\\nbusiness for a while, you\\nstart to understand...{page_break}After hard times, good\\ntimes will come again.{end_wait}\""
+  },
+  {
+    "id": 7412,
+    "context": "MsgVaultHeReallyLikesBonesWonder",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "He really likes bones.\\nHmm... I wonder what he's\\nbeen eating before this.{end_wait}",
+    "after": "He really likes bones.\\nHmm... I wonder if he's\\ngot a calcium deficiency.{end_wait}",
+    "before_block": "msgctxt \"MsgVaultHeReallyLikesBonesWonder\"\nmsgid \"07412\"\nmsgstr \"\"\n\"He really likes bones.\\n\"\n\"Hmm... I wonder what he's\\n\"\n\"been eating before this.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultHeReallyLikesBonesWonder\"\nmsgid \"07412\"\nmsgstr \"He really likes bones.\\nHmm... I wonder if he's\\ngot a calcium deficiency.{end_wait}\""
+  },
+  {
+    "id": 7413,
+    "context": "MsgVaultThatsTheLastOfTheRoof",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "That's the last of the\\nroof. What now? I don't\\nlike being idle.{end_wait}",
+    "after": "That's the last of\\nthe roof repairs.\\nWhat should I do next?{end_wait}",
+    "before_block": "msgctxt \"MsgVaultThatsTheLastOfTheRoof\"\nmsgid \"07413\"\nmsgstr \"\"\n\"That's the last of the\\n\"\n\"roof. What now? I don't\\n\"\n\"like being idle.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultThatsTheLastOfTheRoof\"\nmsgid \"07413\"\nmsgstr \"That's the last of\\nthe roof repairs.\\nWhat should I do next?{end_wait}\""
+  },
+  {
+    "id": 10706,
+    "context": "MsgVaultTheresABookEntitledGemsOf",
+    "issues": "N1,N7,N9",
+    "kind": "vanilla restoration",
+    "before": "There's a book entitled\\n\\\"Gems of Angara.\\\"{page_break}It says nothing about\\nthe rock on the table.\\nMaybe it's better so.{end_wait}",
+    "after": "There's a book entitled\\n\\\"Gems of Angara.\\\"{page_break}It says nothing\\nabout the rock\\non the table.{end_wait}",
+    "before_block": "msgctxt \"MsgVaultTheresABookEntitledGemsOf\"\nmsgid \"10706\"\nmsgstr \"\"\n\"There's a book entitled\\n\"\n\"\\\"Gems of Angara.\\\"{page_break}It says nothing about\\n\"\n\"the rock on the table.\\n\"\n\"Maybe it's better so.{end_wait}\"",
+    "after_block": "msgctxt \"MsgVaultTheresABookEntitledGemsOf\"\nmsgid \"10706\"\nmsgstr \"There's a book entitled\\n\\\"Gems of Angara.\\\"{page_break}It says nothing\\nabout the rock\\non the table.{end_wait}\""
+  }
+]

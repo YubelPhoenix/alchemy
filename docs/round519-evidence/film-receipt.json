@@ -1,0 +1,10 @@
+{
+  "sampled_frames": 193,
+  "identical_visual_checkpoints": [
+    849,
+    1596,
+    10317,
+    10667
+  ],
+  "source": "recorded native controller timeline; battle portion accelerated by sparse sampling"
+}

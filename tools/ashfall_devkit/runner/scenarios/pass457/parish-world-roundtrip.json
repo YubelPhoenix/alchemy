@@ -1,0 +1,81 @@
+{
+  "name": "pass457-parish-world-roundtrip",
+  "note": "Diagnostic approach from existing world map return point, no seeded parish flags other than established Kolima gate. Ordinary inputs to cross the icon and leave the village.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 106,
+    "xz": [
+      7530,
+      1146
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160",
+      "0x845"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x845": 1
+        },
+        "near": [
+          7530,
+          1146,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "world-icon-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "south-entry"
+    },
+    {
+      "walk_to": [
+        280,
+        472
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          7530,
+          1146,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "world-return"
+    }
+  ]
+}

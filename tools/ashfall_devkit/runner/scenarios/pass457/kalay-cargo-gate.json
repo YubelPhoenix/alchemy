@@ -1,0 +1,81 @@
+{
+  "name": "kalay-cargo-gate",
+  "note": "Diagnostic patched starting scene and earlier clues; native controller thereafter, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xb38"
+    ],
+    "coins": 750,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_KalayDocks",
+        "flags": {
+          "0xa8d": 1,
+          "0xa8e": 1,
+          "0x8a7": 0,
+          "0xb38": 0
+        },
+        "coins": 750
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "cargo-gate"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa8d": 1,
+          "0xa8e": 1,
+          "0x8a7": 0,
+          "0xb38": 0
+        },
+        "coins": 750,
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

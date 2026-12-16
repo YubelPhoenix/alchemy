@@ -1,0 +1,63 @@
+{
+  "name": "R487 door-6",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      120,
+      168
+    ]
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 7,
+        "height": [
+          -2,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn06"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 7,
+        "height": [
+          -2,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

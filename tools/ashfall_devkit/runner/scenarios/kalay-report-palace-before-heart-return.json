@@ -1,0 +1,19 @@
+{
+ "name":"Kalay palace accepts written report before Heart returns",
+ "note":"Separate diagnostic palace start; accepted report prerequisite supplied, not a continuous tunnel-to-palace route.",
+ "start":{"mode":"diagnostic","scene":"SceneId_HammetPalaceGrounds","entrance":1,"xz":[212,250],"flags":["0xa26","0xa27","0xa50","0xa58","0xa59","0x912"],"clear":["0xa2e","0xa5a","0x915","0x941","0x950"]},
+ "steps":[
+  {"expect":{"flags":{"0xa2e":0,"0xa59":1,"0xa5a":0}}},
+  {"press":"UP","hold":0.08,"wait":0.4},
+  {"shot":"palace-approach"},
+  {"press":"A","hold":0.18,"wait":1},
+  {"free":true,"wait":0.8,"max":30},
+  {"expect":{"flags":{"0xa2e":0,"0xa59":1,"0xa5a":1},"dialogue":"closed"}},
+  {"shot":"palace-report-delivered"},
+  {"press":"A","hold":0.18,"wait":1},
+  {"free":true,"wait":0.8,"max":30},
+  {"expect":{"flags":{"0xa2e":0,"0xa59":1,"0xa5a":1},"dialogue":"closed"}},
+  {"native_save":{"flags":["0xa2e","0xa59","0xa5a"]}},
+  {"reload":{"scene":"SceneId_HammetPalaceGrounds","flags":{"0xa2e":0,"0xa59":1,"0xa5a":1}}}
+ ]
+}

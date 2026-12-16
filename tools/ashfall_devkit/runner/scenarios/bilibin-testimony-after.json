@@ -1,0 +1,64 @@
+{
+  "name": "bilibin-testimony-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      264,
+      352
+    ],
+    "flags": [
+      "0xa20",
+      "0xa46",
+      "0xa56",
+      "0xa57",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x845"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_Bilibin",
+    "MsgWeyardBilibinRoadWarningTalk"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xa57": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "wait": 3.5
+    },
+    {
+      "shot": "talk-page-1"
+    },
+    {
+      "press": "A",
+      "wait": 3.2
+    },
+    {
+      "shot": "talk-page-2"
+    },
+    {
+      "press": "A",
+      "wait": 3.2
+    },
+    {
+      "shot": "talk-page-3"
+    }
+  ]
+}

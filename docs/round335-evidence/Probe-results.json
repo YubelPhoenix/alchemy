@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Prop1-1-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-1-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-1-E",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-1-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-1-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-2-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-2-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-2-W",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-2-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop1-2-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-1-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-1-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-1-E",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-1-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-1-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-2-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-2-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-2-W",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-2-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop2-2-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-E",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-W",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop3-1-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-1-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-1-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-1-E",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-1-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-1-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-2-N",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-2-S",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-2-W",
+    "status": 0,
+    "output": "{\"passed\": 1, \"failed\": 0, \"unverified\": 0, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-2-NE",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  },
+  {
+    "name": "Prop4-2-SW",
+    "status": 2,
+    "output": "{\"passed\": 0, \"failed\": 0, \"unverified\": 1, \"observed\": 0} model_disagreements: [] | diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware"
+  }
+]

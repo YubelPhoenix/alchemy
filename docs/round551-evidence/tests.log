@@ -1,0 +1,21 @@
+...F....................                                                 [100%]
+=================================== FAILURES ===================================
+______ test_kalay_revisit_gate_preserves_first_explanation_and_challenge _______
+
+    def test_kalay_revisit_gate_preserves_first_explanation_and_challenge():
+        s=(ROOT/'games/tbs/src/scene/kalay.c').read_text()
+        s=s[s.index('static void Kalay_TalkToSarah(void) {'):s.index('/// Back from Sarah\'s battle')]
+        assert 'returning = GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||\n              GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE);' in s
+>       assert re.search(r'if \(returning\) \{[^}]*MsgWeyardSarahKalayReturn[^}]*\} else \{[^}]*MsgDarkSarahGreet[^}]*MsgWeyardSarahKalayChecked[^}]*\}',s,re.S)
+E       AssertionError: assert None
+E        +  where None = <function search at 0x7f2bf98b8720>('if \\(returning\\) \\{[^}]*MsgWeyardSarahKalayReturn[^}]*\\} else \\{[^}]*MsgDarkSarahGreet[^}]*MsgWeyardSarahKalayChecked[^}]*\\}', 'static void Kalay_TalkToSarah(void) {\n  s32 returning;\n  Event_Start();\n  SARAH_SCENE_FRAME();\n  /* Legacy notice...Kalay_SarahSays();\n    Event_End();\n    return;\n  }\n  SARAH_START_BATTLE(1, SceneId_Kalay);\n  Event_End();\n}\n\n', re.DOTALL)
+E        +    where <function search at 0x7f2bf98b8720> = re.search
+E        +    and   re.DOTALL = re.S
+
+tools/qa/test_pass457_sarah_kalay_revisit.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_sarah_kalay_revisit.py::test_kalay_revisit_gate_preserves_first_explanation_and_challenge - AssertionError: assert None
+ +  where None = <function search at 0x7f2bf98b8720>('if \\(returning\\) \\{[^}]*MsgWeyardSarahKalayReturn[^}]*\\} else \\{[^}]*MsgDarkSarahGreet[^}]*MsgWeyardSarahKalayChecked[^}]*\\}', 'static void Kalay_TalkToSarah(void) {\n  s32 returning;\n  Event_Start();\n  SARAH_SCENE_FRAME();\n  /* Legacy notice...Kalay_SarahSays();\n    Event_End();\n    return;\n  }\n  SARAH_START_BATTLE(1, SceneId_Kalay);\n  Event_End();\n}\n\n', re.DOTALL)
+ +    where <function search at 0x7f2bf98b8720> = re.search
+ +    and   re.DOTALL = re.S
+1 failed, 23 passed in 7.83s

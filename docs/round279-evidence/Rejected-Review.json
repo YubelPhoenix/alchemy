@@ -1,0 +1,188 @@
+{
+  "status": "failed",
+  "cases": [
+    {
+      "name": "fresh",
+      "states": 7,
+      "transitions": 24,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [
+        {
+          "case": "fresh",
+          "reason": "reachable state has no route to any declared goal",
+          "witness": [
+            {
+              "npc": "gate_relief",
+              "kind": "talk",
+              "answers": [
+                "yes"
+              ],
+              "messages": [
+                "offer",
+                "accepted"
+              ]
+            },
+            {
+              "npc": "gate_relief",
+              "kind": "talk",
+              "answers": [
+                "no"
+              ],
+              "messages": [
+                "ready",
+                "later"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": []
+    },
+    {
+      "name": "full-bag",
+      "states": 11,
+      "transitions": 38,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [
+        {
+          "case": "full-bag",
+          "reason": "reachable state has no route to any declared goal",
+          "witness": [
+            {
+              "npc": "gate_relief",
+              "kind": "talk",
+              "answers": [
+                "yes"
+              ],
+              "messages": [
+                "offer",
+                "accepted"
+              ]
+            },
+            {
+              "npc": "gate_relief",
+              "kind": "talk",
+              "answers": [
+                "no"
+              ],
+              "messages": [
+                "ready",
+                "later"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": []
+    },
+    {
+      "name": "accepted-old-save",
+      "states": 6,
+      "transitions": 20,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [
+        {
+          "case": "accepted-old-save",
+          "reason": "reachable state has no route to any declared goal",
+          "witness": [
+            {
+              "npc": "gate_relief",
+              "kind": "talk",
+              "answers": [
+                "no"
+              ],
+              "messages": [
+                "ready",
+                "later"
+              ]
+            }
+          ]
+        }
+      ],
+      "limits": []
+    }
+  ],
+  "errors": [
+    {
+      "case": "fresh",
+      "reason": "reachable state has no route to any declared goal",
+      "witness": [
+        {
+          "npc": "gate_relief",
+          "kind": "talk",
+          "answers": [
+            "yes"
+          ],
+          "messages": [
+            "offer",
+            "accepted"
+          ]
+        },
+        {
+          "npc": "gate_relief",
+          "kind": "talk",
+          "answers": [
+            "no"
+          ],
+          "messages": [
+            "ready",
+            "later"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "full-bag",
+      "reason": "reachable state has no route to any declared goal",
+      "witness": [
+        {
+          "npc": "gate_relief",
+          "kind": "talk",
+          "answers": [
+            "yes"
+          ],
+          "messages": [
+            "offer",
+            "accepted"
+          ]
+        },
+        {
+          "npc": "gate_relief",
+          "kind": "talk",
+          "answers": [
+            "no"
+          ],
+          "messages": [
+            "ready",
+            "later"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "accepted-old-save",
+      "reason": "reachable state has no route to any declared goal",
+      "witness": [
+        {
+          "npc": "gate_relief",
+          "kind": "talk",
+          "answers": [
+            "no"
+          ],
+          "messages": [
+            "ready",
+            "later"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+}

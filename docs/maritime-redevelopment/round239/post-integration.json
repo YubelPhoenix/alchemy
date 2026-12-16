@@ -1,0 +1,8 @@
+{
+  "scope": "local Hollow Crown installation; no shared forge source changes",
+  "changes": [
+    "Local quest include uses bottom dialogue band and Isaac portrait; adds songs.h include and a near-arch leader coordinate guard for Reveal.",
+    "Memorial actor uses TALK_FACING_KEEP.",
+    "English-only linker boundary 0x080a1740 to 0x080a1780; first build reached 0x080a1744. Link map shows 0x3c padding at end of bank 04. Bank 05 remains within its reserved end."
+  ]
+}

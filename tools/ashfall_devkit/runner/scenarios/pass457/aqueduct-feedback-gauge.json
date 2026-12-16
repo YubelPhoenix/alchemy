@@ -1,0 +1,87 @@
+{
+  "name": "aqueduct-feedback-gauge",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductRegulator",
+    "entrance": 1,
+    "xz": [
+      152,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7"
+    ],
+    "clear": [
+      "0xaf8",
+      "0xb3a"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        184,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "walk_to": [
+        184,
+        216
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.3,
+      "max": 4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "safe-pressure"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf6": 1,
+          "0xaf7": 1
+        }
+      }
+    }
+  ]
+}

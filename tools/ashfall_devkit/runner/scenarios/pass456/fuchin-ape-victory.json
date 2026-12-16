@@ -1,0 +1,85 @@
+{
+  "name": "Pass456 Fuchin accept and native Ape encounter",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_FuchinTempleGrounds",
+    "entrance": 0,
+    "xz": [
+      328,
+      472
+    ],
+    "flags": [
+      "0xa22",
+      "0xa65"
+    ],
+    "clear": [
+      "0xa66",
+      "0xa67",
+      "0x88f",
+      "0x950"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_FuchinTempleGrounds",
+        "flags": {
+          "0xa65": 1,
+          "0xa66": 0,
+          "0xa67": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        461
+      ],
+      "tol": 3,
+      "budget": 20
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "ape-challenge"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "fight": {
+        "max_seconds": 180,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_FuchinTempleGrounds",
+        "flags": {
+          "0xa65": 1,
+          "0xa66": 0,
+          "0xa67": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ape-victory"
+    }
+  ]
+}

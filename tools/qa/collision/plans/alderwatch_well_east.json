@@ -1,0 +1,66 @@
+{
+ "name": "alderwatch_well_east",
+ "map": "alderwatch/exterior",
+ "note": "Regression for ALD-001: grass-looking cells (26,18) (26,20) (26,21) east of the well must be enterable from the west. Passes only after the collision repair.",
+ "start": {
+  "scene": "SceneId_Alderwatch",
+  "entrance": 1,
+  "flags": [
+   "0xa11"
+  ]
+ },
+ "probes": [
+  {
+   "name": "control_enter_25_18_from_west",
+   "from": [
+    24,
+    18
+   ],
+   "dir": "E",
+   "expect": "pass",
+   "note": "control: ordinary grass must already pass"
+  },
+  {
+   "name": "enter_26_18_from_west",
+   "from": [
+    25,
+    18
+   ],
+   "dir": "E",
+   "expect": "pass"
+  },
+  {
+   "name": "enter_26_20_from_west",
+   "from": [
+    25,
+    20
+   ],
+   "dir": "E",
+   "expect": "pass"
+  },
+  {
+   "name": "enter_26_21_from_west",
+   "from": [
+    25,
+    21
+   ],
+   "dir": "E",
+   "expect": "pass"
+  },
+  {
+   "name": "control_enter_27_19_from_west",
+   "from": [
+    26,
+    19
+   ],
+   "dir": "E",
+   "expect": "blocked",
+   "note": "control: the east house wall must stay solid"
+  }
+ ],
+ "limits": {
+  "total_s": 300,
+  "probe_s": 40,
+  "presses": 8
+ }
+}

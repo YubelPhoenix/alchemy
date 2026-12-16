@@ -1,0 +1,348 @@
+{
+  "name": "refuge-sealed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      72,
+      104
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d"
+    ],
+    "clear": [
+      "0xbae"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn06",
+        "actor_present": {
+          "8": true,
+          "9": false
+        },
+        "flags": {
+          "0xbae": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "keeper-need"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5
+    },
+    {
+      "shot": "choice-ready"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "choice-no"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 0
+        },
+        "coins": 100,
+        "actor_present": {
+          "9": false
+        }
+      }
+    },
+    {
+      "shot": "declined"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70
+      }
+    },
+    {
+      "shot": "accepted"
+    },
+    {
+      "walk_to": [
+        72,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 7,
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70
+      }
+    },
+    {
+      "shot": "exterior-return"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn06",
+        "actor_present": {
+          "9": true
+        },
+        "actor_near": {
+          "9": [
+            168,
+            120,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "shot": "shelter-reentry"
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        72,
+        136
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        72,
+        104
+      ],
+      "tol": 5,
+      "budget": 40,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbae"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70,
+        "actor_present": {
+          "9": true
+        },
+        "actor_near": {
+          "9": [
+            168,
+            120,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "shot": "resident-arrived"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "walk_to": [
+        168,
+        136
+      ],
+      "tol": 5,
+      "budget": 70,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn06"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "resident-testimony"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbae": 1
+        },
+        "coins": 70,
+        "actor_present": {
+          "9": true
+        }
+      }
+    },
+    {
+      "shot": "resident-after"
+    }
+  ]
+}

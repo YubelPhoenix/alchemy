@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "R284 deliberate protected-region obstruction",
+  "comparisons": [
+    {
+      "id": "protected-region",
+      "kind": "synthetic_frame",
+      "baseline": {
+        "path": "/mnt/data/round284/Synthetic-Replay.png",
+        "sha256": "3d8eea0c6ad28a0ba8660178a9a559b60fa1e8fcbfca421b041530b54612dc99"
+      },
+      "candidate": {
+        "path": "/mnt/data/round284/Synthetic-Obstruction.png",
+        "sha256": "3548da5d29723832e665d18faadb0ebb7580b1ff5372c6b5abcfac96925c01ed"
+      },
+      "context": "Artificial altered pixels, not native occlusion",
+      "limits": {
+        "max_changed_pixels": 64,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "protected-area",
+          "rect": [
+            96,
+            96,
+            16,
+            16
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    }
+  ]
+}

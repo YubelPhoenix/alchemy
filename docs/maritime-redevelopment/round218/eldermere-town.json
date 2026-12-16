@@ -1,0 +1,18 @@
+{
+  "id": "eldermere", "label": "Eldermere", "owner": "gpt",
+  "note": "Varethia inland farming village candidate; native local scene, no public overworld link until Claude coordinates regional geography.",
+  "seed": 218, "size": [42, 34], "library": "thatch", "interior_library": "vale_interior",
+  "family": {"prefix":"Northroad","scene_file":"games/tbs/src/scene/northroad.c","tables":"games/tbs/src/scene/northroad_scene_tables.inc","dispatch":"games/tbs/src/scene/northroad_dispatch.inc"},
+  "districts": [
+    {"name":"smallholdings","kind":"residential","buildings":["bilibin_cottage","bilibin_house","bilibin_narrow"],"count":3},
+    {"name":"grain_exchange","kind":"commercial","buildings":["vault_inn","bilibin_shop","vault_house"],"count":3}
+  ],
+  "vegetation":0.3,"gardens":0.1,"clutter":0.2,"npcs":2,
+  "messages": {
+    "residential":["We sowed the south field before the royal seals changed. The new steward wants a second harvest tax.","My sister went to Caer Vareth to plead our case. Her letters stopped."],
+    "commercial":["Veylan needs our grain, but the road patrol takes a sack from every cart.","Two claimants send orders under the same crown. Which one do we obey?"],
+    "interior_house":["The old king signed this deed. The steward says it no longer counts."],
+    "interior_shop":["I keep the seed grain separate. Without it there is no spring crop."],
+    "interior_inn":["A bed and a hot meal are a welcome sight after the road."]
+  }
+}

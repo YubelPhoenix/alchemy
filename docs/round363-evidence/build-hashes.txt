@@ -1,0 +1,2 @@
+89f2e394a996a4570a711f247acfc00c55ed699ddecea13655559b11c59682a1  out/tbs-en/tbs-en.gba
+ceff3e59e60e4ebef63d578654df86aa13a5ea1f839c8d4dd40347b7c4d1d102  out/tbs-en/tbs-en.elf

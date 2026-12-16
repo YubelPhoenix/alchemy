@@ -1,0 +1,65 @@
+{
+  "name": "survey-winch-closed-control",
+  "note": "Independent diagnostic fixture with both winch flags clear. Verify blocked cardinal path, with no attempt to use winch.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      328,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa4f",
+      "0xa50",
+      "0xa76"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyCacheNote"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "near": [
+          328,
+          296,
+          4
+        ],
+        "flags": {
+          "0xa4f": 0,
+          "0xa50": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "x": {
+          "min": 320,
+          "max": 335.99
+        },
+        "z": {
+          "min": 288,
+          "max": 301
+        },
+        "flags": {
+          "0xa50": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-blocked"
+    }
+  ]
+}

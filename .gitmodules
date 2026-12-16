@@ -1,0 +1,6 @@
+[submodule "alchemy-gcc"]
+	path = alchemy-gcc
+	url = https://github.com/PascalPixel/alchemy-gcc.git
+[submodule "alchemy-devtools"]
+	path = alchemy-devtools
+	url = https://github.com/PascalPixel/alchemy-devtools.git

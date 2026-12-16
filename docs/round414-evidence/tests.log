@@ -1,0 +1,31 @@
+...F...........................................                          [100%]
+=================================== FAILURES ===================================
+_______________________________ test_append_only _______________________________
+
+    def test_append_only():
+>    catalogue_delta(BASE,TIP,7)
+
+tools/qa/test_round364_aja_heart.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/round_source_scope.py:44: in catalogue_delta
+    old, original, current = at(base, path), at(tip, path), before_round372((ROOT / path).read_text())
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/qa/round_source_scope.py:32: in before_round372
+    current = before_round373(current)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+current = '# Game text: \\n starts a display line; {page_break} starts a page.\n# Presentation commands, including endings, rema...all"\nmsgid "13673"\nmsgstr "You made yourself clear\\nat Kalay. I shall keep\\nmy discoveries to myself.{end_wait}"\n'
+
+    def before_round373(current):
+        """Reverse only exact receipt blocks; never discard unreviewed drift."""
+        receipt = ROOT / 'docs/round373-evidence/dialogue-diff.json'
+        for row in json.loads(receipt.read_text()):
+>           assert current.count(row['after_block']) == 1, row['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 6045
+
+tools/qa/round_source_scope.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round364_aja_heart.py::test_append_only - AssertionError: 6045
+1 failed, 46 passed in 1.21s

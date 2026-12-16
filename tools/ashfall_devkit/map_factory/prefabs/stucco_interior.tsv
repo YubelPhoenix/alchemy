@@ -1,0 +1,6 @@
+# Tolbi interiors (map_120, StuccoRoomsB): whole furnished rooms, harvested with harvest.py rooms and reviewed.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_120	0	0	1	1	wall			void outside the rooms (impassable)
+prefab	room_01	map_120	1	1	15	14	room,interior,house	void	0	harvested room; doorway triggers [5, 5]
+prefab	room_03	map_120	0	17	12	12	room,interior,house	void	0	harvested room; doorway triggers [8, 8, 101]
+prefab	room_04	map_120	13	17	16	14	room,interior,shop	void	0	harvested room; doorway triggers [7, 7]

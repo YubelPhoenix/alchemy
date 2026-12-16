@@ -1,0 +1,329 @@
+{
+  "name": "R500 Sepulcher earned oath, full bag refusal and retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      216,
+      176
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e",
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xba",
+        "0xb4"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "refusal"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 0
+        },
+        "item_delta": {
+          "0xba": 0,
+          "0xb4": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "shot": "pending-offering"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.35,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 0
+        },
+        "item_delta": {
+          "0xba": 0,
+          "0xb4": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.14,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 0
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "walk_to": [
+        216,
+        176
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "claim"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.45,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 1
+        },
+        "item_delta": {
+          "0xba": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "shot": "claimed-repeat"
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.45,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 1
+        },
+        "item_delta": {
+          "0xba": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbac",
+          "0xbad"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xbac": 1,
+          "0xbad": 1
+        },
+        "item_delta": {
+          "0xba": 1,
+          "0xb4": -1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

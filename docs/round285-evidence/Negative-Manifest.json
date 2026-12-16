@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "R285 negative callback contract: ordinary merchant dialogue incorrectly claimed as an encounter callback",
+  "scenes": [
+    "kalay_tolbi_docks.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "aja-ash-docks",
+      "witness_flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET",
+      "callbacks": [
+        "MsgWeyardAjaDockMerchantAfter"
+      ]
+    }
+  ]
+}

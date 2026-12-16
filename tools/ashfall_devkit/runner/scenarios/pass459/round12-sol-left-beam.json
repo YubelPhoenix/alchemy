@@ -1,0 +1,160 @@
+{
+  "name": "sol-left-beam",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        216,
+        168
+      ],
+      "map": "Field_Map010",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "avoid": [
+        [
+          488,
+          152
+        ],
+        [
+          216,
+          152
+        ],
+        [
+          664,
+          152
+        ],
+        [
+          360,
+          152
+        ],
+        [
+          488,
+          200
+        ],
+        [
+          216,
+          216
+        ],
+        [
+          664,
+          200
+        ],
+        [
+          360,
+          216
+        ],
+        [
+          288,
+          120
+        ]
+      ],
+      "tol": 6,
+      "budget": 150,
+      "max_random_battles": 5
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "shot": "left-statue-north"
+    },
+    {
+      "walk_to": [
+        200,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        200,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.4,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x816": 1
+        }
+      }
+    },
+    {
+      "shot": "left-beam-lit"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x816",
+          "0x817",
+          "0x818"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x816": 1,
+          "0x817": 0
+        }
+      }
+    }
+  ]
+}

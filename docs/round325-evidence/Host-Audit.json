@@ -1,0 +1,186 @@
+{
+  "scope": "host regression coverage, not full CI or native gameplay certification",
+  "checkpoint": "cbb0d111cc6027f6720891c105dd42d8b5643c4a",
+  "frozen_games": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+  "source_after": {
+    "head": "cbb0d111cc6027f6720891c105dd42d8b5643c4a",
+    "games": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "frozen_games": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "dirty": ""
+  },
+  "groups": [
+    {
+      "name": "sdk",
+      "tests": 277,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "initial completed sweep",
+      "files": {
+        "sweep/sdk-collect.log": "685952d0de1a7847837e2f38e0a9201f937c5b983714f590c722bc5e9a75e2f8",
+        "sweep/sdk.log": "9ad281c4fea9be95547debb94149c3a2ad9dd5f13536fa042937df8f44c2f432",
+        "sweep/sdk.xml": "33f37f310a95e6f878ca3420303abddc2d33ef456b30464f370163d6d91fb973"
+      }
+    },
+    {
+      "name": "battleforge",
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "initial completed sweep",
+      "files": {
+        "sweep/battleforge-collect.log": "a1f1d7934bc69781d83e9b4cdab692dc2960670250a4ebe422a8ff4ee8394456",
+        "sweep/battleforge.log": "96115a211c108bbff48ff70c16aa2707c9c50e50a964b3e32ab075c384374703",
+        "sweep/battleforge.xml": "c9dacbec927d4e1ee01b48a1197f956b60602ffb49b4d732df03cc30137671f6"
+      }
+    },
+    {
+      "name": "quest",
+      "tests": 99,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/quest/quest-collect.log": "36ca0bea7867ad2451d645cfa589d592b34e1a9f8a073cf2252a76e3b49c2e88",
+        "long/quest/quest.log": "e7d4acfb548c4384c442a6e005c2ed562fdee43f6a74237542c9132d523f1bd8",
+        "long/quest/quest.xml": "29c27f5c98acb3c22a9bfcf597edb2fc6b39ee98afb8d0d8c615ddf8d4bef8dc"
+      }
+    },
+    {
+      "name": "scene",
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "initial completed sweep",
+      "files": {
+        "sweep/scene-collect.log": "de8522af3b7f91638e6644ee61b642f1dff0bbba84bd3bfdd51df172f3b97419",
+        "sweep/scene.log": "3d20e3c240648ce779183f7dd679273dcbada0d9f85fa4773400754b0b7adb53",
+        "sweep/scene.xml": "8b69ae6ba987ff57b96eb51a48376dcb6e133e6156e355bf66b7e519e5e32143"
+      }
+    },
+    {
+      "name": "worldforge",
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/worldforge/worldforge-collect.log": "49b37e8e41c0b9dabcf253f2ef31b990e2376b8b28f072ac3a87fb0636063b68",
+        "long/worldforge/worldforge.log": "c9326d2682d99c4c5600dedd01fe042ae575da096361c7cef20170932846b2a9",
+        "long/worldforge/worldforge.xml": "a28191529cbe13c0cc6c2a2cde4d4dcefc84c0435fa2d8536193b1f33b6c2bb1"
+      }
+    },
+    {
+      "name": "runner",
+      "tests": 215,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/runner/runner-collect.log": "a8b7e86547286a250b3061514503b2ce983b4db77cbe50802c765de6ccf0f722",
+        "long/runner/runner.log": "5fded65fe166a801e97965f81ae9dd7851c52f4493fb27b3f69d0b76653b55b9",
+        "long/runner/runner.xml": "ff72aacbba26dfca18c9a2cb9dab0ce6df8f6c7d49e907b0d55fdd82f94dfc1b"
+      }
+    },
+    {
+      "name": "headless",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "initial completed sweep",
+      "files": {
+        "sweep/headless-collect.log": "495c9f9d27fda71d7aa9705538426e6acdece032d6c51cb46e26ab05491cde64",
+        "sweep/headless.log": "312aad82e89f16840c4ee86722013b1097920aa121a8c32f6dbbecd13dbd74a1",
+        "sweep/headless.xml": "72c161890564a8e31cfcb9f562dd79c124503c56f52517fe2abfcfab250a2310"
+      }
+    },
+    {
+      "name": "map-1",
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/map-1/map-1-collect.log": "2037ff4b9a2af9d07d185170d97b845d41519ba87382af4ad8b983379e7e5023",
+        "long/map-1/map-1.log": "a3535104031e507750f90a041c34e6c5b01a829c7c915a8613a2756811adcde7",
+        "long/map-1/map-1.xml": "c2aa4f177a063bf9ea354b997e92754932f459a35f901202ba40cc93ee5755bd"
+      }
+    },
+    {
+      "name": "map-2",
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/map-2/map-2-collect.log": "f4a15a56904643f0b48c2c4aeade0b80d7e4748ae9499247f3262181773a3674",
+        "long/map-2/map-2.log": "7fe9dbf4dd3c773aa8fc397284524822b7335b388729cc5c15d2a5c0ecb76e48",
+        "long/map-2/map-2.xml": "e076f1cd508d89081b1d98625887b7bcfa51d3150ffdb01205e5bee649cd4b61"
+      }
+    },
+    {
+      "name": "map-3",
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/map-3/map-3-collect.log": "f1beb9029bc692e0313c2e2114dc8b3a86be649675f097a910a810762ce7f782",
+        "long/map-3/map-3.log": "cbc3d518ddbe5aecf944727c9069af7aba3c4c8098177261d6e8a536e90b9c12",
+        "long/map-3/map-3.xml": "9e2b66f0b658483885d060a11e9db1e596fd0c839563a39237b8c19e2b36e642"
+      }
+    },
+    {
+      "name": "map-4",
+      "tests": 75,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "completed pytest logs/XML from resumed separate invocation; parent sweep receipt absent",
+      "files": {
+        "long/map-4/map-4-collect.log": "095d39fb75a75406e2cc1665c914a85ee76c383790ab6095985ca6a864a0c4c9",
+        "long/map-4/map-4.log": "4ca0448ca362b89f4d624e01e921d0181ff18917aca7b0d482f1966d378c9966",
+        "long/map-4/map-4.xml": "52960896e43365d1a8b496740da2d7c5affc7b5d2e1fc5f59ebc45de1458cd44"
+      }
+    },
+    {
+      "name": "collision",
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "identity_match": true,
+      "source_receipts": "initial completed sweep",
+      "files": {
+        "sweep/collision-collect.log": "7034def57cb7b0f3cc1e81034fda77474f3d78630490252681b6aa015ee744fe",
+        "sweep/collision.log": "70152f24fbafd0122b64ac0afcb8d78edc65c85abaafb8810e793faa4613991a",
+        "sweep/collision.xml": "083b745daa6d29c3d3e24b074e870e9fbd1ebc898107bc625213ddbef76ddfea"
+      }
+    }
+  ],
+  "unique_tests": 1053,
+  "failed": 0,
+  "skipped": 0,
+  "subtests_note": "runner logs additionally report 11 subtests; not added to count",
+  "limitation": "Initial sweep recorded five complete groups; retry pytest child processes completed but parent sweep processes were interrupted. Their complete JUnit identities and final summaries were independently reconciled, not claimed as original sweep green receipt."
+}

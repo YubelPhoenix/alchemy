@@ -1,0 +1,91 @@
+{
+  "name": "sol-reliefs-entrance-to-stepping-retry",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumReliefs",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "near": [
+          1224,
+          184,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        1224,
+        88
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 4
+      }
+    },
+    {
+      "shot": "stepping-stone-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb10",
+          "0xb11",
+          "0x81a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+   0.0s  camera pans to [296, 440]
+   0.0s  face ACTOR_WEYARD_KEGARE_FORECAST dir=WEST frames=6
+   0.0s  ACTOR_WEYARD_KEGARE_FORECAST walks to [248, 392] (start unknown: not timed)
+   0.0s  face ACTOR_WEYARD_EMPYROR_FORECAST dir=EAST frames=6
+   0.0s  ACTOR_WEYARD_EMPYROR_FORECAST walks to [336, 392] (start unknown: not timed)
+   0.0s  face ACTOR_WEYARD_EMPYROR_FORECAST dir=SOUTH frames=6
+   0.0s  ACTOR_WEYARD_EMPYROR_FORECAST walks to [336, 408]
+   0.3s  face ACTOR_WEYARD_EMPYROR_FORECAST toward=ACTOR_WEYARD_KEGARE_FORECAST frames=8
+   0.3s  ACTOR_WEYARD_EMPYROR_FORECAST says MsgKegareEmpyrorXianForecast
+   2.8s  face ACTOR_WEYARD_KEGARE_FORECAST toward=ACTOR_WEYARD_EMPYROR_FORECAST frames=8
+   2.8s  ACTOR_WEYARD_KEGARE_FORECAST says MsgKegareEmpyrorXianQuestion
+   5.3s  face ACTOR_WEYARD_EMPYROR_FORECAST toward=ACTOR_WEYARD_KEGARE_FORECAST frames=8
+   5.3s  ACTOR_WEYARD_EMPYROR_FORECAST says MsgKegareEmpyrorXianReply
+   7.8s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_EMPYROR_FORECAST frames=8
+   7.8s  ACTOR_PARTY_LEADER says MsgKegareEmpyrorXianIsaac
+  10.3s  face ACTOR_WEYARD_KEGARE_FORECAST toward=ACTOR_WEYARD_EMPYROR_FORECAST frames=8
+  10.3s  ACTOR_WEYARD_KEGARE_FORECAST says MsgKegareEmpyrorXianKegare
+  12.8s  face ACTOR_WEYARD_EMPYROR_FORECAST toward=ACTOR_WEYARD_KEGARE_FORECAST frames=8
+  12.8s  ACTOR_WEYARD_EMPYROR_FORECAST says MsgKegareEmpyrorXianEnd
+  15.3s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_KEGARE_FORECAST frames=8
+  15.3s  ACTOR_PARTY_LEADER says MsgKegareEmpyrorXianIsaacEnd
+  17.8s  camera pans to [328, 400]
+  17.8s  face ACTOR_WEYARD_KEGARE_FORECAST dir=WEST frames=8
+  17.8s  ACTOR_WEYARD_KEGARE_FORECAST walks to [184, 392]
+  18.8s  face ACTOR_WEYARD_EMPYROR_FORECAST dir=SOUTH frames=8
+  18.8s  ACTOR_WEYARD_EMPYROR_FORECAST walks to [336, 440]
+  19.4s  face ACTOR_WEYARD_EMPYROR_FORECAST dir=EAST frames=6
+  19.4s  ACTOR_WEYARD_EMPYROR_FORECAST walks to [392, 440]
+  20.3s  face ACTOR_WEYARD_EMPYROR_FORECAST dir=SOUTH frames=6
+  20.3s  ACTOR_WEYARD_EMPYROR_FORECAST walks to [392, 504]
+  21.4s  wait 8 frames
+  21.5s  camera back to the leader
+about 21.5 s; ok

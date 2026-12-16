@@ -1,0 +1,72 @@
+{
+  "rom_sha256": "806918d412536e72931817b5ea2b9bcea6a5ebbcee422be5a985bd4cd349ebdc",
+  "elf_sha256": "30571e4c21ba3ed5055a926770fcc8c628a7880213aa868b6590af8bf0a24d7b",
+  "checks": [
+    [
+      742,
+      "entry"
+    ],
+    [
+      1108,
+      "eastern-oath"
+    ],
+    [
+      1596,
+      "east-passage"
+    ],
+    [
+      1871,
+      "east-memorial"
+    ],
+    [
+      2395,
+      "central-gallery"
+    ],
+    [
+      2528,
+      "central-passage"
+    ],
+    [
+      2700,
+      "court-east-mouth"
+    ],
+    [
+      2881,
+      "court-north"
+    ],
+    [
+      3035,
+      "court-south"
+    ],
+    [
+      3175,
+      "court-west-mouth"
+    ],
+    [
+      3290,
+      "west-chamber"
+    ],
+    [
+      3484,
+      "western-oath"
+    ],
+    [
+      4166,
+      "west-passage"
+    ],
+    [
+      4346,
+      "west-memorial"
+    ],
+    [
+      4434,
+      "descent-open"
+    ],
+    [
+      4962,
+      "f2-entry"
+    ]
+  ],
+  "gif_samples": 153,
+  "interval": "native replay frames 2528\u20133288 stride 5; no interpolation"
+}

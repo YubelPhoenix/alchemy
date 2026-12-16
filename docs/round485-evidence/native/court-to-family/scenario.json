@@ -1,0 +1,287 @@
+{
+  "name": "R485 court-to-family",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn08",
+    "entrance": 1,
+    "xz": [
+      120,
+      108
+    ],
+    "flags": [
+      "0xb99",
+      "0xb9b",
+      "0xb9c",
+      "0xb9d",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac"
+    ],
+    "clear": [
+      "0xb9a",
+      "0xba3",
+      "0xbad",
+      "0xbb1"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "first-page"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn08",
+        "flags": {
+          "0xbb1": 1,
+          "0xb9a": 0,
+          "0xbac": 1,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "walk_to": [
+        152,
+        120
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn08"
+    },
+    {
+      "walk_to": [
+        152,
+        152
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn08"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "entrance": 9,
+        "flags": {
+          "0xbb1": 1
+        }
+      }
+    },
+    {
+      "shot": "outside-court"
+    },
+    {
+      "walk_to": [
+        472,
+        584
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        408,
+        584
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        408,
+        368
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        392,
+        368
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        392,
+        328
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        472,
+        328
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn03",
+        "flags": {
+          "0xbb1": 1
+        }
+      }
+    },
+    {
+      "shot": "family-home"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        200
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        152
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        120,
+        120
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "walk_to": [
+        104,
+        120
+      ],
+      "tol": 3,
+      "budget": 35,
+      "expect_scene": "SceneId_NorthroadCaerVarethIn03"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "mother-response"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVarethIn03",
+        "flags": {
+          "0xbb1": 1
+        }
+      }
+    }
+  ]
+}

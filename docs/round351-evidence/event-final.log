@@ -1,0 +1,43 @@
+   0.0s  camera pans to [232, 448]
+   0.0s  ACTOR_COURTYARD_QUARTERMASTER walks to [272, 384] (start unknown: not timed)
+   0.0s  ACTOR_COURTYARD_AJA walks to [256, 408] (start unknown: not timed)
+   0.0s  ACTOR_PARTY_LEADER walks to [240, 416] (start unknown: not timed)
+   0.0s  ACTOR_PARTY_LEADER walks to [240, 376]
+   0.7s  face ACTOR_COURTYARD_COMMANDER toward=ACTOR_COURTYARD_AJA frames=8
+   0.7s  face ACTOR_COURTYARD_AJA toward=ACTOR_COURTYARD_COMMANDER frames=8
+   0.7s  ACTOR_COURTYARD_COMMANDER says MsgAjaCommanderCommanderDemand
+   3.2s  wait 8 frames
+   3.3s  ACTOR_COURTYARD_AJA says MsgAjaCommanderAjaRefusal
+   5.8s  wait 8 frames
+   5.9s  ACTOR_COURTYARD_COMMANDER says MsgAjaCommanderCommanderThreat
+   8.4s  emote ACTOR_COURTYARD_QUARTERMASTER kind=QUESTION
+   8.4s  wait 12 frames
+   8.6s  ACTOR_COURTYARD_AJA says MsgAjaCommanderAjaDefiance
+  11.1s  wait 8 frames
+  11.3s  face ACTOR_COURTYARD_COMMANDER toward=ACTOR_PARTY_LEADER frames=8
+  11.3s  face ACTOR_PARTY_LEADER toward=ACTOR_COURTYARD_COMMANDER frames=8
+  11.3s  ACTOR_PARTY_LEADER says MsgAjaCommanderIsaacInterject
+  13.8s  ACTOR_COURTYARD_COMMANDER says MsgAjaCommanderReplyIsaac
+  16.3s  face ACTOR_COURTYARD_COMMANDER toward=ACTOR_COURTYARD_AJA frames=8
+  16.3s  ACTOR_COURTYARD_COMMANDER says MsgAjaCommanderCommanderDeparture
+  18.8s  wait 12 frames
+  19.0s  face ACTOR_PARTY_LEADER toward=ACTOR_COURTYARD_AJA frames=8
+  19.0s  face ACTOR_COURTYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  19.0s  ACTOR_PARTY_LEADER says MsgAjaCommanderIsaacQuestion
+  21.5s  ACTOR_COURTYARD_AJA says MsgAjaCommanderAjaResponse
+  24.0s  ACTOR_COURTYARD_AJA walks to [256, 392]
+  24.1s  face ACTOR_COURTYARD_AJA toward=ACTOR_COURTYARD_QUARTERMASTER frames=8
+  24.1s  face ACTOR_COURTYARD_QUARTERMASTER toward=ACTOR_COURTYARD_AJA frames=8
+  24.1s  ACTOR_COURTYARD_AJA says MsgAjaCommanderAjaOrder
+  26.6s  ACTOR_COURTYARD_QUARTERMASTER says MsgAjaCommanderQuartermasterReply
+  29.1s  ACTOR_COURTYARD_AJA walks to [256, 408]
+  29.2s  ACTOR_PARTY_LEADER walks to [240, 416]
+  29.9s  ACTOR_PARTY_LEADER walks to [224, 416]
+  30.2s  ACTOR_COURTYARD_AJA walks to [240, 408]
+  30.3s  ACTOR_COURTYARD_QUARTERMASTER walks to [240, 384]
+  30.6s  face ACTOR_COURTYARD_AJA toward=ACTOR_PARTY_LEADER frames=8
+  30.6s  camera back to the leader
+about 30.6 s; ok
+   0.0s  ACTOR_PARTY_LEADER says MsgAjaCommanderSuhallaAsk
+   2.5s  ACTOR_WEYARD_AJA says MsgAjaCommanderSuhallaReply
+about 5.0 s; ok

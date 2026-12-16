@@ -1,0 +1,108 @@
+{
+  "reach": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 331,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 7,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+    }
+  },
+  "heights": {
+    "0": 310,
+    "16": 19
+  },
+  "entries": [
+    {
+      "id": 1,
+      "x": 14,
+      "y": 22,
+      "pixel": [
+        232,
+        360
+      ],
+      "height": 0
+    },
+    {
+      "id": 2,
+      "x": 11,
+      "y": 21,
+      "pixel": [
+        184,
+        344
+      ],
+      "height": 0
+    },
+    {
+      "id": 3,
+      "x": 5,
+      "y": 9,
+      "pixel": [
+        88,
+        152
+      ],
+      "height": 0
+    },
+    {
+      "id": 4,
+      "x": 24,
+      "y": 7,
+      "pixel": [
+        392,
+        120
+      ],
+      "height": 0
+    },
+    {
+      "id": 5,
+      "x": 5,
+      "y": 21,
+      "pixel": [
+        88,
+        344
+      ],
+      "height": 0
+    },
+    {
+      "id": 6,
+      "x": 24,
+      "y": 21,
+      "pixel": [
+        392,
+        344
+      ],
+      "height": 0
+    }
+  ],
+  "trigger_ids": {
+    "4": 1,
+    "3": 1,
+    "5": 1,
+    "2": 1,
+    "6": 1,
+    "1": 2
+  },
+  "changes": [
+    54,
+    29,
+    18
+  ],
+  "new_stair_tiles": [
+    514,
+    521,
+    544,
+    548,
+    549,
+    563,
+    564,
+    565
+  ]
+}

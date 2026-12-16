@@ -1,0 +1,83 @@
+{
+  "name": "SurveyExcavation_SarahHeartExchange",
+  "doc": "Optional pre-Colosso encounter after the survey and local crew quest; no new facts about the fragment or the missing child. Ordinary event, not cinematic combat. Heart retains Chalis’s vanity, hubris and controlled contempt; she does not confess fear or invite sympathy from Sarah.",
+  "actors": [
+    "SURVEY_ACTOR_SARAH",
+    "SURVEY_ACTOR_HEART"
+  ],
+  "flag": "FLAG_SURVEY_SARAH_HEART_MET",
+  "beats": [
+    {
+      "camera": [
+        360,
+        368
+      ]
+    },
+    {
+      "face": "SURVEY_ACTOR_SARAH",
+      "toward": "SURVEY_ACTOR_HEART",
+      "frames": 8
+    },
+    {
+      "face": "SURVEY_ACTOR_HEART",
+      "toward": "SURVEY_ACTOR_SARAH",
+      "frames": 8
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartAsk"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartSarahAnswer"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartOffer"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_HEART",
+      "msg": "MsgSurveyHeartSarahRefuse"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "SURVEY_ACTOR_SARAH",
+      "msg": "MsgSurveySarahHeartResolve"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        280,
+        328
+      ]
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        280,
+        360
+      ]
+    },
+    {
+      "walk": "SURVEY_ACTOR_SARAH",
+      "to": [
+        232,
+        360
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "name": "vault-mayor-arrival",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "map": "Field_Map017",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        20,
+        21,
+        30,
+        40,
+        41
+      ],
+      "avoid": [
+        [
+          124,
+          196
+        ],
+        [
+          280,
+          396
+        ],
+        [
+          392,
+          376
+        ],
+        [
+          381,
+          342
+        ],
+        [
+          332,
+          412
+        ],
+        [
+          216,
+          392
+        ],
+        [
+          244,
+          300
+        ],
+        [
+          244,
+          204
+        ]
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA"
+      }
+    },
+    {
+      "shot": "mayor-arrival"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA"
+      }
+    }
+  ]
+}

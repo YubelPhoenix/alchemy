@@ -1,0 +1,86 @@
+{
+  "note": "Diagnostic prior Mournhollow comparison; Ossuary impressions report present or absent; new flag earned from actual dialogue.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereClerkHome",
+    "entrance": 1,
+    "xz": [
+      120,
+      160
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xae1",
+      "0xae2",
+      "0xae3",
+      "0xad0",
+      "0xad1",
+      "0xad5",
+      "0xad6",
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb08",
+      "0xb09"
+    ],
+    "clear": [
+      "0xb3e",
+      "0xb3f",
+      "0xb07"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 0,
+          "0xb3f": 0,
+          "0xae2": 1,
+          "0xb07": 0
+        },
+        "scene": "SceneId_BlackmereClerkHome"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "clerk-review"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 0,
+          "0xb3f": 0
+        },
+        "scene": "SceneId_BlackmereClerkHome"
+      }
+    }
+  ],
+  "name": "Pass457 mournhollow-joint-review-control"
+}

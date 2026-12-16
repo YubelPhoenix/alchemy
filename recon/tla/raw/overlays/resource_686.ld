@@ -1,0 +1,45 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/ankohl_ruins/entry.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/games/tla/src/field/common/object/prepare_object.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/spawn.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/resource_686_overlay.o"(.text.x0200815a)
+        "*/resource_686_overlay.o"(.text.x0200815c)
+        "*/games/tla/src/scene/ankohl_ruins/scene_tables.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/places.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/exits.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/events_a.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/effadv.o"(.text)
+        "*/resource_686_overlay.o"(.text.x02008416)
+        "*/resource_686_overlay.o"(.text.x02008418)
+        "*/games/tla/src/scene/ankohl_ruins/events_b.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s06d0.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s0850.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s0a68.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s0b30.o"(.text)
+        "*/resource_686_overlay.o"(.text.x02008b78)
+        "*/games/tla/src/scene/ankohl_ruins/s104c.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s10f4.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/events_d.o"(.text)
+        "*/resource_686_overlay.o"(.text.x02009264)
+        "*/resource_686_overlay.o"(.text.x020092c4)
+        "*/resource_686_overlay.o"(.text.x02009420)
+        "*/games/tla/src/scene/ankohl_ruins/events_e.o"(.text)
+        "*/resource_686_overlay.o"(.text.x0200960c)
+        "*/resource_686_overlay.o"(.text.x020099a0)
+        "*/games/tla/src/scene/ankohl_ruins/s1d34.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s1f7c.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/s20fc.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/events_f.o"(.text)
+        "*/resource_686_overlay.o"(.text.x0200a438)
+        "*/games/tla/src/scene/ankohl_ruins/prepare.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/import.o"(.text)
+        "*/games/tla/src/scene/ankohl_ruins/data.o"(.data)
+    }
+    .bss : { "*/resource_686_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

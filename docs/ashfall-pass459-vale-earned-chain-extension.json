@@ -1,0 +1,48 @@
+{
+  "scope": "Verified links to an existing completed 10-segment native chain, followed by five separately executed successful extensions; not a fresh 15-segment automated replay.",
+  "base_chain_sha256": "b2d198dda73184cb37405e27ab4c45d7ee26dd39edc111a5dfd6929a23d376eb",
+  "base_final_report_sha256": "75458de572400d2bf172ad3a20390ce4376b59fc5822247418aff83a7ca5f736",
+  "base_final_save_sha256": "89a45e0c5c381525dd22590e5175ff0e3a310d4585247d0268957cd0a407ca6b",
+  "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+  "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+  "segments": 15,
+  "byte_exact_handoffs": 14,
+  "extensions": [
+    {
+      "run": "vale-felix-to-plaza",
+      "source_sha256": "89a45e0c5c381525dd22590e5175ff0e3a310d4585247d0268957cd0a407ca6b",
+      "output_sha256": "a81c4a7ad361b34b8c2e3fcf36ddd4ab37289356816d9e8bbe29f526e37ee755",
+      "report_sha256": "a296f083ab25d1d404209736617587ad003d64c4af3815bcc1a6ca75d0f8a090",
+      "save": "native-save-27.sav"
+    },
+    {
+      "run": "vale-plaza-stairs-avoid",
+      "source_sha256": "a81c4a7ad361b34b8c2e3fcf36ddd4ab37289356816d9e8bbe29f526e37ee755",
+      "output_sha256": "a178d977cfba146974ccb75bd2d8e27da3e3663a3cd6014b8b147a6bdb9a4723",
+      "report_sha256": "dbcf28f8b35cbd4cc7d0bb7cf2bf598f918165b91c013619af97aaa8526e8087",
+      "save": "native-save-9.sav"
+    },
+    {
+      "run": "vale-mayor-to-river",
+      "source_sha256": "a178d977cfba146974ccb75bd2d8e27da3e3663a3cd6014b8b147a6bdb9a4723",
+      "output_sha256": "ff0fb935347b8567f47feb8a1b16f902eee4126bf7447c399c15aefe58c85d32",
+      "report_sha256": "6e550d23147929264a4549a96d11b599fc2e5a68eb8c28d47ff1f737308fa6f8",
+      "save": "native-save-5.sav"
+    },
+    {
+      "run": "vale-river-impact-trigger",
+      "source_sha256": "ff0fb935347b8567f47feb8a1b16f902eee4126bf7447c399c15aefe58c85d32",
+      "output_sha256": "766fe64d1021ede630b18b011014d806870effa380dbb24cdb6a07d55f6029b0",
+      "report_sha256": "aca8f372381f5d1837712b55df84465f186162fd226d2489df7d340762d3e014",
+      "save": "native-save-10.sav"
+    },
+    {
+      "run": "vale-adult-control",
+      "source_sha256": "766fe64d1021ede630b18b011014d806870effa380dbb24cdb6a07d55f6029b0",
+      "output_sha256": "d55e58156900933591c5a5a20994dbc4e006e94308d3a295ad59e9b9b904adfa",
+      "report_sha256": "b8ca19c688d8b69657903fd63191274a557cb97c5beb5e50fd1ef7f571e7f95a",
+      "save": "native-save-23.sav"
+    }
+  ],
+  "final_save_sha256": "d55e58156900933591c5a5a20994dbc4e006e94308d3a295ad59e9b9b904adfa"
+}

@@ -1,0 +1,3698 @@
+{
+  "Tree2-NE": {
+    "plan": "Tree2-NE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-NE": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            349,
+            86
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          20,
+          5
+        ],
+        "dir": "NE",
+        "start_obs": [
+          328.0,
+          88.0
+        ],
+        "samples": [
+          {
+            "x": 328.0,
+            "y": 0.0,
+            "z": 88.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 336.95037841796875,
+            "y": 0.0,
+            "z": 85.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 347.45115661621094,
+            "y": 0.0,
+            "z": 85.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 356.17034912109375,
+            "y": 0.0,
+            "z": 80.905517578125,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 363.5954132080078,
+            "y": 0.0,
+            "z": 73.48008728027344,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 371.0204772949219,
+            "y": 0.0,
+            "z": 66.05465698242188,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 376.70045471191406,
+            "y": 0.0,
+            "z": 57.8270263671875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 377.84852600097656,
+            "y": 0.0,
+            "z": 47.56352233886719,
+            "scene": 295,
+            "facing": 53248,
+            "dialogue": false
+          },
+          {
+            "x": 385.2735900878906,
+            "y": 0.0,
+            "z": 40.138092041015625,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          385.2735900878906,
+          40.138092041015625
+        ],
+        "observed_cell": [
+          24,
+          2
+        ],
+        "enters": null,
+        "trace": [
+          [
+            336.95037841796875,
+            85.97837829589844
+          ],
+          [
+            347.45115661621094,
+            85.97837829589844
+          ],
+          [
+            356.17034912109375,
+            80.905517578125
+          ],
+          [
+            363.5954132080078,
+            73.48008728027344
+          ],
+          [
+            371.0204772949219,
+            66.05465698242188
+          ],
+          [
+            376.70045471191406,
+            57.8270263671875
+          ],
+          [
+            377.84852600097656,
+            47.56352233886719
+          ],
+          [
+            385.2735900878906,
+            40.138092041015625
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "6b446b9d3520811c9a1664ecfe7ccb73ce6d4949767b7e7c2812aa64d629922e",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree2-NE"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 88.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-W": {
+    "plan": "Tree1-W",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-W": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            262,
+            72
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          16,
+          4
+        ],
+        "dir": "W",
+        "start_obs": [
+          264.0,
+          72.0
+        ],
+        "samples": [
+          {
+            "x": 264.0,
+            "y": 0.0,
+            "z": 72.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 263.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 263.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 263.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          263.27459716796875,
+          70.85220336914062
+        ],
+        "observed_cell": [
+          16,
+          4
+        ],
+        "enters": false,
+        "trace": [
+          [
+            263.27459716796875,
+            70.85220336914062
+          ],
+          [
+            263.27459716796875,
+            70.85220336914062
+          ],
+          [
+            263.27459716796875,
+            70.85220336914062
+          ]
+        ],
+        "screenshot": "Tree1-W.png",
+        "screenshot_sha256": "03600520d33dd132ec38aa38a4d96ff88522b94cb25215426dc788043734b4c5",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "296da76136b2dbcd70b930074c1b8cc5cccbe06100521456676003bf582e3295",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 72.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-N": {
+    "plan": "Tree3-N",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-N": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            488,
+            134
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          30,
+          8
+        ],
+        "dir": "N",
+        "start_obs": [
+          488.0,
+          136.0
+        ],
+        "samples": [
+          {
+            "x": 488.0,
+            "y": 0.0,
+            "z": 136.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 489.1477355957031,
+            "y": 0.0,
+            "z": 135.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 489.1477355957031,
+            "y": 0.0,
+            "z": 135.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 489.1477355957031,
+            "y": 0.0,
+            "z": 135.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          489.1477355957031,
+          135.27459716796875
+        ],
+        "observed_cell": [
+          30,
+          8
+        ],
+        "enters": false,
+        "trace": [
+          [
+            489.1477355957031,
+            135.27459716796875
+          ],
+          [
+            489.1477355957031,
+            135.27459716796875
+          ],
+          [
+            489.1477355957031,
+            135.27459716796875
+          ]
+        ],
+        "screenshot": "Tree3-N.png",
+        "screenshot_sha256": "63d42770388ce8cd809a2a856f4435679e55c4e4dca7b60a2f1667f9c02895de",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "05ad3994d130cde9c302f52bd3921e642967fb1ff5633cc89ee98a0b49cf7392",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 488.0,
+      "y": 0.0,
+      "z": 136.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-N": {
+    "plan": "Tree1-N",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-N": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            248,
+            86
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          15,
+          5
+        ],
+        "dir": "N",
+        "start_obs": [
+          248.0,
+          88.0
+        ],
+        "samples": [
+          {
+            "x": 248.0,
+            "y": 0.0,
+            "z": 88.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 249.14773559570312,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 249.14773559570312,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 249.14773559570312,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          249.14773559570312,
+          87.27459716796875
+        ],
+        "observed_cell": [
+          15,
+          5
+        ],
+        "enters": false,
+        "trace": [
+          [
+            249.14773559570312,
+            87.27459716796875
+          ],
+          [
+            249.14773559570312,
+            87.27459716796875
+          ],
+          [
+            249.14773559570312,
+            87.27459716796875
+          ]
+        ],
+        "screenshot": "Tree1-N.png",
+        "screenshot_sha256": "87c3e054b9045584d18877f34bae5519db7a51673660eca071591c1711741a0b",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "b283a8a0624b565355770f4612451a11e86c3006f8604b87c3ca1c5a6364f4a4",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 248.0,
+      "y": 0.0,
+      "z": 88.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-S": {
+    "plan": "Tree4-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            582,
+            440
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          36,
+          27
+        ],
+        "dir": "S",
+        "start_obs": [
+          584.0,
+          440.0
+        ],
+        "samples": [
+          {
+            "x": 584.0,
+            "y": 0.0,
+            "z": 440.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 581.6899719238281,
+            "y": 0.0,
+            "z": 440.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 581.6899719238281,
+            "y": 0.0,
+            "z": 440.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 581.6899719238281,
+            "y": 0.0,
+            "z": 440.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          581.6899719238281,
+          440.956787109375
+        ],
+        "observed_cell": [
+          36,
+          27
+        ],
+        "enters": false,
+        "trace": [
+          [
+            581.6899719238281,
+            440.956787109375
+          ],
+          [
+            581.6899719238281,
+            440.956787109375
+          ],
+          [
+            581.6899719238281,
+            440.956787109375
+          ]
+        ],
+        "screenshot": "Tree4-S.png",
+        "screenshot_sha256": "57c7daa54c1a6306bbc4218832535bd7f6a20a153bd840b2677297d47bfbc197",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "f73653a45d730913bd9cfa4103e0b61fa12bb0206d21b90f656905972fa542bf",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 584.0,
+      "y": 0.0,
+      "z": 440.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-S": {
+    "plan": "Tree1-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            246,
+            56
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          15,
+          3
+        ],
+        "dir": "S",
+        "start_obs": [
+          248.0,
+          56.0
+        ],
+        "samples": [
+          {
+            "x": 248.0,
+            "y": 0.0,
+            "z": 56.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 245.68997192382812,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 245.68997192382812,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 245.68997192382812,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          245.68997192382812,
+          56.956787109375
+        ],
+        "observed_cell": [
+          15,
+          3
+        ],
+        "enters": false,
+        "trace": [
+          [
+            245.68997192382812,
+            56.956787109375
+          ],
+          [
+            245.68997192382812,
+            56.956787109375
+          ],
+          [
+            245.68997192382812,
+            56.956787109375
+          ]
+        ],
+        "screenshot": "Tree1-S.png",
+        "screenshot_sha256": "e69550f7e11d7fa8a08603d088a4e6fa8c8ae7113e9cfe9c7fd4cfa6ee8c496e",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "f25e773c8f9b442b942e32405fdfd5289dd12fa4dcd7485d90be7d9d83367fe2",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 248.0,
+      "y": 0.0,
+      "z": 56.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-SW": {
+    "plan": "Tree3-SW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-SW": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            482,
+            105
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          31,
+          6
+        ],
+        "dir": "SW",
+        "start_obs": [
+          504.0,
+          104.0
+        ],
+        "samples": [
+          {
+            "x": 504.0,
+            "y": 0.0,
+            "z": 104.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 495.04930114746094,
+            "y": 0.0,
+            "z": 106.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 484.54840087890625,
+            "y": 0.0,
+            "z": 106.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 475.82891845703125,
+            "y": 0.0,
+            "z": 111.09393310546875,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 468.4034881591797,
+            "y": 0.0,
+            "z": 118.51899719238281,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 460.9780578613281,
+            "y": 0.0,
+            "z": 125.94406127929688,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 453.55262756347656,
+            "y": 0.0,
+            "z": 133.36912536621094,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 446.127197265625,
+            "y": 0.0,
+            "z": 140.794189453125,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 438.70176696777344,
+            "y": 0.0,
+            "z": 148.21925354003906,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          438.70176696777344,
+          148.21925354003906
+        ],
+        "observed_cell": [
+          27,
+          9
+        ],
+        "enters": null,
+        "trace": [
+          [
+            495.04930114746094,
+            106.02134704589844
+          ],
+          [
+            484.54840087890625,
+            106.02134704589844
+          ],
+          [
+            475.82891845703125,
+            111.09393310546875
+          ],
+          [
+            468.4034881591797,
+            118.51899719238281
+          ],
+          [
+            460.9780578613281,
+            125.94406127929688
+          ],
+          [
+            453.55262756347656,
+            133.36912536621094
+          ],
+          [
+            446.127197265625,
+            140.794189453125
+          ],
+          [
+            438.70176696777344,
+            148.21925354003906
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "42c09dce42bc1d1249763fc3e70f221e75adaf692185a20f7f5162917e08dc9e",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree3-SW"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 504.0,
+      "y": 0.0,
+      "z": 104.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-E": {
+    "plan": "Tree4-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            568,
+            457
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          35,
+          28
+        ],
+        "dir": "E",
+        "start_obs": [
+          568.0,
+          456.0
+        ],
+        "samples": [
+          {
+            "x": 568.0,
+            "y": 0.0,
+            "z": 456.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 568.956787109375,
+            "y": 0.0,
+            "z": 458.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 568.956787109375,
+            "y": 0.0,
+            "z": 458.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 568.956787109375,
+            "y": 0.0,
+            "z": 458.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          568.956787109375,
+          458.30992126464844
+        ],
+        "observed_cell": [
+          35,
+          28
+        ],
+        "enters": false,
+        "trace": [
+          [
+            568.956787109375,
+            458.30992126464844
+          ],
+          [
+            568.956787109375,
+            458.30992126464844
+          ],
+          [
+            568.956787109375,
+            458.30992126464844
+          ]
+        ],
+        "screenshot": "Tree4-E.png",
+        "screenshot_sha256": "9aa9171ac1be88af07d767496c4f3373f639d1bc39e2390da9f4660d866b86e7",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "a6f221c3c7e6f3087358d675897f2d395c9c05e4a5f5ce3a149745a3f04d2a44",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 568.0,
+      "y": 0.0,
+      "z": 456.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-NE": {
+    "plan": "Tree1-NE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-NE": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            253,
+            86
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          14,
+          5
+        ],
+        "dir": "NE",
+        "start_obs": [
+          232.0,
+          88.0
+        ],
+        "samples": [
+          {
+            "x": 232.0,
+            "y": 0.0,
+            "z": 88.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 240.95037841796875,
+            "y": 0.0,
+            "z": 85.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 251.45115661621094,
+            "y": 0.0,
+            "z": 85.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 260.17034912109375,
+            "y": 0.0,
+            "z": 80.905517578125,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 267.5954132080078,
+            "y": 0.0,
+            "z": 73.48008728027344,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 275.0204772949219,
+            "y": 0.0,
+            "z": 66.05465698242188,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 282.44554138183594,
+            "y": 0.0,
+            "z": 58.62922668457031,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 289.87060546875,
+            "y": 0.0,
+            "z": 51.20379638671875,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 297.29566955566406,
+            "y": 0.0,
+            "z": 43.77836608886719,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          297.29566955566406,
+          43.77836608886719
+        ],
+        "observed_cell": [
+          18,
+          2
+        ],
+        "enters": null,
+        "trace": [
+          [
+            240.95037841796875,
+            85.97837829589844
+          ],
+          [
+            251.45115661621094,
+            85.97837829589844
+          ],
+          [
+            260.17034912109375,
+            80.905517578125
+          ],
+          [
+            267.5954132080078,
+            73.48008728027344
+          ],
+          [
+            275.0204772949219,
+            66.05465698242188
+          ],
+          [
+            282.44554138183594,
+            58.62922668457031
+          ],
+          [
+            289.87060546875,
+            51.20379638671875
+          ],
+          [
+            297.29566955566406,
+            43.77836608886719
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "21bb94590bd83920625dc693beccb04ece98494b0d04b691841298cd7b876ea3",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree1-NE"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 232.0,
+      "y": 0.0,
+      "z": 88.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-E": {
+    "plan": "Tree1-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            232,
+            73
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          14,
+          4
+        ],
+        "dir": "E",
+        "start_obs": [
+          232.0,
+          72.0
+        ],
+        "samples": [
+          {
+            "x": 232.0,
+            "y": 0.0,
+            "z": 72.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 232.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 232.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 232.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          232.956787109375,
+          74.30992126464844
+        ],
+        "observed_cell": [
+          14,
+          4
+        ],
+        "enters": false,
+        "trace": [
+          [
+            232.956787109375,
+            74.30992126464844
+          ],
+          [
+            232.956787109375,
+            74.30992126464844
+          ],
+          [
+            232.956787109375,
+            74.30992126464844
+          ]
+        ],
+        "screenshot": "Tree1-E.png",
+        "screenshot_sha256": "0cfb98589834531abe0e6d950e04a23dc72839cbcfd11d65f0579e8a36f37ddb",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "54ce39e2d4850323d0362c83e39cbb08afbf69bca81b930cc69ba1c8dc7afda3",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 232.0,
+      "y": 0.0,
+      "z": 72.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree2-N": {
+    "plan": "Tree2-N",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-N": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            344,
+            86
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          21,
+          5
+        ],
+        "dir": "N",
+        "start_obs": [
+          344.0,
+          88.0
+        ],
+        "samples": [
+          {
+            "x": 344.0,
+            "y": 0.0,
+            "z": 88.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 345.1477355957031,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 345.1477355957031,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 345.1477355957031,
+            "y": 0.0,
+            "z": 87.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          345.1477355957031,
+          87.27459716796875
+        ],
+        "observed_cell": [
+          21,
+          5
+        ],
+        "enters": false,
+        "trace": [
+          [
+            345.1477355957031,
+            87.27459716796875
+          ],
+          [
+            345.1477355957031,
+            87.27459716796875
+          ],
+          [
+            345.1477355957031,
+            87.27459716796875
+          ]
+        ],
+        "screenshot": "Tree2-N.png",
+        "screenshot_sha256": "b310f1a5f79d5b52cde655a3430dcbe6ec71d6946a637bb0d45b2b0a3bb9dc63",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "f8b2a73cbd1a0d51ae0c709cd026d2c57c4f5fc63af2f228612c6bda81dfe19d",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 344.0,
+      "y": 0.0,
+      "z": 88.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-SW": {
+    "plan": "Tree4-SW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-SW": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            578,
+            441
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          37,
+          27
+        ],
+        "dir": "SW",
+        "start_obs": [
+          600.0,
+          440.0
+        ],
+        "samples": [
+          {
+            "x": 600.0,
+            "y": 0.0,
+            "z": 440.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 591.0493011474609,
+            "y": 0.0,
+            "z": 442.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 580.5484008789062,
+            "y": 0.0,
+            "z": 442.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 571.8289184570312,
+            "y": 0.0,
+            "z": 447.09393310546875,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 564.4034881591797,
+            "y": 0.0,
+            "z": 454.5189971923828,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 556.9780578613281,
+            "y": 0.0,
+            "z": 461.9440612792969,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 549.5526275634766,
+            "y": 0.0,
+            "z": 469.36912536621094,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 542.127197265625,
+            "y": 0.0,
+            "z": 476.794189453125,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 535.0283355712891,
+            "y": 0.0,
+            "z": 484.43389892578125,
+            "scene": 295,
+            "facing": 20480,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          535.0283355712891,
+          484.43389892578125
+        ],
+        "observed_cell": [
+          33,
+          30
+        ],
+        "enters": null,
+        "trace": [
+          [
+            591.0493011474609,
+            442.02134704589844
+          ],
+          [
+            580.5484008789062,
+            442.02134704589844
+          ],
+          [
+            571.8289184570312,
+            447.09393310546875
+          ],
+          [
+            564.4034881591797,
+            454.5189971923828
+          ],
+          [
+            556.9780578613281,
+            461.9440612792969
+          ],
+          [
+            549.5526275634766,
+            469.36912536621094
+          ],
+          [
+            542.127197265625,
+            476.794189453125
+          ],
+          [
+            535.0283355712891,
+            484.43389892578125
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "9a8f31ee852408712e53f1239fe9c746507f4dc60a1f72d2e293d5e3dad9c5d9",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree4-SW"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 600.0,
+      "y": 0.0,
+      "z": 440.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree2-E": {
+    "plan": "Tree2-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            328,
+            73
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          20,
+          4
+        ],
+        "dir": "E",
+        "start_obs": [
+          328.0,
+          72.0
+        ],
+        "samples": [
+          {
+            "x": 328.0,
+            "y": 0.0,
+            "z": 72.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 328.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 328.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 328.956787109375,
+            "y": 0.0,
+            "z": 74.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          328.956787109375,
+          74.30992126464844
+        ],
+        "observed_cell": [
+          20,
+          4
+        ],
+        "enters": false,
+        "trace": [
+          [
+            328.956787109375,
+            74.30992126464844
+          ],
+          [
+            328.956787109375,
+            74.30992126464844
+          ],
+          [
+            328.956787109375,
+            74.30992126464844
+          ]
+        ],
+        "screenshot": "Tree2-E.png",
+        "screenshot_sha256": "277705fbd42e8e6c951e40d0e356dda9f1a4554d11c026fc1a541e2d00cb89e4",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "cf8f25c021bdbac162a818c73b7fa8f45ff7a35b4a67e11836084a843f0f659c",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 72.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree1-SW": {
+    "plan": "Tree1-SW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree1-SW": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            242,
+            57
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          16,
+          3
+        ],
+        "dir": "SW",
+        "start_obs": [
+          264.0,
+          56.0
+        ],
+        "samples": [
+          {
+            "x": 264.0,
+            "y": 0.0,
+            "z": 56.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 255.04930114746094,
+            "y": 0.0,
+            "z": 58.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 244.54840087890625,
+            "y": 0.0,
+            "z": 58.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 235.82891845703125,
+            "y": 0.0,
+            "z": 63.09393310546875,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 228.4034881591797,
+            "y": 0.0,
+            "z": 70.51899719238281,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 220.97805786132812,
+            "y": 0.0,
+            "z": 77.94406127929688,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 213.55262756347656,
+            "y": 0.0,
+            "z": 85.36912536621094,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 206.127197265625,
+            "y": 0.0,
+            "z": 92.794189453125,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 198.70176696777344,
+            "y": 0.0,
+            "z": 100.21925354003906,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          198.70176696777344,
+          100.21925354003906
+        ],
+        "observed_cell": [
+          12,
+          6
+        ],
+        "enters": null,
+        "trace": [
+          [
+            255.04930114746094,
+            58.02134704589844
+          ],
+          [
+            244.54840087890625,
+            58.02134704589844
+          ],
+          [
+            235.82891845703125,
+            63.09393310546875
+          ],
+          [
+            228.4034881591797,
+            70.51899719238281
+          ],
+          [
+            220.97805786132812,
+            77.94406127929688
+          ],
+          [
+            213.55262756347656,
+            85.36912536621094
+          ],
+          [
+            206.127197265625,
+            92.794189453125
+          ],
+          [
+            198.70176696777344,
+            100.21925354003906
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "bc22cb8b029d1a139d89368b4beb8cbf347afac6dfa6401718e55acdb6089686",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree1-SW"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 56.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree2-S": {
+    "plan": "Tree2-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            342,
+            56
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          21,
+          3
+        ],
+        "dir": "S",
+        "start_obs": [
+          344.0,
+          56.0
+        ],
+        "samples": [
+          {
+            "x": 344.0,
+            "y": 0.0,
+            "z": 56.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 341.6899719238281,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 341.6899719238281,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 341.6899719238281,
+            "y": 0.0,
+            "z": 56.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          341.6899719238281,
+          56.956787109375
+        ],
+        "observed_cell": [
+          21,
+          3
+        ],
+        "enters": false,
+        "trace": [
+          [
+            341.6899719238281,
+            56.956787109375
+          ],
+          [
+            341.6899719238281,
+            56.956787109375
+          ],
+          [
+            341.6899719238281,
+            56.956787109375
+          ]
+        ],
+        "screenshot": "Tree2-S.png",
+        "screenshot_sha256": "97117414f1a56fdcb38b36746c8fe375b2ccee7dae4dbe29aadfe6710afe7e07",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "28e41a5d74f8912de878aede2dda93c07f25497464a21bccb26ad25ac0e49992",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 344.0,
+      "y": 0.0,
+      "z": 56.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-N": {
+    "plan": "Tree4-N",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-N": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            584,
+            470
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          36,
+          29
+        ],
+        "dir": "N",
+        "start_obs": [
+          584.0,
+          472.0
+        ],
+        "samples": [
+          {
+            "x": 584.0,
+            "y": 0.0,
+            "z": 472.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 585.1477355957031,
+            "y": 0.0,
+            "z": 471.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 585.1477355957031,
+            "y": 0.0,
+            "z": 471.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 585.1477355957031,
+            "y": 0.0,
+            "z": 471.27459716796875,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          585.1477355957031,
+          471.27459716796875
+        ],
+        "observed_cell": [
+          36,
+          29
+        ],
+        "enters": false,
+        "trace": [
+          [
+            585.1477355957031,
+            471.27459716796875
+          ],
+          [
+            585.1477355957031,
+            471.27459716796875
+          ],
+          [
+            585.1477355957031,
+            471.27459716796875
+          ]
+        ],
+        "screenshot": "Tree4-N.png",
+        "screenshot_sha256": "041af8202d3a84584195ae34c1778253b282fb91a72bc2ecaebb14e83c3d55b3",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "7bbe39d2e784fb080f73d15854b3e3ed3d17568e65d8ac8bfdd4e9a81448363e",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 584.0,
+      "y": 0.0,
+      "z": 472.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree2-SW": {
+    "plan": "Tree2-SW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-SW": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            338,
+            57
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          22,
+          3
+        ],
+        "dir": "SW",
+        "start_obs": [
+          360.0,
+          56.0
+        ],
+        "samples": [
+          {
+            "x": 360.0,
+            "y": 0.0,
+            "z": 56.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 351.04930114746094,
+            "y": 0.0,
+            "z": 58.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 340.54840087890625,
+            "y": 0.0,
+            "z": 58.02134704589844,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 331.82891845703125,
+            "y": 0.0,
+            "z": 63.09393310546875,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 324.4034881591797,
+            "y": 0.0,
+            "z": 70.51899719238281,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 316.9780578613281,
+            "y": 0.0,
+            "z": 77.94406127929688,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 309.55262756347656,
+            "y": 0.0,
+            "z": 85.36912536621094,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 302.127197265625,
+            "y": 0.0,
+            "z": 92.794189453125,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          },
+          {
+            "x": 294.70176696777344,
+            "y": 0.0,
+            "z": 100.21925354003906,
+            "scene": 295,
+            "facing": 24576,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          294.70176696777344,
+          100.21925354003906
+        ],
+        "observed_cell": [
+          18,
+          6
+        ],
+        "enters": null,
+        "trace": [
+          [
+            351.04930114746094,
+            58.02134704589844
+          ],
+          [
+            340.54840087890625,
+            58.02134704589844
+          ],
+          [
+            331.82891845703125,
+            63.09393310546875
+          ],
+          [
+            324.4034881591797,
+            70.51899719238281
+          ],
+          [
+            316.9780578613281,
+            77.94406127929688
+          ],
+          [
+            309.55262756347656,
+            85.36912536621094
+          ],
+          [
+            302.127197265625,
+            92.794189453125
+          ],
+          [
+            294.70176696777344,
+            100.21925354003906
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "3463f809891225bf6003bba0bf1c9c17182e5deff9d67e7d41cce6b859b460fe",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree2-SW"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 360.0,
+      "y": 0.0,
+      "z": 56.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-S": {
+    "plan": "Tree3-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            486,
+            104
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          30,
+          6
+        ],
+        "dir": "S",
+        "start_obs": [
+          488.0,
+          104.0
+        ],
+        "samples": [
+          {
+            "x": 488.0,
+            "y": 0.0,
+            "z": 104.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 485.6899719238281,
+            "y": 0.0,
+            "z": 104.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 485.6899719238281,
+            "y": 0.0,
+            "z": 104.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          },
+          {
+            "x": 485.6899719238281,
+            "y": 0.0,
+            "z": 104.956787109375,
+            "scene": 295,
+            "facing": 16384,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          485.6899719238281,
+          104.956787109375
+        ],
+        "observed_cell": [
+          30,
+          6
+        ],
+        "enters": false,
+        "trace": [
+          [
+            485.6899719238281,
+            104.956787109375
+          ],
+          [
+            485.6899719238281,
+            104.956787109375
+          ],
+          [
+            485.6899719238281,
+            104.956787109375
+          ]
+        ],
+        "screenshot": "Tree3-S.png",
+        "screenshot_sha256": "1f9c6f96dca3dddf44011e0936d94c77f35d74db3ae5dfd460a1e9335808740a",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "7ada26ede95d93448a5988a6aea7c93147fd789eb224b49786dd614459f60e9b",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 488.0,
+      "y": 0.0,
+      "z": 104.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-W": {
+    "plan": "Tree4-W",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-W": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            598,
+            456
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          37,
+          28
+        ],
+        "dir": "W",
+        "start_obs": [
+          600.0,
+          456.0
+        ],
+        "samples": [
+          {
+            "x": 600.0,
+            "y": 0.0,
+            "z": 456.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 599.2745971679688,
+            "y": 0.0,
+            "z": 454.8522033691406,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 599.2745971679688,
+            "y": 0.0,
+            "z": 454.8522033691406,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 599.2745971679688,
+            "y": 0.0,
+            "z": 454.8522033691406,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          599.2745971679688,
+          454.8522033691406
+        ],
+        "observed_cell": [
+          37,
+          28
+        ],
+        "enters": false,
+        "trace": [
+          [
+            599.2745971679688,
+            454.8522033691406
+          ],
+          [
+            599.2745971679688,
+            454.8522033691406
+          ],
+          [
+            599.2745971679688,
+            454.8522033691406
+          ]
+        ],
+        "screenshot": "Tree4-W.png",
+        "screenshot_sha256": "8b989dd1420515a91e74145eca91a33a133967e6630f5ffa5bd7271152581c5c",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "d99809a96da82b124e9f2a49815678ef0b550f2c3c341cc17bc1c76dfac08b98",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 600.0,
+      "y": 0.0,
+      "z": 456.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-NE": {
+    "plan": "Tree3-NE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-NE": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            493,
+            134
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          29,
+          8
+        ],
+        "dir": "NE",
+        "start_obs": [
+          472.0,
+          136.0
+        ],
+        "samples": [
+          {
+            "x": 472.0,
+            "y": 0.0,
+            "z": 136.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 480.95037841796875,
+            "y": 0.0,
+            "z": 133.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 491.45115661621094,
+            "y": 0.0,
+            "z": 133.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 500.17034912109375,
+            "y": 0.0,
+            "z": 128.905517578125,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 507.5954132080078,
+            "y": 0.0,
+            "z": 121.48008728027344,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 515.0204772949219,
+            "y": 0.0,
+            "z": 114.05465698242188,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 522.4455413818359,
+            "y": 0.0,
+            "z": 106.62922668457031,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 529.87060546875,
+            "y": 0.0,
+            "z": 99.20379638671875,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 537.2956695556641,
+            "y": 0.0,
+            "z": 91.77836608886719,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          537.2956695556641,
+          91.77836608886719
+        ],
+        "observed_cell": [
+          33,
+          5
+        ],
+        "enters": null,
+        "trace": [
+          [
+            480.95037841796875,
+            133.97837829589844
+          ],
+          [
+            491.45115661621094,
+            133.97837829589844
+          ],
+          [
+            500.17034912109375,
+            128.905517578125
+          ],
+          [
+            507.5954132080078,
+            121.48008728027344
+          ],
+          [
+            515.0204772949219,
+            114.05465698242188
+          ],
+          [
+            522.4455413818359,
+            106.62922668457031
+          ],
+          [
+            529.87060546875,
+            99.20379638671875
+          ],
+          [
+            537.2956695556641,
+            91.77836608886719
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "39f110cf3c06882c0c5cacd016445015907af7480301eb24ebaa199a6d98d6a7",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree3-NE"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 472.0,
+      "y": 0.0,
+      "z": 136.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree4-NE": {
+    "plan": "Tree4-NE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree4-NE": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            589,
+            470
+          ],
+          "results": [
+            "clear",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "unverified",
+        "cell": [
+          35,
+          29
+        ],
+        "dir": "NE",
+        "start_obs": [
+          568.0,
+          472.0
+        ],
+        "samples": [
+          {
+            "x": 568.0,
+            "y": 0.0,
+            "z": 472.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 576.9503784179688,
+            "y": 0.0,
+            "z": 469.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 587.4511566162109,
+            "y": 0.0,
+            "z": 469.97837829589844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 596.1703491210938,
+            "y": 0.0,
+            "z": 464.905517578125,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 603.5954132080078,
+            "y": 0.0,
+            "z": 457.48008728027344,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 611.0204772949219,
+            "y": 0.0,
+            "z": 450.0546569824219,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 618.4455413818359,
+            "y": 0.0,
+            "z": 442.6292266845703,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 625.87060546875,
+            "y": 0.0,
+            "z": 435.20379638671875,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          },
+          {
+            "x": 633.2956695556641,
+            "y": 0.0,
+            "z": 427.7783660888672,
+            "scene": 295,
+            "facing": 57344,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          633.2956695556641,
+          427.7783660888672
+        ],
+        "observed_cell": [
+          39,
+          26
+        ],
+        "enters": null,
+        "trace": [
+          [
+            576.9503784179688,
+            469.97837829589844
+          ],
+          [
+            587.4511566162109,
+            469.97837829589844
+          ],
+          [
+            596.1703491210938,
+            464.905517578125
+          ],
+          [
+            603.5954132080078,
+            457.48008728027344
+          ],
+          [
+            611.0204772949219,
+            450.0546569824219
+          ],
+          [
+            618.4455413818359,
+            442.6292266845703
+          ],
+          [
+            625.87060546875,
+            435.20379638671875
+          ],
+          [
+            633.2956695556641,
+            427.7783660888672
+          ]
+        ],
+        "note": "inconclusive movement; not evidence of terrain collision"
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "8d808b709c91badbf21e46c97af1b204cae56562a946f9187afab3d2b6f497b5",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 0,
+      "untested": [
+        "Tree4-NE"
+      ]
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 568.0,
+      "y": 0.0,
+      "z": 472.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-E": {
+    "plan": "Tree3-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            472,
+            121
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          29,
+          7
+        ],
+        "dir": "E",
+        "start_obs": [
+          472.0,
+          120.0
+        ],
+        "samples": [
+          {
+            "x": 472.0,
+            "y": 0.0,
+            "z": 120.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 472.956787109375,
+            "y": 0.0,
+            "z": 122.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 472.956787109375,
+            "y": 0.0,
+            "z": 122.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          },
+          {
+            "x": 472.956787109375,
+            "y": 0.0,
+            "z": 122.30992126464844,
+            "scene": 295,
+            "facing": 0,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          472.956787109375,
+          122.30992126464844
+        ],
+        "observed_cell": [
+          29,
+          7
+        ],
+        "enters": false,
+        "trace": [
+          [
+            472.956787109375,
+            122.30992126464844
+          ],
+          [
+            472.956787109375,
+            122.30992126464844
+          ],
+          [
+            472.956787109375,
+            122.30992126464844
+          ]
+        ],
+        "screenshot": "Tree3-E.png",
+        "screenshot_sha256": "b9a85841589d8a51407d499d17ada3aeb391ce5c809d73953d641d55797bd3db",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "c0a39e864b98f388742f907d603f78534c0132b36833db908fc3b011c3db1f71",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 472.0,
+      "y": 0.0,
+      "z": 120.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree2-W": {
+    "plan": "Tree2-W",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree2-W": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            358,
+            72
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          22,
+          4
+        ],
+        "dir": "W",
+        "start_obs": [
+          360.0,
+          72.0
+        ],
+        "samples": [
+          {
+            "x": 360.0,
+            "y": 0.0,
+            "z": 72.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 359.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 359.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 359.27459716796875,
+            "y": 0.0,
+            "z": 70.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          359.27459716796875,
+          70.85220336914062
+        ],
+        "observed_cell": [
+          22,
+          4
+        ],
+        "enters": false,
+        "trace": [
+          [
+            359.27459716796875,
+            70.85220336914062
+          ],
+          [
+            359.27459716796875,
+            70.85220336914062
+          ],
+          [
+            359.27459716796875,
+            70.85220336914062
+          ]
+        ],
+        "screenshot": "Tree2-W.png",
+        "screenshot_sha256": "5cf296e43ed9f0ceb6c932cf30bc752609789204f7d3eafffb261346f0cf03f2",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "10f9a187667577d47d41f577c9b1941bfaa6562593e5b7133393c8f162791c67",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 360.0,
+      "y": 0.0,
+      "z": 72.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "Tree3-W": {
+    "plan": "Tree3-W",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "Tree3-W": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            502,
+            120
+          ],
+          "results": [
+            "blocked",
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          31,
+          7
+        ],
+        "dir": "W",
+        "start_obs": [
+          504.0,
+          120.0
+        ],
+        "samples": [
+          {
+            "x": 504.0,
+            "y": 0.0,
+            "z": 120.0,
+            "scene": 295,
+            "facing": 49152,
+            "dialogue": false
+          },
+          {
+            "x": 503.27459716796875,
+            "y": 0.0,
+            "z": 118.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 503.27459716796875,
+            "y": 0.0,
+            "z": 118.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          },
+          {
+            "x": 503.27459716796875,
+            "y": 0.0,
+            "z": 118.85220336914062,
+            "scene": 295,
+            "facing": 32768,
+            "dialogue": false
+          }
+        ],
+        "monitored_actors": [],
+        "actor_clearance_px": 16,
+        "observed_end": [
+          503.27459716796875,
+          118.85220336914062
+        ],
+        "observed_cell": [
+          31,
+          7
+        ],
+        "enters": false,
+        "trace": [
+          [
+            503.27459716796875,
+            118.85220336914062
+          ],
+          [
+            503.27459716796875,
+            118.85220336914062
+          ],
+          [
+            503.27459716796875,
+            118.85220336914062
+          ]
+        ],
+        "screenshot": "Tree3-W.png",
+        "screenshot_sha256": "926553cab1f1d4a4a919c5e4d048bb40a0e398c159380d7643bb413a7c4d189c",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "f582140b6295ab0706a7ed700878a855390b57465022b6a33aa4faa94c228b94",
+      "map_sha256": "eadcb754d99244f98b27a90b41bcd681fb3f6a8db85ba503a33557063e0bfe8a",
+      "mode": "diagnostic",
+      "rom_sha256": "4576799712eb8a1a39d0c0ac86d9ac0ba64d99835ae3c5e800302ee7229d982d",
+      "elf_sha256": "2614e725e2c644d9c97baebbb5980d06caf139c136d9008ca2aa066a5272136c",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "backend": "headless",
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 504.0,
+      "y": 0.0,
+      "z": 120.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  }
+}

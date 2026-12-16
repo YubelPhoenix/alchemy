@@ -1,0 +1,4 @@
+# Aqueduct route clue, two untouched Xian demonstration lines
+06254	MsgXianWarriorWillShowMeYour	Warrior, will you show\nme what your Chi can do?{end_now}
+06255	message	Then show me. I will\njudge for myself.{end_wait}
+12748	MsgWeyardAltinAqueductRoute	The old waterworks lie\neast of the trail from\nthe mountain's west exit.{page_break}Our ditch still runs dry.{end_wait}

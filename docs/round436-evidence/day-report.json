@@ -1,0 +1,77 @@
+{
+  "scenario": "capital-fireflies-day",
+  "rom_sha256": "d063d48096a20b227cfe48e411f2be44f0096fe70e1401b4857ee2774ccb90c0",
+  "elf_sha256": "ea322fca01d32f6a3777d60c23539276eb9dfc0c30866f67bfe98c7d6f9d76ba",
+  "scenario_sha256": "d914d3cbf7aa838f887e4b9e5134fba0e4e0d9c6a51701c6e15e4e3d751bcc16",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      552,
+      376
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 552.0,
+    "y": 0.0,
+    "z": 376.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "peak_glimmers": 0,
+  "positive_samples": 0,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "menu_clock_ticks": 0,
+  "status": "passed"
+}

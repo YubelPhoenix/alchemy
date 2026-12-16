@@ -1,0 +1,142 @@
+{
+  "party": {
+    "members": [
+      {
+        "name": "Isaac",
+        "level": 7,
+        "hp": 118,
+        "atk": 57,
+        "agi": 32,
+        "def": 28
+      },
+      {
+        "name": "Garet",
+        "level": 7,
+        "hp": 101,
+        "atk": 51,
+        "agi": 29,
+        "def": 22
+      }
+    ]
+  },
+  "baseline": {
+    "enemy": {
+      "level": 7,
+      "turns": 1,
+      "hp": 520,
+      "atk": 68,
+      "def": 26,
+      "agi": 42,
+      "luck": 12,
+      "coins": 150,
+      "experience": 80
+    },
+    "estimate": {
+      "rounds_to_fell": 17.3,
+      "enemy_round_share_of_party_hp": 0.105,
+      "enemy_round_share_of_weakest": 0.228,
+      "focused_burst_share": 0.243,
+      "regeneration_warning": false,
+      "members_faster": 0,
+      "modeled_party_damage_per_round": 30.0,
+      "party_damage_range": [
+        27,
+        33
+      ],
+      "member_outgoing_rolls": [
+        [
+          15,
+          16,
+          17,
+          18
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "member_incoming_rolls": [
+        [
+          20,
+          21,
+          22,
+          23
+        ],
+        [
+          23,
+          24,
+          25,
+          26
+        ]
+      ],
+      "source_hashes": {
+        "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+        "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+        "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+      },
+      "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+    }
+  },
+  "candidate": {
+    "enemy": {
+      "level": 7,
+      "turns": 1,
+      "hp": 340,
+      "atk": 60,
+      "def": 26,
+      "agi": 42,
+      "luck": 12,
+      "coins": 150,
+      "experience": 80
+    },
+    "estimate": {
+      "rounds_to_fell": 11.3,
+      "enemy_round_share_of_party_hp": 0.087,
+      "enemy_round_share_of_weakest": 0.188,
+      "focused_burst_share": 0.203,
+      "regeneration_warning": false,
+      "members_faster": 0,
+      "modeled_party_damage_per_round": 30.0,
+      "party_damage_range": [
+        27,
+        33
+      ],
+      "member_outgoing_rolls": [
+        [
+          15,
+          16,
+          17,
+          18
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ],
+      "member_incoming_rolls": [
+        [
+          16,
+          17,
+          18,
+          19
+        ],
+        [
+          19,
+          20,
+          21,
+          22
+        ]
+      ],
+      "source_hashes": {
+        "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+        "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+        "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+      },
+      "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+    }
+  }
+}

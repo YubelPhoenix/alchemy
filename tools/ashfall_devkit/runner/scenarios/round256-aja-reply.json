@@ -1,0 +1,81 @@
+{
+  "name": "Round256 post-encounter aja reply",
+  "note": "Seeded prior story flags; all interaction uses native controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      264,
+      408
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa1a",
+      "0xa22",
+      "0xbaf"
+    ],
+    "clear": [
+      "0x96f",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "requires_symbols": [
+    "MsgAjaCommanderCommanderDemand",
+    "MsgAjaCommanderQuartermasterAfter"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "12": false
+        },
+        "flags": {
+          "0xbaf": 1
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10,
+        "flags": {
+          "0xbaf": 1
+        }
+      }
+    },
+    {
+      "shot": "aja-reply"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbaf": 1
+        }
+      }
+    }
+  ]
+}

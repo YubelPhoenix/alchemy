@@ -1,0 +1,153 @@
+{
+  "name": "round62-observatory-defeat",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatorySummit",
+    "entrance": 1,
+    "xz": [
+      328,
+      228
+    ],
+    "flags": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcea": 1,
+          "0xceb": 0,
+          "0xcef": 0,
+          "0xcf0": 0
+        },
+        "item_count": {
+          "0xac": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "guardian-challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 409,
+        "flags": {
+          "0xcef": 1,
+          "0xcf0": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "battle_checkpoint": "lens-sentinel"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 240,
+        "settle": 5
+      }
+    },
+    {
+      "shot": "defeat-return"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xceb": 0,
+          "0xcf0": 0,
+          "0xcef": 0,
+          "0xcea": 1,
+          "0xce7": 1,
+          "0xce8": 1,
+          "0xce9": 1
+        },
+        "item_count": {
+          "0xac": 0
+        },
+        "sequence_result": -1,
+        "scene": "SceneId_ObservatoryHall",
+        "entrance": 1,
+        "near": [
+          280,
+          472,
+          4
+        ]
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "8": [
+            136,
+            232
+          ],
+          "9": [
+            440,
+            248
+          ]
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce7",
+          "0xce8",
+          "0xce9",
+          "0xcea"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 1,
+          "0xcef": 0,
+          "0xcf0": 0,
+          "0xceb": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-retry-ready"
+    }
+  ]
+}

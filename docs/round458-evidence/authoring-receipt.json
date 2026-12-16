@@ -1,0 +1,84 @@
+{
+  "status": "source_bound",
+  "policy": {
+    "schema": 1,
+    "scene": "NorthroadCaerVareth",
+    "actor_reserve": 10,
+    "sprite_reserve": 10,
+    "animation_reserve": 10,
+    "cache_reserve": 8,
+    "vram_reserve": 136,
+    "cosmetic_extra_blocks": 16,
+    "contiguous_extra_blocks": 8,
+    "effects": [
+      {
+        "name": "FIRE_FLY",
+        "sprite": 285,
+        "tier": "cosmetic"
+      },
+      {
+        "name": "SMOKE",
+        "sprite": 222,
+        "tier": "cosmetic"
+      },
+      {
+        "name": "RIPPLE",
+        "sprite": 24,
+        "tier": "cosmetic"
+      },
+      {
+        "name": "CAT",
+        "sprite": 136,
+        "tier": "resident"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "FIRE_FLY",
+      "sprite": 285,
+      "tier": "cosmetic",
+      "width": 8,
+      "height": 8,
+      "blocks": 1,
+      "art_sha256": "fc61384c6983eb741e68d6949adc200252d660d68f145afa8d3b269ecb20f800",
+      "animation_sha256": "5e238979a8ec2627eee313c41b6aa3e9995d73b28447805b05aadfc5cb84d2d5",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "SMOKE",
+      "sprite": 222,
+      "tier": "cosmetic",
+      "width": 16,
+      "height": 16,
+      "blocks": 4,
+      "art_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+      "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "RIPPLE",
+      "sprite": 24,
+      "tier": "cosmetic",
+      "width": 32,
+      "height": 16,
+      "blocks": 8,
+      "art_sha256": "fc2b3d743322917d32daa7be9b2c5586580ec97c9ef68ba3a9cd025ea5d72b07",
+      "animation_sha256": "86f86b29c19ab9b233922ba1f894876a94c287f8c1b3faef5b94c3aacaba0efc",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    },
+    {
+      "name": "CAT",
+      "sprite": 136,
+      "tier": "resident",
+      "width": 32,
+      "height": 32,
+      "blocks": 16,
+      "art_sha256": "e54c75414acaeab841378284fb451d08598ec0a224badd13a83454bdc21a56e7",
+      "animation_sha256": "326a0438383b41e73bdc2416b56963a58d9f354557148202cabe3090da2a14c8",
+      "metadata_sha256": "203672aef06a221dc1c6a2244a23b0efb89b531bb2e2d3c8a73ff0bac731d0c8"
+    }
+  ],
+  "header_sha256": "a65ae1524fc187519da6f3c1dcb195e994885b61fdca3cae67394d178e05108f",
+  "runtime_status": "requires exact native integration and tests"
+}

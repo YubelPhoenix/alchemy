@@ -1,0 +1,58 @@
+Traceback (most recent call last):
+  File "/mnt/data/alchemy/tools/ashfall_devkit/runner/capital_resident_probe.py", line 51, in main
+    reached=r.walk(tx,tz,tol=4,budget=100);assert reached['scene']==r.scene_id(scene) and abs(reached['x']-tx)<=4 and abs(reached['z']-tz)<=4,reached
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'flags': {}, 'scene': 295, 'entrance': 1, 'sequence_result': 0, 'frame': 5232, 'x': 184.71522521972656, 'y': 21.0, 'z': 363.7099151611328, 'facing': 0, 'coins': 0, 'hpMax': 45, 'ppMax': 16, 'hp': 45, 'pp': 16, 'talk_actor': None, 'voice_sound': None, 'scripted_voice_sound': None}
+{
+  "scenario": "capital-resident-day",
+  "rom_sha256": "6313161c7a95c3d28a94b5d831b404c5f305afa710067eecb931f3ccae05a2bd",
+  "elf_sha256": "7d2d7e6d668881029ff637070c9a3908127d12702f0455a0417212a3e22e7dca",
+  "scenario_sha256": "3990e049a6aa2d5b4373550cc9579dc38d1a2ccee31e1ce81517395b016eff8e",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "ok": false,
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 152.0,
+    "y": 32.0,
+    "z": 344.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "x_range": [
+    200.0,
+    216.0
+  ],
+  "east_samples": 31,
+  "west_samples": 31,
+  "walk_frames": [
+    16,
+    19,
+    22,
+    31
+  ],
+  "min_distance": 48.0,
+  "sprite_ids": [
+    164
+  ],
+  "collision_values": [
+    129
+  ],
+  "final_x": 216.0,
+  "menu_clock_ticks": 0,
+  "error": "AssertionError({'flags': {}, 'scene': 295, 'entrance': 1, 'sequence_result': 0, 'frame': 5232, 'x': 184.71522521972656, 'y': 21.0, 'z': 363.7099151611328, 'facing': 0, 'coins': 0, 'hpMax': 45, 'ppMax': 16, 'hp': 45, 'pp': 16, 'talk_actor': None, 'voice_sound': None, 'scripted_voice_sound': None})",
+  "status": "failed"
+}

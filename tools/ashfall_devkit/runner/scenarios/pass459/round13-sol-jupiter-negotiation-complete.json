@@ -1,0 +1,101 @@
+{
+  "name": "sol-jupiter-negotiation-complete",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "until": {
+        "flags": {
+          "0x83e": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 220,
+      "shots": true
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0x83e": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 220,
+      "shots": true
+    },
+    {
+      "shot": "jupiter-negotiation-ended"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83c",
+          "0x83d",
+          "0x83e"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x83c": 1,
+          "0x83d": 1,
+          "0x83e": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Colosso worker Mind Read replacements; preserve mechanics.
+08508	MsgColossoRiverThisYearsFinalsAreIncredibleThis	The crowd is louder\nthan ever this year.\nI hope no one gets hurt.{end_wait}
+08509	MsgColossoRiverMovingSuchAHugeRockMust	That rock is heavy.\nOne slip, and a man\ncould break his hand.{end_wait}
+08510	MsgColossoRiverTheresOnlyOneFinalAndThis	The finals come once\na year. I should be\nenjoying this more.{end_wait}
+08511	MsgColossoRiverDidYouSeeHisMovesOut	The crowd cheered when\nhe crossed that bridge.\nI watched his footing.{end_wait}
+08512	MsgColossoRiverHowManyWarriorsHaveSwallowedTheir	How many men have\nhurt themselves reaching\nfor that chest?{end_wait}
+08513	MsgColossoWallICantBelieveAnybodyEverGets	It looks so easy from\nup here. Inside the maze,\nit must be different.{end_wait}
+08519	MsgColossoLogICantSeeAnythingWhenIm	I can't see a thing\nwhen I face this way.{page_break}I took the job so I\ncould watch the finals.\nSo much for that.{end_wait}
+08521	MsgColossoLogStandingForLongPeriodsOfTime	My legs are aching.\nI hope I can sit down\nwhen the round ends.{end_wait}
+08522	MsgColossoLogIWasUpAllNightTrying	I stayed up all night\nlearning these stages.{page_break}I must not give anyone\nthe wrong instructions.{end_wait}

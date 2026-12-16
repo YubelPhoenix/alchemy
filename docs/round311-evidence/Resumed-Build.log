@@ -1,0 +1,388 @@
+make -f tools/Makefile
+python3 tools/dark_story/build_gotterkanone_asset.py
+Gotterkanone RLE frames already verified (12 images)
+python3 tools/dark_story/check_weyard_layout.py games/tbs/text/en.po
+Weyard/Rift/Alderwatch layout: 1806 messages, 2200 pages, maximum width 27; 0 violations
+python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
+Heart/??? canon guard: 280 protected messages, 0 violations
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a7.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a8.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3a9.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ab.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ac.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ae.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3af.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b0.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b1.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b2.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b3.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b4.elf
+resource_3b2.elf: 15972/32768 bytes, 16796 bytes free
+resource_3a9.elf: 4232/32768 bytes, 28536 bytes free
+resource_3a7.elf: 8844/32768 bytes, 23924 bytes free
+resource_3ae.elf: 14848/32768 bytes, 17920 bytes free
+resource_3af.elf: 23664/32768 bytes, 9104 bytes free
+resource_3ac.elf: 3784/32768 bytes, 28984 bytes free
+resource_3ab.elf: 10164/32768 bytes, 22604 bytes free
+WARNING resource_3b1.elf: 31956/32768 bytes, 812 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b2.elf out/tbs-en/overlays/resource_3b2.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b2.bin out/tbs-en/overlays/resource_3b2.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a9.elf out/tbs-en/overlays/resource_3a9.bin
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b5.elf
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a9.bin out/tbs-en/overlays/resource_3a9.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b6.elf
+resource_3b4.elf: 12164/32768 bytes, 20604 bytes free
+ADVISORY resource_3a8.elf: 30712/32768 bytes, 2056 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a7.elf out/tbs-en/overlays/resource_3a7.bin
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ae.elf out/tbs-en/overlays/resource_3ae.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a7.bin out/tbs-en/overlays/resource_3a7.lz
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ae.bin out/tbs-en/overlays/resource_3ae.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b7.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b8.elf
+resource_3b3.elf: 14140/32768 bytes, 18628 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3af.elf out/tbs-en/overlays/resource_3af.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3af.bin out/tbs-en/overlays/resource_3af.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3b9.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ac.elf out/tbs-en/overlays/resource_3ac.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ac.bin out/tbs-en/overlays/resource_3ac.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ba.elf
+resource_3b0.elf: 6468/32768 bytes, 26300 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a8.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3a8.bin out/tbs-en/overlays/resource_3a8.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3bb.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ab.elf out/tbs-en/overlays/resource_3ab.bin
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b3.elf out/tbs-en/overlays/resource_3b3.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ab.bin out/tbs-en/overlays/resource_3ab.lz
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b3.bin out/tbs-en/overlays/resource_3b3.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3bc.elf
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3bd.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b1.elf out/tbs-en/overlays/resource_3b1.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b1.bin out/tbs-en/overlays/resource_3b1.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3be.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b4.elf out/tbs-en/overlays/resource_3b4.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b4.bin out/tbs-en/overlays/resource_3b4.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3bf.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b0.elf out/tbs-en/overlays/resource_3b0.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b0.bin out/tbs-en/overlays/resource_3b0.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c0.elf
+resource_3b7.elf: 8540/32768 bytes, 24228 bytes free
+resource_3b5.elf: 12368/32768 bytes, 20400 bytes free
+resource_3b6.elf: 7660/32768 bytes, 25108 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b7.elf out/tbs-en/overlays/resource_3b7.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b7.bin out/tbs-en/overlays/resource_3b7.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c1.elf
+resource_3bb.elf: 19624/32768 bytes, 13144 bytes free
+resource_3c0.elf: 11858/32768 bytes, 20910 bytes free
+resource_3b9.elf: 16824/32768 bytes, 15944 bytes free
+resource_3b8.elf: 26072/32768 bytes, 6696 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bb.elf out/tbs-en/overlays/resource_3bb.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bb.bin out/tbs-en/overlays/resource_3bb.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c2.elf
+resource_3ba.elf: 18440/32768 bytes, 14328 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b5.elf out/tbs-en/overlays/resource_3b5.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b5.bin out/tbs-en/overlays/resource_3b5.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c3.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c0.elf out/tbs-en/overlays/resource_3c0.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c0.bin out/tbs-en/overlays/resource_3c0.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c4.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b6.elf out/tbs-en/overlays/resource_3b6.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b6.bin out/tbs-en/overlays/resource_3b6.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c5.elf
+resource_3bd.elf: 19044/32768 bytes, 13724 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b8.elf out/tbs-en/overlays/resource_3b8.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b8.bin out/tbs-en/overlays/resource_3b8.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c6.elf
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+resource_3bc.elf: 23624/32768 bytes, 9144 bytes free
+resource_3c1.elf: 3080/32768 bytes, 29688 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3b9.elf out/tbs-en/overlays/resource_3b9.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3b9.bin out/tbs-en/overlays/resource_3b9.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c7.elf
+resource_3be.elf: 8320/32768 bytes, 24448 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ba.elf out/tbs-en/overlays/resource_3ba.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ba.bin out/tbs-en/overlays/resource_3ba.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c8.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bd.elf out/tbs-en/overlays/resource_3bd.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bd.bin out/tbs-en/overlays/resource_3bd.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3c9.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bf.elf out/tbs-en/overlays/resource_3bf.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bf.bin out/tbs-en/overlays/resource_3bf.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ca.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c1.elf out/tbs-en/overlays/resource_3c1.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c1.bin out/tbs-en/overlays/resource_3c1.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cb.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3bc.elf out/tbs-en/overlays/resource_3bc.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3bc.bin out/tbs-en/overlays/resource_3bc.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cc.elf
+resource_3c4.elf: 16764/32768 bytes, 16004 bytes free
+resource_3c2.elf: 5068/32768 bytes, 27700 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3be.elf out/tbs-en/overlays/resource_3be.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3be.bin out/tbs-en/overlays/resource_3be.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3cd.elf
+resource_3c6.elf: 20704/32768 bytes, 12064 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c2.elf out/tbs-en/overlays/resource_3c2.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c2.bin out/tbs-en/overlays/resource_3c2.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ce.elf
+resource_3c3.elf: 7184/32768 bytes, 25584 bytes free
+resource_3c5.elf: 16480/32768 bytes, 16288 bytes free
+resource_3ca.elf: 7256/32768 bytes, 25512 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c4.elf out/tbs-en/overlays/resource_3c4.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c4.bin out/tbs-en/overlays/resource_3c4.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3d5.elf
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c6.elf out/tbs-en/overlays/resource_3c6.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c6.bin out/tbs-en/overlays/resource_3c6.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_424.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c3.elf out/tbs-en/overlays/resource_3c3.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c3.bin out/tbs-en/overlays/resource_3c3.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_44a.elf
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c5.elf out/tbs-en/overlays/resource_3c5.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c5.bin out/tbs-en/overlays/resource_3c5.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_44f.elf
+resource_3cc.elf: 672/32768 bytes, 32096 bytes free
+resource_3c7.elf: 8664/32768 bytes, 24104 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c8.elf out/tbs-en/overlays/resource_3c8.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c8.bin out/tbs-en/overlays/resource_3c8.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ca.elf out/tbs-en/overlays/resource_3ca.bin
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_468.elf
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ca.bin out/tbs-en/overlays/resource_3ca.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_36f.elf out/tbs-en/overlays/resource_370.elf out/tbs-en/overlays/resource_371.elf out/tbs-en/overlays/resource_372.elf out/tbs-en/overlays/resource_373.elf out/tbs-en/overlays/resource_374.elf out/tbs-en/overlays/resource_375.elf out/tbs-en/overlays/resource_376.elf out/tbs-en/overlays/resource_377.elf out/tbs-en/overlays/resource_378.elf out/tbs-en/overlays/resource_379.elf out/tbs-en/overlays/resource_37a.elf out/tbs-en/overlays/resource_37b.elf out/tbs-en/overlays/resource_37c.elf out/tbs-en/overlays/resource_37d.elf out/tbs-en/overlays/resource_37e.elf out/tbs-en/overlays/resource_37f.elf out/tbs-en/overlays/resource_380.elf out/tbs-en/overlays/resource_381.elf out/tbs-en/overlays/resource_382.elf out/tbs-en/overlays/resource_383.elf out/tbs-en/overlays/resource_384.elf out/tbs-en/overlays/resource_385.elf out/tbs-en/overlays/resource_386.elf out/tbs-en/overlays/resource_387.elf out/tbs-en/overlays/resource_388.elf out/tbs-en/overlays/resource_389.elf out/tbs-en/overlays/resource_38a.elf out/tbs-en/overlays/resource_38b.elf out/tbs-en/overlays/resource_38c.elf out/tbs-en/overlays/resource_38d.elf out/tbs-en/overlays/resource_38e.elf out/tbs-en/overlays/resource_38f.elf out/tbs-en/overlays/resource_390.elf out/tbs-en/overlays/resource_391.elf out/tbs-en/overlays/resource_392.elf out/tbs-en/overlays/resource_393.elf out/tbs-en/overlays/resource_394.elf out/tbs-en/overlays/resource_395.elf out/tbs-en/overlays/resource_396.elf out/tbs-en/overlays/resource_397.elf out/tbs-en/overlays/resource_398.elf out/tbs-en/overlays/resource_399.elf out/tbs-en/overlays/resource_39a.elf out/tbs-en/overlays/resource_39b.elf out/tbs-en/overlays/resource_39c.elf out/tbs-en/overlays/resource_39d.elf out/tbs-en/overlays/resource_39e.elf out/tbs-en/overlays/resource_39f.elf out/tbs-en/overlays/resource_3a0.elf out/tbs-en/overlays/resource_3a1.elf out/tbs-en/overlays/resource_3a2.elf out/tbs-en/overlays/resource_3a3.elf out/tbs-en/overlays/resource_3a4.elf out/tbs-en/overlays/resource_3a5.elf out/tbs-en/overlays/resource_3a6.elf out/tbs-en/overlays/resource_3a7.elf out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a9.elf out/tbs-en/overlays/resource_3aa.elf out/tbs-en/overlays/resource_3ab.elf out/tbs-en/overlays/resource_3ac.elf out/tbs-en/overlays/resource_3ad.elf out/tbs-en/overlays/resource_3ae.elf out/tbs-en/overlays/resource_3af.elf out/tbs-en/overlays/resource_3b0.elf out/tbs-en/overlays/resource_3b1.elf out/tbs-en/overlays/resource_3b2.elf out/tbs-en/overlays/resource_3b3.elf out/tbs-en/overlays/resource_3b4.elf out/tbs-en/overlays/resource_3b5.elf out/tbs-en/overlays/resource_3b6.elf out/tbs-en/overlays/resource_3b7.elf out/tbs-en/overlays/resource_3b8.elf out/tbs-en/overlays/resource_3b9.elf out/tbs-en/overlays/resource_3ba.elf out/tbs-en/overlays/resource_3bb.elf out/tbs-en/overlays/resource_3bc.elf out/tbs-en/overlays/resource_3bd.elf out/tbs-en/overlays/resource_3be.elf out/tbs-en/overlays/resource_3bf.elf out/tbs-en/overlays/resource_3c0.elf out/tbs-en/overlays/resource_3c1.elf out/tbs-en/overlays/resource_3c2.elf out/tbs-en/overlays/resource_3c3.elf out/tbs-en/overlays/resource_3c4.elf out/tbs-en/overlays/resource_3c5.elf out/tbs-en/overlays/resource_3c6.elf out/tbs-en/overlays/resource_3c7.elf out/tbs-en/overlays/resource_3c8.elf out/tbs-en/overlays/resource_3c9.elf out/tbs-en/overlays/resource_3ca.elf out/tbs-en/overlays/resource_3cb.elf out/tbs-en/overlays/resource_3cc.elf out/tbs-en/overlays/resource_3cd.elf out/tbs-en/overlays/resource_3ce.elf out/tbs-en/overlays/resource_3d5.elf out/tbs-en/overlays/resource_424.elf out/tbs-en/overlays/resource_44a.elf out/tbs-en/overlays/resource_44f.elf out/tbs-en/overlays/resource_468.elf
+resource_3c9.elf: 26504/32768 bytes, 6264 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3cc.elf out/tbs-en/overlays/resource_3cc.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3cc.bin out/tbs-en/overlays/resource_3cc.lz
+resource_3cd.elf: 2768/32768 bytes, 30000 bytes free
+resource_3ce.elf: 5772/32768 bytes, 26996 bytes free
+resource_468.elf: 26672/32768 bytes, 6096 bytes free
+resource_3cb.elf: 8020/32768 bytes, 24748 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3ce.elf out/tbs-en/overlays/resource_3ce.bin
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3cd.elf out/tbs-en/overlays/resource_3cd.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3ce.bin out/tbs-en/overlays/resource_3ce.lz
+tools/out/ags-overlays out/tbs-en/overlays/resource_3cd.bin out/tbs-en/overlays/resource_3cd.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_468.elf out/tbs-en/overlays/resource_468.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_468.bin out/tbs-en/overlays/resource_468.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c7.elf out/tbs-en/overlays/resource_3c7.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c7.bin out/tbs-en/overlays/resource_3c7.lz
+resource_3d5.elf: 16696/32768 bytes, 16072 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3c9.elf out/tbs-en/overlays/resource_3c9.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3c9.bin out/tbs-en/overlays/resource_3c9.lz
+resource_424.elf: 7804/32768 bytes, 24964 bytes free
+resource_44a.elf: 6896/32768 bytes, 25872 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3cb.elf out/tbs-en/overlays/resource_3cb.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3cb.bin out/tbs-en/overlays/resource_3cb.lz
+resource_44f.elf: 24872/32768 bytes, 7896 bytes free
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_3d5.elf out/tbs-en/overlays/resource_3d5.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_3d5.bin out/tbs-en/overlays/resource_3d5.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_44a.elf out/tbs-en/overlays/resource_44a.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_44a.bin out/tbs-en/overlays/resource_44a.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_424.elf out/tbs-en/overlays/resource_424.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_424.bin out/tbs-en/overlays/resource_424.lz
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_44f.elf out/tbs-en/overlays/resource_44f.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_44f.bin out/tbs-en/overlays/resource_44f.lz
+arm-none-eabi-as --defsym TBS_EDITION_EN=1 -Iout/tbs-en -mcpu=arm7tdmi -mthumb-interwork -o out/tbs-en/obj/games/tbs/src/system/overlay/overlays.o games/tbs/src/system/overlay/overlays.s
+arm-none-eabi-ld -Map out/tbs-en/tbs-en.map --no-warn-mismatch --defsym TBS_EDITION_EN=1 -L out/tbs-en/ld -T games/tbs/main.ld -o out/tbs-en/tbs-en.elf out/tbs-en/obj/games/tbs/src/system/ewram.o out/tbs-en/obj/games/tbs/src/system/rom_head.o out/tbs-en/obj/games/tbs/src/system/far_call/RUNTIME.o out/tbs-en/obj/games/tbs/src/system/entry.o out/tbs-en/obj/games/tbs/src/sound/channel_update_entry.o out/tbs-en/obj/games/tbs/src/system/irq.o out/tbs-en/obj/games/tbs/src/system/runtime_irq_table.o out/tbs-en/obj/games/tbs/src/system/runtime_mul_q16_ip.o out/tbs-en/obj/games/tbs/src/system/sound_mixer.o out/tbs-en/obj/games/tbs/src/system/sound_mixer_interpolate.o out/tbs-en/obj/games/tbs/src/system/sound_mixer_render.o out/tbs-en/obj/games/tbs/src/system/iwram.o out/tbs-en/obj/games/tbs/src/system/resource/decode_byte_lz.o out/tbs-en/obj/games/tbs/src/system/iwram_entry.o out/tbs-en/obj/games/tbs/src/runtime/trig.o out/tbs-en/obj/games/tbs/src/system/resource/decode_tagged_lz.o out/tbs-en/obj/games/tbs/src/system/heapfree.o out/tbs-en/obj/games/tbs/src/runtime/runtime.o out/tbs-en/obj/games/tbs/src/system/cpu_set.o out/tbs-en/obj/games/tbs/src/system/save/flash.o out/tbs-en/obj/games/tbs/src/system/save/sst.o out/tbs-en/obj/games/tbs/src/system/save/program_flash_sector.o out/tbs-en/obj/games/tbs/src/system/save/atmel.o out/tbs-en/obj/games/tbs/src/runtime/math_table.o out/tbs-en/obj/games/tbs/src/system/syspal.o out/tbs-en/obj/games/tbs/src/runtime/numtext.o out/tbs-en/obj/games/tbs/src/runtime/q16_dot_product.o out/tbs-en/obj/games/tbs/src/system/save/savedata.o out/tbs-en/obj/games/tbs/src/system/save/flashtab.o out/tbs-en/obj/games/tbs/src/system/save/flashsst.o out/tbs-en/obj/games/tbs/src/system/save/flashmx.o out/tbs-en/obj/games/tbs/src/system/save/flashat.o out/tbs-en/obj/games/tbs/src/system/far_call/FIELD.o out/tbs-en/obj/games/tbs/src/system/resource/colconv.o out/tbs-en/obj/games/tbs/src/field/remap.o out/tbs-en/obj/games/tbs/src/graphics/render/decode.o out/tbs-en/obj/games/tbs/src/field/vertices.o out/tbs-en/obj/games/tbs/src/graphics/tile/convert_map.o out/tbs-en/obj/games/tbs/src/field/update.o out/tbs-en/obj/games/tbs/src/system/updfar.o out/tbs-en/obj/games/tbs/src/field/field.o out/tbs-en/obj/games/tbs/src/system/resource/animdata.o out/tbs-en/obj/games/tbs/src/field/facing.o out/tbs-en/obj/games/tbs/src/field/world_map_resources.o out/tbs-en/obj/games/tbs/src/field/curve_data.o out/tbs-en/obj/games/tbs/src/field/map_grid_data.o out/tbs-en/obj/games/tbs/src/field/griddata.o out/tbs-en/obj/games/tbs/src/field/actor_script.o out/tbs-en/obj/games/tbs/src/field/operand.o out/tbs-en/obj/games/tbs/src/field/maps.o out/tbs-en/obj/games/tbs/src/system/far_call/WINDOW.o out/tbs-en/obj/games/tbs/src/graphics/text/decode_symbol.o out/tbs-en/obj/games/tbs/src/window/glyph_arm.o out/tbs-en/obj/games/tbs/src/graphics/tile/decompress_4bpp.o out/tbs-en/obj/games/tbs/src/graphics/tile/expand_opaque.o out/tbs-en/obj/games/tbs/src/window/window.o out/tbs-en/obj/games/tbs/src/window/screens.o out/tbs-en/obj/games/tbs/src/window/slider.o out/tbs-en/obj/games/tbs/src/graphics/ui/marks.o out/tbs-en/obj/games/tbs/src/graphics/ui/menu_icons.o out/tbs-en/obj/games/tbs/src/window/fixed_block.o out/tbs-en/obj/games/tbs/src/graphics/render/labels.o out/tbs-en/obj/games/tbs/src/graphics/font/text.o out/tbs-en/obj/games/tbs/src/window/articles.o out/tbs-en/obj/games/tbs/src/window/cursor.o out/tbs-en/obj/games/tbs/src/window/scales.o out/tbs-en/obj/games/tbs/src/window/windata.o out/tbs-en/obj/games/tbs/src/graphics/text/genders.o out/tbs-en/obj/games/tbs/src/window/message_speed.o out/tbs-en/obj/games/tbs/src/graphics/text/numwords.o out/tbs-en/obj/games/tbs/src/window/slidpal.o out/tbs-en/obj/games/tbs/src/window/keyboard.o out/tbs-en/obj/games/tbs/src/game/ashfall_lighting.o out/tbs-en/obj/games/tbs/src/system/far_call/GAME.o out/tbs-en/obj/games/tbs/src/game/game.o out/tbs-en/obj/games/tbs/src/game/experience_table.o out/tbs-en/obj/games/tbs/src/game/artifact_slots.o out/tbs-en/obj/games/tbs/src/game/starting_equipment.o out/tbs-en/obj/games/tbs/src/game/item_table.o out/tbs-en/obj/games/tbs/src/game/abilities.o out/tbs-en/obj/games/tbs/src/game/chars.o out/tbs-en/obj/games/tbs/src/game/summons.o out/tbs-en/obj/games/tbs/src/game/classes.o out/tbs-en/obj/games/tbs/src/game/element_table.o out/tbs-en/obj/games/tbs/src/game/djinn_table.o out/tbs-en/obj/games/tbs/src/system/far_call/OVERWORLD.o out/tbs-en/obj/games/tbs/src/overworld/overworld.o out/tbs-en/obj/games/tbs/src/overworld/event_commands.o out/tbs-en/obj/games/tbs/src/overworld/arcspark.o out/tbs-en/obj/games/tbs/src/overworld/encounter_zones.o out/tbs-en/obj/games/tbs/src/overworld/encounter_rules.o out/tbs-en/obj/games/tbs/src/overworld/zonedata.o out/tbs-en/obj/games/tbs/src/overworld/scene_rules.o out/tbs-en/obj/games/tbs/src/overworld/battle_cue.o out/tbs-en/obj/games/tbs/src/overworld/swatch.o out/tbs-en/obj/games/tbs/src/overworld/fxdata.o out/tbs-en/obj/games/tbs/src/field/scenes.o out/tbs-en/obj/games/tbs/src/overworld/scripts.o out/tbs-en/obj/games/tbs/src/system/far_call/MENU.o out/tbs-en/obj/games/tbs/src/menu/menu.o out/tbs-en/obj/games/tbs/src/graphics/ui/menuspr.o out/tbs-en/obj/games/tbs/src/menu/menustr.o out/tbs-en/obj/games/tbs/src/menu/menudata.o out/tbs-en/obj/games/tbs/src/system/far_call/SHOP.o out/tbs-en/obj/games/tbs/src/shop/shopspr.o out/tbs-en/obj/games/tbs/src/shop/shop.o out/tbs-en/obj/games/tbs/src/system/far_call/BATTLE.o out/tbs-en/obj/games/tbs/src/graphics/tile/decode.o out/tbs-en/obj/games/tbs/src/battle/battle.o out/tbs-en/obj/games/tbs/src/battle/battle_data.o out/tbs-en/obj/games/tbs/src/battle/ability_staging.o out/tbs-en/obj/games/tbs/src/battle/battle_data_tail.o out/tbs-en/obj/games/tbs/src/battle/battle_vars.o out/tbs-en/obj/games/tbs/src/system/far_call/BATTLE_ANIM.o out/tbs-en/obj/games/tbs/src/battle_anim/battle_anim.o out/tbs-en/obj/games/tbs/src/battle_anim/battle_anim_composite.o out/tbs-en/obj/games/tbs/src/battle_anim/battle_anim_table.o out/tbs-en/obj/games/tbs/src/battle_anim/battle_anim_composite_color.o out/tbs-en/obj/games/tbs/src/battle_anim/battle_anim_bits.o out/tbs-en/obj/games/tbs/src/system/far_call/CREDITS.o out/tbs-en/obj/games/tbs/src/graphics/tile/dot_product.o out/tbs-en/obj/games/tbs/src/graphics/tile/expand.o out/tbs-en/obj/games/tbs/src/graphics/credits/credits.o out/tbs-en/obj/games/tbs/src/graphics/credits/font.o out/tbs-en/obj/games/tbs/src/system/far_call/TITLE.o out/tbs-en/obj/games/tbs/src/graphics/title/prompt.o out/tbs-en/obj/games/tbs/src/graphics/title/intro.o out/tbs-en/obj/games/tbs/src/system/far_call/LUCKY_DICE.o out/tbs-en/obj/games/tbs/src/field/lucky_dice.o out/tbs-en/obj/games/tbs/src/system/far_call/LUCKY_WHEELS.o out/tbs-en/obj/games/tbs/src/overworld/lucky_wheels.o out/tbs-en/obj/games/tbs/src/system/far_call/SOUND.o out/tbs-en/obj/games/tbs/src/sound/sound.o out/tbs-en/obj/games/tbs/src/sound/umul_high.o out/tbs-en/obj/games/tbs/src/sound/mixer.o out/tbs-en/obj/games/tbs/src/system/iwram_hi.o out/tbs-en/obj/games/tbs/src/sound/clear_buffer.o out/tbs-en/obj/games/tbs/src/sound/audio.o out/tbs-en/obj/games/tbs/src/system/sound_get_jump_list.o out/tbs-en/obj/games/tbs/src/sound/engine.o out/tbs-en/obj/games/tbs/src/sound/empty_callback.o out/tbs-en/obj/games/tbs/src/sound/tables.o out/tbs-en/obj/games/tbs/sound/voice_groups.o out/tbs-en/obj/games/tbs/sound/programmable_wave_samples.o out/tbs-en/obj/games/tbs/sound/music_player_table.o out/tbs-en/obj/games/tbs/sound/song_table.o out/tbs-en/obj/games/tbs/sound/direct_sound_samples.o out/tbs-en/obj/games/tbs/sound/songs/mus_vale.o out/tbs-en/obj/games/tbs/sound/songs/mus_town.o out/tbs-en/obj/games/tbs/sound/songs/mus_town_in_trouble.o out/tbs-en/obj/games/tbs/sound/songs/mus_palace.o out/tbs-en/obj/games/tbs/sound/songs/mus_tret_tree.o out/tbs-en/obj/games/tbs/sound/songs/mus_fuchin_temple.o out/tbs-en/obj/games/tbs/sound/songs/mus_kalay.o out/tbs-en/obj/games/tbs/sound/songs/mus_colosso_intro.o out/tbs-en/obj/games/tbs/sound/songs/mus_colosso.o out/tbs-en/obj/games/tbs/sound/songs/mus_djinn_lesson.o out/tbs-en/obj/games/tbs/sound/songs/mus_tolbi.o out/tbs-en/obj/games/tbs/sound/songs/mus_umbral_rift.o out/tbs-en/obj/games/tbs/sound/songs/mus_silence.o out/tbs-en/obj/games/tbs/sound/songs/mus_sol_sanctum.o out/tbs-en/obj/games/tbs/sound/songs/mus_forest.o out/tbs-en/obj/games/tbs/sound/songs/mus_elemental_stars.o out/tbs-en/obj/games/tbs/sound/songs/mus_danger.o out/tbs-en/obj/games/tbs/sound/songs/mus_cave.o out/tbs-en/obj/games/tbs/sound/songs/mus_desert.o out/tbs-en/obj/games/tbs/sound/songs/mus_suhalla.o out/tbs-en/obj/games/tbs/sound/songs/mus_mercury_lighthouse.o out/tbs-en/obj/games/tbs/sound/songs/mus_dungeon.o out/tbs-en/obj/games/tbs/sound/songs/mus_confrontation.o out/tbs-en/obj/games/tbs/sound/songs/mus_babi.o out/tbs-en/obj/games/tbs/sound/songs/mus_unused.o out/tbs-en/obj/games/tbs/sound/songs/mus_tolbi_bound_ship.o out/tbs-en/obj/games/tbs/sound/songs/mus_world_map.o out/tbs-en/obj/games/tbs/sound/songs/mus_venus_lighthouse.o out/tbs-en/obj/games/tbs/sound/songs/mus_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_saturos_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_boss_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_saturos_and_menardi_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_fusion_dragon_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_boulder_chase.o out/tbs-en/obj/games/tbs/sound/songs/mus_victory.o out/tbs-en/obj/games/tbs/sound/songs/mus_defeat.o out/tbs-en/obj/games/tbs/sound/songs/mus_ivan.o out/tbs-en/obj/games/tbs/sound/songs/mus_saturos_and_menardi.o out/tbs-en/obj/games/tbs/sound/songs/mus_sheba_hangs_on.o out/tbs-en/obj/games/tbs/sound/songs/mus_eruption.o out/tbs-en/obj/games/tbs/sound/songs/mus_title_after_prologue.o out/tbs-en/obj/games/tbs/sound/songs/mus_ending.o out/tbs-en/obj/games/tbs/sound/songs/mus_title.o out/tbs-en/obj/games/tbs/sound/songs/mus_felix_leaps_after_sheba.o out/tbs-en/obj/games/tbs/sound/songs/mus_file_screen.o out/tbs-en/obj/games/tbs/sound/songs/mus_ending_logo.o out/tbs-en/obj/games/tbs/sound/songs/mus_colosso_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_puzzle_solved.o out/tbs-en/obj/games/tbs/sound/songs/mus_joined.o out/tbs-en/obj/games/tbs/sound/songs/mus_revive.o out/tbs-en/obj/games/tbs/sound/songs/mus_treasure_found.o out/tbs-en/obj/games/tbs/sound/songs/mus_cure.o out/tbs-en/obj/games/tbs/sound/songs/mus_saved.o out/tbs-en/obj/games/tbs/sound/songs/mus_inn.o out/tbs-en/obj/games/tbs/sound/songs/mus_remove_curse.o out/tbs-en/obj/games/tbs/sound/songs/mus_repel_evil.o out/tbs-en/obj/games/tbs/sound/songs/mus_level_up.o out/tbs-en/obj/games/tbs/sound/songs/mus_fanfare_small.o out/tbs-en/obj/games/tbs/sound/songs/mus_fanfare_medium.o out/tbs-en/obj/games/tbs/sound/songs/mus_fanfare_large.o out/tbs-en/obj/games/tbs/sound/songs/bgm_095.o out/tbs-en/obj/games/tbs/sound/songs/se_bell.o out/tbs-en/obj/games/tbs/sound/songs/se_shop_purchase.o out/tbs-en/obj/games/tbs/sound/songs/se_shop_sell.o out/tbs-en/obj/games/tbs/sound/songs/se_curse.o out/tbs-en/obj/games/tbs/sound/songs/se_104.o out/tbs-en/obj/games/tbs/sound/songs/se_105.o out/tbs-en/obj/games/tbs/sound/songs/se_drip.o out/tbs-en/obj/games/tbs/sound/songs/se_tremor.o out/tbs-en/obj/games/tbs/sound/songs/se_triple_tone_low.o out/tbs-en/obj/games/tbs/sound/songs/se_triple_tone_high.o out/tbs-en/obj/games/tbs/sound/songs/se_chime.o out/tbs-en/obj/games/tbs/sound/songs/se_menu_cursor_move.o out/tbs-en/obj/games/tbs/sound/songs/se_menu_confirm.o out/tbs-en/obj/games/tbs/sound/songs/se_menu_cancel.o out/tbs-en/obj/games/tbs/sound/songs/se_menu_error.o out/tbs-en/obj/games/tbs/sound/songs/se_ice.o out/tbs-en/obj/games/tbs/sound/songs/se_tolbi_spring_toss_prompt.o out/tbs-en/obj/games/tbs/sound/songs/se_item_remove.o out/tbs-en/obj/games/tbs/sound/songs/se_footstep.o out/tbs-en/obj/games/tbs/sound/songs/se_119.o out/tbs-en/obj/games/tbs/sound/songs/se_120.o out/tbs-en/obj/games/tbs/sound/songs/se_scuffle.o out/tbs-en/obj/games/tbs/sound/songs/se_122.o out/tbs-en/obj/games/tbs/sound/songs/se_map_exit.o out/tbs-en/obj/games/tbs/sound/songs/se_chest_open.o out/tbs-en/obj/games/tbs/sound/songs/se_chest_close.o out/tbs-en/obj/games/tbs/sound/songs/se_recovery.o out/tbs-en/obj/games/tbs/sound/songs/se_landing_thud.o out/tbs-en/obj/games/tbs/sound/songs/se_stairs_up.o out/tbs-en/obj/games/tbs/sound/songs/se_stairs_down.o out/tbs-en/obj/games/tbs/sound/songs/se_psynergy_start.o out/tbs-en/obj/games/tbs/sound/songs/se_psynergy_sparkle.o out/tbs-en/obj/games/tbs/sound/songs/se_water.o out/tbs-en/obj/games/tbs/sound/songs/se_impact.o out/tbs-en/obj/games/tbs/sound/songs/se_heavy_impact.o out/tbs-en/obj/games/tbs/sound/songs/se_click.o out/tbs-en/obj/games/tbs/sound/songs/se_whoosh.o out/tbs-en/obj/games/tbs/sound/songs/se_kirin.o out/tbs-en/obj/games/tbs/sound/songs/se_item_break.o out/tbs-en/obj/games/tbs/sound/songs/se_djinni_set.o out/tbs-en/obj/games/tbs/sound/songs/se_spin.o out/tbs-en/obj/games/tbs/sound/songs/se_rumble.o out/tbs-en/obj/games/tbs/sound/songs/se_swirl.o out/tbs-en/obj/games/tbs/sound/songs/se_crack.o out/tbs-en/obj/games/tbs/sound/songs/se_clatter.o out/tbs-en/obj/games/tbs/sound/songs/se_crash.o out/tbs-en/obj/games/tbs/sound/songs/se_enemy_cry.o out/tbs-en/obj/games/tbs/sound/songs/se_beast_cry.o out/tbs-en/obj/games/tbs/sound/songs/se_boss_roar.o out/tbs-en/obj/games/tbs/sound/songs/se_monster_roar.o out/tbs-en/obj/games/tbs/sound/songs/se_unused_defeat_cry.o out/tbs-en/obj/games/tbs/sound/songs/se_light_appear.o out/tbs-en/obj/games/tbs/sound/songs/se_jump.o out/tbs-en/obj/games/tbs/sound/songs/se_high_jump.o out/tbs-en/obj/games/tbs/sound/songs/se_cast.o out/tbs-en/obj/games/tbs/sound/songs/se_switch.o out/tbs-en/obj/games/tbs/sound/songs/se_switch_mechanism.o out/tbs-en/obj/games/tbs/sound/songs/se_gate_move.o out/tbs-en/obj/games/tbs/sound/songs/se_door_open.o out/tbs-en/obj/games/tbs/sound/songs/se_door_close.o out/tbs-en/obj/games/tbs/sound/songs/se_160.o out/tbs-en/obj/games/tbs/sound/songs/se_rattle.o out/tbs-en/obj/games/tbs/sound/songs/se_wave.o out/tbs-en/obj/games/tbs/sound/songs/se_rush.o out/tbs-en/obj/games/tbs/sound/songs/se_scatter.o out/tbs-en/obj/games/tbs/sound/songs/se_165.o out/tbs-en/obj/games/tbs/sound/songs/se_166.o out/tbs-en/obj/games/tbs/sound/songs/se_map_transition.o out/tbs-en/obj/games/tbs/sound/songs/se_168.o out/tbs-en/obj/games/tbs/sound/songs/se_ambient_wind.o out/tbs-en/obj/games/tbs/sound/songs/se_ambient_water.o out/tbs-en/obj/games/tbs/sound/songs/se_thunder.o out/tbs-en/obj/games/tbs/sound/songs/se_thunder_loud.o out/tbs-en/obj/games/tbs/sound/songs/se_note_low.o out/tbs-en/obj/games/tbs/sound/songs/se_note_mid.o out/tbs-en/obj/games/tbs/sound/songs/se_note_high.o out/tbs-en/obj/games/tbs/sound/songs/se_kolima_bridge_hop.o out/tbs-en/obj/games/tbs/sound/songs/se_177.o out/tbs-en/obj/games/tbs/sound/songs/se_178.o out/tbs-en/obj/games/tbs/sound/songs/se_179.o out/tbs-en/obj/games/tbs/sound/songs/se_settle.o out/tbs-en/obj/games/tbs/sound/songs/se_boom.o out/tbs-en/obj/games/tbs/sound/songs/se_gem_set.o out/tbs-en/obj/games/tbs/sound/songs/se_stone_rumble.o out/tbs-en/obj/games/tbs/sound/songs/se_cart_turn.o out/tbs-en/obj/games/tbs/sound/songs/se_push.o out/tbs-en/obj/games/tbs/sound/songs/se_sol_sanctum_light_up.o out/tbs-en/obj/games/tbs/sound/songs/se_falling_light.o out/tbs-en/obj/games/tbs/sound/songs/se_thump.o out/tbs-en/obj/games/tbs/sound/songs/se_stone_grind.o out/tbs-en/obj/games/tbs/sound/songs/se_warp.o out/tbs-en/obj/games/tbs/sound/songs/se_191.o out/tbs-en/obj/games/tbs/sound/songs/se_192.o out/tbs-en/obj/games/tbs/sound/songs/se_193.o out/tbs-en/obj/games/tbs/sound/songs/se_194.o out/tbs-en/obj/games/tbs/sound/songs/se_195.o out/tbs-en/obj/games/tbs/sound/songs/se_wise_one_quest.o out/tbs-en/obj/games/tbs/sound/songs/se_197.o out/tbs-en/obj/games/tbs/sound/songs/se_kolima_bridge_post.o out/tbs-en/obj/games/tbs/sound/songs/se_199.o out/tbs-en/obj/games/tbs/sound/songs/se_sparkle_fall.o out/tbs-en/obj/games/tbs/sound/songs/se_ascend.o out/tbs-en/obj/games/tbs/sound/songs/se_flame_flare.o out/tbs-en/obj/games/tbs/sound/songs/se_203.o out/tbs-en/obj/games/tbs/sound/songs/se_dust_puff.o out/tbs-en/obj/games/tbs/sound/songs/se_205.o out/tbs-en/obj/games/tbs/sound/songs/se_curse_fall.o out/tbs-en/obj/games/tbs/sound/songs/se_bane_escape.o out/tbs-en/obj/games/tbs/sound/songs/se_mercury_lighthouse_door_open.o out/tbs-en/obj/games/tbs/sound/songs/se_hidden_passage_open.o out/tbs-en/obj/games/tbs/sound/songs/se_mercury_lighthouse_mechanism.o out/tbs-en/obj/games/tbs/sound/songs/se_power_up.o out/tbs-en/obj/games/tbs/sound/songs/se_heavy_stop.o out/tbs-en/obj/games/tbs/sound/songs/se_rising_chimes.o out/tbs-en/obj/games/tbs/sound/songs/se_splash_small.o out/tbs-en/obj/games/tbs/sound/songs/se_burst.o out/tbs-en/obj/games/tbs/sound/songs/se_floor_switch.o out/tbs-en/obj/games/tbs/sound/songs/se_218.o out/tbs-en/obj/games/tbs/sound/songs/se_gush.o out/tbs-en/obj/games/tbs/sound/songs/se_shimmer.o out/tbs-en/obj/games/tbs/sound/songs/se_rise_with_sparks.o out/tbs-en/obj/games/tbs/sound/songs/se_222.o out/tbs-en/obj/games/tbs/sound/songs/se_lift.o out/tbs-en/obj/games/tbs/sound/songs/se_224.o out/tbs-en/obj/games/tbs/sound/songs/se_225.o out/tbs-en/obj/games/tbs/sound/songs/se_log_push.o out/tbs-en/obj/games/tbs/sound/songs/se_topple.o out/tbs-en/obj/games/tbs/sound/songs/se_sparkling_passage.o out/tbs-en/obj/games/tbs/sound/songs/se_splash.o out/tbs-en/obj/games/tbs/sound/songs/se_water_drain.o out/tbs-en/obj/games/tbs/sound/songs/se_water_level.o out/tbs-en/obj/games/tbs/sound/songs/se_crunch.o out/tbs-en/obj/games/tbs/sound/songs/se_cart_roll.o out/tbs-en/obj/games/tbs/sound/songs/se_run_back.o out/tbs-en/obj/games/tbs/sound/songs/se_235.o out/tbs-en/obj/games/tbs/sound/songs/se_colosso_countdown.o out/tbs-en/obj/games/tbs/sound/songs/se_colosso_go.o out/tbs-en/obj/games/tbs/sound/songs/se_push_step.o out/tbs-en/obj/games/tbs/sound/songs/se_heavy_move.o out/tbs-en/obj/games/tbs/sound/songs/se_log_fall.o out/tbs-en/obj/games/tbs/sound/songs/se_water_move.o out/tbs-en/obj/games/tbs/sound/songs/se_242.o out/tbs-en/obj/games/tbs/sound/songs/se_243.o out/tbs-en/obj/games/tbs/sound/songs/se_sandstorm.o out/tbs-en/obj/games/tbs/sound/songs/se_245.o out/tbs-en/obj/games/tbs/sound/songs/se_glitter.o out/tbs-en/obj/games/tbs/sound/songs/se_colosso_lettering.o out/tbs-en/obj/games/tbs/sound/songs/se_248.o out/tbs-en/obj/games/tbs/sound/songs/se_249.o out/tbs-en/obj/games/tbs/sound/songs/se_250.o out/tbs-en/obj/games/tbs/sound/songs/se_251.o out/tbs-en/obj/games/tbs/sound/songs/se_colosso_warrior_appear.o out/tbs-en/obj/games/tbs/sound/songs/se_253.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_first.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_animal_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_animal_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_animal_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_girl_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_girl_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_girl_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_girl_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_boy_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_boy_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_boy_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_boy_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_woman_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_woman_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_woman_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_woman_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_man_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_man_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_man_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_young_man_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_woman_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_woman_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_woman_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_woman_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_old_man_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_old_man_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_old_man_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_old_man_4.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_man_1.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_man_2.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_man_3.o out/tbs-en/obj/games/tbs/sound/songs/se_voice_man_4.o out/tbs-en/obj/games/tbs/sound/songs/se_stop_action_se.o out/tbs-en/obj/games/tbs/sound/songs/se_289.o out/tbs-en/obj/games/tbs/sound/songs/se_290.o out/tbs-en/obj/games/tbs/sound/songs/se_291.o out/tbs-en/obj/games/tbs/sound/songs/se_eruption_columns.o out/tbs-en/obj/games/tbs/sound/songs/se_293.o out/tbs-en/obj/games/tbs/sound/songs/se_stop_music_player_5.o out/tbs-en/obj/games/tbs/sound/songs/se_tolbi_spring_toss.o out/tbs-en/obj/games/tbs/sound/songs/se_tolbi_spring_obstacle_hit.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_dice_throw.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_dice_number.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_wheels_spin.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_wheels_hold.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_wheels_stop_prompt.o out/tbs-en/obj/games/tbs/sound/songs/se_lucky_wheels_stop.o out/tbs-en/obj/games/tbs/sound/songs/se_materialize.o out/tbs-en/obj/games/tbs/sound/songs/se_star_bounce.o out/tbs-en/obj/games/tbs/sound/songs/se_310.o out/tbs-en/obj/games/tbs/sound/songs/se_311.o out/tbs-en/obj/games/tbs/src/system/far_call/RESOURCE.o out/tbs-en/obj/games/tbs/src/system/resource/metadata_get_record.o out/tbs-en/obj/games/tbs/src/graphics/sprite/sprites.o out/tbs-en/obj/games/tbs/src/graphics/animref0.o out/tbs-en/obj/games/tbs/src/graphics/animref1.o out/tbs-en/obj/games/tbs/src/graphics/animref2.o out/tbs-en/obj/games/tbs/src/system/resource/directory.o out/tbs-en/obj/games/tbs/src/battle_anim/perfecti.o out/tbs-en/obj/games/tbs/src/battle_anim/aja_effects.o out/tbs-en/obj/games/tbs/src/battle_anim/aja_scoped_sword.o out/tbs-en/obj/games/tbs/src/battle_anim/judgment_dark.o out/tbs-en/obj/games/tbs/src/battle_anim/falling_wind.o out/tbs-en/obj/games/tbs/src/battle/mystery_backdrop.o out/tbs-en/obj/games/tbs/src/battle/party_join.o out/tbs-en/obj/games/tbs/src/battle/regenerate.o out/tbs-en/obj/games/tbs/sound/songs/mus_fight_together.o out/tbs-en/obj/games/tbs/src/graphics/ui/ui.o out/tbs-en/obj/games/tbs/src/graphics/title/title.o out/tbs-en/obj/games/tbs/src/graphics/battle_bg/battle_bg.o out/tbs-en/obj/games/tbs/src/graphics/lucky_wheels/lucky_wheels.o out/tbs-en/obj/games/tbs/src/graphics/lucky_dice/lucky_dice.o out/tbs-en/obj/games/tbs/src/graphics/battle_anims/battle_anims.o out/tbs-en/obj/games/tbs/src/battle_anim/aja_effect_data.o out/tbs-en/obj/games/tbs/src/graphics/battle_anims/paths.o out/tbs-en/obj/games/tbs/src/map/world_map.o out/tbs-en/obj/games/tbs/src/graphics/world_map/worldmap.o out/tbs-en/obj/games/tbs/src/map/colosso/colosso.o out/tbs-en/obj/games/tbs/src/graphics/shop/cursor.o out/tbs-en/obj/games/tbs/src/graphics/ui/icons.o out/tbs-en/obj/games/tbs/src/graphics/monster/monster.o out/tbs-en/obj/games/tbs/src/map/map_001/map.o out/tbs-en/obj/games/tbs/src/map/map_000/map.o out/tbs-en/obj/games/tbs/src/map/map_002/map.o out/tbs-en/obj/games/tbs/src/map/map_003/map.o out/tbs-en/obj/games/tbs/src/map/map_004/map.o out/tbs-en/obj/games/tbs/src/map/map_005/map.o out/tbs-en/obj/games/tbs/src/map/map_006/map.o out/tbs-en/obj/games/tbs/src/map/map_007/map.o out/tbs-en/obj/games/tbs/src/map/map_008/map.o out/tbs-en/obj/games/tbs/src/map/map_009/map.o out/tbs-en/obj/games/tbs/src/map/map_010/map.o out/tbs-en/obj/games/tbs/src/map/map_011/map.o out/tbs-en/obj/games/tbs/src/map/map_012/map.o out/tbs-en/obj/games/tbs/src/map/map_013/map.o out/tbs-en/obj/games/tbs/src/map/map_014/map.o out/tbs-en/obj/games/tbs/src/map/map_015/map.o out/tbs-en/obj/games/tbs/src/map/map_016/map.o out/tbs-en/obj/games/tbs/src/map/map_017/map.o out/tbs-en/obj/games/tbs/src/map/map_018/map.o out/tbs-en/obj/games/tbs/src/map/map_019/map.o out/tbs-en/obj/games/tbs/src/map/map_020/map.o out/tbs-en/obj/games/tbs/src/map/map_021/map.o out/tbs-en/obj/games/tbs/src/map/map_022/map.o out/tbs-en/obj/games/tbs/src/map/map_023/map.o out/tbs-en/obj/games/tbs/src/map/map_024/map.o out/tbs-en/obj/games/tbs/src/map/map_025/map.o out/tbs-en/obj/games/tbs/src/map/map_026/map.o out/tbs-en/obj/games/tbs/src/map/map_027/map.o out/tbs-en/obj/games/tbs/src/map/map_028/map.o out/tbs-en/obj/games/tbs/src/map/map_029/map.o out/tbs-en/obj/games/tbs/src/map/map_030/map.o out/tbs-en/obj/games/tbs/src/map/map_031/map.o out/tbs-en/obj/games/tbs/src/map/map_032/map.o out/tbs-en/obj/games/tbs/src/map/map_033/map.o out/tbs-en/obj/games/tbs/src/map/map_034/map.o out/tbs-en/obj/games/tbs/src/map/map_035/map.o out/tbs-en/obj/games/tbs/src/map/map_036/map.o out/tbs-en/obj/games/tbs/src/map/map_037/map.o out/tbs-en/obj/games/tbs/src/map/map_038/map.o out/tbs-en/obj/games/tbs/src/map/map_039/map.o out/tbs-en/obj/games/tbs/src/map/map_040/map.o out/tbs-en/obj/games/tbs/src/map/map_041/map.o out/tbs-en/obj/games/tbs/src/map/map_042/map.o out/tbs-en/obj/games/tbs/src/map/map_043/map.o out/tbs-en/obj/games/tbs/src/map/map_044/map.o out/tbs-en/obj/games/tbs/src/map/map_045/map.o out/tbs-en/obj/games/tbs/src/map/map_046/map.o out/tbs-en/obj/games/tbs/src/map/map_047/map.o out/tbs-en/obj/games/tbs/src/map/map_048/map.o out/tbs-en/obj/games/tbs/src/map/map_049/map.o out/tbs-en/obj/games/tbs/src/map/map_050/map.o out/tbs-en/obj/games/tbs/src/map/map_051/map.o out/tbs-en/obj/games/tbs/src/map/map_052/map.o out/tbs-en/obj/games/tbs/src/map/map_053/map.o out/tbs-en/obj/games/tbs/src/map/map_054/map.o out/tbs-en/obj/games/tbs/src/map/map_055/map.o out/tbs-en/obj/games/tbs/src/map/map_056/map.o out/tbs-en/obj/games/tbs/src/map/map_057/map.o out/tbs-en/obj/games/tbs/src/map/map_058/map.o out/tbs-en/obj/games/tbs/src/map/map_059/map.o out/tbs-en/obj/games/tbs/src/map/map_060/map.o out/tbs-en/obj/games/tbs/src/map/map_061/map.o out/tbs-en/obj/games/tbs/src/map/map_062/map.o out/tbs-en/obj/games/tbs/src/map/map_063/map.o out/tbs-en/obj/games/tbs/src/map/map_064/map.o out/tbs-en/obj/games/tbs/src/map/map_065/map.o out/tbs-en/obj/games/tbs/src/map/map_066/map.o out/tbs-en/obj/games/tbs/src/map/map_067/map.o out/tbs-en/obj/games/tbs/src/map/map_068/map.o out/tbs-en/obj/games/tbs/src/map/map_069/map.o out/tbs-en/obj/games/tbs/src/map/map_070/map.o out/tbs-en/obj/games/tbs/src/map/map_071/map.o out/tbs-en/obj/games/tbs/src/map/map_072/map.o out/tbs-en/obj/games/tbs/src/map/map_073/map.o out/tbs-en/obj/games/tbs/src/map/map_074/map.o out/tbs-en/obj/games/tbs/src/map/map_075/map.o out/tbs-en/obj/games/tbs/src/map/map_076/map.o out/tbs-en/obj/games/tbs/src/map/map_077/map.o out/tbs-en/obj/games/tbs/src/map/map_078/map.o out/tbs-en/obj/games/tbs/src/map/map_079/map.o out/tbs-en/obj/games/tbs/src/map/map_080/map.o out/tbs-en/obj/games/tbs/src/map/map_081/map.o out/tbs-en/obj/games/tbs/src/map/map_082/map.o out/tbs-en/obj/games/tbs/src/map/map_083/map.o out/tbs-en/obj/games/tbs/src/map/map_084/map.o out/tbs-en/obj/games/tbs/src/map/map_085/map.o out/tbs-en/obj/games/tbs/src/map/map_086/map.o out/tbs-en/obj/games/tbs/src/map/map_087/map.o out/tbs-en/obj/games/tbs/src/map/map_088/map.o out/tbs-en/obj/games/tbs/src/map/map_089/map.o out/tbs-en/obj/games/tbs/src/map/map_090/map.o out/tbs-en/obj/games/tbs/src/map/map_091/map.o out/tbs-en/obj/games/tbs/src/map/map_092/map.o out/tbs-en/obj/games/tbs/src/map/map_093/map.o out/tbs-en/obj/games/tbs/src/map/map_094/map.o out/tbs-en/obj/games/tbs/src/map/map_095/map.o out/tbs-en/obj/games/tbs/src/map/map_096/map.o out/tbs-en/obj/games/tbs/src/map/map_097/map.o out/tbs-en/obj/games/tbs/src/map/map_098/map.o out/tbs-en/obj/games/tbs/src/map/map_099/map.o out/tbs-en/obj/games/tbs/src/map/map_100/map.o out/tbs-en/obj/games/tbs/src/map/map_101/map.o out/tbs-en/obj/games/tbs/src/map/map_102/map.o out/tbs-en/obj/games/tbs/src/map/map_103/map.o out/tbs-en/obj/games/tbs/src/map/map_104/map.o out/tbs-en/obj/games/tbs/src/map/map_105/map.o out/tbs-en/obj/games/tbs/src/map/map_106/map.o out/tbs-en/obj/games/tbs/src/map/map_107/map.o out/tbs-en/obj/games/tbs/src/map/map_108/map.o out/tbs-en/obj/games/tbs/src/map/map_109/map.o out/tbs-en/obj/games/tbs/src/map/map_110/map.o out/tbs-en/obj/games/tbs/src/map/map_111/map.o out/tbs-en/obj/games/tbs/src/map/map_112/map.o out/tbs-en/obj/games/tbs/src/map/map_113/map.o out/tbs-en/obj/games/tbs/src/map/map_114/map.o out/tbs-en/obj/games/tbs/src/map/map_115/map.o out/tbs-en/obj/games/tbs/src/map/map_116/map.o out/tbs-en/obj/games/tbs/src/map/map_117/map.o out/tbs-en/obj/games/tbs/src/map/map_118/map.o out/tbs-en/obj/games/tbs/src/map/map_119/map.o out/tbs-en/obj/games/tbs/src/map/map_120/map.o out/tbs-en/obj/games/tbs/src/map/map_121/map.o out/tbs-en/obj/games/tbs/src/map/map_122/map.o out/tbs-en/obj/games/tbs/src/map/map_123/map.o out/tbs-en/obj/games/tbs/src/map/map_124/map.o out/tbs-en/obj/games/tbs/src/map/map_125/map.o out/tbs-en/obj/games/tbs/src/map/map_126/map.o out/tbs-en/obj/games/tbs/src/map/map_127/map.o out/tbs-en/obj/games/tbs/src/map/map_128/map.o out/tbs-en/obj/games/tbs/src/map/map_129/map.o out/tbs-en/obj/games/tbs/src/map/map_130/map.o out/tbs-en/obj/games/tbs/src/map/map_131/map.o out/tbs-en/obj/games/tbs/src/map/map_132/map.o out/tbs-en/obj/games/tbs/src/map/map_133/map.o out/tbs-en/obj/games/tbs/src/map/map_134/map.o out/tbs-en/obj/games/tbs/src/map/map_135/map.o out/tbs-en/obj/games/tbs/src/map/gondowan_passage/map.o out/tbs-en/obj/games/tbs/src/map/map_136/map.o out/tbs-en/obj/games/tbs/src/map/map_137/map.o out/tbs-en/obj/games/tbs/src/map/map_138/map.o out/tbs-en/obj/games/tbs/src/map/map_139/map.o out/tbs-en/obj/games/tbs/src/map/map_140/map.o out/tbs-en/obj/games/tbs/src/map/map_141/map.o out/tbs-en/obj/games/tbs/src/map/map_142/map.o out/tbs-en/obj/games/tbs/src/map/map_143/map.o out/tbs-en/obj/games/tbs/src/map/map_144/map.o out/tbs-en/obj/games/tbs/src/map/map_145/map.o out/tbs-en/obj/games/tbs/src/map/map_146/map.o out/tbs-en/obj/games/tbs/src/map/map_147/map.o out/tbs-en/obj/games/tbs/src/map/map_148/map.o out/tbs-en/obj/games/tbs/src/map/map_149/map.o out/tbs-en/obj/games/tbs/src/map/map_150/map.o out/tbs-en/obj/games/tbs/src/map/map_151/map.o out/tbs-en/obj/games/tbs/src/map/map_152/map.o out/tbs-en/obj/games/tbs/src/map/map_153/map.o out/tbs-en/obj/games/tbs/src/map/map_154/map.o out/tbs-en/obj/games/tbs/src/map/map_155/map.o out/tbs-en/obj/games/tbs/src/map/map_156/map.o out/tbs-en/obj/games/tbs/src/map/map_157/map.o out/tbs-en/obj/games/tbs/src/map/map_158/map.o out/tbs-en/obj/games/tbs/src/map/map_159/map.o out/tbs-en/obj/games/tbs/src/map/map_160/map.o out/tbs-en/obj/games/tbs/src/map/map_161/map.o out/tbs-en/obj/games/tbs/src/map/map_162/map.o out/tbs-en/obj/games/tbs/src/map/venus_entrance/map.o out/tbs-en/obj/games/tbs/src/map/map_163/map.o out/tbs-en/obj/games/tbs/src/map/map_164/map.o out/tbs-en/obj/games/tbs/src/map/map_165/map.o out/tbs-en/obj/games/tbs/src/map/map_166/map.o out/tbs-en/obj/games/tbs/src/map/map_167/map.o out/tbs-en/obj/games/tbs/src/map/map_168/map.o out/tbs-en/obj/games/tbs/src/map/map_169/map.o out/tbs-en/obj/games/tbs/src/map/map_170/map.o out/tbs-en/obj/games/tbs/src/map/map_171/map.o out/tbs-en/obj/games/tbs/src/map/map_172/map.o out/tbs-en/obj/games/tbs/src/map/map_173/map.o out/tbs-en/obj/games/tbs/src/map/map_174/map.o out/tbs-en/obj/games/tbs/src/map/map_175/map.o out/tbs-en/obj/games/tbs/src/map/map_176/map.o out/tbs-en/obj/games/tbs/src/map/map_177/map.o out/tbs-en/obj/games/tbs/src/map/map_178/map.o out/tbs-en/obj/games/tbs/src/map/map_179/map.o out/tbs-en/obj/games/tbs/src/map/map_180/map.o out/tbs-en/obj/games/tbs/src/map/map_181/map.o out/tbs-en/obj/games/tbs/src/map/map_182/map.o out/tbs-en/obj/games/tbs/src/map/map_183/map.o out/tbs-en/obj/games/tbs/src/map/map_184/map.o out/tbs-en/obj/games/tbs/src/map/map_190/map.o out/tbs-en/obj/games/tbs/src/map/map_191/map.o out/tbs-en/obj/games/tbs/src/map/map_192/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_exporttrial/map.o out/tbs-en/obj/games/tbs/src/map/map_harmel_chapel/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/exterior/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_inn/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_item_shop/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_hall/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_west_home/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_weapon_shop/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_east_home/map.o out/tbs-en/obj/games/tbs/src/map/alderwatch/village_south_home/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveycavern/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveyancientchamber/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map.o out/tbs-en/obj/games/tbs/src/graphics/battle_bg/umbral_rift.o out/tbs-en/obj/games/tbs/src/graphics/battle_bg/aja_backdrop.o out/tbs-en/obj/games/tbs/src/battle/battle_sprites.o out/tbs-en/obj/games/tbs/src/map/map_editor_northroadwaystation/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_northroadrefuge/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_northroadstorehouse/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_northroadhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_gaolintake/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_gaolward/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournhollow/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournhollowrecords/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournhollowcottage/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournhollowhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournhollowprovisioner/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishexterior/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishhall/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestexterior/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestinfirmary/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishreaderhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishshelter/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_aqueductgallery/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_aqueductregulator/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmere/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmeredepot/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_gaolarchive/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_ossuarygallery/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_ossuaryvault/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmerehome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmere_workshop/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmere_familyhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_blackmere_clerkhome/map.o out/tbs-en/obj/games/tbs/src/graphics/monster/tla_monsters.o out/tbs-en/obj/games/tbs/src/field/atropos_aura_data.o out/tbs-en/obj/games/tbs/sound/songs/mus_aja_battle.o out/tbs-en/obj/games/tbs/sound/songs/mus_ashfall_antagonists.o out/tbs-en/obj/games/tbs/sound/songs/mus_alderwatch_v4.o out/tbs-en/obj/games/tbs/src/game/enemies.o out/tbs-en/obj/games/tbs/src/scene/ship_rooms_rom.o out/tbs-en/obj/games/tbs/src/scene/vale_rom.o out/tbs-en/obj/games/tbs/src/scene/lunpa_fortress_rom.o out/tbs-en/obj/games/tbs/src/scene/venus_lighthouse_rom.o out/tbs-en/obj/games/tbs/text/messages.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishmenderhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_parishpantry/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestfamilyhome/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestprovisioner/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestkitchen/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_veilrestlodging/map.o out/tbs-en/obj/games/tbs/src/map/fab_port_veylan/map.o out/tbs-en/obj/games/tbs/src/map/fab_veylan_storehouse/map.o out/tbs-en/obj/games/tbs/src/map/fab_veylan_lodging/map.o out/tbs-en/obj/games/tbs/src/map/map_editor_mournholloweasthome/map.o out/tbs-en/obj/games/tbs/src/field/naval_eastern.o out/tbs-en/obj/games/tbs/src/map/fab_veylan_netmaker/map.o out/tbs-en/obj/games/tbs/src/map/fab_veylan_quay_home/map.o out/tbs-en/obj/games/tbs/src/map/fab_veylan_pilot_home/map.o out/tbs-en/obj/games/tbs/src/map/fab_rift_nexus/map.o out/tbs-en/obj/games/tbs/src/map/fab_rift_fractured/map.o out/tbs-en/obj/games/tbs/src/map/fab_rift_archive/map.o out/tbs-en/obj/games/tbs/src/map/fab_forbidden_sanctum/map.o out/tbs-en/obj/games/tbs/src/map/fab_observatory_desert_hall/map.o out/tbs-en/obj/games/tbs/src/map/fab_observatory_desert_summit/map.o out/tbs-en/obj/games/tbs/src/map/fab_hr_f1/map.o out/tbs-en/obj/games/tbs/src/map/fab_hr_f2/map.o out/tbs-en/obj/games/tbs/src/map/fab_hr_f3/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlight_keeper_home/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlight_inn/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlight_western_home/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlight_eastern_home/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlightmeeting/map.o out/tbs-en/obj/games/tbs/src/map/fab_moonlightvillage/map.o out/tbs-en/obj/games/tbs/src/map/fab_nythera_access/map.o out/tbs-en/obj/games/tbs/src/map/fab_nythera_reflection/map.o out/tbs-en/obj/games/tbs/src/map/fab_nythera_spillway/map.o out/tbs-en/obj/games/tbs/src/map/fab_nythera_receiver/map.o out/tbs-en/obj/games/tbs/src/map/fab_observatory_ascent/map.o out/tbs-en/obj/games/tbs/src/map/fab_observatory_exterior/map.o out/tbs-en/obj/games/tbs/src/map/fab_gaol_service_lower/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in01/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in02/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in03/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in04/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in05/map.o out/tbs-en/obj/games/tbs/src/map/fab_eldermere_in06/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in01/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in02/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in03/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in04/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in05/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in06/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in07/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in08/map.o out/tbs-en/obj/games/tbs/src/map/fab_caer_vareth_in09/map.o out/tbs-en/obj/games/tbs/src/map/fab_dunrath_citadel_f1/map.o out/tbs-en/obj/games/tbs/src/map/fab_dunrath_citadel_f2/map.o out/tbs-en/obj/games/tbs/src/map/fab_dunrath_citadel_f3/map.o out/tbs-en/obj/games/tbs/src/map/fab_hollow_crown_f1/map.o out/tbs-en/obj/games/tbs/src/map/fab_hollow_crown_f2/map.o out/tbs-en/obj/games/tbs/src/map/fab_sepulcher_f1/map.o out/tbs-en/obj/games/tbs/src/map/fab_sepulcher_f2/map.o out/tbs-en/obj/games/tbs/src/map/fab_df_furnished_review_f1/map.o out/tbs-en/obj/games/tbs/src/map/fab_df_furnished_review_f2/map.o out/tbs-en/obj/games/tbs/src/map/fab_sdk_settlement_benchmark/map.o out/tbs-en/obj/games/tbs/src/battle/formations.o out/tbs-en/obj/games/tbs/src/battle/debug_presets.o out/tbs-en/obj/games/tbs/src/system/overlay/overlays.o tools/out/compiler-runtime/libgcc.a
+resource_36f.elf: 1912/32768 bytes, 30856 bytes free
+resource_370.elf: 6024/32768 bytes, 26744 bytes free
+ADVISORY resource_371.elf: 30616/32768 bytes, 2152 bytes free
+resource_372.elf: 22540/32768 bytes, 10228 bytes free
+ADVISORY resource_373.elf: 29504/32768 bytes, 3264 bytes free
+resource_374.elf: 16084/32768 bytes, 16684 bytes free
+resource_375.elf: 8784/32768 bytes, 23984 bytes free
+resource_376.elf: 8800/32768 bytes, 23968 bytes free
+resource_377.elf: 11592/32768 bytes, 21176 bytes free
+resource_378.elf: 16784/32768 bytes, 15984 bytes free
+resource_379.elf: 3766/32768 bytes, 29002 bytes free
+resource_37a.elf: 12680/32768 bytes, 20088 bytes free
+resource_37b.elf: 11412/32768 bytes, 21356 bytes free
+resource_37c.elf: 344/32768 bytes, 32424 bytes free
+resource_37d.elf: 376/32768 bytes, 32392 bytes free
+resource_37e.elf: 420/32768 bytes, 32348 bytes free
+resource_37f.elf: 9888/32768 bytes, 22880 bytes free
+resource_380.elf: 20324/32768 bytes, 12444 bytes free
+resource_381.elf: 15068/32768 bytes, 17700 bytes free
+resource_382.elf: 11904/32768 bytes, 20864 bytes free
+resource_383.elf: 25972/32768 bytes, 6796 bytes free
+resource_384.elf: 1232/32768 bytes, 31536 bytes free
+resource_385.elf: 6880/32768 bytes, 25888 bytes free
+resource_386.elf: 3216/32768 bytes, 29552 bytes free
+resource_387.elf: 5420/32768 bytes, 27348 bytes free
+resource_388.elf: 500/32768 bytes, 32268 bytes free
+resource_389.elf: 6384/32768 bytes, 26384 bytes free
+resource_38a.elf: 3592/32768 bytes, 29176 bytes free
+resource_38b.elf: 10820/32768 bytes, 21948 bytes free
+resource_38c.elf: 3572/32768 bytes, 29196 bytes free
+resource_38d.elf: 12464/32768 bytes, 20304 bytes free
+resource_38e.elf: 5384/32768 bytes, 27384 bytes free
+resource_38f.elf: 14844/32768 bytes, 17924 bytes free
+resource_390.elf: 2404/32768 bytes, 30364 bytes free
+resource_391.elf: 13212/32768 bytes, 19556 bytes free
+resource_392.elf: 9040/32768 bytes, 23728 bytes free
+resource_393.elf: 7008/32768 bytes, 25760 bytes free
+resource_394.elf: 8576/32768 bytes, 24192 bytes free
+resource_395.elf: 11424/32768 bytes, 21344 bytes free
+resource_396.elf: 11836/32768 bytes, 20932 bytes free
+resource_397.elf: 1560/32768 bytes, 31208 bytes free
+resource_398.elf: 4760/32768 bytes, 28008 bytes free
+resource_399.elf: 15276/32768 bytes, 17492 bytes free
+resource_39a.elf: 13100/32768 bytes, 19668 bytes free
+resource_39b.elf: 12284/32768 bytes, 20484 bytes free
+ADVISORY resource_39c.elf: 28908/32768 bytes, 3860 bytes free
+resource_39d.elf: 12836/32768 bytes, 19932 bytes free
+resource_39e.elf: 23048/32768 bytes, 9720 bytes free
+resource_39f.elf: 18088/32768 bytes, 14680 bytes free
+resource_3a0.elf: 11168/32768 bytes, 21600 bytes free
+resource_3a1.elf: 3704/32768 bytes, 29064 bytes free
+resource_3a2.elf: 7648/32768 bytes, 25120 bytes free
+resource_3a3.elf: 11464/32768 bytes, 21304 bytes free
+resource_3a4.elf: 23380/32768 bytes, 9388 bytes free
+resource_3a5.elf: 16706/32768 bytes, 16062 bytes free
+resource_3a6.elf: 9872/32768 bytes, 22896 bytes free
+resource_3a7.elf: 8844/32768 bytes, 23924 bytes free
+ADVISORY resource_3a8.elf: 30712/32768 bytes, 2056 bytes free
+resource_3a9.elf: 4232/32768 bytes, 28536 bytes free
+resource_3aa.elf: 9104/32768 bytes, 23664 bytes free
+resource_3ab.elf: 10164/32768 bytes, 22604 bytes free
+resource_3ac.elf: 3784/32768 bytes, 28984 bytes free
+resource_3ad.elf: 7756/32768 bytes, 25012 bytes free
+resource_3ae.elf: 14848/32768 bytes, 17920 bytes free
+resource_3af.elf: 23664/32768 bytes, 9104 bytes free
+resource_3b0.elf: 6468/32768 bytes, 26300 bytes free
+WARNING resource_3b1.elf: 31956/32768 bytes, 812 bytes free
+resource_3b2.elf: 15972/32768 bytes, 16796 bytes free
+resource_3b3.elf: 14140/32768 bytes, 18628 bytes free
+resource_3b4.elf: 12164/32768 bytes, 20604 bytes free
+resource_3b5.elf: 12368/32768 bytes, 20400 bytes free
+resource_3b6.elf: 7660/32768 bytes, 25108 bytes free
+resource_3b7.elf: 8540/32768 bytes, 24228 bytes free
+resource_3b8.elf: 26072/32768 bytes, 6696 bytes free
+resource_3b9.elf: 16824/32768 bytes, 15944 bytes free
+resource_3ba.elf: 18440/32768 bytes, 14328 bytes free
+resource_3bb.elf: 19624/32768 bytes, 13144 bytes free
+resource_3bc.elf: 23624/32768 bytes, 9144 bytes free
+resource_3bd.elf: 19044/32768 bytes, 13724 bytes free
+resource_3be.elf: 8320/32768 bytes, 24448 bytes free
+ADVISORY resource_3bf.elf: 28828/32768 bytes, 3940 bytes free
+resource_3c0.elf: 11858/32768 bytes, 20910 bytes free
+resource_3c1.elf: 3080/32768 bytes, 29688 bytes free
+resource_3c2.elf: 5068/32768 bytes, 27700 bytes free
+resource_3c3.elf: 7184/32768 bytes, 25584 bytes free
+resource_3c4.elf: 16764/32768 bytes, 16004 bytes free
+resource_3c5.elf: 16480/32768 bytes, 16288 bytes free
+resource_3c6.elf: 20704/32768 bytes, 12064 bytes free
+resource_3c7.elf: 8664/32768 bytes, 24104 bytes free
+ADVISORY resource_3c8.elf: 30648/32768 bytes, 2120 bytes free
+resource_3c9.elf: 26504/32768 bytes, 6264 bytes free
+resource_3ca.elf: 7256/32768 bytes, 25512 bytes free
+resource_3cb.elf: 8020/32768 bytes, 24748 bytes free
+resource_3cc.elf: 672/32768 bytes, 32096 bytes free
+resource_3cd.elf: 2768/32768 bytes, 30000 bytes free
+resource_3ce.elf: 5772/32768 bytes, 26996 bytes free
+resource_3d5.elf: 16696/32768 bytes, 16072 bytes free
+resource_424.elf: 7804/32768 bytes, 24964 bytes free
+resource_44a.elf: 6896/32768 bytes, 25872 bytes free
+resource_44f.elf: 24872/32768 bytes, 7896 bytes free
+resource_468.elf: 26672/32768 bytes, 6096 bytes free
+python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json out/tbs-en/overlays/resource_36f.elf out/tbs-en/overlays/resource_370.elf out/tbs-en/overlays/resource_371.elf out/tbs-en/overlays/resource_372.elf out/tbs-en/overlays/resource_373.elf out/tbs-en/overlays/resource_374.elf out/tbs-en/overlays/resource_375.elf out/tbs-en/overlays/resource_376.elf out/tbs-en/overlays/resource_377.elf out/tbs-en/overlays/resource_378.elf out/tbs-en/overlays/resource_379.elf out/tbs-en/overlays/resource_37a.elf out/tbs-en/overlays/resource_37b.elf out/tbs-en/overlays/resource_37c.elf out/tbs-en/overlays/resource_37d.elf out/tbs-en/overlays/resource_37e.elf out/tbs-en/overlays/resource_37f.elf out/tbs-en/overlays/resource_380.elf out/tbs-en/overlays/resource_381.elf out/tbs-en/overlays/resource_382.elf out/tbs-en/overlays/resource_383.elf out/tbs-en/overlays/resource_384.elf out/tbs-en/overlays/resource_385.elf out/tbs-en/overlays/resource_386.elf out/tbs-en/overlays/resource_387.elf out/tbs-en/overlays/resource_388.elf out/tbs-en/overlays/resource_389.elf out/tbs-en/overlays/resource_38a.elf out/tbs-en/overlays/resource_38b.elf out/tbs-en/overlays/resource_38c.elf out/tbs-en/overlays/resource_38d.elf out/tbs-en/overlays/resource_38e.elf out/tbs-en/overlays/resource_38f.elf out/tbs-en/overlays/resource_390.elf out/tbs-en/overlays/resource_391.elf out/tbs-en/overlays/resource_392.elf out/tbs-en/overlays/resource_393.elf out/tbs-en/overlays/resource_394.elf out/tbs-en/overlays/resource_395.elf out/tbs-en/overlays/resource_396.elf out/tbs-en/overlays/resource_397.elf out/tbs-en/overlays/resource_398.elf out/tbs-en/overlays/resource_399.elf out/tbs-en/overlays/resource_39a.elf out/tbs-en/overlays/resource_39b.elf out/tbs-en/overlays/resource_39c.elf out/tbs-en/overlays/resource_39d.elf out/tbs-en/overlays/resource_39e.elf out/tbs-en/overlays/resource_39f.elf out/tbs-en/overlays/resource_3a0.elf out/tbs-en/overlays/resource_3a1.elf out/tbs-en/overlays/resource_3a2.elf out/tbs-en/overlays/resource_3a3.elf out/tbs-en/overlays/resource_3a4.elf out/tbs-en/overlays/resource_3a5.elf out/tbs-en/overlays/resource_3a6.elf out/tbs-en/overlays/resource_3a7.elf out/tbs-en/overlays/resource_3a8.elf out/tbs-en/overlays/resource_3a9.elf out/tbs-en/overlays/resource_3aa.elf out/tbs-en/overlays/resource_3ab.elf out/tbs-en/overlays/resource_3ac.elf out/tbs-en/overlays/resource_3ad.elf out/tbs-en/overlays/resource_3ae.elf out/tbs-en/overlays/resource_3af.elf out/tbs-en/overlays/resource_3b0.elf out/tbs-en/overlays/resource_3b1.elf out/tbs-en/overlays/resource_3b2.elf out/tbs-en/overlays/resource_3b3.elf out/tbs-en/overlays/resource_3b4.elf out/tbs-en/overlays/resource_3b5.elf out/tbs-en/overlays/resource_3b6.elf out/tbs-en/overlays/resource_3b7.elf out/tbs-en/overlays/resource_3b8.elf out/tbs-en/overlays/resource_3b9.elf out/tbs-en/overlays/resource_3ba.elf out/tbs-en/overlays/resource_3bb.elf out/tbs-en/overlays/resource_3bc.elf out/tbs-en/overlays/resource_3bd.elf out/tbs-en/overlays/resource_3be.elf out/tbs-en/overlays/resource_3bf.elf out/tbs-en/overlays/resource_3c0.elf out/tbs-en/overlays/resource_3c1.elf out/tbs-en/overlays/resource_3c2.elf out/tbs-en/overlays/resource_3c3.elf out/tbs-en/overlays/resource_3c4.elf out/tbs-en/overlays/resource_3c5.elf out/tbs-en/overlays/resource_3c6.elf out/tbs-en/overlays/resource_3c7.elf out/tbs-en/overlays/resource_3c8.elf out/tbs-en/overlays/resource_3c9.elf out/tbs-en/overlays/resource_3ca.elf out/tbs-en/overlays/resource_3cb.elf out/tbs-en/overlays/resource_3cc.elf out/tbs-en/overlays/resource_3cd.elf out/tbs-en/overlays/resource_3ce.elf out/tbs-en/overlays/resource_3d5.elf out/tbs-en/overlays/resource_424.elf out/tbs-en/overlays/resource_44a.elf out/tbs-en/overlays/resource_44f.elf out/tbs-en/overlays/resource_468.elf
+WARNING  resource_3b1.elf     used=31956 free=  812 growth=+0 B
+ADVISORY resource_3a8.elf     used=30712 free= 2056 growth=+5024 B
+ADVISORY resource_3c8.elf     used=30648 free= 2120 growth=-140 B
+ADVISORY resource_371.elf     used=30616 free= 2152 growth=+1496 B
+ADVISORY resource_373.elf     used=29504 free= 3264 growth=+440 B
+ADVISORY resource_39c.elf     used=28908 free= 3860 growth=+212 B
+ADVISORY resource_3bf.elf     used=28828 free= 3940 growth=-1752 B
+OK       resource_468.elf     used=26672 free= 6096 growth=new
+OK       resource_3c9.elf     used=26504 free= 6264 growth=+0 B
+OK       resource_3b8.elf     used=26072 free= 6696 growth=+2204 B
+OK       resource_383.elf     used=25972 free= 6796 growth=+120 B
+OK       resource_44f.elf     used=24872 free= 7896 growth=new
+OK       resource_3af.elf     used=23664 free= 9104 growth=+192 B
+OK       resource_3bc.elf     used=23624 free= 9144 growth=+0 B
+OK       resource_3a4.elf     used=23380 free= 9388 growth=+2288 B
+OK       resource_39e.elf     used=23048 free= 9720 growth=+1424 B
+OK       resource_372.elf     used=22540 free=10228 growth=-76 B
+OK       resource_3c6.elf     used=20704 free=12064 growth=+7640 B
+OK       resource_380.elf     used=20324 free=12444 growth=-12 B
+OK       resource_3bb.elf     used=19624 free=13144 growth=+0 B
+OK       resource_3bd.elf     used=19044 free=13724 growth=+340 B
+OK       resource_3ba.elf     used=18440 free=14328 growth=+0 B
+OK       resource_39f.elf     used=18088 free=14680 growth=+1616 B
+OK       resource_3b9.elf     used=16824 free=15944 growth=+0 B
+OK       resource_378.elf     used=16784 free=15984 growth=+0 B
+OK       resource_3c4.elf     used=16764 free=16004 growth=+0 B
+OK       resource_3a5.elf     used=16706 free=16062 growth=+2512 B
+OK       resource_3d5.elf     used=16696 free=16072 growth=+8584 B
+OK       resource_3c5.elf     used=16480 free=16288 growth=-908 B
+OK       resource_374.elf     used=16084 free=16684 growth=+0 B
+OK       resource_3b2.elf     used=15972 free=16796 growth=+176 B
+OK       resource_399.elf     used=15276 free=17492 growth=+944 B
+OK       resource_381.elf     used=15068 free=17700 growth=+0 B
+OK       resource_3ae.elf     used=14848 free=17920 growth=+5120 B
+OK       resource_38f.elf     used=14844 free=17924 growth=+784 B
+OK       resource_3b3.elf     used=14140 free=18628 growth=+0 B
+OK       resource_391.elf     used=13212 free=19556 growth=+0 B
+OK       resource_39a.elf     used=13100 free=19668 growth=+0 B
+OK       resource_39d.elf     used=12836 free=19932 growth=-40 B
+OK       resource_37a.elf     used=12680 free=20088 growth=+148 B
+OK       resource_38d.elf     used=12464 free=20304 growth=+0 B
+OK       resource_3b5.elf     used=12368 free=20400 growth=+2984 B
+OK       resource_39b.elf     used=12284 free=20484 growth=+0 B
+OK       resource_3b4.elf     used=12164 free=20604 growth=+0 B
+OK       resource_382.elf     used=11904 free=20864 growth=+536 B
+OK       resource_3c0.elf     used=11858 free=20910 growth=+4068 B
+OK       resource_396.elf     used=11836 free=20932 growth=+96 B
+OK       resource_377.elf     used=11592 free=21176 growth=+0 B
+OK       resource_3a3.elf     used=11464 free=21304 growth=+2112 B
+OK       resource_395.elf     used=11424 free=21344 growth=+1088 B
+OK       resource_37b.elf     used=11412 free=21356 growth=+144 B
+OK       resource_3a0.elf     used=11168 free=21600 growth=+3592 B
+OK       resource_38b.elf     used=10820 free=21948 growth=+2168 B
+OK       resource_3ab.elf     used=10164 free=22604 growth=+612 B
+OK       resource_37f.elf     used= 9888 free=22880 growth=+0 B
+OK       resource_3a6.elf     used= 9872 free=22896 growth=+0 B
+OK       resource_3aa.elf     used= 9104 free=23664 growth=+340 B
+OK       resource_392.elf     used= 9040 free=23728 growth=+2080 B
+OK       resource_3a7.elf     used= 8844 free=23924 growth=+88 B
+OK       resource_376.elf     used= 8800 free=23968 growth=+0 B
+OK       resource_375.elf     used= 8784 free=23984 growth=+398 B
+OK       resource_3c7.elf     used= 8664 free=24104 growth=+0 B
+OK       resource_394.elf     used= 8576 free=24192 growth=+160 B
+OK       resource_3b7.elf     used= 8540 free=24228 growth=+32 B
+OK       resource_3be.elf     used= 8320 free=24448 growth=+748 B
+OK       resource_3cb.elf     used= 8020 free=24748 growth=+0 B
+OK       resource_424.elf     used= 7804 free=24964 growth=+704 B
+OK       resource_3ad.elf     used= 7756 free=25012 growth=+0 B
+OK       resource_3b6.elf     used= 7660 free=25108 growth=+0 B
+OK       resource_3a2.elf     used= 7648 free=25120 growth=+0 B
+OK       resource_3ca.elf     used= 7256 free=25512 growth=+0 B
+OK       resource_3c3.elf     used= 7184 free=25584 growth=+2288 B
+OK       resource_393.elf     used= 7008 free=25760 growth=+0 B
+OK       resource_44a.elf     used= 6896 free=25872 growth=new
+OK       resource_385.elf     used= 6880 free=25888 growth=+60 B
+OK       resource_3b0.elf     used= 6468 free=26300 growth=+0 B
+OK       resource_389.elf     used= 6384 free=26384 growth=+0 B
+OK       resource_370.elf     used= 6024 free=26744 growth=+0 B
+OK       resource_3ce.elf     used= 5772 free=26996 growth=+0 B
+OK       resource_387.elf     used= 5420 free=27348 growth=+44 B
+OK       resource_38e.elf     used= 5384 free=27384 growth=+1348 B
+OK       resource_3c2.elf     used= 5068 free=27700 growth=+0 B
+OK       resource_398.elf     used= 4760 free=28008 growth=+8 B
+OK       resource_3a9.elf     used= 4232 free=28536 growth=+368 B
+OK       resource_3ac.elf     used= 3784 free=28984 growth=+512 B
+OK       resource_379.elf     used= 3766 free=29002 growth=+0 B
+OK       resource_3a1.elf     used= 3704 free=29064 growth=+132 B
+OK       resource_38a.elf     used= 3592 free=29176 growth=+1012 B
+OK       resource_38c.elf     used= 3572 free=29196 growth=+0 B
+OK       resource_386.elf     used= 3216 free=29552 growth=+160 B
+OK       resource_3c1.elf     used= 3080 free=29688 growth=+400 B
+OK       resource_3cd.elf     used= 2768 free=30000 growth=+0 B
+OK       resource_390.elf     used= 2404 free=30364 growth=+0 B
+OK       resource_36f.elf     used= 1912 free=30856 growth=+0 B
+OK       resource_397.elf     used= 1560 free=31208 growth=+0 B
+OK       resource_384.elf     used= 1232 free=31536 growth=+0 B
+OK       resource_3cc.elf     used=  672 free=32096 growth=+0 B
+OK       resource_388.elf     used=  500 free=32268 growth=+0 B
+OK       resource_37e.elf     used=  420 free=32348 growth=-112 B
+OK       resource_37d.elf     used=  376 free=32392 growth=+0 B
+OK       resource_37c.elf     used=  344 free=32424 growth=+0 B
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+799c924a99fbd81bb958d4a5a9783b4c89455dc77336822ca9295e9086d159ef  out/tbs-en/tbs-en.gba

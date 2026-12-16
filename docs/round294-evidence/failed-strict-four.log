@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/ashfall-r266-recovered/docs/round294-evidence/benchmark.py", line 18, in <module>
+    p=t.Plan(s).build();e=p.exterior_spec();e['settlement_review']['min_interior_occupied_share']=0.20
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/townforge.py", line 522, in build
+    return self.organic(terraced=mode=='organic_terrace')
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/townforge.py", line 465, in organic
+    need(chosen is not None, f'organic layout: district {d["name"]} cannot fit building {k+1}/{count}; enlarge or reduce count')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/mapfab.py", line 49, in need
+    raise FabError(msg)
+mapfab.FabError: organic layout: district homes cannot fit building 4/4; enlarge or reduce count

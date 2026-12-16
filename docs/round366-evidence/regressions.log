@@ -1,0 +1,321 @@
+..............FF...........                                              [100%]
+=================================== FAILURES ===================================
+__________________________ test_exact_gate_exhaustive __________________________
+
+    def test_exact_gate_exhaustive():
+        relief=section('xian.c','static s32 Xian_ReliefAvailable(void)','// Independent, optional pre-Altin presence').replace('FLAG_IN_PARTY(MIA)','FLAG_MIA_PRESENT')
+        gate=section('xian.c','static s32 Xian_EmpyrorAvailable(void)','const struct ActorTemplate *Xian_GetActorTemplates')
+        names=list(dict.fromkeys(re.findall(r'GameFlag_Get\((FLAG_\w+)\)',relief+gate)))
+        req=['FLAG_SATUROS_BEATEN_AT_MERCURY','FLAG_MOONLIGHT_ATTACK_SEEN','FLAG_WEYARD_PAIR_EARLY'];forbid=['FLAG_ALTIN_MINE_FIRST_DRAIN','FLAG_HYDROS_STATUES_DEFEATED','FLAG_XIAN_HEARD_HSU_TRAPPED','FLAG_KALAY_REACHED','FLAG_COLOSSO_OVER','FLAG_DARK_KEGARE_MET',FLAG]
+        expected=' && '.join(['GameFlag_Get('+v+')' for v in req]+['!GameFlag_Get('+v+')' for v in forbid]+['!(GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && GameFlag_Get(FLAG_MIA_PRESENT) && !GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF))'])
+>       run_c('#include <assert.h>\ntypedef int s32;\nenum{'+','.join(names)+'};\nstatic int bits;\nstatic int GameFlag_Get(int f){return (bits>>f)&1;}\n'+relief+gate+'\nint main(void){for(bits=0;bits<'+str(1<<len(names))+';bits++)assert(!!Xian_EmpyrorAvailable()==!!('+expected+'));return 0;}')
+
+tools/qa/test_round363_jezera_empyror.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/qa/test_pass295_continuity.py:15: in run_c
+    subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ash365/games/tbs/src/scene', ...],)
+kwargs = {}
+process = <Popen: returncode: 1 args: ['cc', '-std=c99', '-Wall', '-Werror', '-I', '/t...>
+stdout = None, stderr = None, retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ash365/games/tbs/src/scene', '/tmp/tmpilr2ftni/test.c', '-o', '/tmp/tmpilr2ftni/test']' returned non-zero exit status 1.
+
+/usr/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/tmp/tmpilr2ftni/test.c:35:12: error: redefinition of ‘Xian_ReliefAvailable’
+   35 | static s32 Xian_ReliefAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c:6:12: note: previous definition of ‘Xian_ReliefAvailable’ with type ‘s32(void)’ {aka ‘int(void)’}
+    6 | static s32 Xian_ReliefAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c: In function ‘Xian_ReliefAvailable’:
+/tmp/tmpilr2ftni/test.c:37:20: error: implicit declaration of function ‘FLAG_IN_PARTY’ [-Wimplicit-function-declaration]
+   37 |       GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      |                    ^~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c:37:34: error: ‘MIA’ undeclared (first use in this function)
+   37 |       GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      |                                  ^~~
+/tmp/tmpilr2ftni/test.c:37:34: note: each undeclared identifier is reported only once for each function it appears in
+/tmp/tmpilr2ftni/test.c:43:1: error: control reaches end of non-void function [-Werror=return-type]
+   43 | }
+      | ^
+/tmp/tmpilr2ftni/test.c: At top level:
+/tmp/tmpilr2ftni/test.c:54:12: error: ‘Xian_JezeraAvailable’ defined but not used [-Werror=unused-function]
+   54 | static s32 Xian_JezeraAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c:46:12: error: ‘Xian_AjaAvailable’ defined but not used [-Werror=unused-function]
+   46 | static s32 Xian_AjaAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c:18:12: error: ‘Xian_AshKegareAvailable’ defined but not used [-Werror=unused-function]
+   18 | static s32 Xian_AshKegareAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpilr2ftni/test.c:6:12: error: ‘Xian_ReliefAvailable’ defined but not used [-Werror=unused-function]
+    6 | static s32 Xian_ReliefAvailable(void) {
+      |            ^~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+______________________ test_guard_and_generated_branches _______________________
+
+    def test_guard_and_generated_branches():
+        s=(SC/'xian.c').read_text();g=section('xian.c','static s32 Xian_EmpyrorAvailable(void)','const struct ActorTemplate *Xian_GetActorTemplates');e=section('xian.c','static void Xian_JezeraEmpyrorExchange(void)','static void Xian_TalkToReliefKegare')
+        terms=lambda t:set(re.findall(r'(!?)GameFlag_Get\((FLAG_\w+)\)',t))
+>       assert terms(e.split(') return;')[0])=={('' if neg else '!',f) for neg,f in terms(g)}
+E       AssertionError: assert {('', 'FLAG_A...EACHED'), ...} == {('', 'FLAG_A...FEATED'), ...}
+E         
+E         Extra items in the right set:
+E         ('', 'FLAG_JEZERA_KEGARE_XIAN_MET')
+E         ('!', 'FLAG_WEYARD_KEGARE_EARLY')
+E         ('', 'FLAG_ASH_KEGARE_XIAN_MET')
+E         ('', 'FLAG_DARK_ASH_JENNA_LAMAKAN_MET')
+E         ('!', 'FLAG_WEYARD_KEGARE_XIAN_RELIEF')
+E         ('!', 'FLAG_KOLIMA_CURSE_LIFTED')
+E         ('!', 'FLAG_WEYARD_ASH_EARLY')
+E         ('', 'FLAG_WEYARD_KEGARE_XIAN_RELIEF')
+E         ('!', 'FLAG_ALDERWATCH_AJA_INTRO_DONE')
+E         
+E         Full diff:
+E           {
+E               (
+E                   '',
+E                   'FLAG_ALTIN_MINE_FIRST_DRAIN',
+E               ),
+E               (
+E                   '',
+E         -         'FLAG_ASH_KEGARE_XIAN_MET',
+E         -     ),
+E         -     (
+E         -         '',
+E                   'FLAG_COLOSSO_OVER',
+E         -     ),
+E         -     (
+E         -         '',
+E         -         'FLAG_DARK_ASH_JENNA_LAMAKAN_MET',
+E               ),
+E               (
+E                   '',
+E                   'FLAG_DARK_KEGARE_MET',
+E               ),
+E               (
+E                   '',
+E                   'FLAG_HYDROS_STATUES_DEFEATED',
+E               ),
+E               (
+E                   '',
+E                   'FLAG_JEZERA_EMPYROR_XIAN_MET',
+E               ),
+E               (
+E                   '',
+E         -         'FLAG_JEZERA_KEGARE_XIAN_MET',
+E         -     ),
+E         -     (
+E         -         '',
+E                   'FLAG_KALAY_REACHED',
+E               ),
+E               (
+E                   '',
+E         -         'FLAG_WEYARD_KEGARE_XIAN_RELIEF',
+E         -     ),
+E         -     (
+E         -         '',
+E                   'FLAG_XIAN_HEARD_HSU_TRAPPED',
+E         -     ),
+E         -     (
+E         -         '!',
+E         -         'FLAG_ALDERWATCH_AJA_INTRO_DONE',
+E         -     ),
+E         -     (
+E         -         '!',
+E         -         'FLAG_KOLIMA_CURSE_LIFTED',
+E               ),
+E               (
+E                   '!',
+E                   'FLAG_MOONLIGHT_ATTACK_SEEN',
+E               ),
+E               (
+E                   '!',
+E                   'FLAG_SATUROS_BEATEN_AT_MERCURY',
+E               ),
+E               (
+E                   '!',
+E         -         'FLAG_WEYARD_ASH_EARLY',
+E         -     ),
+E         -     (
+E         -         '!',
+E         -         'FLAG_WEYARD_KEGARE_EARLY',
+E         -     ),
+E         -     (
+E         -         '!',
+E         -         'FLAG_WEYARD_KEGARE_XIAN_RELIEF',
+E         -     ),
+E         -     (
+E         -         '!',
+E                   'FLAG_WEYARD_PAIR_EARLY',
+E               ),
+E           }
+
+tools/qa/test_round363_jezera_empyror.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round363_jezera_empyror.py::test_exact_gate_exhaustive - subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '-I', '/tmp/ash365/games/tbs/src/scene', '/tmp/tmpilr2ftni/test.c', '-o', '/tmp/tmpilr2ftni/test']' returned non-zero exit status 1.
+FAILED tools/qa/test_round363_jezera_empyror.py::test_guard_and_generated_branches - AssertionError: assert {('', 'FLAG_A...EACHED'), ...} == {('', 'FLAG_A...FEATED'), ...}
+  
+  Extra items in the right set:
+  ('', 'FLAG_JEZERA_KEGARE_XIAN_MET')
+  ('!', 'FLAG_WEYARD_KEGARE_EARLY')
+  ('', 'FLAG_ASH_KEGARE_XIAN_MET')
+  ('', 'FLAG_DARK_ASH_JENNA_LAMAKAN_MET')
+  ('!', 'FLAG_WEYARD_KEGARE_XIAN_RELIEF')
+  ('!', 'FLAG_KOLIMA_CURSE_LIFTED')
+  ('!', 'FLAG_WEYARD_ASH_EARLY')
+  ('', 'FLAG_WEYARD_KEGARE_XIAN_RELIEF')
+  ('!', 'FLAG_ALDERWATCH_AJA_INTRO_DONE')
+  
+  Full diff:
+    {
+        (
+            '',
+            'FLAG_ALTIN_MINE_FIRST_DRAIN',
+        ),
+        (
+            '',
+  -         'FLAG_ASH_KEGARE_XIAN_MET',
+  -     ),
+  -     (
+  -         '',
+            'FLAG_COLOSSO_OVER',
+  -     ),
+  -     (
+  -         '',
+  -         'FLAG_DARK_ASH_JENNA_LAMAKAN_MET',
+        ),
+        (
+            '',
+            'FLAG_DARK_KEGARE_MET',
+        ),
+        (
+            '',
+            'FLAG_HYDROS_STATUES_DEFEATED',
+        ),
+        (
+            '',
+            'FLAG_JEZERA_EMPYROR_XIAN_MET',
+        ),
+        (
+            '',
+  -         'FLAG_JEZERA_KEGARE_XIAN_MET',
+  -     ),
+  -     (
+  -         '',
+            'FLAG_KALAY_REACHED',
+        ),
+        (
+            '',
+  -         'FLAG_WEYARD_KEGARE_XIAN_RELIEF',
+  -     ),
+  -     (
+  -         '',
+            'FLAG_XIAN_HEARD_HSU_TRAPPED',
+  -     ),
+  -     (
+  -         '!',
+  -         'FLAG_ALDERWATCH_AJA_INTRO_DONE',
+  -     ),
+  -     (
+  -         '!',
+  -         'FLAG_KOLIMA_CURSE_LIFTED',
+        ),
+        (
+            '!',
+            'FLAG_MOONLIGHT_ATTACK_SEEN',
+        ),
+        (
+            '!',
+            'FLAG_SATUROS_BEATEN_AT_MERCURY',
+        ),
+        (
+            '!',
+  -         'FLAG_WEYARD_ASH_EARLY',
+  -     ),
+  -     (
+  -         '!',
+  -         'FLAG_WEYARD_KEGARE_EARLY',
+  -     ),
+  -     (
+  -         '!',
+  -         'FLAG_WEYARD_KEGARE_XIAN_RELIEF',
+  -     ),
+  -     (
+  -         '!',
+            'FLAG_WEYARD_PAIR_EARLY',
+        ),
+    }
+2 failed, 25 passed in 1.19s

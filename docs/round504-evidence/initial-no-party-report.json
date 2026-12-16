@@ -1,0 +1,266 @@
+{
+  "scenario": "Kegare optional challenge accept, diagnostic Lalivero",
+  "rom_sha256": "523c79c6d786fa8e3f642a4dbebe99699eea69b29e102f45d10e4265f29f8003",
+  "elf_sha256": "0a7249788262c04d17a0b5fb6f56e20893ad93fad37ec5c7486bb60dcdc4dc52",
+  "scenario_sha256": "15f8aea97f281c8552d2635b26781db452a56016a496a8c6cf30655bb4b6554f",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      392,
+      336
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa2b",
+      "0xa21",
+      "0xa1c"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "actor_xz": {
+            "28": [
+              392,
+              312
+            ]
+          },
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 626,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 336.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "28": [
+          392.0,
+          312.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xa0f": 0,
+            "0x8b6": 0,
+            "0x8b7": 0,
+            "0x8ea": 0,
+            "0x8e9": 0,
+            "0xa2b": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8e9": 0,
+          "0x8ea": 0,
+          "0xa0f": 0,
+          "0xa2b": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 778,
+        "x": 392.0,
+        "y": 0.0,
+        "z": 330.5144348144531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "file": "FAIL-3.png",
+      "bad": [
+        "dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x0'}"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/scenarios/pass457-kegare-challenge-accept.json",
+  "status": "failed",
+  "current_step": {
+    "index": 3,
+    "step": {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 178,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 778,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 330.5144348144531,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 392.0,
+    "y": 0.0,
+    "z": 336.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 178,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 778,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 330.5144348144531,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x0'}"
+}

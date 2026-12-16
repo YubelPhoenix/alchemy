@@ -1,0 +1,14 @@
+.......................................................                  [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_atmosphereforge.py:61: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(out/'palette.png') as im: d['palette']=list(im.convert('RGB').getdata())
+
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/test_atmosphereforge.py:64: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(out/f'tiles_{letter}.png') as im: d['art'].append((im.width,[v&15 for v in im.getdata()]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+55 passed, 4 warnings in 9.80s

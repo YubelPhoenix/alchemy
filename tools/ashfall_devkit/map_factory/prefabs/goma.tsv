@@ -1,0 +1,14 @@
+# Goma library (map_020, the Goma Cave approach: tiered glade, ladders, waterfall). One tileset, so its animated water
+# keeps its own tile animation. Rectangles are screen cells; the terrace and waterfall ops set collision themselves and
+# use these prefabs as pictures only.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	grass	map_020	15	11	1	1				Goma meadow
+terrain	grass	map_020	20	16	1	1				Goma meadow
+terrain	grass	map_020	24	11	1	1				Goma meadow
+prefab	cliff	map_020	17	13	2	2	cliff,terrace		0	Goma earth face, a 2 x 2 repeat
+prefab	cliff_tall	map_020	17	12	2	3	cliff,terrace		0	Goma earth face with its grass rim, 2 x 3
+prefab	ladder	map_020	16	17	1	3	ladder,terrace		0	wooden ladder down a face (climb cells)
+prefab	rock	map_020	10	1	2	2	cliff,rock		0	tall rock wall above the falls, a 2 x 2 repeat
+prefab	falls	map_020	7	2	2	2	water,falls		0	falling water, a 2 x 2 repeat (animated in map_020's tileset)
+prefab	falls_pool	map_020	6	9	4	3	water,falls		0	the foam and pool where the falls land
+prefab	pool	map_020	6	16	4	2	water		0	open water below the pool, a 4 x 2 repeat

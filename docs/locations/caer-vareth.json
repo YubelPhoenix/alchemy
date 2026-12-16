@@ -1,0 +1,42 @@
+{
+ "id": "caer-vareth",
+ "name": "Caer Vareth — Varethia",
+ "group": "Settlements",
+ "tracker_known": "R221 ten maps (280–289), nine reciprocal interiors, twelve exterior actors, hearing based on Eldermere named/sealed witness, royal roll and writ flag; sixteen isolated diagnostics passed. Generic capital art remains unaccepted; no public entry or compiled icon.",
+ "tracker_next": "Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "purpose": "Capital civic authority and succession dispute.",
+ "player_objective": "Use Eldermere petition to pursue hearing, royal roll and Dunrath writ.",
+ "why_the_party_visits": "OPEN: develop and verify why the party visits; Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "entrances": "Nine reciprocal local doors passed; OPEN: public overworld placement.",
+ "exits": "Nine interior returns passed; OPEN: world exit/return.",
+ "required_progression": "OPEN: develop and verify required progression; Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "quest_and_puzzle_dependencies": "Hearing flags 0xb9b–0xb9d, witness branch 0xb99/0xb9a, no-petition guard; writ represented by flag.",
+ "npc_interactions": "Twelve exterior actors and square exchange; more distinct court, services and civilian consequences needed.",
+ "encounters": "OPEN: develop and verify encounters; Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "rewards": "Dunrath writ flag; no actual connected Citadel access yet.",
+ "environmental_animations": "OPEN: develop and verify environmental animations; Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "narrative_connections": "OPEN: develop and verify narrative connections; Develop civic ward, royal authority conflict, meaningful services and persecution/refuge consequences; connect the hearing to Dunrath and Eldermere, verify complete persistent chain and coordinate icon/location.",
+ "persistence": "OPEN: new hearing flags and writ Save/Continue and connected chain.",
+ "architecture_review": "Ten installed maps; generic Tolbi-style architecture and sparse civic spaces are not accepted. No compiled icon or public placement.",
+ "native_tests": [
+  {
+   "test": "Earned regional arrival-to-completion and Save/Continue",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  },
+  {
+   "test": "R221 nine doors, six independently initialized hearing interactions, square exchange",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/maritime-redevelopment/round221/README.md"
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "Full author visual approval pending; installed/candidate status as recorded above.",
+   "status": "open",
+   "evidence": "docs/maritime-redevelopment/round221/README.md"
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+  "round": 236,
+  "base": "3627b08509",
+  "runtime_commit": "b5e52a64b3229b7e8ffb10715c1e2143016010c7",
+  "reports": {
+    "seeded-exchange-final": {
+      "ok": true,
+      "steps": 39,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "error": null,
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      },
+      "scenario_file": "/tmp/ashfall-r218-recovered/tools/ashfall_devkit/runner/scenarios/pass459/round236/seeded-exchange.json"
+    },
+    "kegare-regression-final": {
+      "ok": true,
+      "steps": 36,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "error": null,
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      },
+      "scenario_file": "/tmp/ashfall-r218-recovered/tools/ashfall_devkit/runner/scenarios/pass459/round195/kegare-regression.json"
+    },
+    "connected-south-cell": {
+      "ok": true,
+      "steps": 57,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "error": null,
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware",
+        "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+      },
+      "scenario_file": "/tmp/ashfall-r218-recovered/tools/ashfall_devkit/runner/scenarios/pass459/round236/connected-south.json",
+      "crate_cell_assertion": {
+        "i": 23,
+        "step": {
+          "expect": {
+            "actor_near": {
+              "27": [
+                264,
+                408,
+                6
+              ]
+            }
+          }
+        },
+        "state": {
+          "flags": {},
+          "scene": 72,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 2801,
+          "x": 247.73199462890625,
+          "y": 0.0,
+          "z": 406.3929901123047,
+          "facing": 64000,
+          "coins": 0,
+          "hpMax": 30,
+          "ppMax": 13,
+          "hp": 30,
+          "pp": 13,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        },
+        "ok": true,
+        "actor_near": {
+          "27": [
+            261.61590576171875,
+            403.3164978027344
+          ]
+        }
+      },
+      "completion": {
+        "i": 56,
+        "step": {
+          "expect": {
+            "dialogue": "closed",
+            "flags": {
+              "0xa3f": 1
+            },
+            "actor_present": {
+              "3": false,
+              "26": false,
+              "27": false
+            }
+          }
+        },
+        "state": {
+          "flags": {
+            "0xa3f": 1
+          },
+          "scene": 72,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 629,
+          "x": 276.73876953125,
+          "y": 0.0,
+          "z": 406.3102111816406,
+          "facing": 51456,
+          "coins": 0,
+          "hpMax": 30,
+          "ppMax": 13,
+          "hp": 30,
+          "pp": 13,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        },
+        "ok": true,
+        "actor_present": {
+          "3": null,
+          "26": null,
+          "27": null
+        }
+      }
+    },
+    "connected-exchange": {
+      "ok": false,
+      "steps": 11,
+      "rom_sha256": "240de890d1a168d0db3968ff955d495f31d57bab33d5a541503bb22ac6a1ca66",
+      "elf_sha256": "29caf514f805f7bcb94c1476e7265bad18b587a751725ca6350a4be994396c06",
+      "error": "walk_to did not reach (408,344) within 2: (408.3,296.0)",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "scenario_file": "/tmp/ashfall-r218-recovered/tools/ashfall_devkit/runner/scenarios/pass459/round236/connected-exchange.json",
+      "failed_step": {
+        "i": 10,
+        "step": {
+          "walk_to": [
+            408,
+            344
+          ],
+          "tol": 2,
+          "budget": 80
+        },
+        "end": {
+          "flags": {},
+          "scene": 72,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 4871,
+          "x": 408.2554473876953,
+          "y": 0.0,
+          "z": 295.96888732910156,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 30,
+          "ppMax": 13,
+          "hp": 30,
+          "pp": 13,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        },
+        "trace": [
+          [
+            72,
+            408,
+            280
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            296
+          ],
+          [
+            72,
+            408,
+            282
+          ]
+        ],
+        "file": "FAIL-10.png",
+        "ok": false
+      }
+    },
+    "connected-south-final": {
+      "ok": false,
+      "steps": 24,
+      "rom_sha256": "e5daa0f2dd5c6a5d776a36a07bde4763bb7f7d5411c35baa5c41027944d1bec4",
+      "elf_sha256": "ac419614681b156d353d735e9f9f3274d0471898f04ab310451dc6f75e526a0e",
+      "error": "expect: actor 27 position [261.61590576171875, 403.3164978027344] != [261.75, 408]",
+      "evidence": {
+        "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+        "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+        "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+        "hardware": "NOT hardware"
+      },
+      "scenario_file": "/tmp/ashfall-r218-recovered/tools/ashfall_devkit/runner/scenarios/pass459/round236/connected-south.json",
+      "failed_step": {
+        "i": 23,
+        "step": {
+          "expect": {
+            "actor_xz": {
+              "27": [
+                261.75,
+                408
+              ]
+            }
+          }
+        },
+        "state": {
+          "flags": {},
+          "scene": 72,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 2801,
+          "x": 247.73199462890625,
+          "y": 0.0,
+          "z": 406.3929901123047,
+          "facing": 64000,
+          "coins": 0,
+          "hpMax": 30,
+          "ppMax": 13,
+          "hp": 30,
+          "pp": 13,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        },
+        "ok": false,
+        "actor_xz": {
+          "27": [
+            261.61590576171875,
+            403.3164978027344
+          ]
+        },
+        "file": "FAIL-23.png",
+        "bad": [
+          "actor 27 position [261.61590576171875, 403.3164978027344] != [261.75, 408]"
+        ]
+      }
+    }
+  },
+  "forges_final_exit": {
+    "map": 0,
+    "battle": 0,
+    "town": 0,
+    "asset": 0,
+    "world": 0,
+    "quest": 0,
+    "dun": 0,
+    "event": 0,
+    "campaign": 0
+  },
+  "ashcol_static_findings": 36,
+  "host_tests": "5 passed (two R203 historical guards anchored at original R203 commit; three new live scope checks)",
+  "initial_tool_failures": [
+    "Map Factory view map_072: map bounds must start at 0,0",
+    "Assetforge harvest map_072: map bounds must start at 0,0"
+  ],
+  "replay": {
+    "scenario": "connected-south-cell",
+    "frames": 109,
+    "first": 4400,
+    "last": 5048,
+    "step": 6,
+    "exact_endpoint": true,
+    "audio": false
+  }
+}

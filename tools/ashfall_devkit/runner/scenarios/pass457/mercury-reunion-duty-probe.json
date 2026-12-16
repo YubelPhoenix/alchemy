@@ -1,0 +1,47 @@
+{
+  "name": "mercury-reunion-duty-probe",
+  "note": "Diagnostic attempt at reunion entrance 22; native Continue may skip cutscene; only visual captures can establish new lines. No prior battle claimed.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MercuryLighthouseAerie",
+    "entrance": 22,
+    "xz": [
+      256,
+      208
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x880",
+      "0x881",
+      "0x109"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 3
+    },
+    {
+      "shot": "reunion-initial"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x880": 1,
+          "0x881": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "shot": "reunion-complete"
+    }
+  ]
+}

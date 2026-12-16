@@ -1,0 +1,115 @@
+{
+  "prior_records": 1160,
+  "summary": {
+    "total": 1169,
+    "included_report_bytes": 915,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 854,
+      "failed": 288,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence. Pass459 Parish TLA art 1158\u20131160: exact-build connected hearing and two local traversal/visual captures. Rejected preview and initial bank invocation retained separately. Pass459 wage retry/QoL 1161\u20131169: eight exact-build native diagnostic passes, one input-limit failure retained; cursor trace and build logs supplementary. Historical archives remain required."
+  },
+  "new_records": [
+    {
+      "index": 1161,
+      "sha256": "7d37d38d4c9f085ac14cc6a64350ae08f87ed6e3b01cbbf58785cd6f2261aa9c",
+      "scenario": "wage-retry-accept",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-retry-accept/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1162,
+      "sha256": "05b9a69503efb6cdf4188fd8c41737a23b3a0743e4c74e49c848691c62b97198",
+      "scenario": "wage-retry-decline",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-retry-decline/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1163,
+      "sha256": "a82c9c25d7eac0f97385e215fa8230605be5d2e3b7d1dd9f8095726bcb154dad",
+      "scenario": "wage-retry-closed",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-retry-closed/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1164,
+      "sha256": "dd188b48140805978dd2a4f5a5474eb78038dd468d903da1db516fce71e1cacc",
+      "scenario": "wage-retry-unearned",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-retry-unearned/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1165,
+      "sha256": "64a313a7c83ad5e4a9477cefaa314bd338aa1b6b790b43ad1d033a8435653022",
+      "scenario": "wage-retry-claimed",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-retry-claimed/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1166,
+      "sha256": "f4e8857060f8d4a1406e741a32859eb948e79790bf3bd88bf18ef31ddc393cf3",
+      "scenario": "Pass458 Lamakan revealed trail direct approach, exact guard victory, clues and save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/qol-lamakan-step/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1167,
+      "sha256": "6bab33c1e2c01278ee66e0827ea971db64b1a2a2e084a25d681fca0dcc82308c",
+      "scenario": "Pass459 Tolbi mandatory approach and wage receipt (seeded diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/qol-aja-approach/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance."
+    },
+    {
+      "index": 1168,
+      "sha256": "c2ac0070992781eb185836fb6945c88b578b87662f0d9650a74faf695371d3cb",
+      "scenario": "wage-receipt-iodem-audience",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-receipt-iodem-audience/report.json",
+      "error": "until {'flags': {'0xa8a': 1}} not reached in 250 presses: ['flag 0xa8a != 1']",
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance. Actual post-Colosso accepted native save relocated, unrelated audience prerequisites patched; wage/witness flags unseeded. Initial input limit exhausted; trace and longer rerun show continued progression, not established softlock."
+    },
+    {
+      "index": 1169,
+      "sha256": "3adae51f3d81d864dba70a8661e653fdd46bdddc8850e37e160250e23f82c567",
+      "scenario": "wage-receipt-iodem-audience",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/wage-receipt-iodem-audience-final/report.json",
+      "error": null,
+      "evidence_tier": "Exact build; diagnostic starting save; ordinary controller inputs; not natural campaign acceptance. Actual post-Colosso accepted native save relocated, unrelated audience prerequisites patched; wage/witness flags unseeded. Independent order set with cargo account absent; dialogue closed."
+    }
+  ]
+}

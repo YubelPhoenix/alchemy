@@ -1,0 +1,13 @@
+{
+  "name":"Round90 Parish entrance avenue and lantern bases",
+  "note":"Diagnostic post-Kolima start. Ordinary inputs to test collision and route around the two new lantern bases; no natural campaign claim.",
+  "start":{"mode":"diagnostic","scene":"SceneId_ForsakenParish","entrance":1,"xz":[280,472],"flags":["0x96f","0x89f","0x8e2","0x845"]},
+  "steps":[
+    {"wait":2},{"expect":{"scene":"SceneId_ForsakenParish","near":[280,472,4]}},{"shot":"entry-lanterns"},
+    {"walk_to":[264,472],"tol":4,"budget":20},{"press":"LEFT","hold":0.45,"wait":0.2},{"expect":{"scene":"SceneId_ForsakenParish","near":[264,472,8]}},{"shot":"west-base-blocked"},
+    {"walk_to":[312,472],"tol":4,"budget":30},{"press":"RIGHT","hold":0.45,"wait":0.2},{"expect":{"scene":"SceneId_ForsakenParish","near":[312,472,8]}},{"shot":"east-base-blocked"},
+    {"walk_to":[280,472],"tol":4,"budget":30},{"walk_to":[280,424],"tol":5,"budget":30},{"shot":"north-of-entrance"},
+    {"walk_to":[232,424],"tol":5,"budget":30},{"shot":"west-grove"},{"walk_to":[344,424],"tol":5,"budget":40},{"shot":"east-grove"},
+    {"walk_to":[280,424],"tol":5,"budget":30},{"walk_to":[280,472],"tol":5,"budget":30},{"press":"DOWN","hold":0.8,"wait":2},{"expect":{"scene":"SceneId_WorldMap","near":[7530,1146,12]}},{"shot":"world-return"}
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "id": 8211,
+    "context": "MsgBabiPalaceMyFirstColossoWasSoExciting",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "My first Colosso!\\nI still remember\\nthat roar.{page_break}Even now I get\\nexcited when the\\nfinals begin.{end_wait}",
+    "after": "My first Colosso was\\nso exciting!{page_break}I bet the battles will get\\npretty heated this year.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceMyFirstColossoWasSoExciting\"\nmsgid \"08211\"\nmsgstr \"\"\n\"My first Colosso!\\n\"\n\"I still remember\\n\"\n\"that roar.{page_break}Even now I get\\n\"\n\"excited when the\\n\"\n\"finals begin.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceMyFirstColossoWasSoExciting\"\nmsgid \"08211\"\nmsgstr \"My first Colosso was\\nso exciting!{page_break}I bet the battles will get\\npretty heated this year.{end_wait}\""
+  },
+  {
+    "id": 8306,
+    "context": "MsgColosseumEntranceWhatFantasticPhysiquesWhyIfI",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Look at the size of them! I\\nused to be built like that.\\nMore or less.{end_wait}",
+    "after": "What fantastic physiques!\\nWhy, if I were\\nyounger...{end_wait}",
+    "before_block": "msgctxt \"MsgColosseumEntranceWhatFantasticPhysiquesWhyIfI\"\nmsgid \"08306\"\nmsgstr \"\"\n\"Look at the size of them! I\\n\"\n\"used to be built like that.\\n\"\n\"More or less.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColosseumEntranceWhatFantasticPhysiquesWhyIfI\"\nmsgid \"08306\"\nmsgstr \"What fantastic physiques!\\nWhy, if I were\\nyounger...{end_wait}\""
+  },
+  {
+    "id": 8508,
+    "context": "MsgColossoRiverThisYearsFinalsAreIncredibleThis",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "The crowd is louder\\nthan ever this year.\\nI hope no one gets hurt.{end_wait}",
+    "after": "This year's finals are\\nincredible. This atmosphere\\ncan't be beat!{end_wait}",
+    "before_block": "msgctxt \"MsgColossoRiverThisYearsFinalsAreIncredibleThis\"\nmsgid \"08508\"\nmsgstr \"The crowd is louder\\nthan ever this year.\\nI hope no one gets hurt.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoRiverThisYearsFinalsAreIncredibleThis\"\nmsgid \"08508\"\nmsgstr \"This year's finals are\\nincredible. This atmosphere\\ncan't be beat!{end_wait}\""
+  },
+  {
+    "id": 8509,
+    "context": "MsgColossoRiverMovingSuchAHugeRockMust",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "That rock is heavy.\\nOne slip, and a man\\ncould break his hand.{end_wait}",
+    "after": "Moving such a huge rock\\nmust be a real\\nworkout.{end_wait}",
+    "before_block": "msgctxt \"MsgColossoRiverMovingSuchAHugeRockMust\"\nmsgid \"08509\"\nmsgstr \"That rock is heavy.\\nOne slip, and a man\\ncould break his hand.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoRiverMovingSuchAHugeRockMust\"\nmsgid \"08509\"\nmsgstr \"Moving such a huge rock\\nmust be a real\\nworkout.{end_wait}\""
+  },
+  {
+    "id": 8510,
+    "context": "MsgColossoRiverTheresOnlyOneFinalAndThis",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "The finals come once\\na year. I should be\\nenjoying this more.{end_wait}",
+    "after": "There's only one final, and\\nthis is it. We're so\\nlucky to be here for it!{end_wait}",
+    "before_block": "msgctxt \"MsgColossoRiverTheresOnlyOneFinalAndThis\"\nmsgid \"08510\"\nmsgstr \"The finals come once\\na year. I should be\\nenjoying this more.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoRiverTheresOnlyOneFinalAndThis\"\nmsgid \"08510\"\nmsgstr \"There's only one final, and\\nthis is it. We're so\\nlucky to be here for it!{end_wait}\""
+  },
+  {
+    "id": 8515,
+    "context": "MsgColossoWallImAmazedPeopleCanActuallyCross",
+    "issues": "N1,N9",
+    "kind": "vanilla restoration",
+    "before": "One slip on those logs,\\nand the crowd will roar.\\nI pity the contestants.{end_wait}",
+    "after": "I'm amazed people can\\nactually cross the logs\\nwithout falling in!{end_wait}",
+    "before_block": "msgctxt \"MsgColossoWallImAmazedPeopleCanActuallyCross\"\nmsgid \"08515\"\nmsgstr \"One slip on those logs,\\nand the crowd will roar.\\nI pity the contestants.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoWallImAmazedPeopleCanActuallyCross\"\nmsgid \"08515\"\nmsgstr \"I'm amazed people can\\nactually cross the logs\\nwithout falling in!{end_wait}\""
+  },
+  {
+    "id": 8519,
+    "context": "MsgColossoLogICantSeeAnythingWhenIm",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I can't see a thing\\nwhen I face this way.{page_break}I took the job so I\\ncould watch the finals.\\nSo much for that.{end_wait}",
+    "after": "I can't see anything\\nwhen I'm facing\\nbackward!{page_break}I only took this\\njob so I could see\\nthe finals!{end_wait}",
+    "before_block": "msgctxt \"MsgColossoLogICantSeeAnythingWhenIm\"\nmsgid \"08519\"\nmsgstr \"I can't see a thing\\nwhen I face this way.{page_break}I took the job so I\\ncould watch the finals.\\nSo much for that.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoLogICantSeeAnythingWhenIm\"\nmsgid \"08519\"\nmsgstr \"I can't see anything\\nwhen I'm facing\\nbackward!{page_break}I only took this\\njob so I could see\\nthe finals!{end_wait}\""
+  },
+  {
+    "id": 8520,
+    "context": "MsgColossoLogItsNotVeryExcitingWorkBut",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I do my best, but no one\\nnotices the work that\\nkeeps these trials going.{page_break}Does anyone ever\\ncheer for us?{end_wait}",
+    "after": "It's not very exciting\\nwork, but in my own\\nway, I do my best.{page_break}Isn't there anyone\\nto cheer for me?{end_wait}",
+    "before_block": "msgctxt \"MsgColossoLogItsNotVeryExcitingWorkBut\"\nmsgid \"08520\"\nmsgstr \"I do my best, but no one\\nnotices the work that\\nkeeps these trials going.{page_break}Does anyone ever\\ncheer for us?{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoLogItsNotVeryExcitingWorkBut\"\nmsgid \"08520\"\nmsgstr \"It's not very exciting\\nwork, but in my own\\nway, I do my best.{page_break}Isn't there anyone\\nto cheer for me?{end_wait}\""
+  },
+  {
+    "id": 8522,
+    "context": "MsgColossoLogIWasUpAllNightTrying",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "I stayed up all night\\nlearning these stages.{page_break}I must not give anyone\\nthe wrong instructions.{end_wait}",
+    "after": "I was up all night trying\\nto memorize these stage\\ndescriptions.{page_break}I've got 'em down pat!{end_wait}",
+    "before_block": "msgctxt \"MsgColossoLogIWasUpAllNightTrying\"\nmsgid \"08522\"\nmsgstr \"I stayed up all night\\nlearning these stages.{page_break}I must not give anyone\\nthe wrong instructions.{end_wait}\"",
+    "after_block": "msgctxt \"MsgColossoLogIWasUpAllNightTrying\"\nmsgid \"08522\"\nmsgstr \"I was up all night trying\\nto memorize these stage\\ndescriptions.{page_break}I've got 'em down pat!{end_wait}\""
+  },
+  {
+    "id": 8866,
+    "context": "MsgBabiPalaceIveLostAllMyEnthusiasmSince",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "Since Colosso ended, the\\ncity has gone quiet.\\nI miss the crowds.{page_break}I never thought I would\\nmiss the sound of people\\ncheering for blood.{end_wait}",
+    "after": "I've lost all my enthusiasm\\nsince Colosso ended.{page_break}I can't wait until\\nnext year's festival!{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceIveLostAllMyEnthusiasmSince\"\nmsgid \"08866\"\nmsgstr \"\"\n\"Since Colosso ended, the\\n\"\n\"city has gone quiet.\\n\"\n\"I miss the crowds.{page_break}I never thought I would\\n\"\n\"miss the sound of people\\n\"\n\"cheering for blood.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceIveLostAllMyEnthusiasmSince\"\nmsgid \"08866\"\nmsgstr \"I've lost all my enthusiasm\\nsince Colosso ended.{page_break}I can't wait until\\nnext year's festival!{end_wait}\""
+  },
+  {
+    "id": 9041,
+    "context": "MsgBabiPalaceIfSomethingHappensToBabiWhat",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "If Babi dies, what becomes\\nof Tolbi? No one speaks\\nof what follows him.{page_break}I fear the answer is\\nthat nothing here will\\nchange for the better.{end_wait}",
+    "after": "If something happens to\\nBabi, what will become of\\nTolbi?{page_break}Just thinking about\\nit frightens me.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceIfSomethingHappensToBabiWhat\"\nmsgid \"09041\"\nmsgstr \"\"\n\"If Babi dies, what becomes\\n\"\n\"of Tolbi? No one speaks\\n\"\n\"of what follows him.{page_break}I fear the answer is\\n\"\n\"that nothing here will\\n\"\n\"change for the better.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceIfSomethingHappensToBabiWhat\"\nmsgid \"09041\"\nmsgstr \"If something happens to\\nBabi, what will become of\\nTolbi?{page_break}Just thinking about\\nit frightens me.{end_wait}\""
+  },
+  {
+    "id": 10673,
+    "context": "MsgBabiPalaceTheresNothingInThereItsCompletely",
+    "issues": "N1,N4,N9",
+    "kind": "vanilla restoration",
+    "before": "The room is dark.\\nOnly a few old dice\\nlie scattered inside.{page_break}Someone spent a long\\ntime here, and lost\\nmore than a game.{end_wait}",
+    "after": "There's nothing in there.\\nIt's completely dark\\ninside.{page_break}There are lots of used\\ndice rolling around.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceTheresNothingInThereItsCompletely\"\nmsgid \"10673\"\nmsgstr \"\"\n\"The room is dark.\\n\"\n\"Only a few old dice\\n\"\n\"lie scattered inside.{page_break}Someone spent a long\\n\"\n\"time here, and lost\\n\"\n\"more than a game.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceTheresNothingInThereItsCompletely\"\nmsgid \"10673\"\nmsgstr \"There's nothing in there.\\nIt's completely dark\\ninside.{page_break}There are lots of used\\ndice rolling around.{end_wait}\""
+  },
+  {
+    "id": 10674,
+    "context": "MsgBabiPalaceTheresAHeadbandItSaysNever",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "A headband. Its words\\nare nearly worn away:\\nHold fast until the bell.{end_wait}",
+    "after": "There's a headband.{page_break}It says... \\\"Never give\\nup! Go for the win!\\\"{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceTheresAHeadbandItSaysNever\"\nmsgid \"10674\"\nmsgstr \"\"\n\"A headband. Its words\\n\"\n\"are nearly worn away:\\n\"\n\"Hold fast until the bell.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceTheresAHeadbandItSaysNever\"\nmsgid \"10674\"\nmsgstr \"There's a headband.{page_break}It says... \\\"Never give\\nup! Go for the win!\\\"{end_wait}\""
+  },
+  {
+    "id": 10675,
+    "context": "MsgBabiPalaceTheresABookEntitledTheHeart",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "A book titled The\\nFighter's Discipline.{page_break}Its advice is simple:\\nFight hard. Leave your\\nmoney out of the wagers.{end_wait}",
+    "after": "There's a book entitled\\n\\\"The Heart of the\\nColosso Warrior.\\\"{page_break}\\\"Do your best! Do not\\nbet on Lucky Guess!\\\"\\n...So the book says.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceTheresABookEntitledTheHeart\"\nmsgid \"10675\"\nmsgstr \"\"\n\"A book titled The\\n\"\n\"Fighter's Discipline.{page_break}Its advice is simple:\\n\"\n\"Fight hard. Leave your\\n\"\n\"money out of the wagers.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceTheresABookEntitledTheHeart\"\nmsgid \"10675\"\nmsgstr \"There's a book entitled\\n\\\"The Heart of the\\nColosso Warrior.\\\"{page_break}\\\"Do your best! Do not\\nbet on Lucky Guess!\\\"\\n...So the book says.{end_wait}\""
+  },
+  {
+    "id": 10677,
+    "context": "MsgBabiPalaceTheresABookEntitledBecomeA",
+    "issues": "N1,N2,N9",
+    "kind": "vanilla restoration",
+    "before": "A book: Become Strong\\nin Twelve Easy Steps.{page_break}The pages are full of\\nexercises and promises.\\nMost are underlined.{end_wait}",
+    "after": "There's a book entitled\\n\\\"Become a Macho Man in\\nTwelve Easy Steps!\\\"{page_break}All these warriors seem\\nto like weight training.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceTheresABookEntitledBecomeA\"\nmsgid \"10677\"\nmsgstr \"\"\n\"A book: Become Strong\\n\"\n\"in Twelve Easy Steps.{page_break}The pages are full of\\n\"\n\"exercises and promises.\\n\"\n\"Most are underlined.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceTheresABookEntitledBecomeA\"\nmsgid \"10677\"\nmsgstr \"There's a book entitled\\n\\\"Become a Macho Man in\\nTwelve Easy Steps!\\\"{page_break}All these warriors seem\\nto like weight training.{end_wait}\""
+  },
+  {
+    "id": 10678,
+    "context": "MsgBabiPalaceHeyItsBabisDiaryItReads",
+    "issues": "N2,N7,N9",
+    "kind": "vanilla restoration",
+    "before": "Babi's diary.{page_break}The last entry is brief:\\n\"I do not know if I\\nwill see another year.\"{end_wait}",
+    "after": "Hey, it's Babi's Diary!{page_break}It reads...\\n\\\"This Colosso may\\nbe my last...\\\"{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceHeyItsBabisDiaryItReads\"\nmsgid \"10678\"\nmsgstr \"Babi's diary.{page_break}The last entry is brief:\\n\"I do not know if I\\nwill see another year.\"{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceHeyItsBabisDiaryItReads\"\nmsgid \"10678\"\nmsgstr \"Hey, it's Babi's Diary!{page_break}It reads...\\n\\\"This Colosso may\\nbe my last...\\\"{end_wait}\""
+  },
+  {
+    "id": 8975,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "I needed more draught.\\nEvery voyage failed\\nto reach Lemuria.{end_wait}",
+    "after": "Not one. And each voyage\\ncost me more than gold.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"08975\"\nmsgstr \"\"\n\"I needed more draught.\\n\"\n\"Every voyage failed\\n\"\n\"to reach Lemuria.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"08975\"\nmsgstr \"Not one. And each voyage\\ncost me more than gold.{end_wait}\""
+  },
+  {
+    "id": 8979,
+    "context": "message",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "I kept searching\\nas my supply ran low.\\nIt was never enough.{end_wait}",
+    "after": "I thought I had time.\\nYou saw how wrong I was.{end_wait}",
+    "before_block": "msgctxt \"message\"\nmsgid \"08979\"\nmsgstr \"\"\n\"I kept searching\\n\"\n\"as my supply ran low.\\n\"\n\"It was never enough.{end_wait}\"",
+    "after_block": "msgctxt \"message\"\nmsgid \"08979\"\nmsgstr \"I thought I had time.\\nYou saw how wrong I was.{end_wait}\""
+  },
+  {
+    "id": 9040,
+    "context": "MsgBabiPalaceIWishIHadMetYou",
+    "issues": "N2,N3,N7",
+    "kind": "editorial revision",
+    "before": "I wish we had met sooner,\\n{actor_name:1}. Perhaps\\nthings might differ.{page_break}But some roads close\\nlong before we see\\nwhere they lead.{end_wait}",
+    "after": "Had you come a year\\nsooner, {actor_name:1},\\nI might have sailed too.{end_wait}",
+    "before_block": "msgctxt \"MsgBabiPalaceIWishIHadMetYou\"\nmsgid \"09040\"\nmsgstr \"\"\n\"I wish we had met sooner,\\n\"\n\"{actor_name:1}. Perhaps\\n\"\n\"things might differ.{page_break}But some roads close\\n\"\n\"long before we see\\n\"\n\"where they lead.{end_wait}\"",
+    "after_block": "msgctxt \"MsgBabiPalaceIWishIHadMetYou\"\nmsgid \"09040\"\nmsgstr \"Had you come a year\\nsooner, {actor_name:1},\\nI might have sailed too.{end_wait}\""
+  },
+  {
+    "id": 12874,
+    "context": "MsgWeyardShebaRequestOffer",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "If someone out there\\nhelps missing people,\\ntell them about me.{page_break}But not my name.\\nI don't want anyone\\npunished for helping.{end_wait}",
+    "after": "Do you know anyone who\\nlooks for missing people?{page_break}Tell them I want to go\\nhome. Please, no names.\\nThe guards might hear.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardShebaRequestOffer\"\nmsgid \"12874\"\nmsgstr \"If someone out there\\nhelps missing people,\\ntell them about me.{page_break}But not my name.\\nI don't want anyone\\npunished for helping.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardShebaRequestOffer\"\nmsgid \"12874\"\nmsgstr \"Do you know anyone who\\nlooks for missing people?{page_break}Tell them I want to go\\nhome. Please, no names.\\nThe guards might hear.{end_wait}\""
+  },
+  {
+    "id": 12876,
+    "context": "MsgWeyardShebaRequestAccept",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "Thank you. Tell them\\nsomeone here wants\\nto be heard.{end_wait}",
+    "after": "Thank you. Tell them\\nI am still here.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardShebaRequestAccept\"\nmsgid \"12876\"\nmsgstr \"Thank you. Tell them\\nsomeone here wants\\nto be heard.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardShebaRequestAccept\"\nmsgid \"12876\"\nmsgstr \"Thank you. Tell them\\nI am still here.{end_wait}\""
+  },
+  {
+    "id": 12880,
+    "context": "MsgWeyardSarahShebaPromise",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "Then no names.\\nI'll listen to the\\npeople who came here.{page_break}No one should have\\nto give up their home\\nto be heard.{end_wait}",
+    "after": "Then no names.\\nI can ask around without\\nputting her in danger.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahShebaPromise\"\nmsgid \"12880\"\nmsgstr \"Then no names.\\nI'll listen to the\\npeople who came here.{page_break}No one should have\\nto give up their home\\nto be heard.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahShebaPromise\"\nmsgid \"12880\"\nmsgstr \"Then no names.\\nI can ask around without\\nputting her in danger.{end_wait}\""
+  },
+  {
+    "id": 12894,
+    "context": "MsgWeyardSarahShebaPromiseLate",
+    "issues": "N2,N3,N8",
+    "kind": "editorial revision",
+    "before": "Then no names.\\nI will ask the people\\nwho live here.{page_break}I will respect her wish\\nwhile I search.{end_wait}",
+    "after": "Then no names.\\nI will start with the\\npeople of Lalivero.{end_wait}",
+    "before_block": "msgctxt \"MsgWeyardSarahShebaPromiseLate\"\nmsgid \"12894\"\nmsgstr \"Then no names.\\nI will ask the people\\nwho live here.{page_break}I will respect her wish\\nwhile I search.{end_wait}\"",
+    "after_block": "msgctxt \"MsgWeyardSarahShebaPromiseLate\"\nmsgid \"12894\"\nmsgstr \"Then no names.\\nI will start with the\\npeople of Lalivero.{end_wait}\""
+  }
+]

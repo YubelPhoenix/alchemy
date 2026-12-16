@@ -1,0 +1,129 @@
+{
+ "name": "alderwatch_reward_and_save",
+ "note": "needs the quest ROM. Fixture: accepted+delivered flags (diagnostic).",
+ "requires_symbols": [
+  "MsgHerbRunOffer"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AlderwatchItemShop",
+  "entrance": 1,
+  "xz": [
+   72,
+   184
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11",
+   "0xa6a",
+   "0xa6b"
+  ],
+  "coins": 100
+ },
+ "steps": [
+  {
+   "walk_to": [
+    72,
+    140
+   ],
+   "tol": 5,
+   "budget": 25
+  },
+  {
+   "walk_to": [
+    145,
+    170
+   ],
+   "tol": 8,
+   "budget": 50
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "talk to the herbalist started"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 1,
+     "0xa6b": 1,
+     "0xa6c": 1
+    },
+    "coins": 150,
+    "dialogue": "closed"
+   },
+   "label": "reward collected once: +50 coins, done flag"
+  },
+  {
+   "shot": "rewarded"
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "repeat talk started"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6c": 1
+    },
+    "coins": 150,
+    "dialogue": "closed"
+   },
+   "label": "repeat talk: no second reward"
+  },
+  {
+   "native_save": {
+    "flags": [
+     "0xa6a",
+     "0xa6b",
+     "0xa6c"
+    ]
+   }
+  },
+  {
+   "reload": true
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchItemShop",
+    "flags": {
+     "0xa6a": 1,
+     "0xa6b": 1,
+     "0xa6c": 1
+    },
+    "coins": 150,
+    "dialogue": "closed"
+   },
+   "label": "after native save + reload: state persisted"
+  },
+  {
+   "shot": "after-reload"
+  }
+ ]
+}

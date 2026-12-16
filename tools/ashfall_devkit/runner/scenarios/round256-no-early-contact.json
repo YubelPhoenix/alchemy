@@ -1,0 +1,50 @@
+{
+  "name": "Round256 no-early-contact",
+  "note": "Seeded prior story flags; all interaction uses native controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      208,
+      432
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa1a"
+    ],
+    "clear": [
+      "0x96f",
+      "0xbaf",
+      "0x8db",
+      "0x8dc",
+      "0xa22"
+    ]
+  },
+  "requires_symbols": [
+    "MsgAjaCommanderCommanderDemand",
+    "MsgAjaCommanderQuartermasterAfter"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "12": false,
+          "10": true
+        },
+        "flags": {
+          "0xbaf": 0
+        }
+      }
+    },
+    {
+      "shot": "no-early-contact"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "scenario": "R344 Dunrath Pre-rescue",
+  "rom_sha256": "95c40b04cb1a003957c1d7e820b00ac0eaf3f1261216e55122c91d822d329810",
+  "elf_sha256": "59722fec8d216324edfca8c9a8199e4d10ca2d861fa8d431555d9ac605cf8a3f",
+  "scenario_sha256": "59bdbc5157c5550596cc538c455ae092611fdd06be1ded8c3456678addc97338",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadDunrathCitadelF3",
+    "entrance": 1,
+    "xz": [
+      680,
+      480
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xbb6"
+    ],
+    "clear": [
+      "0xbb8",
+      "0xbb7"
+    ],
+    "shortcut_r": "0x8e",
+    "coins": 200,
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "free": true,
+        "max": 20,
+        "wait": 0.65,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 4
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xbb7": 0,
+            "0xbb8": 0
+          },
+          "item_count": {
+            "0xe3": 0
+          },
+          "coins": 200
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbb7": 0,
+          "0xbb8": 0
+        },
+        "scene": 307,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 984,
+        "x": 680.0,
+        "y": 0.0,
+        "z": 483.4794158935547,
+        "facing": 16384,
+        "coins": 200,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "not-rescued"
+      },
+      "file": "not-rescued.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r344-progression/Pre-rescue.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 307,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 680.0,
+    "y": 0.0,
+    "z": 480.0,
+    "facing": 0,
+    "coins": 200,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 11,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 307,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 984,
+      "x": 680.0,
+      "y": 0.0,
+      "z": 483.4794158935547,
+      "facing": 16384,
+      "coins": 200,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 11,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "21cb16d3dd1dbfe060671fe4db2ab60a4fa6cf3972a50f5dedafc210036eedf3",
+    "inputs": 44
+  }
+}

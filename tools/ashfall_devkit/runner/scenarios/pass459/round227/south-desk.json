@@ -1,0 +1,66 @@
+{
+  "name": "Round227 south-desk native collision probe",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      72,
+      248
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92",
+      "0xb93"
+    ],
+    "clear": [
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "x": {
+          "min": 70,
+          "max": 74
+        },
+        "z": {
+          "min": 246,
+          "max": 250
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "z": {
+          "min": 240,
+          "max": 255
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

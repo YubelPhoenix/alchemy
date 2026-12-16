@@ -1,0 +1,127 @@
+diff --git a/games/tbs/src/game/ashfall_lighting.c b/games/tbs/src/game/ashfall_lighting.c
+index 40a23d7adf..ceab536840 100644
+--- a/games/tbs/src/game/ashfall_lighting.c
++++ b/games/tbs/src/game/ashfall_lighting.c
+@@ -46,13 +46,25 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+                                          unsigned policy) {
+   /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
+    * by a visible-pixel audit. No other map gets this slot by default. */
+-  unsigned day = work->palette[i], sunset, night;
++  unsigned day = work->palette[i], sunset, night, r, g, b, lum, sr;
+   unsigned emissive = policy == 2 && i == 95;
+   if (!level) return day;
+-  sunset = policy == 3 ? AshfallOutdoor_Color(day, 3) : AshfallTown_Color(day, 3, emissive);
++  r = day & 31; g = (day >> 5) & 31; b = (day >> 10) & 31;
++  /* RGB555 luminance numerator is 3..220. This reciprocal is exact
++   * throughout that range; avoid the ARM7 software divide per color.
++   * Endpoints need no division-by-six interpolation. */
++  lum = ((2*r + 4*g + b + 3)*293u) >> 11;
++  sr = (13*r + 4*lum + 8) >> 4;
++  if (sr > 31) sr = 31;
++  sunset = emissive ? (30u | (21u << 5) | (9u << 10)) :
++    sr | (((11*g + lum + 8) >> 4) << 5) | (((9*b + 2*lum + 8) >> 4) << 10);
+   if (level <= 128u)
+     return AshfallBattle_Mix(day, sunset, AshfallBattle_Ease(level));
+-  night = policy == 3 ? AshfallOutdoor_Color(day, 6) : AshfallTown_Color(day, 6, emissive);
++  if (emissive) night = 31u | (25u << 5) | (11u << 10);
++  else if (policy == 3)
++    night = ((3*r + 3*lum + 8) >> 4) | (((4*g + 4*lum + 8) >> 4) << 5) |
++      (((6*b + 8*lum + 8) >> 4) << 10);
++  else night = ((9*r + 8) >> 4) | (((11*g + 8) >> 4) << 5) | (((12*b + 8) >> 4) << 10);
+   return AshfallBattle_Mix(sunset, night, AshfallBattle_Ease(level-128u));
+ }
+ 
+@@ -68,6 +80,19 @@ static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
+   }
+ }
+ 
++/* Exactly the engine's signed channel division for a 16-frame fade,
++ * without 1344 software division calls. Preserve all channels, including
++ * a pending OBJ target, and let the existing VBlank task show the fade. */
++static void AshfallTown_StartAmbientFade(struct PaletteFade *work) {
++  unsigned i;
++  work->duration = 16;
++  work->step = 0;
++  for (i = 0; i < 3u*2u*COLOR_HALF; ++i) {
++    int diff = (s16)work->target[i] - (s16)work->current[i];
++    work->delta[i] = diff < 0 ? -((-diff) >> 4) : diff >> 4;
++  }
++}
++
+ /* A clock change may replace only a settled, previously ambient target.
+  * Explicit script tints keep ownership until the engine requests NONE again.
+  * Source palette, OBJ targets, hardware blend and animation scripts are
+@@ -76,7 +101,7 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
+   struct PaletteFade *work = gPaletteFadeWork;
+   unsigned policy = AshfallTown_Policy();
+   unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
+-  unsigned i, c;
++  unsigned i, c, changed = 0;
+   if (!policy || !work || *lastLevel == level || work->duration) return;
+   for (i = 1; i < COLOR_HALF; ++i) {
+     c = AshfallTown_PaletteEntry(work, i, *lastLevel, policy);
+@@ -86,9 +111,19 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
+       *lastLevel = level;
+       return;
+     }
++    if (!changed && c != AshfallTown_PaletteEntry(work, i, level, policy)) changed = 1;
++  }
++  /* RGB555 quantization creates plateaus. Do not start a full BG/OBJ
++   * fade if every visible color is identical; include the backdrop in
++   * the change check. */
++  c = AshfallTown_PaletteEntry(work, 0, level, policy);
++  if (work->target[0] != (c & 0x7c00) ||
++      work->target[1] != ((c & 0x3e0) << 5) ||
++      work->target[2] != ((c & 31) << 10)) changed = 1;
++  if (changed) {
++    AshfallTown_BuildAmbient(work, work->target, level, policy);
++    AshfallTown_StartAmbientFade(work);
+   }
+-  AshfallTown_BuildAmbient(work, work->target, level, policy);
+-  PaletteFade_StartInterpolation(16);
+   *lastLevel = level;
+ }
+ 
+diff --git a/tools/ashfall_devkit/test_lighting_audit.py b/tools/ashfall_devkit/test_lighting_audit.py
+index 3ead309cff..a6d785f46a 100644
+--- a/tools/ashfall_devkit/test_lighting_audit.py
++++ b/tools/ashfall_devkit/test_lighting_audit.py
+@@ -24,3 +24,38 @@ def test_compiled_engine_lighting_parity():
+     assert r['legacy_dawn_mismatches']==10784
+     assert r['clock_enabled_source'] is True
+     assert r['native_status']=='unverified' and r['visual_acceptance']=='not_evaluated'
++
++
++def test_ambient_fade_signed_delta_equivalence(tmp_path):
++    import ctypes
++    import subprocess
++    import random
++    from atmosphere.lighting_audit import SOURCE
++    source=(profile.ROOT/SOURCE).read_text()
++    start=source.index('static void AshfallTown_StartAmbientFade(')
++    end=source.index('\n/* A clock change',start)
++    code='''typedef short s16;
++#define COLOR_HALF 224
++struct PaletteFade {unsigned short current[1344], target[1344], delta[1344]; signed char duration,step;};
++'''+source[start:end]+'''
++void test_fade(struct PaletteFade *work) {AshfallTown_StartAmbientFade(work);}
++'''
++    c=tmp_path/'fade.c';c.write_text(code);so=tmp_path/'fade.so'
++    subprocess.run(['cc','-std=c89','-Wall','-Werror','-shared','-fPIC','-O2',str(c),'-o',str(so)],check=True)
++    class Work(ctypes.Structure):
++        _fields_=[(k,ctypes.c_ushort*1344) for k in ('current','target','delta')]+[(k,ctypes.c_byte) for k in ('duration','step')]
++    f=ctypes.CDLL(str(so)).test_fade;f.argtypes=[ctypes.POINTER(Work)];f.restype=None
++    w=Work(); rng=random.Random(421)
++    # Full signed-channel difference range, including non-RGB intermediate states.
++    for first in range(-65535,65536,1344):
++        expected=[]
++        for i in range(1344):
++            d=min(65535,first+i);a=max(-32768,-32768-d);b=a+d
++            w.current[i]=a&65535;w.target[i]=b&65535
++            expected.append(int(d/16)&65535)
++        f(ctypes.byref(w));assert list(w.delta)==expected
++        assert (w.duration,w.step)==(16,0)
++    for i in range(1344):w.current[i]=rng.randrange(65536);w.target[i]=rng.randrange(65536)
++    a=list(w.current);b=list(w.target);f(ctypes.byref(w))
++    assert list(w.current)==a and list(w.target)==b
++    assert list(w.delta)==[int((ctypes.c_short(y).value-ctypes.c_short(x).value)/16)&65535 for x,y in zip(a,b)]

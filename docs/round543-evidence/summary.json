@@ -1,0 +1,25 @@
+{
+  "base": "e235f9b24854d5d7e9cda1e1f1f921ecf6f352d4",
+  "rom_sha256": "edc79d5955f46b0fd7cbaf6273045f5cc30bc9eeb112cfcaa81c456fb55294ae",
+  "elf_sha256": "0a163a2365fd2cccdfd5527ed0a8a1a2f486129a174efea23dea37c341cb2762",
+  "scope": "Post-defense diagnostic only. Corrected four-member fixture; random encounters disabled for isolation (0x160). Premature water uses seeded item shortcut; actual cure uses native item menu; no production code or shared allocations changed. Connected traversal, confirmation, native save and repeat cured dialogue. Natural battle-to-cure, defeat/retry, and difficulty acceptance still open. No remote CI.",
+  "fixture_sha256": "be8360b8338ada52e144e9a1c360f8c8e6b5a2d642500e417ed71d5a6942d29e",
+  "native_steps": 64,
+  "exact_visual_replay_checks": 18,
+  "gif_samples": 640,
+  "focused_host_tests": 4,
+  "artifacts": {
+    "Ashfall-R543-native-overview.png": {
+      "bytes": 208815,
+      "sha256": "5c71b8a8c3180514c4d7b30d0b2386c7d83a24501550198d2d1e675f2478c263"
+    },
+    "Ashfall-R543-native-contact-sheet.png": {
+      "bytes": 459550,
+      "sha256": "8def93a39deab6d1c70e449315b8e7ea59c809a7e5a25b55b9938aab3c3502a6"
+    },
+    "Ashfall-R543-native-cure.gif": {
+      "bytes": 8128426,
+      "sha256": "bc5b88e305e745714eb5c0ad29847451749994581484dbd9bb5598af2452af8b"
+    }
+  }
+}

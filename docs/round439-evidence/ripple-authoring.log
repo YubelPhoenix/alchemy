@@ -1,0 +1,18 @@
+{
+  "map": "fab_caer_vareth",
+  "map_row": 280,
+  "constants": {
+    "CV_RIPPLE_X": 416,
+    "CV_RIPPLE_Z": 72,
+    "CV_RIPPLE_SPRITE": 24,
+    "CV_RIPPLE_ANIMATION": 2,
+    "CV_RIPPLE_CADENCE": 64,
+    "CV_RIPPLE_LIFETIME": 30,
+    "CV_RIPPLE_SCALE": 32768,
+    "CV_RIPPLE_MIN_FREE": 10
+  },
+  "asset_sha256": "fc2b3d743322917d32daa7be9b2c5586580ec97c9ef68ba3a9cd025ea5d72b07",
+  "animation_sha256": "86f86b29c19ab9b233922ba1f894876a94c287f8c1b3faef5b94c3aacaba0efc",
+  "header_sha256": "ce461a9010624c0c4f80e4963100dd6876e4222816003e31372c455d639bd99d",
+  "evidence": "source-bound native sprite; runtime verification separate"
+}

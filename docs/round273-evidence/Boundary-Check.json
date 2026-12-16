@@ -1,0 +1,69 @@
+{
+ "spec": "boundary_fixture",
+ "out": "/tmp/r273-water-boundary-build",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 81,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 1,
+  "settlement": {
+   "entry_id": 1,
+   "unreachable_entrances": [],
+   "invalid_actor_anchors": [],
+   "undeclared_open_edges": [],
+   "invalid_declared_exits": [],
+   "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+  }
+ },
+ "composition": {
+  "mirror_symmetry": 0.7,
+  "occupied_share": 0.325,
+  "largest_open_square": 8,
+  "placements": 0,
+  "prefab_use": {},
+  "mean_nearest_neighbour": null,
+  "same_prefab_touching_across_ops": 0,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 818,
+   "metatiles.delta1.lz": 25,
+   "shapes.table.lz": 6,
+   "tileset_anims.script.lz": 64,
+   "palette.gbapal.lz": 75,
+   "tiles_a.4bpp.mtf": 634,
+   "tiles_b.4bpp.mtf": 319,
+   "tiles_c.4bpp.mtf": 319,
+   "tiles_d.4bpp.mtf": 648
+  },
+  "total": 2908,
+  "new_resources": 6,
+  "note": "composite: its own palette and four tile sheets (resources counted in total)"
+ },
+ "warnings": [],
+ "settlement_composition": {
+  "status": "no-threshold-flags",
+  "flags": [],
+  "occupied_share": 0.325,
+  "largest_open_square": 8,
+  "aligned_fronts": 0,
+  "front_rows": {},
+  "note": "Thresholds are review aids; visual approval and native movement remain independent."
+ },
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}

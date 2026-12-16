@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "R417 spatial review and fail-closed downstream gate",
+  "stages": [
+    {
+      "id": "visual-spatial",
+      "depends_on": [],
+      "check": {
+        "kind": "visual_pixels",
+        "plan": "/mnt/data/r417/spatial-plan.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "visual-spatial"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "visual"
+    }
+  ]
+}

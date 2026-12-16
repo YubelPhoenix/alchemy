@@ -1,0 +1,276 @@
+{
+  "name": "Alderwatch garden-side grass passage: native crossing and return",
+  "note": "Round 70: formerly isolated area 2 contains visible walkable grass. Open one fern cell to connect the southern strip; preserve boulder, tree and cliff. Diagnostic only.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      312,
+      632
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        504,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 6,
+      "budget": 80,
+      "expect_scene": "SceneId_Alderwatch",
+      "avoid": [
+        [
+          344,
+          552
+        ],
+        [
+          376,
+          360
+        ],
+        [
+          120,
+          408
+        ],
+        [
+          392,
+          264
+        ],
+        [
+          296,
+          552
+        ],
+        [
+          456,
+          568
+        ],
+        [
+          488,
+          280
+        ],
+        [
+          360,
+          408
+        ],
+        [
+          152,
+          456
+        ],
+        [
+          312,
+          488
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "shot": "garden-approach"
+    },
+    {
+      "walk_to": [
+        520,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          520,
+          568,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "grass-entry"
+    },
+    {
+      "walk_to": [
+        520,
+        600
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          520,
+          600,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "south-strip"
+    },
+    {
+      "walk_to": [
+        552,
+        600
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          552,
+          600,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "east-strip"
+    },
+    {
+      "walk_to": [
+        552,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          552,
+          568,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "east-pocket"
+    },
+    {
+      "walk_to": [
+        552,
+        600
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          552,
+          600,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "east-return"
+    },
+    {
+      "walk_to": [
+        520,
+        600
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          520,
+          600,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "south-return"
+    },
+    {
+      "walk_to": [
+        520,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          520,
+          568,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "grass-return"
+    },
+    {
+      "walk_to": [
+        504,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 25,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          504,
+          568,
+          6
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "road-return"
+    }
+  ]
+}

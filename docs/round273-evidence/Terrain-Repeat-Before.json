@@ -1,0 +1,23 @@
+{
+  "id": "terrain_repeat",
+  "label": "TerrainRepeat",
+  "library": "thatch",
+  "composite": true,
+  "size": [
+    12,
+    10
+  ],
+  "seed": 11,
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "cobble"
+        }
+      ]
+    }
+  ],
+  "terrain_review": {}
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Round46 lalivero-after",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      368,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0xcfa",
+      "0x9a7"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_present": {
+          "29": true
+        },
+        "flags": {
+          "0xcfa": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "29": [
+            392,
+            296
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 29
+      }
+    },
+    {
+      "shot": "encounter"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

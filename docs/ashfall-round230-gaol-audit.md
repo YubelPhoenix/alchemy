@@ -1,0 +1,22 @@
+# Pass 459 / Round 230 — Gaol whole-map audit and Force fixture correction
+Base 2c92ed1988; diagnostic tooling commit 2ef856514f8e8d05093ab194753103bbb5fd4bfd. No production runtime/map changes, no expansion installed. Existing exact ROM SHA256 362214f6d25555916dea043a0049dfccbb37dc5506720bdfb43fa96a74486745; ELF 99770b29eb569c7433eab80f83516a95b563c3a8f78b5734bc3d7f01066941f6.
+
+## Force failure
+Reproduced original connected-infirmary failure and a second cast; additional wrong-side retry failed navigation. Read-only live SaveBlock shortcut trace showed L/R [140,142] on Ward entry, lower entry, both Move stages, then [140,0] after survivor request. Original diagnostic fixture had neither Orb of Force nor Force in Isaac's native action list. Native invalid-shortcut validation is behaving correctly. The new diagnostic-only `gaol_force_fixture.py` prepares an independent copy of the early save with a native equipped item entry 0x2c8 and item-origin action 0x408e in empty slots; the original save is unmodified. Runner stamps the candidate fixture normally. Reproduced fixture is byte identical to the one tested. On the exact unchanged ROM, original 68-step connected scenario passed (both Move stages, prisoner request, Force activation, escort, open shortcut, native Save/Continue, persisted ram and survivor). No production shortcut, Force, flag or scene logic changes. Earlier failed reports retained. Three fixture tests plus four selected prior Gaol tests: 7/7 passed. Native replay of the Force segment (109 sampled frames) matches the saved ram-aligned screenshot pixel-exactly at the endpoint. Patched diagnostic start is not natural progression.
+
+## Collision and visual review
+Ashcol `audit` all four maps: Intake 5, Ward 6, Archive 0, ServiceLower 0. Six probable blocked-but-ground-matches candidates are visibly cabinet footprints or prison bars, not evidence of invisible walls; five heuristic isolated pockets beside bunks/furniture require state and reachability review. Do not remove collision automatically. 54 independent diagnostic ordinary-key cardinal probes using Ashcol's traverse and Campaignforge headless backend: Intake 17, Ward 17, Archive 10, ServiceLower 10. Includes 14 probe approaches to six probable cells and 40 distributed ordinary boundary samples. All 54 passed; no unverified or failed probes in this sample. Source-dependent gate state matters; not a full boundary inventory, diagonal sweep or full dynamic actor collision test. Exact author-observed traversable wall segment still unidentified. Native ram capture exposes black recesses/void inside older infirmary masonry and older foreground floor details need native layer review. Sign and grate corrections from 229 unchanged. Author visual acceptance remains rejected; no new floor installation until polish and broader coverage.
+
+## Actual tool executions
+- Townforge: preview existing eight-door capital court candidate; one clutter placement warning, not installed.
+- Dunforge: detached Gaol depth candidate, one 48x40 floor, 6 rooms, 7 links (2 loops), 431 reachable cells, no static graph problems. Generated plan retains placeholder battle/quest; not authorized or installed, no new scene/exit/flags.
+- Map Factory: `view fab_gaol_service_lower` generated source art preview.
+- Assetforge: `harvest map_editor_gaolintake map_editor_gaolward map_editor_gaolarchive fab_gaol_service_lower` produced 14 candidate native prop groups; not placed.
+- Quest Factory: `test` existing Eldermere levy config emitted golden and decline scenarios; not rerun here.
+- Eventforge: `check` existing Gaol infirmary request validated five beats.
+- Battleforge: `allocate` surveyed current enemy/formation IDs; no stats/formation changes.
+- Worldforge: `survey` using recovered stock reference succeeded; read-only, no geometry or placement changes.
+- Campaignforge: full connected native diagnostic and controller replay, plus native boundary backend; failures retained.
+- Ashcol: four static map audits and 54 native cardinal boundary samples. No claim of exhaustive coverage.
+
+All nine forge invocations exited zero. Only QA code is installed; new floor, capital, assets, quest scenario generation and battle allocation are preliminary work. No main merge, no Claude-owned source or mandatory campaign work. Next: fill genuine masonry gaps and verify layer priorities in older Gaol rooms; complete actor and state-aware collision coverage, then install meaningful new floor; preserve balanced rotation.

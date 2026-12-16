@@ -1,0 +1,1 @@
+{"scenario": "R490 garden", "ok": false, "error": "field menu opened instead of expected dialogue"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

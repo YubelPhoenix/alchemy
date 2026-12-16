@@ -1,0 +1,97 @@
+{
+  "name": "Round41 crossing battle tactical retry",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveStream",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.2,
+      "wait": 1.0
+    },
+    {
+      "fight": {
+        "plan": [
+          "psy:0",
+          "psy:0",
+          "psy:0"
+        ],
+        "max_seconds": 180,
+        "settle": 3
+      }
+    },
+    {
+      "shot": "battle-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x865",
+          "0x866",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream"
+      }
+    },
+    {
+      "shot": "after-battle-continue"
+    }
+  ]
+}

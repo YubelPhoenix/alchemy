@@ -1,0 +1,194 @@
+{
+  "name": "survey-winch-cache-persistence",
+  "note": "Diagnostic opened winch start; native chest reward exact quantity, repeat, save and reload. No claim of travel from entrance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 2,
+    "xz": [
+      280,
+      188
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50"
+    ],
+    "clear": [
+      "0xa76",
+      "0xa52",
+      "0xa53"
+    ],
+    "clear_inventory": true
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyCacheNote"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa76": 0,
+          "0xa50": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "x": {
+          "min": 272,
+          "max": 287.99
+        },
+        "z": {
+          "min": 176,
+          "max": 191.99
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "cache-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "shot": "reward-message"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa76": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.4,
+      "wait": 1.2,
+      "max": 8,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa76": 1,
+          "0xa50": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xba": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "collected"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.4,
+      "max": 2
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "x": {
+          "min": 272,
+          "max": 287.99
+        },
+        "z": {
+          "min": 176,
+          "max": 191.99
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xba": 1
+        },
+        "flags": {
+          "0xa76": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa50",
+          "0xa76",
+          "0xa52",
+          "0xa53"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa50": 1,
+          "0xa76": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xba": 1
+        }
+      }
+    }
+  ]
+}

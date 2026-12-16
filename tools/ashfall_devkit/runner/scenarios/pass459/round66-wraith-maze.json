@@ -1,0 +1,114 @@
+{
+  "name": "round66-wraith-maze",
+  "note": "Seeded diagnostic start, ordinary native controller input; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMaze",
+    "entrance": 0,
+    "xz": [
+      392,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb43",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb44",
+      "0x919"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "actor_xz": {
+          "10": [
+            440,
+            280
+          ]
+        },
+        "flags": {
+          "0xb44": 0,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "maze-silhouette"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.25,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb44": 0
+        }
+      }
+    },
+    {
+      "shot": "wraith-addresses-ivan"
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 1.2
+    },
+    {
+      "shot": "ivan-replies"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 1,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "wraith-vanished"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb43",
+          "0xb44",
+          "0x919"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 1,
+          "0x919": 0
+        },
+        "actor_present": {
+          "10": false
+        }
+      }
+    },
+    {
+      "shot": "continued-after-sighting"
+    }
+  ]
+}

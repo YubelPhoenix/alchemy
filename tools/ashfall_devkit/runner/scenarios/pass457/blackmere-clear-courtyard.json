@@ -1,0 +1,80 @@
+{
+  "name": "blackmere-clear-courtyard",
+  "note": "Diagnostic post-Venus fixture; only the initial prerequisite flags seeded, remaining actions by native controller. Not natural full campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      232,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere"
+      }
+    },
+    {
+      "shot": "south-lane"
+    },
+    {
+      "walk_to": [
+        232,
+        24
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "expect": {
+        "near": [
+          232,
+          24,
+          7
+        ]
+      }
+    },
+    {
+      "shot": "clear-lane-north"
+    }
+  ]
+}

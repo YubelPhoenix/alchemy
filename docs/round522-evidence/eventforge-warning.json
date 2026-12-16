@@ -1,0 +1,34 @@
+{
+  "name": "Kalay_KegareWarningReview",
+  "doc": "Existing optional branch; runtime helper retains eligibility, flag ownership and Event_Start/End in parent. No replacement event or new allocation.",
+  "scene": "SceneId_Kalay",
+  "map": "Field_Map093",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_WOMAN_ON_LAMAKAN_DESERT",
+    "ACTOR_WOMAN_ON_HAMMETS_CARAVANS"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardKegareRouteOffer"
+    },
+    {
+      "ask": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardKegareRouteChoice",
+      "yes": [
+        {
+          "say": "ACTOR_WOMAN_ON_LAMAKAN_DESERT",
+          "msg": "MsgWeyardKegareRouteAccept"
+        }
+      ],
+      "no": [
+        {
+          "say": "ACTOR_WOMAN_ON_LAMAKAN_DESERT",
+          "msg": "MsgWeyardKegareRouteDecline"
+        }
+      ]
+    }
+  ]
+}

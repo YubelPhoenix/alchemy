@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "R285 scoped Aja callback contracts",
+  "scenes": ["kalay_tolbi_docks.c", "babi_palace.c"],
+  "contracts": [
+    {"encounter": "aja-ash-docks", "witness_flag": "FLAG_WEYARD_AJA_ASH_DOCKS_MET", "callbacks": ["MsgAjaAshDockMerchantAfter"]},
+    {"encounter": "aja-commander-courtyard", "witness_flag": "FLAG_WEYARD_AJA_COMMANDER_MET", "callbacks": ["MsgAjaCommanderAjaAfter", "MsgAjaCommanderQuartermasterAfter"]}
+  ]
+}

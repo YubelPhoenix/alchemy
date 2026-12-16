@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "R340 earned witness to followup persistence",
+  "before": "/mnt/data/r340-sarah/Witness-final/native-save-17.sav",
+  "after": "/mnt/data/r340-sarah/Connected-final/native-save-9.sav",
+  "slot": 0,
+  "contract": {
+    "before_flags": {
+      "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": true,
+      "FLAG_SARAH_ASH_FOLLOWUP_DONE": false
+    },
+    "require_flags": {
+      "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": true,
+      "FLAG_SARAH_ASH_FOLLOWUP_DONE": true
+    },
+    "preserve_coins": true,
+    "preserve_inventory": true
+  }
+}

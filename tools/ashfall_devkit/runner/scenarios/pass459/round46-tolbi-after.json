@@ -1,0 +1,71 @@
+{
+  "name": "Round46 tolbi-after",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      432,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0xcfa"
+    ],
+    "clear": [
+      "0x9a7"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "actor_present": {
+          "35": true
+        },
+        "flags": {
+          "0xcfa": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "35": [
+            456,
+            232
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 35
+      }
+    },
+    {
+      "shot": "encounter"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

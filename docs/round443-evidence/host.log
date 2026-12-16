@@ -1,0 +1,32 @@
+...............................                                          [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/tla_moonlight.py:67: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pal = list(Image.open(labels[row[1]]).convert('RGB').getdata())
+
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/tla_moonlight.py:71: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    art.append((im.width, [v&15 for v in im.getdata()]))
+
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_desert.py:31: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(labels[key]) as im:art.append((im.width,[v&15 for v in im.getdata()]))
+
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_desert.py:32: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return dict(header=hd,layers=layers,mt=t.viewer.table((p/'metatiles.tsv').read_text(),['u16']*4),cells=cells,palette=list(Image.open(labels[row[1]]).convert('RGB').getdata()),art=art)
+
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py::test_ankohl_module
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_ankohl.py:64: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pal = list(Image.open(out/'palette.png').convert('RGB').getdata())
+
+tools/ashfall_devkit/map_factory/test_observatory_ankohl.py: 5760 warnings
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_ankohl.py:76: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pix=Image.new('RGBA',(8,8)); pix.putdata([(*pal[(word>>12)*16+(v&15)],255) if v&15 else (0,0,0,0) for v in tile.getdata()]); im.paste(pix,(xx*16+k%2*8,yy*16+k//2*8))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 5769 warnings in 1.04s

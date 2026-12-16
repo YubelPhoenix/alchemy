@@ -1,0 +1,1 @@
+{"scenario": "R552 byte-exact old save west", "ok": true, "error": null} | start: existing save, byte-exact copy, no restamping or state patches; provenance not established as natural

@@ -1,0 +1,8 @@
+/tmp/ashfall-r266-recovered/tools/qa/map_graphics/audit_linked_map_graphics.py:61: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  if list(im.getdata())!=list(range(224)): bad('palette preview index order differs from native PLTE order')
+/tmp/ashfall-r266-recovered/tools/qa/map_graphics/audit_linked_map_graphics.py:68: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  if hi>15: record['high_index_pixels']=sum(x>15 for x in im.getdata())
+{'source_map_rows': 300, 'linked_map_rows_passed': 300, 'linked_resource_references_passed': 1800, 'graphics_labels': 655, 'unique_graphics_assets': 613, 'assets_passed': 613, 'passed_except_review_findings': True}
+review high-index assets: 4
+errors: 0
+[]

@@ -1,0 +1,178 @@
+{
+  "scenario": "Round256 no-supply",
+  "rom_sha256": "bbca1b088ccfdad439f65b8bdcef0f3b0d3c94b3b7a945e720111cb00abb55a5",
+  "elf_sha256": "b9d4ed212470ce80dd1df2de6174b56ff4b5d56014691347f23d5fb3bd50dbab",
+  "scenario_sha256": "6efb8e0357a302b81ed71df065ee6f8cf5a0e198f83817ca8053eab80a8a50a5",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      208,
+      432
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa22"
+    ],
+    "clear": [
+      "0x96f",
+      "0xbaf",
+      "0x8db",
+      "0x8dc",
+      "0xa1a"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "actor_present": {
+            "10": true
+          },
+          "flags": {
+            "0xbaf": 0
+          },
+          "actor_xz": {
+            "12": [
+              -64,
+              -64
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xbaf": 0
+        },
+        "scene": 139,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 692,
+        "x": 208.0,
+        "y": 32.0,
+        "z": 432.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "12": [
+          -64.0,
+          -64.0
+        ]
+      },
+      "actor_present": {
+        "10": [
+          240.0,
+          408.0
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "no-supply"
+      },
+      "file": "no-supply.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/round256-no-supply.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 139,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 208.0,
+    "y": 32.0,
+    "z": 432.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 2,
+    "state": {
+      "flags": {},
+      "scene": 139,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 692,
+      "x": 208.0,
+      "y": 32.0,
+      "z": 432.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "3f6a2854bd82157eca8a90fc3406854a3ea0556da6341df53cb12798dd5bb7ab",
+    "inputs": 32
+  }
+}

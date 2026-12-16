@@ -1,0 +1,14 @@
+{
+  "name": "vault-crate-retry",
+  "requires_symbols": ["SceneId_LogRoomsA", "MsgWeyardVaultSmokeFound"],
+  "start": {"mode":"diagnostic", "scene":"SceneId_LogRoomsA", "entrance":13, "xz":[676,432], "flags":["0x859","0x853","0x856"], "clear":["0x855","0x854","0xb0d"]},
+  "steps":[
+    {"expect":{"scene":"SceneId_LogRoomsA","flags":{"0xb0d":0,"0x859":1},"item_count":{"0xe2":0}}},
+    {"press":"UP","hold":0.2,"wait":0.5},
+    {"press":"A","wait":1.0},
+    {"shot":"shifted-crate"},
+    {"until":{"flags":{"0xb0d":1}},"press":"A","max":10,"wait":0.7},
+    {"shot":"confiscated-bomb"},
+    {"expect":{"flags":{"0xb0d":1,"0x859":1,"0x855":0},"item_count":{"0xe2":1}}}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "solvable": true,
+ "order": [
+  "learned",
+  "inscription",
+  "seal_open"
+ ],
+ "unreachable": [],
+ "evidence": "STATIC (collision model; heights not modelled)"
+}

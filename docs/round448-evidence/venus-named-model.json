@@ -1,0 +1,79 @@
+{
+  "status": "static_pass",
+  "scope": "ordinary party explicit target result; dispatch and recovery scheduling only",
+  "summon": 0,
+  "ability": "ABILITY_VENUS",
+  "required": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "availability_mask": 1,
+  "menu_order": [
+    0
+  ],
+  "standby": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "result": "ready",
+  "consumed": [
+    {
+      "element": 0,
+      "index": 0,
+      "unit": 0,
+      "turns": -2
+    }
+  ],
+  "consumed_named": [
+    {
+      "element": 0,
+      "index": 0,
+      "unit": 0,
+      "turns": -2,
+      "name": "Mire"
+    }
+  ],
+  "after_dispatch": [
+    {
+      "element": 0,
+      "index": 0,
+      "unit": 0,
+      "turns": -2
+    }
+  ],
+  "after_recovery": [
+    {
+      "element": 0,
+      "index": 0,
+      "unit": 0,
+      "turns": 2
+    }
+  ],
+  "used": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "boost": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "sources": {
+    "games/tbs/src/game/summons.c": "b689cc0371f18fe1744442505b459c817e2b0c3800640efbabff01a62967e350",
+    "games/tbs/src/battle/battle/turn.c": "5edc39b758807a6e8a15c91ed8ab9729948669af0ff7c9c47b2052be039c4cb7",
+    "games/tbs/src/battle/battle/turn_end.c": "f2e47de5b6f5a331f9f590ee7a9d2f2d068aeb44c1449e1412b63617f47de370",
+    "games/tbs/src/battle/battle/setup.c": "b3be854eee93a60f9213b147724fa270beeddf431992a95423e5e7d86129783a",
+    "games/tbs/include/battle/battle_party.h": "650979fa6528dcfade67892926441957542657c2ce9997129dcedb44af519d11",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/src/window/screens/summon_menu.c": "4e3a2601642a3dea12398b87eea2c00218936abe83d957acf6505986d452454d",
+    "games/tbs/src/game/game/party.c": "e920f4597c8e40e5f16a2a9822364f470b2d767362d0283b7d1cd6918573048d",
+    "games/tbs/text/en.po": "b6514d7bec6b0adf31c909ef74f84a27a6ef3f640934d12d10ad54fb69e6a71b"
+  }
+}

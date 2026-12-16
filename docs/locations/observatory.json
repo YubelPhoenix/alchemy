@@ -1,0 +1,160 @@
+{
+  "id": "observatory",
+  "name": "Buried Observatory",
+  "group": "Dungeons",
+  "tracker_known": "Pass459 desert candidate: two registered maps, compiled ROM, diagnostic native summit reward and duplicate prevention passed; no natural completion acceptance.; Round61: actual Move/Force/Reveal alignment, native shutter/stair restoration and Save/Continue verified in six independent final diagnostic starts.; Round62: Lens Sentinel formation 409 genuine native victory with level-35 diagnostic party, +1 Astral Circlet and no duplicate, saved and continued; level-30 basic-attack defeat, corrected hall entrance return (1 HP leader, pending clear, three aligned lenses remain); full party inventory refusal, actual Herb discard, successful claim and Save/Continue. Three final exact-ROM diagnostic passes with recorded exits; failed attempts preserved in docs/ashfall-pass459-round62-evidence.json. No changes to guardian balance. No natural or author acceptance.; Round208: optional transmission archive adds 49 walkable cells, two-cell persistent shutter, fourth Reveal relay after three aligned lenses, two records, native optical inlay. Five final-build diagnostic runs pass (239 steps), including 78-step earned four-state route and original 105-step summit regression. Eight focused host tests. Exterior/visual review and broader natural progression remain open. docs/ashfall-round208-observatory-archive.md",
+  "tracker_next": "Preserve existing four maps, three lenses and fourth relay; deepen vertical exploration/interactive optics, animate light and machinery; triage exterior/ascent/summit collision candidates, natural post-Heart Suhalla bypass and representative guardian review. No repeat Astral Circlet effect test.",
+  "purpose": "Alchemy-era instrument tracking lighthouse light, half buried in Suhalla Desert; four installed maps and three lens mechanisms plus optional transmission archive.",
+  "player_objective": "Realign Move, Force and Reveal lenses, open summit path, defeat Lens Sentinel and claim Astral Circlet; optional fourth Reveal relay opens transmission archive.",
+  "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Found near the site of Heart's battle in the Suhalla Desert, after that battle",
+  "entrances": "Round143 custom SPR_098 ruin marker at (5528,3260), return (5480,3288). R214 native diagnostic world-entry and exterior/hall/world reciprocal control passed; earned post-Heart Suhalla bypass and natural arrival remain open.",
+  "exits": "Round140: reciprocal world/exterior/hall connections passed in two diagnostic runs. Natural earned arrival and complete unseeded route remain open.; R190/208 continuous lens-to-summit reciprocal route and R214 exterior/hall/world reciprocal diagnostics passed; earned Suhalla bypass still open.",
+  "required_progression": "OPEN: build and verify the approved design (2026-12-06): Heart's Suhalla Desert battle completed",
+  "quest_and_puzzle_dependencies": "Western Move, eastern Force, southern Reveal restore solid shutter to traversable stairs. R190 connected all-three route from clear flags passed; R208 optional fourth Reveal at aligned relay opens two-cell archive shutter (flag 0xb94). Summit does not require fourth flag. Full natural unseeded guardian journey remains open.",
+  "npc_interactions": "OPEN: build and verify the approved design (2026-12-06): None required; records read in the dome",
+  "encounters": "Lens Sentinel formation 409 (one enemy, 3600 HP); native level-35 attack-only victory and level-30 attack-only defeat. Defeat returns to hall entrance with 1 HP leader and no reward or false win, all lens flags persist; pending cleared. OPEN: representative tactical balance and natural arrival.",
+  "rewards": "Astral Circlet one-time native chest item after Lens Sentinel victory; duplicate prevention, full-bag refusal, ordinary Herb discard/retry and equipped effects already evidenced (R62/R74/R152). Representative battle balance, natural route and visual/release acceptance open.",
+  "environmental_animations": "OPEN: build and verify the approved design (2026-12-06): Light beams, rotating dials",
+  "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Names the Apollo Lens as one of several instruments and hints at recent use; Heart callback only if approved; ???'s identity never revealed",
+  "persistence": "R62 guardian reward/defeat/full-bag persistence; R190 connected lens flags and summit return Save/Continue; R208 earned fourth relay and Save/Continue; R214 exterior reciprocal Save/Continue. Natural earned complete route and actual legacy migration still open.",
+  "architecture_review": "Installed four maps: 32x36 freestanding sandstone exterior (R187/214), 48x32 lens hall/transfer gallery (R190), fourth-relay transmission archive within hall (R208), native ladder ascent and scenic summit (R137–139). R196 optical hardware and R214 cupola/roof/apron present. Remaining: additional meaningful vertical exploration, deeper interactive optics, exterior/ascent/summit collision triage, final architecture and visual approval.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "summit chest award and repeated interaction (diagnostic start)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "observatory-native-final/report.json; ROM SHA256 74206eb235414484ef39f7d52cc3a83e99cf6fd58f581619224c6df8f49d35ef"
+    },
+    {
+      "test": "six independent exact-build lens / collision / summit / persistence diagnostics",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-pass459-round61-evidence.json; ROM e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d"
+    },
+    {
+      "test": "actual guardian victory, single reward and persistence (level 35 diagnostic)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-guardian/report.json"
+    },
+    {
+      "test": "actual defeat and local entrance, aligned lens persistence (level 30 diagnostic)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-defeat/report.json"
+    },
+    {
+      "test": "full bag refusal, native discard and reward retry plus persistence",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-full-pack-retry/report.json"
+    },
+    {
+      "test": "Round137 polished ascent: aligned hall to actual ladder, old summit, Save/Continue and reciprocal return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Round137-native-evidence.zip: native-route/report.json; diagnostic start; ROM SHA256 2b86a1ccda26b826dfdd4f324a1a1515cee2dbf357bbef477a081c9e66512c41; 35 recorded steps; approved scenic summit not installed."
+    },
+    {
+      "test": "Round138 ladder art alignment and layer correction: matching ascent/descent grip, existing summit return and Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Round138-native-evidence.zip: native-route/report.json (35 steps) and native-visual-retry/report.json (37 steps); ROM SHA256 a14c57e3e92dc8247185fa944754983fd5ac3536198dcc08b1e8d6e993bdc896. Initial short-input descent capture failed and is retained; corrected input passed on identical ROM."
+    },
+    {
+      "test": "Round139 scenic summit: aligned-hall route, two further 32px climbs, camera sweep, actual guardian victory and reward, full bag native discard/retry, and pre-summit cartridge migration",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Round139-native-evidence.zip: native/camera/guardian-retry/full-bag/migration reports; ROM SHA256 2f3191db30347649218bbfe8ecd26c30d99ff8b250f4c354abf64184e7b9950d; 5 current-ROM scenarios, 192 steps. Guardian from exact cartridge earned in seeded route, overlevelled party; no natural campaign or representative balance claim."
+    },
+    {
+      "test": "Round140 native overworld/exterior/hall route, locked marker, Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Round140-native-evidence.zip: native/save/locked report.json; 48 steps; ROM SHA256 0c0c5967d062aa2a812461695c4857958808bf48faa0523aa0988207421888e1; diagnostic starts, not natural campaign acceptance."
+    },
+    {
+      "test": "Round208 optional archive closed/open controls, earned four-state route, both records, Save/Continue, and original lens-to-summit regression",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round208-observatory-archive.md; 239 steps in 5 final-ROM scenarios, SHA256 74f8453e1e472b2d4813e006ded9b3cbb4cc487558d569dabc81971a54a2502d"
+    },
+    {
+      "test": "R190 all-three lens route and summit reciprocal return; 191 diagnostic steps",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round190-observatory-lens-wings.md"
+    },
+    {
+      "test": "R214 reciprocal world/exterior/hall and Save/Continue; 43 diagnostic steps",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "docs/ashfall-round214-observatory-exterior.md"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
+      "status": "resolved",
+      "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere.; superseded by installed four maps and R190/208/214 verified diagnostics. Not visual approval."
+    },
+    {
+      "finding": "Ankohl donor masonry and Suhalla sand; flat composite architecture still needs proper elevation, visual polish and native ascent testing.",
+      "status": "open",
+      "evidence": "Pass459-Observatory-Hall.png; Pass459-Observatory-Summit.png"
+    },
+    {
+      "finding": "Closed gate had looked identical to open floor; distinct shutter and stair art now visible in exact-build native screenshots. Full architecture review remains open.",
+      "status": "resolved",
+      "evidence": "native-final/closed/closed-gate.png; native-final/open/open-gate.png"
+    },
+    {
+      "finding": "Polished ascent chamber requires author visual review. Summit foreground/background integration and gap-free camera coverage remain open.",
+      "status": "open",
+      "evidence": "Ashfall-Round137-Observatory-ascent-native.png; current native route uses the existing summit."
+    },
+    {
+      "finding": "Author reported Isaac below ladder and unnatural climbing in Round137. Round138 candidate corrects 32px art to 48px projected climb, with native ladder caps and rungs on BG priority 2 behind Isaac. All collision and elevations preserved; author visual re-review required.",
+      "status": "open",
+      "evidence": "Ashfall-Round138-ladder-native.png; native-route/climb-grip.png and native-visual-retry/descent-grip.png; prior native capture shows foreground rungs occluding Isaac."
+    },
+    {
+      "finding": "Round139 installs independent scenic plane behind preserved tower geometry; sampled upper, middle and east/west reward-deck viewpoints show no exposed background void. Decorative donor lower tiers and side apertures are inaccessible; review their visual legibility and all camera positions with author. Do not equate diagnostic traversal with author acceptance.",
+      "status": "open",
+      "evidence": "Ashfall-Round139-Observatory-summit-native.png; camera/summit-arrival.png, middle-vista.png, west-deck.png, east-deck.png"
+    },
+    {
+      "finding": "New exterior sandstone facade and reused native temple icon; author visual review and location placement approval outstanding.",
+      "status": "open",
+      "evidence": "Ashfall-Round140-Observatory-exterior-native.png"
+    },
+    {
+      "finding": "Round143 replaces rejected reused temple with original 32x32 indexed artwork recovered from Round142 study. No world terrain or other sprites changed. Shifted 16px west/12px north from the study to preserve an optional bypass. Native screenshot and author acceptance pending.",
+      "status": "open",
+      "evidence": "tools/qa/test_round143_observatory_icon.py; source sprite spr_098.png"
+    },
+    {
+      "finding": "Round147 Tundaria-inspired tapered tower and map-local astronomical aperture replace the flat facade; 31 old walkable cells covered, guarded migration to clear existing return tile. Native and author visual review pending.",
+      "status": "open",
+      "evidence": "docs/ashfall-round147-observatory-exterior.md; tools/ashfall_devkit/map_factory/test_observatory_exterior.py"
+    }
+  ],
+  "map_inventory": [
+    "fab_observatory_desert_hall (36x32)",
+    "fab_observatory_desert_summit (32x24)",
+    "fab_observatory_ascent (20x20)",
+    "fab_observatory_exterior (32x28)"
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
+}

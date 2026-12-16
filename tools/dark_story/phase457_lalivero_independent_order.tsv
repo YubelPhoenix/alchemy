@@ -1,0 +1,6 @@
+# Independent grain requisition evidence; original Tolbi dice dialogue replacements
+03614	MsgTolbiSpringWinningOrLosingIsPureLuck	It's luck, not a promise.\nI can't give anyone\nback what they lose.{end_wait}
+03616	MsgTolbiSpringSometimesPeopleWhoHaveNeverPlayed	New players sometimes win\nthe most. That does not\nmean their luck will last.{end_wait}
+12758	MsgWeyardLaliveroOrderNeedCopy	We have his testimony.\nNow ask my partner for\na copy of the order.{end_wait}
+12759	MsgWeyardLaliveroOrderWitnessRepeat	I will stand by what I\ntold you. Let the soldiers\nanswer for the grain.{end_wait}
+12760	MsgWeyardLaliveroOrderAskIndependent	Did you see the soldiers\ntake grain from the stores?{end_wait}

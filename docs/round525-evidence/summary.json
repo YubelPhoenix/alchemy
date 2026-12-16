@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "ok": true,
+    "steps": 17,
+    "rom_sha256": "b948fadeaa85828ecce354022ba616f5aa1371153f585ae332703ba77c4d2e54",
+    "elf_sha256": "7a7124cc52f93959ebe6edd469539208204e92396cdcd84607ce8021457fbf5d"
+  },
+  "retry": {
+    "ok": true,
+    "steps": 60,
+    "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+    "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3"
+  },
+  "normal": {
+    "ok": true,
+    "steps": 28,
+    "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+    "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3"
+  },
+  "unearned": {
+    "ok": true,
+    "steps": 7,
+    "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+    "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3"
+  },
+  "goma-retreat": {
+    "ok": true,
+    "steps": 12,
+    "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+    "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3"
+  },
+  "goma-legacy": {
+    "ok": true,
+    "steps": 4,
+    "rom_sha256": "01524e11c466d857a1101204bac2ce7e2045be6f440834dc0e344e34b89871b1",
+    "elf_sha256": "a364bd4e9935ebbfcddb7c754f981f24860c4e0548932ae71f5dfc8f3830eea3"
+  },
+  "replay": {
+    "coverage": {
+      "required": 60,
+      "verified": 60,
+      "sessions": 3
+    },
+    "visual_status": "pixel-identical",
+    "identical_visual_checkpoints": 24
+  },
+  "artifacts": {
+    "Ashfall-R525-native-reward.gif": {
+      "bytes": 6589190,
+      "sha256": "68b56b03e79694b4c4aa1910dea03664bf6b2584a77ac1bfbe895219308d5d08"
+    },
+    "Ashfall-R525-native-contact-sheet.png": {
+      "bytes": 135645,
+      "sha256": "5571ad156fa025b13e30c0e9b6e7342fb186668d8253c00f03f939bfb15e95a7"
+    }
+  },
+  "scope": "Diagnostic only: Goma/Bilibin reward and local regressions, no new shared allocations. Full natural campaign and remote CI pending."
+}

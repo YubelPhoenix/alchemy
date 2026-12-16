@@ -1,0 +1,9 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed
+  /tmp/ashfall-r266-recovered/tools/ashfall_devkit/map_factory/composite.py:179: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 2 warnings in 60.08s (0:01:00)

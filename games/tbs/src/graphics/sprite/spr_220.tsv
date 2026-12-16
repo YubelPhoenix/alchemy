@@ -1,0 +1,4 @@
+anim	frame 4 6, hold
+anim	frame 4 6, hold
+anim	play 3
+anim	frame 0 1, frame 1 1, frame 2 1, frame 3 1, frame 4 1, play 1

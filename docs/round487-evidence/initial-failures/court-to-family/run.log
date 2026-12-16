@@ -1,0 +1,1 @@
+{"scenario": "R487 court-to-family", "ok": false, "error": "expect: leader height 22.0 not in [30, 34]"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

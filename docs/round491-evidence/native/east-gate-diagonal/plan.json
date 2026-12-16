@@ -1,0 +1,35 @@
+{
+  "name": "R491 Parish east-gate-diagonal",
+  "map": "Field_EditorParishExterior",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "xz": [
+      328,
+      456
+    ]
+  },
+  "probes": [
+    {
+      "name": "east-gate-diagonal",
+      "from": [
+        20,
+        28
+      ],
+      "dir": "SW",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "limits": {
+    "total_s": 30,
+    "probe_s": 20
+  }
+}

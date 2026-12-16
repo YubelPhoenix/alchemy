@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "R335 actual dungeon feature workflow",
+  "freeze_base": "c22cd4ba3be93346a66936657c9ce1189edefa69",
+  "source_before": {
+    "head": "3b5550a654af507264299b52fa00933ff57f4050",
+    "tracked_diff_sha256": "d4838bb1e0d193274bb6216fedc1dca83a6d7eca792f586b622c806a67cd19cc",
+    "dirty_paths": [
+      " M games/tbs/src/map/fab_dunrath_citadel_f2/map.txt"
+    ],
+    "untracked_hashes": {},
+    "games_tree": "1d63b15f34afca62927d620a9d8c050c200d4f03",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29"
+  },
+  "source_after": {
+    "head": "3b5550a654af507264299b52fa00933ff57f4050",
+    "tracked_diff_sha256": "d4838bb1e0d193274bb6216fedc1dca83a6d7eca792f586b622c806a67cd19cc",
+    "dirty_paths": [
+      " M games/tbs/src/map/fab_dunrath_citadel_f2/map.txt"
+    ],
+    "untracked_hashes": {},
+    "games_tree": "1d63b15f34afca62927d620a9d8c050c200d4f03",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29"
+  },
+  "source_changed": false,
+  "preflight_problems": [
+    "source checkout is dirty; commit the tool changes before running",
+    "game source tree differs from the content-freeze baseline"
+  ],
+  "changed_inputs": [],
+  "profile": "legacy",
+  "required_static_kinds": [
+    "battle",
+    "collision",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_static_kinds": [
+    "battle",
+    "event",
+    "map",
+    "quest",
+    "world"
+  ],
+  "missing_gates": [
+    "editor_registration"
+  ],
+  "static_status": "unverified",
+  "pipeline_status": "failed",
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "stages": [
+    {
+      "id": "art",
+      "depends_on": [],
+      "kind": "visual_pixels",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "environment",
+      "depends_on": [],
+      "kind": "environment",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "collision",
+      "depends_on": [],
+      "kind": "collision",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "art",
+        "environment",
+        "collision"
+      ],
+      "kind": "native",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "kind": "visual",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "visual"
+      ],
+      "kind": "author",
+      "status": "blocked",
+      "reason": "preflight or evidence identity failed"
+    }
+  ],
+  "artifact_directory": null,
+  "note": "Typed detached generation and live static review only; ordinary dependency links do not establish shared runtime or feature identity.",
+  "manifest_sha256": "e6aa366382269deb29b2d33471635d3efe45ead2fea4d5a4f94430faa1cd5789"
+}

@@ -1,0 +1,82 @@
+{
+  "name": "sarah-late-rescue",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      232,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0xa97",
+      "0xa5b",
+      "0xa5c",
+      "0xb00",
+      "0xaed",
+      "0xa5d"
+    ],
+    "clear": [
+      "0x8ed",
+      "0x950",
+      "0xa9a",
+      "0xacc",
+      "0xad3",
+      "0xb36"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xaed": 1,
+          "0xb00": 1,
+          "0xb36": 0,
+          "0xa5d": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.1
+    },
+    {
+      "shot": "first-dialogue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb36": 1
+        }
+      },
+      "max": 65,
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaed": 1,
+          "0xb00": 1,
+          "0xb36": 1,
+          "0xa5d": 1
+        },
+        "scene": "SceneId_Tolbi"
+      }
+    },
+    {
+      "shot": "report-complete"
+    }
+  ],
+  "note": "Diagnostic fixture; verify independent Mogall report gating in Tolbi. Not natural acquisition."
+}

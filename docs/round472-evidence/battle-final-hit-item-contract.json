@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "mode": "executed_consumed_item",
+  "unit": 0,
+  "slot": 0,
+  "inventory": [
+    227,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "actions": [
+    {
+      "unit": 2,
+      "kind": 3,
+      "parameter": 0,
+      "target": 384,
+      "range": 0
+    },
+    {
+      "unit": 0,
+      "kind": 2,
+      "parameter": 0,
+      "target": 384,
+      "range": 1
+    },
+    {
+      "unit": 1,
+      "kind": 3,
+      "parameter": 0,
+      "target": 384,
+      "range": 0
+    }
+  ]
+}

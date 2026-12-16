@@ -1,0 +1,42 @@
+{
+  "schema": 2,
+  "routes": [
+    {
+      "name": "capital-shop-purchase",
+      "roster": [
+        "Isaac"
+      ],
+      "coins": 100,
+      "initial": {
+        "Isaac": {
+          "xp": 0,
+          "bag": [
+            {
+              "item": 180,
+              "quantity": 3,
+              "equipped": false
+            }
+          ]
+        }
+      },
+      "stages": [
+        {
+          "id": "purchase",
+          "requires": [],
+          "steps": [
+            {
+              "shop": 38,
+              "item": 180,
+              "quantity": 2,
+              "recipient": "Isaac"
+            }
+          ],
+          "checkpoints": []
+        }
+      ]
+    }
+  ],
+  "name": "R446 native purchase comparison",
+  "budgets": [],
+  "equipment": []
+}

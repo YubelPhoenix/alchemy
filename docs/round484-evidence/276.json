@@ -1,0 +1,54 @@
+{
+  "town": "Eldermere",
+  "row": 276,
+  "map": "fab_eldermere_in03",
+  "label": "Field_FabEldermereIn03",
+  "scenes": [
+    "NorthroadEldermereIn03"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    18,
+    15
+  ],
+  "edge_count": 62,
+  "edge_kinds": {
+    "blocked": 62
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 11,
+      "metatile": 122,
+      "why": "metatile 122 is walkable in 3/4 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 1,
+      "cells": 3,
+      "why": "3-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 3,
+      "gz": 13,
+      "cells": 2,
+      "why": "2-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 1,
+    "heuristic": 2
+  },
+  "status": "static-only"
+}

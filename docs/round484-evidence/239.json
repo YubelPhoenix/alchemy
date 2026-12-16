@@ -1,0 +1,129 @@
+{
+  "town": "Forsaken Parish",
+  "row": 239,
+  "map": "map_editor_parishpantry",
+  "label": "Field_ParishPantry",
+  "scenes": [
+    "ParishPantry"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    16,
+    16
+  ],
+  "edge_count": 60,
+  "edge_kinds": {
+    "blocked": 60
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 9,
+      "metatile": 511,
+      "similarity": 0.945,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (95%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 5,
+      "metatile": 470,
+      "why": "metatile 470 is walkable in 2/3 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 6,
+      "metatile": 479,
+      "why": "metatile 479 is walkable in 7/9 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 3,
+      "gz": 8,
+      "metatile": 479,
+      "why": "metatile 479 is walkable in 7/9 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 2,
+      "gz": 8,
+      "metatile": 507,
+      "similarity": 0.785,
+      "why": "blocked cell collinear with flagged cell (3,8); art 79% like an open neighbour"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 6,
+      "gz": 5,
+      "metatile": 468,
+      "similarity": 0.746,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (75%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 7,
+      "gz": 4,
+      "metatile": 455,
+      "similarity": 0.715,
+      "why": "blocked cell collinear with flagged cell (7,5); art 71% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 9,
+      "metatile": 470,
+      "similarity": 0.688,
+      "why": "blocked cell collinear with flagged cell (10,9); art 69% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 5,
+      "gz": 5,
+      "metatile": 470,
+      "similarity": 0.406,
+      "why": "blocked cell collinear with flagged cell (6,5); art 41% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 3,
+      "gz": 5,
+      "metatile": 467,
+      "similarity": 0.402,
+      "why": "blocked cell collinear with flagged cell (3,6); art 40% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 2,
+      "gz": 4,
+      "cells": 4,
+      "why": "4-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 4,
+    "heuristic": 7
+  },
+  "status": "static-only"
+}

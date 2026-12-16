@@ -1,0 +1,71 @@
+{
+  "name": "sanctum-inscription",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      574
+    ],
+    "flags": [
+      "0x919",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xbb"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "shot": "clue"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 15,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_delta": {
+          "0xbb": 0
+        }
+      }
+    }
+  ]
+}

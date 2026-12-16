@@ -1,0 +1,103 @@
+{
+  "scenario": "capital-admission-garden",
+  "rom_sha256": "5267b2b89e3813ab891756432225107672705f899f8c78ede7504c91e9601872",
+  "elf_sha256": "11d1069fa8093b812dbf08b8fec1f6b01c5dda35604c13dd9f6a237b64cb992a",
+  "scenario_sha256": "d4dfa3013bd8ea60e357005a62c7f41baf518ec86b189c5c2e065a55fec2c927",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      520,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 520.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "engine": 600,
+  "clock": 600,
+  "menu_clock": 0,
+  "attempts": [
+    10,
+    0,
+    0,
+    0
+  ],
+  "deferrals": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "effect_peak": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "minimum_resources": {
+    "free_actors": 48,
+    "free_sprites": 49,
+    "free_animations": 49,
+    "free_entries": 79,
+    "free_blocks": 333,
+    "longest_free_run": 333
+  },
+  "peak_enabled_oam": 128,
+  "overlay_sha256": "26a747086389ad1c18fac1c212b7c798f8a3370621da1a29a4234e8f16c7af9b",
+  "status": "passed"
+}

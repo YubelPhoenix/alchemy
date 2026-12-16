@@ -1,0 +1,48 @@
+{
+  "name": "Jenei spillway unsolved gate collision",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraSpillway",
+    "entrance": 1,
+    "xz": [
+      264,
+      120
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc"
+    ],
+    "clear": [
+      "0xcfd"
+    ],
+    "shortcut_l": "0x18"
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraSpillway",
+        "z": {
+          "min": 96,
+          "max": 120
+        },
+        "flags": {
+          "0xcfd": 0
+        }
+      }
+    },
+    {
+      "shot": "gate-closed"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Nythera receiver refuses before guardian",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReceiver",
+    "entrance": 1,
+    "xz": [
+      288,
+      152
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd"
+    ],
+    "clear": [
+      "0xcfe",
+      "0xb41",
+      "0xb42",
+      "0xcff"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcff": 0,
+          "0xb41": 0,
+          "0xb42": 0
+        },
+        "actor_xz": {
+          "9": [
+            264,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.14,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "blocked"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcff": 0,
+          "0xb41": 0,
+          "0xb42": 0
+        },
+        "item_count": {
+          "0xba": 0
+        }
+      }
+    }
+  ]
+}

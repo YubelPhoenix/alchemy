@@ -1,0 +1,68 @@
+{
+ "spec": "caer_vareth",
+ "out": "/tmp/r266/forge",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 1472,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 26
+ },
+ "composition": {
+  "mirror_symmetry": 0.135,
+  "occupied_share": 0.246,
+  "largest_open_square": 9,
+  "placements": 217,
+  "prefab_use": {
+   "tolbi_dome": 3,
+   "tolbi_house_b": 2,
+   "tolbi_house": 1,
+   "tolbi_cottage": 1,
+   "tolbi_inn": 1,
+   "tolbi_shop": 1,
+   "fountain": 1,
+   "market_produce": 1,
+   "market_crockery": 1,
+   "jar_pair": 1,
+   "bank_face_a": 58,
+   "bank_face_b": 44,
+   "bank_face_c": 58,
+   "bank_face_d": 43,
+   "gate_arch": 1
+  },
+  "mean_nearest_neighbour": 1.29,
+  "same_prefab_touching_across_ops": 28,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 4046,
+   "metatiles.delta1.lz": 1650,
+   "shapes.table.lz": 48,
+   "tileset_anims.script.lz": 386,
+   "palette.gbapal.lz": 362,
+   "tiles_a.4bpp.mtf": 9234,
+   "tiles_b.4bpp.mtf": 319,
+   "tiles_c.4bpp.mtf": 319,
+   "tiles_d.4bpp.mtf": 1582
+  },
+  "total": 17946,
+  "new_resources": 6,
+  "note": "composite: its own palette and four tile sheets (resources counted in total)"
+ },
+ "warnings": [],
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}

@@ -1,0 +1,13 @@
+python /tmp/r380/edit.py
+/tmp/buildkit/build-local.sh /tmp/ashfall /tmp/buildkit/tools
+python tools/dark_story/verify_effective_catalogue.py --report docs/round380-evidence/catalogue.json
+python tools/dark_story/check_heart_canon.py
+python tools/dark_story/check_story_contract.py
+python tools/ashfall_devkit/narrativeforge.py docs/round380-evidence/narrative-plan.json --out docs/round380-evidence/narrative.json
+for n in round376-kalay-filing round377-tolbi-list round378-sheba-request round378-sarah-late round376-altin-ambush round376-dock-relief round376-xian-manifest round366-ash-kegare-east; do f=tools/ashfall_devkit/scene/plans/$n.json; python tools/ashfall_devkit/scene/eventforge.py check "$f"; python tools/ashfall_devkit/scene/eventforge.py c "$f"; done
+python -m pytest -q tools/qa/test_round380_dialogue_flow.py tools/qa/test_pass383_mogall_rescue.py tools/qa/test_pass457_sheba_request.py tools/qa/test_pass457_altin_supply.py tools/qa/test_pass444_xian_manifest_consequence.py tools/ashfall_devkit/scene/test_eventforge.py
+bash docs/round380-evidence/run.sh
+python tools/qa/beat_validator.py
+python tools/qa/encounter_ledger.py
+python tools/qa/tracker_report.py --check
+python tools/qa/master_tracker.py audit

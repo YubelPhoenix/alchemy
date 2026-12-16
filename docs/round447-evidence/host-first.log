@@ -1,0 +1,19 @@
+......................F................                                  [100%]
+=================================== FAILURES ===================================
+________________ test_scoped_environment_cue_and_field_message _________________
+
+    def test_scoped_environment_cue_and_field_message():
+        ev=json.loads((HERE/'plans/round447-observatory-record.json').read_text())
+        assert ef.check(ev)==[]
+        c=ef.to_c(ev)
+        assert c.index('Event_Start();')<c.index('Observatory_SetHeatCue(1);')<c.index('FieldMessage_Show(MsgObservatoryRecord, 1);')<c.index('Observatory_SetHeatCue(0);')<c.index('Event_End();')
+        assert c.count('Observatory_SetHeatCue(')==2
+>       assert any('environment cue' in e for e in ef.check(dict(ev,environment_cue='arbitrary_c')))
+E       assert False
+E        +  where False = any(<generator object test_scoped_environment_cue_and_field_message.<locals>.<genexpr> at 0x7faac0698040>)
+
+tools/ashfall_devkit/scene/test_eventforge.py:150: AssertionError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/scene/test_eventforge.py::test_scoped_environment_cue_and_field_message - assert False
+ +  where False = any(<generator object test_scoped_environment_cue_and_field_message.<locals>.<genexpr> at 0x7faac0698040>)
+1 failed, 38 passed in 14.77s

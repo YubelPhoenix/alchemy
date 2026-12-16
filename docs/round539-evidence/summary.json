@@ -1,0 +1,30 @@
+{
+  "base": "472406d301ee5af5cf60642a45badb8733de5cad",
+  "rom_sha256": "806918d412536e72931817b5ea2b9bcea6a5ebbcee422be5a985bd4cd349ebdc",
+  "elf_sha256": "30571e4c21ba3ed5055a926770fcc8c628a7880213aa868b6590af8bf0a24d7b",
+  "map_factory": "passed",
+  "changed_layer_cells": 14,
+  "new_blocked_cells": 4,
+  "locked_complement_unchanged": true,
+  "native_scenarios": 2,
+  "native_steps": 95,
+  "exact_rgb_replay_checks": 25,
+  "focused_host_tests": 12,
+  "gif_samples": 153,
+  "contact_sheet_stops": 16,
+  "scope": "Ceremonial court mosaic and paired memorials; seeded connected court and original full rites/reward/save/return regression. No new puzzle, elevation, guardian or shared allocations. Full floor viewport coverage not measured; fixed stops cover changed court and route, not every tile. Broad host suite timed out, remote CI not run.",
+  "artifacts": {
+    "Ashfall-R539-native-contact-sheet.png": {
+      "bytes": 223586,
+      "sha256": "6e9a24436fe1034061e919ba0d572170de6eed521e56b92cbcf3fb7621e3d7e5"
+    },
+    "Ashfall-R539-native-traversal.gif": {
+      "bytes": 4020246,
+      "sha256": "48e3bc98a85c6f7aaaa9b6cf3190c5e035f4054b5fca6286aab40716c556b2bc"
+    },
+    "Ashfall-R539-native-overview.png": {
+      "bytes": 55924,
+      "sha256": "0b50d448ea24e20736fb6b67dbd277a8575040f231b826f19f1895449572c137"
+    }
+  }
+}

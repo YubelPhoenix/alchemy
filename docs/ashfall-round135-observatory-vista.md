@@ -1,0 +1,13 @@
+# Round 135 — Observatory laddered structure and independent vista
+
+Local base: Round 134 `1d263a83b3`. PR #24 merged separately on GitHub as `63bf8dde1078e551d0db49fbdfad4f5ffd326878`; this source bundle does not yet include or rebase onto that merge. No existing game scenes, flags, dialogue, combat values or map registrations changed this round.
+
+## Art candidate
+
+The second map_031 bounds record (31,0,30,24) contains wooden ladders rather than the vine-bearing first variant. Preserve its two structural layers and terrain metadata; translate the actual climb and elevation semantics to TBS before installation. The far skyline uses the actual TLA Ankohl scenic plane at scene 193, preserving its mountain silhouettes with a subdued desert palette. Authored staggered dunes replace the forest. The sand texture is sampled from TBS Suhalla map_148, scene row 0x98. The donor skyline is a periodic 29-metatile span, not a rescaled world map. Export both structural and scenic layers in one native-format tileset; background priority 3, scroll 12/16 per axis (planned runtime setup, not tested). The final image is a static source preview, not mGBA.
+
+Run `python tools/ashfall_devkit/map_factory/observatory_vista.py --out <dir>` to rebuild. 780/1024 tiles, 11/14 palette rows, 244 spare tile slots. Background metatile words independently decoded pixel-for-pixel to the preview. Initial two vista exports exceeded tile budget and the first decoder check exposed short palette-row packing; reduced contour precision, native flip reuse and fixed 16-entry palette rows correct those defects. 16 targeted host tests passed (Pillow deprecation warnings remain).
+
+## Connection and verification contract
+
+TLA source `games/tla/src/scene/ankohl_ruins/data.c` has reciprocal scene connections 192:2 -> 193:8 and 193:8 -> 192:2; 192:4 -> 193:7 and 193:7 -> 192:4; it does not by itself establish which entrance corresponds to each depicted ladder. Review native transitions rather than guessing TLA behavior from artwork. TBS `MB_CLIMB` is 253; the existing Map Factory terrace operation implements paired height cells based on Goma's native ladders. For Observatory, preserve existing hall exit 2 -> summit entrance 1 and summit exit 1 -> hall entrance 2, the three-lens gate, guardian battle return at summit entrance 2, defeat at hall entrance 1, chest trigger 101 and existing Astral Circlet flag. Implement reciprocal ladder access with ordinary-input climb/descend and collision, safe old-save migration, record/chest/guardian interaction, full-bag retry and native capture; do not activate unverified terrain. The layered vista must be reviewed by the author before visual acceptance.

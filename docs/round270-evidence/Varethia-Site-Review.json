@@ -1,0 +1,64 @@
+{
+  "status": "static_pass",
+  "problems": [],
+  "sites": [
+    {
+      "slug": "eldermere",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "caer-vareth",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "dunrath-citadel",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "hollow-crown",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    },
+    {
+      "slug": "sepulcher-of-kings",
+      "icon_component": 1,
+      "return_component": 1,
+      "problems": [],
+      "installation": "unverified",
+      "native_verified": false
+    }
+  ],
+  "source_table_sha256": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+  "clearance_px": 8,
+  "omitted_samples": 0,
+  "resource_hashes": {
+    "games/tbs/src/map/world/blocks.tsv": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+    "games/tbs/src/map/default/metatiles.tsv": "3c3715686650e67f78c9a48231e705c06bdd93a39ae8d1abe66ae3c1ab28a262",
+    "games/tbs/src/map/default/collision.txt": "f2c7656a6349395c7a5ffdc1d81aed1c96736fdb5d3ab747e25071132b85bd5c"
+  },
+  "port_component": 1,
+  "native_verified": false,
+  "pending": [
+    "Claude geography approval",
+    "actor/sprite allocation",
+    "trigger extents and safe return",
+    "reciprocal scene exit",
+    "pause marker and visited flags",
+    "native traversal and save/continue"
+  ]
+}

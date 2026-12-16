@@ -1,0 +1,16 @@
+# Pass 459 — Round 169: Fractured Hall circulation and Wraith verification
+
+Base `edcb8b36df701ed22a0a5521e682c67070d772f8`; source commit `a7b7bd278aa47d2c9a8c760015cdbe5e58757397`. GPT-owned Rift and Wraith. No Claude-owned map or imported alignment work, no mandatory playthrough, no remote writes.
+
+## Implementation
+The existing apparition at (408,104) blocked the native east-to-seal path during the connected circuit. First relocation (456,104) remained too close to the route. Final apparition anchor (392,56) is on the far side of the seal, on flat unobstructed ground; the leader and apparition face north during the existing silent glimpse. The existing sighting flag, vanishing effect, gate checks and dialogue remain intact. Map Factory Source confirmed the new anchor, original corridor and gate behavior; no map grid, assets, bridge state strips, combat balance or protected dialogue changed. The exact scope guard compares the entire scene and map against Round168. No new dungeon architecture is claimed this round: prior Round165 fragments are now native-tested.
+
+## Exact-build native evidence
+ROM SHA256 `66dabcdb7201c11f96546fa55a014c2199de08c33f599c90608b89c355fcd232`; ELF SHA256 `50bd358de3662aeaf037935e9b38b1401d95b2cfb38732f11319719fc4d43cc9`. Offline pinned toolchain build passed, with overlay capacity checks. Controller-only diagnostics and read-only state checks.
+
+- Fractured Hall connected circuit: 41 steps passed, starting at Crossbone doorstep, locked seal, two discoveries with unseeded flags, actual Wraith sighting, Maze reciprocal exit, native Save/Continue and Crossbone return. Two failed approach tests retained. Seed is the Round33 Veylan save, SHA256 `14e5e1098991f0d410f85140ae23464d110c351e635e2f83b6197bbe116ba79a`.
+- Independent silent sighting: 8 steps passed, verifies new anchor, scene transition and save/reload; two discovery flags seeded in this isolation test.
+- Wraith battle/annex: 18 steps passed, actual formation 390 victory, sequence result 1, aftermath, unlocked annex crossing and native Save/Continue. Reused Round103 boosted level-35 four-character diagnostic cartridge `evidence/wraith-earned-annex-final/diagnostic.sav` SHA256 `d8a94d6374d193096a45b817846bbad53d27b0e4daed339aaef7685c8bfb6a45` (1500 starting HP and 700 attack/defense in saved records; not representative balance). Initial fixture generation failed because Round33 seed lacked four-character party; failed launch retained. No battle defeat, representative tactical balance, actual Kikuichimonji pickup/full-bag retry, natural arrival or complete Rift progression claimed.
+- Healing Gust: exact battle controller route replay, every six frames from 9000 to 10350. Native cast message, 14 PP cost (885→871 at frame 9744), stationary Gust arcs and recovery 177 HP (82→259 at frame 9816). No audio acceptance claimed. No animation code changed. Native frame review verifies Round155 variant in this encounter; not universal animation acceptance.
+
+Focused tests: 14 passed (4 Pillow deprecation warnings) plus one scope test passed. Full repository suite and remote CI not rerun. Tracker requirements remain open. Next rotate into original character content with Eventforge, then towns/dungeons; broader Rift architecture and representative Wraith battle/reward still open.

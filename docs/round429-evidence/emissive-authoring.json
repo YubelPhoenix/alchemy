@@ -1,0 +1,85 @@
+{
+  "status": "detached_static_pass",
+  "map": "fab_caer_vareth",
+  "map_row": 280,
+  "slot": 191,
+  "windows": 6,
+  "emissive_pixels": 222,
+  "new_tiles": 6,
+  "new_metatiles": 18,
+  "changed_cells": 18,
+  "day_pixel_identical": true,
+  "mask_exact": true,
+  "collision_metadata_identical": true,
+  "additional_sprite_slots": 0,
+  "additional_blend_layers": 0,
+  "shared_dependencies": {
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/shapes.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/map.txt": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/tileset_anims.tsv": [
+      280
+    ],
+    "games/tbs/src/map/fab_caer_vareth/blend.tsv": [
+      280
+    ],
+    "games/tbs/src/graphics/tileset/palettes/pal_25.png": [
+      122,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_a.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_b.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_c.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ],
+    "games/tbs/src/graphics/tileset/set_51/tiles_d.png": [
+      95,
+      98,
+      122,
+      129,
+      139,
+      280
+    ]
+  },
+  "source_commit": "accb56ad504f0366ffe408a448cbd379661a8497",
+  "runtime": "not registered or compiled; explicit palette policy and Claude coordination required",
+  "files": {
+    "Night.png": "2508113a197665640a19525ad159f35b3bb198e0a629c552faf94648ca350beb",
+    "tiles_a.png": "1f604b53524095d0449a1f151fd4e548413ecd9756043f6c8366245000b29d8b",
+    "Sunset.png": "ef17806c62492b45c5b06eab876f58ec7c87ea2e0d81a939c00f1793d61f60b5",
+    "tiles_c.png": "c5f1b2e073dd58552d65c105cb9b6de93f776199b719cc0cc82dddb0a549d3ca",
+    "Original.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3",
+    "Mask.png": "8b8a811ab10966822b44a63057bfe6380cb148c87bde7ec76535fa317dfd5a25",
+    "tiles_b.png": "123bfc566cd13516a4909b9023ebdbda1a66b5265392352132d6137370e92444",
+    "map.txt": "3e7a6ccb4f7bf397c0ec09a65ba216b4459f11b3922bf876e14d0cedc9fefd81",
+    "Day.png": "68a849aae7d61db47ce36685e20ec099cfab566f6f848b1306f9c802382013d3",
+    "metatiles.tsv": "67c13305f3cfede1240a2151ab37270ba9b96b6668f06060ba11e9e279c23c57",
+    "Dawn-midpoint.png": "86b39bc0ff19ab366e1bd4708a8dddb6531194151b1be6dd8b07ce86b65b9f75",
+    "palette.png": "0e253514e5b526b7c2fdf2a376ed7d002fc2e52802cd3f1974206a2b474db9ff"
+  }
+}

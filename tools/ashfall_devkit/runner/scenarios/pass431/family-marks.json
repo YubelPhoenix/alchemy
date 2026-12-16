@@ -1,0 +1,83 @@
+{
+  "name": "family-marks",
+  "note": "Diagnostic fixture; ordinary movement, conversation and Mind Read. No natural progression claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereFamilyHome",
+    "entrance": 1,
+    "xz": [
+      152,
+      160
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf1",
+      "0xb07"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_BlackmereFamilyHome"
+      }
+    }
+  ]
+}

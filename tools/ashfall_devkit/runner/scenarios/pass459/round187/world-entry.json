@@ -1,0 +1,64 @@
+{
+  "name": "world-entry",
+  "start": {
+    "mode": "diagnostic",
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa01"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5480,
+      3288
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.0
+    },
+    {
+      "shot": "world-icon"
+    },
+    {
+      "walk_to": [
+        5528,
+        3260
+      ],
+      "tol": 5,
+      "budget": 100,
+      "expect_scene": "SceneId_ObservatoryExterior"
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 322,
+          "max": 334
+        },
+        "z": {
+          "min": 546,
+          "max": 558
+        }
+      }
+    },
+    {
+      "shot": "world-arrival"
+    }
+  ]
+}

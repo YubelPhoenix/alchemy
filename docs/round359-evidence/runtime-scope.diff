@@ -1,0 +1,181 @@
+diff --git a/games/tbs/include/flags.h b/games/tbs/include/flags.h
+index 9e99e7eb9b..54c33d5ed4 100644
+--- a/games/tbs/include/flags.h
++++ b/games/tbs/include/flags.h
+@@ -3601,3 +3601,6 @@
+ 
+ /* R358: optional post-escort Mogall encounter. */
+ #define FLAG_ASH_JENNA_MOGALL_MET 0xbc0
++
++/* R359: optional pre-Kalay Altin witness. */
++#define FLAG_SARAH_ALTIN_MET 0xbc1
+diff --git a/games/tbs/src/scene/altin.c b/games/tbs/src/scene/altin.c
+index 566ed27dff..5ecbd79df3 100644
+--- a/games/tbs/src/scene/altin.c
++++ b/games/tbs/src/scene/altin.c
+@@ -168,7 +168,8 @@ enum AltinVillageActorId {
+   ACTOR_THIRD_CRATE,
+   ACTOR_WEYARD_HEART_ALTIN,
+   ACTOR_WEYARD_MYSTERY_ALTIN,
+-  ACTOR_WEYARD_KEGARE_ALTIN
++  ACTOR_WEYARD_KEGARE_ALTIN,
++  ACTOR_WEYARD_SARAH_ALTIN
+ };
+ 
+ /// The houses' actors, numbering the rows of
+@@ -412,6 +413,21 @@ static s32 Altin_ShouldMeetKegare(void) {
+       !GameFlag_Get(FLAG_DARK_KEGARE_MET) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+ }
+ 
++// Only on the first westbound leg, never a retrospective Kalay clue.
++static s32 Altin_ShouldMeetSarah(void) {
++  return GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
++      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
++      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
++      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
++      GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET) &&
++      !GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) &&
++      !GameFlag_Get(FLAG_KALAY_REACHED) &&
++      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
++      !GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) &&
++      !GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) &&
++      !GameFlag_Get(FLAG_SARAH_ALTIN_MET);
++}
++
+ const struct ActorTemplate *Scene_GetActorTemplates(void) {
+   s32 sceneId = gSaveBlock.sceneId;
+   if (sceneId == MAP_ALTIN_VILLAGE) {
+@@ -427,6 +443,9 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
+     gAltin_ActorTemplates[ACTOR_WEYARD_KEGARE_ALTIN - ACTOR_FIRST_PLACED].condition =
+         Altin_ShouldMeetKegare() ? CONDITION_ALWAYS :
+         (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) ? FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES : IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES));
++    gAltin_ActorTemplates[ACTOR_WEYARD_SARAH_ALTIN - ACTOR_FIRST_PLACED].condition =
++        Altin_ShouldMeetSarah() ? CONDITION_ALWAYS :
++        (GameFlag_Get(FLAG_SARAH_ALTIN_MET) ? FLAG_SARAH_ALTIN_MET : IF_FLAG_SET(FLAG_SARAH_ALTIN_MET));
+     return gAltin_ActorTemplates;
+   }
+   if (sceneId == MAP_ALTIN_HOUSES) {
+@@ -1410,6 +1429,8 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
+      PIXELS(472), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
+     {SPRITE_KEGARE, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), MOVEMENT_TYPE_STAND,
+      PIXELS(152), 0, PIXELS(296), FACING_EAST, TALK_FACING_KEEP, 0},
++    {SPRITE_SARAH, FLAG_SARAH_ALTIN_MET, MOVEMENT_TYPE_STAND,
++     PIXELS(200), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     {SCENE_TABLE_END},
+ };
+ 
+@@ -1513,6 +1534,50 @@ static void Altin_TalkToWomanAfterDrain(void) {
+   Event_End();
+ }
+ 
++// Optional pre-Kalay meeting. Explicit guards match the actor template.
++static void Altin_SarahRoadExchange(void) {
++  if (!GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) ||
++      !GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) ||
++      !GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) ||
++      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) ||
++      !GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET) ||
++      GameFlag_Get(FLAG_LAMAKAN_MANTICORE_BEATEN) ||
++      GameFlag_Get(FLAG_KALAY_REACHED) ||
++      GameFlag_Get(FLAG_COLOSSO_OVER) ||
++      GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||
++      GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) ||
++      GameFlag_Get(FLAG_SARAH_ALTIN_MET) ||
++      !Actor_GetById(ACTOR_WEYARD_SARAH_ALTIN)) return;
++  Event_Start();
++  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgSarahAltinOpening);
++  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
++  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
++  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
++  Event_SetMessageId(MsgSarahAltinIsaac);
++  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
++  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgSarahAltinAnswer);
++  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
++  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
++  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
++  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_SARAH_ALTIN, 8);
++  Event_SetMessageId(MsgSarahAltinWarning);
++  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
++  Actor_FaceActor(ACTOR_WEYARD_SARAH_ALTIN, ACTOR_PARTY_LEADER, 8);
++  Event_SetMessageId(MsgSarahAltinReply);
++  GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
++  Event_ShowMessageThenWait(ACTOR_WEYARD_SARAH_ALTIN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
++  GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
++  Actor_FaceDirection(ACTOR_WEYARD_SARAH_ALTIN, FACING_EAST, 12);
++  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
++  GameFlag_Set(FLAG_SARAH_ALTIN_MET);
++  Actor_ReleaseById(ACTOR_WEYARD_SARAH_ALTIN);
++  gAltin_ActorTemplates[ACTOR_WEYARD_SARAH_ALTIN - ACTOR_FIRST_PLACED].condition = FLAG_SARAH_ALTIN_MET;
++  Event_End();
++}
++
+ // Optional: Kegare takes the miner's spare supplies in Mia's name.
+ // No party inventory, original puzzle, or mandatory progression is altered.
+ static void Altin_KegareSupplies(void) {
+@@ -1680,6 +1745,7 @@ struct Trigger gAltin_Triggers[] = {
+     // The mine reward is earned independently of meeting Kegare.
+     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED), EVENT(Altin_TalkToRecoveredMiner)},
+     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, CONDITION_ALWAYS, MSGNO(MsgAltinTheVillageWentRightBackTo)},
++    {TRIGGER_TALK, ACTOR_WEYARD_SARAH_ALTIN, FLAG_SARAH_ALTIN_MET, EVENT(Altin_SarahRoadExchange)},
+     {TRIGGER_TALK, ACTOR_WEYARD_KEGARE_ALTIN, CONDITION_ALWAYS, EVENT(Altin_KegareSupplies)},
+     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWaterBeastsLookedExactlyLike)},
+     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, CONDITION_ALWAYS, MSGNO(MsgAltinSoThoseHydrosCreaturesReallyWere)},
+diff --git a/games/tbs/src/scene/kalay.c b/games/tbs/src/scene/kalay.c
+index 4f8acbcf29..d9cb0d85f3 100644
+--- a/games/tbs/src/scene/kalay.c
++++ b/games/tbs/src/scene/kalay.c
+@@ -584,7 +584,7 @@ const struct Trigger *Kalay_GetTriggers(void) {
+ /// Sarah's next message, shown with her own mugshot.
+ static void Kalay_SarahSays(void) {
+   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
+-  Event_ShowMessageThenWait(ACTOR_SARAH | SARAH_SCENE_SPEAKER_FLAGS, 0, 20);
++  Event_ShowMessageThenWait(ACTOR_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT, 0, 20);
+   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
+ }
+ 
+@@ -604,6 +604,10 @@ static void Kalay_TalkToSarah(void) {
+   } else {
+     Event_SetMessageId(MsgDarkSarahGreet);
+     Kalay_SarahSays();
++    if (GameFlag_Get(FLAG_SARAH_ALTIN_MET)) {
++      Event_SetMessageId(MsgSarahAltinRecall);
++      Kalay_SarahSays();
++    }
+     Event_SetMessageId(MsgWeyardSarahKalayChecked);
+     Kalay_SarahSays();
+   }
+diff --git a/games/tbs/text/en.po b/games/tbs/text/en.po
+index 4154eb918d..6bcd207acd 100644
+--- a/games/tbs/text/en.po
++++ b/games/tbs/text/en.po
+@@ -72606,3 +72606,27 @@ msgstr "I'm not playing that game.{end_wait}"
+ msgctxt "MsgAshMogallRecall"
+ msgid "13560"
+ msgstr "That man in the forest\ncould still walk.\nLet's see you carry them.{end_wait}"
++
++msgctxt "MsgSarahAltinOpening"
++msgid "13561"
++msgstr "I've been helping people\nclear their homes.\nNo sign of the girl.{end_wait}"
++
++msgctxt "MsgSarahAltinIsaac"
++msgid "13562"
++msgstr "Did you ask at the inn?\nPeople from Xian passed\nthrough there.{end_wait}"
++
++msgctxt "MsgSarahAltinAnswer"
++msgid "13563"
++msgstr "I did. The next caravan\ngoes west. I'll speak\nto the travelers.{end_wait}"
++
++msgctxt "MsgSarahAltinWarning"
++msgid "13564"
++msgstr "We're headed west too.\nDon't cross that desert\nalone.{end_wait}"
++
++msgctxt "MsgSarahAltinReply"
++msgid "13565"
++msgstr "I'll wait for the caravan.\nI'd rather not become\nanother missing person.{end_wait}"
++
++msgctxt "MsgSarahAltinRecall"
++msgid "13566"
++msgstr "I asked the travelers\nfrom Altin. No one saw\nher on that road.{end_wait}"

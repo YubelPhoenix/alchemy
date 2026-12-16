@@ -1,0 +1,74 @@
+{
+  "name": "ParishMenderHome native doorway roundtrip",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 5,
+    "xz": [
+      104,
+      408
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          104,
+          408,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "exterior"
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ParishMenderHome"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          104,
+          408,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

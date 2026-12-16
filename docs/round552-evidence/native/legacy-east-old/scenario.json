@@ -1,0 +1,42 @@
+{
+  "name": "R551 legacy source east",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      392,
+      200
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "near": [
+          392,
+          200,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "old-position"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x96f",
+          "0x89f"
+        ]
+      }
+    }
+  ]
+}

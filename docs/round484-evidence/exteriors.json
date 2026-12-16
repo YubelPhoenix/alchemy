@@ -1,0 +1,261 @@
+[
+  {
+    "town": "Alderwatch",
+    "row": 196,
+    "map": "alderwatch/exterior",
+    "label": "Field_Alderwatch_Exterior",
+    "scenes": [
+      "Alderwatch"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      36,
+      41
+    ],
+    "edge_count": 150,
+    "edge_kinds": {
+      "blocked": 148,
+      "event": 2
+    },
+    "classes": {
+      "probable": 29,
+      "heuristic": 57
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Northern Waystation",
+    "row": 210,
+    "map": "map_editor_northroadwaystation",
+    "label": "Field_EditorNorthroadWaystation",
+    "scenes": [
+      "NorthroadWaystation"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      30,
+      26
+    ],
+    "edge_count": 108,
+    "edge_kinds": {
+      "blocked": 104,
+      "event": 4
+    },
+    "classes": {
+      "probable": 17,
+      "heuristic": 29
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Blackmere",
+    "row": 216,
+    "map": "map_editor_blackmere",
+    "label": "Field_EditorBlackmere",
+    "scenes": [
+      "Blackmere"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      30,
+      24
+    ],
+    "edge_count": 104,
+    "edge_kinds": {
+      "blocked": 100,
+      "event": 2,
+      "walkable": 2
+    },
+    "classes": {
+      "probable": 14,
+      "heuristic": 28
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Mournhollow",
+    "row": 225,
+    "map": "map_editor_mournhollow",
+    "label": "Field_EditorMournhollow",
+    "scenes": [
+      "Mournhollow"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      38,
+      24
+    ],
+    "edge_count": 120,
+    "edge_kinds": {
+      "blocked": 118,
+      "event": 2
+    },
+    "classes": {
+      "probable": 24,
+      "heuristic": 28
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Forsaken Parish",
+    "row": 230,
+    "map": "map_editor_parishexterior",
+    "label": "Field_EditorParishExterior",
+    "scenes": [
+      "ForsakenParish"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      36,
+      32
+    ],
+    "edge_count": 132,
+    "edge_kinds": {
+      "blocked": 118,
+      "walkable": 14
+    },
+    "classes": {
+      "probable": 37,
+      "heuristic": 78
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Veilrest",
+    "row": 232,
+    "map": "map_editor_veilrestexterior",
+    "label": "Field_EditorVeilrestExterior",
+    "scenes": [
+      "Veilrest"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      34,
+      30
+    ],
+    "edge_count": 124,
+    "edge_kinds": {
+      "blocked": 98,
+      "event": 3,
+      "walkable": 23
+    },
+    "classes": {
+      "probable": 39,
+      "heuristic": 59
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Port Veylan",
+    "row": 244,
+    "map": "fab_port_veylan",
+    "label": "Field_FabPortVeylan",
+    "scenes": [
+      "NorthroadPortVeylan"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      36,
+      30
+    ],
+    "edge_count": 128,
+    "edge_kinds": {
+      "blocked": 128
+    },
+    "classes": {
+      "probable": 25,
+      "heuristic": 34
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Nythera",
+    "row": 265,
+    "map": "fab_moonlightvillage",
+    "label": "Field_FabMoonlightVillage",
+    "scenes": [
+      "NorthroadMoonlightVillage"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      36,
+      32
+    ],
+    "edge_count": 132,
+    "edge_kinds": {
+      "blocked": 131,
+      "event": 1
+    },
+    "classes": {
+      "probable": 72,
+      "heuristic": 71
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Eldermere",
+    "row": 273,
+    "map": "fab_eldermere",
+    "label": "Field_FabEldermere",
+    "scenes": [
+      "NorthroadEldermere"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      42,
+      34
+    ],
+    "edge_count": 148,
+    "edge_kinds": {
+      "blocked": 148
+    },
+    "classes": {
+      "probable": 26,
+      "heuristic": 3
+    },
+    "status": "static-only"
+  },
+  {
+    "town": "Caer Vareth",
+    "row": 280,
+    "map": "fab_caer_vareth",
+    "label": "Field_FabCaerVareth",
+    "scenes": [
+      "NorthroadCaerVareth"
+    ],
+    "exterior": true,
+    "bounds": [
+      0,
+      0,
+      52,
+      38
+    ],
+    "edge_count": 176,
+    "edge_kinds": {
+      "walkable": 176
+    },
+    "classes": {
+      "probable": 54,
+      "heuristic": 33
+    },
+    "status": "static-only"
+  }
+]

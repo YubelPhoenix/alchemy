@@ -1,0 +1,155 @@
+{
+  "name": "Round256 connected supply negotiation and commander arrival",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalaceEntrance",
+    "entrance": 1,
+    "xz": [
+      264,
+      408
+    ],
+    "flags": [
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2",
+      "0xa22"
+    ],
+    "clear": [
+      "0x96f",
+      "0xa1a",
+      "0xbaf",
+      "0x8db",
+      "0x8dc"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardAjaPalaceQuartermaster01",
+    "MsgWeyardAjaPalaceAja03",
+    "MsgAjaCommanderCommanderDemand"
+  ],
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ],
+          "12": [
+            -64,
+            -64
+          ]
+        },
+        "flags": {
+          "0xa1a": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10,
+        "flags": {
+          "0xa1a": 0
+        }
+      }
+    },
+    {
+      "shot": "negotiation-first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1a": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1a": 1,
+          "0xbaf": 0
+        },
+        "actor_xz": {
+          "10": [
+            240,
+            408
+          ],
+          "11": [
+            240,
+            384
+          ],
+          "12": [
+            224,
+            392
+          ]
+        }
+      }
+    },
+    {
+      "shot": "control-returned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa1a",
+          "0xa22",
+          "0xbaf"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BabiPalaceEntrance",
+        "flags": {
+          "0xa1a": 1,
+          "0xa22": 1,
+          "0xbaf": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "12": [
+            224,
+            392
+          ]
+        },
+        "flags": {
+          "0xbaf": 0
+        }
+      }
+    },
+    {
+      "shot": "arrival-continued"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "native_status": "unverified",
+  "source_hashes": {
+    "games/tbs/src/game/abilities.c": "6c1122e2ec9bee84f5132d6452b351921041012a7837e0880baa97f7dc06c1cd",
+    "games/tbs/include/ability_ids.h": "6c389417fb6a883a28826c0c9c7e7925196f1b3f9b3c93d995a97f838a671ea4",
+    "games/tbs/src/battle/battle_data.s": "eb6ddef4dc6e404c0d3ec864606646ac50967760a5036bde9589572d6ffd6f94",
+    "games/tbs/src/battle/battle/enemy_ai.c": "1272422eb2d786eb710c453663fbe1bc56d85b12d88747a551f3e4b40bb4b9ad",
+    "games/tbs/src/battle/battle/boss_ai.c": "47da919c981232aa705ba7be7973e43f592e4da297db4235152c64166368a088",
+    "games/tbs/src/game/enemies.c": "b805b6b767c4c730019f1f2a378070254f1117004e24ced0b6dd023be8e39d20",
+    "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+    "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+    "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+  },
+  "enemy": {
+    "row": 169,
+    "name": "Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.",
+    "strategy": "IN_ORDER",
+    "turns": 2,
+    "initial_pp": 150,
+    "pp_regen": 0,
+    "slots": [
+      {
+        "slot": 0,
+        "ability": 488,
+        "name": "Heartrender",
+        "formula": "EFFECT",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_ATTACK_DOWN_2",
+        "item_slot": false,
+        "damaging_candidate": false
+      },
+      {
+        "slot": 1,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "formula": "ENEMY_DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 2,
+        "pp": 0,
+        "power": 70,
+        "effect": "ABILITY_EFFECT_DELUSION",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 2,
+        "ability": 1,
+        "name": "Attack",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 3,
+        "ability": 166,
+        "name": "Avalanche",
+        "formula": "DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 3,
+        "pp": 30,
+        "power": 160,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 4,
+        "ability": 176,
+        "name": "Death Plunge",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 14,
+        "power": 40,
+        "effect": "ABILITY_EFFECT_STUN",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 5,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "formula": "ENEMY_DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 2,
+        "pp": 0,
+        "power": 70,
+        "effect": "ABILITY_EFFECT_DELUSION",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "formula": "ATTACK",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 1,
+        "pp": 0,
+        "power": 0,
+        "effect": "ABILITY_EFFECT_NONE",
+        "item_slot": false,
+        "damaging_candidate": true
+      },
+      {
+        "slot": 7,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "formula": "ENEMY_DAMAGE",
+        "target": "ABILITY_TARGET_FOES",
+        "range": 2,
+        "pp": 0,
+        "power": 70,
+        "effect": "ABILITY_EFFECT_DELUSION",
+        "item_slot": false,
+        "damaging_candidate": true
+      }
+    ],
+    "zero_pp_pressure_slots": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "distinct_abilities": 5,
+    "native_status": "unverified",
+    "nominal_eight_pick_pp": 44,
+    "nominal_cycle": [
+      {
+        "slot": 0,
+        "ability": 488,
+        "name": "Heartrender",
+        "pp": 0
+      },
+      {
+        "slot": 1,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "pp": 0
+      },
+      {
+        "slot": 2,
+        "ability": 1,
+        "name": "Attack",
+        "pp": 0
+      },
+      {
+        "slot": 3,
+        "ability": 166,
+        "name": "Avalanche",
+        "pp": 30
+      },
+      {
+        "slot": 4,
+        "ability": 176,
+        "name": "Death Plunge",
+        "pp": 14
+      },
+      {
+        "slot": 5,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "pp": 0
+      },
+      {
+        "slot": 6,
+        "ability": 1,
+        "name": "Attack",
+        "pp": 0
+      },
+      {
+        "slot": 7,
+        "ability": 429,
+        "name": "Dark Blessing",
+        "pp": 0
+      }
+    ],
+    "nominal_first_cycle_budget": [
+      {
+        "slot": 0,
+        "round": 1,
+        "pp_before": 150,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 1,
+        "round": 1,
+        "pp_before": 150,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 2,
+        "round": 2,
+        "pp_before": 150,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 3,
+        "round": 2,
+        "pp_before": 150,
+        "requested": 30,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 4,
+        "round": 3,
+        "pp_before": 120,
+        "requested": 14,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 5,
+        "round": 3,
+        "pp_before": 106,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 6,
+        "round": 4,
+        "pp_before": 106,
+        "requested": 0,
+        "affordable_if_picked": true
+      },
+      {
+        "slot": 7,
+        "round": 4,
+        "pp_before": 106,
+        "requested": 0,
+        "affordable_if_picked": true
+      }
+    ],
+    "nominal_first_cycle_unaffordable_slots": []
+  },
+  "phase_proposals": [],
+  "party_comparisons": [
+    {
+      "label": "R495 synthetic level-30 one-Djinn-per-hero",
+      "party_size": 4,
+      "plain_attack_estimate": {
+        "rounds_to_fell": 15.1,
+        "enemy_round_share_of_party_hp": 0.139,
+        "enemy_round_share_of_weakest": 0.856,
+        "focused_burst_share": 1.094,
+        "regeneration_warning": false,
+        "members_faster": 1,
+        "modeled_party_damage_per_round": 292.0,
+        "party_damage_range": [
+          286,
+          298
+        ],
+        "member_outgoing_rolls": [
+          [
+            107,
+            108,
+            109,
+            110
+          ],
+          [
+            88,
+            89,
+            90,
+            91
+          ],
+          [
+            34,
+            35,
+            36,
+            37
+          ],
+          [
+            57,
+            58,
+            59,
+            60
+          ]
+        ],
+        "member_incoming_rolls": [
+          [
+            56,
+            57,
+            58,
+            59
+          ],
+          [
+            80,
+            81,
+            82,
+            83
+          ],
+          [
+            97,
+            98,
+            99,
+            100
+          ],
+          [
+            69,
+            70,
+            71,
+            72
+          ]
+        ],
+        "source_hashes": {
+          "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+          "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+          "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+        },
+        "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+      },
+      "modeled_attack_damage_per_round": 292.0,
+      "hp_regen": 0,
+      "modeled_net_damage_per_round": 292.0,
+      "net_attrition_rounds": 15.07
+    }
+  ],
+  "scope": "Source table and proposed phase contract only. No runtime AI or battle simulation. Initial weights exclude retries, items and boss overrides; requested PP is not spent PP; Neutral noncritical plain-hit estimates use source integer arithmetic and exclude skills, special actor/target hooks, healing, elemental effects and turn sequencing."
+}

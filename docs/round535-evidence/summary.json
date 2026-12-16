@@ -1,0 +1,40 @@
+{
+  "base": "90134aa8328f96691a655897fad4cb114cb1cac4",
+  "rom_sha256": "7bf857625e3eb34b618673a3a52e1a8a82c259bf05f40b2af9c73022a8cff4c4",
+  "elf_sha256": "a78080917638387e9ef521a6b88b812fb9d97c14a662466477b20982c691abeb",
+  "static_tests": 34,
+  "map_factory": "passed",
+  "ashcol_findings": 7,
+  "ashcol_scope": "All seven coordinates are unchanged R335 furnishing footprint candidates, not newly introduced; wider diagonal collision remains open.",
+  "changed_cells_all_layers": 91,
+  "walkable_cells_before": 414,
+  "walkable_cells_after": 454,
+  "protected_complement_unchanged": true,
+  "native_steps": 115,
+  "native_ok": true,
+  "fixed_camera_stops": 18,
+  "pixel_exact_replay_checks": 30,
+  "sampled_frames": 280,
+  "distances": {
+    "archive_central_before": 47,
+    "archive_central_after": 27,
+    "archive_stair_before": 84,
+    "archive_stair_after": 62
+  },
+  "new_shared_allocations": 0,
+  "scope": "New F2 inspection gallery and shorter archive-to-ward route. Seeded writ, earned guard/clerk/captain/reward, save/reload and reciprocal return. F1/F3 unchanged. No elevation, new puzzle, NPC or combat; no natural arrival. Native visual review remains open.",
+  "artifacts": {
+    "Ashfall-R535-native-contact-sheet.png": {
+      "bytes": 175917,
+      "sha256": "779bd2c5b363bdc3139c9a1926517e6feb5d7927083fb4f07cc3fd49c275504b"
+    },
+    "Ashfall-R535-native-traversal.gif": {
+      "bytes": 5707233,
+      "sha256": "5a0a52992790edb6dde0f2057f158a27e6224ed6c9f7785d876d6671ab7c427d"
+    },
+    "Ashfall-R535-native-gallery.png": {
+      "bytes": 63539,
+      "sha256": "a4386b79b55821faca2b5e263be15bb836a5530ad48a434e5afb8ed5df2024e5"
+    }
+  }
+}

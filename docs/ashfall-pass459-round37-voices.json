@@ -1,0 +1,137 @@
+[
+  {
+    "id": "12810",
+    "context": "MsgWeyardBlackmereTheftMind",
+    "previous": "They cried all night.\\nI just wanted to help.\\nI should give it back.{page_break}Auntie will be upset.\\nI shouldn't have\\ntaken it.{end_wait}",
+    "revised": "They wouldn't stop crying.\\nI couldn't find any bread.\\nMaybe I should put it back.{page_break}What if Auntie finds out?\\nShe's going to be so mad.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12812",
+    "context": "MsgWeyardBlackmereTheftConfess",
+    "previous": "I did it. My brother\\nand sister were hungry\\nlast night.{page_break}Auntie had no bread.\\nI thought I could\\nbuy some for them.{end_wait}",
+    "revised": "I took it. My brother\\nand sister were crying\\nlast night.{page_break}Auntie said we had no\\nbread. I thought I could\\nbuy them some.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12813",
+    "context": "MsgWeyardBlackmereTheftPurse",
+    "previous": "I have not spent it.\\nHere. It is all here.{end_wait}",
+    "revised": "Look, I still have it!\\nI didn't spend any.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12814",
+    "context": "MsgWeyardBlackmereTheftNoPurse",
+    "previous": "Your purse was empty.\\nI had no right to try.{end_wait}",
+    "revised": "There wasn't anything\\nin your purse.\\nI'm sorry I tried.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12817",
+    "context": "MsgWeyardBlackmereTheftCap",
+    "previous": "Your purse is too full.\\nI will hold it here\\nuntil you can take it.{end_wait}",
+    "revised": "It won't fit? Okay.\\nI'll keep it here\\ntill you come back.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12821",
+    "context": "MsgWeyardBlackmereTheftZeroMercy",
+    "previous": "Thank you. I will ask\\nfor help instead of\\nstealing again.{end_wait}",
+    "revised": "Next time I'll ask Auntie.\\nI don't want to be\\nin trouble again.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12822",
+    "context": "MsgWeyardBlackmereTheftReclaimRepeat",
+    "previous": "Auntie asked for help.\\nWe're still waiting\\nfor our share of food.{end_wait}",
+    "revised": "Auntie went to ask.\\nShe came back with\\nno food yet.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12832",
+    "context": "MsgWeyardBlackmereTheftMindReclaim",
+    "previous": "I'll ask Auntie next\\ntime. I don't want\\nto hurt anyone.{end_wait}",
+    "revised": "I hope Auntie isn't mad.\\nNext time I'll tell her\\nwhen we're hungry.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12833",
+    "context": "MsgWeyardBlackmereTheftMindMercy",
+    "previous": "They were kind to us.\\nI won't take things\\nthat aren't mine.{end_wait}",
+    "revised": "They let us keep it!\\nI won't do that again.\\nIt was scary.{end_wait}",
+    "registration": [
+      "phase457_blackmere_theft.tsv"
+    ]
+  },
+  {
+    "id": "12838",
+    "context": "MsgWeyardBlackmereFamilySisterMercy",
+    "previous": "Auntie says we can\\nshare what we have.\\nI hope it is enough.{end_wait}",
+    "revised": "Can I have some too?\\nI don't need a big piece.{end_wait}",
+    "registration": [
+      "phase457_blackmere_siblings.tsv"
+    ]
+  },
+  {
+    "id": "12839",
+    "context": "MsgWeyardBlackmereFamilySisterAudit",
+    "previous": "We have food again.\\nI want to take some\\nto the other houses.{end_wait}",
+    "revised": "There's bread again!\\nCan I give some\\nto the girl next door?{end_wait}",
+    "registration": [
+      "phase457_blackmere_siblings.tsv"
+    ]
+  },
+  {
+    "id": "12842",
+    "context": "MsgWeyardBlackmereFamilySisterMind",
+    "previous": "I wish my brother\\nwould stay here. I\\nworry when he leaves.{end_wait}",
+    "revised": "Where's my brother?\\nI wish he'd stay here\\nwith me.{end_wait}",
+    "registration": [
+      "phase457_blackmere_siblings.tsv"
+    ]
+  },
+  {
+    "id": "12723",
+    "context": "MsgWeyardKegareChallengeDefer",
+    "previous": "Then let her hide behind\\nyou a little longer.{end_wait}",
+    "revised": "Go on, Mia. Let him\\nanswer for you again.{end_wait}",
+    "registration": [
+      "phase457_kegare_challenge.tsv"
+    ]
+  },
+  {
+    "id": "12736",
+    "context": "MsgWeyardKegareChallengeReturn",
+    "previous": "You still stand\\nbetween me and Mia.{end_wait}",
+    "revised": "Still speaking for her?\\nI'd rather hear Mia.{end_wait}",
+    "registration": [
+      "phase457_kegare_retry_and_anchor.tsv"
+    ]
+  },
+  {
+    "id": "06777",
+    "context": "MsgKalayChildWantsFestival",
+    "previous": "I wanted to see Colosso.\\nMother says we need\\nthe money for food.{end_wait}",
+    "revised": "I wanted to see Colosso!\\nBut Mum says we need\\nthat money for dinner.{end_wait}",
+    "registration": [
+      "effective_catalogue.json"
+    ]
+  }
+]

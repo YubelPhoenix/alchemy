@@ -1,0 +1,289 @@
+{
+  "name": "Round106 earned Hard Nut use, permanent defense and no repeat",
+  "note": "Byte-exact continuation of full bag reward scenario native save; use earned Hard Nut, not a substituted item. Boosted diagnostic parent.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_BlackmereWorkshop",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "inventory-first"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "inventory-page3"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "nut-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "use-action"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "target"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "result"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "dialogue": "closed",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb3e",
+          "0xb3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 0
+        }
+      }
+    },
+    {
+      "shot": "continued-after-use"
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "already-claimed"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb3e",
+          "0xb3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 0
+        }
+      }
+    },
+    {
+      "shot": "continued-after-repeat"
+    }
+  ]
+}

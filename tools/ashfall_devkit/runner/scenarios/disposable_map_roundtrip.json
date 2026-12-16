@@ -1,0 +1,102 @@
+{
+ "name": "disposable_map_roundtrip",
+ "note": "needs the ROM built from Pass 245 + scene_gen examples/proving_ground.json. Two generated scenes reuse approved maps (Home, Refuge); exits are reciprocal.",
+ "requires_symbols": [
+  "SceneId_AshfallProvingHall"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AshfallProvingHall",
+  "entrance": 1,
+  "xz": [
+   136,
+   184
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2"
+  ],
+  "coins": 10
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_AshfallProvingHall"
+   },
+   "label": "start in generated Hall"
+  },
+  {
+   "shot": "hall-start"
+  },
+  {
+   "walk_to": [
+    136,
+    290
+   ],
+   "tol": 6,
+   "budget": 40,
+   "expect_scene": "SceneId_AshfallProvingYard"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AshfallProvingYard",
+    "near": [
+     152,
+     216,
+     24
+    ]
+   },
+   "label": "Hall exit 1 arrived at Yard entrance 1"
+  },
+  {
+   "shot": "yard-arrived"
+  },
+  {
+   "walk_to": [
+    152,
+    300
+   ],
+   "tol": 6,
+   "budget": 40,
+   "expect_scene": "SceneId_AshfallProvingHall"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AshfallProvingHall",
+    "near": [
+     136,
+     184,
+     24
+    ]
+   },
+   "label": "Yard exit 1 arrived back at Hall entrance 1"
+  },
+  {
+   "walk_to": [
+    168,
+    186
+   ],
+   "tol": 6,
+   "budget": 30
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "shot": "hall-npc-dialogue"
+  }
+ ]
+}

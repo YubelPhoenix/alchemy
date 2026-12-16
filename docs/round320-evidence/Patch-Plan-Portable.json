@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "name": "Native path verge patch",
+  "base": {
+    "path": "../round318-evidence/Landscape-Spec.json",
+    "sha256": "260d4b66a4db47bd788ff00b58bd672791a677f1ad970a957f3211c2a4979aa6"
+  },
+  "seeds": [
+    320
+  ],
+  "section_id": "native_path_verge",
+  "clusters": [],
+  "ground_patches": [
+    {
+      "source": "alderwatch/exterior",
+      "source_rect": [
+        14,
+        15,
+        4,
+        2
+      ],
+      "at": [
+        29,
+        18
+      ],
+      "surfaces": [
+        "grass"
+      ],
+      "reviewed_sha256": "f42587663058cde6bd9b3c52d8cfbc64da6ccb30044a8e97b6837eba9bbcf2b7",
+      "max_edge_increase": 4
+    }
+  ]
+}

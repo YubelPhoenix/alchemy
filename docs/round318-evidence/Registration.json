@@ -1,0 +1,37 @@
+{
+  "status": "detached-map-registration-pass",
+  "maps": [
+    {
+      "id": "sdk_settlement_benchmark",
+      "row": 297,
+      "art": "private",
+      "resources": [
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/palette.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_a.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_b.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_c.png",
+        "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_d.png"
+      ],
+      "grid_records": 16384,
+      "grid_sha256": "84e5c84d5b76c828edbda70cab1c6bad61242f085e69f701edb717fdf45504de",
+      "render_sha256": "894e7c8493987e4761a1aab5f9914531d8bd0f8f0846ddd0ddc3a26ed7cf6caa",
+      "native_verified": false
+    }
+  ],
+  "changed_files": [
+    "games/tbs/objects.tsv",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/map.s",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/map.txt",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/metatiles.tsv",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/palette.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/shapes.tsv",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_a.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_b.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_c.png",
+    "games/tbs/src/map/fab_sdk_settlement_benchmark/tiles_d.png",
+    "games/tbs/src/system/resource/directory.s"
+  ],
+  "scene_registration": false,
+  "gameplay_installed": false
+}

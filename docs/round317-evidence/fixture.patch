@@ -1,0 +1,42 @@
+--- a/games/tbs/src/overworld/overworld/sequence_manager.c
++++ b/games/tbs/src/overworld/overworld/sequence_manager.c
+@@ -292,11 +292,17 @@
+     gSaveBlock.entrance = FILE_SCREEN_FROM_SANCTUM;
+   } else {
+     SaveBlock_InitializeDefaultsFar();
++    /* R317 diagnostic-only: existing native saves must use the ordinary title/file screen. */
++    if (Save_ScanRecordFlagsFar() != 0) {
++      gSaveBlock.sceneId = (s32)&SceneId_Title;
++      gSaveBlock.entrance = TITLE_AFTER_RUN;
++    } else {
+     /* SDK diagnostic boot: fresh initialized state, no campaign or player save. */
+     /* Explicit overleveled diagnostic party: not a balance fixture. */
+     Unit_LevelUpToFar(0, 35);
+-    Unit_GetFar(0)->hp = Unit_GetFar(0)->hpMax;
++    Unit_GetFar(0)->hp = 1;
+     Unit_GetFar(0)->pp = Unit_GetFar(0)->ppMax;
++    Unit_UpdateGauges(Unit_GetFar(0));
+     /* R316 detached near-capacity reward fixture: 29 Smoke Bombs. */
+     {
+       struct Unit *probe = Unit_GetFar(0);
+@@ -310,6 +316,9 @@
+     }
+     gSaveBlock.sceneId = (s32)&SceneId_SdkTestFloor1;
+     gSaveBlock.entrance = 1;
++    gSaveBlock.restartScene = (s32)&SceneId_SdkTestFloor1;
++    gSaveBlock.restartEntrance = 1;
++    }
+   }
+   // The window colours from the options: hue, then brightness.
+   WindowColor_ApplyFar(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
+--- a/games/tbs/main.ld
++++ b/games/tbs/main.ld
+@@ -75,7 +75,7 @@
+         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
+                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
+                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
+-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a17c0 :
++                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1900 :
+                                                                           0x080a1000);
+         INCLUDE "rom_main_05.ld"
+         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

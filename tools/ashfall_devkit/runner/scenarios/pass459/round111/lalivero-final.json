@@ -1,0 +1,237 @@
+{
+  "name": "Round111 Lalivero report refusal retry and actual spar",
+  "note": "Post-Venus seeded diagnostic, boosted party; optional only. Native report, refusal, retry, actual victory and save.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      176,
+      240
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x8ed"
+    ],
+    "clear": [
+      "0xb39",
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19",
+      "0x8e8",
+      "0x8eb"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 0,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb39": 1
+        }
+      },
+      "max": 40,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "relay-complete"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "spar-deferred"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb39",
+          "0x8ee"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "shot": "relay-reloaded"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 60,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 383,
+        "flags": {
+          "0x8e6": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "sarah-formation"
+    },
+    {
+      "shot": "battle"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "open",
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5,
+      "max": 350
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "victory-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "victory-page-2"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x8ee": 1,
+          "0x8e6": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.35,
+      "max": 60,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0x8ee": 1,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "departed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8ee",
+          "0x8e6",
+          "0xb39"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0x8ee": 1,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "1",
+      "branch": [],
+      "camera": [
+        160,
+        248
+      ],
+      "boxes": {
+        "ACTOR_DOCKS_AJA": [
+          -8,
+          -24,
+          8,
+          2
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          -32,
+          -24,
+          -16,
+          2
+        ],
+        "ACTOR_PARTY_LEADER": [
+          40,
+          -24,
+          56,
+          2
+        ]
+      }
+    },
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        160,
+        248
+      ],
+      "boxes": {
+        "ACTOR_DOCKS_AJA": [
+          -8,
+          -24,
+          8,
+          2
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          -32,
+          -24,
+          -16,
+          2
+        ],
+        "ACTOR_PARTY_LEADER": [
+          40,
+          -24,
+          56,
+          2
+        ]
+      }
+    },
+    {
+      "beat": "3",
+      "branch": [
+        "2.yes"
+      ],
+      "camera": [
+        160,
+        264
+      ],
+      "boxes": {
+        "ACTOR_DOCKS_AJA": [
+          -8,
+          -24,
+          8,
+          2
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          -32,
+          -40,
+          -16,
+          -14
+        ],
+        "ACTOR_PARTY_LEADER": [
+          40,
+          -40,
+          56,
+          -14
+        ]
+      }
+    },
+    {
+      "beat": "3",
+      "branch": [
+        "2.no"
+      ],
+      "camera": [
+        208,
+        248
+      ],
+      "boxes": {
+        "ACTOR_DOCKS_AJA": [
+          -56,
+          -24,
+          -40,
+          2
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          -80,
+          -24,
+          -64,
+          2
+        ],
+        "ACTOR_PARTY_LEADER": [
+          -8,
+          -24,
+          8,
+          2
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [
+        "2.yes"
+      ],
+      "modeled_frames": 8,
+      "unmodeled": [
+        "1: player dialogue time",
+        "2: player dialogue time",
+        "3: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_DOCKS_AJA",
+      "final_positions": {
+        "ACTOR_DOCKS_AJA": [
+          160,
+          264
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          136,
+          248
+        ],
+        "ACTOR_PARTY_LEADER": [
+          208,
+          248
+        ]
+      }
+    },
+    {
+      "branch": [
+        "2.no"
+      ],
+      "modeled_frames": 0,
+      "unmodeled": [
+        "1: player dialogue time",
+        "2: player dialogue time",
+        "3: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_DOCKS_AJA": [
+          160,
+          248
+        ],
+        "ACTOR_DOCKS_MERCHANT": [
+          136,
+          248
+        ],
+        "ACTOR_PARTY_LEADER": [
+          208,
+          248
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled camera-relative geometry; native footage required"
+}

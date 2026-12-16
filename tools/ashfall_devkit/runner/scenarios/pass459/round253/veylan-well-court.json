@@ -1,0 +1,206 @@
+{
+  "name": "R253 contiguous native well court",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      104,
+      216
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "near": [
+          104,
+          216,
+          3
+        ],
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "west-court-start"
+    },
+    {
+      "walk_to": [
+        88,
+        216
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          88,
+          216,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "north-of-well"
+    },
+    {
+      "walk_to": [
+        40,
+        216
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          40,
+          216,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "west-court-north"
+    },
+    {
+      "walk_to": [
+        40,
+        248
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          40,
+          248,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "west-of-well"
+    },
+    {
+      "walk_to": [
+        40,
+        264
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          40,
+          264,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "west-court-south"
+    },
+    {
+      "walk_to": [
+        40,
+        280
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          40,
+          280,
+          4
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        280
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          104,
+          280,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "south-of-well"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 3,
+      "budget": 180,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          1
+        ],
+        "near": [
+          136,
+          280,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "main-street"
+    }
+  ]
+}

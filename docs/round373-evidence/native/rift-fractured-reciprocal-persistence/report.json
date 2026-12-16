@@ -1,0 +1,1738 @@
+{
+  "scenario": "rift-fractured-reciprocal-persistence",
+  "rom_sha256": "28d12c10bc0d6fd0564d2ae8bf8471ee5896e4c65b20b44606c8c802ab19ea13",
+  "elf_sha256": "2d778be9836909cbc60f8f9f895bac749f5970baa2c1301f58f868ae4f992928",
+  "scenario_sha256": "442f670731d319239c467eb53af4b1179894b11ccb67d3ef476066b1759d297c",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      456,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.95,
+        "wait": 2
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 0,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 885,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 632.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "south-arrival"
+      },
+      "file": "south-arrival.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "walk_to": [
+          376,
+          120
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 80,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 33,
+        "waypoints": [
+          [
+            376,
+            120
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 1608,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 123.94587707519531,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          376,
+          632
+        ],
+        [
+          267,
+          376,
+          597
+        ],
+        [
+          267,
+          376,
+          563
+        ],
+        [
+          267,
+          376,
+          528
+        ],
+        [
+          267,
+          376,
+          494
+        ],
+        [
+          267,
+          376,
+          459
+        ],
+        [
+          267,
+          376,
+          425
+        ],
+        [
+          267,
+          376,
+          390
+        ],
+        [
+          267,
+          376,
+          355
+        ],
+        [
+          267,
+          376,
+          321
+        ],
+        [
+          267,
+          376,
+          286
+        ],
+        [
+          267,
+          376,
+          252
+        ],
+        [
+          267,
+          376,
+          217
+        ],
+        [
+          267,
+          376,
+          183
+        ],
+        [
+          267,
+          376,
+          148
+        ],
+        [
+          267,
+          376,
+          128
+        ],
+        [
+          267,
+          376,
+          124
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "scene": "SceneId_UmbralFractured",
+          "dialogue": "open",
+          "flags": {
+            "0xb70": 0,
+            "0xb71": 0
+          }
+        },
+        "press": "UP",
+        "hold": 0.18,
+        "wait": 0.8,
+        "max": 6
+      },
+      "presses": 3
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "gate-locked"
+      },
+      "file": "gate-locked.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 8
+      },
+      "presses": 2
+    },
+    {
+      "i": 8,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.3,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "dialogue": "closed",
+          "flags": {
+            "0xb70": 0,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 1949,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 135.488037109375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          120,
+          248
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 35,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 40,
+        "waypoints": [
+          [
+            376,
+            376
+          ],
+          [
+            120,
+            376
+          ],
+          [
+            120,
+            248
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2842,
+        "x": 124.80520629882812,
+        "y": 0.0,
+        "z": 250.9611053466797,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          376,
+          135
+        ],
+        [
+          267,
+          376,
+          170
+        ],
+        [
+          267,
+          376,
+          205
+        ],
+        [
+          267,
+          376,
+          239
+        ],
+        [
+          267,
+          376,
+          274
+        ],
+        [
+          267,
+          376,
+          308
+        ],
+        [
+          267,
+          376,
+          343
+        ],
+        [
+          267,
+          376,
+          366
+        ],
+        [
+          267,
+          376,
+          372
+        ],
+        [
+          267,
+          376,
+          372
+        ],
+        [
+          267,
+          341,
+          372
+        ],
+        [
+          267,
+          307,
+          374
+        ],
+        [
+          267,
+          273,
+          374
+        ],
+        [
+          267,
+          238,
+          374
+        ],
+        [
+          267,
+          203,
+          374
+        ],
+        [
+          267,
+          169,
+          374
+        ],
+        [
+          267,
+          134,
+          374
+        ],
+        [
+          267,
+          125,
+          374
+        ],
+        [
+          267,
+          125,
+          374
+        ],
+        [
+          267,
+          125,
+          339
+        ],
+        [
+          267,
+          125,
+          305
+        ],
+        [
+          267,
+          125,
+          270
+        ],
+        [
+          267,
+          125,
+          255
+        ],
+        [
+          267,
+          125,
+          251
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "vale-fragment"
+      },
+      "file": "vale-fragment.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "vale-discovery"
+      },
+      "file": "vale-discovery.png"
+    },
+    {
+      "i": 15,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 2957,
+        "x": 124.80520629882812,
+        "y": 0.0,
+        "z": 246.47860717773438,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 8,
+        "voice_sound": 0,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          520,
+          248
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 35,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 42,
+        "waypoints": [
+          [
+            136,
+            248
+          ],
+          [
+            136,
+            296
+          ],
+          [
+            200,
+            296
+          ],
+          [
+            200,
+            376
+          ],
+          [
+            520,
+            376
+          ],
+          [
+            520,
+            248
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4083,
+        "x": 517.8753356933594,
+        "y": 0.0,
+        "z": 251.63291931152344,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          125,
+          246
+        ],
+        [
+          267,
+          125,
+          246
+        ],
+        [
+          267,
+          125,
+          246
+        ],
+        [
+          267,
+          125,
+          246
+        ],
+        [
+          267,
+          132,
+          246
+        ],
+        [
+          267,
+          132,
+          246
+        ],
+        [
+          267,
+          132,
+          281
+        ],
+        [
+          267,
+          132,
+          291
+        ],
+        [
+          267,
+          132,
+          291
+        ],
+        [
+          267,
+          165,
+          294
+        ],
+        [
+          267,
+          190,
+          294
+        ],
+        [
+          267,
+          196,
+          294
+        ],
+        [
+          267,
+          196,
+          294
+        ],
+        [
+          267,
+          196,
+          329
+        ],
+        [
+          267,
+          196,
+          363
+        ],
+        [
+          267,
+          196,
+          372
+        ],
+        [
+          267,
+          196,
+          372
+        ],
+        [
+          267,
+          230,
+          374
+        ],
+        [
+          267,
+          265,
+          374
+        ],
+        [
+          267,
+          300,
+          374
+        ],
+        [
+          267,
+          334,
+          374
+        ],
+        [
+          267,
+          369,
+          374
+        ],
+        [
+          267,
+          403,
+          374
+        ],
+        [
+          267,
+          438,
+          374
+        ],
+        [
+          267,
+          472,
+          374
+        ],
+        [
+          267,
+          507,
+          374
+        ],
+        [
+          267,
+          515,
+          374
+        ],
+        [
+          267,
+          515,
+          374
+        ],
+        [
+          267,
+          518,
+          340
+        ],
+        [
+          267,
+          518,
+          305
+        ],
+        [
+          267,
+          518,
+          271
+        ],
+        [
+          267,
+          518,
+          255
+        ],
+        [
+          267,
+          518,
+          252
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "kalay-fragment"
+      },
+      "file": "kalay-fragment.png"
+    },
+    {
+      "i": 19,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "shot": "kalay-discovery"
+      },
+      "file": "kalay-discovery.png"
+    },
+    {
+      "i": 22,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 4198,
+        "x": 517.8753356933594,
+        "y": 0.0,
+        "z": 247.15042114257812,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": 9,
+        "voice_sound": 0,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 24,
+      "step": {
+        "walk_to": [
+          376,
+          120
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 35,
+        "avoid": [
+          [
+            120,
+            232
+          ],
+          [
+            520,
+            232
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 34,
+        "waypoints": [
+          [
+            536,
+            248
+          ],
+          [
+            536,
+            296
+          ],
+          [
+            584,
+            296
+          ],
+          [
+            584,
+            136
+          ],
+          [
+            440,
+            136
+          ],
+          [
+            440,
+            104
+          ],
+          [
+            408,
+            104
+          ],
+          [
+            408,
+            120
+          ],
+          [
+            376,
+            120
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 5294,
+        "x": 380.01524353027344,
+        "y": 0.0,
+        "z": 116.83099365234375,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          247
+        ],
+        [
+          267,
+          518,
+          253
+        ],
+        [
+          267,
+          530,
+          253
+        ],
+        [
+          267,
+          530,
+          253
+        ],
+        [
+          267,
+          530,
+          284
+        ],
+        [
+          267,
+          530,
+          292
+        ],
+        [
+          267,
+          530,
+          292
+        ],
+        [
+          267,
+          564,
+          294
+        ],
+        [
+          267,
+          578,
+          294
+        ],
+        [
+          267,
+          581,
+          294
+        ],
+        [
+          267,
+          581,
+          294
+        ],
+        [
+          267,
+          582,
+          259
+        ],
+        [
+          267,
+          582,
+          225
+        ],
+        [
+          267,
+          582,
+          190
+        ],
+        [
+          267,
+          582,
+          156
+        ],
+        [
+          267,
+          582,
+          142
+        ],
+        [
+          267,
+          582,
+          139
+        ],
+        [
+          267,
+          582,
+          139
+        ],
+        [
+          267,
+          547,
+          138
+        ],
+        [
+          267,
+          513,
+          138
+        ],
+        [
+          267,
+          478,
+          138
+        ],
+        [
+          267,
+          451,
+          138
+        ],
+        [
+          267,
+          444,
+          138
+        ],
+        [
+          267,
+          444,
+          138
+        ],
+        [
+          267,
+          444,
+          114
+        ],
+        [
+          267,
+          444,
+          108
+        ],
+        [
+          267,
+          444,
+          108
+        ],
+        [
+          267,
+          419,
+          106
+        ],
+        [
+          267,
+          412,
+          106
+        ],
+        [
+          267,
+          412,
+          106
+        ],
+        [
+          267,
+          410,
+          114
+        ],
+        [
+          267,
+          410,
+          114
+        ],
+        [
+          267,
+          386,
+          114
+        ],
+        [
+          267,
+          380,
+          114
+        ],
+        [
+          267,
+          380,
+          117
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "shot": "seal-approach"
+      },
+      "file": "seal-approach.png"
+    },
+    {
+      "i": 26,
+      "step": {
+        "press": "UP",
+        "hold": 1.15,
+        "wait": 2
+      }
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralMaze",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 203,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 5464,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 504.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "shot": "maze-arrival"
+      },
+      "file": "maze-arrival.png"
+    },
+    {
+      "i": 29,
+      "step": {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 30,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 267,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5569,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 120.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 31,
+      "step": {
+        "shot": "maze-return"
+      },
+      "file": "maze-return.png"
+    },
+    {
+      "i": 32,
+      "step": {
+        "walk_to": [
+          376,
+          152
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 35,
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 3,
+        "waypoints": [
+          [
+            376,
+            152
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 5624,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 148.02291870117188,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          376,
+          120
+        ],
+        [
+          267,
+          376,
+          143
+        ],
+        [
+          267,
+          376,
+          148
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 33,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xb70",
+            "0xb71"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-33.png",
+      "file_saved": "save-done-33.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "eebc5484d0d4edac6319b599ef21cb5ec7ed61ed7b9c32569e9153bbaaee54eb",
+        "after_sha256": "5c348ea8caebfd17ee28b621a82fd3ff62c8d224f92145e640b55762b3971d81",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              6,
+              1
+            ],
+            "after": [
+              2,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              12,
+              1
+            ],
+            "after": [
+              13,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "eebc5484d0d4edac6319b599ef21cb5ec7ed61ed7b9c32569e9153bbaaee54eb"
+        },
+        "file": "native-save-33.sav"
+      },
+      "saved_file": {
+        "scene": 267,
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 34,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "5c348ea8caebfd17ee28b621a82fd3ff62c8d224f92145e640b55762b3971d81",
+      "state": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 148.02291870117188,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 35,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralFractured",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 267,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 603,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 148.02291870117188,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "shot": "after-continue"
+      },
+      "file": "after-continue.png"
+    },
+    {
+      "i": 37,
+      "step": {
+        "walk_to": [
+          376,
+          632
+        ],
+        "map": "Field_FabRiftFractured",
+        "tol": 5,
+        "budget": 80,
+        "avoid_behaviors": [
+          1,
+          40
+        ],
+        "expect_scene": "SceneId_UmbralFractured"
+      },
+      "route": {
+        "cells": 31,
+        "waypoints": [
+          [
+            376,
+            632
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 267,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1284,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 627.5142059326172,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          267,
+          376,
+          148
+        ],
+        [
+          267,
+          376,
+          183
+        ],
+        [
+          267,
+          376,
+          217
+        ],
+        [
+          267,
+          376,
+          252
+        ],
+        [
+          267,
+          376,
+          286
+        ],
+        [
+          267,
+          376,
+          321
+        ],
+        [
+          267,
+          376,
+          355
+        ],
+        [
+          267,
+          376,
+          390
+        ],
+        [
+          267,
+          376,
+          425
+        ],
+        [
+          267,
+          376,
+          459
+        ],
+        [
+          267,
+          376,
+          494
+        ],
+        [
+          267,
+          376,
+          528
+        ],
+        [
+          267,
+          376,
+          563
+        ],
+        [
+          267,
+          376,
+          597
+        ],
+        [
+          267,
+          376,
+          622
+        ],
+        [
+          267,
+          376,
+          628
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 38,
+      "step": {
+        "press": "DOWN",
+        "hold": 1.1,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 39,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralCrossbone",
+          "flags": {
+            "0xb70": 1,
+            "0xb71": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "scene": 207,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1424,
+        "x": 456.0,
+        "y": 0.0,
+        "z": 504.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 40,
+      "step": {
+        "shot": "crossbone-return"
+      },
+      "file": "crossbone-return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass457/rift-fractured-reciprocal-persistence.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 207,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 456.0,
+    "y": 0.0,
+    "z": 504.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 40,
+    "state": {
+      "flags": {},
+      "scene": 207,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1424,
+      "x": 456.0,
+      "y": 0.0,
+      "z": 504.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "15384079480a74390aac809c17570e9a100ad7476903dc5d4536ad262d241e6f",
+    "inputs": 328
+  }
+}

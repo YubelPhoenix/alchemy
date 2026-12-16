@@ -1,0 +1,34 @@
+.F.FF                                                                    [100%]
+=================================== FAILURES ===================================
+____________________________ test_prompt_and_record ____________________________
+
+    def test_prompt_and_record():
+>       p=ROOT/'games/tbs/text/en.po'; now=entries(p.read_text()); assert 'Choose No' in now['12935'][1];assert 'road' in now['12956'][1] and 'relief stays' in now['12956'][1]
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'Choose No' in 'Take the Vial?\\nNo leaves it here\\nfor the wounded.{end_now}'
+
+tools/qa/test_pass459_tonal_restoration.py:19: AssertionError
+__________________ test_distinct_voices_without_gate_changes ___________________
+
+    def test_distinct_voices_without_gate_changes():
+        now=entries((ROOT/'games/tbs/text/en.po').read_text())
+        assert 'say her name' in now['12916'][1] and 'in her voice' not in now['12916'][1]
+>       assert 'other traders' in now['13031'][1] and 'another route' in now['13032'][1]
+E       AssertionError: assert ('other traders' in 'If she comes back,\\nI will send for the\\nother traders first.{end_wait}' and 'another route' in 'I warned the families.\\nThey know to ask their\\nown people, not my face.{end_wait}')
+
+tools/qa/test_pass459_tonal_restoration.py:37: AssertionError
+_____________________ test_tolbi_coercion_and_reward_voice _____________________
+
+    def test_tolbi_coercion_and_reward_voice():
+        now=entries((ROOT/'games/tbs/text/en.po').read_text())
+        for i in ('11372','11373','11376','11377','11378','11685','12926','13001'):
+            validate(i,now[i][1],now[i][1])
+>       assert 'claims in Kalay' in now['11376'][1] and 'He chose to keep' in now['11376'][1]
+E       AssertionError: assert ('claims in Kalay' in 'His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose his home.\\nI would have done\\nthe same.{end_wait}' and 'He chose to keep' in 'His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose his home.\\nI would have done\\nthe same.{end_wait}')
+
+tools/qa/test_pass459_tonal_restoration.py:46: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass459_tonal_restoration.py::test_prompt_and_record - AssertionError: assert 'Choose No' in 'Take the Vial?\\nNo leaves it here\\nfor the wounded.{end_now}'
+FAILED tools/qa/test_pass459_tonal_restoration.py::test_distinct_voices_without_gate_changes - AssertionError: assert ('other traders' in 'If she comes back,\\nI will send for the\\nother traders first.{end_wait}' and 'another route' in 'I warned the families.\\nThey know to ask their\\nown people, not my face.{end_wait}')
+FAILED tools/qa/test_pass459_tonal_restoration.py::test_tolbi_coercion_and_reward_voice - AssertionError: assert ('claims in Kalay' in 'His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose his home.\\nI would have done\\nthe same.{end_wait}' and 'He chose to keep' in 'His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose his home.\\nI would have done\\nthe same.{end_wait}')
+3 failed, 2 passed in 0.42s

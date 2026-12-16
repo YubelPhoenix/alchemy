@@ -1,0 +1,93 @@
+{
+  "name": "pass459-sanctum-guardian-entry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      376,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3"
+    ],
+    "clear": [
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "gate-before"
+    },
+    {
+      "walk_to": [
+        376,
+        104
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "archive-reached"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "guardian-offer"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 15,
+      "wait": 0.8
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 410,
+        "sequence_result": 0,
+        "flags": {
+          "0xce4": 1,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "rite-warden"
+    }
+  ]
+}

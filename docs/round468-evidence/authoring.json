@@ -1,0 +1,22 @@
+{
+  "status": "static_pass",
+  "map_row": 280,
+  "constants": {
+    "CV_SMOKE_X": 616,
+    "CV_SMOKE_Z": 216,
+    "CV_SMOKE_SPRITE": 222,
+    "CV_SMOKE_ANIMATION": 1,
+    "CV_SMOKE_CADENCE": 64,
+    "CV_SMOKE_LIFETIME": 20,
+    "CV_SMOKE_SCALE": 24576,
+    "CV_SMOKE_PEAK_SCALE": 40960,
+    "CV_SMOKE_DIM_SCALE": 32768,
+    "CV_SMOKE_END_SCALE": 16384,
+    "CV_SMOKE_STEP": 5,
+    "CV_SMOKE_MIN_FREE": 10
+  },
+  "asset_sha256": "31d220be2fe4bd39b9eb79b1369fef149a2c6d658477bf27ace50d05d6d874da",
+  "animation_sha256": "d9f72438aa774218ff90703fa72a33539a08e69da5d917af3e7b05444aad9155",
+  "header_sha256": "7533a24602af24061b8f3be406612c609ef8b820d3847c666b9c8861e53facdd",
+  "runtime_status": "requires scene adapter"
+}

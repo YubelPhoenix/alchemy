@@ -1,0 +1,97 @@
+{
+  "name": "Round41 earned stream southern trail",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveStream",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x866": 1,
+          "0x865": 1,
+          "0x860": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "shot": "interior-current"
+    },
+    {
+      "walk_to": [
+        376,
+        424
+      ],
+      "map": "map_023",
+      "tol": 6,
+      "budget": 80,
+      "max_random_battles": 6
+    },
+    {
+      "shot": "south-trail"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x866",
+          "0x865",
+          "0x860",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "shot": "continue-trail"
+    }
+  ]
+}

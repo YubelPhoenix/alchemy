@@ -1,0 +1,6 @@
+   0.0s  face ACTOR_WEST_EXIT_KEGARE toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_WEST_EXIT_KEGARE frames=8
+   0.0s  ACTOR_WEST_EXIT_KEGARE says MsgKegareAltinThreat
+   2.5s  ACTOR_PARTY_LEADER says MsgKegareAltinIsaac
+   5.0s  ACTOR_WEST_EXIT_KEGARE says MsgKegareAltinChallenge
+about 7.5 s; ok

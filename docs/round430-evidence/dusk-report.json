@@ -1,0 +1,108 @@
+{
+  "scenario": "capital-dusk",
+  "rom_sha256": "0b8aa9b80993fcf410e5b2bdf5bca568eaf6019da448688de5a3a0f31fa5d795",
+  "elf_sha256": "bc8dfd73c6b52fc9a2aafff81018fcf141906dcc8afe2d848880b5c1d1ea1b7a",
+  "scenario_sha256": "26bd16cb9159e58ec3f22989f166a8836c6ede25445dcf1a34ce1ace8eb32fec",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "xz": [
+      280,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "seed_phase": 72700,
+  "control": false,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 295,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 583,
+    "x": 280.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "emulated_frames": 600,
+  "engine_frames": 600,
+  "clock_ticks": 600,
+  "misses": [],
+  "palette_distinct_samples": {
+    "ambient_bg": 12,
+    "reserved_bg": 1,
+    "actor_obj": 1,
+    "reserved_obj": 1
+  },
+  "threshold_pass": true,
+  "slots": [
+    11006,
+    11007,
+    11039
+  ],
+  "spill_slots": [
+    [
+      18039,
+      19094,
+      19095
+    ],
+    [
+      14900,
+      15923,
+      15924
+    ],
+    [
+      20152,
+      20183,
+      20184
+    ]
+  ],
+  "menu_pause": true,
+  "status": "passed"
+}

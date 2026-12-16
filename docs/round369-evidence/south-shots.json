@@ -1,0 +1,350 @@
+{
+  "problems": [],
+  "unknown": [],
+  "reviewed": [
+    {
+      "beat": "2",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -8,
+          -46
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        296,
+        440
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          240,
+          368,
+          288,
+          394
+        ]
+      }
+    },
+    {
+      "beat": "4",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          8,
+          -56,
+          48,
+          -30
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        296,
+        440
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          304,
+          384,
+          344,
+          410
+        ]
+      }
+    },
+    {
+      "beat": "6",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "8",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "10",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "12",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "14",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "16",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "18",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          8,
+          -32,
+          24,
+          -6
+        ],
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          48,
+          -30
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -56,
+          -72,
+          -40,
+          -46
+        ]
+      }
+    },
+    {
+      "beat": "20",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          -72,
+          -72,
+          -40,
+          -46
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        296,
+        440
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          224,
+          368,
+          256,
+          394
+        ]
+      }
+    },
+    {
+      "beat": "22",
+      "branch": [],
+      "camera": [
+        296,
+        440
+      ],
+      "boxes": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          32,
+          -56,
+          64,
+          -30
+        ]
+      },
+      "swept": true,
+      "start_camera": [
+        296,
+        440
+      ],
+      "world_envelopes": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          328,
+          384,
+          360,
+          410
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "branch": [],
+      "modeled_frames": 180,
+      "unmodeled": [
+        "10: player dialogue time",
+        "12: player dialogue time",
+        "14: player dialogue time",
+        "16: player dialogue time",
+        "18: player dialogue time",
+        "6: player dialogue time",
+        "8: player dialogue time",
+        "camera settling"
+      ],
+      "final_camera": "ACTOR_PARTY_LEADER",
+      "final_positions": {
+        "ACTOR_WEYARD_EMPYROR_FORECAST": [
+          352,
+          408
+        ],
+        "ACTOR_WEYARD_KEGARE_FORECAST": [
+          232,
+          392
+        ],
+        "ACTOR_PARTY_LEADER": [
+          312,
+          432
+        ]
+      }
+    }
+  ],
+  "evidence": "STATIC authored settled and opt-in swept camera-relative geometry; native footage required"
+}

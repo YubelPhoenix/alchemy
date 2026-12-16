@@ -1,0 +1,147 @@
+{
+  "name": "sol-patrol-wait-1.5",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vale",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x823": 1,
+          "0x801": 1,
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        256,
+        458
+      ],
+      "tol": 5,
+      "budget": 14
+    },
+    {
+      "walk_to": [
+        212,
+        458
+      ],
+      "tol": 5,
+      "budget": 14
+    },
+    {
+      "walk_to": [
+        212,
+        392
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        184,
+        376
+      ],
+      "map": "Field_Map000",
+      "tol": 5,
+      "budget": 15
+    },
+    {
+      "walk_to": [
+        120,
+        376
+      ],
+      "tol": 5,
+      "budget": 15
+    },
+    {
+      "walk_to": [
+        120,
+        285
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolEntrance",
+        "flags": {
+          "0x823": 1,
+          "0x801": 1,
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "shot": "sol-entrance"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x823",
+          "0x801",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolEntrance",
+        "flags": {
+          "0x823": 1,
+          "0x801": 1,
+          "0xb10": 0,
+          "0xb11": 0
+        }
+      }
+    }
+  ]
+}

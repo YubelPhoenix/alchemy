@@ -1,0 +1,7 @@
+# Preserve storm choice and relay the earned local refusal to Suhalla.
+09693	message	The storms always throw\npeople back here.\nWe take them in.{page_break}Some come alone, though\nthey left with family.\nYou were fortunate.{end_wait}
+09694	message	Then you crossed safely.\nOthers have not been\nso fortunate.{page_break}The storms should not\nbe this frequent.\nWhat has changed?{end_wait}
+N9910	MsgWeyardAjaSuhallaRelayIsaac	The soldiers at Lalivero\nhave refused her order.\nThey will return the grain.{end_wait}
+N9911	MsgWeyardAjaSuhallaRelayReply	Then someone listened.\nI will tell the families\nwho took in the wounded.{page_break}But one post is not all\nof Gondowan. We must\nkeep watch.{end_wait}
+N9912	MsgWeyardAjaSuhallaRelayRepeat	I told the families.\nWe will keep our own\naccount of the stores.{end_wait}
+N9913	MsgWeyardAjaSuhallaRelayThought	If the men at Lalivero\ncan refuse that seal,\nperhaps others can too.{end_wait}

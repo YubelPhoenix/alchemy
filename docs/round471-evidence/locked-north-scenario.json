@@ -1,0 +1,50 @@
+{
+  "name": "R471 locked-north",
+  "note": "Copied diagnostic fixture; controller traversal, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      168,
+      424
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "before"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "z": {
+          "max": 433,
+          "min": 0
+        },
+        "flags": {
+          "0xb70": 0
+        }
+      }
+    },
+    {
+      "shot": "closed"
+    }
+  ]
+}

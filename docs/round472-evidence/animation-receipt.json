@@ -1,0 +1,22 @@
+{
+  "source": "actual headless mGBA 0.10.5 capture; sampled native frames, 2x nearest neighbor; silent, not continuous footage",
+  "frames": [
+    "item-list.png",
+    "target.png",
+    "playback-0072.png",
+    "playback-0084.png",
+    "playback-0096.png",
+    "playback-0108.png",
+    "playback-0120.png",
+    "playback-0132.png",
+    "playback-0144.png",
+    "playback-0151.png",
+    "playback-0156.png",
+    "playback-0168.png",
+    "playback-0180.png",
+    "playback-0192.png",
+    "playback-0204.png",
+    "playback-0207.png",
+    "playback-0216.png"
+  ]
+}

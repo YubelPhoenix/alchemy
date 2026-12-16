@@ -1,0 +1,80 @@
+{
+  "name": "R355 no-gate",
+  "note": "Private diagnostic start; not natural campaign arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      364,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x950",
+      "0x9b8",
+      "0xa1a",
+      "0xa1b",
+      "0xa38",
+      "0xcfa"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xbbc",
+      "0x89f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "28": [
+            376,
+            184
+          ]
+        },
+        "flags": {
+          "0xbbc": 0,
+          "0xa1d": 0
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 28
+      }
+    },
+    {
+      "shot": "ordinary"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xbbc": 0
+        }
+      }
+    }
+  ]
+}

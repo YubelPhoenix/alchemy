@@ -1,0 +1,217 @@
+{
+  "diagnostic_only": true,
+  "base_blob": "1ebd286d7c800664b80fd824b59d7c27c9f61dfa",
+  "base_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+  "rows": [
+    {
+      "case": "final-control",
+      "status": "passed",
+      "rom_sha256": "69bc0b4f6bd048150ba7fdd0bf4559823dc295c86589358eb23a1db3de6c766a",
+      "elf_sha256": "a30ab820db097238e2e93440524f3fc3aa662c908dbe48834dfe2ba9b7577a3d",
+      "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+      "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "seed_phase": 71200,
+      "phase_offset": 0,
+      "settle_frames": 0,
+      "engine_frames": 599,
+      "clock_ticks": 0,
+      "palette_matches": 601,
+      "grade_matches": 0,
+      "environment_hashes": 1,
+      "other_bg_hashes": 1,
+      "obj_hashes": 1,
+      "miss_offsets": [
+        3
+      ],
+      "control_ok": true,
+      "held_ok": false,
+      "misses": [
+        {
+          "offset": 3,
+          "vblank_delta": 1,
+          "clock_delta": 0,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 1,
+          "lag_after": 0,
+          "lag_shown_after": 2,
+          "render_pending_after": 1
+        }
+      ]
+    },
+    {
+      "case": "final-dusk-0",
+      "status": "failed",
+      "rom_sha256": "5417e1a4c28bafa00d935ae6760225c06102b7acc96df615a745926d8d0040ad",
+      "elf_sha256": "a85c40ad39c6e42d4bb9cfa8734430fcd05904c70d5c7f01329086c9bcb03629",
+      "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+      "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "seed_phase": 71200,
+      "phase_offset": 0,
+      "settle_frames": 0,
+      "engine_frames": 598,
+      "clock_ticks": 600,
+      "palette_matches": 601,
+      "grade_matches": 601,
+      "environment_hashes": 15,
+      "other_bg_hashes": 1,
+      "obj_hashes": 1,
+      "miss_offsets": [
+        3,
+        4
+      ],
+      "control_ok": false,
+      "held_ok": false,
+      "misses": [
+        {
+          "offset": 3,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 1,
+          "lag_after": 2,
+          "lag_shown_after": 1,
+          "render_pending_after": 0
+        },
+        {
+          "offset": 4,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 2,
+          "lag_after": 0,
+          "lag_shown_after": 3,
+          "render_pending_after": 1
+        }
+      ]
+    },
+    {
+      "case": "final-dusk-1",
+      "status": "failed",
+      "rom_sha256": "5417e1a4c28bafa00d935ae6760225c06102b7acc96df615a745926d8d0040ad",
+      "elf_sha256": "a85c40ad39c6e42d4bb9cfa8734430fcd05904c70d5c7f01329086c9bcb03629",
+      "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+      "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "seed_phase": 71201,
+      "phase_offset": 1,
+      "settle_frames": 0,
+      "engine_frames": 598,
+      "clock_ticks": 600,
+      "palette_matches": 601,
+      "grade_matches": 601,
+      "environment_hashes": 15,
+      "other_bg_hashes": 1,
+      "obj_hashes": 1,
+      "miss_offsets": [
+        3,
+        4
+      ],
+      "control_ok": false,
+      "held_ok": false,
+      "misses": [
+        {
+          "offset": 3,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 1,
+          "lag_after": 2,
+          "lag_shown_after": 1,
+          "render_pending_after": 0
+        },
+        {
+          "offset": 4,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 2,
+          "lag_after": 0,
+          "lag_shown_after": 3,
+          "render_pending_after": 1
+        }
+      ]
+    },
+    {
+      "case": "final-night",
+      "status": "failed",
+      "rom_sha256": "5417e1a4c28bafa00d935ae6760225c06102b7acc96df615a745926d8d0040ad",
+      "elf_sha256": "a85c40ad39c6e42d4bb9cfa8734430fcd05904c70d5c7f01329086c9bcb03629",
+      "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+      "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "seed_phase": 90000,
+      "phase_offset": 0,
+      "settle_frames": 0,
+      "engine_frames": 598,
+      "clock_ticks": 600,
+      "palette_matches": 601,
+      "grade_matches": 601,
+      "environment_hashes": 1,
+      "other_bg_hashes": 1,
+      "obj_hashes": 1,
+      "miss_offsets": [
+        3,
+        4
+      ],
+      "control_ok": false,
+      "held_ok": false,
+      "misses": [
+        {
+          "offset": 3,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 1,
+          "lag_after": 2,
+          "lag_shown_after": 1,
+          "render_pending_after": 0
+        },
+        {
+          "offset": 4,
+          "vblank_delta": 1,
+          "clock_delta": 1,
+          "grade_changed": false,
+          "palette_changed": false,
+          "refresh_due_at_observed_boundary": false,
+          "lag_before": 2,
+          "lag_after": 0,
+          "lag_shown_after": 3,
+          "render_pending_after": 1
+        }
+      ]
+    },
+    {
+      "case": "final-settled",
+      "status": "passed",
+      "rom_sha256": "5417e1a4c28bafa00d935ae6760225c06102b7acc96df615a745926d8d0040ad",
+      "elf_sha256": "a85c40ad39c6e42d4bb9cfa8734430fcd05904c70d5c7f01329086c9bcb03629",
+      "probe_sha256": "b29e8f15ed46f95daba87f27e482e460c8483897ad40791535d14ff65cc1180c",
+      "base_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "seed_phase": 71200,
+      "phase_offset": 0,
+      "settle_frames": 120,
+      "engine_frames": 600,
+      "clock_ticks": 600,
+      "palette_matches": 601,
+      "grade_matches": 601,
+      "environment_hashes": 16,
+      "other_bg_hashes": 1,
+      "obj_hashes": 1,
+      "miss_offsets": [],
+      "control_ok": false,
+      "held_ok": true,
+      "misses": []
+    }
+  ],
+  "conclusion": "One extra engine frame stall reproduced without palette or grade change and under full night plateau; VBlank continues. Causal routine not isolated. R419 control historical only, always-on requirement unchanged."
+}

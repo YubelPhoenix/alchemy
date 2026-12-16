@@ -1,0 +1,59 @@
+{
+ "rounds_to_fell": 7.4,
+ "enemy_round_share_of_party_hp": 0.04,
+ "enemy_round_share_of_weakest": 0.181,
+ "focused_burst_share": 0.362,
+ "regeneration_warning": false,
+ "members_faster": 1,
+ "modeled_party_damage_per_round": 62.5,
+ "party_damage_range": [
+  58,
+  67
+ ],
+ "member_outgoing_rolls": [
+  [
+   27,
+   28,
+   29,
+   30
+  ],
+  [
+   26,
+   27,
+   28,
+   29
+  ],
+  [
+   5,
+   6,
+   7,
+   8
+  ]
+ ],
+ "member_incoming_rolls": [
+  [
+   1,
+   1,
+   2,
+   3
+  ],
+  [
+   4,
+   5,
+   6,
+   7
+  ],
+  [
+   13,
+   14,
+   15,
+   16
+  ]
+ ],
+ "source_hashes": {
+  "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+  "games/tbs/src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+  "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49"
+ },
+ "note": "neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance"
+}

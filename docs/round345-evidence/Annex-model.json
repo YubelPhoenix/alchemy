@@ -1,0 +1,172 @@
+{
+  "rooms": [
+    [
+      26,
+      15,
+      7,
+      5
+    ],
+    [
+      27,
+      23,
+      6,
+      6
+    ]
+  ],
+  "edges": [
+    [
+      1,
+      0
+    ]
+  ],
+  "placed": [
+    {
+      "source": "map_editor_gaolward",
+      "origin": [
+        31,
+        17
+      ],
+      "at": [
+        29,
+        24
+      ],
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "added_floor": 85,
+  "gate": [
+    [
+      28,
+      12
+    ],
+    [
+      29,
+      12
+    ]
+  ],
+  "flags": [
+    3001
+  ],
+  "plan": {
+    "start": [
+      "lower",
+      23,
+      26
+    ],
+    "goal": [
+      "lower",
+      28,
+      11
+    ],
+    "goal_requires": [
+      "rescue",
+      "support"
+    ],
+    "links": [],
+    "blocked": {
+      "lower": [
+        [
+          29,
+          17,
+          1,
+          1
+        ]
+      ]
+    },
+    "puzzles": [
+      {
+        "key": "rescue",
+        "floor": "lower",
+        "cast_from": [
+          [
+            23,
+            26
+          ]
+        ],
+        "opens": {}
+      },
+      {
+        "key": "support",
+        "floor": "lower",
+        "cast_from": [
+          [
+            28,
+            17
+          ]
+        ],
+        "requires": [
+          "rescue"
+        ],
+        "opens": {
+          "lower": [
+            [
+              28,
+              12,
+              2,
+              1
+            ],
+            [
+              29,
+              17,
+              1,
+              1
+            ]
+          ]
+        },
+        "closes": {
+          "lower": [
+            [
+              30,
+              17,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "solver": {
+    "solvable": true,
+    "order": [
+      "rescue",
+      "support"
+    ],
+    "unreachable": [],
+    "cast_positions": [
+      [
+        "lower",
+        23,
+        26
+      ],
+      [
+        "lower",
+        28,
+        17
+      ]
+    ],
+    "states": 3
+  },
+  "controls": {
+    "rescue": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "rescue",
+        "support"
+      ],
+      "states": 1,
+      "closed_cast_positions": 0
+    },
+    "support": {
+      "solvable": false,
+      "order": null,
+      "unreachable": [
+        "support"
+      ],
+      "states": 2,
+      "closed_cast_positions": 0
+    }
+  }
+}

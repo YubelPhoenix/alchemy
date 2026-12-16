@@ -1,0 +1,17 @@
+........F...                                                             [100%]
+=================================== FAILURES ===================================
+_______________________ test_no_existing_dialogue_change _______________________
+
+    def test_no_existing_dialogue_change():
+        po=(ROOT/'games/tbs/text/en.po').read_text();old=subprocess.check_output(['git','show','9fd6689d15:games/tbs/text/en.po'],cwd=ROOT,text=True)
+        assert po.startswith(old)
+>       lines=re.findall(r'msgstr "([^\n]*)"',po[len(old):]);assert len(lines)==6
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       assert 15 == 6
+E        +  where 15 = len(["I've been helping people\\nclear their homes.\\nNo sign of the girl.{end_wait}", 'Did you ask at the inn?\\nPeople f...nother missing person.{end_wait}", 'I asked the travelers\\nfrom Altin. No one saw\\nher on that road.{end_wait}', ...])
+
+tools/qa/test_round359_sarah_altin.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_round359_sarah_altin.py::test_no_existing_dialogue_change - assert 15 == 6
+ +  where 15 = len(["I've been helping people\\nclear their homes.\\nNo sign of the girl.{end_wait}", 'Did you ask at the inn?\\nPeople f...nother missing person.{end_wait}", 'I asked the travelers\\nfrom Altin. No one saw\\nher on that road.{end_wait}', ...])
+1 failed, 11 passed in 1.32s

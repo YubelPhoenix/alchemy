@@ -1,0 +1,14 @@
+{
+  "name": "Observatory_RelayDark",
+  "doc": "Existing relay examination: dark branch; original message and progression retained.",
+  "scene": "SceneId_ObservatoryHall",
+  "map": "Field_FabObservatoryDesertHall",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgObservatoryRelayDark"
+    }
+  ]
+}

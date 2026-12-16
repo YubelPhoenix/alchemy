@@ -1,0 +1,431 @@
+{
+  "scenario": "wrong-direction",
+  "rom_sha256": "a85e197104b320944696e9de861cad1980932268297b467d3f4d1678b6178630",
+  "elf_sha256": "9da94c29aeb873ac892a3476fecd0690ad96ca7a764ee3d7290593bbe109c7f3",
+  "scenario_sha256": "b4d78acf81ded3a82323a3074147a1b6ee53e7559af9092ae46a2cdea218208d",
+  "runner_sha256": "c0cf9e0c426f79be05e374f9234eb456233509b62dba9de4d49eb12a4d735440",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      248,
+      328
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 311,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 886,
+        "x": 244.52056884765625,
+        "y": 0.0,
+        "z": 328.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "wrong-cast-hint"
+      },
+      "file": "wrong-cast-hint.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF2",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          },
+          "actor_near": {
+            "9": [
+              216,
+              328,
+              4
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 311,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1021,
+        "x": 244.52056884765625,
+        "y": 0.0,
+        "z": 328.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "9": [
+          215.99996948242188,
+          328.0
+        ]
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "walk_to": [
+          216,
+          360
+        ],
+        "map": "fab_sepulcher_f2",
+        "avoid": [
+          [
+            13,
+            9
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            16,
+            20
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 5,
+        "waypoints": [
+          [
+            248,
+            360
+          ],
+          [
+            216,
+            360
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 311,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1128,
+        "x": 219.50650024414062,
+        "y": 0.0,
+        "z": 356.0229187011719,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 11,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          311,
+          245,
+          328
+        ],
+        [
+          311,
+          245,
+          351
+        ],
+        [
+          311,
+          245,
+          356
+        ],
+        [
+          311,
+          245,
+          356
+        ],
+        [
+          311,
+          225,
+          356
+        ],
+        [
+          311,
+          220,
+          356
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "counterweight-before"
+      },
+      "file": "counterweight-before.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "L",
+        "hold": 0.35,
+        "wait": 4
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.5,
+        "reject_menu": true,
+        "shots": true
+      },
+      "presses": 1
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF2",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 1,
+            "0xbac": 0,
+            "0xbad": 0
+          },
+          "actor_near": {
+            "9": [
+              264,
+              328,
+              4
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 1,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 311,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1471,
+        "x": 219.50650024414062,
+        "y": 0.0,
+        "z": 352.5434875488281,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_near": {
+        "9": [
+          264.0,
+          328.0
+        ]
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "counterweight-after"
+      },
+      "file": "counterweight-after.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/tmp/ashfall/tools/ashfall_devkit/runner/scenarios/pass459/round258/wrong-direction.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 311,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 248.0,
+    "y": 0.0,
+    "z": 328.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 30,
+    "ppMax": 13,
+    "hp": 30,
+    "pp": 13,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 12,
+    "state": {
+      "flags": {},
+      "scene": 311,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1471,
+      "x": 219.50650024414062,
+      "y": 0.0,
+      "z": 352.5434875488281,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "b4fe12dc99a4bede5f34e84b8b8936628f22e6ddf2266fe4e4720c4992896e92",
+    "inputs": 54
+  }
+}

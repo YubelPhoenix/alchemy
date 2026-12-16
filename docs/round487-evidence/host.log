@@ -1,0 +1,66 @@
+..............................................................F          [100%]
+=================================== FAILURES ===================================
+_____________ test_registered_side_stage_generation_and_validation _____________
+
+    def test_registered_side_stage_generation_and_validation():
+        p=HERE/'plans'/'round221-caer-vareth-square.json'
+        ev=json.loads(p.read_text())
+        assert not ef.check(ev,walkable=lambda x,z: True)
+        code=ef.to_c(ev)
+        assert code.index('Event_Start();') < code.index('Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, Actor_GetById(ACTOR_PARTY_LEADER)->x.part.pixel >= 136 ? 112 : 160, 88);') < code.index('Event_ShowMessageAndWait')
+        assert code.rindex('Event_ShowMessageAndWait') < code.index('Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, 136, 88);') < code.index('Event_End();')
+>       assert code+'\n'==(ef.TBS/'src/scene/caer_vareth_square_event.inc').read_text()
+E       AssertionError: assert '/// Installe...e leader\n}\n' == '/// Installe...e leader\n}\n'
+E         
+E         Skipping 442 identical leading characters in diff, use -v to show
+E         - 12 : 160, 120);
+E         ?           ^^^
+E         + 12 : 160, 88);
+E         ?           ^^
+E         -   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(160), 1);
+E         ?                                                            ^^
+E         +   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(128), 1);
+E         ?                                                            ^^
+E             FieldCamera_WaitForArrival();
+E             Actor_FaceActor(ACTOR_CAER_CANDLEKEEPER, ACTOR_CAER_BELLWITNESS, 0);
+E             Event_SetMessageId(MsgCaerVarethCaerVarethMaritime8);
+E             Event_ShowMessageAndWait(ACTOR_CAER_CANDLEKEEPER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E             Actor_FaceActor(ACTOR_CAER_BELLWITNESS, ACTOR_CAER_CANDLEKEEPER, 0);
+E             Event_SetMessageId(MsgCaerVarethCaerVarethMaritime9);
+E             Event_ShowMessageAndWait(ACTOR_CAER_BELLWITNESS | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+E         -   Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, 136, 120);
+E         ?                                                     ^^^
+E         +   Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, 136, 88);
+E         ?                                                     ^^
+E             Actor_FaceActor(ACTOR_CAER_CANDLEKEEPER, ACTOR_PARTY_LEADER, 0);
+E             Event_End();      // control and the camera return to the leader
+E           }
+
+tools/ashfall_devkit/scene/test_eventforge.py:191: AssertionError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/scene/test_eventforge.py::test_registered_side_stage_generation_and_validation - AssertionError: assert '/// Installe...e leader\n}\n' == '/// Installe...e leader\n}\n'
+  
+  Skipping 442 identical leading characters in diff, use -v to show
+  - 12 : 160, 120);
+  ?           ^^^
+  + 12 : 160, 88);
+  ?           ^^
+  -   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(160), 1);
+  ?                                                            ^^
+  +   FieldCamera_MoveWithinMapBounds(PIXELS(152), -1, PIXELS(128), 1);
+  ?                                                            ^^
+      FieldCamera_WaitForArrival();
+      Actor_FaceActor(ACTOR_CAER_CANDLEKEEPER, ACTOR_CAER_BELLWITNESS, 0);
+      Event_SetMessageId(MsgCaerVarethCaerVarethMaritime8);
+      Event_ShowMessageAndWait(ACTOR_CAER_CANDLEKEEPER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+      Actor_FaceActor(ACTOR_CAER_BELLWITNESS, ACTOR_CAER_CANDLEKEEPER, 0);
+      Event_SetMessageId(MsgCaerVarethCaerVarethMaritime9);
+      Event_ShowMessageAndWait(ACTOR_CAER_BELLWITNESS | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  -   Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, 136, 120);
+  ?                                                     ^^^
+  +   Actor_WalkToAndWait(ACTOR_CAER_CANDLEKEEPER, 136, 88);
+  ?                                                     ^^
+      Actor_FaceActor(ACTOR_CAER_CANDLEKEEPER, ACTOR_PARTY_LEADER, 0);
+      Event_End();      // control and the camera return to the leader
+    }
+1 failed, 62 passed in 10.09s

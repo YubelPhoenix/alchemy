@@ -1,0 +1,13 @@
+   0.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8
+   0.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinOpening
+   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_SARAH_ALTIN frames=8
+   2.5s  ACTOR_PARTY_LEADER says MsgSarahAltinIsaac
+   5.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8
+   5.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinAnswer
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_SARAH_ALTIN frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgSarahAltinWarning
+  10.0s  face ACTOR_WEYARD_SARAH_ALTIN toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  ACTOR_WEYARD_SARAH_ALTIN says MsgSarahAltinReply
+  12.5s  face ACTOR_WEYARD_SARAH_ALTIN dir=EAST frames=12
+  12.5s  camera back to the leader
+about 12.5 s; ok

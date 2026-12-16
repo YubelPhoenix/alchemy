@@ -1,0 +1,107 @@
+{
+  "name": "R491 entrance-view",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "xz": [
+      280,
+      472
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ],
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "new-gate"
+    },
+    {
+      "walk_to": [
+        280,
+        424
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "shot": "gate-from-north"
+    },
+    {
+      "walk_to": [
+        232,
+        424
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "shot": "west-grove"
+    },
+    {
+      "walk_to": [
+        344,
+        424
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "shot": "east-grove"
+    },
+    {
+      "walk_to": [
+        280,
+        424
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "walk_to": [
+        280,
+        472
+      ],
+      "tol": 3,
+      "budget": 50,
+      "expect_scene": "SceneId_ForsakenParish"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          7530,
+          1146,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "world-return"
+    }
+  ]
+}

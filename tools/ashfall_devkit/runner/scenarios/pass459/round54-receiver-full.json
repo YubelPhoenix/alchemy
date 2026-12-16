@@ -1,0 +1,109 @@
+{
+  "name": "Nythera receiver full pack preserves containment",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReceiver",
+    "entrance": 1,
+    "xz": [
+      264,
+      176
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd",
+      "0xcff"
+    ],
+    "clear": [
+      "0xcfe",
+      "0xb41",
+      "0xb42"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcff": 1,
+          "0xb41": 0,
+          "0xb42": 0
+        },
+        "actor_xz": {
+          "9": [
+            264,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "containment-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.0
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcff": 1,
+          "0xb41": 1,
+          "0xb42": 0
+        },
+        "item_count": {
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "shot": "full-pack"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb41",
+          "0xb42"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xb41": 1,
+          "0xb42": 0
+        }
+      }
+    }
+  ]
+}

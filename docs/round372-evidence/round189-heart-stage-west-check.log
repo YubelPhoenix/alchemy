@@ -1,0 +1,5 @@
+   0.0s  ACTOR_TUNNEL_HEART walks to [208, 232] (start unknown: not timed)
+   0.0s  camera pans to [224, 248]
+   0.0s  face ACTOR_TUNNEL_HEART toward=ACTOR_TUNNEL_GUARD frames=8
+   0.0s  face ACTOR_TUNNEL_GUARD toward=ACTOR_TUNNEL_HEART frames=8
+about 0.0 s; ok

@@ -1,0 +1,1 @@
+{"scenario": "R416 radius14 west clearance", "ok": false, "error": "expect: talk actor None != 34"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

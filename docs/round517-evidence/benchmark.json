@@ -1,0 +1,541 @@
+{
+  "baseline": {
+    "ending": "defeat",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 520,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 294,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 70.2,
+    "rounds": 0,
+    "cures": [],
+    "report_sha256": "e2608987897e2163dd7dd1bc097d3d45b8e9b3dd8d890aae32fa53c92ae710dc"
+  },
+  "baseline-psy": {
+    "ending": "defeat",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 520,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 2,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 2,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 320,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 167.367,
+    "rounds": 0,
+    "cures": [],
+    "report_sha256": "095ba5d14c2e53623069bb80a397fc3502a99c10ad9310eb7d425a9202d10b8a"
+  },
+  "baseline-tactical": {
+    "ending": "victory",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 520,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 87,
+          "pp": 12,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 77,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 520,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 170.85,
+    "rounds": 21,
+    "cures": [
+      {
+        "round": 5,
+        "unit": 0,
+        "requested": "cure:1",
+        "ability": 90
+      },
+      {
+        "round": 7,
+        "unit": 0,
+        "requested": "cure:0",
+        "ability": 90
+      },
+      {
+        "round": 11,
+        "unit": 0,
+        "requested": "cure:1",
+        "ability": 90
+      },
+      {
+        "round": 14,
+        "unit": 0,
+        "requested": "cure:0",
+        "ability": 90
+      },
+      {
+        "round": 18,
+        "unit": 0,
+        "requested": "cure:1",
+        "ability": 90
+      },
+      {
+        "round": 19,
+        "unit": 0,
+        "requested": "cure:0",
+        "ability": 90
+      }
+    ],
+    "report_sha256": "eedd51859ceb34c7b166602e4dd875ff612a9aac5dbb9b9b31129c3ff113688c"
+  },
+  "candidate": {
+    "ending": "defeat",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 54,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 88.4,
+    "rounds": 0,
+    "cures": [],
+    "report_sha256": "1789a874fa469e6fb4a86f29113c0ef2b2610c55b74adfe1dcb0f2721b408664"
+  },
+  "candidate-psy": {
+    "ending": "defeat",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 2,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 0,
+          "pp": 2,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 140,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 176.433,
+    "rounds": 0,
+    "cures": [],
+    "report_sha256": "153a0820377e064ae982a1efc8f935307e0f3cd87d3d28931e261c730aeae99d"
+  },
+  "candidate-tactical": {
+    "ending": "victory",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 76,
+          "pp": 24,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 59,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 103.1,
+    "rounds": 13,
+    "cures": [
+      {
+        "round": 6,
+        "unit": 0,
+        "requested": "cure:1",
+        "ability": 90
+      },
+      {
+        "round": 11,
+        "unit": 0,
+        "requested": "cure:0",
+        "ability": 90
+      }
+    ],
+    "report_sha256": "e984ac4879eadbb00f0952248fca5daf6b92a1082fb8a34223bae822d226b4cb"
+  },
+  "final": {
+    "ending": "victory",
+    "formation": 383,
+    "initial": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 118,
+          "pp": 30,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 101,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 340,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "final": {
+      "active": true,
+      "formation": 383,
+      "party": [
+        {
+          "hp_max": 118,
+          "pp_max": 30,
+          "hp": 76,
+          "pp": 24,
+          "unit": 0
+        },
+        {
+          "hp_max": 101,
+          "pp_max": 30,
+          "hp": 59,
+          "pp": 30,
+          "unit": 1
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 340,
+          "pp_max": 0,
+          "hp": 0,
+          "pp": 0,
+          "unit": 0
+        }
+      ],
+      "sequence_result": 0
+    },
+    "game_seconds": 103.1,
+    "rounds": 13,
+    "cures": [
+      {
+        "round": 6,
+        "unit": 0,
+        "requested": "cure:1",
+        "ability": 90
+      },
+      {
+        "round": 11,
+        "unit": 0,
+        "requested": "cure:0",
+        "ability": 90
+      }
+    ],
+    "report_sha256": "cca77d0e21f18b63d325ac0f7fec08ca1272d375941c1ad707524dbd0fc30f2b"
+  }
+}

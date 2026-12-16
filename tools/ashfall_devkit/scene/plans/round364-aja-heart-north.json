@@ -1,0 +1,402 @@
+{
+  "name": "Suhalla_AjaHeartNorth",
+  "doc": "R364 conditional recruitment conflict; north approach, after the existing command exchange.",
+  "actors": [
+    "ACTOR_WEYARD_AJA",
+    "ACTOR_WEYARD_HEART",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "flag": "FLAG_AJA_HEART_SUHALLA_MET",
+  "map": "Field_Map148",
+  "beats": [
+    {
+      "camera": [
+        144,
+        216
+      ]
+    },
+    {
+      "walk": "ACTOR_WEYARD_HEART",
+      "to": [
+        176,
+        184
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        144,
+        232
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        112,
+        196
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_WEYARD_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaHeartOffer",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgAjaHeartRefusal",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_WEYARD_HEART",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaHeartIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_AJA",
+      "msg": "MsgAjaHeartReply",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "face": "ACTOR_WEYARD_HEART",
+      "toward": "ACTOR_WEYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_WEYARD_HEART",
+      "msg": "MsgAjaHeartResolve",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        144,
+        232
+      ],
+      "speed": 1
+    },
+    {
+      "walk": "ACTOR_WEYARD_AJA",
+      "to": [
+        152,
+        248
+      ],
+      "speed": 1
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "staging": {
+    "positions": {
+      "ACTOR_WEYARD_AJA": [
+        152,
+        248
+      ],
+      "ACTOR_WEYARD_HEART": [
+        144,
+        184
+      ],
+      "ACTOR_PARTY_LEADER": [
+        144,
+        168
+      ]
+    },
+    "clearance_px": 12,
+    "speaker_safe_rects": {
+      "5": [
+        32,
+        140,
+        256,
+        244
+      ],
+      "7": [
+        32,
+        140,
+        256,
+        244
+      ],
+      "9": [
+        32,
+        140,
+        256,
+        244
+      ],
+      "11": [
+        32,
+        140,
+        256,
+        244
+      ],
+      "13": [
+        32,
+        140,
+        256,
+        244
+      ]
+    }
+  },
+  "shots": {
+    "initial_camera": "leader",
+    "require_motion": true,
+    "actor_bounds": {
+      "ACTOR_WEYARD_AJA": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_WEYARD_HEART": [
+        -8,
+        -24,
+        8,
+        2
+      ],
+      "ACTOR_PARTY_LEADER": [
+        -8,
+        -24,
+        8,
+        2
+      ]
+    },
+    "beats": {
+      "1": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_HEART"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "2": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "3": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "5": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA",
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "7": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA",
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "9": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA",
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "11": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA",
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "13": {
+        "window": "bottom",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          40
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA",
+          "ACTOR_WEYARD_HEART",
+          "ACTOR_PARTY_LEADER"
+        ],
+        "occluders": [
+          [
+            -120,
+            40,
+            120,
+            80
+          ],
+          [
+            25,
+            0,
+            65,
+            40
+          ]
+        ]
+      },
+      "14": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA"
+        ],
+        "occluders": [],
+        "swept": true
+      },
+      "15": {
+        "window": "none",
+        "safe_rect": [
+          -112,
+          -72,
+          112,
+          72
+        ],
+        "visible": [
+          "ACTOR_WEYARD_AJA"
+        ],
+        "occluders": [],
+        "swept": true
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "vale-inn-no-yes",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsB",
+    "entrance": 4,
+    "xz": [
+      179,
+      452
+    ],
+    "flags": [
+      "0x815",
+      "0x842",
+      "0x20"
+    ],
+    "clear": [
+      "0x834",
+      "0x87a"
+    ]
+  },
+  "requires_symbols": [
+    "MsgValeTheMaskedManWasFelix"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x815": 1,
+          "0x87a": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.2
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 14
+      }
+    },
+    {
+      "shot": "masked-question"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "shot": "first-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "first-response"
+    },
+    {
+      "shot": "second-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "shot": "second-response"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x815": 1,
+          "0x87a": 0
+        }
+      }
+    }
+  ]
+}

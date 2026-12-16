@@ -1,0 +1,73 @@
+{
+  "name": "vault-flint-trigger",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "LEFT",
+      "hold": 1.25,
+      "wait": 0.1
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 1.5
+    },
+    {
+      "shot": "flint-trigger"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x16e": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 100,
+      "wait": 2,
+      "reject_menu": false
+    },
+    {
+      "shot": "flint-state"
+    }
+  ]
+}

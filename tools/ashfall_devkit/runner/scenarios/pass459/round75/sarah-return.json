@@ -1,0 +1,61 @@
+{
+  "name": "round75-sarah-revisit",
+  "note": "Seeded post-Venus state with consent taken and not delivered. Verify native account and distinct home-town response, not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      176,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xb78",
+      "0xb39",
+      "0xb79"
+    ],
+    "clear": [
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0,
+          "0xb78": 1,
+          "0xb79": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "return-dialogue"
+    }
+  ]
+}

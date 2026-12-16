@@ -1,0 +1,48 @@
+{
+  "town": "Nythera",
+  "row": 261,
+  "map": "fab_moonlight_inn",
+  "label": "Field_FabMoonlightInn",
+  "scenes": [
+    "NorthroadMoonlightInn"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    17,
+    13
+  ],
+  "edge_count": 56,
+  "edge_kinds": {
+    "blocked": 56
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 11,
+      "metatile": 0,
+      "similarity": 1.0,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (100%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 14,
+      "gz": 10,
+      "metatile": 222,
+      "similarity": 0.793,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (79%); 2 walkable neighbours"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "heuristic": 2
+  },
+  "status": "static-only"
+}

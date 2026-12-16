@@ -1,0 +1,804 @@
+{
+  "baseline": "0a8d0d10da70e49f2eb1fc21a9a2fefffd8f6c26",
+  "original_manifest_sha256": "c97a30256b19e7e60d8166550dc2d3ac07ff5668fd7e3573be1a8e45e11d36e3",
+  "scope": "Complete original 98-node local run before changes; 4 failed nodes subsequently passed targeted retest; latest status is composite, not a new complete suite or remote CI. Original ledger unchanged. No skips or waivers. Round8: three additional original failing nodes passed targeted retest (eight tests total). No full rerun or remote CI.",
+  "counts_before": {
+    "passed": 57,
+    "failed": 41
+  },
+  "counts_latest": {
+    "passed": 64,
+    "failed": 34
+  },
+  "cases": [
+    {
+      "nodeid": "tools/qa/test_campaign_aja_orders.py::AjaOrders::test_orders_and_gate_callback",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass297_routes.py::Pass297::test_ash_gate_request_and_victory",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass298_routes.py::Pass298::test_commander_request_and_public_report",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass298_routes.py::Pass298::test_ticket_recovery_and_purchase",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass299_mogall.py::Mogall::test_trigger_and_callback",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "targeted retest",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass307_blackmere.py::Pass307::test_blackmere_account",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass307_blackmere.py::Pass307::test_lalivero_report",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass329_continuity.py::Pass329::test_repeat_warning",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "Round8 targeted retest; previous failure preserved in round7_latest",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass330_routes.py::Pass330::test_truth_door",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass339_survey.py::UpperTrace::test_two_point_preview",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass340_formation.py::FormationBounds::test_limit_covers_all_table_rows",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "targeted retest",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass347_routes.py::Pass347::test_gaol_escort",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "Round8 targeted retest; previous failure preserved in round7_latest",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass350_continuity.py::Pass350::test_sarah_evidence_orders",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass359_exact_battles.py::ExactBattles::test_ape_and_tret_rows",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "targeted retest",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass361_dispatch_relief.py::DispatchRelief::test_relief_and_handover",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "Round8 targeted retest; previous failure preserved in round7_latest",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass362_settlements.py::Pass362::test_scene_routes",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass363_parish_trees.py::ParishTrees::test_complete_native_modules_and_collision",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass364_parish_gardens.py::ParishGardens::test_keeper_wiring",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass364_parish_gardens.py::ParishGardens::test_native_orchard_and_routes",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass390_vault_preparation.py::VaultPreparation::test_crate_and_formation_scope",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "passed",
+      "scope": "targeted retest",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass392_heart_combat.py::HeartCombat::test_campaign_aim_only",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass431_resident_relay.py::ResidentRelay::test_resident_priorities",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass432_town_consequences.py::TownConsequences::test_suhalla_priority",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass433_caravan.py::Caravan::test_trigger_priority",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass444_xian_manifest_consequence.py::XianManifestConsequence::test_genuine_vanilla_replacements_and_additions",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass449_crossbone.py::CrossboneCandidate::test_floor_and_both_routes",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass449_crossbone.py::CrossboneCandidate::test_preserved_scene_logic",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass450_maze.py::Maze::test_no_old_walkable_positions_removed",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass450_maze.py::Maze::test_no_trigger_drift",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass451_harmel_sarah.py::Pass451::test_all_harmel_exit_and_scene_resources_unchanged",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass452_parish.py::Pass452::test_exact_collision_and_existing_art_preserved",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass453_maritime.py::Pass453::test_existing_travel_and_register_preserved",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass454_continuity.py::Pass454::test_unchanged_sources",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass454_continuity.py::Pass454::test_vanilla",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_collision",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_resource_append",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_unchanged_sources",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_vanilla",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_archive_wings.py::test_map_trigger_and_strip_invariance",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_gate_rift_consequences.py::GateRiftConsequences::test_manifest",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_heart_gate_watch.py::test_vanilla_revisions_and_optional_route_invariance",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_karagol_duty.py::KaragolDuty::test_original_scene_cursor_and_choice_logic_retained",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_maze_courts.py::test_courts_reference_native_static_floor_and_unused_palette_rows",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_maze_staging.py::test_echo_gate_precedes_fork_and_clear_arrival",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_mournhollow_east_home.py::test_existing_registry_and_new_palette_reuse",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_mournhollow_joint_review.py::test_family_branch_precedence",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_naval_ownership.py::test_no_geography_or_ending_changes",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_ossuary_access.py::test_vault_openings_preserve_every_event_and_entrance",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_ossuary_escorts.py::test_existing_names_and_enemy_bounds",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/qa/test_pass457_veylan.py::test_map_registry_append_only",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/qa/test_validators.py::test_unlinked_original_locations_found",
+      "original_status": "FAILED",
+      "before": "failed",
+      "latest": "failed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "failed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_exact_roundtrip",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_no_story_alternates_and_collision",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_reproducible_design",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_config.py::EasternConfig::test_exact_c_endpoints_and_persistence_flags",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_stability.py::ExtendedStability::test_disposable_pads_reversible",
+      "original_status": "FAILED",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_candidate_clearance_and_paths",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_kalay_negative_control",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_no_wrap_or_disconnected_route",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_departure_audit.py::DepartureAuditTests::test_d1_native_test_corridor",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_departure_audit.py::DepartureAuditTests::test_existing_candidates_not_kalay_connected",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_all_ten_sites_have_clear_walks",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_site_spacing_and_capital_clearance",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_two_valid_docks",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_distinct_connected_authored_land",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_every_edited_cell_and_halo_safe",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_exact_reproducibility_and_reversal",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_exact_c_coordinates_all_world_pixels_and_edges",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_picture_format_fixtures_and_unverified_terrain",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_raster_matches_scalar_in_all_quarters",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_disconnected_namaris_is_not_routed",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_docks_and_ten_destinations",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_exact_cardinal_route_independent_hull_and_reverse",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_reject_unsafe_route",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_all_authored_cells_buffered_and_only_original_edits",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_exact_native_selector_matches_host",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_playable_extents_and_seam",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_unique_sector_ids_and_original_layout",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_basin_distinct",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_exact_raster",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_sites_and_departures",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_region_capacity.py::NavalRegionCapacityTests::test_full_buffer_and_quarters",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_region_capacity.py::NavalRegionCapacityTests::test_sizes_and_capacity",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_dock_keeps_visual_and_land_coordinates_distinct",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_exact_land_and_water_topology",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_protected_native_geography",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_boundaries_fail_closed",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_diagnostic_pair",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_layer_precedence",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_native_collision_classes",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_tolbi_channel.py::TolbiChannelTests::test_exact_cardinal_steps_and_reverse",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_tolbi_channel.py::TolbiChannelTests::test_goal_in_main_ocean_and_wide_water",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_existing_prototype_conflicts",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_registration",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_water_envelopes",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_allocation_preserves_all_original_metatile_references",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_converted_art_indices_and_error_budget",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    },
+    {
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_palette_preserves_transparency_and_opaque_black",
+      "original_status": "ERROR",
+      "before": "passed",
+      "latest": "passed",
+      "scope": "complete original 98-node rerun",
+      "round7_latest": "passed"
+    }
+  ],
+  "round8_base": "6c7ed38099c18a42cda92f9c96f33787b758c261",
+  "counts_round7": {
+    "passed": 61,
+    "failed": 37
+  }
+}

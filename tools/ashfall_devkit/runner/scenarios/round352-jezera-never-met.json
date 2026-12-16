@@ -1,0 +1,44 @@
+{
+  "name": "R352 Jezera/Sarah never-met",
+  "note": "Private diagnostic seeded prerequisite flags, not natural campaign; controller input only.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      264,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0x950"
+    ],
+    "clear": [
+      "0x8ed",
+      "0xbba",
+      "0x8db",
+      "0x8dc",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xbba": 0
+        },
+        "actor_present": {
+          "35": false,
+          "34": true
+        }
+      }
+    }
+  ]
+}

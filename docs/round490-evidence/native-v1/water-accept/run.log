@@ -1,0 +1,1 @@
+{"scenario": "R490 water-accept", "ok": false, "error": "expect: talk actor None != 9"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

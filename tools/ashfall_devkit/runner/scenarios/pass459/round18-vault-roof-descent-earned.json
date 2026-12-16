@@ -1,0 +1,79 @@
+{
+  "name": "vault-roof-descent-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "press": "DOWN",
+      "hold": 2.0,
+      "wait": 1.4,
+      "times": 1
+    },
+    {
+      "shot": "roof-descent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x855": 1,
+          "0x859": 1
+        }
+      }
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x855": 1
+        }
+      }
+    }
+  ]
+}

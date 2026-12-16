@@ -1,0 +1,65 @@
+{
+  "baseline_files": 20637,
+  "changed_files": [
+    "games/tbs/src/map/fab_caer_vareth/map.txt",
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv",
+    "games/tbs/src/map/fab_caer_vareth/palette.png",
+    "games/tbs/src/map/fab_caer_vareth/tiles_a.png",
+    "games/tbs/src/map/fab_caer_vareth/tiles_b.png",
+    "games/tbs/src/map/fab_caer_vareth/tiles_c.png",
+    "games/tbs/src/map/fab_caer_vareth/map.s",
+    "games/tbs/src/system/resource/directory.s",
+    "games/tbs/src/field/maps.c",
+    "games/tbs/include/ashfall_day_night.h",
+    "games/tbs/src/game/ashfall_lighting.c",
+    "games/tbs/main.ld"
+  ],
+  "exclusive_labels": [
+    "Field_FabCaerVareth_AtmospherePalette",
+    "Field_FabCaerVareth_AtmosphereTilesA",
+    "Field_FabCaerVareth_AtmosphereTilesB",
+    "Field_FabCaerVareth_AtmosphereTilesC"
+  ],
+  "new_offsets": [
+    1063,
+    1064,
+    1065,
+    1066
+  ],
+  "map_row": 280,
+  "existing_rows_and_scenes_preserved": true,
+  "day_pixel_identical": true,
+  "clock_opt_in": true,
+  "experimental_only": true,
+  "bank04_experimental_limit": "0x080a1800",
+  "bank05_baseline_padding_bytes": 1388,
+  "bank05_reserve_bytes": 128,
+  "baseline_sha256": {
+    "games/tbs/src/map/fab_caer_vareth/map.txt": "43278eb04a38111227f888ccbe0368998a1e92b0aaa3194ed03dea5f90f74bfe",
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv": "9de782dc1b4d9424935b33df81cc2968a5edfaa967c9bb3c61e7e6df3640d5a6",
+    "games/tbs/src/map/fab_caer_vareth/palette.png": null,
+    "games/tbs/src/map/fab_caer_vareth/tiles_a.png": null,
+    "games/tbs/src/map/fab_caer_vareth/tiles_b.png": null,
+    "games/tbs/src/map/fab_caer_vareth/tiles_c.png": null,
+    "games/tbs/src/map/fab_caer_vareth/map.s": "5dad001123fd5f66ccf5449ff943dce65d938d60b9b448f0220f9b07bd891db5",
+    "games/tbs/src/system/resource/directory.s": "e6ee8d30bdf915397c4cbffc614631579aea286e7be9b1d76e39da9429492043",
+    "games/tbs/src/field/maps.c": "0037dfbd168143d1d6b1ec49b4029fe16bd2516957ecc74c88056700763a5c23",
+    "games/tbs/include/ashfall_day_night.h": "b9a57edfe40a61d234de860cab458d0fbd4c631060d3a2fb919adb7fd0200298",
+    "games/tbs/src/game/ashfall_lighting.c": "9a27123738ef90bbb1a701cb5d2101fae2513f3fa2f29d4233010a87c2ef5988",
+    "games/tbs/main.ld": "16c8506bc78c6d17f3f9f2d57be026ee39c8dfc116dbb3ff3f16d301c16c3e6b"
+  },
+  "candidate_sha256": {
+    "games/tbs/src/map/fab_caer_vareth/map.txt": "3e7a6ccb4f7bf397c0ec09a65ba216b4459f11b3922bf876e14d0cedc9fefd81",
+    "games/tbs/src/map/fab_caer_vareth/metatiles.tsv": "67c13305f3cfede1240a2151ab37270ba9b96b6668f06060ba11e9e279c23c57",
+    "games/tbs/src/map/fab_caer_vareth/palette.png": "0e253514e5b526b7c2fdf2a376ed7d002fc2e52802cd3f1974206a2b474db9ff",
+    "games/tbs/src/map/fab_caer_vareth/tiles_a.png": "1f604b53524095d0449a1f151fd4e548413ecd9756043f6c8366245000b29d8b",
+    "games/tbs/src/map/fab_caer_vareth/tiles_b.png": "123bfc566cd13516a4909b9023ebdbda1a66b5265392352132d6137370e92444",
+    "games/tbs/src/map/fab_caer_vareth/tiles_c.png": "c5f1b2e073dd58552d65c105cb9b6de93f776199b719cc0cc82dddb0a549d3ca",
+    "games/tbs/src/map/fab_caer_vareth/map.s": "d4eaa98522779619859f3563469eedf7074875f6ad6173b340efea66a55eaacf",
+    "games/tbs/src/system/resource/directory.s": "74cefba002c2de76ae941bed41b29902cbc311640d699e860f70cb8882a58d64",
+    "games/tbs/src/field/maps.c": "69f4f19ea45f4cbe4adb898f76b5c1eaf7f707f0d6df6f8c402792e31b8055fc",
+    "games/tbs/include/ashfall_day_night.h": "316e833d573837a8f6eb76845c3d344521516631b3be347f7517e77bea66f6d3",
+    "games/tbs/src/game/ashfall_lighting.c": "a0f64be5566f561e2e5cc78102e4d5d8545ebb5bcf43f02f2155e7745244e3c7",
+    "games/tbs/main.ld": "546e99888fd3e565f607792306b9296e0d40f1d2603a206bd404124f8d8eb004"
+  }
+}

@@ -1,0 +1,1583 @@
+{
+  "name": "Framed settlement composition selection",
+  "status": "static_pass",
+  "base_sha256": "5754cfc9222aba4cf4c2a6e2c8cfe816c891ca4a763d09e7f4a8911d279c8c7f",
+  "library_sha256": "20b8e0df7d79b2df33e1440e2faa9c3551031901738bd01721c9ec9b4ecef164",
+  "plan_sha256": "4c64086ae2aa953c558d6e12976c6fa799b1dab6264494b4ab0943565e5a78af",
+  "attempts": [
+    {
+      "seed": 318,
+      "status": "static_pass",
+      "composition": {
+        "metrics": {
+          "grid": [
+            34,
+            30
+          ],
+          "tiles": 1020,
+          "unique_tiles": 195,
+          "dominant_share": 0.2068627450980392,
+          "low_variety_window_share": 0.05641025641025641,
+          "windows": 780,
+          "low_variety_windows": 44,
+          "low_variety_window_origins": [
+            [
+              15,
+              6
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              28,
+              11
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              22,
+              12
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              25,
+              12
+            ],
+            [
+              26,
+              12
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              29,
+              12
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              28,
+              22
+            ],
+            [
+              29,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              27,
+              23
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              29,
+              23
+            ],
+            [
+              26,
+              24
+            ],
+            [
+              27,
+              24
+            ],
+            [
+              28,
+              24
+            ],
+            [
+              29,
+              24
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              26,
+              25
+            ],
+            [
+              27,
+              25
+            ],
+            [
+              28,
+              25
+            ],
+            [
+              29,
+              25
+            ]
+          ]
+        },
+        "excess": {
+          "low_variety_window_share": 0.05641025641025641,
+          "dominant_share": 0.12114845938375349
+        },
+        "improvement": {
+          "low_variety_window_share": 0.015384615384615379,
+          "dominant_share": 0.003921568627450994
+        },
+        "reasons": [],
+        "status": "static_pass"
+      },
+      "preview": "Candidate-318.png",
+      "preview_sha256": "e11e48b27a9720a0d2688626f76b099f731cb18ec9dfca9f21d48a2cdb92b1f7"
+    },
+    {
+      "seed": 319,
+      "status": "composition_unverified",
+      "composition": {
+        "metrics": {
+          "grid": [
+            34,
+            30
+          ],
+          "tiles": 1020,
+          "unique_tiles": 195,
+          "dominant_share": 0.20784313725490197,
+          "low_variety_window_share": 0.06538461538461539,
+          "windows": 780,
+          "low_variety_windows": 51,
+          "low_variety_window_origins": [
+            [
+              15,
+              6
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              28,
+              11
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              22,
+              12
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              25,
+              12
+            ],
+            [
+              26,
+              12
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              29,
+              12
+            ],
+            [
+              24,
+              21
+            ],
+            [
+              25,
+              21
+            ],
+            [
+              26,
+              21
+            ],
+            [
+              27,
+              21
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              25,
+              22
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              27,
+              22
+            ],
+            [
+              28,
+              22
+            ],
+            [
+              29,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              27,
+              23
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              29,
+              23
+            ],
+            [
+              26,
+              24
+            ],
+            [
+              27,
+              24
+            ],
+            [
+              28,
+              24
+            ],
+            [
+              29,
+              24
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              26,
+              25
+            ],
+            [
+              27,
+              25
+            ],
+            [
+              28,
+              25
+            ],
+            [
+              29,
+              25
+            ]
+          ]
+        },
+        "excess": {
+          "low_variety_window_share": 0.06538461538461539,
+          "dominant_share": 0.12212885154061626
+        },
+        "improvement": {
+          "low_variety_window_share": 0.006410256410256401,
+          "dominant_share": 0.002941176470588225
+        },
+        "reasons": [
+          "low_variety_window_share exceeds reference limit"
+        ],
+        "status": "unverified"
+      },
+      "preview": "Candidate-319.png",
+      "preview_sha256": "49a658fe9c3eaebc2cf77f764af8259a9d01f78d3ca88227f8a8895fc7d010a3"
+    },
+    {
+      "seed": 320,
+      "status": "composition_unverified",
+      "composition": {
+        "metrics": {
+          "grid": [
+            34,
+            30
+          ],
+          "tiles": 1020,
+          "unique_tiles": 195,
+          "dominant_share": 0.20784313725490197,
+          "low_variety_window_share": 0.06538461538461539,
+          "windows": 780,
+          "low_variety_windows": 51,
+          "low_variety_window_origins": [
+            [
+              15,
+              6
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              7
+            ],
+            [
+              15,
+              7
+            ],
+            [
+              12,
+              8
+            ],
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              8
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              9
+            ],
+            [
+              14,
+              10
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              16,
+              10
+            ],
+            [
+              29,
+              10
+            ],
+            [
+              21,
+              11
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              28,
+              11
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              22,
+              12
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              24,
+              12
+            ],
+            [
+              25,
+              12
+            ],
+            [
+              26,
+              12
+            ],
+            [
+              27,
+              12
+            ],
+            [
+              28,
+              12
+            ],
+            [
+              29,
+              12
+            ],
+            [
+              24,
+              21
+            ],
+            [
+              25,
+              21
+            ],
+            [
+              26,
+              21
+            ],
+            [
+              27,
+              21
+            ],
+            [
+              28,
+              21
+            ],
+            [
+              29,
+              21
+            ],
+            [
+              25,
+              22
+            ],
+            [
+              26,
+              22
+            ],
+            [
+              27,
+              22
+            ],
+            [
+              28,
+              22
+            ],
+            [
+              29,
+              22
+            ],
+            [
+              26,
+              23
+            ],
+            [
+              27,
+              23
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              29,
+              23
+            ],
+            [
+              26,
+              24
+            ],
+            [
+              27,
+              24
+            ],
+            [
+              28,
+              24
+            ],
+            [
+              29,
+              24
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              26,
+              25
+            ],
+            [
+              27,
+              25
+            ],
+            [
+              28,
+              25
+            ],
+            [
+              29,
+              25
+            ]
+          ]
+        },
+        "excess": {
+          "low_variety_window_share": 0.06538461538461539,
+          "dominant_share": 0.12212885154061626
+        },
+        "improvement": {
+          "low_variety_window_share": 0.006410256410256401,
+          "dominant_share": 0.002941176470588225
+        },
+        "reasons": [
+          "low_variety_window_share exceeds reference limit"
+        ],
+        "status": "unverified"
+      },
+      "preview": "Candidate-320.png",
+      "preview_sha256": "31212beb01efa1637acc5760311611c2a458846f7598b0ed1796797a18a2e015"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "composition_selection": {
+    "baseline": {
+      "grid": [
+        34,
+        30
+      ],
+      "tiles": 1020,
+      "unique_tiles": 193,
+      "dominant_share": 0.2107843137254902,
+      "low_variety_window_share": 0.07179487179487179,
+      "windows": 780,
+      "low_variety_windows": 56,
+      "low_variety_window_origins": [
+        [
+          15,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          29,
+          10
+        ],
+        [
+          21,
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          28,
+          11
+        ],
+        [
+          29,
+          11
+        ],
+        [
+          22,
+          12
+        ],
+        [
+          23,
+          12
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          26,
+          12
+        ],
+        [
+          27,
+          12
+        ],
+        [
+          28,
+          12
+        ],
+        [
+          29,
+          12
+        ],
+        [
+          28,
+          20
+        ],
+        [
+          29,
+          20
+        ],
+        [
+          24,
+          21
+        ],
+        [
+          25,
+          21
+        ],
+        [
+          26,
+          21
+        ],
+        [
+          27,
+          21
+        ],
+        [
+          28,
+          21
+        ],
+        [
+          29,
+          21
+        ],
+        [
+          25,
+          22
+        ],
+        [
+          26,
+          22
+        ],
+        [
+          27,
+          22
+        ],
+        [
+          28,
+          22
+        ],
+        [
+          29,
+          22
+        ],
+        [
+          26,
+          23
+        ],
+        [
+          27,
+          23
+        ],
+        [
+          28,
+          23
+        ],
+        [
+          29,
+          23
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          26,
+          24
+        ],
+        [
+          27,
+          24
+        ],
+        [
+          28,
+          24
+        ],
+        [
+          29,
+          24
+        ],
+        [
+          15,
+          25
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          26,
+          25
+        ],
+        [
+          27,
+          25
+        ],
+        [
+          28,
+          25
+        ],
+        [
+          29,
+          25
+        ]
+      ]
+    },
+    "reference": {
+      "grid": [
+        34,
+        35
+      ],
+      "tiles": 1190,
+      "unique_tiles": 722,
+      "dominant_share": 0.08571428571428572,
+      "low_variety_window_share": 0.0,
+      "windows": 930,
+      "low_variety_windows": 0,
+      "low_variety_window_origins": []
+    },
+    "policy": {
+      "reference": {
+        "image": {
+          "path": "/mnt/data/round318/Alderwatch.png",
+          "sha256": "d7d1a7ca2c60034a0aea2c7b01e06ba481d8425ae5acb961bb677799f88d9f29"
+        },
+        "rect": [
+          16,
+          48,
+          544,
+          560
+        ]
+      },
+      "candidate_rect": [
+        16,
+        48,
+        544,
+        480
+      ],
+      "window_size": 5,
+      "max_window_unique": 4,
+      "max_excess": {
+        "low_variety_window_share": 0.065,
+        "dominant_share": 0.13
+      },
+      "min_low_variety_improvement": 0.005
+    },
+    "note": "Exact raster repetition only; no semantic or native approval."
+  },
+  "seed": 318,
+  "recipe_sha256": "260d4b66a4db47bd788ff00b58bd672791a677f1ad970a957f3211c2a4979aa6",
+  "clusters": [
+    {
+      "id": "north_open",
+      "placements": [
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            4,
+            4
+          ],
+          "screen_at": [
+            4,
+            4
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "at": [
+            7,
+            4
+          ],
+          "screen_at": [
+            7,
+            4
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "south_west",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            2,
+            29
+          ],
+          "screen_at": [
+            2,
+            29
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        },
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            2,
+            26
+          ],
+          "screen_at": [
+            2,
+            26
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "south_center",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            14,
+            31
+          ],
+          "screen_at": [
+            14,
+            31
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "at": [
+            20,
+            30
+          ],
+          "screen_at": [
+            20,
+            30
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "east_verge",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            31,
+            25
+          ],
+          "screen_at": [
+            31,
+            25
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        },
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            28,
+            25
+          ],
+          "screen_at": [
+            28,
+            25
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "north_east",
+      "placements": [
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            31,
+            5
+          ],
+          "screen_at": [
+            31,
+            5
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 1
+    }
+  ],
+  "placements": 9,
+  "new_solid_cells": 9,
+  "reachable_before": 820,
+  "reachable_after": 811,
+  "ground_pixels_identical": true,
+  "ground_shapes_preserved": 1296,
+  "unplanned_upper_pixel_changes": 0,
+  "upper_pixel_changes": {
+    "1": 1420,
+    "2": 0
+  },
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 811,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 19,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+      "unreachable_required_walk_cells": []
+    }
+  },
+  "composite_budget": {
+    "tiles": 362,
+    "tile_limit": 1024,
+    "palette_rows": 13,
+    "palette_limit": 14,
+    "source_rows": 19,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_106",
+      "map_119"
+    ],
+    "animated_tiles": 0,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0,
+    "palette_capacity": {
+      "free_rows": 1,
+      "writable_slots_in_allocated_rows": 11,
+      "source_color_references": 188,
+      "changed_color_references": 0,
+      "max_channel_error": 0,
+      "rows": [
+        {
+          "row": 0,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 1,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 2,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 3,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 4,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 5,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 6,
+          "allocated_slots": 12,
+          "writable_slots": 3,
+          "source_referenced_slots": 12,
+          "fixed": false
+        },
+        {
+          "row": 7,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 8,
+          "allocated_slots": 11,
+          "writable_slots": 4,
+          "source_referenced_slots": 11,
+          "fixed": false
+        },
+        {
+          "row": 9,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 10,
+          "allocated_slots": 15,
+          "writable_slots": 0,
+          "source_referenced_slots": 15,
+          "fixed": false
+        },
+        {
+          "row": 11,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        },
+        {
+          "row": 12,
+          "allocated_slots": 14,
+          "writable_slots": 1,
+          "source_referenced_slots": 14,
+          "fixed": false
+        }
+      ],
+      "note": "Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison."
+    }
+  },
+  "resource_budget": {
+    "status": "passed",
+    "limits": {
+      "max_palette_rows": 14,
+      "max_tiles": 1024,
+      "max_channel_error": 0
+    },
+    "actual": {
+      "max_palette_rows": 13,
+      "max_tiles": 362,
+      "max_channel_error": 0,
+      "max_animation_frames": 0
+    },
+    "violations": []
+  },
+  "palette_reviews": [
+    {
+      "owner": [
+        "environment_landscape",
+        0,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        1,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        2,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        3,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+      ],
+      "requested": 1,
+      "placed": 1
+    },
+    {
+      "owner": [
+        "environment_landscape",
+        4,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 3,
+      "placed": 3
+    },
+    {
+      "owner": [
+        "composition_landscape",
+        0,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "composition_landscape",
+        1,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "composition_landscape",
+        2,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "composition_landscape",
+        3,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984",
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 2,
+      "placed": 2
+    },
+    {
+      "owner": [
+        "composition_landscape",
+        4,
+        "assetforge_outdoor"
+      ],
+      "rejected": [],
+      "accepted": [
+        "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+      ],
+      "requested": 1,
+      "placed": 1
+    }
+  ]
+}

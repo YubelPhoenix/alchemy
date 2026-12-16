@@ -1,0 +1,52 @@
+{
+  "name": "R361 already-met",
+  "note": "Private seeded diagnostic; not natural campaign acquisition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      408,
+      480
+    ],
+    "flags": [
+      "0x881",
+      "0x873",
+      "0x88a",
+      "0x837",
+      "0x865",
+      "0x3",
+      "0x2",
+      "0x1",
+      "0xa05",
+      "0xbc2",
+      "0xbc3"
+    ],
+    "clear": [
+      "0xa22",
+      "0x88f",
+      "0x89c",
+      "0x8fd",
+      "0x87a",
+      "0x950",
+      "0x889",
+      "0x88b",
+      "0xa21"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "14": false
+        },
+        "flags": {
+          "0xbc3": 1
+        }
+      }
+    },
+    {
+      "shot": "control"
+    }
+  ]
+}

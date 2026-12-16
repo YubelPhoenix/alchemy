@@ -1,0 +1,52 @@
+{
+  "name": "waystation-guest replacement NPC diagnostic",
+  "note": "Seeded actor location and native interaction; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadRefuge",
+    "entrance": 1,
+    "xz": [
+      200,
+      160
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadRefuge",
+        "actor_xz": {
+          "9": [
+            200,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "shot": "replacement-actor"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "replacement-dialogue"
+    }
+  ]
+}

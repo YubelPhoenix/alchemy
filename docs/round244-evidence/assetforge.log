@@ -1,0 +1,42 @@
+[
+ {
+  "source": "fab_port_veylan",
+  "origin": [
+   3,
+   3
+  ],
+  "w": 1,
+  "h": 3,
+  "uses": 2
+ },
+ {
+  "source": "fab_port_veylan",
+  "origin": [
+   4,
+   11
+  ],
+  "w": 1,
+  "h": 1,
+  "uses": 1
+ },
+ {
+  "source": "fab_port_veylan",
+  "origin": [
+   4,
+   15
+  ],
+  "w": 2,
+  "h": 2,
+  "uses": 1
+ },
+ {
+  "source": "fab_veylan_storehouse",
+  "origin": [
+   5,
+   7
+  ],
+  "w": 4,
+  "h": 4,
+  "uses": 1
+ }
+]

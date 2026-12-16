@@ -1,0 +1,188 @@
+{
+  "name": "BabiPalace_AjaCommanderExchange",
+  "doc": "Optional confrontation after the supply bargain, before Babi audience. The commander demands a caravan place; Aja refuses and instructs the quartermaster. No new duel or identity reveal. Representative southern player staging; runtime selects the approach side and restores the original position.",
+  "map": "Field_Map122",
+  "actors": [
+    "ACTOR_COURTYARD_AJA",
+    "ACTOR_COURTYARD_COMMANDER",
+    "ACTOR_COURTYARD_QUARTERMASTER",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        232,
+        448
+      ]
+    },
+    {
+      "walk": "ACTOR_COURTYARD_QUARTERMASTER",
+      "to": [
+        272,
+        384
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        256,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        240,
+        416
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        240,
+        376
+      ]
+    },
+    {
+      "face": "ACTOR_COURTYARD_COMMANDER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_COMMANDER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_COMMANDER",
+      "msg": "MsgAjaCommanderCommanderDemand"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgAjaCommanderAjaRefusal"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_COMMANDER",
+      "msg": "MsgAjaCommanderCommanderThreat"
+    },
+    {
+      "emote": "ACTOR_COURTYARD_QUARTERMASTER",
+      "kind": "QUESTION"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgAjaCommanderAjaDefiance"
+    },
+    {
+      "wait": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_COMMANDER",
+      "msg": "MsgAjaCommanderCommanderDeparture"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgAjaCommanderIsaacQuestion"
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgAjaCommanderAjaResponse"
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        256,
+        392
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_COURTYARD_QUARTERMASTER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_COURTYARD_QUARTERMASTER",
+      "toward": "ACTOR_COURTYARD_AJA",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_COURTYARD_AJA",
+      "msg": "MsgAjaCommanderAjaOrder"
+    },
+    {
+      "say": "ACTOR_COURTYARD_QUARTERMASTER",
+      "msg": "MsgAjaCommanderQuartermasterReply"
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        256,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        240,
+        416
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        224,
+        416
+      ]
+    },
+    {
+      "walk": "ACTOR_COURTYARD_AJA",
+      "to": [
+        240,
+        408
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_COURTYARD_QUARTERMASTER",
+      "to": [
+        240,
+        384
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_COURTYARD_AJA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 8
+    },
+    {
+      "camera": "leader"
+    }
+  ]
+}

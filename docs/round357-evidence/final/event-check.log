@@ -1,0 +1,16 @@
+   0.0s  camera pans to [296, 416]
+   0.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_WEYARD_KEGARE frames=8
+   0.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianJezera
+   2.5s  face ACTOR_WEYARD_KEGARE toward=ACTOR_WEYARD_BURGUNDY frames=8
+   2.5s  ACTOR_WEYARD_KEGARE says MsgJezeraXianKegare
+   5.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_WEYARD_KEGARE frames=8
+   5.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianScorn
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_BURGUNDY frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgJezeraXianIsaac
+  10.0s  face ACTOR_WEYARD_BURGUNDY toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  ACTOR_WEYARD_BURGUNDY says MsgJezeraXianReply
+  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_WEYARD_BURGUNDY frames=8
+  12.5s  ACTOR_PARTY_LEADER says MsgJezeraXianIsaacReply
+  15.0s  face ACTOR_WEYARD_BURGUNDY dir=EAST frames=12
+  15.0s  camera back to the leader
+about 15.0 s; ok

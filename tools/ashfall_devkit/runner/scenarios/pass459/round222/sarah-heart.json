@@ -1,0 +1,178 @@
+{
+  "name": "sarah-heart",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      344,
+      350
+    ],
+    "flags": [
+      "0xa6c",
+      "0xa6d",
+      "0xa6e",
+      "0xa27",
+      "0xa2e",
+      "0xb02",
+      "0x8e5"
+    ],
+    "clear": [
+      "0xb9e",
+      "0x950",
+      "0xa0e",
+      "0x8dc",
+      "0xa02",
+      "0x8e7"
+    ],
+    "coins": 140
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0xa02": 0,
+          "0xb9e": 0
+        }
+      }
+    },
+    {
+      "shot": "page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 0,
+          "0xa02": 1,
+          "0xb9e": 0
+        }
+      }
+    },
+    {
+      "shot": "page-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0xa02": 0,
+          "0xb9e": 0
+        }
+      }
+    },
+    {
+      "shot": "page-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 0,
+          "0xa02": 1,
+          "0xb9e": 0
+        }
+      }
+    },
+    {
+      "shot": "page-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8e7": 1,
+          "0xa02": 0,
+          "0xb9e": 0
+        }
+      }
+    },
+    {
+      "shot": "page-5"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "coins": 140,
+        "flags": {
+          "0x8e7": 0,
+          "0xa02": 0,
+          "0xb9e": 1
+        }
+      }
+    },
+    {
+      "shot": "returned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb9e",
+          "0x8e7",
+          "0xa02"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xb9e": 1,
+          "0x8e7": 0,
+          "0xa02": 0
+        },
+        "actor_present": {
+          "13": false,
+          "14": false
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ],
+  "requires_symbols": [
+    "MsgSurveySarahHeartAsk",
+    "MsgSurveyHeartSarahAnswer"
+  ]
+}

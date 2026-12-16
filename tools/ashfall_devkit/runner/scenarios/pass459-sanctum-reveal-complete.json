@@ -1,0 +1,94 @@
+{
+  "name": "pass459-sanctum-reveal-complete",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForbiddenSanctum",
+    "entrance": 1,
+    "xz": [
+      616,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0xce0",
+      "0xce1",
+      "0xce2"
+    ],
+    "clear": [
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce3": 0
+        }
+      }
+    },
+    {
+      "shot": "circle-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "shot": "reveal-response"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 1
+        }
+      }
+    },
+    {
+      "shot": "circle-after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce0",
+          "0xce1",
+          "0xce2",
+          "0xce3"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 1
+        }
+      }
+    },
+    {
+      "shot": "circle-reload"
+    }
+  ]
+}

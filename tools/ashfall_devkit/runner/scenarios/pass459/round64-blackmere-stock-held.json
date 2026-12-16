@@ -1,0 +1,65 @@
+{
+  "name": "round64-blackmere-stock-held",
+  "note": "Seeded diagnostic controls, not natural arrival. Same location and held/released flag states.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      248,
+      40
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "clear": [
+      "0xaf1",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xb3d": 0
+        },
+        "near": [
+          248,
+          40,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "yard-before-walk"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.24,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "outside": [
+          256,
+          32,
+          288,
+          48
+        ]
+      }
+    },
+    {
+      "shot": "held-collision"
+    }
+  ]
+}

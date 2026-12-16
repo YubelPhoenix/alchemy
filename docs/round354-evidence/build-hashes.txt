@@ -1,0 +1,2 @@
+e24fbfdd7503fba6c035edf91bc05c069269d57fe5d42dc18127804ab30c3c8f  /tmp/r354/verified/tbs-en.gba
+5a658035ee93def917b9d09d804f41253720a1766cf20f78bb63f94e2a16e6f0  /tmp/r354/verified/tbs-en.elf

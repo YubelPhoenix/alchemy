@@ -1,0 +1,798 @@
+{
+  "base": "8ff5c640cc",
+  "rom_sha256": "01ad8f41b80cd27816e88403f5744909a8406ae7c19d274bf176a772d498ccd0",
+  "elf_sha256": "f115bdcad6ddef2393e719f4569a8ab7acc74d3f830fa4f6a41633a6eb54d7fd",
+  "fixture_sha256": "2ef9d619abe1a57442157427863fbde6a7698281484624d0d190398f38cc3f76",
+  "native": {
+    "connected-rites": {
+      "steps": 51,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "318e9537cfe31101915db8decf7f209ebcd2fee0691b6392f89a0467f8662f52",
+      "report_sha256": "5f214c2e3a1378600701a2059bcf8875fab4938f313d9a1233c6776e0c275fc2"
+    },
+    "full-inventory": {
+      "steps": 7,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "3a838e56e26efa4c50bfbf64aebfea000100abee3850943b8302799fb566309a",
+      "report_sha256": "b7d83936bc8be2f9baf67d17e2625aada5e36805d154999cf50682689cf1d04f"
+    },
+    "gallery-force-shortcut": {
+      "steps": 22,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "35f1e2fe72b3c93ff65508c664006065bc816da8ecfe70321c84ee67189d4a87",
+      "report_sha256": "dcbf67f8eb6028b473628ffd2d7e66278e1689c1f717f15bdaed03e498f80595"
+    },
+    "gallery-locked": {
+      "steps": 8,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "b4932ab4bb9009b0d12c28a9f0e4141369a6401fbce87a93788e0d39f46452dd",
+      "report_sha256": "0975a2860f99798e330c1e600171dd084cea6aa533fe5f49716fbd49cca123dd"
+    },
+    "no-proof": {
+      "steps": 6,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "d8b392f3023730a21c04cbbf257d446752ba90ec4e489a7d0e34e936e60cb996",
+      "report_sha256": "f4240e07ce07fbd641819625b86f33938bca3409a4297d1683ec1b224aff9ab5"
+    },
+    "reverse-rites": {
+      "steps": 20,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "0e7c9f3f7897f1c87049996fc2ed5aa4f184727f3254b90a165a64b5108920b2",
+      "report_sha256": "ae2e0bc9d318a777b0336e12b3964c54ebaf4b7300308d4c1089439cdece8c48"
+    },
+    "wrong-direction": {
+      "steps": 11,
+      "ok": true,
+      "error": null,
+      "scenario_sha256": "773d7460ce89b0896ea87fd960cd6978a303efaf6640b28add32f8e8a1d847b0",
+      "report_sha256": "2df782c45daeb8eb932b81a95884e59d44fe4192748d9c42967142579b1bb3c2"
+    }
+  },
+  "probes": {
+    "probe-00": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-24-9-W": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              390,
+              152
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            24,
+            9
+          ],
+          "dir": "W",
+          "start_obs": [
+            392.0,
+            152.0
+          ],
+          "observed_end": [
+            391.27459716796875,
+            152.23092651367188
+          ],
+          "observed_cell": [
+            24,
+            9
+          ],
+          "enters": false,
+          "trace": [
+            [
+              391.27459716796875,
+              152.23092651367188
+            ],
+            [
+              391.27459716796875,
+              152.23092651367188
+            ],
+            [
+              391.27459716796875,
+              152.23092651367188
+            ]
+          ],
+          "screenshot": "gallery-24-9-W.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-01": {
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-24-10-NW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              390,
+              150
+            ],
+            "results": [
+              "blocked",
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            24,
+            10
+          ],
+          "dir": "NW",
+          "start_obs": [
+            392.0,
+            168.0
+          ],
+          "observed_end": [
+            391.34779357910156,
+            151.16622924804688
+          ],
+          "observed_cell": [
+            24,
+            9
+          ],
+          "enters": null,
+          "trace": [
+            [
+              391.34779357910156,
+              157.6548614501953
+            ],
+            [
+              391.34779357910156,
+              151.16622924804688
+            ],
+            [
+              391.34779357910156,
+              151.16622924804688
+            ],
+            [
+              391.34779357910156,
+              151.16622924804688
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-02": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-21-9-E": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              344,
+              153
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            21,
+            9
+          ],
+          "dir": "E",
+          "start_obs": [
+            344.0,
+            152.0
+          ],
+          "observed_end": [
+            344.956787109375,
+            154.30992126464844
+          ],
+          "observed_cell": [
+            21,
+            9
+          ],
+          "enters": false,
+          "trace": [
+            [
+              344.956787109375,
+              154.30992126464844
+            ],
+            [
+              344.956787109375,
+              154.30992126464844
+            ],
+            [
+              344.956787109375,
+              154.30992126464844
+            ]
+          ],
+          "screenshot": "gallery-21-9-E.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-03": {
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-21-10-NE": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              344,
+              150
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            21,
+            10
+          ],
+          "dir": "NE",
+          "start_obs": [
+            344.0,
+            168.0
+          ],
+          "observed_end": [
+            344.956787109375,
+            151.1768035888672
+          ],
+          "observed_cell": [
+            21,
+            9
+          ],
+          "enters": null,
+          "trace": [
+            [
+              344.956787109375,
+              157.66543579101562
+            ],
+            [
+              344.956787109375,
+              151.1768035888672
+            ],
+            [
+              344.956787109375,
+              151.1768035888672
+            ],
+            [
+              344.956787109375,
+              151.1768035888672
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-04": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-27-9-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              440,
+              150
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            27,
+            9
+          ],
+          "dir": "N",
+          "start_obs": [
+            440.0,
+            152.0
+          ],
+          "observed_end": [
+            441.1477355957031,
+            151.27459716796875
+          ],
+          "observed_cell": [
+            27,
+            9
+          ],
+          "enters": false,
+          "trace": [
+            [
+              441.1477355957031,
+              151.27459716796875
+            ],
+            [
+              441.1477355957031,
+              151.27459716796875
+            ],
+            [
+              441.1477355957031,
+              151.27459716796875
+            ]
+          ],
+          "screenshot": "gallery-27-9-N.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-05": {
+      "summary": {
+        "passed": 0,
+        "failed": 0,
+        "unverified": 1,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-28-9-NW": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              432,
+              149
+            ],
+            "results": [
+              "clear",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "unverified",
+          "cell": [
+            28,
+            9
+          ],
+          "dir": "NW",
+          "start_obs": [
+            456.0,
+            152.0
+          ],
+          "observed_end": [
+            407.12506103515625,
+            119.29475402832031
+          ],
+          "observed_cell": [
+            25,
+            7
+          ],
+          "enters": null,
+          "trace": [
+            [
+              445.6548614501953,
+              151.34779357910156
+            ],
+            [
+              435.1539611816406,
+              151.34779357910156
+            ],
+            [
+              426.94691467285156,
+              145.14334106445312
+            ],
+            [
+              419.521484375,
+              137.71791076660156
+            ],
+            [
+              412.09605407714844,
+              130.29248046875
+            ],
+            [
+              407.12506103515625,
+              121.77107238769531
+            ],
+            [
+              407.12506103515625,
+              119.29475402832031
+            ],
+            [
+              407.12506103515625,
+              119.29475402832031
+            ]
+          ],
+          "note": "inconclusive movement or active dialogue; not evidence of collision"
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-06": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-26-9-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              440,
+              152
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            26,
+            9
+          ],
+          "dir": "E",
+          "start_obs": [
+            424.0,
+            152.0
+          ],
+          "observed_end": [
+            434.5007781982422,
+            152.0
+          ],
+          "observed_cell": [
+            27,
+            9
+          ],
+          "enters": true,
+          "trace": [
+            [
+              434.5007781982422,
+              152.0
+            ]
+          ],
+          "screenshot": "gallery-26-9-E.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-07": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-25-7-N": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              408,
+              118
+            ],
+            "results": [
+              "blocked",
+              "clear"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            25,
+            7
+          ],
+          "dir": "N",
+          "start_obs": [
+            408.0,
+            120.0
+          ],
+          "observed_end": [
+            409.1477355957031,
+            119.27459716796875
+          ],
+          "observed_cell": [
+            25,
+            7
+          ],
+          "enters": false,
+          "trace": [
+            [
+              409.1477355957031,
+              119.27459716796875
+            ],
+            [
+              409.1477355957031,
+              119.27459716796875
+            ],
+            [
+              409.1477355957031,
+              119.27459716796875
+            ]
+          ],
+          "screenshot": "gallery-25-7-N.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-08": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-27-12-S": {
+          "predicted": {
+            "enters": false,
+            "final_px": [
+              438,
+              200
+            ],
+            "results": [
+              "blocked",
+              "slide"
+            ]
+          },
+          "expect": "blocked",
+          "status": "passed",
+          "cell": [
+            27,
+            12
+          ],
+          "dir": "S",
+          "start_obs": [
+            440.0,
+            200.0
+          ],
+          "observed_end": [
+            437.6899719238281,
+            200.956787109375
+          ],
+          "observed_cell": [
+            27,
+            12
+          ],
+          "enters": false,
+          "trace": [
+            [
+              437.6899719238281,
+              200.956787109375
+            ],
+            [
+              437.6899719238281,
+              200.956787109375
+            ],
+            [
+              437.6899719238281,
+              200.956787109375
+            ]
+          ],
+          "screenshot": "gallery-27-12-S.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-09": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-30-9-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              504,
+              152
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            30,
+            9
+          ],
+          "dir": "E",
+          "start_obs": [
+            488.0,
+            152.0
+          ],
+          "observed_end": [
+            498.5007781982422,
+            152.0
+          ],
+          "observed_cell": [
+            31,
+            9
+          ],
+          "enters": true,
+          "trace": [
+            [
+              498.5007781982422,
+              152.0
+            ]
+          ],
+          "screenshot": "gallery-30-9-E.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-10": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-34-9-E": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              568,
+              152
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            34,
+            9
+          ],
+          "dir": "E",
+          "start_obs": [
+            552.0,
+            152.0
+          ],
+          "observed_end": [
+            562.5007781982422,
+            152.0
+          ],
+          "observed_cell": [
+            35,
+            9
+          ],
+          "enters": true,
+          "trace": [
+            [
+              562.5007781982422,
+              152.0
+            ]
+          ],
+          "screenshot": "gallery-34-9-E.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    },
+    "probe-11": {
+      "summary": {
+        "passed": 1,
+        "failed": 0,
+        "unverified": 0,
+        "observed": 0
+      },
+      "probes": {
+        "gallery-19-9-W": {
+          "predicted": {
+            "enters": true,
+            "final_px": [
+              296,
+              152
+            ],
+            "results": [
+              "clear"
+            ]
+          },
+          "expect": "pass",
+          "status": "passed",
+          "cell": [
+            19,
+            9
+          ],
+          "dir": "W",
+          "start_obs": [
+            312.0,
+            152.0
+          ],
+          "observed_end": [
+            301.4990997314453,
+            152.0
+          ],
+          "observed_cell": [
+            18,
+            9
+          ],
+          "enters": true,
+          "trace": [
+            [
+              301.4990997314453,
+              152.0
+            ]
+          ],
+          "screenshot": "gallery-19-9-W.png",
+          "model_agrees": true
+        }
+      },
+      "model_disagreements": []
+    }
+  },
+  "replay": {
+    "frames": 73,
+    "reference_matches": {
+      "west-approach": true,
+      "open-return": true,
+      "burial-gallery": true,
+      "east-chamber": true
+    },
+    "rom_sha256": "01ad8f41b80cd27816e88403f5744909a8406ae7c19d274bf176a772d498ccd0"
+  },
+  "static_check": "passed",
+  "solve": {
+    "solvable": true,
+    "order": [
+      "east",
+      "west",
+      "descent",
+      "weight"
+    ],
+    "unreachable": [],
+    "evidence": "STATIC (collision model; heights not modelled)"
+  },
+  "ashcol": {
+    "map": "Field_FabSepulcherF2",
+    "evidence": "evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance",
+    "findings": [],
+    "missed_known": []
+  },
+  "quest_factory_error": "quest_gen: flag name already exists: FLAG_SEPULCHER_EAST"
+}

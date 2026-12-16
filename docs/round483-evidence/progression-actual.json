@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "R483 actual diagnostic starting XP; no Djinn reward bonus",
+  "budgets": [
+    {
+      "name": "one guardian, all four survive",
+      "party": {
+        "Isaac": 122732,
+        "Garet": 127824,
+        "Ivan": 133619,
+        "Mia": 133048
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 172,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

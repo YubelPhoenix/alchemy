@@ -1,0 +1,20 @@
+{
+  "name": "UmbralRift_AftermathOrder",
+  "doc": "Round 156 optional throne aftermath; inline in the existing victory event, preserve portrait-aware dialogue and original event lifecycle.",
+  "map": "Field_Map180",
+  "actors": [
+    "ACTOR_RIFT_HEART",
+    "ACTOR_RIFT_MYSTERY",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_RIFT_MYSTERY",
+      "toward": "ACTOR_RIFT_HEART",
+      "frames": 8
+    },
+    {
+      "wait": 8
+    }
+  ]
+}

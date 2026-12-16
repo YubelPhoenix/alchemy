@@ -1,0 +1,150 @@
+{
+  "status": "proposal_for_Claude_review_only",
+  "source_table_sha256": "9a4b9fe063cd865e59681b8a5cbfed394173679c3302e6febd5e2b1ee4e4e17f",
+  "region": [
+    7648,
+    3296,
+    9696,
+    5344
+  ],
+  "existing_port": {
+    "icon": [
+      7896,
+      3948
+    ],
+    "return_position": [
+      7912,
+      3928
+    ],
+    "sprite": "SPRITE_WORLD_MAP_DOCK",
+    "public_acceptance": "open"
+  },
+  "sites": [
+    {
+      "name": "Eldermere",
+      "slug": "eldermere",
+      "scene": "NorthroadEldermere",
+      "map_row": 273,
+      "entrance": 1,
+      "world_icon_position": [
+        8000,
+        4144
+      ],
+      "candidate_return": [
+        8040,
+        4144
+      ],
+      "terrain_class": 7,
+      "conservative_clearance_px": 158.5,
+      "return_clearance_px": 190.2,
+      "distance_to_mountain_px": 237.9,
+      "route_from_previous_px": 344,
+      "icon": "docs/maritime-redevelopment/round221/icons/eldermere.png",
+      "icon_sha256": "002ef7a635e42b60eea83cbd03c3ecdc3c160098b1df90cbfb87819942eac3fd",
+      "status": "proposed_not_installed"
+    },
+    {
+      "name": "Caer Vareth",
+      "slug": "caer-vareth",
+      "scene": "NorthroadCaerVareth",
+      "map_row": 280,
+      "entrance": 1,
+      "world_icon_position": [
+        8840,
+        3972
+      ],
+      "candidate_return": [
+        8840,
+        3932
+      ],
+      "terrain_class": 7,
+      "conservative_clearance_px": 156.5,
+      "return_clearance_px": 176.0,
+      "distance_to_mountain_px": 167.5,
+      "route_from_previous_px": 1012,
+      "icon": "docs/maritime-redevelopment/round221/icons/caer-vareth.png",
+      "icon_sha256": "04084ac3f16e5f72e3f594f35bf2680903d544f4e42ddea2e3ffcfe1878a74b1",
+      "status": "proposed_not_installed"
+    },
+    {
+      "name": "Dunrath Citadel",
+      "slug": "dunrath-citadel",
+      "scene": "NorthroadDunrathCitadelF1",
+      "map_row": 290,
+      "entrance": 1,
+      "world_icon_position": [
+        8552,
+        3920
+      ],
+      "candidate_return": [
+        8552,
+        3880
+      ],
+      "terrain_class": 8,
+      "conservative_clearance_px": 40.0,
+      "return_clearance_px": 80.0,
+      "distance_to_mountain_px": 48.0,
+      "route_from_previous_px": 340,
+      "icon": "docs/maritime-redevelopment/round221/icons/dunrath-citadel.png",
+      "icon_sha256": "73077a5dcc90f3fd7f496c263584c8ad52d2ca671c1130e9d2ad1f5423d524aa",
+      "status": "proposed_not_installed"
+    },
+    {
+      "name": "Hollow Crown",
+      "slug": "hollow-crown",
+      "scene": "NorthroadHollowCrownF1",
+      "map_row": 293,
+      "entrance": 1,
+      "world_icon_position": [
+        9280,
+        4576
+      ],
+      "candidate_return": [
+        9240,
+        4576
+      ],
+      "terrain_class": 7,
+      "conservative_clearance_px": 229.5,
+      "return_clearance_px": 247.0,
+      "distance_to_mountain_px": 419.7,
+      "route_from_previous_px": 1384,
+      "icon": "docs/maritime-redevelopment/round221/icons/hollow-crown.png",
+      "icon_sha256": "96bff85e2748acc736c4284b8833991ca275ea50b7f1920f7312251b9d4334a4",
+      "status": "proposed_not_installed"
+    },
+    {
+      "name": "Sepulcher of Kings",
+      "slug": "sepulcher-of-kings",
+      "scene": "NorthroadSepulcherF1",
+      "map_row": 295,
+      "entrance": 1,
+      "world_icon_position": [
+        8448,
+        5056
+      ],
+      "candidate_return": [
+        8448,
+        5096
+      ],
+      "terrain_class": 7,
+      "conservative_clearance_px": 108.1,
+      "return_clearance_px": 100.0,
+      "distance_to_mountain_px": 119.3,
+      "route_from_previous_px": 1312,
+      "icon": "docs/maritime-redevelopment/round221/icons/sepulcher-of-kings.png",
+      "icon_sha256": "b1d12dbb211057d940cb91df6a9ff391a04236ff8bf4cc5ad84683883d89ba83",
+      "status": "proposed_not_installed"
+    }
+  ],
+  "return_to_capital_px": 1716,
+  "limitations": [
+    "Current terrain only; four-pixel conservative walking graph, excludes water and coast edits. No dynamic actors, story changes, native movement, trigger extents or route acceptance tested.",
+    "Coordinates are proposals, not Claude-approved placement. Five icons are previously drafted review art, not compiled sprite registrations.",
+    "Fixed world actor ID capacity (<66) must be audited with Claude; public entry/return, pause markers, visited flags and all icon IDs remain unallocated.",
+    "No new production geography or terrain changed."
+  ],
+  "regional_contract": {
+    "schema": 1,
+    "modeled_contact_radius_px": 24
+  }
+}

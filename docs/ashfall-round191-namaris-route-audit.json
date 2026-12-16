@@ -1,0 +1,465 @@
+{
+  "base": "5246e088f4e563bfd69bc29e8fc12811c4d27288",
+  "date": "2026-12-11",
+  "author_size_approval": [
+    1024,
+    1280
+  ],
+  "source": "Current Round191 exact native diagnostic observations plus committed Round181 return fixture, runtime header and indexed Pass458 beach fixtures; not a new native run.",
+  "medical_points": [
+    [
+      6216,
+      3000
+    ],
+    [
+      6516.0,
+      3000.0
+    ],
+    [
+      7886.0,
+      3000.0
+    ],
+    [
+      7886.0,
+      3925.0
+    ],
+    [
+      7912,
+      3928
+    ],
+    [
+      7930,
+      3928
+    ],
+    [
+      7930,
+      3956
+    ],
+    [
+      7898,
+      3956
+    ]
+  ],
+  "dispatch_return_points": [
+    [
+      7888,
+      3928
+    ],
+    [
+      6828,
+      3928
+    ],
+    [
+      6828,
+      3748
+    ],
+    [
+      6818,
+      3748
+    ],
+    [
+      6818,
+      3738
+    ],
+    [
+      6808,
+      3738
+    ],
+    [
+      6808,
+      3718
+    ],
+    [
+      6803,
+      3718
+    ],
+    [
+      6803,
+      3703
+    ],
+    [
+      6793,
+      3703
+    ],
+    [
+      6793,
+      3693
+    ],
+    [
+      6788,
+      3693
+    ],
+    [
+      6788,
+      3683
+    ],
+    [
+      6778,
+      3683
+    ],
+    [
+      6778,
+      3653
+    ],
+    [
+      6768,
+      3653
+    ],
+    [
+      6768,
+      3643
+    ],
+    [
+      6763,
+      3643
+    ],
+    [
+      6763,
+      3628
+    ],
+    [
+      6753,
+      3628
+    ],
+    [
+      6753,
+      3623
+    ],
+    [
+      6748,
+      3623
+    ],
+    [
+      6748,
+      3613
+    ],
+    [
+      6738,
+      3613
+    ],
+    [
+      6738,
+      3603
+    ],
+    [
+      6713,
+      3603
+    ],
+    [
+      6713,
+      3598
+    ],
+    [
+      6708,
+      3598
+    ],
+    [
+      6708,
+      3588
+    ],
+    [
+      6698,
+      3588
+    ],
+    [
+      6698,
+      3583
+    ],
+    [
+      6683,
+      3583
+    ],
+    [
+      6683,
+      3508
+    ],
+    [
+      6673,
+      3508
+    ],
+    [
+      6673,
+      3498
+    ],
+    [
+      6668,
+      3498
+    ],
+    [
+      6668,
+      3483
+    ],
+    [
+      6658,
+      3483
+    ],
+    [
+      6658,
+      3478
+    ],
+    [
+      6648,
+      3478
+    ],
+    [
+      6648,
+      3463
+    ],
+    [
+      6643,
+      3463
+    ],
+    [
+      6643,
+      3448
+    ],
+    [
+      6633,
+      3448
+    ],
+    [
+      6633,
+      3438
+    ],
+    [
+      6628,
+      3438
+    ],
+    [
+      6628,
+      3428
+    ],
+    [
+      6618,
+      3428
+    ],
+    [
+      6618,
+      3383
+    ],
+    [
+      6608,
+      3383
+    ],
+    [
+      6608,
+      3368
+    ],
+    [
+      6603,
+      3368
+    ],
+    [
+      6603,
+      3363
+    ],
+    [
+      6268,
+      3363
+    ],
+    [
+      6268,
+      3063
+    ],
+    [
+      6258,
+      3063
+    ],
+    [
+      6258,
+      3048
+    ],
+    [
+      6248,
+      3048
+    ],
+    [
+      6248,
+      3038
+    ],
+    [
+      6243,
+      3038
+    ],
+    [
+      6243,
+      3028
+    ],
+    [
+      6233,
+      3028
+    ],
+    [
+      6233,
+      3013
+    ],
+    [
+      6228,
+      3013
+    ],
+    [
+      6228,
+      3003
+    ],
+    [
+      6218,
+      3003
+    ],
+    [
+      6216,
+      3000
+    ],
+    [
+      6192,
+      3000
+    ]
+  ],
+  "registered_berths_and_piers": [
+    [
+      6192,
+      3000
+    ],
+    [
+      6216,
+      3000
+    ],
+    [
+      6216,
+      3020
+    ],
+    [
+      7912,
+      3928
+    ],
+    [
+      7888,
+      3928
+    ],
+    [
+      7896,
+      3948
+    ]
+  ],
+  "registered_varethia_beach_envelope": [
+    7648,
+    3296,
+    9696,
+    5344
+  ],
+  "existing_beach_fixture_water_anchors": [
+    [
+      8972,
+      5148
+    ],
+    [
+      9112,
+      4084
+    ],
+    [
+      9516,
+      4440
+    ]
+  ],
+  "claude_proposed_west_beach_band": [
+    7744,
+    4112,
+    7832,
+    4572
+  ],
+  "candidates": [
+    {
+      "envelope": [
+        9632,
+        2880,
+        10656,
+        4160
+      ],
+      "size": [
+        1024,
+        1280
+      ],
+      "conservative_buffer_envelope": [
+        9568,
+        2816,
+        10720,
+        4224
+      ],
+      "intersections_with_routes_64px": {
+        "Round191 medical outbound and Port Veylan arrival": 0,
+        "Round181 dispatch return, 65 legs plus berth transitions": 0
+      },
+      "registered_berth_or_pier_hits_64px": [],
+      "beach_fixture_hits_64px_plus_24px_lane": [],
+      "varethia_envelope_overlap": true,
+      "varethia_envelope_overlap_with_64px": true,
+      "western_beach_band_overlap_64px": false,
+      "conservative_route_clearance_px_linf": {
+        "Round191 medical outbound and Port Veylan arrival": 1702,
+        "Round181 dispatch return, 65 legs plus berth transitions": 1744
+      }
+    },
+    {
+      "envelope": [
+        8128,
+        896,
+        9152,
+        2176
+      ],
+      "size": [
+        1024,
+        1280
+      ],
+      "conservative_buffer_envelope": [
+        8064,
+        832,
+        9216,
+        2240
+      ],
+      "intersections_with_routes_64px": {
+        "Round191 medical outbound and Port Veylan arrival": 0,
+        "Round181 dispatch return, 65 legs plus berth transitions": 0
+      },
+      "registered_berth_or_pier_hits_64px": [],
+      "beach_fixture_hits_64px_plus_24px_lane": [],
+      "varethia_envelope_overlap": false,
+      "varethia_envelope_overlap_with_64px": false,
+      "western_beach_band_overlap_64px": false,
+      "conservative_route_clearance_px_linf": {
+        "Round191 medical outbound and Port Veylan arrival": 824.0,
+        "Round181 dispatch return, 65 legs plus berth transitions": 1420
+      }
+    },
+    {
+      "envelope": [
+        9664,
+        1312,
+        10688,
+        2592
+      ],
+      "size": [
+        1024,
+        1280
+      ],
+      "conservative_buffer_envelope": [
+        9600,
+        1248,
+        10752,
+        2656
+      ],
+      "intersections_with_routes_64px": {
+        "Round191 medical outbound and Port Veylan arrival": 0,
+        "Round181 dispatch return, 65 legs plus berth transitions": 0
+      },
+      "registered_berth_or_pier_hits_64px": [],
+      "beach_fixture_hits_64px_plus_24px_lane": [],
+      "varethia_envelope_overlap": false,
+      "varethia_envelope_overlap_with_64px": false,
+      "western_beach_band_overlap_64px": false,
+      "conservative_route_clearance_px_linf": {
+        "Round191 medical outbound and Port Veylan arrival": 1734,
+        "Round181 dispatch return, 65 legs plus berth transitions": 1776
+      }
+    }
+  ],
+  "limits": "Free-sailing routes are not a fixed global registry. Older experimental east-coast 86-leg trace not re-opened. Conservative whole-rectangle 64px padding, not the shape-specific Gaia basin test. No collision/terrain edits or candidate native approval."
+}

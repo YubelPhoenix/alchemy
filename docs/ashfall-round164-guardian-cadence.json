@@ -1,0 +1,231 @@
+{
+  "round": 164,
+  "base": "56117a907ebf946859fba43b42c747506bc7632e",
+  "classification": "source-level selector correction; no new native run",
+  "battleforge": {
+    "allocation_problems": [],
+    "historical_fixture": {
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "report_sha256": "6b66ebeb5e0790904f5d3cdd21319cd70fbaa06e67a0e33072b06da1818f858d",
+      "historical_native_ok": false,
+      "fixture": {
+        "members": [
+          {
+            "name": "Isaac",
+            "level": 35,
+            "hp": 580,
+            "atk": 401,
+            "agi": 150,
+            "def": 239
+          },
+          {
+            "name": "Garet",
+            "level": 35,
+            "hp": 531,
+            "atk": 414,
+            "agi": 140,
+            "def": 185
+          },
+          {
+            "name": "Ivan",
+            "level": 35,
+            "hp": 301,
+            "atk": 231,
+            "agi": 360,
+            "def": 131
+          },
+          {
+            "name": "Mia",
+            "level": 35,
+            "hp": 415,
+            "atk": 276,
+            "agi": 159,
+            "def": 192
+          }
+        ]
+      },
+      "estimate": {
+        "rounds_to_fell": 22.7,
+        "enemy_round_share_of_party_hp": 0.342,
+        "enemy_round_share_of_weakest": 2.074,
+        "members_faster": 1,
+        "note": "plain attacks only; confirm with the combat simulator and a native battle"
+      },
+      "limitation": "Historical diagnostic only; not a current tactical or naturally earned party acceptance. Strong fixture artificially increased HP/attack/defense."
+    },
+    "guardians": [
+      {
+        "row": 177,
+        "formation": 409,
+        "enemy": {
+          "name": "              ",
+          "level": 31,
+          "hp": 3600,
+          "pp": 170,
+          "atk": 286,
+          "def": 96,
+          "agi": 118,
+          "luck": 26,
+          "turns": 2,
+          "elementPreset": 23,
+          "targetStrategy": "TARGET_STRATEGY_RANDOM",
+          "actionStrategy": "ACTION_STRATEGY_IN_ORDER",
+          "abilities": [
+            106,
+            70,
+            127,
+            473,
+            71,
+            "ABILITY_ATTACK",
+            108,
+            165
+          ],
+          "weakEffects": [
+            "ABILITY_EFFECT_DEFENSE_DOWN_2",
+            "ABILITY_EFFECT_RESISTANCE_DOWN"
+          ],
+          "coins": 1700,
+          "experience": 920
+        },
+        "abilities": [
+          {
+            "id": 106,
+            "name": "Guard",
+            "pp": 3
+          },
+          {
+            "id": 70,
+            "name": "Storm Ray",
+            "pp": 10
+          },
+          {
+            "id": 127,
+            "name": "Break",
+            "pp": 5
+          },
+          {
+            "id": 473,
+            "name": "Forcible Arm",
+            "pp": 0
+          },
+          {
+            "id": 71,
+            "name": "Destruct Ray",
+            "pp": 21
+          },
+          {
+            "id": "ABILITY_ATTACK",
+            "name": "Attack",
+            "pp": 0
+          },
+          {
+            "id": 108,
+            "name": "Impair",
+            "pp": 4
+          },
+          {
+            "id": 165,
+            "name": "Rockslide",
+            "pp": 15
+          }
+        ],
+        "estimate": {
+          "rounds_to_fell": 7.1,
+          "enemy_round_share_of_party_hp": 0.063,
+          "enemy_round_share_of_weakest": 0.381,
+          "members_faster": 4,
+          "note": "plain attacks only; confirm with the combat simulator and a native battle"
+        }
+      },
+      {
+        "row": 178,
+        "formation": 410,
+        "enemy": {
+          "name": "              ",
+          "level": 36,
+          "hp": 5200,
+          "pp": 210,
+          "atk": 318,
+          "def": 115,
+          "agi": 148,
+          "luck": 30,
+          "turns": 2,
+          "elementPreset": 19,
+          "targetStrategy": "TARGET_STRATEGY_RANDOM",
+          "actionStrategy": "ACTION_STRATEGY_IN_ORDER",
+          "abilities": [
+            127,
+            31,
+            102,
+            176,
+            112,
+            165,
+            "ABILITY_ATTACK",
+            73
+          ],
+          "weakEffects": [
+            "ABILITY_EFFECT_DEFENSE_DOWN",
+            "ABILITY_EFFECT_RESISTANCE_DOWN"
+          ],
+          "coins": 2250,
+          "experience": 1400
+        },
+        "abilities": [
+          {
+            "id": 127,
+            "name": "Break",
+            "pp": 5
+          },
+          {
+            "id": 31,
+            "name": "Hail Prism",
+            "pp": 16
+          },
+          {
+            "id": 102,
+            "name": "Impact",
+            "pp": 7
+          },
+          {
+            "id": 176,
+            "name": "Death Plunge",
+            "pp": 14
+          },
+          {
+            "id": 112,
+            "name": "Weaken",
+            "pp": 4
+          },
+          {
+            "id": 165,
+            "name": "Rockslide",
+            "pp": 15
+          },
+          {
+            "id": "ABILITY_ATTACK",
+            "name": "Attack",
+            "pp": 0
+          },
+          {
+            "id": 73,
+            "name": "Shine Plasma",
+            "pp": 18
+          }
+        ],
+        "estimate": {
+          "rounds_to_fell": 11.2,
+          "enemy_round_share_of_party_hp": 0.082,
+          "enemy_round_share_of_weakest": 0.496,
+          "members_faster": 3,
+          "note": "plain attacks only; confirm with the combat simulator and a native battle"
+        }
+      }
+    ]
+  },
+  "tests": {
+    "selected_passed": 24,
+    "deselected": 7,
+    "selector_matrix_cases": 52704,
+    "two_cycle_refusal_patterns": 131072
+  }
+}

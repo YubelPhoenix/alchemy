@@ -1,0 +1,56 @@
+{
+  "name": "R493 door-clerkhome",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68"
+    ],
+    "xz": [
+      392,
+      120
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.48,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereClerkHome",
+        "near": [
+          104,
+          200,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          392,
+          120,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "back"
+    }
+  ]
+}

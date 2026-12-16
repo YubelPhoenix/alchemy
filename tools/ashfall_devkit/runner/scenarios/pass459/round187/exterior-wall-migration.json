@@ -1,0 +1,75 @@
+{
+  "name": "exterior-wall-migration",
+  "start": {
+    "mode": "diagnostic",
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa01"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "scene": "SceneId_ObservatoryExterior",
+    "entrance": 1,
+    "xz": [
+      296,
+      120
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 290,
+          "max": 302
+        },
+        "z": {
+          "min": 258,
+          "max": 270
+        }
+      }
+    },
+    {
+      "shot": "old-wall-restored"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa01"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryExterior",
+        "x": {
+          "min": 290,
+          "max": 302
+        },
+        "z": {
+          "min": 258,
+          "max": 270
+        }
+      }
+    },
+    {
+      "shot": "new-position-reload"
+    }
+  ]
+}

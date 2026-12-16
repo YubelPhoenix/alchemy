@@ -1,0 +1,196 @@
+{
+  "entries": [
+    [
+      24,
+      488,
+      0
+    ],
+    [
+      152,
+      280,
+      32
+    ],
+    [
+      264,
+      296,
+      32
+    ],
+    [
+      408,
+      264,
+      32
+    ],
+    [
+      264,
+      456,
+      0
+    ],
+    [
+      392,
+      472,
+      0
+    ],
+    [
+      600,
+      456,
+      0
+    ]
+  ],
+  "repair": [
+    [
+      7,
+      11
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      23,
+      11
+    ],
+    [
+      24,
+      11
+    ],
+    [
+      25,
+      11
+    ],
+    [
+      26,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      8,
+      12
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      24,
+      12
+    ],
+    [
+      25,
+      12
+    ],
+    [
+      26,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      9,
+      13
+    ],
+    [
+      10,
+      13
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      23,
+      13
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      14
+    ],
+    [
+      9,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      22,
+      14
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      8,
+      15
+    ],
+    [
+      9,
+      15
+    ],
+    [
+      10,
+      15
+    ],
+    [
+      9,
+      16
+    ]
+  ],
+  "reach": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 870,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 9,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification."
+    }
+  },
+  "strict_reached": 870,
+  "changes": [
+    320,
+    40,
+    80
+  ]
+}

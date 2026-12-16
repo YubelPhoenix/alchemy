@@ -1,0 +1,134 @@
+{
+  "name": "Pass457 Memory orb decline and accept; no shortcut award",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMemory",
+    "entrance": 2,
+    "xz": [
+      168,
+      114
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8dd",
+      "0x8f1"
+    ],
+    "clear": [
+      "0x8ef",
+      "0xb72",
+      "0xb73",
+      "0xb74"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMemory",
+        "flags": {
+          "0x8dd": 1,
+          "0x8ef": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.3
+    },
+    {
+      "shot": "archive-offer"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.25
+    },
+    {
+      "shot": "decline-selection"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMemory",
+        "flags": {
+          "0x8ef": 0,
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.3
+    },
+    {
+      "shot": "second-offer-yes-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0x8ef": 0,
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "shot": "archive-entrance"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMemory",
+        "entrance": 2,
+        "flags": {
+          "0x8ef": 0,
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "shot": "memory-return-no-shortcut"
+    }
+  ]
+}

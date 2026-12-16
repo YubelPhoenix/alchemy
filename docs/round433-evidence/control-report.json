@@ -1,0 +1,91 @@
+{
+  "scenario": "optical-motes-control",
+  "rom_sha256": "1b7cbf471416f0e9d5dd11c09dfbd3fc474dd44e3f46ae9ff2aed2451fc3d4cd",
+  "elf_sha256": "4cadc1cbcc35f0ca17c5965b025c4b456c80b4416c12942eff0bf86c2ae94ca3",
+  "scenario_sha256": "b1d962ce92ec21d4a8202f488acd6b286d329380d8bb5a834ed526d9c1c64c4b",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      472,
+      312
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea"
+    ],
+    "clear": [
+      "0xceb",
+      "0xcef",
+      "0xcf0",
+      "0xb94"
+    ],
+    "shortcut_l": "0x90"
+  },
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 270,
+    "entrance": 1,
+    "sequence_result": 2,
+    "frame": 557,
+    "x": 472.0,
+    "y": 0.0,
+    "z": 312.0,
+    "facing": 16384,
+    "coins": 903,
+    "hpMax": 110,
+    "ppMax": 27,
+    "hp": 84,
+    "pp": 7,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "peak_motes": 0,
+  "positive_samples": 0,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "menu_clock_ticks": 0,
+  "status": "passed"
+}

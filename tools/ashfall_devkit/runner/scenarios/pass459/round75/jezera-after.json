@@ -1,0 +1,93 @@
+{
+  "name": "round75-burgundy-post-venus-talk-and-mind-read",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      352,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0xcfa",
+      "0x9a7"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_present": {
+          "29": true
+        },
+        "flags": {
+          "0xcfa": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "29": [
+            376,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "shot": "visitor-approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 29
+      }
+    },
+    {
+      "shot": "encounter"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.65,
+      "reject_menu": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind-read"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.65,
+      "reject_menu": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "scenario": "guard-decline",
+    "ok": true,
+    "rom_sha256": "5d1f86ddc003d69cc5221f25304cea0011b07d11f61433fcd1b52034474ba460",
+    "elf_sha256": "20551d7473c023a3c7446d660644d90e6df758e230f38d30c82eb19c11516bd8",
+    "report_sha256": "44fcae30c125145255d946b5b1e6f2af6d64878ca9c7356014c26d59feb5c1fe",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "guard-entry",
+    "ok": true,
+    "rom_sha256": "5d1f86ddc003d69cc5221f25304cea0011b07d11f61433fcd1b52034474ba460",
+    "elf_sha256": "20551d7473c023a3c7446d660644d90e6df758e230f38d30c82eb19c11516bd8",
+    "report_sha256": "e0a079e9d87772127196f7fe3b261b873b361f61206a1433a52bb48ec42a90eb",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "guard-reward",
+    "ok": true,
+    "rom_sha256": "5d1f86ddc003d69cc5221f25304cea0011b07d11f61433fcd1b52034474ba460",
+    "elf_sha256": "20551d7473c023a3c7446d660644d90e6df758e230f38d30c82eb19c11516bd8",
+    "report_sha256": "8f5ed4f0f28d95c3313184e3025cf2173a870938163b09c04fc63856528e96ba",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "heart-day",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "385e38098adde232b07782c8ea7b7dbd44cb785cac0f9d1613f8fdc94f636b9f",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "heart-night",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "385e38098adde232b07782c8ea7b7dbd44cb785cac0f9d1613f8fdc94f636b9f",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "heart-sunset",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "385e38098adde232b07782c8ea7b7dbd44cb785cac0f9d1613f8fdc94f636b9f",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "mystery-day",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "9424ef73a9d8af5f8750fc40f9357ae955c22eb45ff7ec9dac673549d2638f79",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "mystery-night",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "b82f79e7564fa952b691d109f844bce526feb6577900d245985f0193c3a8225e",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  },
+  {
+    "scenario": "mystery-sunset",
+    "ok": true,
+    "rom_sha256": "def03e01e28a3c2c6ff360e48b7ec4da168478ab4466233ef5575efa88cbc18e",
+    "elf_sha256": "ee138707a886c52e7121f0be6e27214727cedff0a2b371c076db7a53bc12a34e",
+    "report_sha256": "b82f79e7564fa952b691d109f844bce526feb6577900d245985f0193c3a8225e",
+    "scope": "diagnostic seeded entry/refusal/reward, not natural progression"
+  }
+]

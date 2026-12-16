@@ -1,0 +1,51 @@
+{
+ "name": "Nythera cliffside exterior: native save in the square reloads in place",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 1,
+  "xz": [
+   200,
+   632
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "native_save": {
+    "flags": [
+     "0xcfa"
+    ]
+   }
+  },
+  {
+   "reload": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "flags": {
+     "0xcfa": 1
+    }
+   }
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     200,
+     632,
+     6
+    ]
+   }
+  },
+  {
+   "shot": "reloaded"
+  }
+ ]
+}

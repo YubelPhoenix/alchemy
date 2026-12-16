@@ -1,0 +1,34 @@
+{
+  "name": "boundary-5",
+  "map": "Field_FabCaerVarethIn06",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVarethIn06",
+    "entrance": 1,
+    "xz": [
+      168,
+      136
+    ],
+    "flags": [
+      "0xbae"
+    ],
+    "coins": 70
+  },
+  "probes": [
+    {
+      "name": "boundary-5",
+      "from": [
+        10,
+        8
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    }
+  ],
+  "base_save": "/tmp/r242-fixture/native-save-13.sav",
+  "limits": {
+    "total_s": 25,
+    "probe_s": 18,
+    "presses": 8
+  }
+}

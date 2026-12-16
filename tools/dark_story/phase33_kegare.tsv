@@ -1,0 +1,16 @@
+# Kegare, a demon from another age who has taken Mia's visage.
+N102	MsgDarkKegareRise	There you are, Mia.{page_break}I've been watching you\nfor some time. It's strange\nto see you up close.{end_wait}
+N103	MsgDarkKegareIsaac	Mia... She looks\njust like you.\nWho is she?{end_wait}
+N104	MsgDarkKegareName	My name is Kegare.\nI'm a demon, though you\nwouldn't know it now.{page_break}I chose this face.\nI can sound like her, too.{end_wait}
+N105	MsgDarkKegareIsaacReady	We'll cover you, Mia.\nIf she seals your Psynergy,\nwe'll find another way.{end_wait}
+N226	MsgDarkKegareMiaRefutes	You could have chosen\nany face. Why mine?{end_wait}
+N227	MsgDarkKegareThreatens	When one of them is hurt,\nwho do they turn to, Mia?{page_break}I've watched them call\nyour name so many times.{page_break}Let's see if they still\nneed you when I take\nyour Psynergy away.{end_wait}
+N228	MsgDarkKegareMiaResolves	My Psynergy is mine.\nSo are the choices I make.\nYou cannot take those.{end_wait}
+N354	MsgDarkKegareBeaten	I learned your voice.\nI knew what to say.\nAnd still...{page_break}They stood beside you.\nEven when I threatened\nto take your power.{end_wait}
+N355	MsgDarkKegareMiaAfter	They came for me, not\njust for my healing.{page_break}You could have asked us\nfor help, Kegare.\nYou chose to hurt us.{end_wait}
+N991	MsgDarkKegareSelf	Would you have stopped\nfor a demon?{page_break}I know how people look\nat something they fear.{end_wait}
+N992	MsgDarkKegareMiaChance	You never gave me\nthe chance to find out.{page_break}I wish you had.{end_wait}
+N993	MsgDarkKegareSmile	For a while, I almost\nbelieved I was you.{page_break}I even caught myself\nsmiling when someone called\nme Mia.{page_break}How foolish of me...{end_wait}
+N994	MsgDarkKegareMiaName	Kegare...{end_wait}
+N995	MsgDarkKegareEnvy	Don't pity me.{page_break}I thought if I took your\nplace, I wouldn't feel\nso empty anymore.{page_break}But even now, I wish\nI could be you, Mia.{end_wait}
+N996	MsgDarkKegareMiaReflects	I wish she'd come to me\nbefore all of this.{page_break}I wanted to hear her\nown voice, just once.{end_wait}

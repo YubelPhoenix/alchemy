@@ -1,0 +1,54 @@
+...............xF.....................................                   [100%]
+=================================== FAILURES ===================================
+________________________ test_karagol_original_dialogue ________________________
+
+    def test_karagol_original_dialogue():
+     p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());m=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());rows={r['id']:r for r in m['replacements']}
+     for i in ('07590','07603'):
+>     row=rows[i];assert old[i]==(row['context'],row['original']);assert new[i]==(row['context'],row['revised'].replace('\n',r'\n'));validate(i,old[i][1],new[i][1]);assert old[i]!=new[i]
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     assert ('message', '...l.{end_wait}') == ('message', '...l.{end_wait}')
+E       
+E       At index 1 diff: "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't row,\\nwe can't sail.{end_wait}" != 'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot row,\\nwe cannot sail.{end_wait}'
+E       
+E       Full diff:
+E         (
+E             'message',
+E       -     'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot '
+E       ?     ^                                                                   ^^  ^
+E       +     "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't "
+E       ?     ^                                                                   ^  ^
+E       -     'row,\\nwe cannot sail.{end_wait}',
+E       ?     ^             ^^                 ^
+E       +     "row,\\nwe can't sail.{end_wait}",
+E       ?     ^             ^                 ^
+E         )
+
+tools/qa/test_pass457_blackmere_depot_bay.py:31: AssertionError
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_boundary_preserves_only_declared_opening
+tools/ashfall_devkit/map_factory/test_terrain_contract.py::test_strict_ground_review_rejects_unreviewed
+tools/ashfall_devkit/map_factory/test_connected_blocks.py::test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation
+tools/ashfall_devkit/map_factory/test_connected_blocks.py::test_strict_provenance_preserves_all_prefab_pockets_and_rejects_public_isolation
+  /mnt/data/recovery/ashfall/tools/ashfall_devkit/map_factory/composite.py:190: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass457_blackmere_depot_bay.py::test_karagol_original_dialogue - assert ('message', '...l.{end_wait}') == ('message', '...l.{end_wait}')
+  
+  At index 1 diff: "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't row,\\nwe can't sail.{end_wait}" != 'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot row,\\nwe cannot sail.{end_wait}'
+  
+  Full diff:
+    (
+        'message',
+  -     'Not yet. Someone must\\nprotect the oarsmen.{page_break}If they cannot '
+  ?     ^                                                                   ^^  ^
+  +     "Not yet. Someone must\\nprotect the oarsmen.{page_break}If they can't "
+  ?     ^                                                                   ^  ^
+  -     'row,\\nwe cannot sail.{end_wait}',
+  ?     ^             ^^                 ^
+  +     "row,\\nwe can't sail.{end_wait}",
+  ?     ^             ^                 ^
+    )
+1 failed, 52 passed, 1 xfailed, 4 warnings in 8.24s

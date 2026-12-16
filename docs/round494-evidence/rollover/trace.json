@@ -1,0 +1,1090 @@
+[
+  {
+    "label": "exterior-0",
+    "frame": 802,
+    "engine": 733,
+    "phase": 107721,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-10",
+    "frame": 812,
+    "engine": 743,
+    "phase": 107731,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-20",
+    "frame": 822,
+    "engine": 753,
+    "phase": 107741,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-30",
+    "frame": 832,
+    "engine": 763,
+    "phase": 107751,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-40",
+    "frame": 842,
+    "engine": 773,
+    "phase": 107761,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-50",
+    "frame": 852,
+    "engine": 783,
+    "phase": 107771,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-60",
+    "frame": 862,
+    "engine": 793,
+    "phase": 107781,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-70",
+    "frame": 872,
+    "engine": 803,
+    "phase": 107791,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-80",
+    "frame": 882,
+    "engine": 813,
+    "phase": 107801,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-90",
+    "frame": 892,
+    "engine": 823,
+    "phase": 107811,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-100",
+    "frame": 902,
+    "engine": 833,
+    "phase": 107821,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-110",
+    "frame": 912,
+    "engine": 843,
+    "phase": 107831,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-120",
+    "frame": 922,
+    "engine": 853,
+    "phase": 107841,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-130",
+    "frame": 932,
+    "engine": 863,
+    "phase": 107851,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-140",
+    "frame": 942,
+    "engine": 873,
+    "phase": 107861,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-150",
+    "frame": 952,
+    "engine": 883,
+    "phase": 107871,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-160",
+    "frame": 962,
+    "engine": 893,
+    "phase": 107881,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-170",
+    "frame": 972,
+    "engine": 903,
+    "phase": 107891,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-180",
+    "frame": 982,
+    "engine": 913,
+    "phase": 107901,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-190",
+    "frame": 992,
+    "engine": 923,
+    "phase": 107911,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-200",
+    "frame": 1002,
+    "engine": 933,
+    "phase": 107921,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-210",
+    "frame": 1012,
+    "engine": 943,
+    "phase": 107931,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-220",
+    "frame": 1022,
+    "engine": 953,
+    "phase": 107941,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-230",
+    "frame": 1032,
+    "engine": 963,
+    "phase": 107951,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-240",
+    "frame": 1042,
+    "engine": 973,
+    "phase": 107961,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-250",
+    "frame": 1052,
+    "engine": 983,
+    "phase": 107971,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-260",
+    "frame": 1062,
+    "engine": 993,
+    "phase": 107981,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-270",
+    "frame": 1072,
+    "engine": 1003,
+    "phase": 107991,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-280",
+    "frame": 1082,
+    "engine": 1013,
+    "phase": 1,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-290",
+    "frame": 1092,
+    "engine": 1023,
+    "phase": 11,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-300",
+    "frame": 1102,
+    "engine": 1033,
+    "phase": 21,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-310",
+    "frame": 1112,
+    "engine": 1043,
+    "phase": 31,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-320",
+    "frame": 1122,
+    "engine": 1053,
+    "phase": 41,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-330",
+    "frame": 1132,
+    "engine": 1063,
+    "phase": 51,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-340",
+    "frame": 1142,
+    "engine": 1073,
+    "phase": 61,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-350",
+    "frame": 1152,
+    "engine": 1083,
+    "phase": 71,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-360",
+    "frame": 1162,
+    "engine": 1093,
+    "phase": 81,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-370",
+    "frame": 1172,
+    "engine": 1103,
+    "phase": 91,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-380",
+    "frame": 1182,
+    "engine": 1113,
+    "phase": 101,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-390",
+    "frame": 1192,
+    "engine": 1123,
+    "phase": 111,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-400",
+    "frame": 1202,
+    "engine": 1133,
+    "phase": 121,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-410",
+    "frame": 1212,
+    "engine": 1143,
+    "phase": 131,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-420",
+    "frame": 1222,
+    "engine": 1153,
+    "phase": 141,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-430",
+    "frame": 1232,
+    "engine": 1163,
+    "phase": 151,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-440",
+    "frame": 1242,
+    "engine": 1173,
+    "phase": 161,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-450",
+    "frame": 1252,
+    "engine": 1183,
+    "phase": 171,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-460",
+    "frame": 1262,
+    "engine": 1193,
+    "phase": 181,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-470",
+    "frame": 1272,
+    "engine": 1203,
+    "phase": 191,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-480",
+    "frame": 1282,
+    "engine": 1213,
+    "phase": 201,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-490",
+    "frame": 1292,
+    "engine": 1223,
+    "phase": 211,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-500",
+    "frame": 1302,
+    "engine": 1233,
+    "phase": 221,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-510",
+    "frame": 1312,
+    "engine": 1243,
+    "phase": 231,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-520",
+    "frame": 1322,
+    "engine": 1253,
+    "phase": 241,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-530",
+    "frame": 1332,
+    "engine": 1263,
+    "phase": 251,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-540",
+    "frame": 1342,
+    "engine": 1273,
+    "phase": 261,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-550",
+    "frame": 1352,
+    "engine": 1283,
+    "phase": 271,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-560",
+    "frame": 1362,
+    "engine": 1293,
+    "phase": 281,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-570",
+    "frame": 1372,
+    "engine": 1303,
+    "phase": 291,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-580",
+    "frame": 1382,
+    "engine": 1313,
+    "phase": 301,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-590",
+    "frame": 1392,
+    "engine": 1323,
+    "phase": 311,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "exterior-600",
+    "frame": 1402,
+    "engine": 1333,
+    "phase": 321,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "menu-before",
+    "frame": 1499,
+    "engine": 1429,
+    "phase": 322,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "menu-after",
+    "frame": 1619,
+    "engine": 1549,
+    "phase": 322,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  },
+  {
+    "label": "continued",
+    "frame": 742,
+    "engine": 2200,
+    "phase": 479,
+    "scene": 231,
+    "xz": [
+      88.0,
+      152.0
+    ],
+    "palette": {
+      "ambient_bg": "9fbde0494ba81ab616a81e9562f7dda3bda6f22cab2226464cf2177252b0bfd4",
+      "reserved_bg": "5fa8fcb5b2b996fc56cfe8b2e280c07241d21d925d707ebdf42ef541aa27cca0",
+      "actor_obj": "c0fdc449509d31d4df26babcfdfc2bdc4e08dafe550cbf71966c8b09d9883e7e",
+      "reserved_obj": "3d898f35ff36495566b00de1cdcb53fd809f7e2551076f4045639929f0ca8209"
+    }
+  }
+]

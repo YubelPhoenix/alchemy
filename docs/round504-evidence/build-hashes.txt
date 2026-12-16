@@ -1,0 +1,4 @@
+523c79c6d786fa8e3f642a4dbebe99699eea69b29e102f45d10e4265f29f8003  out/tbs-en/tbs-en.gba
+0a7249788262c04d17a0b5fb6f56e20893ad93fad37ec5c7486bb60dcdc4dc52  out/tbs-en/tbs-en.elf
+672edc9e38425f0e069b647da638fa23eed0044951c87c6581b5b07f1b50757e  /mnt/data/Ashfall-R504-native-screenshots.png
+e35e4b2273c11b965a93161f8ce4906b4deae25de07d0de9d359a82b01b42bda  /mnt/data/Kegare-R504-full-sprites.png

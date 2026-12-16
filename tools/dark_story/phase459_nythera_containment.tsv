@@ -1,0 +1,9 @@
+13112	MsgNytheraReceiverBlocked	The stone hums.\nThe guardian still bars\nits controls.{end_wait}
+13113	MsgNytheraReceiverOffer	Close the outer channel?{end_now}
+13114	MsgNytheraReceiverClosed	The outer channel shuts.\nThe inner light remains.{end_wait}
+13115	MsgNytheraReceiverReward	Received a Psy Crystal.{end_wait}
+13116	MsgNytheraReceiverFull	A crystal rests here.\nMake room in your pack.{end_wait}
+13117	MsgNytheraReceiverDone	The outer channel is shut.\nThe inner light pulses.{end_wait}
+13118	MsgNytheraKeeperAfter	The dark no longer\nreaches the road.\nLeave the lamp burning.{end_wait}
+13119	MsgNytheraKeeperAfterMind	That light is ours again.\nYet the missing remain\nmissing.{end_wait}
+13085	MsgMoonlightLocalInside6	We sing for the missing.\nDo not join in.{page_break}A door lies by the falls.\nTake someone who can\ncommand the cold.{end_wait}

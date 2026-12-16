@@ -1,0 +1,9 @@
+# Pass 459 / Round 215 — Forgotten Gaol polish
+
+Base: Round 214 `17d864b1a5`. Source implementation: `496a6b346a` on `gpt/round215-gaol-polish`.
+
+Map Factory transfers the native desk art and collision across four workroom cells (three planes), clearing both central columns without modifying either gate donor, save flags or other rooms. Eventforge request/departure plans now pan to (104,112); the local generated C adds the native bottom-band speech flag and restores camera follow. A wrong-side Force cast previously displaced the ram despite retaining the closed gate; its after-cast handler now restores the original position and explains the jam. Correct-side Force and the survivor relocation are unchanged.
+
+Final ROM SHA256: `7ea9b7015d8745c1a8aebcf972c4acae13569dfba9169aabb7340f6beb73e4b4`. Eight focused host tests and four native mGBA 0.10.5 diagnostics passed: connected infirmary 68/68 (including original counterweight, Force, survivor, formerly obstructed passage, and Save/Continue); legacy lower floor 48/48; wrong-direction Force with immediate correct-side retry 15/15; Mind Read 7/7. Total 138 native diagnostic steps. These are diagnostic seeded saves, not natural playthroughs. Initial wrong-side failure displaced ram 16 pixels; first fix reset within 0.000031 pixels, requiring actor-near instead of exact coordinate equality. Both failures retained. Final replay 148 frames, sampled every 6 native frames, 14.8 seconds, no audio. The prisoner and Isaac are both visible in the revised conversation, though their vertical alignment remains close. Full architectural/furnishing, music and author review remain open; no new rooms in this polish pass.
+
+No edits to Claude-reserved content or his tool branches. Cinematic runtime remains at Round 213, `0d97924a76`. No mandatory playthrough, remote CI or main merge.

@@ -1,0 +1,76 @@
+{
+ "name": "cobble",
+ "status": "review-required",
+ "sha256": "2e1671300b908b04e88756a1d1d75d8dfdceb8625076ec4cc52302f19b0adf5b",
+ "blocks": [
+  {
+   "source": "map_119",
+   "rect": [
+    17,
+    11,
+    4,
+    2
+   ],
+   "nonflat_or_special_cells": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "overhead_cells": [],
+   "unresolved_tiles": [],
+   "transparent_pixels": 0
+  }
+ ],
+ "seams": [
+  {
+   "a": 0,
+   "b": 0,
+   "axis": "horizontal",
+   "edge_jump": 14.625,
+   "interior_jump": 6.861
+  },
+  {
+   "a": 0,
+   "b": 0,
+   "axis": "vertical",
+   "edge_jump": 12.594,
+   "interior_jump": 7.989
+  }
+ ],
+ "flags": [
+  {
+   "kind": "nonflat-or-special-source",
+   "block": 0
+  }
+ ],
+ "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+}

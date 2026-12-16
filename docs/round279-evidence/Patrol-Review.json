@@ -1,0 +1,38 @@
+{
+  "status": "static_pass",
+  "cases": [
+    {
+      "name": "fresh",
+      "states": 6,
+      "transitions": 21,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [],
+      "limits": []
+    },
+    {
+      "name": "full-bag",
+      "states": 9,
+      "transitions": 32,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [],
+      "limits": []
+    },
+    {
+      "name": "accepted-old-save",
+      "states": 5,
+      "transitions": 17,
+      "goals_reached": [
+        "complete"
+      ],
+      "errors": [],
+      "limits": []
+    }
+  ],
+  "errors": [],
+  "limits": [],
+  "scope": "abstract NPC interactions only; not native progression"
+}

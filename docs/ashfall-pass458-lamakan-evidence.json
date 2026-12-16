@@ -1,0 +1,137 @@
+{
+  "prior_records": 1064,
+  "summary": {
+    "total": 1075,
+    "included_report_bytes": 821,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 779,
+      "failed": 269,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1065,
+      "sha256": "d125419f003c4e2b1cdd992c7ddfcf0a0b2c08f6ad16a9ba43beaa3a366a5175",
+      "scenario": "Pass457 Lamakan first trail guard, both clues, persistence and exit",
+      "historical_status": "passed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/lamakan-campaign/baseline-route/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1066,
+      "sha256": "4e4a93c57131bf96bbb9e2bf93a90a44503f6a89a6b521eaa3b5b65ad9702e33",
+      "scenario": "Pass458 Lamakan revealed trail direct approach, exact guard victory, clues and save",
+      "historical_status": "passed",
+      "rom_sha256": "c829741a38c1d73d965a77baaf4786a18296e82bd5e8dd511e08026d6956fca7",
+      "elf_sha256": "2c870fca302e1092cb2f997fe9323acedae13a184f2c653a881042ee695f10a9",
+      "path": "pass458-evidence/lamakan-campaign/lamakan-step-survey/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1067,
+      "sha256": "07741ee6c63d3a79e7ec9b6a3176b0ff7a6eb26f092034f9336ba0aee16509f7",
+      "scenario": "Pass458 Lamakan legacy and unrevealed direct approach controls",
+      "historical_status": "passed",
+      "rom_sha256": "c829741a38c1d73d965a77baaf4786a18296e82bd5e8dd511e08026d6956fca7",
+      "elf_sha256": "2c870fca302e1092cb2f997fe9323acedae13a184f2c653a881042ee695f10a9",
+      "path": "pass458-evidence/lamakan-campaign/lamakan-step-legacy/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1068,
+      "sha256": "720ee4a2120f0051317dbed739c2278f8cca9dd0c167c83ca835d9f39fafcb57",
+      "scenario": "Pass457 Lamakan first trail guard, both clues, persistence and exit",
+      "historical_status": "passed",
+      "rom_sha256": "c829741a38c1d73d965a77baaf4786a18296e82bd5e8dd511e08026d6956fca7",
+      "elf_sha256": "2c870fca302e1092cb2f997fe9323acedae13a184f2c653a881042ee695f10a9",
+      "path": "pass458-evidence/lamakan-campaign/lamakan-full-route-final2/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1069,
+      "sha256": "2d37c070fc6149670e73c28fe71dd799391921112808265e3dc657369e9b6b7f",
+      "scenario": "ash-finale-accept",
+      "historical_status": "passed",
+      "rom_sha256": "c829741a38c1d73d965a77baaf4786a18296e82bd5e8dd511e08026d6956fca7",
+      "elf_sha256": "2c870fca302e1092cb2f997fe9323acedae13a184f2c653a881042ee695f10a9",
+      "path": "pass458-evidence/lamakan-campaign/ash-finale-choice-reply-accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1070,
+      "sha256": "60184cec2fc9da70de6ee0eea79cacda8de28859a1b5bc94c39eaeece99762bb",
+      "scenario": "ash-finale-decline",
+      "historical_status": "passed",
+      "rom_sha256": "c829741a38c1d73d965a77baaf4786a18296e82bd5e8dd511e08026d6956fca7",
+      "elf_sha256": "2c870fca302e1092cb2f997fe9323acedae13a184f2c653a881042ee695f10a9",
+      "path": "pass458-evidence/lamakan-campaign/ash-finale-choice-reply-decline/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1071,
+      "sha256": "f06141cb7b5fb38a3d19603d235b726a2ee2b7a4a9a6eca2c4658156e9aa57c7",
+      "scenario": "Pass458 Lamakan revealed trail direct approach, exact guard victory, clues and save",
+      "historical_status": "passed",
+      "rom_sha256": "b9b4744b73dcf171dafdbbd0bfeb02d8eb6634f8ee0e6ba82f5665f5e835303a",
+      "elf_sha256": "63b1e6b8d058f42ed3b578e57b9d2ac6c54cd380f042bd69d7eefbb33755e377",
+      "path": "pass458-evidence/lamakan-campaign/final-lamakan-step-survey/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1072,
+      "sha256": "841e819548fcde72d7e28e571efb944426915a92acc432d3f77430502ca623d9",
+      "scenario": "Pass458 Lamakan legacy and unrevealed direct approach controls",
+      "historical_status": "passed",
+      "rom_sha256": "b9b4744b73dcf171dafdbbd0bfeb02d8eb6634f8ee0e6ba82f5665f5e835303a",
+      "elf_sha256": "63b1e6b8d058f42ed3b578e57b9d2ac6c54cd380f042bd69d7eefbb33755e377",
+      "path": "pass458-evidence/lamakan-campaign/final-lamakan-step-legacy/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1073,
+      "sha256": "d32119c779eb8366f112e07229dff564e82478ba9f83902130f0c4890e9ce8b1",
+      "scenario": "Pass457 Lamakan first trail guard, both clues, persistence and exit",
+      "historical_status": "passed",
+      "rom_sha256": "b9b4744b73dcf171dafdbbd0bfeb02d8eb6634f8ee0e6ba82f5665f5e835303a",
+      "elf_sha256": "63b1e6b8d058f42ed3b578e57b9d2ac6c54cd380f042bd69d7eefbb33755e377",
+      "path": "pass458-evidence/lamakan-campaign/final-lamakan-full-route-final2/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1074,
+      "sha256": "eb0343dc15e5d42cd25aa7562a9929579b07431a8b54c7a2ce35d5cd7e1a9de5",
+      "scenario": "ash-finale-accept",
+      "historical_status": "passed",
+      "rom_sha256": "b9b4744b73dcf171dafdbbd0bfeb02d8eb6634f8ee0e6ba82f5665f5e835303a",
+      "elf_sha256": "63b1e6b8d058f42ed3b578e57b9d2ac6c54cd380f042bd69d7eefbb33755e377",
+      "path": "pass458-evidence/lamakan-campaign/final-ash-finale-choice-reply-accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1075,
+      "sha256": "fc3816a24104ae5348b3ac6a93c06353623e2558741c38ce35cf790b5f4f94f5",
+      "scenario": "ash-finale-decline",
+      "historical_status": "passed",
+      "rom_sha256": "b9b4744b73dcf171dafdbbd0bfeb02d8eb6634f8ee0e6ba82f5665f5e835303a",
+      "elf_sha256": "63b1e6b8d058f42ed3b578e57b9d2ac6c54cd380f042bd69d7eefbb33755e377",
+      "path": "pass458-evidence/lamakan-campaign/final-ash-finale-choice-reply-decline/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

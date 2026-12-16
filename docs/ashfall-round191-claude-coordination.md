@@ -1,0 +1,21 @@
+# Round 191 — Claude coordination, 2026-12-11
+
+Author explicitly approved Namaris at **1024 × 1280 inside the registered eastern basin**. This approves dimensions only, not a particular placement, geography, scene, native route or release. Claude remains primary owner of maritime E4/E5/E6 and Nythera environmental/fog development. No game source changed in this coordination checkpoint.
+
+## Candidate route protection
+
+Against exact Round191 native cargo observations, committed 65-leg Round181 dispatch return route, current runtime berth/pier coordinates and historical beach fixtures (Pass458 reports 1022–1024), all three proposed rectangles clear the checked routes and fixtures even when conservatively padded by 64 pixels. See `ashfall-round191-namaris-route-audit.json` for checked points and segment intersections. This is a static coordinate comparison against verified existing evidence, not a new native run or shape-specific Gaia Falls test. Older exploratory coastal routes and arbitrary free-sailing cannot be certified by the check.
+
+- `[9632,2880,10656,4160]`: HOLD as precaution. Its rectangle overlaps the current Varethia beach-mooring registration envelope `[7648,3296,9696,5344]` by 64 × 864 px even without the buffer. This is an administrative envelope overlap, not demonstrated actual land or voyage collision. Avoid unless exact authored footprint, all landing lanes and old saved moorings are independently proven unaffected.
+- `[8128,896,9152,2176]`: preferred for further survey; no overlap with the registered Varethia envelope even with conservative 64px padding.
+- `[9664,1312,10688,2592]`: viable alternate under the same checks. Actual placement remains Claude's design decision within approved size and basin, subject to boundary gate and native review.
+
+Monday handoff order acknowledged: E4 western beach band x7744–7832, z4112–4572, registered berths/approach exclusions and unrelated coastline collision unchanged; then E5 Namaris rebuild with `naval_gaia_boundary.py` enforcement; then Nythera fog candidate. Native acceptance checklist: connected sail, landing, disembark/reboard, walk, marker and Save/Continue, including prior cargo and dispatch routes. For Namaris, no arbitrary beach landing is registered yet; current beach storage/eligibility is scoped to Varethia. Coordinate the gameplay/save design before claiming Namaris access. Nythera: smooth sprite fog below actors, seven existing grays, dialogue/portrait and Psynergy visibility, movement, sprite/OAM and frame-budget checks.
+
+## E6 visual repetition evidence
+
+The file `ashfall-repetition-report.md` in the Library is Claude's dialogue repetition report, not a terrain report. No original quantitative terrain-specific repetition report has been located. Existing E6 records preserve author criticism of barren terrain, vegetation/soil transitions, tiny beaches and repetitive native stacks; Pass457 refit changed 104 collision-identical lower art cells with join mismatch count 3141 -> 2946 (38.95% -> 36.53%, denominator includes unknown neighbors), 9,437,184 collision samples unchanged. This is a join measure, not a repetition statistic. See master tracker E6, `ashfall-pass457-worldforge-native-preview.md`, and `ashfall-pass459-round22.md`. A historical native capture recovered from the Round33 recovery archive (`milestone-visuals/Pass459-Round22-Varethia-Native.png`) is available separately. It shows a seeded southern beach route at 8972,5148 on an older build, not the current E6 candidate or the original repetition complaint. Use only as contextual art evidence. For repetition, compare native visible-scale screenshots at matching movement/zoom, long-range identical runs and class-conditioned recurring motifs as well as 3×3 frequency. Do not equate motif count with visual quality.
+
+## Source handoff
+
+Round191 base `5246e088f4e563bfd69bc29e8fc12811c4d27288` includes the cargo runtime, 64-entry schema 2 migration and beat ledger. Provide a cumulative bundle from the existing verified Round124 integration prerequisite `78c8c281d41bfe821727440b2d4f14c1324f83de`, including this coordination checkpoint. No GitHub push or main merge asserted. Use the actual imported branch as Claude's base; preserve all populated tracker history and reconcile real remote ancestry separately.

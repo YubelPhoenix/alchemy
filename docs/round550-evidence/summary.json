@@ -1,0 +1,185 @@
+{
+  "round": 550,
+  "base": "1cb116ce5e4a1d123e3862d854abfc31038a3f9a",
+  "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+  "elf_sha256": "4c7bfd541946fe962de0ead1399f06ccbf699653ff92ff058937bc9d1957f119",
+  "native_scenarios": [
+    {
+      "name": "arcade",
+      "steps": 31,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "a2d45d998108468292eacd034f2179a31a62141347b2f204a7ef77b833b36f2e",
+      "ok": true
+    },
+    {
+      "name": "column-376",
+      "steps": 10,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "e405fc9a3bd6a1225450b356fcb11550ce4684cf103bf9bcbee36703e0ba15f4",
+      "ok": true
+    },
+    {
+      "name": "column-424",
+      "steps": 10,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "b451f72b4ae2393909f63606cd0dfc47d177b1e7f426d3ae5d9556919555d903",
+      "ok": true
+    },
+    {
+      "name": "court-to-family-v2",
+      "steps": 38,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "0cca94a87ef5938841447e45f1392009096a19f4ad060d02ddf8c4161376e854",
+      "ok": true
+    },
+    {
+      "name": "door-1",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "50c39e34c4663b4a63c841807d2a34e4db3789a7703e5f260b084269adc200bc",
+      "ok": true
+    },
+    {
+      "name": "door-2",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "a54e5000fc3249e12e7e16ee0930f37fbf4b75586a6661595ed31320acc57445",
+      "ok": true
+    },
+    {
+      "name": "door-3",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "5a64c4a9d0798e698ab2834ab9b161cfb2403cb831bfec988042abd92781d6c6",
+      "ok": true
+    },
+    {
+      "name": "door-4",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "0635c4512f5af4978f46888703301b8786a43f81110104c8f6d7a7f467d6ac75",
+      "ok": true
+    },
+    {
+      "name": "door-5",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "859dfb9aab29aaafe8e227535b27484be3551419d6ea4a57065fdd5140e4aadb",
+      "ok": true
+    },
+    {
+      "name": "door-6",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "000b7d7a0167204fa56e56104156fa406371437206467a3e0bcfc1edf8226977",
+      "ok": true
+    },
+    {
+      "name": "door-7",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "7693fff2077f7dc898cf89ae3fac0b93147634eb55a754e9eab04236b9a86616",
+      "ok": true
+    },
+    {
+      "name": "door-8",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "1d41f15bb152ac1a18afc029130b811c384ffb07e9d9282ecc80960f4cadc16f",
+      "ok": true
+    },
+    {
+      "name": "door-9",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "942ea27247bcb1d8471357935a0d9301ffb8c647dbc2f348b66cafae7d9abb17",
+      "ok": true
+    },
+    {
+      "name": "legacy-candidate-376",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "56d1d186d999ea5e0b464d43abb7046fa692f76f489152f25e6d598ef42e7dff",
+      "ok": true
+    },
+    {
+      "name": "legacy-candidate-424",
+      "steps": 9,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "7b35a9af4c0acd9f826497eda5f910384c45baeb09e32177465273a979e6dd7f",
+      "ok": true
+    },
+    {
+      "name": "square",
+      "steps": 10,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "cea22990bbe6a2255daf02f16bdce6727e15587050755d7470ac3b259e90a1e1",
+      "ok": true
+    },
+    {
+      "name": "stair-1",
+      "steps": 8,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "22e2ccd62877aad4e1295834d0d867a5a52cb2d59168b915b584b3691b8d3a58",
+      "ok": true
+    },
+    {
+      "name": "stair-2",
+      "steps": 8,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "a2221ef360e092b5dc1c02b099c9e6037d2a509e96423412c20c9f44196e13c2",
+      "ok": true
+    },
+    {
+      "name": "stair-3",
+      "steps": 8,
+      "rom_sha256": "80e96e3802234911293dd83ac93e0e649fb133c4d8bd9c5e397e2ea60192e42d",
+      "report_sha256": "343626447d1aa2370916ed872d68d57f231fec53f9c90027b47a8ea613c278fe",
+      "ok": true
+    }
+  ],
+  "native_steps": 222,
+  "legacy_baseline_controls": 2,
+  "first_candidate_legacy_failures": 2,
+  "legacy_fixed": 2,
+  "native_fixed_views": 25,
+  "fixed_view_note": "5x5 planned views from nearest reachable anchors; not a pixel-complete stitched panorama",
+  "native_replay_checks": 20,
+  "gif_samples": 161,
+  "host_tests": 56,
+  "reachable_cells_before": 1436,
+  "reachable_cells_after": 1434,
+  "new_solid_cells": [
+    [
+      23,
+      29
+    ],
+    [
+      26,
+      29
+    ]
+  ],
+  "ashcol_findings": 124,
+  "prior_ashcol_findings": 122,
+  "northroad_free_bytes": 5396,
+  "northroad_delta_bytes": 80,
+  "scope": "Lower civic arcade and side approach; preserve three prior stairs, all doors, resident and quest routes. First candidate stranded two old saves; scene-local kept-position correction verified from byte-exact native R549 saves. No public access, geography, new quest or full visual acceptance.",
+  "artifacts": {
+    "Ashfall-R550-native-exterior-sweep.png": {
+      "sha256": "5d0a4b60d8330cebd0a88c26f8457f95209016118ec1465a11a1561fde7d6691",
+      "bytes": 346540
+    },
+    "Ashfall-R550-native-contact-sheet.png": {
+      "sha256": "0465a23af218c5a7975f64d8646fb1a4e30a39cbb909bb5c3de75ee43555d54f",
+      "bytes": 454314
+    },
+    "Ashfall-R550-native-overview.png": {
+      "sha256": "1ef51bd2409e206bf99eba05c16d081d80dd62d98933b36c7b6cfa01703b14f4",
+      "bytes": 101158
+    },
+    "Ashfall-R550-native-traversal.gif": {
+      "sha256": "3b22f91b2bd66e172bdfb0429d414d0b88db98a24b74ca90f74f5566a92d0d2d",
+      "bytes": 5723170
+    }
+  }
+}

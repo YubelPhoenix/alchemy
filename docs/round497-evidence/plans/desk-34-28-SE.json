@@ -1,0 +1,36 @@
+{
+  "name": "R497 desk-34-28-SE",
+  "map": "Field_FabGaolDetention",
+  "start": {
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      536,
+      440
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3"
+    ]
+  },
+  "base_save": "/mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "desk-34-28-SE",
+      "from": [
+        33,
+        27
+      ],
+      "dir": "SE",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

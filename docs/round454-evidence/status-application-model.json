@@ -1,0 +1,35 @@
+{
+  "status": "static_pass",
+  "scope": "conditional successful effect mutation only; not hit chance, damage, RNG or native execution",
+  "effect": "VENOM",
+  "before": {
+    "poison": 0,
+    "delusion": 0,
+    "confusion": 0,
+    "charm": 0,
+    "stun": 0,
+    "sleep": 0,
+    "psySeal": 0,
+    "regenerate": 0,
+    "reflect": 0,
+    "haunt": 0,
+    "grimReaper": 0
+  },
+  "after": {
+    "poison": 2,
+    "delusion": 0,
+    "confusion": 0,
+    "charm": 0,
+    "stun": 0,
+    "sleep": 0,
+    "psySeal": 0,
+    "regenerate": 0,
+    "reflect": 0,
+    "haunt": 0,
+    "grimReaper": 0
+  },
+  "sources": {
+    "games/tbs/src/battle/battle/target_exec.c": "9dd1026ec7086e60388c1385e40e6e7df1514d3bc808742f2d616adef7605a49",
+    "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9"
+  }
+}

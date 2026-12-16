@@ -1,0 +1,32 @@
+{
+  "results": [
+    [
+      "door-depot",
+      0
+    ],
+    [
+      "door-home",
+      0
+    ],
+    [
+      "door-clerkhome",
+      0
+    ],
+    [
+      "door-familyhome",
+      0
+    ],
+    [
+      "door-workshop",
+      0
+    ],
+    [
+      "court-west-diagonal",
+      0
+    ],
+    [
+      "court-east-diagonal",
+      0
+    ]
+  ]
+}

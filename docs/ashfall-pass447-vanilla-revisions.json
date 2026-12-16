@@ -1,0 +1,41 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "ceadf585eb",
+  "replacements": [
+    {
+      "id": "06122",
+      "context": "message",
+      "original": "Came from Altin?\\nNo. That is a lie.{page_break}Silk Road is blocked.\\nNo one can come\\nthat way.{end_wait}",
+      "revised": "From Altin? Impossible.\\nSilk Road is blocked.{page_break}No one has come through\\nthat way in some time.{end_wait}",
+      "reason": "Preserve blocked-road skepticism; emphasize isolation."
+    },
+    {
+      "id": "06146",
+      "context": "message",
+      "original": "Those who need no\\nweapons have true\\nstrength.{page_break}Master Feh is number\\none.{end_wait}",
+      "revised": "Master Feh needs no\\nweapon to defend us.{page_break}I hope none of us must\\nfind out how strong\\nwe really are.{end_wait}",
+      "reason": "Preserve respect for Feh and add anxiety about real violence."
+    },
+    {
+      "id": "06167",
+      "context": "MsgXianXianHasMartialArtsBut",
+      "original": "Xian has martial arts,\\nbut kung fu alone is\\nnot enough. People worry.{page_break}For that reason, it is\\nnot strange to sell\\nweapons in Xian.{end_wait}",
+      "revised": "We train in martial arts,\\nbut even our strongest\\nfighters have limits.{page_break}That is why Xian still\\nhas a weapons shop.{end_wait}",
+      "reason": "Preserve reason for local weapon shop."
+    },
+    {
+      "id": "06168",
+      "context": "MsgXianInteriorsSomeSayFightingWithWeaponsIs",
+      "original": "Some say fighting with\\nweapons is cowardly.\\nI say not true.{page_break}There are many\\nfighters, and many ways\\nof fighting.{end_wait}",
+      "revised": "Some call a weapon\\na coward's choice.{page_break}I disagree. A fighter\\nmust know what will\\nkeep others safe.{end_wait}",
+      "reason": "Preserve disagreement and practical fighting philosophy."
+    },
+    {
+      "id": "06169",
+      "context": "MsgXianMartialArtistsCantUseHeavy",
+      "original": "Martial artists can't use\\nheavy armor. If they do,\\nthey can't move quickly.{page_break}...But not warriors.\\nUsing much armor is good\\nfor them.{end_wait}",
+      "revised": "Heavy armor slows\\na martial artist down.{page_break}A warrior may need it\\nto survive a blow that\\nI would have to dodge.{end_wait}",
+      "reason": "Preserve equipment distinction; focus on survival."
+    }
+  ]
+}

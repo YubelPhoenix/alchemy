@@ -1,0 +1,511 @@
+{
+  "name": "Pass457 actual report to two independent counts, clerk reconciliation, elder and Continue",
+  "note": "Diagnostic archive completed; actual report and all new quest flags earned by native controller inputs. Not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereDepot",
+    "entrance": 2,
+    "xz": [
+      184,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaa6",
+      "0xab3"
+    ],
+    "clear": [
+      "0xaf1",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf1": 0,
+          "0xb3b": 0,
+          "0xb3c": 0,
+          "0xb3d": 0
+        },
+        "scene": "SceneId_BlackmereDepot"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf1": 1,
+          "0xb3b": 0,
+          "0xb3c": 0,
+          "0xb3d": 0
+        },
+        "scene": "SceneId_BlackmereDepot"
+      }
+    },
+    {
+      "shot": "report-shared"
+    },
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmeredepot",
+      "avoid": [
+        [
+          184,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereDepot"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Blackmere"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 8
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          184,
+          344,
+          12
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        72
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "yard-talk"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3b": 1,
+          "0xb3c": 0,
+          "0xb3d": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        376,
+        192
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "dispatch-talk"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3b": 1,
+          "0xb3c": 1,
+          "0xb3d": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "until": {
+        "scene": "SceneId_BlackmereDepot"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 8
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmeredepot",
+      "avoid": [
+        [
+          184,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereDepot"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb3d": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.85,
+      "max": 16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3b": 1,
+          "0xb3c": 1,
+          "0xb3d": 1
+        },
+        "scene": "SceneId_BlackmereDepot"
+      }
+    },
+    {
+      "shot": "reconciled"
+    },
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmeredepot",
+      "avoid": [
+        [
+          184,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereDepot"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Blackmere"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 8
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          184,
+          344,
+          12
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        248,
+        88
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 11
+      }
+    },
+    {
+      "shot": "elder-received"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaf1",
+          "0xb3b",
+          "0xb3c",
+          "0xb3d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xaf1": 1,
+          "0xb3b": 1,
+          "0xb3c": 1,
+          "0xb3d": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

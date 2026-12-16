@@ -1,0 +1,21 @@
+# Pass 459 / Round 247 — detached editor compatibility study
+
+Base `bc62ef63a08ede66804eb6f90452994ba360647d`. User requested continuing without the complete GS Map Editor archive. No production maps, shared tools, engine or Claude-owned sources modified. Full editor installation/export/play remains gated on obtaining its source archive.
+
+## Exact upstream sources reviewed
+- [GS Map Editor v0.7.1](https://github.com/TRosenvall/GS-Map-Editor/tree/3ef8a306a3a7c938c01a589176ce0d526a2b6cb2), pinned `3ef8a306a3a7c938c01a589176ce0d526a2b6cb2`: `gsmap/project.py`, `gsmap/tileanim.py`.
+- [Alchemy tested upstream compiler](https://github.com/PascalPixel/alchemy/blob/d2b512611d2aeab7a6ab097ba8372799513cb9f7/tools/ags-graphics/tables.c), pinned `d2b512611d2aeab7a6ab097ba8372799513cb9f7`: upstream script encoding uses indexed commands and paused sidecars. No upstream compiler copied or executed.
+- Local `tools/ags-graphics/tables.c` and `games/tbs/src/field/field/tile_animation.c` establish the existing legacy format and exact halfword jumps, marker and initial pause behavior.
+
+## Results
+A detached Python reference bridge exported legacy channel/frame/jump commands into the editor's six-column format and paused sidecar, imported its own output, and compiled the original and canonical round-trip through the actual existing Ashfall `tools/out/ags-graphics` binary. Compared both compiled byte streams to an independently implemented reference encoding of the new format. Of 157 files, 154 matched exactly (945 channels, 26 paused; includes 16 empty scripts). Three conservatively refused: `default` raw-word table; `map_053` noncanonical commands after terminal; `map_170` tick operand 65535 that collides with the scan terminator. These are not new gameplay defects and were not altered. Byte parity is not UI editability, native play, or full upstream editor compatibility. The bridge is a detached controlled-input research prototype, not a general production importer. Original textual formatting is not preserved by canonical reverse serialization; a no-op production workflow should retain original source bytes.
+
+Port Veylan: 3 channels, 1166 raw bytes, 435 compressed bytes. Original and round-trip actual compiler compressed resources also equal the existing local resource byte-for-byte (SHA256 `199b853d11204276b2ea838216238e0ef51e121776850fefba161dbccfdc3a42`). Detached controlled edit increments one nonzero wait from 1 to 2; actual old compiler confirms exactly one halfword changed (index 12), no install. No new ROM compiled or native smoke performed.
+
+Metatile discovery: expanded legacy reader label expression to recognize `_METATILES` as well as `_CELL_PICTURES` in an isolated lexical audit. Original expression finds zero cell labels in 285 local assembly map headers; expanded expression finds all 285, all referenced TSV targets exist. The production adapter would normalize METATILES to CELL_PICTURES in the reader, without renaming map assets. Actual editor edition preprocessing, loading/rendering, exporting and build remain untested.
+
+## Actual tool usage
+Map Factory `view fab_port_veylan --png ...` successfully rendered existing map source. Assetforge `harvest fab_port_veylan --sheet ...` returned 3 candidate prop groups. Neither installed or polished art. Ashfall graphics compiler executed on original/round-trip resources. Master tracker, STATUS freshness and beat validators executed as recorded in package logs. Townforge, Dunforge, Quest Factory, Eventforge, Battleforge, Worldforge, Campaignforge, and Ashcol not run: narrow detached compatibility study, no map, quest, actor, terrain, collision, battle or ROM changes. Do not count this as a full forge rotation. Veylan visual rejection and editor assignment both remain open.
+
+## Next
+Acquire full pinned source from user or other verified source; run disposable checkout with local legacy reader adapter and appropriate palette-source compatibility, safe no-op export, exact ROM build and native smoke, and controlled editor change. Hold 3 noncanonical animation tables, all shared tool edits and geography until coordinated. Resume real Veylan environmental redesign, not just timing edits or palette masking. No main merge or remote writes.

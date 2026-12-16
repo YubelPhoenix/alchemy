@@ -1,0 +1,244 @@
+{
+  "cells": [
+    [
+      19,
+      30
+    ],
+    [
+      17,
+      35
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      36,
+      15
+    ]
+  ],
+  "tiles": 16,
+  "banks": {
+    "1": 13
+  },
+  "resource_offsets": [
+    1069,
+    1070
+  ],
+  "row": 297,
+  "donor_reviews": [
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        19,
+        30,
+        1,
+        1
+      ],
+      "sha256": "5f3cce142dc52ad2e9a4694c8b6bd5a95a66cba7388bd7946625c38b5b8c17e1",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [
+        [
+          0,
+          0
+        ]
+      ],
+      "overhead": [],
+      "edge_contacts": [
+        [
+          2,
+          0,
+          -1
+        ]
+      ],
+      "missing_art_cells": [],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    },
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        17,
+        35,
+        1,
+        1
+      ],
+      "sha256": "a3f9ee986233e867f6c95c707af71634d7174bcd00522672c6b7dfb0677b2055",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    },
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        21,
+        22,
+        1,
+        1
+      ],
+      "sha256": "7a6ec2575afffcc1bfa63506735d5ecec5e13f28b1d589a82d6d784212a4a526",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    },
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        7,
+        14,
+        1,
+        1
+      ],
+      "sha256": "9dc0f07077edc84f98d96a7773a793fcc3da87d0612b8e0054816b1a6e5b9d3c",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    },
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        11,
+        13,
+        1,
+        1
+      ],
+      "sha256": "3aee1505115b5ad11017295a5196415ee5cc38e8b4a3bfaa58dc1e897adddff9",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    },
+    {
+      "source": "fab_gaol_detention",
+      "rect": [
+        36,
+        15,
+        1,
+        1
+      ],
+      "sha256": "590d58a39286107385b2a4def8ddd82fc81b96703c81118e54e3e8a1253edaf6",
+      "art": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "blocked": [],
+      "overhead": [
+        [
+          0,
+          0
+        ]
+      ],
+      "edge_contacts": [],
+      "missing_art_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "footprint_matches": false,
+      "status": "review-required",
+      "note": "Native cell evidence only; edge contacts need artwork review, not automatic expansion."
+    }
+  ]
+}

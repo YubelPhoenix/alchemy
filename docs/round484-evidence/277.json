@@ -1,0 +1,111 @@
+{
+  "town": "Eldermere",
+  "row": 277,
+  "map": "fab_eldermere_in04",
+  "label": "Field_FabEldermereIn04",
+  "scenes": [
+    "NorthroadEldermereIn04"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    20,
+    16
+  ],
+  "edge_count": 68,
+  "edge_kinds": {
+    "blocked": 68
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 4,
+      "gz": 8,
+      "metatile": 151,
+      "similarity": 1.0,
+      "walkable_neighbours": 3,
+      "why": "blocked cell art matches an adjacent walkable cell (100%); 3 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 5,
+      "gz": 8,
+      "metatile": 151,
+      "similarity": 0.879,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (88%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 14,
+      "gz": 4,
+      "run": 3,
+      "axis": "z",
+      "why": "3 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H4_invisible_straight_barrier",
+      "cls": "probable",
+      "gx": 10,
+      "gz": 5,
+      "run": 6,
+      "axis": "x",
+      "why": "6 collinear blocked cells whose art is walkable elsewhere"
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 15,
+      "gz": 6,
+      "metatile": 94,
+      "why": "metatile 94 is walkable in 6/12 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H1_blocked_but_same_art_walkable",
+      "cls": "probable",
+      "gx": 9,
+      "gz": 10,
+      "metatile": 94,
+      "why": "metatile 94 is walkable in 6/12 placements but blocked here",
+      "walkable_neighbours": 2
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 10,
+      "metatile": 92,
+      "similarity": 0.59,
+      "why": "blocked cell collinear with flagged cell (9,10); art 59% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 9,
+      "metatile": 176,
+      "similarity": 0.449,
+      "why": "blocked cell collinear with flagged cell (9,10); art 45% like an open neighbour"
+    },
+    {
+      "kind": "H5_isolated_walkable_island",
+      "cls": "heuristic",
+      "gx": 16,
+      "gz": 1,
+      "cells": 3,
+      "why": "3-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 6,
+    "heuristic": 3
+  },
+  "status": "static-only"
+}

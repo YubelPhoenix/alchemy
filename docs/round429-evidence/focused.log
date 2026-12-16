@@ -1,0 +1,284 @@
+...........F..FF......F................................................. [ 66%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_copy_on_write ______________________________
+
+plan = {'exclusive_bank': 11, 'map': 'fab_caer_vareth', 'source_rgb': [80, 48, 56], 'sources': [{'expected_pixels': 37, 'id':...37, 'id': 'window-5', 'rect': [509, 488, 5, 10]}, {'expected_pixels': 37, 'id': 'window-6', 'rect': [61, 504, 5, 10]}]}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_copy_on_write0')
+
+    def test_copy_on_write(plan,tmp_path):
+        s=a.m.Source.get(plan['map']); original=copy.deepcopy(s.d)
+>       out=tmp_path/'out'; r=a.author(plan,out)
+                              ^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/test_atmosphereforge.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/atmosphereforge.py:57: in author
+    require(bank not in {e>>12 for row in d['mt'] for e in row},'exclusive bank referenced by existing metatiles')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'exclusive bank referenced by existing metatiles'
+
+    def require(ok,message):
+>       if not ok: raise ValueError(message)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: exclusive bank referenced by existing metatiles
+
+tools/ashfall_devkit/atmosphereforge.py:15: ValueError
+_______________________________ test_mask_drift ________________________________
+
+plan = {'exclusive_bank': 11, 'map': 'fab_caer_vareth', 'source_rgb': [80, 48, 56], 'sources': [{'expected_pixels': 37, 'id':...37, 'id': 'window-5', 'rect': [509, 488, 5, 10]}, {'expected_pixels': 37, 'id': 'window-6', 'rect': [61, 504, 5, 10]}]}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_mask_drift0')
+
+    def test_mask_drift(plan,tmp_path):
+        p=copy.deepcopy(plan);p['sources'][0]['expected_pixels']+=1
+>       with pytest.raises(ValueError,match='mask changed'): a.author(p,tmp_path/'out')
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/test_atmosphereforge.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/atmosphereforge.py:57: in author
+    require(bank not in {e>>12 for row in d['mt'] for e in row},'exclusive bank referenced by existing metatiles')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'exclusive bank referenced by existing metatiles'
+
+    def require(ok,message):
+>       if not ok: raise ValueError(message)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: exclusive bank referenced by existing metatiles
+
+tools/ashfall_devkit/atmosphereforge.py:15: ValueError
+
+During handling of the above exception, another exception occurred:
+
+plan = {'exclusive_bank': 11, 'map': 'fab_caer_vareth', 'source_rgb': [80, 48, 56], 'sources': [{'expected_pixels': 37, 'id':...37, 'id': 'window-5', 'rect': [509, 488, 5, 10]}, {'expected_pixels': 37, 'id': 'window-6', 'rect': [61, 504, 5, 10]}]}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_mask_drift0')
+
+    def test_mask_drift(plan,tmp_path):
+        p=copy.deepcopy(plan);p['sources'][0]['expected_pixels']+=1
+>       with pytest.raises(ValueError,match='mask changed'): a.author(p,tmp_path/'out')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'mask changed'
+E         Actual message: 'exclusive bank referenced by existing metatiles'
+
+tools/ashfall_devkit/test_atmosphereforge.py:58: AssertionError
+____________________________ test_overlapping_masks ____________________________
+
+plan = {'exclusive_bank': 11, 'map': 'fab_caer_vareth', 'source_rgb': [80, 48, 56], 'sources': [{'expected_pixels': 37, 'id':...37, 'id': 'window-5', 'rect': [509, 488, 5, 10]}, {'expected_pixels': 37, 'id': 'window-6', 'rect': [61, 504, 5, 10]}]}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_overlapping_masks0')
+
+    def test_overlapping_masks(plan,tmp_path):
+        p=copy.deepcopy(plan);p['sources'].append(p['sources'][0])
+>       with pytest.raises(ValueError,match='overlapping emitters'): a.author(p,tmp_path/'out')
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tools/ashfall_devkit/test_atmosphereforge.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/ashfall_devkit/atmosphereforge.py:57: in author
+    require(bank not in {e>>12 for row in d['mt'] for e in row},'exclusive bank referenced by existing metatiles')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ok = False, message = 'exclusive bank referenced by existing metatiles'
+
+    def require(ok,message):
+>       if not ok: raise ValueError(message)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: exclusive bank referenced by existing metatiles
+
+tools/ashfall_devkit/atmosphereforge.py:15: ValueError
+
+During handling of the above exception, another exception occurred:
+
+plan = {'exclusive_bank': 11, 'map': 'fab_caer_vareth', 'source_rgb': [80, 48, 56], 'sources': [{'expected_pixels': 37, 'id':...37, 'id': 'window-5', 'rect': [509, 488, 5, 10]}, {'expected_pixels': 37, 'id': 'window-6', 'rect': [61, 504, 5, 10]}]}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-9/test_overlapping_masks0')
+
+    def test_overlapping_masks(plan,tmp_path):
+        p=copy.deepcopy(plan);p['sources'].append(p['sources'][0])
+>       with pytest.raises(ValueError,match='overlapping emitters'): a.author(p,tmp_path/'out')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'overlapping emitters'
+E         Actual message: 'exclusive bank referenced by existing metatiles'
+
+tools/ashfall_devkit/test_atmosphereforge.py:63: AssertionError
+___________________ TownLighting.test_exact_scene_allowlist ____________________
+
+self = <test_pass459_town_lighting.TownLighting testMethod=test_exact_scene_allowlist>
+
+    def test_exact_scene_allowlist(self):
+>       self.assertEqual([self.lib.policy(i) for i in range(len(SCENES)+1)],[2]+[1]*(len(TOWNS)-1)+[3]*len(OUTDOORS)+[0]*(len(PROTECTED)+1))
+E       AssertionError: Lists differ: [2, 1[72 chars], 1, 4, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,[94 chars]0, 0] != [2, 1[72 chars], 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,[94 chars]0, 0]
+E       
+E       First differing element 27:
+E       4
+E       1
+E       
+E         [2,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E          1,
+E       -  4,
+E       +  1,
+E          1,
+E          1,
+E          1,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          3,
+E          0,
+E          0,
+E          0,
+E          0,
+E          0,
+E          0]
+
+tools/qa/test_pass459_town_lighting.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/test_atmosphereforge.py::test_copy_on_write - ValueError: exclusive bank referenced by existing metatiles
+FAILED tools/ashfall_devkit/test_atmosphereforge.py::test_mask_drift - AssertionError: Regex pattern did not match.
+  Expected regex: 'mask changed'
+  Actual message: 'exclusive bank referenced by existing metatiles'
+FAILED tools/ashfall_devkit/test_atmosphereforge.py::test_overlapping_masks - AssertionError: Regex pattern did not match.
+  Expected regex: 'overlapping emitters'
+  Actual message: 'exclusive bank referenced by existing metatiles'
+FAILED tools/qa/test_pass459_town_lighting.py::TownLighting::test_exact_scene_allowlist - AssertionError: Lists differ: [2, 1[72 chars], 1, 4, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,[94 chars]0, 0] != [2, 1[72 chars], 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,[94 chars]0, 0]
+
+First differing element 27:
+4
+1
+
+  [2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+-  4,
++  1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0]
+4 failed, 104 passed in 10.27s

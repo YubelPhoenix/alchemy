@@ -1,0 +1,116 @@
+{
+  "id": "sdk_settlement_benchmark",
+  "label": "SdkSettlementBenchmark",
+  "size": [
+    36,
+    34
+  ],
+  "seed": 300,
+  "library": "docs/round322-evidence/benchmark.tsv",
+  "layout": "organic",
+  "ground": "grass",
+  "paving": "cobble",
+  "districts": [
+    {
+      "name": "homes",
+      "kind": "residential",
+      "count": 5,
+      "buildings": [
+        "tolbi_house",
+        "tolbi_cottage",
+        "tolbi_dome",
+        "tolbi_house_b"
+      ],
+      "min_distinct_buildings": 4
+    },
+    {
+      "name": "market",
+      "kind": "commercial",
+      "count": 4,
+      "buildings": [
+        "tolbi_shop",
+        "tolbi_inn"
+      ],
+      "min_distinct_buildings": 2
+    }
+  ],
+  "spaces": [
+    {
+      "district": "homes",
+      "kind": "garden",
+      "size": [
+        9,
+        9
+      ],
+      "feature": "af_alder_planting_bed"
+    },
+    {
+      "district": "market",
+      "kind": "courtyard",
+      "size": [
+        5,
+        5
+      ],
+      "feature": "af_kalay_well",
+      "solid_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "vegetation": 0,
+  "npcs": 2,
+  "terrain_review": {
+    "strict": true,
+    "reviewed": {
+      "grass": "4d1fb912ff406c141bfd421ab84f89a0cdf70d3c2f0470149bfb4092130a5a53",
+      "cobble": "849ebb8334cd8ad0c8e7cb0e78b993f5075483b6ee866c27ad8200798c12b4d7",
+      "water": "95e4c4a06a2813058fadd8755a483f949353592c408101340c09d3537a2c8f48",
+      "shore_w": "62981e613595c699e5eb3c64b0daaabeccdbaf9afd133bea43a56a0d8a16346d"
+    }
+  },
+  "clustered": true,
+  "connected_blocks": true,
+  "layered_boundary": {
+    "profile": {
+      "source": "alderwatch/exterior",
+      "rect": [
+        0,
+        0,
+        36,
+        41
+      ],
+      "north": 3,
+      "south": 3,
+      "repeat": [
+        10,
+        10
+      ]
+    },
+    "reviewed_sha256": "d59296960fdb927664c4db152481c363aa5c66bac2e2c13cc775293aca551ca7"
+  },
+  "quality_limits": {
+    "min_interior_occupied_share": 0.2
+  },
+  "resource_budget": {
+    "max_palette_rows": 14,
+    "max_tiles": 1024,
+    "max_channel_error": 0
+  },
+  "palette_strategy": "tile_exact",
+  "avoid_adjacent_repeats": true
+}

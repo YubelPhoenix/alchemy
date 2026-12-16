@@ -1,0 +1,48 @@
+{
+  "name": "vault-caravan-revised",
+  "note": "Diagnostic world-map entry into Hammet caravan departure; not natural campaign arrival. Capture sequential pages and assert departure flag and Vault transition.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 64,
+    "xz": [
+      5848,
+      1608
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160"
+    ],
+    "clear": [
+      "0x85a"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 3
+    },
+    {
+      "shot": "caravan-start"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x85a": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2,
+      "max": 130,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "shot": "caravan-finished"
+    }
+  ]
+}

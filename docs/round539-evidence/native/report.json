@@ -1,0 +1,1944 @@
+{
+  "scenario": "Sepulcher processional court \u2014 first-floor blockout",
+  "rom_sha256": "806918d412536e72931817b5ea2b9bcea6a5ebbcee422be5a985bd4cd349ebdc",
+  "elf_sha256": "30571e4c21ba3ed5055a926770fcc8c628a7880213aa868b6590af8bf0a24d7b",
+  "scenario_sha256": "f5d11784278c79dce12e3445075e9472af885af9db825fbdeb712906aaf8874d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF1",
+    "entrance": 1,
+    "xz": [
+      600,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 0,
+            "0xba9": 0,
+            "0xbaa": 0,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 0,
+          "0xba9": 0,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 600.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "remember_items": [
+          "0xba"
+        ]
+      },
+      "items": {
+        "0xba": 0
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "entry"
+      },
+      "file": "entry.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          632,
+          464
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            616,
+            600
+          ],
+          [
+            616,
+            504
+          ],
+          [
+            632,
+            504
+          ],
+          [
+            632,
+            464
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 928,
+        "x": 628.1765899658203,
+        "y": 0.0,
+        "z": 466.77012634277344,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          600,
+          600
+        ],
+        [
+          310,
+          611,
+          600
+        ],
+        [
+          310,
+          611,
+          600
+        ],
+        [
+          310,
+          611,
+          565
+        ],
+        [
+          310,
+          611,
+          531
+        ],
+        [
+          310,
+          611,
+          512
+        ],
+        [
+          310,
+          611,
+          508
+        ],
+        [
+          310,
+          611,
+          508
+        ],
+        [
+          310,
+          625,
+          506
+        ],
+        [
+          310,
+          628,
+          506
+        ],
+        [
+          310,
+          628,
+          506
+        ],
+        [
+          310,
+          628,
+          476
+        ],
+        [
+          310,
+          628,
+          468
+        ],
+        [
+          310,
+          628,
+          467
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 999,
+        "x": 628.1765899658203,
+        "y": 0.0,
+        "z": 464.29380798339844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 8,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "eastern-oath"
+      },
+      "file": "eastern-oath.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 6
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 0,
+            "0xbaa": 0,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 0,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1190,
+        "x": 628.1765899658203,
+        "y": 0.0,
+        "z": 464.29380798339844,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          664,
+          328
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 12,
+        "waypoints": [
+          [
+            664,
+            472
+          ],
+          [
+            664,
+            328
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1486,
+        "x": 661.7424774169922,
+        "y": 0.0,
+        "z": 330.8425750732422,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          628,
+          464
+        ],
+        [
+          310,
+          654,
+          464
+        ],
+        [
+          310,
+          660,
+          464
+        ],
+        [
+          310,
+          660,
+          469
+        ],
+        [
+          310,
+          660,
+          469
+        ],
+        [
+          310,
+          660,
+          434
+        ],
+        [
+          310,
+          662,
+          400
+        ],
+        [
+          310,
+          662,
+          365
+        ],
+        [
+          310,
+          662,
+          339
+        ],
+        [
+          310,
+          662,
+          332
+        ],
+        [
+          310,
+          662,
+          331
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "east-passage"
+      },
+      "file": "east-passage.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "walk_to": [
+          648,
+          184
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 11,
+        "waypoints": [
+          [
+            664,
+            232
+          ],
+          [
+            648,
+            232
+          ],
+          [
+            648,
+            184
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1761,
+        "x": 651.0879364013672,
+        "y": 0.0,
+        "z": 186.50254821777344,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          662,
+          331
+        ],
+        [
+          310,
+          662,
+          296
+        ],
+        [
+          310,
+          662,
+          262
+        ],
+        [
+          310,
+          662,
+          241
+        ],
+        [
+          310,
+          662,
+          236
+        ],
+        [
+          310,
+          662,
+          236
+        ],
+        [
+          310,
+          654,
+          234
+        ],
+        [
+          310,
+          654,
+          234
+        ],
+        [
+          310,
+          654,
+          199
+        ],
+        [
+          310,
+          654,
+          189
+        ],
+        [
+          310,
+          651,
+          189
+        ],
+        [
+          310,
+          651,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "east-memorial"
+      },
+      "file": "east-memorial.png"
+    },
+    {
+      "i": 14,
+      "step": {
+        "walk_to": [
+          440,
+          296
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 23,
+        "waypoints": [
+          [
+            664,
+            184
+          ],
+          [
+            664,
+            296
+          ],
+          [
+            440,
+            296
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2285,
+        "x": 442.4575500488281,
+        "y": 0.0,
+        "z": 293.69935607910156,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          651,
+          187
+        ],
+        [
+          310,
+          660,
+          187
+        ],
+        [
+          310,
+          660,
+          187
+        ],
+        [
+          310,
+          660,
+          221
+        ],
+        [
+          310,
+          662,
+          255
+        ],
+        [
+          310,
+          662,
+          285
+        ],
+        [
+          310,
+          662,
+          291
+        ],
+        [
+          310,
+          662,
+          291
+        ],
+        [
+          310,
+          627,
+          291
+        ],
+        [
+          310,
+          593,
+          291
+        ],
+        [
+          310,
+          558,
+          291
+        ],
+        [
+          310,
+          524,
+          291
+        ],
+        [
+          310,
+          489,
+          291
+        ],
+        [
+          310,
+          454,
+          291
+        ],
+        [
+          310,
+          445,
+          291
+        ],
+        [
+          310,
+          442,
+          291
+        ],
+        [
+          310,
+          442,
+          294
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "central-gallery"
+      },
+      "file": "central-gallery.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "walk_to": [
+          440,
+          376
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            440,
+            376
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2418,
+        "x": 442.4575500488281,
+        "y": 0.0,
+        "z": 372.8301696777344,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          442,
+          294
+        ],
+        [
+          310,
+          442,
+          328
+        ],
+        [
+          310,
+          442,
+          363
+        ],
+        [
+          310,
+          442,
+          371
+        ],
+        [
+          310,
+          442,
+          373
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "shot": "central-passage"
+      },
+      "file": "central-passage.png"
+    },
+    {
+      "i": 18,
+      "step": {
+        "walk_to": [
+          456,
+          456
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 7,
+        "waypoints": [
+          [
+            456,
+            376
+          ],
+          [
+            456,
+            456
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2590,
+        "x": 453.4285430908203,
+        "y": 0.0,
+        "z": 452.9640350341797,
+        "facing": 12288,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          442,
+          373
+        ],
+        [
+          310,
+          451,
+          373
+        ],
+        [
+          310,
+          451,
+          373
+        ],
+        [
+          310,
+          451,
+          407
+        ],
+        [
+          310,
+          451,
+          442
+        ],
+        [
+          310,
+          451,
+          451
+        ],
+        [
+          310,
+          453,
+          451
+        ],
+        [
+          310,
+          453,
+          453
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "shot": "court-east-mouth"
+      },
+      "file": "court-east-mouth.png"
+    },
+    {
+      "i": 20,
+      "step": {
+        "walk_to": [
+          376,
+          424
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            376,
+            456
+          ],
+          [
+            376,
+            424
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2771,
+        "x": 378.3237762451172,
+        "y": 0.0,
+        "z": 427.94996643066406,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          453,
+          453
+        ],
+        [
+          310,
+          419,
+          453
+        ],
+        [
+          310,
+          388,
+          453
+        ],
+        [
+          310,
+          381,
+          453
+        ],
+        [
+          310,
+          381,
+          453
+        ],
+        [
+          310,
+          381,
+          432
+        ],
+        [
+          310,
+          381,
+          428
+        ],
+        [
+          310,
+          378,
+          428
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 21,
+      "step": {
+        "shot": "court-north"
+      },
+      "file": "court-north.png"
+    },
+    {
+      "i": 22,
+      "step": {
+        "walk_to": [
+          344,
+          472
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            376,
+            472
+          ],
+          [
+            344,
+            472
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2925,
+        "x": 346.8062744140625,
+        "y": 0.0,
+        "z": 469.48277282714844,
+        "facing": 28672,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          378,
+          428
+        ],
+        [
+          310,
+          378,
+          460
+        ],
+        [
+          310,
+          378,
+          467
+        ],
+        [
+          310,
+          378,
+          467
+        ],
+        [
+          310,
+          354,
+          467
+        ],
+        [
+          310,
+          348,
+          467
+        ],
+        [
+          310,
+          348,
+          469
+        ],
+        [
+          310,
+          347,
+          469
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "shot": "court-south"
+      },
+      "file": "court-south.png"
+    },
+    {
+      "i": 24,
+      "step": {
+        "walk_to": [
+          280,
+          456
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 6,
+        "waypoints": [
+          [
+            296,
+            472
+          ],
+          [
+            296,
+            456
+          ],
+          [
+            280,
+            456
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3065,
+        "x": 283.50376892089844,
+        "y": 0.0,
+        "z": 457.9823913574219,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          347,
+          469
+        ],
+        [
+          310,
+          312,
+          469
+        ],
+        [
+          310,
+          302,
+          469
+        ],
+        [
+          310,
+          302,
+          469
+        ],
+        [
+          310,
+          302,
+          461
+        ],
+        [
+          310,
+          302,
+          461
+        ],
+        [
+          310,
+          288,
+          458
+        ],
+        [
+          310,
+          284,
+          458
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "shot": "court-west-mouth"
+      },
+      "file": "court-west-mouth.png"
+    },
+    {
+      "i": 26,
+      "step": {
+        "walk_to": [
+          248,
+          440
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            248,
+            456
+          ],
+          [
+            248,
+            440
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3180,
+        "x": 250.9832000732422,
+        "y": 0.0,
+        "z": 442.9989929199219,
+        "facing": 36864,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          284,
+          458
+        ],
+        [
+          310,
+          258,
+          458
+        ],
+        [
+          310,
+          252,
+          458
+        ],
+        [
+          310,
+          252,
+          458
+        ],
+        [
+          310,
+          252,
+          446
+        ],
+        [
+          310,
+          252,
+          443
+        ],
+        [
+          310,
+          251,
+          443
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 27,
+      "step": {
+        "shot": "west-chamber"
+      },
+      "file": "west-chamber.png"
+    },
+    {
+      "i": 28,
+      "step": {
+        "walk_to": [
+          200,
+          432
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            200,
+            432
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3303,
+        "x": 203.4314727783203,
+        "y": 0.0,
+        "z": 435.0222625732422,
+        "facing": 45056,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          251,
+          443
+        ],
+        [
+          310,
+          216,
+          443
+        ],
+        [
+          310,
+          206,
+          443
+        ],
+        [
+          310,
+          206,
+          437
+        ],
+        [
+          310,
+          203,
+          437
+        ],
+        [
+          310,
+          203,
+          435
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 29,
+      "step": {
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 30,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 9
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 3374,
+        "x": 203.4314727783203,
+        "y": 0.0,
+        "z": 432.5459442138672,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 9,
+        "voice_sound": 272,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 32,
+      "step": {
+        "shot": "western-oath"
+      },
+      "file": "western-oath.png"
+    },
+    {
+      "i": 33,
+      "step": {
+        "free": true,
+        "max": 40,
+        "wait": 0.35,
+        "reject_menu": true
+      },
+      "presses": 9
+    },
+    {
+      "i": 34,
+      "step": {
+        "walk_to": [
+          184,
+          280
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 12,
+        "waypoints": [
+          [
+            184,
+            440
+          ],
+          [
+            184,
+            280
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4056,
+        "x": 187.44505310058594,
+        "y": 0.0,
+        "z": 283.7469787597656,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          203,
+          433
+        ],
+        [
+          310,
+          190,
+          433
+        ],
+        [
+          310,
+          190,
+          437
+        ],
+        [
+          310,
+          190,
+          437
+        ],
+        [
+          310,
+          190,
+          417
+        ],
+        [
+          310,
+          190,
+          417
+        ],
+        [
+          310,
+          190,
+          417
+        ],
+        [
+          310,
+          187,
+          417
+        ],
+        [
+          310,
+          187,
+          383
+        ],
+        [
+          310,
+          187,
+          348
+        ],
+        [
+          310,
+          187,
+          314
+        ],
+        [
+          310,
+          187,
+          290
+        ],
+        [
+          310,
+          187,
+          284
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 35,
+      "step": {
+        "shot": "west-passage"
+      },
+      "file": "west-passage.png"
+    },
+    {
+      "i": 36,
+      "step": {
+        "walk_to": [
+          184,
+          168
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            184,
+            168
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4236,
+        "x": 187.44505310058594,
+        "y": 0.0,
+        "z": 171.0436553955078,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          187,
+          284
+        ],
+        [
+          310,
+          187,
+          249
+        ],
+        [
+          310,
+          187,
+          215
+        ],
+        [
+          310,
+          187,
+          181
+        ],
+        [
+          310,
+          187,
+          173
+        ],
+        [
+          310,
+          187,
+          171
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 37,
+      "step": {
+        "shot": "west-memorial"
+      },
+      "file": "west-memorial.png"
+    },
+    {
+      "i": 38,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadSepulcherF1",
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 0,
+            "0xbac": 0,
+            "0xbad": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4236,
+        "x": 187.44505310058594,
+        "y": 0.0,
+        "z": 171.0436553955078,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 39,
+      "step": {
+        "walk_to": [
+          184,
+          120
+        ],
+        "map": "fab_sepulcher_f1",
+        "avoid": [
+          [
+            39,
+            27
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "tol": 4,
+        "budget": 240
+      },
+      "route": {
+        "cells": 4,
+        "waypoints": [
+          [
+            184,
+            120
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 310,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 4324,
+        "x": 187.44505310058594,
+        "y": 0.0,
+        "z": 123.49192810058594,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          310,
+          187,
+          171
+        ],
+        [
+          310,
+          187,
+          136
+        ],
+        [
+          310,
+          187,
+          126
+        ],
+        [
+          310,
+          187,
+          123
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 40,
+      "step": {
+        "shot": "descent-open"
+      },
+      "file": "descent-open.png"
+    },
+    {
+      "i": 41,
+      "step": {
+        "until": {
+          "scene": "SceneId_NorthroadSepulcherF2"
+        },
+        "press": "UP",
+        "hold": 0.25,
+        "wait": 0.7,
+        "max": 32
+      },
+      "presses": 8
+    },
+    {
+      "i": 42,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 43,
+      "step": {
+        "shot": "f2-entry"
+      },
+      "file": "f2-entry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/alchemy/tools/ashfall_devkit/runner/scenarios/sepulcher-processional-court.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 310,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 600.0,
+    "y": 0.0,
+    "z": 600.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 43,
+    "state": {
+      "flags": {},
+      "scene": 311,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 4835,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 600.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "a8444e1f755e4eda52ad35a1744b88c019840dee4aee0305fc8b8cc87759e6e2",
+    "inputs": 282
+  }
+}

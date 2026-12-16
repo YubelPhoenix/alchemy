@@ -1,0 +1,86 @@
+{
+  "name": "survey-flood-distant-reveal",
+  "note": "Distant Reveal cannot unlock supply latch; then walk to northern exit without collecting.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernFlooded",
+    "entrance": 1,
+    "xz": [
+      344,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb1e",
+      "0xb1f"
+    ],
+    "shortcut_l": "0x890",
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        344,
+        72
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernExcavation"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        }
+      }
+    },
+    {
+      "shot": "excavation"
+    }
+  ]
+}

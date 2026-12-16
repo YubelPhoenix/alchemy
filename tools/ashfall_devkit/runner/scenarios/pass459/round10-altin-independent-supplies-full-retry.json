@@ -1,0 +1,318 @@
+{
+  "name": "altin-independent-supplies-full-retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      176,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xa9d"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa24",
+      "0xaec",
+      "0xa9b",
+      "0xa9c",
+      "0xb7e"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 0
+        },
+        "actor_xz": {
+          "15": [
+            176,
+            296
+          ]
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xe2"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "miner-dialogue"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 0
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "walk_to": [
+        176,
+        320
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "miner-dialogue"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 1
+        },
+        "item_delta": {
+          "0xb4": -1,
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "claimed"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "free": true,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 1
+        },
+        "item_count": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa9d",
+          "0x909",
+          "0xa21",
+          "0xa24",
+          "0xaec"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Altin",
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 1
+        },
+        "item_count": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

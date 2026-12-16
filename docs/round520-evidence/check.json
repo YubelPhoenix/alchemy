@@ -1,0 +1,56 @@
+{
+ "spec": "hollow_crown_f1",
+ "out": "../r520/candidate",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 382,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 4
+ },
+ "composition": {
+  "mirror_symmetry": 0.454,
+  "occupied_share": 0.826,
+  "largest_open_square": 3,
+  "placements": 63,
+  "prefab_use": {
+   "plain": 31,
+   "walltop": 1,
+   "wallface": 5,
+   "moss": 16,
+   "statue": 7,
+   "plain2": 1,
+   "gate": 1,
+   "rubble_trio": 1
+  },
+  "mean_nearest_neighbour": 1.07,
+  "same_prefab_touching_across_ops": 55,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 1640,
+   "metatiles.delta1.lz": 222,
+   "shapes.table.lz": 6,
+   "blend.script.lz": 37
+  },
+  "total": 1905,
+  "new_resources": 1,
+  "note": "borrows the primary palette and tile sheets: no new graphics resources"
+ },
+ "warnings": [],
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}

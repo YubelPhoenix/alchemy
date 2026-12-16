@@ -1,0 +1,82 @@
+{
+  "name": "sarah-sheba-report-diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Tolbi",
+    "entrance": 1,
+    "xz": [
+      232,
+      308
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5",
+      "0xb78"
+    ],
+    "clear": [
+      "0x8ed",
+      "0x950",
+      "0x962",
+      "0xb79",
+      "0xa5d",
+      "0xaed",
+      "0xb36",
+      "0xa9a",
+      "0xacc",
+      "0xad3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb78": 1,
+          "0xb79": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.1
+    },
+    {
+      "shot": "first-dialogue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb79": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.35,
+      "wait": 0.8,
+      "max": 20,
+      "shots": true
+    },
+    {
+      "shot": "shared"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Tolbi",
+        "flags": {
+          "0xb78": 1,
+          "0xb79": 1
+        }
+      }
+    }
+  ],
+  "note": "Diagnostic fixture: Sheba consent seeded; ordinary talk with Sarah records private report before any optional spar.",
+  "requires_symbols": [
+    "MsgWeyardSarahShebaPromise"
+  ]
+}

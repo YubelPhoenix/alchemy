@@ -1,0 +1,19 @@
+{
+  "id": "proving_ground",
+  "family": {"prefix": "Northroad", "scene_file": "games/tbs/src/scene/northroad.c",
+             "tables": "games/tbs/src/scene/northroad_scene_tables.inc", "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"},
+  "messages": {
+    "hall_keeper": "Two doors, one road. Walk out and you will come back in.",
+    "yard_keeper": "This room is a test. Nothing here is canon."
+  },
+  "scenes": [
+    {"name": "AshfallProvingHall", "reuse_map_of": "NorthroadHome",
+     "entrances": [{"id": 1, "x": 136, "z": 184, "facing": "NORTH"}],
+     "exits": [{"id": 1, "to": "AshfallProvingYard", "entrance": 1}],
+     "actors": [{"sprite": "SPRITE_OLD_MAN_IN_BLUE", "x": 168, "z": 168, "say": "hall_keeper"}]},
+    {"name": "AshfallProvingYard", "reuse_map_of": "NorthroadRefuge",
+     "entrances": [{"id": 1, "x": 152, "z": 216, "facing": "NORTH"}],
+     "exits": [{"id": 1, "to": "AshfallProvingHall", "entrance": 1}],
+     "actors": [{"sprite": "SPRITE_WOMAN_IN_GREEN_DRESS", "x": 120, "z": 88, "say": "yard_keeper"}]}
+  ]
+}

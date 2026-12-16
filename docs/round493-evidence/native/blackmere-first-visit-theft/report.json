@@ -1,0 +1,264 @@
+{
+  "scenario": "R493 blackmere-first-visit-theft",
+  "rom_sha256": "5c3e28743964f37d1ddfae7a5b63a6ff01211363156a9ce8c1b34ed9a74eabe3",
+  "elf_sha256": "79f87a558f498119f3d6b6615e9467a4dd2bea4d51674689564c41068e487457",
+  "scenario_sha256": "1d73641294429a6241bbca27880aca82cecb2a67aae6cbc2e2d76130ce6495e2",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "world-before"
+      },
+      "file": "world-before.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_WorldMap",
+          "coins": 120
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 102,
+        "sequence_result": 0,
+        "frame": 661,
+        "x": 5530.0,
+        "y": 0.0,
+        "z": 1902.0,
+        "facing": 49152,
+        "coins": 120,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "until": {
+          "scene": "SceneId_Blackmere"
+        },
+        "press": "UP",
+        "hold": 0.25,
+        "wait": 0.6,
+        "max": 10
+      },
+      "presses": 4
+    },
+    {
+      "i": 4,
+      "step": {
+        "wait": 1.7
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "entry-bump"
+      },
+      "file": "entry-bump.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "until": {
+          "flags": {
+            "0x104": 0
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 3.0,
+        "max": 9,
+        "shots": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 7,
+      "step": {
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Blackmere",
+          "coins": 70,
+          "flags": {
+            "0xb68": 1,
+            "0xb69": 0,
+            "0xb6a": 0,
+            "0xb6b": 0,
+            "0xb6c": 0,
+            "0xb6d": 0,
+            "0xb3d": 0,
+            "0x104": 0,
+            "0x106": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x104": 0,
+          "0x106": 0,
+          "0xb3d": 0,
+          "0xb68": 1,
+          "0xb69": 0,
+          "0xb6a": 0,
+          "0xb6b": 0,
+          "0xb6c": 0,
+          "0xb6d": 0
+        },
+        "scene": 231,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1572,
+        "x": 232.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 49152,
+        "coins": 70,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "arrival-resolved"
+      },
+      "file": "arrival-resolved.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/recovery/round493/native/blackmere-first-visit-theft/scenario.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 102,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 5530.0,
+    "y": 0.0,
+    "z": 1902.0,
+    "facing": 49152,
+    "coins": 120,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 231,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 1572,
+      "x": 232.0,
+      "y": 0.0,
+      "z": 360.0,
+      "facing": 49152,
+      "coins": 70,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "2b7d8906efac42c740c25d1fee505b2ff32c5fa2c3db597d09d04262c8de4bc3",
+    "inputs": 44
+  }
+}

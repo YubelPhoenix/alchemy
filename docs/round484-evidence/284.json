@@ -1,0 +1,77 @@
+{
+  "town": "Caer Vareth",
+  "row": 284,
+  "map": "fab_caer_vareth_in04",
+  "label": "Field_FabCaerVarethIn04",
+  "scenes": [
+    "NorthroadCaerVarethIn04"
+  ],
+  "exterior": false,
+  "bounds": [
+    0,
+    0,
+    13,
+    12
+  ],
+  "edge_count": 46,
+  "edge_kinds": {
+    "blocked": 46
+  },
+  "edge_nonblocked": [],
+  "findings": [
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "probable",
+      "gx": 7,
+      "gz": 3,
+      "metatile": 42,
+      "similarity": 0.887,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (89%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 10,
+      "gz": 5,
+      "metatile": 78,
+      "similarity": 0.754,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (75%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H6_blocked_but_art_matches_open_neighbour",
+      "cls": "heuristic",
+      "gx": 7,
+      "gz": 4,
+      "metatile": 57,
+      "similarity": 0.715,
+      "walkable_neighbours": 2,
+      "why": "blocked cell art matches an adjacent walkable cell (71%); 2 walkable neighbours"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 9,
+      "gz": 5,
+      "metatile": 76,
+      "similarity": 0.684,
+      "why": "blocked cell collinear with flagged cell (10,5); art 68% like an open neighbour"
+    },
+    {
+      "kind": "H7_barrier_continuation",
+      "cls": "heuristic",
+      "gx": 8,
+      "gz": 4,
+      "metatile": 59,
+      "similarity": 0.547,
+      "why": "blocked cell collinear with flagged cell (7,4); art 55% like an open neighbour"
+    }
+  ],
+  "missed_known": [],
+  "classes": {
+    "probable": 1,
+    "heuristic": 4
+  },
+  "status": "static-only"
+}

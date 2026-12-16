@@ -1,0 +1,65 @@
+{
+  "name": "Round228 closed supply gate gate-north",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      104,
+      328
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f",
+      "0xb92"
+    ],
+    "clear": [
+      "0xb93",
+      "0xb9f"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "near": [
+          104,
+          328,
+          2
+        ],
+        "flags": {
+          "0xb93": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolServiceLower",
+        "z": {
+          "min": 320,
+          "max": 335
+        },
+        "flags": {
+          "0xb93": 0
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

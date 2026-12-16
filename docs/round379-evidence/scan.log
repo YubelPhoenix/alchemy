@@ -1,0 +1,180 @@
+catalogue 13674 counts {'all prose entries': 10417, 'early/system-range': 1701, 'early/system-range vanilla-identical': 575, 'early/system-range matched': 169, 'early/system-range matched vanilla-identical': 93, 'early/system-range cannot': 25, 'early/system-range cannot vanilla-identical': 17, 'early/system-range modified-or-new': 1126, 'early/system-range matched modified-or-new': 76, 'early/system-range cannot modified-or-new': 8, 'dialogue-range': 8716, 'dialogue-range modified-or-new': 7458, 'dialogue-range vanilla-identical': 1258, 'dialogue-range matched': 1425, 'dialogue-range matched modified-or-new': 1256, 'dialogue-range matched vanilla-identical': 169, 'dialogue-range cannot': 152, 'dialogue-range cannot modified-or-new': 146, 'dialogue-range cannot vanilla-identical': 6, 'protected matched': 19} allchanges 125 recent matches 31
+03639 MsgTolbiTossLuckyMedal vanilla-identical you would If you toss a Lucky\nMedal and you get\nreally lucky,{page_break}you'll get a better\nprize than you\nwould with a coin.{end_wait}
+05491 MsgImilFeelLikeGrownUpWhen vanilla-identical I am I feel like a grown-up\nwhen I am serving as\na healer. It feels great.{end_wait}
+05521 MsgMercurySavedMeAgain modified-or-new I would You came back for me.\nThank you. I thought I\nwould have to go alone.{end_wait}
+05680 MsgMercuryLighthouseIKnewItWouldWorkBut vanilla-identical it would; it would I knew it would work, but\nI never knew it would\nwork this well!{page_break}I feel ten years younger!{end_wait}
+05707 MsgMercuryCatchUpLostOpportunity vanilla-identical I have I have to catch up\non lost opportunity!\nIt's time for business!{end_wait}
+05720 MsgImilMiaWillBeLeavingWithYou modified-or-new I will {actor_name:4} is coming with\nyou, then?{page_break}Tell her to visit us\nwhen she can. I will have\na hot meal waiting.{end_wait}
+05746 MsgImilIWillBeAKindGirl vanilla-identical I will I will be a kind girl,\nlike {actor_name:4}.{page_break}Come back sometime\nand see me all grown up.\nI want you to.{end_wait}
+06045 MsgFuchinTempleIWillTrainToBecomeA modified-or-new they will I want to master Ki.\nOne day I could teach\nthe younger monks.{page_break}I wonder if they will\nlisten to me.{end_wait}
+06359 MsgAltinItsGoingToTakeALot modified-or-new I have First the mud, then the\nfloorboards. I have\nwork for a week!{end_wait}
+06669 MsgAlpineCrossingLamaTempleHowNiceItWouldBeIf vanilla-identical it would How nice it would be\nif I could see the\nfuture.{end_wait}
+06671 MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases vanilla-identical you will With Reveal, you will find\noases with your mind,\nnot with your eyes.{end_wait}
+06779 MsgKalayHammetBusinessSkill modified-or-new cannot; what is Hammet built this town\non trade, not fear.{page_break}What good is a full cart\nif hungry people cannot\nafford what is in it?{end_wait}
+09041 MsgBabiPalaceIfSomethingHappensToBabiWhat vanilla-identical what will If something happens to\nBabi, what will become of\nTolbi?{page_break}Just thinking about\nit frightens me.{end_wait}
+10675 MsgBabiPalaceTheresABookEntitledTheHeart vanilla-identical Do not There's a book entitled\n\"The Heart of the\nColosso Warrior.\"{page_break}\"Do your best! Do not\nbet on Lucky Guess!\"\n...So the book says.{end_wait}
+11600 MsgWeyardHeartReturnAnswer modified-or-new you have Nothing worth keeping.\nI trust you have not\nspoken to her about it?{end_wait}
+11808 MsgWeyardSarahListOffer modified-or-new I will A man offered me a list.\nHe swore my sketch\nmatched a passenger.{page_break}I nearly paid him.\nI will not be fooled again.{end_wait}
+11809 MsgWeyardSarahListAsk modified-or-new it is Ask the sailor with the\ngreen bandana. Would he\nknow if it is real?{end_wait}
+12071 MsgWeyardAltinManifestAnonymous modified-or-new we are Xian sent us food!\nTell them we are grateful.\nNo giver was named.{end_wait}
+12183 MsgWeyardHeartMapLeverageReply modified-or-new I will; I am You think I enjoy this?\nI will not let her\ndecide I am useless.{end_wait}
+12186 MsgWeyardLamakanSurveyFound modified-or-new We have We have seen enough.\nWe follow the trail\ntoward Kalay.{end_wait}
+12850 MsgRiftFracturedVale modified-or-new there is This room looks like\nVale, but there is no\none inside.{end_wait}
+12870 MsgWeyardAjaCargoGuardReply modified-or-new I will I will warn the drivers.\nThey can travel together\nif the road is unsafe.{end_wait}
+12871 MsgWeyardAjaCargoGuardAfter modified-or-new I will; cannot I will warn each driver\nbefore they set out.\nWe cannot lose more food.{end_wait}
+12872 MsgWeyardAjaCargoCaravanAfter modified-or-new I will I will help load the carts.\nIf we count together,\nno sack can go unnoticed.{page_break}The drivers can tell us\nwhere a load went missing\nwhen they come back.{end_wait}
+12876 MsgWeyardShebaRequestAccept modified-or-new I am Thank you. Tell them\nI am still here.{end_wait}
+12894 MsgWeyardSarahShebaPromiseLate modified-or-new I will Then no names.\nI will start with the\npeople of Lalivero.{end_wait}
+12896 MsgWeyardAltinSupplyThreat modified-or-new you are Thieves! They were\nwaiting for this cargo.{page_break}Stay close. Guard if\nyou are wounded.\nBreak their formation.{end_wait}
+12899 MsgWeyardAltinSupplyKalayReply modified-or-new I am; I will; cannot I am glad you saved them.\nI will file a copy.{page_break}I cannot say who changed\nthe route. Take yours to\nthe docks, too.{end_wait}
+12905 MsgWeyardDockAltinDocketAccepted modified-or-new We will; what is Understood. We will\ncheck what is actually\nin each crate.{end_wait}
+12907 MsgWeyardXianMiaNameClaim modified-or-new I am; they have; do not I am glad they have food.\nBut do not let them\nthank me for your work.{end_wait}
+13221 MsgHeartReturnFear modified-or-new does not; I will; I will You saw her with the\nguard. She does not\nask twice.{page_break}I will not crawl back\nempty-handed. I will\nfind where it leads.{end_wait}
+
+OTHER CANDIDATES:
+04826 message You've seen too much.\nWe cannot let you leave.{end_wait}
+05040 MsgBilibinHelpMeSomebody I can hear you. Please.\nI cannot move.{end_wait}
+05768 MsgKolimaMaybeIfIMeditateHarderIll If I can keep my mind\nclear, I may yet find\na way to break this curse.{page_break}I cannot feel my hands.\nHow am I to heal anyone\nlike this?{end_wait}
+05907 MsgBilibinLetsSeeSoupSaladAndI Soup, then salad...\nThe dressing! I cannot\nafford another mistake.{end_wait}
+06055 message Mogall Forest lies\nbetween you and them.{page_break}Its paths hide dangers\nthat even a seasoned\ntraveler cannot foresee.{page_break}Few who enter can\nfind their way through.{end_wait}
+06059 MsgXianThenCannotTellGiveUp Then I cannot help.\nYou should turn back\nwhile you still can.{end_wait}
+06097 message We cannot leave\neverything to strangers.{page_break}We must learn\nto help ourselves.{end_wait}
+06157 MsgXianInteriorsSoonMasterHammetWillComeHe Master Hammet should\ncome for our silk soon.\nWe cannot afford delays.{end_wait}
+06196 MsgFuchinTempleIMoveTooQuicklyYouCant A blade means little\nif you cannot land\na single blow.{end_wait}
+06269 message He wasn't standing\nat the line.{page_break}I cannot judge\nwhat I saw.{end_wait}
+06392 MsgAltinIdGiveAnythingForSomeoneTo If you can fight,\nplease help us.{page_break}Our people cannot\nface those beasts\non their own.{end_wait}
+06532 message It shows what ordinary\nsight cannot. I have\nwaited to teach it.{end_wait}
+06534 message You will need Reveal\non the road ahead.{page_break}What you cannot see\nmay put you in danger.{end_wait}
+06536 message But time is something\nyou cannot spare while\nSaturos moves ahead.{end_wait}
+06541 message That is his story\nto tell. I cannot\ntell it for him.{end_wait}
+06543 message Use Reveal to cross\nLamakan Desert.{page_break}The heat alone cannot\nexplain what lies there.{end_wait}
+06553 message Fire is their element.\nThey may endure heat\nthat would kill us.{page_break}But I cannot\nbe certain.{end_wait}
+06565 message I can try. But I\ncannot promise that\nthe power will take.{end_wait}
+06598 message The desert may have\nslowed them down. But\nwe cannot count on it.{end_wait}
+06612 MsgAlpineCrossingLamaTempleWellIsaacAdeptsYouCameTo {actor_name:1}! Thank goodness.\nWe cannot shift\nthe boulder.{page_break}Can any of you\nhelp us?{end_wait}
+06673 MsgFuchinTempleICannotSeeYourFutureClearly I cannot see your\nfuture clearly...{page_break}Perhaps because\nI care too much\nto look without fear.{end_wait}
+06718 MsgXianInteriorsFeizhiSaidTheDesertBecameEvil Feizhi warned us that\nLamakan had changed.{page_break}What else has she seen\nthat she cannot tell us?{end_wait}
+06724 MsgXianInteriorsTheVillageIsFloodedBecauseOf The whole village flooded?\nMonsters caused it?{page_break}I cannot make sense\nof any of this.{end_wait}
+06726 MsgXianHsusInjuryTaughtGoodLesson Hsu trained for years,\nand still a falling rock\nnearly took his life.{page_break}Kung fu cannot protect\nus from everything.{end_wait}
+06735 MsgXianInteriorsWhenLamakanDesertBurnsItIs Lamakan is burning.\nOur silk cannot reach\nthe merchants.{page_break}If the road stays shut,\nwe will have nothing\nfor the winter.{end_wait}
+06737 MsgXianInteriorsCaravansCannotBringMerchantsHereWhen The caravans cannot\nreach us while boulders\nblock the road.{end_wait}
+06779 MsgKalayHammetBusinessSkill Hammet built this town\non trade, not fear.{page_break}What good is a full cart\nif hungry people cannot\nafford what is in it?{end_wait}
+07464 message If we turn them away,\nwe lose every fare.\nWe cannot afford that.{end_wait}
+07469 message I cannot spare another\nman. The rowers must\nstay at their oars, Kaja.{end_wait}
+07603 message Not yet. Someone must\nprotect the oarsmen.{page_break}If they cannot row,\nwe cannot sail.{end_wait}
+08182 MsgBabiPalaceWarriorsAreNotAllowedToStay If you won't enter the\nColosso, you cannot stay\nin the palace. Leave.{end_wait}
+08203 message No... I cannot go on.\nMy stomach is killing me!{end_wait}
+08253 message It is strange that he\nleft just before Colosso.{page_break}But there is another\nmatter I cannot ignore...{end_wait}
+08273 MsgBabiPalaceActorIsNotPermittedToLeave {actor_name:7} cannot leave.\nThat's Babi's order.{page_break}She's far from home.\nI wonder how her\nfamily bears it.{end_wait}
+08999 message My soldiers cannot use\nPsynergy.{end_wait}
+09000 message Without Psynergy, that\nship cannot be sailed.{end_wait}
+09045 message The Cloak Ball means\na great deal to me.{page_break}I cannot part with it,\nbut you may borrow it\nfor your journey.{end_wait}
+09198 message The road is blocked.\nNo ship will take us.\nWe cannot get home.{end_wait}
+09371 message We cannot ignore that.{end_wait}
+09671 MsgSuhallaInteriorsMyFatherLovesPeopleSoMuch My father cannot turn\naway anyone in need.{page_break}He gives too much of\nhimself, but I love him\nfor it.{end_wait}
+09673 MsgSuhallaInteriorsWhenISeePeopleInTrouble I cannot watch someone\nin trouble and do\nnothing.{page_break}My father says that\ninstinct is both a gift\nand a burden.{end_wait}
+09680 MsgSuhallaInteriorsAVillageThisSmallCantSupport A village this small\ncannot support many\nshops.{end_wait}
+09706 MsgSuhallaInteriorsIAmAmazedTheseSoldiersSurvived I cannot believe these\nsoldiers survived such\nterrible wounds.{page_break}They must have been\nstrong before the storm\nfound them.{end_wait}
+09743 message I cannot explain it,\nbut something in their\nstory tells me so...{end_wait}
+09753 MsgSuhallaInteriorsDeathStormsHuhThereWasA Death storms... There was\na warning about them.\nI used to know it.{page_break}Something about eyes...\nNo, I cannot remember.{end_wait}
+09762 MsgSuhallaInteriorsWeWentIntoTheSuhallaTo We entered the desert\nto help build Babi's\nlighthouse.{page_break}The storm drove us back.\nWe cannot reach the\nworksite now.{end_wait}
+09769 MsgSuhallaInteriorsEvenIfWeCantGoIt Even if we cannot reach\nthe lighthouse, the work\nwill continue without us.{end_wait}
+09777 message We cannot reach Babi\nLighthouse without\ncrossing this desert.{end_wait}
+09779 MsgSuhallaNowhereFound No sign of {actor_name:7}.\nWe cannot leave her\nto whatever took her.{end_wait}
+09784 message Yet I have my orders\nfrom Babi. I cannot\nignore them.{end_wait}
+09798 message Could Babi have placed\nhis hopes in something\nthat cannot help him?{end_wait}
+09800 message I was wrong. The time\nhas not yet come.{page_break}We cannot linger here.\nOn to Babi Lighthouse.{end_wait}
+09807 message Show me your travel\npapers. I cannot let\nyou pass without them.{end_wait}
+09821 message We cannot know yet.\nBut someone forced\nthis passage.{end_wait}
+09822 message And {actor_name:7} is still\nmissing. We cannot\nforget her.{end_wait}
+09829 message Then we cannot\nwaste another moment.{end_wait}
+09839 MsgVenusLighthouseOhhhHowCouldTheyAttackMere They attacked scholars...?\nWhat kind of people strike\nthose who cannot fight?{end_wait}
+09918 MsgLaliveroWhatDoTheyPlanToDo What will they do with\n{actor_name:7} in the ruins?{page_break}No. I cannot bear to\nimagine what they might\nintend.{end_wait}
+09932 MsgLaliveroInteriorsIfActorCantUseHerPowers If {actor_name:7} cannot call on\nher gifts now, what use\nare they to her?{end_wait}
+09946 MsgLaliveroInteriorsEvenThoughSheFellOutOf She fell from the sky\nand suffered no wound.{page_break}They cannot hold\n{actor_name:7} forever.{end_wait}
+09950 MsgLaliveroInteriorsIWonderHowActorKnewAbout How did {actor_name:7} know of\nthe caves beneath the\nruins?{page_break}Her visions cannot\nall be true... can they?{end_wait}
+09956 message Where is everyone else?\nWhy aren't they helping?{page_break}I cannot leave my shop.\nI'd go after\n{actor_name:7} if I could.{end_wait}
+09965 message I keep thinking about\n{actor_name:7}. I cannot\nfocus on my work.{end_wait}
+09966 message I know worrying will not\nhelp her. But I cannot\nstop thinking about it.{end_wait}
+09971 MsgLaliveroInteriorsHousecleaningChangingSheetsItsAllDone The rooms are clean.\nThe sheets are changed.\nEverything is in order.{page_break}And yet I cannot focus.\nMy thoughts keep drifting\nto the girl.{end_wait}
+09975 MsgLaliveroInteriorsIBetBabisTowerWillBe Babi's tower will fall.\nA thing built on pride\ncannot stand forever.{end_wait}
+09985 MsgBabiLighthouseNoneOfThemHadAnyTorches None of them carried\na torch.{page_break}The fire appeared from\nnowhere. I still cannot\nexplain it.{end_wait}
+10007 message Their power is terrible...\nAnd whatever they seek,\nit cannot be good.{end_wait}
+10035 message I cannot explain it.\nOur Psynergy answered\nwhere strength could not.{end_wait}
+10045 message If you cannot open it,\nyou cannot follow us.\nIt is too dangerous.{end_wait}
+10048 message We cannot open the door.\nFollowing you would only\nput you at risk.{end_wait}
+10049 message The door will not admit\nus. We cannot follow\nyou beyond it.{end_wait}
+10051 message But we cannot leave\n{actor_name:7} in their hands,\neven if it is dangerous.{end_wait}
+10053 message Without that power,\nwe cannot pass through?{end_now}
+10074 message Then we cannot stop\nuntil both are lit.{end_wait}
+10114 message You cannot protect\n{actor_name:7}{pause_20_skippable} if you fall\ntrying to stop us.{end_wait}
+10201 message I know you won't\naccept that.{pause_20_skippable}\nBut{pause_20_skippable} I cannot turn back.{end_wait}
+10236 message We cannot know what\nyou'll do when it\ncomes to that.{end_wait}
+10279 message {actor_name:1}!{pause_20_skippable} They are too\nfar away! We cannot reach\n{actor_name:5}!{end_wait}
+10287 message I'm{pause_20_skippable} slipping...{pause_20_skippable}{pause_20_skippable}\nI cannot{pause_20_skippable}{pause_20_skippable} hold on{pause_20_skippable}\nany longer.{end_wait}
+10429 MsgLaliveroWhereCouldActorBeNowIm Where is {actor_name:7} now?\nI cannot stop worrying\nabout her.{end_wait}
+10452 MsgLaliveroInteriorsIShudderToThinkWhatWould I cannot bear to think\nwhat would happen if\nLalivero were swept away.{end_wait}
+10470 MsgLaliveroInteriorsFaranSaysKnowingHerPowersActor Faran believes {actor_name:7}\nis alive because of her\npower.{page_break}I cannot rest until\nI see her with my\nown eyes.{end_wait}
+10524 message We still don't know\nwhere {actor_name:5} is.{pause_20_skippable} But\nwe cannot give up.{end_wait}
+10886 MsgDarkKegareMiaResolves My Psynergy is mine.\nSo are the choices I make.\nYou cannot take those.{end_wait}
+11316 MsgAlderwatchAjaApproved001 These people\nspeak endlessly of\nreturning home.{page_break}They cannot seem to\naccept that their lives\nthere may be over.{end_wait}
+11384 MsgWeyardAjaPalaceQuartermaster01 Aja, the men leave\nfor Gondowan\nas soon as they can.{page_break}We cannot feed them\nall on the road.{end_wait}
+11413 MsgWeyardSuhallaCaptainAfter The grain arrived.\nAja has taken my seal\nand gone.{page_break}I stay here with the\nwounded. I cannot send\neven one man after her.{end_wait}
+11416 MsgWeyardPalaceQuartermasterDepartedThought I hope she keeps her\nword. I cannot undo\nwhat I gave her.{end_wait}
+11556 MsgWeyardDisturbanceMystery You forced the trace.\nNow we cannot follow it.\nDo not act without orders.{end_wait}
+11669 MsgWeyardPairBreakDesert You heard her in Kalay.\nI cannot afford to\nfail her again.{end_wait}
+11793 MsgWeyardAshTestimonyFinish I will answer for it.\nI cannot undo what\nwe tried to do.{end_wait}
+11845 MsgWeyardFragmentInquiryReply Not that I know of. I\ncannot tell you where it\ncame from.{end_wait}
+11856 MsgWeyardFragmentInquiryMindCopy With two copies, at least\nthe story cannot change\nwhen I leave my post.{end_wait}
+11859 MsgWeyardAltinHoldRefusal I cannot sell to you, miss.\nWord has spread about the\nmedicine you took.{page_break}People here have lost\nenough already.{end_wait}
+11868 MsgWeyardAltinHoldThought After the flood, I cannot\nrisk losing any more.\nBut what if she is right?{end_wait}
+11870 MsgWeyardGateDressingsRequest A woman in Suhalla helped\nwith the wounded there.\nShe may have spare cloth.{page_break}Someone burned our stores.\nWe cannot leave the men.{end_wait}
+11878 MsgWeyardGateDressingsVillageAnswer My neighbors still resent\nwhat Tolbi did to Sheba.\nI cannot blame them.{page_break}But a wounded man is\nstill a wounded man.{end_wait}
+11955 MsgWeyardAjaLetterGuard A letter from a noble\nhouse? We cannot seize\nsomeone for that.{end_wait}
+11997 MsgWeyardLunpaReliefChefOffer I kept a record of the\nfood taken by the men\nat the fortress.{page_break}They left the sacks in\nour own storeroom.\nI cannot touch them.{end_wait}
+12004 MsgWeyardLunpaReliefGuardBeforeEvidence I cannot release goods\non your word alone.\nShow me what was taken.{end_wait}
+12056 MsgWeyardNorthroadTradeoff We can fill the road packs\nor keep the wool here for\npeople who cannot travel.{page_break}There is not enough for\nboth. I hate having to\nchoose who stays warm.{end_wait}
+12061 MsgWeyardNorthroadReserveRepeat The wool stays at the\nhearth. We have room for\nthose who cannot walk.{end_wait}
+12064 MsgWeyardNorthroadWatcherReserve The wool is staying here.\nI will bring anyone who\ncannot walk to the hearth.{end_wait}
+12068 MsgWeyardXianManifestWitness Then I will note that she\ngave me the name Mia.\nI cannot prove it was hers.{end_wait}
+12104 MsgWeyardCampaignAjaGateResolve We cannot assume the\nnext post knows either.\nWe'll warn them ourselves.{end_wait}
+12134 MsgWeyardHeartPatrolAnswer Keep them out of her way.\nIf she gives me an order,\nI cannot refuse it.{end_wait}
+12143 MsgWeyardKolimaCureMia We cannot restore a life\njust to ask it to endure\nthe same suffering.{end_wait}
+12159 MsgWeyardGateSearchUrgent Send word if you hear\nanything of the girl.\nWe cannot waste time.{end_wait}
+12169 MsgWeyardAshGatePublicReply Then hope they listen.\nYou cannot stand beside\nevery one of them.{end_wait}
+12204 MsgWeyardGateWarningRecorded Strangers attacked the\nlighthouse. We cannot\nassume it was Felix.{end_wait}
+12216 MsgWeyardBlackmereDepotClerk The stock is counted.\nI cannot change the list.\nAsk the people outside.{end_wait}
+12220 MsgWeyardBlackmereDepotMind They bring me new lists.\nThe old ones are burned.\nI cannot ask why.{end_wait}
+12224 MsgWeyardGomaBridgeGuard Three men are blocking\nthe bridge. We cannot\nreach Bilibin this way.{end_wait}
+12393 MsgWeyardMournhollowClerkCompare These deliveries were\nentered here as received.\nBut the carts never came.{page_break}Someone signed for them\nanyway. I cannot tell\nyou where the people went.{end_wait}
+12438 MsgWeyardAltinRouteGiven There. Save it for when\nyou cannot afford a fight.{end_wait}
+12472 MsgWeyardAshClothReply Bandages cannot undo\nwhat happened to them.\nYou know that, Isaac.{end_wait}
+12504 MsgWeyardVeilrestLodgingNeed I cannot open the beds\nuntil we have water.\nAsk the cook next door.{end_wait}
+12512 MsgWeyardMogallRescueInjury I hid when that ape came.\nMy ankle gave way.\nI cannot walk far.{end_wait}
+12519 MsgWeyardMogallRescueExit Someone is still hurt\nby the western stump.\nWe cannot leave him.{end_wait}
+12558 MsgWeyardValeRescueDanger The monsters are still\nnear the fence. I cannot\nrun past them.{end_wait}
+12605 MsgWeyardHeartRoadGateReply We cannot spare anyone\nto follow her. We will\nwatch for her here.{end_wait}
+12613 MsgWeyardBlackmereRationPorter The crates are counted\nbefore they reach us.\nWe cannot open them.{end_wait}
+12625 MsgWeyardLaliveroSearchAshReply Good. Send no soldier\nalone. We cannot afford\nto lose anyone else.{end_wait}
+12634 MsgWeyardXianHouseWitness We need the silk money.\nBut Altin needs food now.{page_break}The receipt records the\nname she gave us. We\ncannot vouch for it.{end_wait}
+12642 MsgWeyardVeilrestReliefMedicine The infirmary has medicine\nfrom you now.{page_break}The kitchen still needs\nwater. We cannot cook\nwithout it.{end_wait}
+12754 MsgWeyardBlackmereRationReleased I cannot restore\ntheir names.{page_break}But I can release\nthe held shares as\nemergency rations.{page_break}I will keep the\nreceipt separate.{end_wait}
+12777 MsgVeylanResidentialNetmakerThought The knots are still\ngood. I cannot bring\nmyself to cut them loose.{end_wait}
+12871 MsgWeyardAjaCargoGuardAfter I will warn each driver\nbefore they set out.\nWe cannot lose more food.{end_wait}
+12899 MsgWeyardAltinSupplyKalayReply I am glad you saved them.\nI will file a copy.{page_break}I cannot say who changed\nthe route. Take yours to\nthe docks, too.{end_wait}
+12902 MsgWeyardAshCaveDisproof A strap. No sign of Jenna.\nShe knew I would look.{page_break}I cannot let her decide\nwhere we go next.{end_wait}
+13076 MsgMoonlightLocalOutside7Mind She planted those flowers.\nI cannot bear to move them.{end_wait}
+13078 MsgMoonlightLocalInside2Mind I cannot bring myself\nto put it out.{end_wait}
+13086 MsgMoonlightLocalInside6Mind Tonight I cannot\nremember the last verse.{end_wait}
+13161 MsgWeyardHeartDesertReunionResolve I cannot keep running\nfrom that face. Not\nwith her watching me.{end_wait}
+13193 MsgWeyardKegareReunionThreat Then watch what happens\nwhen they need healing\nand you cannot help.{page_break}Will they call for me\ninstead, Mia?{end_wait}
+13225 MsgHeartReturnGuardLimit I will not stand in\nyour way. But I cannot\nanswer for her.{end_wait}
+13251 MsgAjaXianMerchantRoad And if the road closes?\nWe cannot afford to lose\nanother cart.{end_wait}
+13265 MsgGaolInfirmaryPrisoner The ward door is open,\nbut I cannot walk far.\nMy leg is still bad.{end_wait}
+13299 MsgEldermereEldermereMaritime5 Father hides the seed\ngrain beneath the hearth.{page_break}He says spring cannot\nwait for kings.{end_wait}
+13308 MsgEldermereLevyDeclined I cannot blame you.\nThe royal patrol\nlistens to every word.{end_wait}
+13382 MsgDunrathRecordsClerkLocked I cannot trust a stranger\nwith the last copy.{page_break}Speak to the guard\nat the entrance.{end_wait}
+13435 MsgCaerRefugeIsaac A writ cannot feed someone.\nWhat would it take?{end_wait}
+13491 MsgDunrathRescueDenied I cannot help you until\nthe gate guard lets you\nthrough.{end_wait}
+13530 MsgJezeraAjaIsaacReply That is their home.\nYou cannot turn them\naway for your army.{end_wait}
+13620 MsgAshKegareXianIsaac I would look for Mia.\nYou cannot take her place.{end_wait}

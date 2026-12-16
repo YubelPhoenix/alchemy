@@ -1,0 +1,104 @@
+{
+  "name": "miner-relief-earned",
+  "note": "Seeded drained Altin; isolate dialogue from optional Kegare encounter and prior reward. Not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 1,
+    "xz": [
+      176,
+      274
+    ],
+    "flags": [
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xa9d",
+      "0xaec",
+      "0xb7e"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa24",
+      "0xb7c",
+      "0xb7d"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Altin",
+        "actor_xz": {
+          "15": [
+            176,
+            296
+          ]
+        },
+        "flags": {
+          "0xb7e": 1
+        }
+      }
+    },
+    {
+      "until": {
+        "facing": 16384
+      },
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.3,
+      "max": 4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "miner-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.0
+    },
+    {
+      "shot": "miner-second"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.0
+    },
+    {
+      "shot": "miner-after"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Altin",
+        "flags": {
+          "0xb7e": 1,
+          "0xaec": 1
+        }
+      }
+    }
+  ]
+}

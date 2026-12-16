@@ -1,0 +1,3 @@
+# Preserve the shop conversation and all runtime names.
+09956	message	Where is everyone else?\nWhy aren't they helping?{page_break}I cannot leave my shop.\nI'd go after\n{actor_name:7} if I could.{end_wait}
+09957	message	Have you heard nothing?\nNo one in town can talk\nof anything else.{end_wait}

@@ -1,0 +1,82 @@
+{
+  "name": "ash-lalivero-audit-unearned",
+  "note": "Diagnostic post-Venus entry; seed prior Tolbi meeting and vary Suhalla fight. Native text screenshots and control return, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      128,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0x88d"
+    ],
+    "clear": [
+      "0xa0a",
+      "0xa45",
+      "0x8e4",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0x9a7": 1,
+          "0x88d": 1,
+          "0x8e2": 0,
+          "0xa0a": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "ash-intro"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa0a": 1
+        }
+      },
+      "max": 110,
+      "wait": 1.2,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa0a": 1,
+          "0x8e2": 0
+        }
+      }
+    },
+    {
+      "shot": "farewell-complete"
+    }
+  ]
+}

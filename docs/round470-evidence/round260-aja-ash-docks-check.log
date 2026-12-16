@@ -1,0 +1,23 @@
+   0.0s  camera pans to [168, 296]
+   0.0s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_DOCKS_MERCHANT frames=8
+   0.0s  face ACTOR_DOCKS_MERCHANT toward=ACTOR_DOCKS_ASH_DECOY frames=8
+   0.0s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockBait
+   2.5s  wait 8 frames
+   2.6s  ACTOR_DOCKS_AJA walks to [160, 264] (start unknown: not timed)
+   2.6s  face ACTOR_DOCKS_AJA toward=ACTOR_DOCKS_ASH_DECOY frames=8
+   2.6s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_DOCKS_AJA frames=8
+   2.6s  ACTOR_DOCKS_AJA says MsgAjaAshDockAjaRefusal
+   5.1s  wait 8 frames
+   5.3s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockAshThreat
+   7.8s  ACTOR_DOCKS_AJA says MsgAjaAshDockAjaAnswer
+  10.3s  face ACTOR_PARTY_LEADER toward=ACTOR_DOCKS_ASH_DECOY frames=8
+  10.3s  face ACTOR_DOCKS_ASH_DECOY toward=ACTOR_PARTY_LEADER frames=8
+  10.3s  ACTOR_PARTY_LEADER says MsgAjaAshDockIsaac
+  12.8s  ACTOR_DOCKS_ASH_DECOY says MsgAjaAshDockAshExit
+  15.3s  wait 12 frames
+  15.5s  face ACTOR_DOCKS_MERCHANT toward=ACTOR_DOCKS_AJA frames=8
+  15.5s  face ACTOR_DOCKS_AJA toward=ACTOR_DOCKS_MERCHANT frames=8
+  15.5s  ACTOR_DOCKS_MERCHANT says MsgAjaAshDockMerchant
+  18.0s  anim ACTOR_DOCKS_MERCHANT name=NOD
+  18.0s  ACTOR_DOCKS_AJA walks to [160, 248]
+about 18.1 s; ok

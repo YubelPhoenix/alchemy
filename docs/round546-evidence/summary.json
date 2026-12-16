@@ -1,0 +1,42 @@
+{
+  "round": 546,
+  "base": "a1dcfcf3cc415b6348e322a400aba01283034ad2",
+  "claude_patch_base": "4dcc7ccd0ae9e2b909ab012d13052d532b3a2915",
+  "claude_patch_sha256": "aa3de1e186e7a3c2aec3d22175503764ed530ff052da6ff1bb31089ceed21d62",
+  "scope": "Author-authorized local integration of all 33 Claude patch files, additional validator regressions and diagnostic expectation repairs. No new allocations or reserved content changes.",
+  "rom_sha256": "6313161c7a95c3d28a94b5d831b404c5f305afa710067eecb931f3ccae05a2bd",
+  "elf_sha256": "7d2d7e6d668881029ff637070c9a3908127d12702f0455a0417212a3e22e7dca",
+  "host": {
+    "initial_focused_tests_passed": 98,
+    "final_registry_tests_passed": 17,
+    "added_negative_cases": 7,
+    "registry_problems": 0
+  },
+  "linked_northroad": {
+    "capacity": 32768,
+    "used": 27292,
+    "free": 5476,
+    "baseline_free": 2060,
+    "recovered": 3416,
+    "reserve": 2048
+  },
+  "native": {
+    "seeded_arrivals_equal": 44,
+    "static_dispatch_pairs": 176,
+    "tables_unchanged": true,
+    "night_effect_probe_passes": 6,
+    "held_frames_each": 600,
+    "menu_clock_ticks": 0,
+    "elder_day_pass": true,
+    "adjacent_door_roundtrip_pass": true,
+    "dunrath_puzzle_pass": true
+  },
+  "limitations": [
+    "44 seeded arrivals compared, not every door, trigger or encounter exercised.",
+    "Atmospheric observations differ by one positive sample per effect and one boot frame; not pixel-identical certification. Ripple initial stale-anchor assertion failed on both; corrected and both passed.",
+    "First elder adjacent approach from x152 was blocked by terrain; corrected seeded door approach at x248 passed.",
+    "Ordinary battle full native regression and broader suites remain outstanding. No remote CI. No full forge capability acceptance.",
+    "No Nythera candidate integration or new enemy/formation allocations; Claude sparse-row safety and registry coordination outstanding.",
+    "Isolated spectator commit 0d97924a76 not present in this recovered history; no duel migration performed."
+  ]
+}

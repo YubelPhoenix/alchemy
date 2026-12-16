@@ -1,0 +1,99 @@
+{
+  "name": "Storm river return and Boulder impact scripted diagnostic",
+  "note": "Diagnostic approach from plaza dispatch save; bridge tile 15 swaps layer-one cell attributes into the live grid, making behavior 36 active. Native movement and dialogue only after boot.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ValeStormyNight",
+    "entrance": 5,
+    "xz": [
+      304,
+      1370
+    ],
+    "flags": [
+      "0x21",
+      "0x834",
+      "0x836",
+      "0x837",
+      "0x838",
+      "0x83a",
+      "0x840",
+      "0x87b"
+    ],
+    "clear": [
+      "0x841",
+      "0x842"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 1,
+          "0x841": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.2,
+      "wait": 1.0
+    },
+    {
+      "until": {
+        "flags": {
+          "0x841": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.9,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 1,
+          "0x841": 1
+        }
+      }
+    },
+    {
+      "shot": "river-after-impact"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83a",
+          "0x840",
+          "0x841"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 1,
+          "0x841": 1
+        }
+      }
+    },
+    {
+      "shot": "impact-after-continue"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "caer_refuge",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_varethia_hearing.inc",
+  "flags": [
+    "sheltered"
+  ],
+  "messages": {
+    "need": "A woman from Eldermere is sleeping in the lane. I have a bed, but nothing left to feed her.",
+    "isaac": "A writ cannot feed someone. What would it take?",
+    "offer": "Thirty coins for a sack of grain. Can you spare it?",
+    "short": "Keep what little you have. I will find another way.",
+    "decline": "Then I will ask at the next house. No shame in it.",
+    "accepted": "I can take her in now. Come back after I have fetched her.",
+    "after": "The pot is on again. She has a bed for as long as she needs it.",
+    "named": "They say two villagers have signed the petition. I hope the city will stand beside them, too.",
+    "sealed": "I heard the petition was sealed. Whoever spoke for us can keep their name. We all know what fear costs.",
+    "thanks": "I can finally sleep without listening for boots outside. Thank you."
+  },
+  "npcs": [
+    {
+      "name": "keeper",
+      "table": "sNorthroadCaerVarethIn06Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "sheltered"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+          },
+          "script": [
+            {
+              "say": "need"
+            },
+            {
+              "say_leader": "isaac"
+            },
+            {
+              "if": {
+                "coins_at_least": 30
+              },
+              "then": [
+                {
+                  "ask": "offer",
+                  "yes": [
+                    {
+                      "take_coins": 30
+                    },
+                    {
+                      "set": "sheltered"
+                    },
+                    {
+                      "say": "accepted"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "say": "decline"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": "short"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resident",
+      "table": "sNorthroadCaerVarethIn06Triggers",
+      "actor": 9,
+      "when": [
+        {
+          "if": {
+            "flag": "sheltered"
+          },
+          "script": [
+            {
+              "if": {
+                "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+              },
+              "then": [
+                {
+                  "say": "named"
+                }
+              ],
+              "else": [
+                {
+                  "say": "sealed"
+                }
+              ]
+            },
+            {
+              "say": "thanks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "test": {
+    "start": {
+      "scene": "SceneId_NorthroadCaerVarethIn06",
+      "entrance": 1,
+      "flags": [
+        "0xb99",
+        "0xb9b",
+        "0xb9c",
+        "0xb9d"
+      ],
+      "coins": 100,
+      "external_flags": [
+        "FLAG_VARETHIA_HEARING_ADMITTED"
+      ]
+    },
+    "npcs": {
+      "keeper": {
+        "scene": "SceneId_NorthroadCaerVarethIn06",
+        "stand": [
+          72,
+          104
+        ],
+        "face": "UP"
+      },
+      "resident": {
+        "scene": "SceneId_NorthroadCaerVarethIn06",
+        "stand": [
+          168,
+          136
+        ],
+        "face": "UP"
+      }
+    }
+  }
+}

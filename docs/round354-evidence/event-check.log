@@ -1,0 +1,18 @@
+   0.0s  camera pans to [416, 376]
+   0.0s  face ACTOR_BURGUNDY_AFTER_VENUS toward=ACTOR_KEGARE_AFTER_VENUS frames=8
+   0.0s  ACTOR_BURGUNDY_AFTER_VENUS says MsgJezeraKegareScorn
+   2.5s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_BURGUNDY_AFTER_VENUS frames=8
+   2.5s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareRetort
+   5.0s  face ACTOR_PARTY_LEADER toward=ACTOR_KEGARE_AFTER_VENUS frames=8
+   5.0s  ACTOR_PARTY_LEADER says MsgJezeraKegareIsaac
+   7.5s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_PARTY_LEADER frames=8
+   7.5s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareKegare
+  10.0s  face ACTOR_BURGUNDY_AFTER_VENUS toward=ACTOR_KEGARE_AFTER_VENUS frames=8
+  10.0s  ACTOR_BURGUNDY_AFTER_VENUS says MsgJezeraKegareJezera
+  12.5s  face ACTOR_PARTY_LEADER toward=ACTOR_BURGUNDY_AFTER_VENUS frames=8
+  12.5s  ACTOR_PARTY_LEADER says MsgJezeraKegareIsaacReply
+  15.0s  face ACTOR_KEGARE_AFTER_VENUS toward=ACTOR_PARTY_LEADER frames=8
+  15.0s  ACTOR_KEGARE_AFTER_VENUS says MsgJezeraKegareKegareReply
+  17.5s  face ACTOR_KEGARE_AFTER_VENUS dir=SOUTH
+  17.5s  camera back to the leader
+about 17.5 s; ok

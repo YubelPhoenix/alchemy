@@ -1,0 +1,351 @@
+{
+  "samples": 292,
+  "checkpoints": [
+    742,
+    867,
+    1995
+  ],
+  "beats": [
+    {
+      "beat": 3,
+      "message": 13651,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1278,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1222,
+      "last_sample": 1278,
+      "sample_count": 15,
+      "actor_rectangle_overlap_frames": [
+        1222,
+        1226,
+        1230,
+        1234,
+        1238,
+        1242,
+        1246,
+        1250,
+        1254,
+        1258,
+        1262,
+        1266,
+        1270,
+        1274,
+        1278
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 5,
+      "message": 13652,
+      "speaker": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frame": 1350,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1306,
+      "last_sample": 1350,
+      "sample_count": 12,
+      "actor_rectangle_overlap_frames": [
+        1306,
+        1310,
+        1314,
+        1318,
+        1322,
+        1326,
+        1330,
+        1334,
+        1338,
+        1342,
+        1346,
+        1350
+      ],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 7,
+      "message": 13653,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1418,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1378,
+      "last_sample": 1418,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1378,
+        1382,
+        1394,
+        1398,
+        1402,
+        1414,
+        1418
+      ],
+      "problems": [
+        "ACTOR_PARTY_LEADER: rectangle overlaps live window",
+        "ACTOR_WEYARD_KEGARE_ALTIN: rectangle overlaps live window",
+        "opaque actor pixel overlap or clipping requires review"
+      ],
+      "unknown": [
+        "ACTOR_WEYARD_SARAH_ALTIN: missing or ambiguous OAM match",
+        "principal sprite rectangles intersect; inspect opaque pixels"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 9,
+      "message": 13654,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1486,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1446,
+      "last_sample": 1486,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1446,
+        1450,
+        1454,
+        1458,
+        1462,
+        1466,
+        1470,
+        1474,
+        1478,
+        1482,
+        1486
+      ],
+      "problems": [
+        "opaque actor pixel overlap or clipping requires review"
+      ],
+      "unknown": [
+        "principal sprite rectangles intersect; inspect opaque pixels"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 11,
+      "message": 13655,
+      "speaker": "ACTOR_WEYARD_KEGARE_ALTIN",
+      "frame": 1554,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1514,
+      "last_sample": 1554,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1514,
+        1518,
+        1522,
+        1526,
+        1530,
+        1534,
+        1538,
+        1542,
+        1546,
+        1550,
+        1554
+      ],
+      "problems": [
+        "opaque actor pixel overlap or clipping requires review"
+      ],
+      "unknown": [
+        "principal sprite rectangles intersect; inspect opaque pixels"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 13,
+      "message": 13656,
+      "speaker": "ACTOR_PARTY_LEADER",
+      "frame": 1626,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1582,
+      "last_sample": 1626,
+      "sample_count": 12,
+      "actor_rectangle_overlap_frames": [
+        1582,
+        1586,
+        1590,
+        1594,
+        1598,
+        1602,
+        1606,
+        1610,
+        1614,
+        1618,
+        1622,
+        1626
+      ],
+      "problems": [
+        "opaque actor pixel overlap or clipping requires review"
+      ],
+      "unknown": [
+        "principal sprite rectangles intersect; inspect opaque pixels"
+      ],
+      "status": "review"
+    },
+    {
+      "beat": 15,
+      "message": 13657,
+      "speaker": "ACTOR_WEYARD_SARAH_ALTIN",
+      "frame": 1694,
+      "boxes": {
+        "ACTOR_PARTY_LEADER": [
+          128,
+          44,
+          160,
+          76
+        ],
+        "ACTOR_WEYARD_KEGARE_ALTIN": [
+          87,
+          44,
+          119,
+          76
+        ],
+        "ACTOR_WEYARD_SARAH_ALTIN": [
+          151,
+          20,
+          183,
+          52
+        ]
+      },
+      "first_sample": 1654,
+      "last_sample": 1694,
+      "sample_count": 11,
+      "actor_rectangle_overlap_frames": [
+        1654,
+        1658,
+        1662,
+        1666,
+        1670,
+        1674,
+        1678,
+        1682,
+        1686,
+        1690,
+        1694
+      ],
+      "problems": [
+        "opaque actor pixel overlap or clipping requires review"
+      ],
+      "unknown": [
+        "principal sprite rectangles intersect; inspect opaque pixels"
+      ],
+      "status": "review"
+    }
+  ],
+  "native_stage_review": null
+}

@@ -1,0 +1,39 @@
+--- candidate/observatory_admission_runtime.inc
++++ diagnostic/observatory_admission_runtime.inc
+@@ -6,12 +6,36 @@
+ #include "observatory_admission.inc"
+ static volatile u16 sObservatoryAdmissionAttempts[OBS_ADMIT_COUNT];
+ static volatile u16 sObservatoryAdmissionDeferrals[OBS_ADMIT_COUNT];
++/* DIAGNOSTIC BUILD ONLY. Real native cache reservations, no shared renderer writes.
++ * Hall seed: third mote attempt; free both entries after 256 active frames.
++ * Not installed in the shipping candidate. */
++#include "farcall/runtime.h"
++static u32 sObservatoryStressAt;
++static u8 sObservatoryStressState;
++static s32 sObservatoryStressEntries[2];
++static void Observatory_Stress(unsigned effect) {
++    unsigned i;
++    if (effect!=OBS_ADMIT_MOTE) return;
++    if (sObservatoryStressState==0 && sObservatoryAdmissionAttempts[effect]==3) {
++        sObservatoryStressState=1; sObservatoryStressAt=gFrameCount;
++        for (i=0;i<2;i++) {
++            sObservatoryStressEntries[i]=VramCache_FindFreeEntryFar();
++            if (sObservatoryStressEntries[i]<VRAM_CACHE_ENTRY_COUNT)
++                VramCache_LoadFar(sObservatoryStressEntries[i],112*VRAM_BLOCK_BYTES,0);
++        }
++    } else if (sObservatoryStressState==1 && gFrameCount-sObservatoryStressAt>=256) {
++        for (i=0;i<2;i++) if (sObservatoryStressEntries[i]<VRAM_CACHE_ENTRY_COUNT)
++            VramCache_FreeEntryFar(sObservatoryStressEntries[i]);
++        sObservatoryStressState=2;
++    }
++}
+ static __attribute__((noinline)) s32 Observatory_CanSpawn(unsigned effect, unsigned actors) {
+     unsigned i, sprites=0, animations=0, entries=0, blocks=0, run=0, longest=0;
+     struct SpriteAnim *anims=gSpriteAnims[0];
+     s32 allowed=0;
+     if (effect>=OBS_ADMIT_COUNT) return 0;
+     sObservatoryAdmissionAttempts[effect]++;
++    Observatory_Stress(effect);
+     if (gSprites && anims && actors>OBS_ADMIT_ACTOR_RESERVE) {
+         for (i=0;i<64;i++) {
+             if (!gSprites[i].width) sprites++;

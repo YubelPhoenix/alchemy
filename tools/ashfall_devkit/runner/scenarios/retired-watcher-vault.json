@@ -1,0 +1,63 @@
+{
+  "name": "vault-retired-watcher",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Vault",
+    "entrance": 2,
+    "xz": [
+      400,
+      472
+    ],
+    "clear": [
+      "0x884",
+      "0x885",
+      "0x886"
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "near": [
+          400,
+          472,
+          20
+        ],
+        "flags": {
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "shot": "south-gate"
+    },
+    {
+      "press": "UP",
+      "hold": 1.7,
+      "wait": 1.5
+    },
+    {
+      "shot": "road-crossing"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "z": {
+          "min": 300,
+          "max": 450
+        },
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

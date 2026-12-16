@@ -1,0 +1,42 @@
+{
+  "round": 68,
+  "base": "dbafb734b7",
+  "reports": {
+    "guards-before2": {
+      "ok": true,
+      "rom_sha256": "90ffcc4c290172c95ea91ecb2ac657cc4b394702c79a959a59fd11b8f992b193",
+      "elf_sha256": "7375d096d4364249e28dd1a78e36cd8edef475cde07a23d23876612da6816d40",
+      "report_sha256": "e09624e09983a3380a4d06e9982e4cbd8eb00273e658306b9c3cc5b18559bcb2",
+      "archive_path": "guards-before2/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "guards-after": {
+      "ok": false,
+      "rom_sha256": "6c5a8ab200026fd89dce66817005c8c266543139827f8c96cbad6993378b4da6",
+      "elf_sha256": "f7f9a0ecea2501bd9b8349bec33ed7f1c04c31518a763c945114aef4c669b296",
+      "report_sha256": "42b9741bc207ad1f5201abfa79f3c1b0be591ab6639d5f909646de5aa7d50165",
+      "archive_path": "guards-after/report.json",
+      "error": "expect: talk actor None != 12",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "guards-final": {
+      "ok": true,
+      "rom_sha256": "0dad07958446a12dbbf1d0f412294c3ac49a4c03db0b105730137f82b191d303",
+      "elf_sha256": "faa7b0761615a305a3c91d5b96cd651de4031a3ab44ecc3aaad1bf40948c1f2f",
+      "report_sha256": "896d2f8c45f445963ece5a9045ef799557c05b0726bc38745de380b367601b92",
+      "archive_path": "guards-final/report.json",
+      "error": null,
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "area2-before": {
+      "ok": false,
+      "rom_sha256": "90ffcc4c290172c95ea91ecb2ac657cc4b394702c79a959a59fd11b8f992b193",
+      "elf_sha256": "7375d096d4364249e28dd1a78e36cd8edef475cde07a23d23876612da6816d40",
+      "report_sha256": "2e8bca3b3de9863ae636940922fa2d8dfa3519e54a299cefe5b2e40dbf658537",
+      "archive_path": "area2-before/report.json",
+      "error": "FileNotFoundError: mgba_host not built: /mnt/data/ashfall-work/tools/ashfall_devkit/runner/headless/out/mgba_host (see headless/README.md)",
+      "classification": "diagnostic; not natural acceptance"
+    }
+  }
+}

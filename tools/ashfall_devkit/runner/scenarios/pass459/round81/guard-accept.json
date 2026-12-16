@@ -1,0 +1,142 @@
+{
+  "name": "round81-guard-accept",
+  "note": "Diagnostic save, not natural arrival. Native input only after boot.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      320,
+      552
+    ],
+    "flags": [
+      "0xa11"
+    ],
+    "clear": [
+      "0xb45",
+      "0xa41",
+      "0xa4d"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "remember_items": [
+        "0x80"
+      ]
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "max": 5,
+      "hold": 0.12,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "watch"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb45": 1
+        }
+      },
+      "press": "A",
+      "max": 25,
+      "hold": 0.12,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa11": 1,
+          "0xb45": 1
+        },
+        "item_delta": {
+          "0x80": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "claimed"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "max": 4,
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 25,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb45",
+          "0xa11"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb45": 1,
+          "0xa11": 1
+        },
+        "item_delta": {
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "shot": "saved"
+    }
+  ]
+}

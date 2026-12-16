@@ -1,0 +1,9 @@
+{
+  "name": "Observatory_ReadSummitRecord",
+  "doc": "Existing summit record: clear the distant heat shimmer while reading, then relinquish the cue. No new dialogue.",
+  "scene": "SceneId_ObservatorySummit",
+  "map": "Field_FabObservatoryDesertSummit",
+  "actors": ["ACTOR_PARTY_LEADER"],
+  "environment_cue": "summit_heat_clear",
+  "beats": [{"field_message": "MsgObservatoryRecord"}]
+}

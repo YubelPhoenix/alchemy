@@ -1,0 +1,213 @@
+{
+  "name": "Pass457 Ossuary party victory reward and persistence",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 2,
+    "xz": [
+      320,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xad0",
+      "0xad1",
+      "0xad6"
+    ],
+    "clear": [
+      "0xad7",
+      "0xad8",
+      "0xad9"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad6": 1,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 32768
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 405,
+        "flags": {
+          "0xad7": 1,
+          "0xad8": 0,
+          "0xad9": 0
+        },
+        "sequence_result": 0
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "battle_checkpoint": "ossuary-escort-battle"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 240,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "expect": {
+        "sequence_result": 3
+      }
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "shot": "victory-field"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1,
+          "0xad9": 0
+        },
+        "item_count": {
+          "0x8c": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 20,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad8": 1,
+          "0xad9": 1
+        },
+        "item_count": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "shot": "armlet-earned"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad8": 1,
+          "0xad9": 1
+        },
+        "item_count": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xad7",
+          "0xad8",
+          "0xad9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1,
+          "0xad9": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "shot": "armlet-after-continue"
+    }
+  ]
+}

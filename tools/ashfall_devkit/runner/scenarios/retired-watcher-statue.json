@@ -1,0 +1,58 @@
+{
+  "name": "statue-retired-watcher",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SolSanctumStatue",
+    "entrance": 2,
+    "xz": [
+      568,
+      230
+    ],
+    "clear": [
+      "0x884",
+      "0x885",
+      "0x886"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumStatue",
+        "near": [
+          568,
+          230,
+          12
+        ],
+        "flags": {
+          "0x885": 0
+        }
+      }
+    },
+    {
+      "shot": "before-crossing"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.2,
+      "wait": 1.1
+    },
+    {
+      "shot": "after-crossing"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumStatue",
+        "z": {
+          "min": 256,
+          "max": 320
+        },
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

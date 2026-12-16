@@ -1,0 +1,59 @@
+{
+  "schema": 2,
+  "name": "R351 courtyard rivalry and Suhalla callback",
+  "scenes": [
+    "babi_palace.c",
+    "suhalla.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "aja-commander-courtyard",
+      "witness_flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "callbacks": [
+        "MsgAjaCommanderSuhallaAsk",
+        "MsgAjaCommanderSuhallaReply"
+      ],
+      "speaker_bindings": {
+        "MsgAjaCommanderSuhallaAsk": [
+          "suhalla.c:ACTOR_PARTY_LEADER"
+        ],
+        "MsgAjaCommanderSuhallaReply": [
+          "suhalla.c:ACTOR_WEYARD_AJA"
+        ]
+      }
+    }
+  ],
+  "chronology": [
+    {
+      "id": "courtyard-witness",
+      "encounter": "aja-commander-courtyard",
+      "flag": "FLAG_WEYARD_AJA_COMMANDER_MET",
+      "anchors": [
+        "babi_palace.c:BabiPalace_AjaCommanderExchange"
+      ],
+      "requires": [],
+      "required_flags": [
+        "FLAG_COLOSSO_OVER",
+        "FLAG_WEYARD_AJA_SUPPLY_WITNESSED"
+      ],
+      "forbidden_flags": [
+        "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+        "FLAG_DARK_MYSTERY_DONE",
+        "FLAG_DARK_RIFT_BEATEN"
+      ],
+      "one_shot": true
+    }
+  ],
+  "voice_samples": [
+    {
+      "encounter": "aja-commander-courtyard",
+      "scene": "babi_palace.c",
+      "function": "BabiPalace_AjaCommanderExchange",
+      "speakers": {
+        "ACTOR_COURTYARD_AJA": "aja",
+        "ACTOR_COURTYARD_COMMANDER": "mystery",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    }
+  ]
+}

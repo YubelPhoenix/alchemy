@@ -1,0 +1,2160 @@
+{
+  "probe-00": {
+    "plan": "new-H1-36-15-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-36-15-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            582,
+            232
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          36,
+          14
+        ],
+        "dir": "S",
+        "start_obs": [
+          584.0,
+          232.0
+        ],
+        "observed_end": [
+          581.6899719238281,
+          232.956787109375
+        ],
+        "observed_cell": [
+          36,
+          14
+        ],
+        "enters": false,
+        "trace": [
+          [
+            581.6899719238281,
+            232.956787109375
+          ],
+          [
+            581.6899719238281,
+            232.956787109375
+          ],
+          [
+            581.6899719238281,
+            232.956787109375
+          ]
+        ],
+        "screenshot": "new-H1-36-15-S.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "58d98c64e25f662ebfde0806b7337e3e3640ade9605fcf99237167ef84e27cc2",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 584.0,
+      "y": 0.0,
+      "z": 232.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-01": {
+    "plan": "new-H1-37-15-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-37-15-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            598,
+            232
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          37,
+          14
+        ],
+        "dir": "S",
+        "start_obs": [
+          600.0,
+          232.0
+        ],
+        "observed_end": [
+          597.6899719238281,
+          232.956787109375
+        ],
+        "observed_cell": [
+          37,
+          14
+        ],
+        "enters": false,
+        "trace": [
+          [
+            597.6899719238281,
+            232.956787109375
+          ],
+          [
+            597.6899719238281,
+            232.956787109375
+          ],
+          [
+            597.6899719238281,
+            232.956787109375
+          ]
+        ],
+        "screenshot": "new-H1-37-15-S.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "9e5db19490e2e6e554bec8c6820f91535aefc2e8e4259551b176984dcaf9ddf2",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 600.0,
+      "y": 0.0,
+      "z": 232.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-02": {
+    "plan": "new-H1-13-26-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-26-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            425
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          26
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          424.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          426.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          26
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            426.30992126464844
+          ],
+          [
+            200.956787109375,
+            426.30992126464844
+          ],
+          [
+            200.956787109375,
+            426.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-26-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "191ab2c0bf7c162dcd607b319fa10d016797109fac6e8f06b4c5dcbb649bbbe1",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 424.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-03": {
+    "plan": "new-H1-14-26-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-14-26-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            230,
+            408
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          14,
+          25
+        ],
+        "dir": "S",
+        "start_obs": [
+          232.0,
+          408.0
+        ],
+        "observed_end": [
+          229.68997192382812,
+          408.956787109375
+        ],
+        "observed_cell": [
+          14,
+          25
+        ],
+        "enters": false,
+        "trace": [
+          [
+            229.68997192382812,
+            408.956787109375
+          ],
+          [
+            229.68997192382812,
+            408.956787109375
+          ],
+          [
+            229.68997192382812,
+            408.956787109375
+          ]
+        ],
+        "screenshot": "new-H1-14-26-S.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "8cecd35b8c097182e7607b604a5378cfe9296f517cdcd7ad7bda40a82f601182",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 232.0,
+      "y": 0.0,
+      "z": 408.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-04": {
+    "plan": "new-H1-16-26-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-16-26-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            262,
+            408
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          16,
+          25
+        ],
+        "dir": "S",
+        "start_obs": [
+          264.0,
+          408.0
+        ],
+        "observed_end": [
+          261.6899719238281,
+          408.956787109375
+        ],
+        "observed_cell": [
+          16,
+          25
+        ],
+        "enters": false,
+        "trace": [
+          [
+            261.6899719238281,
+            408.956787109375
+          ],
+          [
+            261.6899719238281,
+            408.956787109375
+          ],
+          [
+            261.6899719238281,
+            408.956787109375
+          ]
+        ],
+        "screenshot": "new-H1-16-26-S.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "c15766921ec42c3de2fe4366982bd54644b92e20fa58d998e018ee3ca869a82e",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 408.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-05": {
+    "plan": "new-H1-17-26-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-17-26-S": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            278,
+            408
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          17,
+          25
+        ],
+        "dir": "S",
+        "start_obs": [
+          280.0,
+          408.0
+        ],
+        "observed_end": [
+          277.6899719238281,
+          408.956787109375
+        ],
+        "observed_cell": [
+          17,
+          25
+        ],
+        "enters": false,
+        "trace": [
+          [
+            277.6899719238281,
+            408.956787109375
+          ],
+          [
+            277.6899719238281,
+            408.956787109375
+          ],
+          [
+            277.6899719238281,
+            408.956787109375
+          ]
+        ],
+        "screenshot": "new-H1-17-26-S.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "308ecc8956b592427f45769d115c70fff642f2de7b3327c1c3bdd27703435f80",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 280.0,
+      "y": 0.0,
+      "z": 408.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-06": {
+    "plan": "new-H1-13-27-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-27-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            441
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          27
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          440.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          442.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          27
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            442.30992126464844
+          ],
+          [
+            200.956787109375,
+            442.30992126464844
+          ],
+          [
+            200.956787109375,
+            442.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-27-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "632ec96a0de82689d420e95bf8ced573905ad18da5d29f872adaf5b310748edf",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 440.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-07": {
+    "plan": "new-H1-13-28-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-28-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            457
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          28
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          456.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          458.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          28
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            458.30992126464844
+          ],
+          [
+            200.956787109375,
+            458.30992126464844
+          ],
+          [
+            200.956787109375,
+            458.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-28-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "6820935d1dab64405c47674e118499939ae48b38be4f2fb18edd1778d1317c23",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 456.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-08": {
+    "plan": "new-H1-13-29-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-29-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            473
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          29
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          472.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          474.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          29
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            474.30992126464844
+          ],
+          [
+            200.956787109375,
+            474.30992126464844
+          ],
+          [
+            200.956787109375,
+            474.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-29-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "7aabdd9b0da769239c4685e355c35437e440df562f612172f7c943703ca7fb9b",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 472.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-09": {
+    "plan": "new-H1-17-29-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-17-29-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            264,
+            470
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          16,
+          29
+        ],
+        "dir": "E",
+        "start_obs": [
+          264.0,
+          472.0
+        ],
+        "observed_end": [
+          264.956787109375,
+          472.4618835449219
+        ],
+        "observed_cell": [
+          16,
+          29
+        ],
+        "enters": false,
+        "trace": [
+          [
+            264.956787109375,
+            472.4618835449219
+          ],
+          [
+            264.956787109375,
+            472.4618835449219
+          ],
+          [
+            264.956787109375,
+            472.4618835449219
+          ]
+        ],
+        "screenshot": "new-H1-17-29-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "ef3e79c9305c3b5e516634f6461af504ec6417c5a2b2dbd9ccac00f144d47d34",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 264.0,
+      "y": 0.0,
+      "z": 472.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-10": {
+    "plan": "new-H1-13-30-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-30-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            489
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          30
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          488.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          490.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          30
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            490.30992126464844
+          ],
+          [
+            200.956787109375,
+            490.30992126464844
+          ],
+          [
+            200.956787109375,
+            490.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-30-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "5139a72d190555bf09d7e33fd2dd775be90a75b08a0bebc3dbc7f037823fa194",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 488.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-11": {
+    "plan": "new-H1-13-31-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "new-H1-13-31-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            200,
+            505
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          31
+        ],
+        "dir": "E",
+        "start_obs": [
+          200.0,
+          504.0
+        ],
+        "observed_end": [
+          200.956787109375,
+          506.30992126464844
+        ],
+        "observed_cell": [
+          12,
+          31
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.956787109375,
+            506.30992126464844
+          ],
+          [
+            200.956787109375,
+            506.30992126464844
+          ],
+          [
+            200.956787109375,
+            506.30992126464844
+          ]
+        ],
+        "screenshot": "new-H1-13-31-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "0080dcf44ae7537163ea08764d6bbfe90358986755d1793a877e181368ebf74c",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 504.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-12": {
+    "plan": "ground-23-18-N",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-23-18-N": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            376,
+            280
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          23,
+          18
+        ],
+        "dir": "N",
+        "start_obs": [
+          376.0,
+          296.0
+        ],
+        "observed_end": [
+          376.0,
+          285.4990997314453
+        ],
+        "observed_cell": [
+          23,
+          17
+        ],
+        "enters": true,
+        "trace": [
+          [
+            376.0,
+            285.4990997314453
+          ]
+        ],
+        "screenshot": "ground-23-18-N.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "9d44fb87ab8cb30e599c69b0b2e0ed555df4d36299023a205bae2cf457ee51e5",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 376.0,
+      "y": 0.0,
+      "z": 296.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-13": {
+    "plan": "ground-22-21-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-22-21-E": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            376,
+            344
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          22,
+          21
+        ],
+        "dir": "E",
+        "start_obs": [
+          360.0,
+          344.0
+        ],
+        "observed_end": [
+          370.5007781982422,
+          344.0
+        ],
+        "observed_cell": [
+          23,
+          21
+        ],
+        "enters": true,
+        "trace": [
+          [
+            370.5007781982422,
+            344.0
+          ]
+        ],
+        "screenshot": "ground-22-21-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "8669c7d8901101bc4b0795a182665509bbc3b546d7eca94fdf4330d2529b2134",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 360.0,
+      "y": 0.0,
+      "z": 344.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-14": {
+    "plan": "ground-24-22-NE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-24-22-NE": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            408,
+            343
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "failed",
+        "cell": [
+          24,
+          22
+        ],
+        "dir": "NE",
+        "start_obs": [
+          392.0,
+          360.0
+        ],
+        "observed_end": [
+          397.2972869873047,
+          354.7024383544922
+        ],
+        "observed_cell": [
+          24,
+          22
+        ],
+        "enters": false,
+        "trace": [
+          [
+            397.2972869873047,
+            354.7024383544922
+          ],
+          [
+            397.2972869873047,
+            354.7024383544922
+          ],
+          [
+            397.2972869873047,
+            354.7024383544922
+          ]
+        ],
+        "screenshot": "ground-24-22-NE.png",
+        "model_agrees": false
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "c4b3da3738ce9d3d2198101f9c71dd0ee12217ce04cb5baf3029a3e4da107f10",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 0,
+      "failed": 1,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [
+      "ground-24-22-NE"
+    ],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 392.0,
+      "y": 0.0,
+      "z": 360.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-15": {
+    "plan": "ground-26-12-SW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-26-12-SW": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            407,
+            216
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          26,
+          12
+        ],
+        "dir": "SW",
+        "start_obs": [
+          424.0,
+          200.0
+        ],
+        "observed_end": [
+          409.1491394042969,
+          214.85012817382812
+        ],
+        "observed_cell": [
+          25,
+          13
+        ],
+        "enters": true,
+        "trace": [
+          [
+            416.57456970214844,
+            207.42506408691406
+          ],
+          [
+            409.1491394042969,
+            214.85012817382812
+          ]
+        ],
+        "screenshot": "ground-26-12-SW.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "635df4b1bb22fc67aa529bd108f724f426e33d8f7cb4cfe9519ddca4606b2bcb",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 424.0,
+      "y": 0.0,
+      "z": 200.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-16": {
+    "plan": "ground-9-24-SE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-9-24-SE": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            168,
+            408
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          9,
+          24
+        ],
+        "dir": "SE",
+        "start_obs": [
+          152.0,
+          392.0
+        ],
+        "observed_end": [
+          166.85012817382812,
+          406.8501281738281
+        ],
+        "observed_cell": [
+          10,
+          25
+        ],
+        "enters": true,
+        "trace": [
+          [
+            159.42506408691406,
+            399.42506408691406
+          ],
+          [
+            166.85012817382812,
+            406.8501281738281
+          ]
+        ],
+        "screenshot": "ground-9-24-SE.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "014269ed6034b22d10baf39dc05a62e5b56088b0ebc9dc9fd235512c3adf2e65",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 152.0,
+      "y": 0.0,
+      "z": 392.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-17": {
+    "plan": "ground-39-30-NW",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-39-30-NW": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            615,
+            471
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          39,
+          30
+        ],
+        "dir": "NW",
+        "start_obs": [
+          632.0,
+          488.0
+        ],
+        "observed_end": [
+          617.1491394042969,
+          473.1491394042969
+        ],
+        "observed_cell": [
+          38,
+          29
+        ],
+        "enters": true,
+        "trace": [
+          [
+            624.5745697021484,
+            480.57456970214844
+          ],
+          [
+            617.1491394042969,
+            473.1491394042969
+          ]
+        ],
+        "screenshot": "ground-39-30-NW.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "90bfca00ffb6fbf02297ebb142cb39d058f7cf8697dd2cf45cb2374b7b4009f8",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 632.0,
+      "y": 0.0,
+      "z": 488.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-18": {
+    "plan": "ground-8-33-W",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-8-33-W": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            120,
+            536
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          8,
+          33
+        ],
+        "dir": "W",
+        "start_obs": [
+          136.0,
+          536.0
+        ],
+        "observed_end": [
+          125.49909973144531,
+          536.0
+        ],
+        "observed_cell": [
+          7,
+          33
+        ],
+        "enters": true,
+        "trace": [
+          [
+            125.49909973144531,
+            536.0
+          ]
+        ],
+        "screenshot": "ground-8-33-W.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "8105c8390ff1b34e35675472899998aa4f8bcae965584ad6d775e8a351aca406",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 136.0,
+      "y": 0.0,
+      "z": 536.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-19": {
+    "plan": "ground-42-19-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-42-19-E": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            696,
+            312
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "pass",
+        "status": "passed",
+        "cell": [
+          42,
+          19
+        ],
+        "dir": "E",
+        "start_obs": [
+          680.0,
+          312.0
+        ],
+        "observed_end": [
+          690.5007781982422,
+          312.0
+        ],
+        "observed_cell": [
+          43,
+          19
+        ],
+        "enters": true,
+        "trace": [
+          [
+            690.5007781982422,
+            312.0
+          ]
+        ],
+        "screenshot": "ground-42-19-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "f1e0254b41287f7b7895ec8125154eb86a3f5beaac790615b4083abfad131103",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 680.0,
+      "y": 0.0,
+      "z": 312.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-20": {
+    "plan": "ground-23-5-E",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-23-5-E": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            376,
+            89
+          ],
+          "results": [
+            "blocked",
+            "slide"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          23,
+          5
+        ],
+        "dir": "E",
+        "start_obs": [
+          376.0,
+          88.0
+        ],
+        "observed_end": [
+          376.956787109375,
+          90.30992126464844
+        ],
+        "observed_cell": [
+          23,
+          5
+        ],
+        "enters": false,
+        "trace": [
+          [
+            376.956787109375,
+            90.30992126464844
+          ],
+          [
+            376.956787109375,
+            90.30992126464844
+          ],
+          [
+            376.956787109375,
+            90.30992126464844
+          ]
+        ],
+        "screenshot": "ground-23-5-E.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "fa58f7a3e20fdc9c704a9040748d830c5850139b4b9f2fe82cde59bbd8dd802c",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 376.0,
+      "y": 0.0,
+      "z": 88.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-21": {
+    "plan": "ground-3-3-SE",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-3-3-SE": {
+        "predicted": {
+          "enters": false,
+          "final_px": [
+            56,
+            56
+          ],
+          "results": [
+            "blocked"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          3,
+          3
+        ],
+        "dir": "SE",
+        "start_obs": [
+          56.0,
+          56.0
+        ],
+        "observed_end": [
+          56.0,
+          56.0
+        ],
+        "observed_cell": [
+          3,
+          3
+        ],
+        "enters": false,
+        "trace": [
+          [
+            56.0,
+            56.0
+          ],
+          [
+            56.0,
+            56.0
+          ],
+          [
+            56.0,
+            56.0
+          ]
+        ],
+        "screenshot": "ground-3-3-SE.png",
+        "model_agrees": true
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "a1b0ceb2b9470fe05b1e82eb5b66ce725c1359748d010f5ad5ce8f6e5943e98d",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 56.0,
+      "y": 0.0,
+      "z": 56.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "probe-22": {
+    "plan": "ground-12-20-S",
+    "map": "Field_FabCaerVareth",
+    "probes": {
+      "ground-12-20-S": {
+        "predicted": {
+          "enters": true,
+          "final_px": [
+            200,
+            344
+          ],
+          "results": [
+            "clear"
+          ]
+        },
+        "expect": "blocked",
+        "status": "passed",
+        "cell": [
+          12,
+          20
+        ],
+        "dir": "S",
+        "start_obs": [
+          200.0,
+          328.0
+        ],
+        "observed_end": [
+          200.0,
+          328.24993896484375
+        ],
+        "observed_cell": [
+          12,
+          20
+        ],
+        "enters": false,
+        "trace": [
+          [
+            200.0,
+            328.24993896484375
+          ],
+          [
+            200.0,
+            328.24993896484375
+          ],
+          [
+            200.0,
+            328.24993896484375
+          ]
+        ],
+        "screenshot": "ground-12-20-S.png",
+        "model_agrees": false
+      }
+    },
+    "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+    "identity": {
+      "schema": 2,
+      "plan_sha256": "943cf59e9a7de4e3db98462a1bda8631413185d8577ff81da17f6ae0359bbd54",
+      "map_sha256": "42a40245c9814e8fd3034c72d58b307b9aefd880bf95bad31ae5edea9215a865",
+      "mode": "diagnostic",
+      "rom_sha256": "7dc88d3a7188f0ff2495795e68f7955276f96c0f86f030be6635f7fef6eb7094",
+      "elf_sha256": "3db2c3e2e0810a683e714428f252148b8561dd7f2475b53e93f962875ad795a9",
+      "base_save_sha256": "47f5413e4eabce403fa65d92f267d5835a029dfb6ead8c19ffc3fc281e18b7bd"
+    },
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "coverage": {
+      "planned": 1,
+      "tested": 1,
+      "untested": []
+    },
+    "model_disagreements": [
+      "ground-12-20-S"
+    ],
+    "boot_state": {
+      "flags": {},
+      "scene": 295,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 584,
+      "x": 200.0,
+      "y": 0.0,
+      "z": 328.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 30,
+      "ppMax": 13,
+      "hp": 30,
+      "pp": 13,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  }
+}

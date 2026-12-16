@@ -1,0 +1,208 @@
+{
+  "name": "Port Veylan lodging door, paid rest and save diagnostic",
+  "requires_symbols": [
+    "SceneId_NorthroadVeylanLodging",
+    "MsgVeylanLodgingKeeper"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      152,
+      424
+    ],
+    "coins": 80,
+    "injure": {
+      "hp": 17,
+      "pp": 4
+    }
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "coins": 80,
+        "hp": 17,
+        "pp": 4
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        344
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        312,
+        280
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "lodging-exterior"
+    },
+    {
+      "walk_to": [
+        312,
+        216
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        312,
+        194
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadVeylanLodging"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanLodging",
+        "coins": 80,
+        "hp": 17,
+        "pp": 4
+      }
+    },
+    {
+      "shot": "lodging-arrival"
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadVeylanLodging"
+    },
+    {
+      "walk_to": [
+        152,
+        156
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadVeylanLodging"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "keeper-dialogue"
+    },
+    {
+      "until": {
+        "coins": 68
+      },
+      "press": "A",
+      "max": 12,
+      "wait": 0.8,
+      "hold": 0.12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanLodging",
+        "coins": 68,
+        "hp": "max",
+        "pp": "max"
+      }
+    },
+    {
+      "wait": 12
+    },
+    {
+      "shot": "after-rest"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadVeylanLodging"
+    },
+    {
+      "walk_to": [
+        88,
+        200
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadVeylanLodging"
+    },
+    {
+      "walk_to": [
+        88,
+        240
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "coins": 68,
+        "hp": "max",
+        "pp": "max"
+      }
+    },
+    {
+      "shot": "reciprocal-door"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "coins": 68,
+        "hp": "max",
+        "pp": "max"
+      }
+    },
+    {
+      "shot": "after-reload"
+    }
+  ]
+}

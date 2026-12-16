@@ -1,0 +1,36 @@
+{
+  "name": "R474 isolated powered instruments diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryAscent",
+    "entrance": 1,
+    "xz": [
+      392,
+      232
+    ],
+    "flags": [
+      "0xcea",
+      "0xb94"
+    ],
+    "clear": [
+      "0xbd5"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryAscent",
+        "flags": {
+          "0xb94": 1
+        },
+        "height": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "powered-floor"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Round204 optional infirmary
+13265	MsgGaolInfirmaryPrisoner	The ward door is open,\nbut I cannot walk far.\nMy leg is still bad.{end_wait}
+13266	MsgGaolInfirmaryGuide	Strike the stone ram\nfrom the south. The\nshort passage may open.{end_wait}
+13267	MsgGaolInfirmaryMind	If I can reach the\nworkroom, I can rest.\nNo more stairs today.{end_wait}
+13268	MsgGaolInfirmaryOpened	The ram shifts into\nits socket. The nearby\niron gate lifts.{end_wait}
+13269	MsgGaolInfirmaryFree	You opened it?\nThen I can reach the\nworkroom without stairs.{end_wait}
+13270	MsgGaolInfirmaryRest	I can rest here.\nThank you for coming\nback for me.{end_wait}
+13271	MsgGaolInfirmaryRam	The ram is jammed.\nIts socket lies to\nthe north.{end_wait}

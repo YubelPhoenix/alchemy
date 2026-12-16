@@ -1,0 +1,45 @@
+SECTIONS
+{
+    .text 0x2008000 :
+    {
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/entry.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/scene_tables.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/script0.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/script1.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/script2.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/scene_events.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/setup.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/prepare.o"(.text)
+        "*/games/tla/src/field/common/scene_set_arrival_flags.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/lightmod.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x020082c8)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/lightset.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x0200845c)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/dist.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x02008674)
+        "*/resource_69a_overlay.o"(.text.x02008834)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/s090c.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x020089ac)
+        "*/resource_69a_overlay.o"(.text.x02008b3c)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/light.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/lightcue.o"(.text)
+        "*/games/tla/src/field/common/object/set_sprite_priority.o"(.text)
+        "*/games/tla/src/field/common/effect/move.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/s0f3c.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/s1104.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x02009230)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/s1474.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x0200956c)
+        "*/games/tla/src/field/common/effect/advance_motion.o"(.text)
+        "*/resource_69a_overlay.o"(.text.x02009704)
+        "*/resource_69a_overlay.o"(.text.x0200989c)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/s194c.o"(.text)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/import.o"(.text)
+        "*/games/tla/src/graphics/field/cached_a.o"(.rodata)
+        "*/games/tla/src/graphics/field/cached_b.o"(.rodata)
+        "*/games/tla/src/graphics/field/cached_c.o"(.rodata)
+        "*/games/tla/src/scene/jupiter_lighthouse_room_1/data.o"(.data)
+    }
+    .bss : { "*/resource_69a_overlay.o"(.bss) }
+    /DISCARD/ : { *(.ARM.attributes) *(.comment) *(.note*) }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "sol-04112-04114-native",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SolSanctumStatue",
+    "entrance": 4,
+    "xz": [
+      576,
+      136
+    ],
+    "flags": [
+      "0x812",
+      "0x809",
+      "0x802"
+    ],
+    "clear": [
+      "0x109",
+      "0x30b",
+      "0x818",
+      "0x80f"
+    ]
+  },
+  "steps": [
+    {
+      "until": {
+        "flags": {
+          "0x30b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "shot": "kraden-explanation-complete"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x30b": 1
+        }
+      }
+    }
+  ]
+}

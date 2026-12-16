@@ -1,0 +1,92 @@
+{
+  "id": "veylan_medical",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_veylan_dispatch.inc",
+  "flags": [
+    "delivered"
+  ],
+  "messages": {
+    "offer": "The mainland sent a Vial? Our rescue crews need it. May I take it now?",
+    "missing": "The medicine is missing. A replacement Vial will do.",
+    "later": "Keep it safe until you can spare it.",
+    "received": "This will go aboard the next rescue boat. Here is payment for the freight.",
+    "after": "The rescue boat has its medicine. Now we can tend the injured on the water."
+  },
+  "npcs": [
+    {
+      "name": "dockhand",
+      "table": "sNorthroadPortVeylanTriggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "flag": "delivered"
+          },
+          "script": [
+            {
+              "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_TRIAL"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_OWNED"
+              },
+              {
+                "flag": "FLAG_ASHFALL_NAVAL_EAST_DOCK"
+              },
+              {
+                "flag": "FLAG_VEYLAN_DISPATCH_REWARDED"
+              },
+              {
+                "flag": "FLAG_VEYLAN_MEDICAL_LOADED"
+              },
+              {
+                "not_flag": "FLAG_ASHFALL_NAVAL_BEACH"
+              }
+            ]
+          },
+          "script": [
+            {
+              "if": {
+                "has_item": "ITEM_VIAL"
+              },
+              "then": [
+                {
+                  "ask": "offer",
+                  "yes": [
+                    {
+                      "take_item": "ITEM_VIAL"
+                    },
+                    {
+                      "give_coins": 100,
+                      "once_flag": "delivered"
+                    },
+                    {
+                      "say": "received"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "say": "later"
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "say": "missing"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

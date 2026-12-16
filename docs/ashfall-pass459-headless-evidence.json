@@ -1,0 +1,181 @@
+{
+  "prior_records": 1207,
+  "summary": {
+    "total": 1222,
+    "included_report_bytes": 968,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 888,
+      "failed": 305,
+      "running": 29
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence. Pass459 Parish TLA art 1158\u20131160: exact-build connected hearing and two local traversal/visual captures. Rejected preview and initial bank invocation retained separately. Pass459 wage retry/QoL 1161\u20131169: eight exact-build native diagnostic passes, one input-limit failure retained; cursor trace and build logs supplementary. Historical archives remain required. Pass459 closure verification 1170\u20131174: initial Waystation inventory assertion failure retained, corrected 95-step route, Altmiller 136-step puzzle, 21-step actual-save Draught and 12-step rescue (diagnostic relocation). Broad host run interrupted; no suite pass claimed. Pass459 hard-gate verification 1175\u20131177: fresh Survey guardian victory and reward reload; Ossuary earned gallery/register then byte-exact Continue into actual guardian, Spirit Armlet and crypt Vigil Ring. Prior archives required; not natural campaign starts. Pass459 Vale walkthrough: all new route reports retained, ten successful byte-exact native segments from blank cartridge through first Felix rescue scene; full prologue still open. Pass459 offline headless regression: exact prior ROM; all local report JSON and screenshots, saves and logs preserved in this incremental archive. Garet chain from blank cartridge; separate existing-save and diagnostic combat fixtures not full campaign acceptance. Legacy Lamakan fixture failure retained; pre-Reveal fixture passes. Claude CI artifacts separately retrieved; no same-build Qt comparison."
+  },
+  "new_records": [
+    {
+      "index": 1208,
+      "sha256": "106c01d521a0f393514645c32aacfe8bdfd17b84ad46f27c8bc7336b1f4da6fc",
+      "scenario": "natural-storm-menu-save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain/000/report.json",
+      "error": null,
+      "evidence_tier": "natural new game from blank cartridge (no supplied save or patched state)"
+    },
+    {
+      "index": 1209,
+      "sha256": "7df17452e5578bb31f83a777a658c23435b845413679ea3b7aa5b1226405cbc6",
+      "scenario": "natural-storm-house-to-east-path",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain/001/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1210,
+      "sha256": "8ac4b591a2aaf82eac9be45a4ea18710dd08e2a0f2cb2fcf1c6e1153844768aa",
+      "scenario": "natural-storm-garet-join-trigger",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain/002/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1211,
+      "sha256": "2b8a76d0129eda5c9c04752c8e3802f898ef407915deecd4a17121fe8e978c6d",
+      "scenario": "natural-storm-menu-save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain-final/000/report.json",
+      "error": null,
+      "evidence_tier": "natural new game from blank cartridge (no supplied save or patched state)"
+    },
+    {
+      "index": 1212,
+      "sha256": "05d77d957c5f7e4829fccad68778cd3032070fb4e38230c136d705275ae3d53d",
+      "scenario": "natural-storm-house-to-east-path",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain-final/001/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1213,
+      "sha256": "0447442496a09b45ad886e180c47285829e44b6c1e60277d1cc087bb2ec834c3",
+      "scenario": "natural-storm-garet-join-trigger",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/garet-chain-final/002/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1214,
+      "sha256": "97e758c44e1bc722573c8e0bc8a1ef6810b7ae87c8dd9c6efdf7e0deed89aaef",
+      "scenario": "lamakan-guard-victory",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/lamakan-field-battle-rerun/report.json",
+      "error": "battle did not start (leader at start {'facing': 16384, 'x': 136.0, 'z': 280.0}, after entry {'facing': 49152, 'x': 136.0, 'z': 277.0}, facing taps [16384, 8192, 0, 57344, 49152])",
+      "evidence_tier": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)"
+    },
+    {
+      "index": 1215,
+      "sha256": "2ab44fcb033db5578af51c263c8a11ac4ba736746af2ccbdcfd7744bcd9c2585",
+      "scenario": "lamakan-reveal-guard-victory",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/lamakan-reveal-field-battle/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)"
+    },
+    {
+      "index": 1216,
+      "sha256": "4908ec35b694bf4c28e422a1dd61fc08b09a4194b6544ffd211ce1e10d9d7fda",
+      "scenario": "Pass458 Lamakan revealed trail direct approach, exact guard victory, clues and save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/lamakan-scenario/report.json",
+      "error": null,
+      "evidence_tier": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression"
+    },
+    {
+      "index": 1217,
+      "sha256": "baf87a9d9db7ef5efd4c2c8ff57bbf048561cf476838d6d451ee815433371647",
+      "scenario": "Pass458 Lamakan revealed trail direct approach, exact guard victory, clues and save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/lamakan-scenario-final/report.json",
+      "error": null,
+      "evidence_tier": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression"
+    },
+    {
+      "index": 1218,
+      "sha256": "20f5d7e3804146a33f828c2ab43045efc8de4dfe1d14ee312315a05d5f1a449e",
+      "scenario": "Pass459 Ossuary earned register to guardian and crypt rewards (byte-exact Continue)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/ossuary-earned-headless/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1219,
+      "sha256": "e52d611a76d8829d9fda483199368f7ce3b03001df7a38be4f0349f0a7a1877c",
+      "scenario": "vale-cottage-first-monster",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/vale-first-battle/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1220,
+      "sha256": "67e1b6349047f4bbddc844f34ea8db5152c08b8b427c7bf1e1bad48ac505b079",
+      "scenario": "vale-cottage-first-monster",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/vale-first-final/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1221,
+      "sha256": "c3ddf4430012cf84642865a51b7ac6510e5f7f971378b1481d30500ceb06c3f0",
+      "scenario": "Vale cottage second consecutive victory (headless regression)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/vale-second-battle/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1222,
+      "sha256": "9d404a8caaa87ac0a71af8323a2b91b11084969becdcc2144ca3f1ee23e87184",
+      "scenario": "Vale cottage second consecutive victory (headless regression)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "campaignforge-evidence/vale-second-final/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    }
+  ]
+}

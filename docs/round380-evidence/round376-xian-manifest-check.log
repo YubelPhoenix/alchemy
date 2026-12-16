@@ -1,0 +1,3 @@
+   0.0s  ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD says MsgWeyardXianManifestQuestion
+   2.5s  ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD asks MsgWeyardXianManifestChoice: yes -> 1 beats, no -> 1 beats (longer branch timed)
+about 7.5 s; ok

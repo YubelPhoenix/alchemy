@@ -1,0 +1,68 @@
+{
+  "name": "aqueduct-feedback-west",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductGallery",
+    "entrance": 1,
+    "xz": [
+      248,
+      424
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf2"
+    ],
+    "clear": [
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7",
+      "0xaf8",
+      "0xb3a"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "walk_to": [
+        264,
+        384
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_AqueductGallery"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.3,
+      "max": 4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "notice-feedback"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf2": 1
+        }
+      }
+    }
+  ]
+}

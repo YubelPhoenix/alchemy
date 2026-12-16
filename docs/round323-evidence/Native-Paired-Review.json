@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checkpoints": 12,
+  "controller_events": 208,
+  "walk_receipts": 6,
+  "rom_sha256": "6446e1a0ece2a8b3ebfa5557188e275bed0259ebe26ee82125ec2525c51fa16a",
+  "elf_sha256": "15e749fc782d95c2a20f01aba0f69fe61d44b71695441f4663c637c53d3d3fc1",
+  "scope": "scoped native traversal and collision, not puzzle or full audit"
+}

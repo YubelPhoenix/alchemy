@@ -1,0 +1,76 @@
+{
+  "name": "R413 south-cliff",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      312,
+      432
+    ],
+    "flags": [
+      "0xa22",
+      "0xcfa",
+      "0x873",
+      "0x89f",
+      "0x8e2",
+      "0x3",
+      "0x881",
+      "0xa20",
+      "0xa21",
+      "0xa3f",
+      "0xbc5",
+      "0xbc8",
+      "0xbcb"
+    ],
+    "clear": [
+      "0x909",
+      "0x895",
+      "0x87a",
+      "0x950",
+      "0xa0f",
+      "0xbbf",
+      "0x8fd",
+      "0x8b9",
+      "0xa24"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "34": false,
+          "35": false
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        312,
+        408
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "shot": "point-0"
+    },
+    {
+      "walk_to": [
+        312,
+        392
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "shot": "point-1"
+    }
+  ]
+}

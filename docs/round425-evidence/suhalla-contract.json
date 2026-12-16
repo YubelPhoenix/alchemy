@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "suhalla full dialogue path review",
+  "scene": "suhalla.c",
+  "function": "Suhalla_KegareRoadExchange",
+  "event_plans": [
+    "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-east.json",
+    "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-north.json",
+    "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-south.json",
+    "tools/ashfall_devkit/scene/plans/round362-kegare-suhalla-west.json"
+  ],
+  "silent_returns": 1,
+  "silent_reason": "Opening availability guard before dialogue; verify actual model count."
+}

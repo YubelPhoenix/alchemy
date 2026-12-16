@@ -1,0 +1,258 @@
+{
+  "name": "Rescued branch: Vale earned adult opening extended control-return check",
+  "note": "Byte-exact continuation of earned native Felix-to-plaza route, real mayor/strongman/Jenna sequence. No patched state.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x841": 1,
+          "0x842": 0,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        164,
+        1276
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        164,
+        1329
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1361
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1398
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        154,
+        1430
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        83,
+        1427
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        95,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        114,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        137,
+        1379
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        152,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        448,
+        1393
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 2
+    },
+    {
+      "until": {
+        "scene": 510,
+        "flags": {
+          "0x842": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "shot": "travelers-battle-earned"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "start_seconds": 15,
+        "max_seconds": 150,
+        "settle": 6
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x834": 0,
+          "0x841": 1,
+          "0x842": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 450,
+      "reject_menu": true,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x834": 0,
+          "0x841": 1,
+          "0x842": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "adult-vale-earned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x834",
+          "0x841",
+          "0x842",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x834": 0,
+          "0x841": 1,
+          "0x842": 1,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    }
+  ]
+}

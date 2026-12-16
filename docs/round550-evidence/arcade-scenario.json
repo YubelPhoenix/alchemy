@@ -1,0 +1,259 @@
+{
+  "name": "R550 lower civic passage",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      392,
+      520
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 388,
+          "max": 396
+        },
+        "z": {
+          "min": 516,
+          "max": 524
+        }
+      }
+    },
+    {
+      "shot": "south-approach"
+    },
+    {
+      "walk_to": [
+        392,
+        488
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "south-column-line"
+    },
+    {
+      "walk_to": [
+        392,
+        472
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 388,
+          "max": 396
+        },
+        "z": {
+          "min": 468,
+          "max": 476
+        }
+      }
+    },
+    {
+      "shot": "under-arch"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x96f",
+          "0x89f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 388,
+          "max": 396
+        },
+        "z": {
+          "min": 468,
+          "max": 476
+        }
+      }
+    },
+    {
+      "shot": "arch-reloaded"
+    },
+    {
+      "walk_to": [
+        392,
+        440
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "north-of-arch"
+    },
+    {
+      "walk_to": [
+        392,
+        392
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "lower-stair"
+    },
+    {
+      "walk_to": [
+        392,
+        344
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ]
+      }
+    },
+    {
+      "shot": "upper-terrace"
+    },
+    {
+      "walk_to": [
+        392,
+        392
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "height": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        440
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        392,
+        520
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "height": [
+          0,
+          2
+        ],
+        "x": {
+          "min": 388,
+          "max": 396
+        },
+        "z": {
+          "min": 516,
+          "max": 524
+        }
+      }
+    },
+    {
+      "shot": "south-return"
+    },
+    {
+      "walk_to": [
+        344,
+        520
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        328,
+        496
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "west-side-path"
+    },
+    {
+      "walk_to": [
+        344,
+        456
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        392,
+        440
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "shot": "west-north-return"
+    }
+  ]
+}

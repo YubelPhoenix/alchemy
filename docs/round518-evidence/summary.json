@@ -1,0 +1,487 @@
+{
+  "baseline_commit": "549b1dfb05",
+  "vanilla_sha1": "5c4695205413df7db52b9a184815a07783999971",
+  "ashfall_checkpoint": "ef201c677c7b6dbf522fb3cf526ca66dc29931ad",
+  "classification": "checksum-matched vanilla versus Ashfall, same seeded party and two world-map routes, different enemy formations; not matched combat workload",
+  "runs": {
+    "ashfall-original": {
+      "rom_sha256": "67518ba5c33b7d5a5cd7f348c9fc2298bc4fdd90f784ce35e5459fe614d03ad0",
+      "elf_sha256": "f752fed14f563a265e3948df34d95a8722ae17ce49e13e68058510cecba5a521",
+      "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+      "probe_sha256": "d6639ba4c3d0a22bd3ef12c560cdb37e119d77ad07085de346b5baa6399affc9",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 102,
+        "xz": [
+          5530,
+          1902
+        ],
+        "coins": 120,
+        "flags": [
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x845",
+          "0xa9e",
+          "0x881",
+          "0x3",
+          "0x873"
+        ],
+        "clear": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3b",
+          "0xb3c",
+          "0xb3d",
+          "0x160",
+          "0x161",
+          "0x162",
+          "0x163",
+          "0x15f"
+        ]
+      },
+      "party": {
+        "active": true,
+        "formation": 195,
+        "party": [
+          {
+            "hp_max": 45,
+            "pp_max": 16,
+            "hp": 45,
+            "pp": 16,
+            "unit": 0
+          },
+          {
+            "hp_max": 43,
+            "pp_max": 16,
+            "hp": 43,
+            "pp": 16,
+            "unit": 1
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 161,
+            "pp_max": 19,
+            "hp": 161,
+            "pp": 19,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "held_timing": {
+        "samples": 601,
+        "emulated_frames": 600,
+        "engine_frames": 599,
+        "missed_engine_frames": 1,
+        "vblank_delta": 600,
+        "max_sample_gap": 1
+      },
+      "active_timing": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3504,
+        "missed_engine_frames": 113,
+        "vblank_delta": 3617,
+        "max_sample_gap": 8
+      },
+      "active_diagnostics": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3504,
+        "clock_ticks": 3617,
+        "max_sample_gap": 8,
+        "hardware_mismatch_samples": 144,
+        "full_brightness_mismatch_samples": 22,
+        "max_grade_delta": 5,
+        "max_eligible_grade_delta": 4,
+        "final_grade_delta": 0,
+        "ambient_result_samples": {
+          "committed": 9,
+          "not_ready": 322,
+          "busy": 127,
+          "hardware_owned": 19
+        },
+        "skipped_samples": []
+      },
+      "status": "failed",
+      "held_ok": false,
+      "active_ok": false,
+      "control_measurement_complete": null,
+      "ending": "timeout",
+      "actual_commands": [
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack"
+      ]
+    },
+    "ashfall-vault": {
+      "rom_sha256": "67518ba5c33b7d5a5cd7f348c9fc2298bc4fdd90f784ce35e5459fe614d03ad0",
+      "elf_sha256": "f752fed14f563a265e3948df34d95a8722ae17ce49e13e68058510cecba5a521",
+      "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+      "probe_sha256": "d6639ba4c3d0a22bd3ef12c560cdb37e119d77ad07085de346b5baa6399affc9",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 102,
+        "xz": [
+          5795,
+          1555
+        ],
+        "coins": 120,
+        "flags": [
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x845",
+          "0xa9e",
+          "0x881",
+          "0x3",
+          "0x873"
+        ],
+        "clear": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3b",
+          "0xb3c",
+          "0xb3d",
+          "0x160",
+          "0x161",
+          "0x162",
+          "0x163",
+          "0x15f"
+        ]
+      },
+      "party": {
+        "active": true,
+        "formation": 7,
+        "party": [
+          {
+            "hp_max": 45,
+            "pp_max": 16,
+            "hp": 45,
+            "pp": 16,
+            "unit": 0
+          },
+          {
+            "hp_max": 43,
+            "pp_max": 16,
+            "hp": 43,
+            "pp": 16,
+            "unit": 1
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 20,
+            "pp_max": 0,
+            "hp": 20,
+            "pp": 0,
+            "unit": 0
+          },
+          {
+            "hp_max": 23,
+            "pp_max": 0,
+            "hp": 23,
+            "pp": 0,
+            "unit": 1
+          }
+        ],
+        "sequence_result": 0
+      },
+      "held_timing": {
+        "samples": 601,
+        "emulated_frames": 600,
+        "engine_frames": 599,
+        "missed_engine_frames": 1,
+        "vblank_delta": 600,
+        "max_sample_gap": 1
+      },
+      "active_timing": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3522,
+        "missed_engine_frames": 95,
+        "vblank_delta": 3617,
+        "max_sample_gap": 8
+      },
+      "active_diagnostics": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3522,
+        "clock_ticks": 3617,
+        "max_sample_gap": 8,
+        "hardware_mismatch_samples": 86,
+        "full_brightness_mismatch_samples": 0,
+        "max_grade_delta": 4,
+        "max_eligible_grade_delta": 3,
+        "final_grade_delta": 0,
+        "ambient_result_samples": {
+          "committed": 5,
+          "not_ready": 383,
+          "busy": 89
+        },
+        "skipped_samples": []
+      },
+      "status": "failed",
+      "held_ok": false,
+      "active_ok": false,
+      "control_measurement_complete": null,
+      "ending": "timeout",
+      "actual_commands": [
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack"
+      ]
+    },
+    "vanilla-original": {
+      "rom_sha256": "c14f1151897e8d73f25ffdd67e21eebb6dc57973ff2458872ee89fa9060aaca1",
+      "elf_sha256": "594f10264a79180ea1a93b18f18e31cf8c14ce7f4a0906f57c2d4c97289084c3",
+      "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+      "probe_sha256": "d6639ba4c3d0a22bd3ef12c560cdb37e119d77ad07085de346b5baa6399affc9",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 102,
+        "xz": [
+          5530,
+          1902
+        ],
+        "coins": 120,
+        "flags": [
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x845",
+          "0xa9e",
+          "0x881",
+          "0x3",
+          "0x873"
+        ],
+        "clear": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3b",
+          "0xb3c",
+          "0xb3d",
+          "0x160",
+          "0x161",
+          "0x162",
+          "0x163",
+          "0x15f"
+        ]
+      },
+      "party": {
+        "active": true,
+        "formation": 180,
+        "party": [
+          {
+            "hp_max": 45,
+            "pp_max": 16,
+            "hp": 45,
+            "pp": 16,
+            "unit": 0
+          },
+          {
+            "hp_max": 43,
+            "pp_max": 16,
+            "hp": 43,
+            "pp": 16,
+            "unit": 1
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 131,
+            "pp_max": 0,
+            "hp": 131,
+            "pp": 0,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "held_timing": {
+        "samples": 601,
+        "emulated_frames": 600,
+        "engine_frames": 598,
+        "missed_engine_frames": 2,
+        "vblank_delta": 600,
+        "max_sample_gap": 1
+      },
+      "active_timing": {
+        "samples": 309,
+        "emulated_frames": 2339,
+        "engine_frames": 2285,
+        "missed_engine_frames": 54,
+        "vblank_delta": 2339,
+        "max_sample_gap": 8
+      },
+      "active_diagnostics": {
+        "samples": 309,
+        "emulated_frames": 2339,
+        "engine_frames": 2285,
+        "missed_engine_frames": 54,
+        "vblank_delta": 2339,
+        "max_sample_gap": 8,
+        "skipped_samples": []
+      },
+      "status": "passed",
+      "held_ok": null,
+      "active_ok": false,
+      "control_measurement_complete": true,
+      "ending": "defeat",
+      "actual_commands": [
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "psy:0"
+      ]
+    },
+    "vanilla-vault": {
+      "rom_sha256": "c14f1151897e8d73f25ffdd67e21eebb6dc57973ff2458872ee89fa9060aaca1",
+      "elf_sha256": "594f10264a79180ea1a93b18f18e31cf8c14ce7f4a0906f57c2d4c97289084c3",
+      "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae",
+      "probe_sha256": "d6639ba4c3d0a22bd3ef12c560cdb37e119d77ad07085de346b5baa6399affc9",
+      "start": {
+        "mode": "diagnostic",
+        "scene": "SceneId_WorldMap",
+        "entrance": 102,
+        "xz": [
+          5795,
+          1555
+        ],
+        "coins": 120,
+        "flags": [
+          "0x96f",
+          "0x89f",
+          "0x8e2",
+          "0x845",
+          "0xa9e",
+          "0x881",
+          "0x3",
+          "0x873"
+        ],
+        "clear": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3b",
+          "0xb3c",
+          "0xb3d",
+          "0x160",
+          "0x161",
+          "0x162",
+          "0x163",
+          "0x15f"
+        ]
+      },
+      "party": {
+        "active": true,
+        "formation": 20,
+        "party": [
+          {
+            "hp_max": 45,
+            "pp_max": 16,
+            "hp": 45,
+            "pp": 16,
+            "unit": 0
+          },
+          {
+            "hp_max": 43,
+            "pp_max": 16,
+            "hp": 43,
+            "pp": 16,
+            "unit": 1
+          }
+        ],
+        "enemies": [
+          {
+            "hp_max": 36,
+            "pp_max": 0,
+            "hp": 36,
+            "pp": 0,
+            "unit": 0
+          }
+        ],
+        "sequence_result": 0
+      },
+      "held_timing": {
+        "samples": 601,
+        "emulated_frames": 600,
+        "engine_frames": 598,
+        "missed_engine_frames": 2,
+        "vblank_delta": 600,
+        "max_sample_gap": 1
+      },
+      "active_timing": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3516,
+        "missed_engine_frames": 101,
+        "vblank_delta": 3617,
+        "max_sample_gap": 8
+      },
+      "active_diagnostics": {
+        "samples": 477,
+        "emulated_frames": 3617,
+        "engine_frames": 3516,
+        "missed_engine_frames": 101,
+        "vblank_delta": 3617,
+        "max_sample_gap": 8,
+        "skipped_samples": []
+      },
+      "status": "passed",
+      "held_ok": null,
+      "active_ok": false,
+      "control_measurement_complete": true,
+      "ending": "timeout",
+      "actual_commands": [
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack",
+        "psy:0",
+        "attack"
+      ]
+    }
+  },
+  "baseline_full_commit": "549b1dfb0580f24b4d73b32f654695343c0fca6f"
+}

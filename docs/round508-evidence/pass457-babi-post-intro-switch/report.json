@@ -1,0 +1,644 @@
+{
+  "scenario": "Pass457 Truth Door post-introduction diagnostic (witness obtained by talk)",
+  "rom_sha256": "6abc9bb655ae5a026e6a79153b7c95bbc7ca01aa2baf70e4cab4a672a8863f6c",
+  "elf_sha256": "6eb30f4bb4c3ed4ec84c4456a641b42bbc89b755ae6d7bb0db195a7e055730ef",
+  "scenario_sha256": "746719652aaab164a13767e0f859e1b4cddad353aeb76d1ade3b5921c7d81c31",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      328,
+      352
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f",
+      "0x988"
+    ],
+    "clear": [
+      "0x989",
+      "0xac7",
+      "0x985"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_BabiLighthouseStoneDoor",
+          "flags": {
+            "0x989": 0,
+            "0xac7": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x989": 0,
+          "0xac7": 0
+        },
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 328.0,
+        "y": 0.0,
+        "z": 352.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.22,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "witness-clue"
+      },
+      "file": "witness-clue.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "flags": {
+            "0xac7": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.8,
+        "max": 12,
+        "shots": true
+      },
+      "presses": 2
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_BabiLighthouseStoneDoor",
+          "flags": {
+            "0x989": 0,
+            "0xac7": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x989": 0,
+          "0xac7": 1
+        },
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 869,
+        "x": 328.0,
+        "y": 0.0,
+        "z": 342.5021667480469,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "witness-recorded"
+      },
+      "file": "witness-recorded.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "free": true,
+        "wait": 0.7,
+        "max": 12
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          304,
+          304
+        ],
+        "tol": 5,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 174,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 2124,
+        "x": 321.7681579589844,
+        "y": 0.0,
+        "z": 341.7561950683594,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          174,
+          328,
+          343
+        ],
+        [
+          174,
+          328,
+          343
+        ],
+        [
+          174,
+          328,
+          343
+        ],
+        [
+          174,
+          323,
+          343
+        ],
+        [
+          174,
+          323,
+          342
+        ],
+        [
+          174,
+          323,
+          342
+        ],
+        [
+          174,
+          323,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          322,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ],
+        [
+          174,
+          329,
+          342
+        ]
+      ],
+      "file": "FAIL-8.png",
+      "ok": false
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/repo/tools/ashfall_devkit/runner/scenarios/pass457-babi-post-intro-switch.json",
+  "status": "failed",
+  "current_step": {
+    "index": 8,
+    "step": {
+      "walk_to": [
+        304,
+        304
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 174,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 893,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 342.5021667480469,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 174,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 328.0,
+    "y": 0.0,
+    "z": 352.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 7,
+    "state": {
+      "flags": {},
+      "scene": 174,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 893,
+      "x": 328.0,
+      "y": 0.0,
+      "z": 342.5021667480469,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "trace": [
+    [
+      174,
+      328,
+      343
+    ],
+    [
+      174,
+      328,
+      343
+    ],
+    [
+      174,
+      328,
+      343
+    ],
+    [
+      174,
+      323,
+      343
+    ],
+    [
+      174,
+      323,
+      342
+    ],
+    [
+      174,
+      323,
+      342
+    ],
+    [
+      174,
+      323,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      322,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ],
+    [
+      174,
+      329,
+      342
+    ]
+  ],
+  "error": "walk_to did not reach (304,304) within 5: (321.8,341.8)"
+}

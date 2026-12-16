@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "status": "static_pass",
+  "name": "R348 detached clock save inventory and coins",
+  "inputs": {
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save.h": "29ae0b637b7635f7949734f6aa05740405518cc11883896ae083e52764882bc2",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/save_block.h": "b239aced1ddd20d5a405d26bcd5d694b3dbb7f49da7225988ceff72fa444d4c1",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/include/flags.h": "3d999edfc83b825927dec30903c993cf1bb19ba3edad43ad559ce70be433e260",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/runtime/runtime/save.c": "1f179c931fbafea80a77f483b8ad64c07ec1c9ced57925747e95a7c8af360cf8",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/window/screens/save.c": "254cb01cd9f461a92f913f38759ac51a16dd20b6f0c0e79c3d8ae7ce5a7eee8c",
+    "/tmp/ashfall-r325-recovered.F3RRC3/games/tbs/src/system/ewram.s": "39bb18a6553c28980c19f23c6f6baee6a611f337dd6b5449a42dfd97295f7487",
+    "/mnt/data/r348-atmosphere/Native-recheck/night/diagnostic.sav": "d20093f15dbd16d8657b91a8a31632cccfc84a981cab4e16de88bf26377b4fa6",
+    "/mnt/data/r348-atmosphere/Native-recheck/night/native-save-0.sav": "86aaa579fef48d6cbda624c9789f49f4f8376048805a9ba1ff779dfa2fbafc22"
+  },
+  "checks": {
+    "before": {
+      "sectors": [
+        {
+          "sector": 6,
+          "record": 0,
+          "counter": 1,
+          "checksum_valid": true
+        },
+        {
+          "sector": 12,
+          "record": 3,
+          "counter": 1,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            6,
+            12
+          ],
+          "counters": [
+            1,
+            1
+          ],
+          "play_time": 4607,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 295,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "after": {
+      "sectors": [
+        {
+          "sector": 0,
+          "record": 0,
+          "counter": 2,
+          "checksum_valid": true
+        },
+        {
+          "sector": 14,
+          "record": 3,
+          "counter": 2,
+          "checksum_valid": true
+        }
+      ],
+      "files": {
+        "0": {
+          "sectors": [
+            0,
+            14
+          ],
+          "counters": [
+            2,
+            2
+          ],
+          "play_time": 5829,
+          "coins": 0,
+          "build_stamp": 31454,
+          "scene": 295,
+          "entrance": 1,
+          "restart_scene": 8
+        }
+      },
+      "warnings": [],
+      "errors": []
+    }
+  },
+  "errors": [],
+  "contract": {
+    "preserve_coins": true,
+    "preserve_inventory": true
+  },
+  "native_status": "unverified",
+  "migration_acceptance": "not_evaluated"
+}

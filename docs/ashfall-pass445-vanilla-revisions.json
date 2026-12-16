@@ -1,0 +1,63 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "a5fec6ee15",
+  "replacements": [
+    {
+      "id": "06713",
+      "context": "MsgXianInteriorsMerchantsSellSilkItIsLike",
+      "original": "Merchants sell silk. It is\\nlike a carnival. It\\nwill be sad to miss it.{end_wait}",
+      "revised": "The silk market used to\\nfeel like a festival.{page_break}I miss the people, not\\njust the money.{end_wait}",
+      "reason": "Farm worker remembers commerce as a community gathering."
+    },
+    {
+      "id": "06718",
+      "context": "MsgXianInteriorsFeizhiSaidTheDesertBecameEvil",
+      "original": "Feizhi said the desert\\nbecame evil.{end_wait}",
+      "revised": "Feizhi warned us that\\nLamakan had changed.{page_break}What else has she seen\\nthat she cannot tell us?{end_wait}",
+      "reason": "Mind Read conveys fear without changing Feizhi\u2019s warning."
+    },
+    {
+      "id": "06719",
+      "context": "MsgXianInteriorsTheDesertWasVeryHotNow",
+      "original": "The desert was very hot.\\nNow it is hotter...\\nNo one can survive it.{end_wait}",
+      "revised": "Lamakan was always hot.\\nNow I fear the heat\\nwill kill anyone there.{end_wait}",
+      "reason": "Retains escalating desert danger as the resident\u2019s thought."
+    },
+    {
+      "id": "06758",
+      "context": "MsgXianInteriorsIWasInjuredByRocksOn",
+      "original": "I was injured by rocks\\non my way from\\nLama Temple.{page_break}I am sad my training\\ncould not help me.{end_wait}",
+      "revised": "Rocks fell on me coming\\nback from Lama Temple.{page_break}All those years of\\ntraining, and I could\\nnot save myself.{end_wait}",
+      "reason": "Hsu reflects on helplessness, preserving injury and route."
+    },
+    {
+      "id": "06764",
+      "context": "MsgXianInteriorsIWasInjuredByBouldersOn",
+      "original": "I was injured by boulders\\non my way from\\nLama Temple.{page_break}I am sad my training\\ncould not help me.{end_wait}",
+      "revised": "The rocks fell on me\\ncoming from Lama Temple.{page_break}I thought my training\\nwould keep me safe.\\nI was wrong.{end_wait}",
+      "reason": "Parallel rescue branch preserves the same fact and regret."
+    },
+    {
+      "id": "06759",
+      "context": "MsgXianInteriorsFeizhisPredictionCameTrueNowI",
+      "original": "Feizhi's prediction\\ncame true.{page_break}Now, I believe she\\ncan foresee things.{end_wait}",
+      "revised": "Feizhi saw what would\\nhappen before any of us.{page_break}I believe her now.\\nI should have listened.{end_wait}",
+      "reason": "Feh acknowledges her foresight without introducing a new power."
+    },
+    {
+      "id": "06765",
+      "context": "MsgXianInteriorsFeizhisPredictionCameTrueNowIBelieve",
+      "original": "Feizhi's prediction\\ncame true.{page_break}Now, I believe she\\ncan foresee things.{end_wait}",
+      "revised": "Feizhi saw the danger\\nbefore it happened.{page_break}I believe she can see\\nwhat lies ahead of us.{end_wait}",
+      "reason": "Parallel branch preserves Feh\u2019s recognition of foresight."
+    }
+  ],
+  "appended_ids": [
+    12635,
+    12636,
+    12637,
+    12638,
+    12639,
+    12640
+  ]
+}

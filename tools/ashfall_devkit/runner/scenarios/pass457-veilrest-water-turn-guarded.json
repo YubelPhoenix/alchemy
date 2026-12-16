@@ -1,0 +1,215 @@
+{
+  "name": "Pass457 Veilrest well and kitchen: full north turn and native persistence (menu-guarded)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      280,
+      352
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xafa",
+      "0xafb"
+    ],
+    "clear": [
+      "0xafc",
+      "0xafd",
+      "0xaeb",
+      "0xaf9"
+    ],
+    "coins": 20
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 0,
+          "0xafd": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "well-draw"
+    },
+    {
+      "free": true,
+      "max": 80,
+      "wait": 1.2,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 80,
+      "wait": 1.2,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        360,
+        352
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        360,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        392,
+        232
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "walk_to": [
+        392,
+        184
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestKitchen"
+      }
+    },
+    {
+      "walk_to": [
+        72,
+        184
+      ],
+      "tol": 5,
+      "budget": 24
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "delivery"
+    },
+    {
+      "free": true,
+      "max": 80,
+      "wait": 1.2,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 80,
+      "wait": 1.2,
+      "hold": 0.25,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {}
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestKitchen",
+        "flags": {
+          "0xafa": 1,
+          "0xafb": 1,
+          "0xafc": 1,
+          "0xafd": 1
+        }
+      }
+    }
+  ]
+}

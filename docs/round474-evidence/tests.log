@@ -1,0 +1,47 @@
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/tla_moonlight.py:67: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pal = list(Image.open(labels[row[1]]).convert('RGB').getdata())
+
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py: 12 warnings
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py: 6 warnings
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/tla_moonlight.py:71: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    art.append((im.width, [v&15 for v in im.getdata()]))
+
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_desert.py:31: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    with Image.open(labels[key]) as im:art.append((im.width,[v&15 for v in im.getdata()]))
+
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_desert.py:32: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return dict(header=hd,layers=layers,mt=t.viewer.table((p/'metatiles.tsv').read_text(),['u16']*4),cells=cells,palette=list(Image.open(labels[row[1]]).convert('RGB').getdata()),art=art)
+
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ascent_regeneration
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py::test_ladder_art_matches_projected_landings_and_actor_priority
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py::test_maintenance_export
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_ascent.py:141: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pal=list(Image.open(out/'palette.png').convert('RGB').getdata())
+
+tools/ashfall_devkit/map_factory/test_observatory_ascent.py: 9600 warnings
+tools/ashfall_devkit/map_factory/test_observatory_maintenance.py: 4800 warnings
+  /mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/map_factory/observatory_ascent.py:153: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    pix=Image.new('RGBA',(8,8));pix.putdata([(*pal[(w>>12)*16+(v&15)],255) if v&15 else (0,0,0,0) for v in tile.getdata()]);plane.paste(pix,(x*16+i%2*8,y*16+i//2*8))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 passed, 14439 warnings in 4.97s

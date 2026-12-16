@@ -1,0 +1,149 @@
+{
+  "name": "gondowan-search-readback",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 0,
+    "xz": [
+      440,
+      1288
+    ],
+    "flags": [
+      "0x9a0",
+      "0x9b0",
+      "0x96f",
+      "0x89f"
+    ],
+    "clear": [
+      "0x1b7",
+      "0x9b5"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "until": {
+        "dialogue": "open",
+        "flags": {
+          "0x9b5": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "search-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-00"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-01"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-02"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-03"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-04"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-05"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-06"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-07"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-08"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-09"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-10"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "search-page-11"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaDesertSouth",
+        "flags": {
+          "0x9b5": 1
+        }
+      }
+    }
+  ]
+}

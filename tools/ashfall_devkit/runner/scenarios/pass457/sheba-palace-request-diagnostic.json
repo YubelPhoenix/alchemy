@@ -1,0 +1,85 @@
+{
+  "name": "sheba-palace-request-diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiPalace",
+    "entrance": 45,
+    "xz": [
+      600,
+      766
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8e5"
+    ],
+    "clear": [
+      "0x962",
+      "0x950",
+      "0xb78",
+      "0xb79"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgWeyardShebaRequestAccept"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BabiPalace",
+        "flags": {
+          "0xb78": 0,
+          "0xb79": 0
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.22,
+      "wait": 1.2
+    },
+    {
+      "shot": "opening"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb78": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.4,
+      "wait": 0.9,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "accepted"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb78": 1,
+          "0xb79": 0
+        },
+        "coins": 100
+      }
+    }
+  ],
+  "note": "Diagnostic: seeded palace room before Babi rescue. Ordinary controller talk and default yes."
+}

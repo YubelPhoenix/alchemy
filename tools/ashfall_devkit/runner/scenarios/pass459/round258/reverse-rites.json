@@ -1,0 +1,218 @@
+{
+  "name": "reverse-rites",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF1",
+    "entrance": 1,
+    "xz": [
+      600,
+      600
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF1",
+        "flags": {
+          "0xba8": 0,
+          "0xba9": 0,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        432
+      ],
+      "map": "fab_sepulcher_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "western-oath"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF1",
+        "flags": {
+          "0xba8": 0,
+          "0xba9": 1,
+          "0xbaa": 0,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        632,
+        464
+      ],
+      "map": "fab_sepulcher_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "eastern-oath"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.35,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF1",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        120
+      ],
+      "map": "fab_sepulcher_f1",
+      "avoid": [
+        [
+          39,
+          27
+        ],
+        [
+          12,
+          25
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "shot": "descent-open"
+    },
+    {
+      "until": {
+        "scene": "SceneId_NorthroadSepulcherF2"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.7,
+      "max": 32
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        }
+      }
+    }
+  ]
+}

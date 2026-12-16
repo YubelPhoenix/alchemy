@@ -1,0 +1,91 @@
+{
+ "name": "alderwatch_decline",
+ "note": "cursor RIGHT = No on the offer",
+ "requires_symbols": [
+  "MsgHerbRunOffer"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AlderwatchItemShop",
+  "entrance": 1,
+  "xz": [
+   72,
+   184
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ],
+  "coins": 100
+ },
+ "steps": [
+  {
+   "walk_to": [
+    72,
+    140
+   ],
+   "tol": 5,
+   "budget": 25
+  },
+  {
+   "walk_to": [
+    145,
+    170
+   ],
+   "tol": 8,
+   "budget": 50
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "talk to the herbalist started"
+  },
+  {
+   "press": "A",
+   "wait": 0.9,
+   "times": 3
+  },
+  {
+   "shot": "offer"
+  },
+  {
+   "press": "RIGHT",
+   "wait": 0.5
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "shot": "declined"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 0,
+     "0xa6b": 0,
+     "0xa6c": 0
+    },
+    "coins": 100,
+    "dialogue": "closed"
+   },
+   "label": "declined: nothing given, no flags"
+  }
+ ]
+}

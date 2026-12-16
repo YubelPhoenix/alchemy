@@ -1,0 +1,234 @@
+{
+  "profile": "full_sdk",
+  "source_before": {
+    "head": "cbb0d111cc6027f6720891c105dd42d8b5643c4a",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {},
+    "games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29"
+  },
+  "source_after": {
+    "head": "cbb0d111cc6027f6720891c105dd42d8b5643c4a",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "untracked_hashes": {},
+    "games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29",
+    "frozen_games_tree": "6035e1b89aa7836903e2976dcd7ac11c5a0f9f29"
+  },
+  "source_changed": false,
+  "missing_static_kinds": [],
+  "missing_gates": [],
+  "changed_inputs": [],
+  "preflight_problems": [],
+  "static_status": "unverified",
+  "pipeline_status": "unverified",
+  "native_status": "unverified",
+  "author_acceptance": "not_evaluated",
+  "release_status": "not_evaluated",
+  "manifest_sha256": "3c3215161b294171c5930b66472024c833096b6abe2a1354f22d5e3451b4f53b",
+  "stages": [
+    {
+      "id": "settlement",
+      "kind": "map",
+      "status": "unverified",
+      "results": [
+        {
+          "exit": 2,
+          "reason": null,
+          "status": "unverified"
+        },
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "puzzle",
+      "kind": "quest",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "event",
+      "kind": "event",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "battle",
+      "kind": "battle",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        },
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "kind": "world",
+      "status": "unverified",
+      "results": [
+        {
+          "exit": 2,
+          "reason": null,
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "collision",
+      "kind": "collision",
+      "status": "unverified",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "quest_contract",
+      "kind": "quest_contract",
+      "status": "unverified",
+      "results": [
+        {
+          "exit": null,
+          "reason": "timeout",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "visual_pixels",
+      "kind": "visual_pixels",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "narrative",
+      "kind": "narrative",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "kind": "environment",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "progression",
+      "kind": "progression",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "native_boot",
+      "kind": "native_boot",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "kind": "save",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "native_scenario",
+      "kind": "native_scenario",
+      "status": "static_pass",
+      "results": [
+        {
+          "exit": 0,
+          "reason": null,
+          "status": "static_pass"
+        }
+      ]
+    },
+    {
+      "id": "editor",
+      "kind": "editor_registration",
+      "status": "blocked",
+      "results": []
+    },
+    {
+      "id": "native",
+      "kind": "native",
+      "status": "blocked",
+      "results": []
+    },
+    {
+      "id": "visual",
+      "kind": "visual",
+      "status": "blocked",
+      "results": []
+    },
+    {
+      "id": "author",
+      "kind": "author",
+      "status": "blocked",
+      "results": []
+    }
+  ]
+}

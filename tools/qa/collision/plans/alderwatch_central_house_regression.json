@@ -1,0 +1,91 @@
+{
+  "name": "central_house_repair_regression",
+  "map": "alderwatch/exterior",
+  "start": {
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "navigation": "terrain-route",
+  "probes": [
+    {
+      "name": "central_20_21_W",
+      "from": [
+        20,
+        21
+      ],
+      "dir": "W",
+      "expect": "pass"
+    },
+    {
+      "name": "central_19_21_W",
+      "from": [
+        19,
+        21
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "central_19_21_E",
+      "from": [
+        19,
+        21
+      ],
+      "dir": "E",
+      "expect": "pass"
+    },
+    {
+      "name": "central_20_22_W",
+      "from": [
+        20,
+        22
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "central_20_23_W",
+      "from": [
+        20,
+        23
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "central_20_24_W",
+      "from": [
+        20,
+        24
+      ],
+      "dir": "W",
+      "expect": "pass"
+    },
+    {
+      "name": "central_19_24_W",
+      "from": [
+        19,
+        24
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    },
+    {
+      "name": "central_19_24_E",
+      "from": [
+        19,
+        24
+      ],
+      "dir": "E",
+      "expect": "pass"
+    }
+  ],
+  "limits": {
+    "total_s": 130,
+    "probe_s": 18,
+    "presses": 8
+  }
+}

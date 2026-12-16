@@ -1,0 +1,16 @@
+{
+ "name": "AqueductGallery_EventforgeDemo",
+ "doc": "Eventforge demo, NOT wired into any scene: the leader notices the gallery gauge.\nUses existing messages only; no new dialogue.",
+ "map": "aqueductgallery",
+ "actors": ["ACTOR_PARTY_LEADER"],
+ "beats": [
+  {"wait": 10},
+  {"emote": "ACTOR_PARTY_LEADER", "kind": "QUESTION"},
+  {"camera": [248, 200]},
+  {"wait": 30},
+  {"face": "ACTOR_PARTY_LEADER", "dir": "NORTH"},
+  {"say": "ACTOR_PARTY_LEADER", "msg": "MsgWeyardAqueductGauge"},
+  {"anim": "ACTOR_PARTY_LEADER", "name": "NOD"},
+  {"camera": "leader"}
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "status": "applied",
+ "journal": "/mnt/data/ashfall-recovery/r403-narrative-subset/out/mapfab_journal/integrate-gaol_detention-1797229988.json",
+ "rows": {
+  "gaol_detention": 297
+ },
+ "files": [
+  "games/tbs/objects.tsv",
+  "games/tbs/src/field/maps.c",
+  "games/tbs/src/map/fab_gaol_detention/blend.tsv",
+  "games/tbs/src/map/fab_gaol_detention/map.s",
+  "games/tbs/src/map/fab_gaol_detention/map.txt",
+  "games/tbs/src/map/fab_gaol_detention/metatiles.tsv",
+  "games/tbs/src/map/fab_gaol_detention/shapes.tsv",
+  "games/tbs/src/map/fab_gaol_detention/tileset_anims.tsv",
+  "games/tbs/src/system/resource/directory.s"
+ ],
+ "maps": {
+  "gaol_detention": {
+   "row": 297,
+   "scenes": [],
+   "check": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability unverified",
+   "budget": 2188
+  }
+ },
+ "next": [
+  "make tbs-en (or push a dev/*-verify branch: CI builds it)",
+  "emulator scenario through the runner"
+ ]
+}

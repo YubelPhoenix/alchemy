@@ -1,0 +1,366 @@
+{
+  "name": "R296 detached landscape clusters",
+  "status": "static_pass",
+  "base_sha256": "c53d064c379f564368bc3f960dc8d3b07956b9d0634cb1dcfd40ec6e570aabe2",
+  "library_sha256": "400ecfafbc3d5ff11f943a806c1e286eee5e57aa74aed387278502f6aaeff12c",
+  "plan_sha256": "10c4000b0a0a64751028762a042e5c1c96c63326ae3d2d31da94786adaf7ebe5",
+  "attempts": [
+    {
+      "seed": 296,
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "seed": 296,
+  "recipe_sha256": "d5bb8b64ce267f847513b3f52342683e92c5ff8c53b63fe5c88001044e4fbd95",
+  "clusters": [
+    {
+      "id": "west_verge",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "at": [
+            3,
+            7
+          ],
+          "screen_at": [
+            3,
+            7
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+        },
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            3,
+            4
+          ],
+          "screen_at": [
+            3,
+            4
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "south_garden",
+      "placements": [
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            5,
+            28
+          ],
+          "screen_at": [
+            5,
+            28
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            4,
+            23
+          ],
+          "at": [
+            3,
+            25
+          ],
+          "screen_at": [
+            3,
+            25
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "37f10137166aedf8be86ccf9db993d48bde1c6d0f36e59c3e28119c7d36bb984"
+        }
+      ],
+      "distinct_donors": 2
+    },
+    {
+      "id": "south_grove",
+      "placements": [
+        {
+          "source": "map_119",
+          "origin": [
+            12,
+            7
+          ],
+          "at": [
+            26,
+            26
+          ],
+          "screen_at": [
+            26,
+            26
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              1,
+              3
+            ]
+          ],
+          "art": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "review_sha256": "02b69d570ad1ad3a49ecdbd4bca3072abd2f2c78147b9f4812be96b1bb30d8c6"
+        }
+      ],
+      "distinct_donors": 1
+    },
+    {
+      "id": "grove_understory",
+      "placements": [
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            25,
+            28
+          ],
+          "screen_at": [
+            25,
+            28
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        },
+        {
+          "source": "map_119",
+          "origin": [
+            2,
+            23
+          ],
+          "at": [
+            29,
+            28
+          ],
+          "screen_at": [
+            29,
+            28
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "6e1e496fc85393c8157b04ffecfbbfad6c6de4abfa5adf1daf4a4540024c3315"
+        },
+        {
+          "source": "map_093",
+          "origin": [
+            21,
+            19
+          ],
+          "at": [
+            32,
+            28
+          ],
+          "screen_at": [
+            32,
+            28
+          ],
+          "elevation": 0,
+          "solid": [
+            [
+              0,
+              0
+            ]
+          ],
+          "art": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "review_sha256": "898e86592630d3b57b90bc21944e964f7b451da405031bf0d75eed0234a24461"
+        }
+      ],
+      "distinct_donors": 2
+    }
+  ],
+  "placements": 8,
+  "new_solid_cells": 8,
+  "reachable_before": 828,
+  "reachable_after": 820,
+  "ground_pixels_identical": true,
+  "ground_shapes_preserved": 1152,
+  "unplanned_upper_pixel_changes": 0,
+  "upper_pixel_changes": {
+    "1": 1052,
+    "2": 802
+  },
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 820,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 19,
+    "settlement": {
+      "entry_id": 1,
+      "unreachable_entrances": [],
+      "invalid_actor_anchors": [],
+      "undeclared_open_edges": [],
+      "invalid_declared_exits": [],
+      "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+      "unreachable_required_walk_cells": []
+    }
+  },
+  "composite_budget": {
+    "tiles": 358,
+    "tile_limit": 1024,
+    "palette_rows": 14,
+    "palette_limit": 14,
+    "source_rows": 20,
+    "colour_merge_steps": 0,
+    "sources": [
+      "alderwatch/exterior",
+      "map_031",
+      "map_093",
+      "map_106",
+      "map_119"
+    ],
+    "animated_tiles": 4,
+    "animation_frames_in_sheet_d": 0,
+    "unresolved_tile_words": 0,
+    "rows_beyond_map_palette": 0
+  }
+}

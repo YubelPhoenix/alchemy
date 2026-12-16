@@ -1,0 +1,193 @@
+{
+ "plan": "R497 desk-6-28-SW",
+ "map": "Field_FabGaolDetention",
+ "probes": {
+  "desk-6-28-SW": {
+   "predicted": {
+    "enters": false,
+    "final_px": [
+     96,
+     441
+    ],
+    "results": [
+     "slide"
+    ]
+   },
+   "expect": "blocked",
+   "status": "unverified",
+   "cell": [
+    7,
+    27
+   ],
+   "dir": "SW",
+   "start_obs": [
+    120.0,
+    440.0
+   ],
+   "samples": [
+    {
+     "x": 120.0,
+     "y": 0.0,
+     "z": 440.0,
+     "scene": 312,
+     "facing": 49152,
+     "dialogue": false
+    },
+    {
+     "x": 109.66543579101562,
+     "y": 0.0,
+     "z": 440.956787109375,
+     "scene": 312,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 99.16453552246094,
+     "y": 0.0,
+     "z": 440.956787109375,
+     "scene": 312,
+     "facing": 32768,
+     "dialogue": false
+    },
+    {
+     "x": 90.95748901367188,
+     "y": 0.0,
+     "z": 447.16090393066406,
+     "scene": 312,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 87.02235412597656,
+     "y": 0.0,
+     "z": 456.1904296875,
+     "scene": 312,
+     "facing": 16384,
+     "dialogue": false
+    },
+    {
+     "x": 84.45561218261719,
+     "y": 0.0,
+     "z": 465.8661804199219,
+     "scene": 312,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 77.03018188476562,
+     "y": 0.0,
+     "z": 473.29124450683594,
+     "scene": 312,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 69.60475158691406,
+     "y": 0.0,
+     "z": 480.71630859375,
+     "scene": 312,
+     "facing": 24576,
+     "dialogue": false
+    },
+    {
+     "x": 62.1793212890625,
+     "y": 0.0,
+     "z": 488.14137268066406,
+     "scene": 312,
+     "facing": 24576,
+     "dialogue": false
+    }
+   ],
+   "monitored_actors": [],
+   "actor_clearance_px": 16,
+   "observed_end": [
+    62.1793212890625,
+    488.14137268066406
+   ],
+   "observed_cell": [
+    3,
+    30
+   ],
+   "enters": null,
+   "trace": [
+    [
+     109.66543579101562,
+     440.956787109375
+    ],
+    [
+     99.16453552246094,
+     440.956787109375
+    ],
+    [
+     90.95748901367188,
+     447.16090393066406
+    ],
+    [
+     87.02235412597656,
+     456.1904296875
+    ],
+    [
+     84.45561218261719,
+     465.8661804199219
+    ],
+    [
+     77.03018188476562,
+     473.29124450683594
+    ],
+    [
+     69.60475158691406,
+     480.71630859375
+    ],
+    [
+     62.1793212890625,
+     488.14137268066406
+    ]
+   ],
+   "note": "inconclusive movement; not evidence of terrain collision"
+  }
+ },
+ "evidence": "diagnostic-emulator: patched-save START, ordinary-key movement, live actor coordinates; NOT natural progression, NOT hardware",
+ "identity": {
+  "schema": 2,
+  "plan_sha256": "a8eaf2edad8f474d1ee5d7a75005fdbe4ed26dee1d568bfd7000f865ff8bc65d",
+  "map_sha256": "3e69464a51e294574edc5f9b45cdf58bf4cb8ba9609d9f14665f359af362bc34",
+  "mode": "diagnostic",
+  "rom_sha256": "66d9f2ff121e6a602d5315e10f9b683d393be2ada90b31b45b0c1e6a15e2c5f9",
+  "elf_sha256": "7923bf78566ff4497a322f309c625f440a95216cc6c2b39652d3d6b0b5e96ad3",
+  "base_save_sha256": "9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae"
+ },
+ "backend": "headless",
+ "summary": {
+  "passed": 0,
+  "failed": 0,
+  "unverified": 1,
+  "observed": 0
+ },
+ "coverage": {
+  "planned": 1,
+  "tested": 0,
+  "untested": [
+   "desk-6-28-SW"
+  ]
+ },
+ "model_disagreements": [],
+ "boot_state": {
+  "flags": {},
+  "scene": 312,
+  "entrance": 1,
+  "sequence_result": 0,
+  "frame": 581,
+  "x": 120.0,
+  "y": 0.0,
+  "z": 440.0,
+  "facing": 49152,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 45,
+  "pp": 16,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+ }
+}

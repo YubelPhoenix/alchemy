@@ -1,0 +1,62 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      328,
+      600
+    ],
+    "flags": [
+      "0xbb9",
+      "0xb93",
+      "0xbd0",
+      "0xbd1",
+      "0xbd2"
+    ],
+    "clear": [
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        312,
+        504
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "Field_FabGaolDetention"
+    },
+    {
+      "press": "UP",
+      "hold": 0.045,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "flags": {
+          "0xbd2": 1,
+          "0xbd6": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-open"
+    }
+  ],
+  "name": "R495 legacy latch stays open without battle"
+}

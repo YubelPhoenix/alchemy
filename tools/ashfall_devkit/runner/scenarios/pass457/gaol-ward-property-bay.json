@@ -1,0 +1,98 @@
+{
+  "name": "gaol-ward-property-bay",
+  "note": "Native seeded ward release with controller traversal of changed storage bay; no natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolWard",
+    "entrance": 1,
+    "xz": [
+      104,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95"
+    ],
+    "clear": [
+      "0xa94"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "property-bay"
+    },
+    {
+      "walk_to": [
+        104,
+        264
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        72,
+        264
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "shot": "behind-cabinets"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "z": {
+          "min": 253,
+          "max": 267
+        }
+      }
+    },
+    {
+      "shot": "cabinet-collision"
+    },
+    {
+      "walk_to": [
+        104,
+        264
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        104,
+        232
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa95": 1
+        }
+      }
+    }
+  ]
+}

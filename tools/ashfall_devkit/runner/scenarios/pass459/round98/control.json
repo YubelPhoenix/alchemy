@@ -1,0 +1,84 @@
+{
+  "name": "Round98 throne audience no Suhalla victory",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      144
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa0e"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c",
+      "0xa02",
+      "0xa01"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "audience"
+    },
+    {
+      "walk_to": [
+        328,
+        128
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "shot": "dais-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 160,
+      "wait": 0.65,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 389,
+        "sequence_result": 0,
+        "flags": {
+          "0xa0c": 1,
+          "0x8dc": 0,
+          "0xa01": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "throne-pair-initialized"
+    }
+  ],
+  "note": "Diagnostic seeded victory or unearned control; no natural progression claim."
+}

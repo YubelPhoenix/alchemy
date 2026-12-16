@@ -1,0 +1,231 @@
+{
+  "name": "Gaol ward permanent release and reload",
+  "note": "Diagnostic evidence seeded; native release, traversal, selector retry and Save/Continue. Not natural quest acceptance.",
+  "requires_symbols": [
+    "SceneId_GaolWard",
+    "MsgWeyardGaolWardBothOpen"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolWard",
+    "entrance": 1,
+    "xz": [
+      264,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa92",
+      "0xaaa"
+    ],
+    "clear": [
+      "0xa93",
+      "0xa94",
+      "0xa95"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa92": 1,
+          "0xaaa": 1,
+          "0xa95": 0,
+          "0xa94": 0
+        }
+      }
+    },
+    {
+      "shot": "release-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.4
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa95": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.3,
+      "wait": 1,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa95": 1,
+          "0xa94": 0
+        }
+      }
+    },
+    {
+      "shot": "release-after"
+    },
+    {
+      "walk_to": [
+        248,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "shot": "west-open"
+    },
+    {
+      "walk_to": [
+        216,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        344,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "shot": "east-open"
+    },
+    {
+      "walk_to": [
+        216,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        232,
+        280
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa95": 1,
+          "0xa94": 0
+        }
+      }
+    },
+    {
+      "shot": "selector-locked-open"
+    },
+    {
+      "walk_to": [
+        216,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa95",
+          "0xa92",
+          "0xaaa"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa95": 1,
+          "0xa94": 0,
+          "0xa92": 1,
+          "0xaaa": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "shot": "west-after-continue"
+    },
+    {
+      "walk_to": [
+        216,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        344,
+        216
+      ],
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "shot": "east-after-continue"
+    }
+  ]
+}

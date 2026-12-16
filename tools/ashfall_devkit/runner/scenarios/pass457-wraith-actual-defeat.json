@@ -1,0 +1,98 @@
+{
+  "name": "Pass457 Wraith actual defeat in native Ritual Room, four-party 1 HP diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralRitual",
+    "entrance": 1,
+    "xz": [
+      136,
+      72
+    ],
+    "flags": [
+      "0x918",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x919",
+      "0x8f8",
+      "0x8f9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x918": 0,
+          "0x919": 0,
+          "0x8f8": 0,
+          "0x8f9": 0
+        },
+        "sequence_result": 1
+      }
+    },
+    {
+      "shot": "ritual-arrival"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.2
+    },
+    {
+      "shot": "wraith-intro"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 30,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 390,
+        "sequence_result": 0,
+        "flags": {
+          "0x918": 1,
+          "0x919": 0,
+          "0x8f9": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "wraith-battle-start"
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.3,
+      "times": 45
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.3,
+      "times": 2
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "sequence_result": -1,
+        "flags": {
+          "0x918": 0,
+          "0x919": 0,
+          "0x8f8": 0,
+          "0x8f9": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-return"
+    }
+  ]
+}

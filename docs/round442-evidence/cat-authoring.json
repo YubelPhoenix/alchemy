@@ -1,0 +1,21 @@
+{
+  "status": "static_pass",
+  "map_row": 280,
+  "constants": {
+    "CV_CAT_WEST": 488,
+    "CV_CAT_EAST": 552,
+    "CV_CAT_Z": 392,
+    "CV_CAT_SPRITE": 136,
+    "CV_CAT_IDLE": 1,
+    "CV_CAT_WALK": 2,
+    "CV_CAT_SPEED": 32768,
+    "CV_CAT_MIN_FREE": 10,
+    "CV_CAT_PAUSE_WEST": 96,
+    "CV_CAT_PAUSE_EAST": 144,
+    "CV_CAT_RADIUS": 14
+  },
+  "asset_sha256": "e54c75414acaeab841378284fb451d08598ec0a224badd13a83454bdc21a56e7",
+  "animation_sha256": "326a0438383b41e73bdc2416b56963a58d9f354557148202cabe3090da2a14c8",
+  "header_sha256": "4463bb97c3dc430489470887b8696da53f493ed391267c5cdf0e0b7e7e025990",
+  "runtime_status": "requires scene adapter"
+}

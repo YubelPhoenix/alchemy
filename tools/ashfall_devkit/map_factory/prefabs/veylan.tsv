@@ -1,0 +1,168 @@
+# Native Tolbi Docks donor art. New arrangement, no original map edits.
+terrain	grass	map_106	7	17	1	1
+terrain	path	map_106	2	15	1	1
+terrain	water	map_106	26	4	1	1	wall
+terrain	border	map_093	11	20	1	1	wall
+prefab	warehouse	map_106	12	4	8	8	building,exclude=0:0:3:1,exclude=4:0:4:1,exclude=0:1:2:1		4
+prefab	pier	map_106	18	12	10	15	dock		0
+prefab	coast_north	map_106	21	0	7	12	coast,exclude=0:0:1:5		0
+prefab	tree_grove	map_106	1	20	6	6	vegetation	ground	0
+terrain	water_11	map_106	26	4	1	1	wall
+terrain	water_12	map_106	27	4	1	1	wall
+terrain	water_53	map_106	26	5	1	1	wall
+terrain	water_54	map_106	27	5	1	1	wall
+# Pass428: ground-level landscaping, fenced supply yard, small clusters.
+terrain	grass	map_106	8	17	1	1
+terrain	grass	map_106	7	16	1	1
+prefab	cargo_pair	map_106	20	6	1	2	cargo		4
+prefab	fence_corner	map_106	4	11	6	2	fence		0
+prefab	red_tree	map_106	6	21	4	5	vegetation,exclude=2:0:2:1,exclude=3:4:1:1	ground	0
+prefab	flower_bank	map_106	6	19	2	2	vegetation		0
+prefab	rock_bank	map_106	8	19	2	2	vegetation		0
+prefab	shrub	map_106	2	17	1	1	vegetation		0
+# Pass457: native timber surfaces for a working freight yard and secondary berth.
+texture	timber	map_106	22	20	2	2	aligned		0
+texture	timber_cross	map_106	24	20	2	2	aligned		0
+prefab	pier_foot	map_106	20	24	2	1	dock		0
+# Kalay native town architecture, combined with Tolbi's maritime set.
+texture	cobble	map_093	6	16	4	2	aligned		0
+prefab	inn	map_093	15	10	6	7	building,inn,commercial		0
+prefab	well	map_093	27	15	3	3	well,civic		0
+prefab	palm	map_093	8	17	3	4	tree,vegetation	ground	0
+
+# Port Veylan residential expansion: complete native Kalay structures.
+prefab	house_small	map_093	2	7	4	6	building,house,residential		0
+prefab	house_east	map_093	24	20	5	6	building,house,residential		0
+prefab	house_dome	map_093	6	21	6	7	building,house,residential		0
+prefab	fence_h	map_093	2	22	4	1	fence		0
+prefab	jars	map_093	5	25	2	2	clutter	ground	0
+texture	coastal_ground	map_093	19	28	4	2			0
+texture	coastal_ground	map_093	22	18	4	2			0
+
+# Uninterrupted native lawn and road-edge tiles; no randomly scattered path fragments.
+terrain	lawn	map_093	11	20	1	1
+terrain	lawn	map_093	23	12	1	1
+terrain	lawn	map_093	1	5	1	1
+terrain	road_w	map_093	12	22	1	1
+terrain	road_e	map_093	15	24	1	1
+terrain	road_n	map_093	2	15	1	1
+terrain	road_s	map_093	6	18	1	1
+terrain	road_sand	map_093	0	15	1	1
+# Complete native stone terrace and stairs; reused from the established Harbor library.
+prefab	garden_cliff	map_093	9	6	2	3	cliff,terrace		0
+prefab	garden_stairs	map_093	12	6	4	3	stairs,terrace		0
+prefab	garden_fence_left	map_093	1	24	1	1	fence		0
+prefab	garden_fence_right	map_093	30	25	1	1	fence		0
+prefab	garden_fence_nw	map_093	1	22	1	1	fence		0
+prefab	garden_fence_rail	map_093	2	22	1	1	fence		0
+# Complete native edge variants from the uninterrupted Kalay street margins.
+terrain	verge_n	map_093	22	15	1	1
+terrain	verge_n	map_093	23	15	1	1
+terrain	verge_n	map_093	26	15	1	1
+terrain	verge_n	map_093	27	15	1	1
+terrain	verge_n	map_093	30	15	1	1
+terrain	verge_s	map_093	22	18	1	1
+terrain	verge_s	map_093	23	18	1	1
+terrain	verge_s	map_093	24	18	1	1
+terrain	verge_s	map_093	25	18	1	1
+terrain	verge_s	map_093	27	18	1	1
+terrain	verge_w	map_093	12	22	1	1
+terrain	verge_w	map_093	12	23	1	1
+terrain	verge_w	map_093	12	24	1	1
+terrain	verge_e	map_093	15	24	1	1
+terrain	verge_e	map_093	15	25	1	1
+terrain	verge_e	map_093	15	26	1	1
+terrain	verge_corner	map_093	23	25	1	1
+terrain	verge_corner	map_093	24	26	1	1
+prefab	boundary_fence_start	map_093	1	22	1	1	fence		0
+prefab	boundary_fence_end	map_093	6	22	1	1	fence		0
+
+# R248 native street transition swatches (layer zero only).
+prefab	ground_kalay_13_9	map_093	13	9	1	1	ground		0
+prefab	ground_kalay_14_9	map_093	14	9	1	1	ground		0
+prefab	ground_kalay_14_10	map_093	14	10	1	1	ground		0
+prefab	ground_kalay_13_11	map_093	13	11	1	1	ground		0
+prefab	ground_kalay_23_12	map_093	23	12	1	1	ground		0
+prefab	ground_kalay_3_13	map_093	3	13	1	1	ground		0
+prefab	ground_kalay_28_14	map_093	28	14	1	1	ground		0
+prefab	ground_kalay_14_15	map_093	14	15	1	1	ground		0
+prefab	ground_kalay_15_15	map_093	15	15	1	1	ground		0
+prefab	ground_kalay_26_15	map_093	26	15	1	1	ground		0
+prefab	ground_kalay_28_15	map_093	28	15	1	1	ground		0
+prefab	ground_kalay_1_16	map_093	1	16	1	1	ground		0
+prefab	ground_kalay_4_16	map_093	4	16	1	1	ground		0
+prefab	ground_kalay_5_16	map_093	5	16	1	1	ground		0
+prefab	ground_kalay_13_16	map_093	13	16	1	1	ground		0
+prefab	ground_kalay_26_16	map_093	26	16	1	1	ground		0
+prefab	ground_kalay_1_17	map_093	1	17	1	1	ground		0
+prefab	ground_kalay_3_17	map_093	3	17	1	1	ground		0
+prefab	ground_kalay_5_17	map_093	5	17	1	1	ground		0
+prefab	ground_kalay_11_18	map_093	11	18	1	1	ground		0
+prefab	ground_kalay_13_18	map_093	13	18	1	1	ground		0
+prefab	ground_kalay_15_18	map_093	15	18	1	1	ground		0
+prefab	ground_kalay_22_18	map_093	22	18	1	1	ground		0
+prefab	ground_kalay_24_18	map_093	24	18	1	1	ground		0
+prefab	ground_kalay_27_18	map_093	27	18	1	1	ground		0
+prefab	ground_kalay_13_19	map_093	13	19	1	1	ground		0
+prefab	ground_kalay_20_19	map_093	20	19	1	1	ground		0
+prefab	ground_kalay_11_20	map_093	11	20	1	1	ground		0
+prefab	ground_kalay_13_20	map_093	13	20	1	1	ground		0
+prefab	ground_kalay_14_20	map_093	14	20	1	1	ground		0
+prefab	ground_kalay_15_20	map_093	15	20	1	1	ground		0
+prefab	ground_kalay_12_21	map_093	12	21	1	1	ground		0
+prefab	ground_kalay_12_22	map_093	12	22	1	1	ground		0
+prefab	ground_kalay_23_23	map_093	23	23	1	1	ground		0
+prefab	ground_kalay_31_23	map_093	31	23	1	1	ground		0
+prefab	ground_kalay_15_24	map_093	15	24	1	1	ground		0
+prefab	ground_kalay_24_25	map_093	24	25	1	1	ground		0
+prefab	ground_kalay_12_26	map_093	12	26	1	1	ground		0
+prefab	ground_kalay_4_27	map_093	4	27	1	1	ground		0
+prefab	ground_kalay_5_27	map_093	5	27	1	1	ground		0
+prefab	ground_kalay_16_27	map_093	16	27	1	1	ground		0
+prefab	ground_kalay_17_27	map_093	17	27	1	1	ground		0
+prefab	ground_kalay_0_28	map_093	0	28	1	1	ground		0
+prefab	ground_kalay_9_28	map_093	9	28	1	1	ground		0
+prefab	ground_kalay_10_28	map_093	10	28	1	1	ground		0
+prefab	ground_kalay_16_28	map_093	16	28	1	1	ground		0
+prefab	ground_kalay_30_30	map_093	30	30	1	1	ground		0
+prefab	ground_kalay_5_31	map_093	5	31	1	1	ground		0
+prefab	ground_kalay_31_31	map_093	31	31	1	1	ground		0
+prefab	well_upper_clear	map_093	27	15	1	1	ground		0
+
+# R249 native foundation and terrace surfaces.
+prefab	finish_kalay_1_5	map_093	1	5	1	1	ground		0
+prefab	finish_kalay_21_12	map_093	21	12	1	1	ground		0
+prefab	finish_kalay_23_12	map_093	23	12	1	1	ground		0
+prefab	finish_kalay_0_0	map_093	0	0	1	1	ground		0
+prefab	finish_kalay_3_13	map_093	3	13	1	1	ground		0
+prefab	finish_kalay_22_15	map_093	22	15	1	1	ground		0
+prefab	finish_kalay_23_15	map_093	23	15	1	1	ground		0
+prefab	finish_kalay_13_15	map_093	13	15	1	1	ground		0
+prefab	finish_kalay_24_13	map_093	24	13	1	1	ground		0
+terrain	garden_shade_left	map_093	21	12	1	1
+terrain	garden_shade_right	map_093	23	12	1	1
+terrain	garden_grass_left	map_093	1	5	1	1
+terrain	garden_grass_right	map_093	23	12	1	1
+terrain	garden_grass_right2	map_093	3	13	1	1
+prefab	garden_kalay_flower	map_093	21	19	1	1	vegetation		0
+
+# R250 freight court composition.
+prefab	yard_kalay_16_18	map_093	16	18	1	1	ground		0
+prefab	yard_kalay_4_18	map_093	4	18	1	1	ground		0
+prefab	yard_kalay_5_18	map_093	5	18	1	1	ground		0
+prefab	yard_kalay_9_18	map_093	9	18	1	1	ground		0
+prefab	yard_kalay_11_18	map_093	11	18	1	1	ground		0
+prefab	yard_kalay_15_19	map_093	15	19	1	1	ground		0
+prefab	yard_kalay_1_5	map_093	1	5	1	1	ground		0
+prefab	yard_kalay_23_12	map_093	23	12	1	1	ground		0
+prefab	yard_kalay_3_13	map_093	3	13	1	1	ground		0
+prefab	yard_kalay_12_19	map_093	12	19	1	1	ground		0
+prefab	yard_rock	map_093	4	23	1	1	prop		0
+prefab	yard_pots	map_106	25	14	1	2	cargo		0
+prefab	yard_kalay_6_16	map_093	6	16	1	1	ground		0
+prefab	yard_kalay_6_17	map_093	6	17	1	1	ground		0
+
+# R253 contiguous native well court and loading approach.
+prefab	well_court_margin	map_093	25	14	6	5	ground		0
+prefab	loading_approach_paving	map_093	6	16	3	2	ground		0
+prefab	loading_approach_verge	map_093	22	18	3	1	ground		0

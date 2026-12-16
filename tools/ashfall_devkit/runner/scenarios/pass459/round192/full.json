@@ -1,0 +1,62 @@
+{
+  "name": "Round192 lower medicine cabinet full bag refusal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolServiceLower",
+    "entrance": 1,
+    "xz": [
+      392,
+      144
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa95",
+      "0xb8f"
+    ],
+    "clear": [
+      "0xb90"
+    ],
+    "shortcut_l": "0x8c",
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb8f": 1,
+          "0xb90": 0
+        },
+        "item_count": {
+          "0xbc": 0
+        }
+      }
+    },
+    {
+      "shot": "full-bag"
+    }
+  ]
+}

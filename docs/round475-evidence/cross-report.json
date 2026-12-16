@@ -1,0 +1,155 @@
+{
+  "scenario": "R475 Eldermere field ground contact",
+  "rom_sha256": "2f86ddf5ac4ee2dd7daffc9a9745367915e722fd83fd56e49b28a1ba5961e382",
+  "elf_sha256": "7b9c3cd22b9f3cb637688436a6cc4fb1fc0c9bbd018aac87633878a9580b1d44",
+  "scenario_sha256": "23868c0e5c6bc295dd73d52e0197d60725194bbf52bd95e462091b8d792197c0",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      568,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "coins": 200
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "shot": "aisle"
+      },
+      "file": "aisle.png"
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.65,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "west-crop"
+      },
+      "file": "west-crop.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "RIGHT",
+        "hold": 1.3,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "east-crop"
+      },
+      "file": "east-crop.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.65,
+        "wait": 0.1
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "return"
+      },
+      "file": "return.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/scenarios/pass459/round475/field-cross.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 568.0,
+    "y": 0.0,
+    "z": 176.0,
+    "facing": 49152,
+    "coins": 200,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 805,
+      "x": 569.5347747802734,
+      "y": 0.0,
+      "z": 176.0,
+      "facing": 32768,
+      "coins": 200,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "dcdac2913e520ca4a1ef618df6408ad83fdb13815323f8aa98d6da457df34763",
+    "inputs": 38
+  }
+}

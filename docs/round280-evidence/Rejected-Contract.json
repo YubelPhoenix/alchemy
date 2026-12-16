@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "label": "Rite Warden diagnostic phase proposal (not runtime)",
+  "row": 178,
+  "expected_abilities": [
+    127,
+    31,
+    102,
+    176,
+    112,
+    165,
+    1,
+    73
+  ],
+  "phases": [
+    {
+      "name": "late proposal",
+      "min_hp_percent": 1,
+      "max_hp_percent": 35,
+      "slots": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fallback_slot": 1
+    },
+    {
+      "name": "opening proposal",
+      "min_hp_percent": 36,
+      "max_hp_percent": 100,
+      "slots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fallback_slot": 6
+    }
+  ],
+  "parties": [
+    {
+      "label": "R257 synthetic L35",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 35,
+          "hp": 580,
+          "atk": 406,
+          "agi": 148,
+          "def": 234
+        },
+        {
+          "name": "Garet",
+          "level": 35,
+          "hp": 531,
+          "atk": 411,
+          "agi": 138,
+          "def": 184
+        },
+        {
+          "name": "Ivan",
+          "level": 35,
+          "hp": 298,
+          "atk": 228,
+          "agi": 367,
+          "def": 134
+        },
+        {
+          "name": "Mia",
+          "level": 35,
+          "hp": 410,
+          "atk": 272,
+          "agi": 171,
+          "def": 190
+        }
+      ]
+    },
+    {
+      "label": "L35 hypothetical three-member party (without Mia)",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 35,
+          "hp": 580,
+          "atk": 406,
+          "agi": 148,
+          "def": 234
+        },
+        {
+          "name": "Garet",
+          "level": 35,
+          "hp": 531,
+          "atk": 411,
+          "agi": 138,
+          "def": 184
+        },
+        {
+          "name": "Ivan",
+          "level": 35,
+          "hp": 298,
+          "atk": 228,
+          "agi": 367,
+          "def": 134
+        }
+      ]
+    },
+    {
+      "label": "L35 hypothetical Ivan +30 defense",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 35,
+          "hp": 580,
+          "atk": 406,
+          "agi": 148,
+          "def": 234
+        },
+        {
+          "name": "Garet",
+          "level": 35,
+          "hp": 531,
+          "atk": 411,
+          "agi": 138,
+          "def": 184
+        },
+        {
+          "name": "Ivan",
+          "level": 35,
+          "hp": 298,
+          "atk": 228,
+          "agi": 367,
+          "def": 164
+        },
+        {
+          "name": "Mia",
+          "level": 35,
+          "hp": 410,
+          "atk": 272,
+          "agi": 171,
+          "def": 190
+        }
+      ]
+    },
+    {
+      "label": "R257 synthetic L40",
+      "members": [
+        {
+          "name": "Isaac",
+          "level": 40,
+          "hp": 743,
+          "atk": 469,
+          "agi": 190,
+          "def": 268
+        },
+        {
+          "name": "Garet",
+          "level": 40,
+          "hp": 697,
+          "atk": 502,
+          "agi": 171,
+          "def": 215
+        },
+        {
+          "name": "Ivan",
+          "level": 40,
+          "hp": 372,
+          "atk": 271,
+          "agi": 428,
+          "def": 152
+        },
+        {
+          "name": "Mia",
+          "level": 40,
+          "hp": 507,
+          "atk": 322,
+          "agi": 196,
+          "def": 226
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "03613",
+    "context": "MsgTolbiSpringIDontWantToStopPlaying",
+    "before": "I keep thinking the next\\nthrow will make up for it.\\nBut I'm out of money.{end_wait}",
+    "after": "I don't want to stop\\nplaying Lucky Dice, but\\nI can't spend anymore!{end_wait}",
+    "restored_exact": true,
+    "tsv": "tools/dark_story/phase457_tolbi_cost_of_leisure.tsv"
+  },
+  {
+    "id": "03618",
+    "context": "MsgTolbiSpringMyLuckHasRunOutFor",
+    "before": "I've lost enough today.\\nI'd best leave before\\nI lose the rest.{end_wait}",
+    "after": "My luck has run out\\nfor today. I better\\nquit playing.{end_wait}",
+    "restored_exact": true,
+    "tsv": "tools/dark_story/phase457_campaign_consequences.tsv"
+  },
+  {
+    "id": "06860",
+    "context": "MsgKalayInteriorsMySonReceivedHisKnackFor",
+    "before": "My son learned to bargain\\nfrom Lord Hammet. Now he\\ntries it on me at supper.{end_wait}",
+    "after": "My son received his\\nknack for business from\\nLord Hammet.{end_wait}",
+    "restored_exact": true,
+    "tsv": "tools/dark_story/phase91_kalay_interiors_refugees_colosso.tsv"
+  },
+  {
+    "id": "06862",
+    "context": "MsgKalayInteriorsMySonIsVeryTightWith",
+    "before": "My son counts every coin.{page_break}Even when I ask him to buy\\ndinner, he wants to know\\nwhat he'll get in return.{end_wait}",
+    "after": "My son is very tight\\nwith money, even when it\\ncomes to me.{page_break}I feel like I am living\\nwith a merchant...\\nActually, he is one!{end_wait}",
+    "restored_exact": true,
+    "tsv": "tools/dark_story/phase91_kalay_interiors_refugees_colosso.tsv"
+  },
+  {
+    "id": "08113",
+    "context": "MsgTolbiSpringILikePlayingLuckyDiceBut",
+    "before": "I like Lucky Dice, but\\nI've got to keep enough\\ncoin to live on.{end_wait}",
+    "after": "Lucky Dice is fun, but\\nmy pay won't stretch to\\nanother round.{end_wait}",
+    "restored_exact": false,
+    "tsv": "tools/dark_story/phase457_tolbi_cost_of_leisure.tsv"
+  },
+  {
+    "id": "08700",
+    "context": "MsgTolbiSpringTheresNoWayPoorSoldiersLike",
+    "before": "We guard this city, yet\\nwe can't afford tickets\\nfrom the scalpers.{end_wait}",
+    "after": "I spend the whole day\\nguarding the arena, and\\nI can't afford a seat!{end_wait}",
+    "restored_exact": false,
+    "tsv": "tools/dark_story/phase457_tolbi_cost_of_leisure.tsv"
+  },
+  {
+    "id": "06861",
+    "context": "MsgKalayInteriorsTheMostImportantThingIsNot",
+    "before": "Never cheat a customer.\\nHammet taught me that.{page_break}People remember who\\ntreated them fairly,\\nand they come back.{end_wait}",
+    "after": "Hammet taught me never\\nto cheat a customer.{page_break}A man who trusts me will\\ncome back. That's worth\\nmore than one big sale!{end_wait}",
+    "restored_exact": false,
+    "tsv": "tools/dark_story/phase91_kalay_interiors_refugees_colosso.tsv"
+  }
+]

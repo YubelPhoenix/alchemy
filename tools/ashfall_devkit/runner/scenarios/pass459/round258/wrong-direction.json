@@ -1,0 +1,153 @@
+{
+  "name": "wrong-direction",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 1,
+    "xz": [
+      248,
+      328
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xba8",
+      "0xba9",
+      "0xbaa"
+    ],
+    "clear": [
+      "0x20",
+      "0x21",
+      "0x834",
+      "0xbab",
+      "0xbac",
+      "0xbad"
+    ],
+    "shortcut_l": "0x8e"
+  },
+  "steps": [
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "wrong-cast-hint"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 0,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "actor_near": {
+          "9": [
+            216,
+            328,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        216,
+        360
+      ],
+      "map": "fab_sepulcher_f2",
+      "avoid": [
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          16,
+          20
+        ]
+      ],
+      "tol": 4,
+      "budget": 240
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "shot": "counterweight-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 4
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 1,
+          "0xbac": 0,
+          "0xbad": 0
+        },
+        "actor_near": {
+          "9": [
+            264,
+            328,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "shot": "counterweight-after"
+    }
+  ]
+}

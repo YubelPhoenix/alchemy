@@ -1,0 +1,26 @@
+   0.0s  camera pans to [256, 332]
+   0.0s  ACTOR_TOLBI_SARAH walks to [216, 288] (start unknown: not timed)
+   0.0s  ACTOR_TOLBI_EMPYROR walks to [248, 272] (start unknown: not timed)
+   0.0s  face ACTOR_TOLBI_EMPYROR toward=ACTOR_TOLBI_SARAH frames=8
+   0.0s  ACTOR_TOLBI_EMPYROR says MsgSarahEmpyrorName
+   2.5s  face ACTOR_TOLBI_SARAH toward=ACTOR_TOLBI_EMPYROR frames=8
+   2.5s  ACTOR_TOLBI_SARAH says MsgSarahEmpyrorQuestion
+   5.0s  face ACTOR_TOLBI_EMPYROR toward=ACTOR_TOLBI_SARAH frames=8
+   5.0s  ACTOR_TOLBI_EMPYROR says MsgSarahEmpyrorLimit
+   7.5s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_EMPYROR frames=8
+   7.5s  ACTOR_PARTY_LEADER says MsgSarahEmpyrorIsaac
+  10.0s  face ACTOR_TOLBI_EMPYROR toward=ACTOR_PARTY_LEADER frames=8
+  10.0s  ACTOR_TOLBI_EMPYROR says MsgSarahEmpyrorPurpose
+  12.5s  face ACTOR_TOLBI_SARAH toward=ACTOR_PARTY_LEADER frames=8
+  12.5s  ACTOR_TOLBI_SARAH says MsgSarahEmpyrorSarah
+  15.0s  face ACTOR_PARTY_LEADER toward=ACTOR_TOLBI_SARAH frames=8
+  15.0s  ACTOR_PARTY_LEADER says MsgSarahEmpyrorIsaacEnd
+  17.5s  face ACTOR_TOLBI_SARAH toward=ACTOR_PARTY_LEADER frames=8
+  17.5s  ACTOR_TOLBI_SARAH says MsgSarahEmpyrorSarahEnd
+  20.0s  ACTOR_TOLBI_EMPYROR walks to [248, 320]
+  20.8s  ACTOR_TOLBI_EMPYROR walks to [296, 320]
+  21.6s  ACTOR_TOLBI_EMPYROR walks to [296, 432]
+  23.5s  ACTOR_TOLBI_SARAH walks to [232, 296]
+  23.8s  face ACTOR_TOLBI_SARAH dir=SOUTH frames=0
+  23.8s  camera back to the leader
+about 23.8 s; ok

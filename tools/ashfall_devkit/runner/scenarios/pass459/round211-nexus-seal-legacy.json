@@ -1,0 +1,50 @@
+{
+  "name": "round211-nexus-seal-legacy",
+  "note": "Paired native locked-gate diagnostic; assert retreat after refusal, repeat lock, save/reload and exit control. Legacy crossing keeps direct route.",
+  "requires_symbols": [
+    "MsgRiftNexusGate",
+    "SceneId_UmbralNexus"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralNexus",
+    "entrance": 1,
+    "xz": [
+      328,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8f6"
+    ],
+    "clear": [
+      "0xb6e",
+      "0xb6f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon",
+        "flags": {
+          "0x8f6": 1,
+          "0xb6e": 0,
+          "0xb6f": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-arrival"
+    }
+  ]
+}

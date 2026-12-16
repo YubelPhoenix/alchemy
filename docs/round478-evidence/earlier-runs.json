@@ -1,0 +1,284 @@
+{
+  "baseline": {
+    "ok": false,
+    "error": "fight ended timeout, wanted victory",
+    "status": "failed",
+    "current_step": {
+      "index": 15,
+      "step": {
+        "fight": {
+          "max_seconds": 120,
+          "start_seconds": 12,
+          "settle": 5
+        }
+      },
+      "last_state": {
+        "flags": {},
+        "scene": 510,
+        "entrance": 396,
+        "sequence_result": 0,
+        "frame": 1202,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    "rom_sha256": "5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e",
+    "last_completed": {
+      "index": 14,
+      "state": {
+        "flags": {},
+        "scene": 510,
+        "entrance": 396,
+        "sequence_result": 0,
+        "frame": 1202,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  },
+  "baseline-tactical": {
+    "ok": false,
+    "error": "dialogue still open after max presses",
+    "status": "failed",
+    "current_step": {
+      "index": 23,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.7
+      },
+      "last_state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7043,
+        "x": 244.9770965576172,
+        "y": 0.0,
+        "z": 127.81982421875,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    "rom_sha256": "5b17bf2cabea6a885295338bc2117b1b564668542677270ac18aec806d92935e",
+    "last_completed": {
+      "index": 22,
+      "state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7043,
+        "x": 244.9770965576172,
+        "y": 0.0,
+        "z": 127.81982421875,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  },
+  "candidate": {
+    "ok": false,
+    "error": "field menu opened instead of expected dialogue",
+    "status": "failed",
+    "current_step": {
+      "index": 23,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.7,
+        "reject_menu": true
+      },
+      "last_state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7112,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 113.28800964355469,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    "rom_sha256": "f3c444cce2541bf13597fe9efcccb0421266f277480bc68657b1e1e357d26425",
+    "last_completed": {
+      "index": 22,
+      "state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7112,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 113.28800964355469,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  },
+  "final": {
+    "ok": false,
+    "error": "field menu opened instead of expected dialogue",
+    "status": "failed",
+    "current_step": {
+      "index": 27,
+      "step": {
+        "free": true,
+        "reject_menu": true,
+        "max": 18,
+        "wait": 0.7
+      },
+      "last_state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7346,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 104.52134704589844,
+        "facing": 16384,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    "rom_sha256": "f3c444cce2541bf13597fe9efcccb0421266f277480bc68657b1e1e357d26425",
+    "last_completed": {
+      "index": 26,
+      "state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 7346,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 104.52134704589844,
+        "facing": 16384,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  },
+  "final4": {
+    "ok": true,
+    "error": null,
+    "status": "passed",
+    "current_step": null,
+    "rom_sha256": "f3c444cce2541bf13597fe9efcccb0421266f277480bc68657b1e1e357d26425",
+    "last_completed": {
+      "index": 34,
+      "state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 602,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 102.04502868652344,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  },
+  "defensive": {
+    "ok": true,
+    "error": null,
+    "status": "passed",
+    "current_step": null,
+    "rom_sha256": "f3c444cce2541bf13597fe9efcccb0421266f277480bc68657b1e1e357d26425",
+    "last_completed": {
+      "index": 34,
+      "state": {
+        "flags": {},
+        "scene": 224,
+        "entrance": 3,
+        "sequence_result": 1,
+        "frame": 602,
+        "x": 246.4690399169922,
+        "y": 0.0,
+        "z": 102.04502868652344,
+        "facing": 49152,
+        "coins": 750,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  }
+}

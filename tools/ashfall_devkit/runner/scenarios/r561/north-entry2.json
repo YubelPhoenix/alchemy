@@ -1,0 +1,109 @@
+{
+  "name": "R561 north-to-south crossing with Iodem recruitment",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GondowanPassage",
+    "entrance": 1,
+    "xz": [
+      152,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xac0"
+    ],
+    "clear": [
+      "0xbe0",
+      "0xbe1",
+      "0xac1",
+      "0xac2",
+      "0xac3",
+      "0xac4",
+      "0xac8",
+      "0x98a",
+      "0x110",
+      "0xa01",
+      "0xa22",
+      "0xa0e",
+      "0x9a0"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GondowanPassage",
+        "flags": {
+          "0xbe0": 0,
+          "0xbe1": 1,
+          "0xac0": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.6,
+      "wait": 0.6
+    },
+    {
+      "until": {
+        "flags": {
+          "0x9a0": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "until": {
+        "near": [
+          152,
+          440,
+          12
+        ]
+      },
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 0.3,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.5
+    },
+    {
+      "shot": "heart-opening"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 426,
+        "flags": {
+          "0xbe0": 0,
+          "0xac0": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "heart-gondowan-entry"
+    }
+  ]
+}

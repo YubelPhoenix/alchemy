@@ -1,0 +1,5 @@
+arm-none-eabi-objcopy -O binary out/tbs-en/overlays/resource_39e.elf out/tbs-en/overlays/resource_39e.bin
+tools/out/ags-overlays out/tbs-en/overlays/resource_39e.bin out/tbs-en/overlays/resource_39e.lz
+python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_3ab.elf
+make[1]: *** [Makefile:293: out/tbs-en/overlays/resource_3aa.lz] Terminated
+make: *** [Makefile:47: tbs-en] Terminated

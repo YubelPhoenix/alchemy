@@ -1,0 +1,10 @@
+base 14
+reject alderwatch/exterior [15, 5, 10, 8]
+reject alderwatch/exterior 32 5 assetforge: ambiguous large connected artwork; curate manually
+alderwatch/exterior_5_27 [5, 27, 5, 5] False
+reject alderwatch/exterior 12 8 assetforge: ambiguous large connected artwork; curate manually
+alderwatch/exterior_1_12 [1, 12, 3, 4] False
+alderwatch/exterior_27_7 [27, 7, 2, 1] True
+reject map_119 32 26 assetforge: ambiguous large connected artwork; curate manually
+map_119_33_26 [33, 26, 3, 3] True
+reject map_119 [27, 27, 5, 5]

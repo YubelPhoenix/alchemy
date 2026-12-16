@@ -1,0 +1,40 @@
+{
+  "id": "dunrath_records_candidate",
+  "label": "DunrathRecordsCandidate",
+  "owner": "gpt",
+  "note": "Isolated topology candidate for the provisional Varethian fortress prison/archive investigation. Existing native Gaol art used as placeholders. No battle, reward, scene, entry link or flags integrated; generic generated quest plan is deliberately not authoritative. No new regional lore or names approved.",
+  "seed": 455,
+  "size": [
+    52,
+    44
+  ],
+  "library": "gaol",
+  "floors": 2,
+  "rooms": 6,
+  "loops": 2,
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "entry": {
+    "to": "DunrathProvisionalWorldLink",
+    "entrance": 1
+  },
+  "battle": {
+    "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",
+    "slot": 0,
+    "formation": "FORMATION_GOMA_BRIDGE_GUARD",
+    "enemies": 3,
+    "return_scene": "SceneId_NorthroadDunrathRecordsCandidateF2",
+    "return_entrance": 2
+  },
+  "reward": {
+    "coins": 120
+  },
+  "enter_hook": {
+    "file": "games/tbs/src/scene/northroad.c",
+    "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+  }
+}

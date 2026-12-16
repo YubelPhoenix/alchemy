@@ -1,0 +1,72 @@
+{
+  "name": "hollow-roots-entry",
+  "note": "Diagnostic approach, real field transition inputs",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaForestGlade",
+    "entrance": 1,
+    "xz": [
+      408,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "12": [
+            376,
+            328
+          ]
+        }
+      }
+    },
+    {
+      "shot": "forest-entrance"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "shot": "entry-offer"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.6,
+      "or_battle": false
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF1"
+      }
+    },
+    {
+      "shot": "entered-hollow"
+    }
+  ]
+}

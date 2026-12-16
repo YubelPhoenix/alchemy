@@ -1,0 +1,46 @@
+{
+  "source": "map_119",
+  "rect": [
+    12,
+    7,
+    3,
+    4
+  ],
+  "cells": [
+    [
+      12,
+      8
+    ],
+    [
+      12,
+      9
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      13,
+      10
+    ],
+    [
+      14,
+      8
+    ],
+    [
+      14,
+      9
+    ]
+  ],
+  "touches_map_edge": false,
+  "status": "review-required",
+  "note": "Pixel-connected metatiles may join separate objects or miss disconnected fragments; inspect complete artwork and ground footprint."
+}

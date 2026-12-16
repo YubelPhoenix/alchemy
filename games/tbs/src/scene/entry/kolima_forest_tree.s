@@ -1,0 +1,7 @@
+	.include "games/tbs/src/system/overlay.inc"
+	overlay_veneer KolimaForestTree_Initialize
+	overlay_veneer KolimaForestTree_GetEntrances
+	overlay_veneer KolimaForestTree_GetExits
+	overlay_veneer KolimaForestTree_GetActorTemplates
+	overlay_veneer KolimaForestTree_GetTriggers
+	overlay_veneer KolimaForestTree_GetRegions

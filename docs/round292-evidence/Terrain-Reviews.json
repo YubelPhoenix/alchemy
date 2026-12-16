@@ -1,0 +1,86 @@
+{
+  "grass": {
+    "name": "grass",
+    "status": "no-threshold-flags",
+    "sha256": "eee64e55f20937cd98f7768343d03eeb1fd3a04e9a3575f5eac2758747b872e1",
+    "blocks": [
+      {
+        "source": "map_119",
+        "rect": [
+          24,
+          0,
+          1,
+          1
+        ],
+        "nonflat_or_special_cells": [],
+        "overhead_cells": [],
+        "unresolved_tiles": [],
+        "transparent_pixels": 0
+      }
+    ],
+    "seams": [],
+    "flags": [],
+    "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+  },
+  "cobble": {
+    "name": "cobble",
+    "status": "no-threshold-flags",
+    "sha256": "849ebb8334cd8ad0c8e7cb0e78b993f5075483b6ee866c27ad8200798c12b4d7",
+    "blocks": [
+      {
+        "source": "map_031",
+        "rect": [
+          13,
+          7,
+          1,
+          1
+        ],
+        "nonflat_or_special_cells": [],
+        "overhead_cells": [],
+        "unresolved_tiles": [],
+        "transparent_pixels": 0
+      }
+    ],
+    "seams": [
+      {
+        "a": 0,
+        "b": 0,
+        "axis": "horizontal",
+        "edge_jump": 1.25,
+        "interior_jump": 2.9
+      },
+      {
+        "a": 0,
+        "b": 0,
+        "axis": "vertical",
+        "edge_jump": 2.75,
+        "interior_jump": 4.75
+      }
+    ],
+    "flags": [],
+    "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+  },
+  "water": {
+    "name": "water",
+    "status": "no-threshold-flags",
+    "sha256": "95e4c4a06a2813058fadd8755a483f949353592c408101340c09d3537a2c8f48",
+    "blocks": [
+      {
+        "source": "map_106",
+        "rect": [
+          26,
+          4,
+          1,
+          1
+        ],
+        "nonflat_or_special_cells": [],
+        "overhead_cells": [],
+        "unresolved_tiles": [],
+        "transparent_pixels": 0
+      }
+    ],
+    "seams": [],
+    "flags": [],
+    "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+  }
+}

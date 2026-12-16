@@ -1,0 +1,344 @@
+{
+ "spec": "sdk_settlement_benchmark",
+ "out": "/tmp/r318-build",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 811,
+  "intended_unreachable": [],
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 19,
+  "settlement": {
+   "entry_id": 1,
+   "unreachable_entrances": [],
+   "invalid_actor_anchors": [],
+   "undeclared_open_edges": [],
+   "invalid_declared_exits": [],
+   "note": "Static terrain only; scene and reciprocal world routing still require native verification.",
+   "unreachable_required_walk_cells": []
+  }
+ },
+ "composition": {
+  "mirror_symmetry": 0.358,
+  "occupied_share": 0.372,
+  "largest_open_square": 8,
+  "placements": 9,
+  "prefab_use": {
+   "af_alder_planting_bed": 1,
+   "af_kalay_well": 1,
+   "tolbi_dome": 1,
+   "tolbi_cottage": 1,
+   "tolbi_house": 1,
+   "tolbi_house_b": 1,
+   "tolbi_shop": 1,
+   "tolbi_inn": 2
+  },
+  "mean_nearest_neighbour": 6.6,
+  "same_prefab_touching_across_ops": 0,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 2637,
+   "metatiles.delta1.lz": 1372,
+   "shapes.table.lz": 33,
+   "palette.gbapal.lz": 417,
+   "tiles_a.4bpp.mtf": 7513,
+   "tiles_b.4bpp.mtf": 319,
+   "tiles_c.4bpp.mtf": 319,
+   "tiles_d.4bpp.mtf": 319
+  },
+  "total": 12929,
+  "new_resources": 6,
+  "note": "composite: its own palette and four tile sheets (resources counted in total)"
+ },
+ "warnings": [],
+ "snapshot_replay": {
+  "mode": "fresh-exact-read-only",
+  "files": [
+   "map.s",
+   "map.txt",
+   "metatiles.tsv",
+   "palette.png",
+   "shapes.tsv",
+   "tiles_a.png",
+   "tiles_b.png",
+   "tiles_c.png",
+   "tiles_d.png"
+  ],
+  "differences": []
+ },
+ "resource_budget": {
+  "status": "passed",
+  "limits": {
+   "max_palette_rows": 14,
+   "max_tiles": 1024,
+   "max_channel_error": 0
+  },
+  "actual": {
+   "max_palette_rows": 13,
+   "max_tiles": 362,
+   "max_channel_error": 0,
+   "max_animation_frames": 0
+  },
+  "violations": []
+ },
+ "summary": "passed: exact snapshot replay, 0 resource differences",
+ "terrain_review": {
+  "status": "no-threshold-flags",
+  "pending": [],
+  "donors": {
+   "grass": {
+    "name": "grass",
+    "status": "no-threshold-flags",
+    "sha256": "62117af7a548516dbe5fab8105ec7b113d9144ced212d7ced02a373388b2aa14",
+    "blocks": [
+     {
+      "source": "alderwatch/exterior",
+      "rect": [
+       30,
+       8,
+       1,
+       1
+      ],
+      "nonflat_or_special_cells": [],
+      "overhead_cells": [],
+      "unresolved_tiles": [],
+      "transparent_pixels": 0
+     },
+     {
+      "source": "alderwatch/exterior",
+      "rect": [
+       32,
+       8,
+       1,
+       1
+      ],
+      "nonflat_or_special_cells": [],
+      "overhead_cells": [],
+      "unresolved_tiles": [],
+      "transparent_pixels": 0
+     },
+     {
+      "source": "alderwatch/exterior",
+      "rect": [
+       33,
+       9,
+       1,
+       1
+      ],
+      "nonflat_or_special_cells": [],
+      "overhead_cells": [],
+      "unresolved_tiles": [],
+      "transparent_pixels": 0
+     }
+    ],
+    "seams": [
+     {
+      "a": 0,
+      "b": 0,
+      "axis": "horizontal",
+      "edge_jump": 1.5,
+      "interior_jump": 4.1
+     },
+     {
+      "a": 0,
+      "b": 0,
+      "axis": "vertical",
+      "edge_jump": 3.0,
+      "interior_jump": 4.0
+     },
+     {
+      "a": 0,
+      "b": 1,
+      "axis": "horizontal",
+      "edge_jump": 3.875,
+      "interior_jump": 4.1
+     },
+     {
+      "a": 0,
+      "b": 1,
+      "axis": "vertical",
+      "edge_jump": 3.0,
+      "interior_jump": 4.0
+     },
+     {
+      "a": 0,
+      "b": 2,
+      "axis": "horizontal",
+      "edge_jump": 3.875,
+      "interior_jump": 4.1
+     },
+     {
+      "a": 0,
+      "b": 2,
+      "axis": "vertical",
+      "edge_jump": 4.875,
+      "interior_jump": 4.0
+     },
+     {
+      "a": 1,
+      "b": 0,
+      "axis": "horizontal",
+      "edge_jump": 1.5,
+      "interior_jump": 6.158
+     },
+     {
+      "a": 1,
+      "b": 0,
+      "axis": "vertical",
+      "edge_jump": 2.0,
+      "interior_jump": 4.717
+     },
+     {
+      "a": 1,
+      "b": 1,
+      "axis": "horizontal",
+      "edge_jump": 3.875,
+      "interior_jump": 6.158
+     },
+     {
+      "a": 1,
+      "b": 1,
+      "axis": "vertical",
+      "edge_jump": 2.0,
+      "interior_jump": 4.717
+     },
+     {
+      "a": 1,
+      "b": 2,
+      "axis": "horizontal",
+      "edge_jump": 3.875,
+      "interior_jump": 6.158
+     },
+     {
+      "a": 1,
+      "b": 2,
+      "axis": "vertical",
+      "edge_jump": 4.875,
+      "interior_jump": 4.717
+     },
+     {
+      "a": 2,
+      "b": 0,
+      "axis": "horizontal",
+      "edge_jump": 3.0,
+      "interior_jump": 6.575
+     },
+     {
+      "a": 2,
+      "b": 0,
+      "axis": "vertical",
+      "edge_jump": 4.875,
+      "interior_jump": 3.983
+     },
+     {
+      "a": 2,
+      "b": 1,
+      "axis": "horizontal",
+      "edge_jump": 5.375,
+      "interior_jump": 6.575
+     },
+     {
+      "a": 2,
+      "b": 1,
+      "axis": "vertical",
+      "edge_jump": 4.875,
+      "interior_jump": 3.983
+     },
+     {
+      "a": 2,
+      "b": 2,
+      "axis": "horizontal",
+      "edge_jump": 5.375,
+      "interior_jump": 6.575
+     },
+     {
+      "a": 2,
+      "b": 2,
+      "axis": "vertical",
+      "edge_jump": 6.75,
+      "interior_jump": 3.983
+     }
+    ],
+    "flags": [],
+    "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+   },
+   "cobble": {
+    "name": "cobble",
+    "status": "no-threshold-flags",
+    "sha256": "849ebb8334cd8ad0c8e7cb0e78b993f5075483b6ee866c27ad8200798c12b4d7",
+    "blocks": [
+     {
+      "source": "map_031",
+      "rect": [
+       13,
+       7,
+       1,
+       1
+      ],
+      "nonflat_or_special_cells": [],
+      "overhead_cells": [],
+      "unresolved_tiles": [],
+      "transparent_pixels": 0
+     }
+    ],
+    "seams": [
+     {
+      "a": 0,
+      "b": 0,
+      "axis": "horizontal",
+      "edge_jump": 1.25,
+      "interior_jump": 2.9
+     },
+     {
+      "a": 0,
+      "b": 0,
+      "axis": "vertical",
+      "edge_jump": 2.75,
+      "interior_jump": 4.75
+     }
+    ],
+    "flags": [],
+    "note": "Static palette-resolved heuristic; aligned block seams only. No semantic completeness or native approval."
+   }
+  },
+  "note": "Reviewed fingerprints acknowledge static findings only; native visual review remains required."
+ },
+ "settlement_composition": {
+  "status": "review-required",
+  "flags": [
+   {
+    "metric": "min_interior_occupied_share",
+    "observed": 0.154,
+    "threshold": 0.2
+   }
+  ],
+  "occupied_share": 0.333,
+  "interior_occupied_share": 0.154,
+  "largest_open_square": 8,
+  "aligned_fronts": 1,
+  "front_rows": {
+   "12": 1,
+   "14": 1,
+   "15": 1,
+   "17": 1,
+   "25": 1,
+   "27": 1,
+   "31": 1
+  },
+  "note": "Thresholds are review aids; visual approval and native movement remain independent."
+ }
+}

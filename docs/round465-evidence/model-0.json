@@ -1,0 +1,19 @@
+{
+  "status": "static_pass",
+  "scope": "ordinary native effect roll only; no target selection, pre-rolled turn override, damage, post-hit mutation or special hooks",
+  "effect": "CURE_POISON",
+  "base": -100,
+  "score": 100,
+  "range_scale": 100,
+  "threshold": 100,
+  "reason": "not_poisoned",
+  "hit": false,
+  "rng_calls": 0,
+  "rolls": [],
+  "seed_after": 12345,
+  "sources": {
+    "games/tbs/src/game/game/battle_calc.c": "2303af409967e31babec583d98f717b7b5f7c1294efafd96f38b66d485e58675",
+    "games/tbs/include/battle/battle_unit.h": "8eba30a00e5f10e37eaabcc4371ba6ce6f7243e8e3cd5c1a201b361d91662ae9",
+    "games/tbs/src/battle/battle_calc.s": "1cab851ed753d6663cf505e4a13f66f67ad1e7dc6a0cfeaa17e052f911b0f480"
+  }
+}

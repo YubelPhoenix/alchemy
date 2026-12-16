@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "id": "observatory-optics-preview",
+  "map": "fab_observatory_desert_hall",
+  "policy": "interior",
+  "clock": "fixed",
+  "ownership": "detached",
+  "budget": {
+    "obj": 16,
+    "tiles": 96,
+    "palette": 16,
+    "blend": 1,
+    "audio": 1,
+    "work": 80
+  },
+  "effects": [
+    {
+      "id": "optical-dust-preview",
+      "kind": "dust",
+      "at": [
+        352,
+        160
+      ],
+      "radius": 32,
+      "layer": "ground",
+      "trigger": "ambient",
+      "priority": 50,
+      "count": 3,
+      "phases": [
+        "fixed"
+      ],
+      "rgb": [
+        208,
+        176,
+        112
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "lens-shaft-preview",
+      "kind": "light_shaft",
+      "at": [
+        352,
+        208
+      ],
+      "radius": 40,
+      "layer": "behind_actors",
+      "trigger": "quest",
+      "priority": 90,
+      "count": 1,
+      "phases": [
+        "fixed"
+      ],
+      "rgb": [
+        248,
+        200,
+        88
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      },
+      "flag": "FLAG_OBSERVATORY_ALIGNED"
+    },
+    {
+      "id": "machine-preview",
+      "kind": "machinery",
+      "at": [
+        352,
+        256
+      ],
+      "radius": 15,
+      "layer": "behind_actors",
+      "trigger": "ambient",
+      "priority": 75,
+      "count": 1,
+      "phases": [
+        "fixed"
+      ],
+      "rgb": [
+        88,
+        192,
+        208
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    },
+    {
+      "id": "psynergy-reaction-preview",
+      "kind": "psynergy",
+      "at": [
+        352,
+        256
+      ],
+      "radius": 24,
+      "layer": "behind_actors",
+      "trigger": "psynergy",
+      "priority": 50,
+      "count": 3,
+      "phases": [
+        "fixed"
+      ],
+      "rgb": [
+        112,
+        192,
+        248
+      ],
+      "transition_frames": 120,
+      "intensity": 112,
+      "blocks_player": false,
+      "cost": {
+        "obj": 1,
+        "tiles": 2,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 3
+      }
+    }
+  ],
+  "artistic_review": "pending",
+  "note": "Candidate anchors, not integrated optical animation replacement; existing quest flags only."
+}

@@ -1,0 +1,75 @@
+{
+  "name": "aja-creditors-known",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      160,
+      268
+    ],
+    "flags": [
+      "0x93e",
+      "0x8aa",
+      "0xa11"
+    ],
+    "clear": [
+      "0x950",
+      "0xa39",
+      "0x8ab"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa39": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 60,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa39": 1,
+          "0xa11": 1
+        }
+      }
+    },
+    {
+      "shot": "aftermath"
+    }
+  ]
+}

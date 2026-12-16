@@ -1,0 +1,309 @@
+{
+  "id": "eldermere_levy",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_veylan_rescue_rigging.inc",
+  "flags": [
+    "accepted",
+    "witness",
+    "ledger",
+    "resolved",
+    "named"
+  ],
+  "messages": {
+    "offer": "Two seals, one harvest. Will you ask the miller and the clerk what was paid?",
+    "accepted": "The miller is by the south lane. The clerk stands near the east road.",
+    "declined": "I cannot blame you. The royal patrol listens to every word.",
+    "waiting": "We need both the miller's account and the first levy record.",
+    "witness": "I paid the levy before the king died. The second order bears a different seal. I swear it.",
+    "witness_repeat": "I will stand by my account, but think of my children before you name me.",
+    "ledger": "The dates agree. Both orders take grain from the same harvest. The first was paid in full.",
+    "ledger_repeat": "The copy is safe with me. Take the finding back to the village woman.",
+    "choose": "A named witness may force a hearing. But the patrol could take him. Shall we name the miller in the petition?",
+    "named": "Then we will sign openly. I will not let him stand alone. Let Caer Vareth hear us.",
+    "sealed": "We will send the record without his name. It may be harder to win, but his children can sleep tonight.",
+    "after_named": "I have signed beside him. If they summon one of us, they summon both.",
+    "after_sealed": "The petition bears no name. The record will have to speak for us.",
+    "miller_named": "She signed with me. I had forgotten what it meant to have someone at my side.",
+    "miller_sealed": "My children will keep their father tonight. Thank you for hearing me.",
+    "clerk_after": "I have copied the levy record. When the road opens, the petition can travel to Caer Vareth."
+  },
+  "npcs": [
+    {
+      "name": "petitioner",
+      "table": "sNorthroadEldermereTriggers",
+      "actor": 11,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "resolved"
+              },
+              {
+                "flag": "named"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "after_named"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "resolved"
+          },
+          "script": [
+            {
+              "say": "after_sealed"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "accepted"
+              },
+              {
+                "flag": "witness"
+              },
+              {
+                "flag": "ledger"
+              }
+            ]
+          },
+          "script": [
+            {
+              "ask": "choose",
+              "yes": [
+                {
+                  "set": "named"
+                },
+                {
+                  "set": "resolved"
+                },
+                {
+                  "say": "named"
+                }
+              ],
+              "no": [
+                {
+                  "set": "resolved"
+                },
+                {
+                  "say": "sealed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "accepted"
+          },
+          "script": [
+            {
+              "say": "waiting"
+            }
+          ]
+        }
+      ],
+      "script": [
+        {
+          "ask": "offer",
+          "yes": [
+            {
+              "set": "accepted"
+            },
+            {
+              "say": "accepted"
+            }
+          ],
+          "no": [
+            {
+              "say": "declined"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "miller",
+      "table": "sNorthroadEldermereTriggers",
+      "actor": 10,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "resolved"
+              },
+              {
+                "flag": "named"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "miller_named"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "resolved"
+          },
+          "script": [
+            {
+              "say": "miller_sealed"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "witness"
+          },
+          "script": [
+            {
+              "say": "witness_repeat"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "accepted"
+          },
+          "script": [
+            {
+              "say": "witness"
+            },
+            {
+              "set": "witness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clerk",
+      "table": "sNorthroadEldermereTriggers",
+      "actor": 12,
+      "when": [
+        {
+          "if": {
+            "flag": "resolved"
+          },
+          "script": [
+            {
+              "say": "clerk_after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "ledger"
+          },
+          "script": [
+            {
+              "say": "ledger_repeat"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "accepted"
+          },
+          "script": [
+            {
+              "say": "ledger"
+            },
+            {
+              "set": "ledger"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression_review": {
+    "cases": [
+      {
+        "name": "fresh"
+      },
+      {
+        "name": "legacy_named",
+        "flags": [
+          "accepted",
+          "witness",
+          "ledger",
+          "resolved",
+          "named"
+        ]
+      },
+      {
+        "name": "legacy_sealed",
+        "flags": [
+          "accepted",
+          "witness",
+          "ledger",
+          "resolved"
+        ]
+      }
+    ],
+    "goals": {
+      "named": {
+        "all": [
+          {
+            "flag": "resolved"
+          },
+          {
+            "flag": "named"
+          }
+        ]
+      },
+      "sealed": {
+        "all": [
+          {
+            "flag": "resolved"
+          },
+          {
+            "not_flag": "named"
+          }
+        ]
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "named"
+        },
+        "requires": {
+          "flag": "resolved"
+        }
+      },
+      {
+        "if": {
+          "flag": "resolved"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "accepted"
+            },
+            {
+              "flag": "witness"
+            },
+            {
+              "flag": "ledger"
+            }
+          ]
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 0
+    }
+  }
+}

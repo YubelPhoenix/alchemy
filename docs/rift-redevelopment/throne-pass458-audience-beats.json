@@ -1,0 +1,12 @@
+{
+  "name": "UmbralRift_AudienceEstablishingShot",
+  "doc": "Throne audience: frame the two silhouettes before Isaac addresses them; the existing caller owns Event_Start/Event_End and all dialogue.",
+  "map": "Field_Map180",
+  "actors": ["ACTOR_RIFT_MYSTERY", "ACTOR_RIFT_HEART", "ACTOR_PARTY_LEADER"],
+  "beats": [
+    {"camera": [352, 128]},
+    {"wait": 24},
+    {"camera": [352, 160]},
+    {"wait": 8}
+  ]
+}

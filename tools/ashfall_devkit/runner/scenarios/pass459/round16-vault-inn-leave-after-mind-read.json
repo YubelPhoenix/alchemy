@@ -1,0 +1,152 @@
+{
+  "name": "vault-inn-leave-after-mind-read",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        360,
+        632
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        20,
+        21,
+        26,
+        27
+      ]
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA",
+        "entrance": 11,
+        "flags": {
+          "0x853": 1
+        }
+      }
+    },
+    {
+      "shot": "inn-downstairs"
+    },
+    {
+      "walk_to": [
+        720,
+        782
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        20,
+        21,
+        26,
+        27
+      ],
+      "avoid": [
+        [
+          664,
+          632
+        ],
+        [
+          696,
+          696
+        ],
+        [
+          536,
+          672
+        ]
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x853": 1
+        }
+      }
+    },
+    {
+      "shot": "inn-exterior"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x853": 1
+        }
+      }
+    }
+  ]
+}

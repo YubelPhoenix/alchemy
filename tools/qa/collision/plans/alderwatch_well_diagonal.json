@@ -1,0 +1,54 @@
+{
+  "name": "well_east_diagonal",
+  "map": "alderwatch/exterior",
+  "start": {
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "probes": [
+    {
+      "name": "diag_se_25_20",
+      "from": [
+        25,
+        20
+      ],
+      "dir": "SE",
+      "expect": "pass"
+    },
+    {
+      "name": "diag_nw_26_21",
+      "from": [
+        26,
+        21
+      ],
+      "dir": "NW",
+      "expect": "pass"
+    },
+    {
+      "name": "diag_ne_25_19",
+      "from": [
+        25,
+        19
+      ],
+      "dir": "NE",
+      "expect": "pass"
+    },
+    {
+      "name": "diag_sw_26_18",
+      "from": [
+        26,
+        18
+      ],
+      "dir": "SW",
+      "expect": "pass"
+    }
+  ],
+  "limits": {
+    "total_s": 120,
+    "probe_s": 40,
+    "presses": 8
+  }
+}

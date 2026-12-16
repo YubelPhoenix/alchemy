@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "error": null,
+  "held_engine_frames": 600,
+  "held_clock_ticks": 600,
+  "drip_starts": [],
+  "drip_stops": [],
+  "positive_samples": 0,
+  "bgm_ids": [
+    42
+  ],
+  "bgm_headers": [
+    135726868
+  ],
+  "start_previous_non_bgm_idle": true,
+  "menu_clock_ticks": 0,
+  "menu_drip_samples": 0
+}

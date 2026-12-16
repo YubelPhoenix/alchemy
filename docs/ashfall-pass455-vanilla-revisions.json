@@ -1,0 +1,49 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "b1aab8b888",
+  "replacements": [
+    {
+      "id": "07738",
+      "context": "MsgTolbiShipShipsCourseClear",
+      "original": "Ship's course...{pause_20_skippable} Clear!{end_wait}",
+      "revised": "Course ahead...{pause_20_skippable} Clear!{end_wait}",
+      "reason": "Preserve the lookout's all-clear after peril at sea."
+    },
+    {
+      "id": "07753",
+      "context": "MsgTolbiShipMonsters2",
+      "original": "Monsters!{end_wait}",
+      "revised": "Monsters on deck!{end_wait}",
+      "reason": "Make the alarm immediate and spatially clear."
+    },
+    {
+      "id": "07800",
+      "context": "MsgTolbiShipNoooooNotGoing",
+      "original": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not going\\nto make me row, are you?{end_now}",
+      "revised": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not asking\nme to row after that,\nare you?{end_now}",
+      "reason": "Reluctant passenger fears the recent monster encounter; preserve refusal tone."
+    },
+    {
+      "id": "07809",
+      "context": "MsgTolbiShipOhhhhNooooGoingMakeMe",
+      "original": "What? {text_effect:4}Ohhhh, noooo...{pause_20_skippable}\\n{reset_text_style}Are you going to\\nmake me row?{end_now}",
+      "revised": "What? {text_effect:4}Ohhhh, no...{pause_20_skippable}\n{reset_text_style}You're not leaving me\nat the oars, are you?{end_now}",
+      "reason": "Retain the anxious question about replacing an oarsman."
+    },
+    {
+      "id": "07957",
+      "context": "MsgKalayTouristsLookUpset",
+      "original": "The tourists look a\\nlittle upset. Did they\\nget seasick?{end_now}",
+      "revised": "The tourists look shaken.\nDid the voyage make\nthem ill?{end_now}",
+      "reason": "Keep the speaker's uncertainty about seasickness."
+    },
+    {
+      "id": "08041",
+      "context": "MsgTolbiShipHowWasIsaacDidExplore",
+      "original": "How was it, {actor_name:1}?{pause_20_skippable}\\nDid you explore the\\nisland thoroughly?{end_now}",
+      "revised": "Did you find anything,\n{actor_name:1}?{pause_20_skippable}\nDid you search the island?{end_now}",
+      "reason": "Keep the optional island exploration inquiry."
+    }
+  ],
+  "additions": []
+}

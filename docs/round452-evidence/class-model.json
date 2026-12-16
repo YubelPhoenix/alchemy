@@ -1,0 +1,16 @@
+{
+  "class_id": 2,
+  "levels": [
+    74,
+    3,
+    1,
+    2
+  ],
+  "series": 1,
+  "sources": {
+    "src/game/classes.c": "4e36eaec37f17bc1acfcb18029878f4a827a6354c41d3aef6717229da1c4fcf5",
+    "src/game/element_table.c": "0b085fb4d390e034312cb0d9aa124e02f5b8764e81a285db62bd2210667ba750",
+    "src/game/chars.c": "4ff435a85499ccc7360623b4fd0f3d689c3db350da132c2479e8739b7930436a",
+    "src/game/game/classes.c": "3475d05a974be0dda16260678aa541764b0b852d63197327e08034300f00f99a"
+  }
+}

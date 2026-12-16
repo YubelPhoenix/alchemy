@@ -1,0 +1,32 @@
+{
+  "name": "Bilibin_GomaCargoDialogueReview",
+  "doc": "Review only: existing fully cleared bridge and cargo, unreported branch with room for Nut and testimony already filed; no replacement of runtime branches or inventory logic.",
+  "scene": "SceneId_Bilibin",
+  "map": "Field_Map031",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_YOUNG_MAN_WELCOME"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardGomaCargoIsaac"
+    },
+    {
+      "say": "ACTOR_YOUNG_MAN_WELCOME",
+      "msg": "MsgWeyardGomaCargoWitness"
+    },
+    {
+      "say": "ACTOR_YOUNG_MAN_WELCOME",
+      "msg": "MsgWeyardGomaBilibinThanks"
+    },
+    {
+      "say": "ACTOR_YOUNG_MAN_WELCOME",
+      "msg": "MsgWeyardGomaBilibinReward"
+    },
+    {
+      "say": "ACTOR_YOUNG_MAN_WELCOME",
+      "msg": "MsgWeyardBilibinRoadWarningTalk"
+    }
+  ]
+}

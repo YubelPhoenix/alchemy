@@ -1,0 +1,220 @@
+{
+  "ok": false,
+  "records": [
+    {
+      "label": "unowned-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 664,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [],
+      "expected": [],
+      "tile_match": true,
+      "chart_tile": 264,
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 911,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "owned-mainland-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 966,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1255,
+        "x": 6192.0,
+        "y": 0.0,
+        "z": 3000.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    },
+    {
+      "label": "inland-chart",
+      "before": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1585,
+        "x": 6046.661285400391,
+        "y": 0.0,
+        "z": 2974.9398498535156,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      },
+      "ship_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "expected": [
+        [
+          123,
+          31
+        ]
+      ],
+      "tile_match": true,
+      "chart_tile": 264,
+      "cursor_away_marker": [
+        [
+          123,
+          31
+        ]
+      ],
+      "after": {
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0xb15": 0
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 1874,
+        "x": 6046.661285400391,
+        "y": 0.0,
+        "z": 2974.9398498535156,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 30,
+        "ppMax": 13,
+        "hp": 30,
+        "pp": 13,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null,
+        "mode": 0
+      }
+    }
+  ],
+  "rom_sha256": "4b47e42d89abbf15fc78df4f779ae784524699ed3c1bff1fca22a67edd2ba833",
+  "elf_sha256": "d103b117de3846e9f9c4458b3310301a0cdb6ec239a27b2c7e874d073bbde397",
+  "start": "diagnostic initial save; native controller input; read-only bus",
+  "pier_slots": {
+    "49": [
+      6216.0,
+      3020.0
+    ],
+    "65": [
+      7896.0,
+      3948.0
+    ]
+  },
+  "inland": [
+    6046.661285400391,
+    2974.9398498535156
+  ],
+  "error": "AssertionError({'flags': {'0xb13': 1, '0xb14': 1, '0xb15': 0}, 'scene': 2, 'entrance': 30, 'sequence_result': 0, 'frame': 2483, 'x': 6191.153991699219, 'y': 0.0, 'z': 3000.250442504883, 'facing': 4096, 'coins': 0, 'hpMax': 30, 'ppMax': 13, 'hp': 30, 'pp': 13, 'talk_actor': None, 'voice_sound': None, 'scripted_voice_sound': None, 'mode': 0})"
+}

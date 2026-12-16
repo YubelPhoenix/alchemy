@@ -1,0 +1,1 @@
+{"scenario": "Pass458 Kalay travel allowance decline and save/repeat", "ok": true, "error": null} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

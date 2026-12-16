@@ -1,0 +1,55 @@
+{
+  "name": "goma-bridge-legacy-exit",
+  "note": "Diagnostic copied party, new rejoin pending; ordinary approach to world-map exit.",
+  "requires_symbols": [
+    "MsgWeyardGomaBridgeGuard",
+    "SceneId_GomaCaveBridge"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GomaCaveBridge",
+    "entrance": 2,
+    "xz": [
+      552,
+      312
+    ],
+    "flags": [
+      "0x865"
+    ],
+    "clear": [
+      "0xaab",
+      "0xaac",
+      "0xaad"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveBridge",
+        "flags": {
+          "0xaab": 0,
+          "0xaac": 0,
+          "0xaad": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xaab": 0,
+          "0xaac": 0,
+          "0xaad": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-exit"
+    }
+  ]
+}

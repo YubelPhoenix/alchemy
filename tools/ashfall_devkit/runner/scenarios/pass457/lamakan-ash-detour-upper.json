@@ -1,0 +1,125 @@
+{
+  "name": "Pass457 Ash Jenna selected detour upper clue and release diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      224
+    ],
+    "flags": [
+      "0xa99",
+      "0xa9a",
+      "0xa98",
+      "0xb80"
+    ],
+    "clear": [
+      "0xaa7",
+      "0xaa8",
+      "0xaca",
+      "0xacb",
+      "0xacc",
+      "0xacd"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 1,
+          "0xa9a": 1,
+          "0xacb": 0,
+          "0xacc": 0,
+          "0xb80": 1
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0
+        }
+      }
+    },
+    {
+      "shot": "upper-trace-revealed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 1.0
+    },
+    {
+      "shot": "upper-trace-dialogue"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.75,
+      "capture_each": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 1,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1,
+          "0xb80": 1
+        }
+      }
+    },
+    {
+      "shot": "upper-trace-recorded"
+    },
+    {
+      "walk_to": [
+        136,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_LamakanDesertCave"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "A",
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xb80": 1,
+          "0xacc": 1
+        }
+      }
+    },
+    {
+      "shot": "kalay-route-open"
+    }
+  ]
+}

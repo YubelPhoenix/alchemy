@@ -1,0 +1,16 @@
+...F........................                                             [100%]
+=================================== FAILURES ===================================
+_____________________ test_survey_correction_remains_open ______________________
+
+    def test_survey_correction_remains_open():
+        row = next(x for x in DATA['meetings'] if x['id'] == 'sarah-heart-survey')
+        assert row['review'] == 'open'
+        assert set(row['participants']) == {'heart', 'sarah', 'isaac'}
+        assert 'FLAG_WEYARD_HEART_RETURN' in row['state_flags']
+>       assert 'hostile recognition' in row['issue']
+E       AssertionError: assert 'hostile recognition' in 'R372 re-read confirms prior recognition and reciprocal Sarah/Isaac dialogue already implemented in R225; preserve. Current-build native retest, author characterization, visual review and natural progression remain open.'
+
+tools/qa/test_encounter_ledger.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_encounter_ledger.py::test_survey_correction_remains_open - AssertionError: assert 'hostile recognition' in 'R372 re-read confirms prior recognition and reciprocal Sarah/Isaac dialogue already implemented in R225; preserve. Current-build native retest, author characterization, visual review and natural progression remain open.'
+1 failed, 27 passed in 65.22s (0:01:05)

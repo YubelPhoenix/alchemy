@@ -1,0 +1,84 @@
+{
+  "name": "ossuary-west-only",
+  "note": "Diagnostic both gallery inscriptions and both impressions already copied. Native first register and comparison, repeat without battle or reward.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 1,
+    "xz": [
+      104,
+      179
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xad0",
+      "0xad1",
+      "0xb04",
+      "0xb08",
+      "0xad6"
+    ],
+    "clear": [
+      "0xad7",
+      "0xad8",
+      "0xad9",
+      "0xb06",
+      "0xb07",
+      "0xb05",
+      "0xb09"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "facing": 49152,
+        "flags": {
+          "0xad6": 1,
+          "0xb06": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "register-repeat"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.4
+    },
+    {
+      "shot": "missing-mark"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb06": 0,
+          "0xb08": 1,
+          "0xb09": 0
+        }
+      }
+    }
+  ]
+}

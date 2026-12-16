@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/summon_native_probe.py", line 139, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "/mnt/data/ashfall-recovery/r403-narrative-subset/tools/ashfall_devkit/runner/summon_native_probe.py", line 33, in main
+    assert struct.unpack_from('<I',b,u+0xf8)[0]==1 and b[u+0x118]==1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

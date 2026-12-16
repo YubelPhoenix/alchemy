@@ -1,0 +1,113 @@
+{
+  "name": "mia-first-attack",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        224,
+        160
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "until": {
+        "flags": {
+          "0x889": 1,
+          "0x88b": 1
+        }
+      },
+      "press": "A",
+      "max": 35,
+      "wait": 0.6
+    },
+    {
+      "shot": "mia-interlude-start"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x889": 1,
+          "0x88b": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "or_battle": true
+    },
+    {
+      "shot": "mia-first-battle"
+    },
+    {
+      "fight": {
+        "start_seconds": 30,
+        "max_seconds": 180,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "sequence_result": 3
+      }
+    },
+    {
+      "shot": "mia-first-victory"
+    }
+  ]
+}

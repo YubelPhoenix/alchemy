@@ -1,0 +1,5 @@
+eldermere day {"ok": true, "error": null, "transition_observed": null, "protected_banks_stable": true, "return_palette_same": true, "timing_pass": true}
+eldermere dusk {"ok": true, "error": null, "transition_observed": true, "protected_banks_stable": true, "return_palette_same": null, "timing_pass": true}
+eldermere night {"ok": true, "error": null, "transition_observed": null, "protected_banks_stable": true, "return_palette_same": true, "timing_pass": true}
+eldermere dawn {"ok": true, "error": null, "transition_observed": true, "protected_banks_stable": true, "return_palette_same": null, "timing_pass": true}
+eldermere True True True

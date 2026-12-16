@@ -1,0 +1,82 @@
+{
+  "name": "R550 column 424 collision",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadCaerVareth",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ],
+    "xz": [
+      424,
+      504
+    ]
+  },
+  "steps": [
+    {
+      "shot": "south-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "z": {
+          "min": 480,
+          "max": 494
+        }
+      }
+    },
+    {
+      "shot": "south-blocked"
+    },
+    {
+      "walk_to": [
+        408,
+        504
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        408,
+        440
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "walk_to": [
+        424,
+        440
+      ],
+      "tol": 3,
+      "budget": 120,
+      "expect_scene": "SceneId_NorthroadCaerVareth"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadCaerVareth",
+        "z": {
+          "min": 442,
+          "max": 464
+        }
+      }
+    },
+    {
+      "shot": "north-blocked"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "R284 optional Visualforge adapter controls",
+  "stages": [
+    {
+      "id": "parity",
+      "depends_on": [],
+      "check": {
+        "kind": "visual_pixels",
+        "plan": "docs/round284-evidence/Parity-Manifest.json"
+      }
+    },
+    {
+      "id": "legacy",
+      "depends_on": [],
+      "check": {
+        "kind": "visual_pixels",
+        "plan": "docs/round284-evidence/Texture-Manifest.json"
+      }
+    },
+    {
+      "id": "negative",
+      "depends_on": [],
+      "check": {
+        "kind": "visual_pixels",
+        "plan": "docs/round284-evidence/Negative-Manifest.json"
+      }
+    },
+    {
+      "id": "native",
+      "depends_on": [
+        "parity",
+        "legacy",
+        "negative"
+      ],
+      "gate": "native"
+    },
+    {
+      "id": "visual",
+      "depends_on": [
+        "native"
+      ],
+      "gate": "visual"
+    },
+    {
+      "id": "author",
+      "depends_on": [
+        "visual"
+      ],
+      "gate": "author"
+    }
+  ]
+}

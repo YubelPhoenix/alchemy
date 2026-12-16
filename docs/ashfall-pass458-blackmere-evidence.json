@@ -1,0 +1,115 @@
+{
+  "prior_records": 1075,
+  "summary": {
+    "total": 1084,
+    "included_report_bytes": 830,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 786,
+      "failed": 271,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1076,
+      "sha256": "03707a5ad1df148d91f601e5e089126da1bc9fd71aefbe5a78b5576feed395b3",
+      "scenario": "blackmere-depot-clerk",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/blackmere-depot-evidence-compare/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1077,
+      "sha256": "30be3af18b3e86e79357aefe92a5608155609302e86b3d79deebd073c42e028c",
+      "scenario": "Pass458 Blackmere depot eastern stock bay circuit and save",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/blackmere-depot-layout/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1078,
+      "sha256": "92564dd64ec971ba0df1f2a1b3708343d9cab9db6af91ac52adbe2d23046ddb9",
+      "scenario": "Pass458 Blackmere workshop reciprocal door and furniture traversal",
+      "historical_status": "failed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/blackmere-workshop-layout/report.json",
+      "error": "walk_to did not reach (72,184) within 5: (100.5,186.5)",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1079,
+      "sha256": "0b9bc674d76866b8ae9bf4b1caeed1e20820ecfbd7c286e3bab5d5a0813a6480",
+      "scenario": "blackmere-workshop-mind-unearned",
+      "historical_status": "failed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/blackmere-workshop-mind-unearned/report.json",
+      "error": "expect: leader facing 61440 != 49152",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1080,
+      "sha256": "6d20a7cf41429747dfca6e107fc1c10ca0467b628f1fd015b361876e1fb82fe5",
+      "scenario": "blackmere-door-workshop",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/door-workshop/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1081,
+      "sha256": "a21e77da55a9701f834d819f90b99e85baffa01989e85f5a665c7caa2851c42f",
+      "scenario": "Pass458 Blackmere workshop unearned Mind Read, corrected facing turn",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/mind-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1082,
+      "sha256": "e7bdca46904bc2000d136c938fec74a1f9d31db0cd15d1f66c90ef455db754cf",
+      "scenario": "Pass457 mournhollow-joint-reward-earned corrected approach final court build",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/mournhollow-joint-reward-earned-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1083,
+      "sha256": "f0019761a84592b1f671750c9759e8be744f38e09daca0d1985eb7a25c8eadd8",
+      "scenario": "Pass457 mournhollow-joint-reward-full corrected approach final court build",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/mournhollow-joint-reward-full-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1084,
+      "sha256": "aa3fba3a3813e003911819dfe5fdbab2ca2f636d78627472f4b411f8cdd4cf2e",
+      "scenario": "Pass458 Blackmere workshop reciprocal door and furniture traversal, corrected west aisle",
+      "historical_status": "passed",
+      "rom_sha256": "2f433f167437d909fc78a311cfef09a89e4b2295664f6a6d36f144beed294e95",
+      "elf_sha256": "1071ca5fc131253894b213ac936cd09674ae5670872eb3c8a5ab6ff24bb669d7",
+      "path": "pass458-evidence/blackmere-workshop/workshop-layout-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

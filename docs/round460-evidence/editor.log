@@ -1,0 +1,20 @@
+{
+  "status": "compiled_detached",
+  "adapters": 9,
+  "installed_matches": 9,
+  "guard_headers": [
+    {
+      "header": "capital_regional_profiles.inc",
+      "sha256": "46b8d7b740abffa0dcfd971e407711bf29f68f3d17ff764a86583ce6d6e431a2"
+    },
+    {
+      "header": "observatory_regional_profiles.inc",
+      "sha256": "43344f87fc4ed3f58120ea90af88c282bbb6009dd72d2af891d0111da79c5695"
+    },
+    {
+      "header": "caer_vareth_admission.inc",
+      "sha256": "a65ae1524fc187519da6f3c1dcb195e994885b61fdca3cae67394d178e05108f"
+    }
+  ],
+  "native_status": "not verified by compilation; run exact-build native probes"
+}

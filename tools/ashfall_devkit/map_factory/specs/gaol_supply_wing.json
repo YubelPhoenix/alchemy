@@ -1,0 +1,94 @@
+{
+  "id": "gaol_supply_wing",
+  "label": "GaolSupplyWing",
+  "library": "gaol",
+  "size": [
+    36,
+    32
+  ],
+  "seed": 226,
+  "sections": [
+    {
+      "name": "supply_wing",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              3,
+              23,
+              5,
+              6
+            ],
+            [
+              10,
+              23,
+              3,
+              6
+            ],
+            [
+              5,
+              26,
+              8,
+              2
+            ],
+            [
+              11,
+              26,
+              2,
+              2
+            ],
+            [
+              6,
+              19,
+              2,
+              6
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "shelves",
+          "at": [
+            3,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "crate_pair",
+          "at": [
+            10,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            3,
+            22
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "torch",
+          "at": [
+            12,
+            22
+          ],
+          "replace_upper": true
+        }
+      ]
+    }
+  ]
+}

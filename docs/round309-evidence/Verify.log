@@ -1,0 +1,2 @@
+1 {'pixels': 430080, 'changed_pixels': 1664, 'max_channel_delta': 77, 'changed_bbox': [96, 146, 559, 512]} outside 0 ashcol 8 60 0 disk passed passed forgeqa unverified architecture review-required
+2 {'pixels': 430080, 'changed_pixels': 1664, 'max_channel_delta': 77, 'changed_bbox': [112, 98, 559, 512]} outside 0 ashcol 8 60 0 disk passed passed forgeqa unverified architecture review-required

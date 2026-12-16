@@ -1,0 +1,9 @@
+{
+  "frames": 220,
+  "reference_matches": {
+    "aja-intercepts": true,
+    "merchant-offer": true,
+    "control-returned": true
+  },
+  "rom_sha256": "cdd99e53a8faeb7fa806612ef2d147a7bfb4f6ec11b47fb471a969b648b929b9"
+}

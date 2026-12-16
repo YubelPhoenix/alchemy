@@ -1,0 +1,123 @@
+{
+  "provenance": {
+    "status": "diagnostic (post-Hydros flag injected; no natural level acceptance)",
+    "source": "party-fixture-scenario/report.json",
+    "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+    "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+    "formation": 411,
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_AltinPeakWestExit",
+      "entrance": 4,
+      "xz": [
+        73,
+        190
+      ],
+      "flags": [
+        "0x111",
+        "0x909",
+        "0xf08",
+        "0xa9d",
+        "0xb7c",
+        "0xb81"
+      ],
+      "clear": [
+        "0xb7d",
+        "0xb7e",
+        "0xb7f",
+        "0x87a",
+        "0x950",
+        "0x96f"
+      ]
+    }
+  },
+  "members": [
+    {
+      "name": "Isaac",
+      "level": 21,
+      "hp": 119,
+      "hp_max": 322,
+      "pp": 25,
+      "atk": 174,
+      "def": 105,
+      "agi": 94,
+      "inventory": {
+        "222": 1,
+        "207": 1,
+        "228": 16,
+        "189": 1,
+        "75": 1,
+        "119": 1,
+        "181": 1,
+        "240": 1,
+        "188": 3,
+        "183": 3,
+        "2": 1,
+        "180": 1,
+        "186": 3,
+        "146": 1,
+        "201": 1
+      }
+    },
+    {
+      "name": "Garet",
+      "level": 21,
+      "hp": 210,
+      "hp_max": 281,
+      "pp": 30,
+      "atk": 190,
+      "def": 83,
+      "agi": 87,
+      "inventory": {
+        "75": 1,
+        "119": 1,
+        "2": 1,
+        "146": 1,
+        "200": 1,
+        "182": 3,
+        "229": 1,
+        "203": 1,
+        "195": 1
+      }
+    },
+    {
+      "name": "Ivan",
+      "level": 21,
+      "hp": 149,
+      "hp_max": 203,
+      "pp": 161,
+      "atk": 107,
+      "def": 66,
+      "agi": 198,
+      "inventory": {
+        "55": 1,
+        "65": 1,
+        "17": 1,
+        "92": 1,
+        "157": 1,
+        "137": 1
+      }
+    },
+    {
+      "name": "Mia",
+      "level": 26,
+      "hp": 270,
+      "hp_max": 320,
+      "pp": 196,
+      "atk": 180,
+      "def": 111,
+      "agi": 123,
+      "inventory": {
+        "157": 1,
+        "180": 1,
+        "187": 1,
+        "188": 1,
+        "2": 1,
+        "12": 1,
+        "137": 1,
+        "106": 1,
+        "202": 1
+      }
+    }
+  ]
+}

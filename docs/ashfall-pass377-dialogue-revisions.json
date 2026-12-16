@@ -1,0 +1,26 @@
+{
+  "pass": 377,
+  "reason": "Authorized Aqueduct redesign: clarify actual inlet, outflow and bypass effects. No IDs or runtime tokens changed. Exact local revision record, not replacement for Claude catalogue guard.",
+  "changes": [
+    {
+      "id": "12455",
+      "before": "msgctxt \"MsgWeyardAqueductWest\"\nmsgid \"12455\"\nmsgstr \"The west basin drains.\\nA control is exposed.{end_wait}\"",
+      "after": "msgctxt \"MsgWeyardAqueductWest\"\nmsgid \"12455\"\nmsgstr \"West inlet closed.\\nThe bypass takes the flow.\\nAn outlet is exposed.{end_wait}\""
+    },
+    {
+      "id": "12457",
+      "before": "msgctxt \"MsgWeyardAqueductNeedWest\"\nmsgid \"12457\"\nmsgstr \"Open the west sluice.\\nRelease its outlet first.{end_wait}\"",
+      "after": "msgctxt \"MsgWeyardAqueductNeedWest\"\nmsgid \"12457\"\nmsgstr \"Restore the outflow.\\nClose the west inlet,\\nthen open its outlet.{end_wait}\""
+    },
+    {
+      "id": "12458",
+      "before": "msgctxt \"MsgWeyardAqueductOutlet\"\nmsgid \"12458\"\nmsgstr \"The outlet releases.\\nThe east sluice is ready.{end_wait}\"",
+      "after": "msgctxt \"MsgWeyardAqueductOutlet\"\nmsgid \"12458\"\nmsgstr \"Water flows downstream.\\nThe east inlet can close.{end_wait}\""
+    },
+    {
+      "id": "12459",
+      "before": "msgctxt \"MsgWeyardAqueductEast\"\nmsgid \"12459\"\nmsgstr \"The east basin drains.\\nA passage opens.{end_wait}\"",
+      "after": "msgctxt \"MsgWeyardAqueductEast\"\nmsgid \"12459\"\nmsgstr \"East inlet closed.\\nThe basin drains.\\nA passage opens.{end_wait}\""
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "name": "round81-scout-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      320,
+      568
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "gate-start"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.75,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "near": [
+          360,
+          568,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "east-shoulder"
+    },
+    {
+      "walk_to": [
+        440,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "max": 4,
+      "hold": 0.06,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      },
+      "shots": false
+    },
+    {
+      "shot": "scout-talk"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "walk_to": [
+        320,
+        568
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.75,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "near": [
+          280,
+          568,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "west-shoulder"
+    },
+    {
+      "walk_to": [
+        320,
+        584
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 30,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "shot": "gate-return"
+    }
+  ]
+}

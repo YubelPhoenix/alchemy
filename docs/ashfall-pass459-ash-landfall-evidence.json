@@ -1,0 +1,104 @@
+{
+  "prior_records": 1121,
+  "summary": {
+    "total": 1129,
+    "included_report_bytes": 875,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 823,
+      "failed": 279,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites."
+  },
+  "new_records": [
+    {
+      "index": 1122,
+      "sha256": "042db970e3c70a623ca3f3f513fb5724b539af02368b3eacc5009daa59709b1b",
+      "scenario": "Pass459 Ash Jenna landfall decoy inquire (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "39c25edcbb4589489f8c3998ded7f54d729c3abff649beb158a60792e6582974",
+      "elf_sha256": "6429915dcdf96535650134ffe799d0684648740303af992931a91934d9f29178",
+      "path": "pass459-evidence/ash-dock-accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1123,
+      "sha256": "4a8cb90c1987bcee4b14f6a8eda598228bd9160a678ddf3798eaa7f7cc728ce4",
+      "scenario": "Pass459 Ash Jenna landfall decoy decline (diagnostic arrival)",
+      "historical_status": "failed",
+      "rom_sha256": "39c25edcbb4589489f8c3998ded7f54d729c3abff649beb158a60792e6582974",
+      "elf_sha256": "6429915dcdf96535650134ffe799d0684648740303af992931a91934d9f29178",
+      "path": "pass459-evidence/ash-dock-decline/report.json",
+      "error": "expect: flag 0xaef != 0",
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1124,
+      "sha256": "e029358cf7faab9f0b6392074b98c9673c4833b83775f83004eef5af113c445f",
+      "scenario": "Pass459 Ash Jenna landfall decoy inquire (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "39c25edcbb4589489f8c3998ded7f54d729c3abff649beb158a60792e6582974",
+      "elf_sha256": "6429915dcdf96535650134ffe799d0684648740303af992931a91934d9f29178",
+      "path": "pass459-evidence/ash-dock-accept-rerun/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1125,
+      "sha256": "f10d73b3cd2c763ce34f6e49e180252fc6b7eaafc0e40845ee7b29f179284276",
+      "scenario": "Pass459 Ash Jenna landfall decoy decline (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "39c25edcbb4589489f8c3998ded7f54d729c3abff649beb158a60792e6582974",
+      "elf_sha256": "6429915dcdf96535650134ffe799d0684648740303af992931a91934d9f29178",
+      "path": "pass459-evidence/ash-dock-decline-rerun/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1126,
+      "sha256": "5a5526a0e6ab19bfde66b44590568ff8b4c25f651162b40b75ddf2ef9971e61b",
+      "scenario": "Pass459 Ash Jenna landfall decoy, earned trace accept (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "1978b36ef02a77951399270164658170361019c1fc54bd6e7e500dd49d666fc3",
+      "elf_sha256": "9239fe097fcd957177acef1cbd2057c87ca0496bca7474fde5a71f90709eb459",
+      "path": "pass459-evidence/ash-dock-accept-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1127,
+      "sha256": "5c8bc0de8177ef2c0e47eff62b6c5c7f5ac85ebcf4a51fd78343b02d1ea6f3c0",
+      "scenario": "Pass459 Ash Jenna landfall decoy, earned trace decline (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "1978b36ef02a77951399270164658170361019c1fc54bd6e7e500dd49d666fc3",
+      "elf_sha256": "9239fe097fcd957177acef1cbd2057c87ca0496bca7474fde5a71f90709eb459",
+      "path": "pass459-evidence/ash-dock-decline-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1128,
+      "sha256": "e4f6f58fdd9cb4c173ddba22d8e19076b878a1796fb8dca25e21a344c88f7f38",
+      "scenario": "Pass459 Ash Jenna landfall decoy, unearned trace and manual source (diagnostic arrival)",
+      "historical_status": "failed",
+      "rom_sha256": "1978b36ef02a77951399270164658170361019c1fc54bd6e7e500dd49d666fc3",
+      "elf_sha256": "9239fe097fcd957177acef1cbd2057c87ca0496bca7474fde5a71f90709eb459",
+      "path": "pass459-evidence/ash-dock-unearned-final/report.json",
+      "error": "expect: flag 0xaef != 1",
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1129,
+      "sha256": "efa80e1e1a13e826412b84628669dc81c60d44236822e476bbeb199b7c2239c2",
+      "scenario": "Pass459 Ash Jenna landfall decoy, unearned trace and manual source (diagnostic arrival)",
+      "historical_status": "passed",
+      "rom_sha256": "1978b36ef02a77951399270164658170361019c1fc54bd6e7e500dd49d666fc3",
+      "elf_sha256": "9239fe097fcd957177acef1cbd2057c87ca0496bca7474fde5a71f90709eb459",
+      "path": "pass459-evidence/ash-dock-unearned-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

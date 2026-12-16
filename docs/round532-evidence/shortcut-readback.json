@@ -1,0 +1,344 @@
+[
+  {
+    "fixture": "solo",
+    "ok": true,
+    "samples": [
+      {
+        "label": "start",
+        "frame": 742,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          352.0
+        ]
+      },
+      {
+        "label": "step-0",
+        "frame": 742,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          352.0
+        ]
+      },
+      {
+        "label": "step-1",
+        "frame": 785,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-2",
+        "frame": 866,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-3",
+        "frame": 866,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-4",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-5",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-6",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-7",
+        "frame": 1004,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-8",
+        "frame": 1069,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          325.523681640625,
+          364.50677490234375
+        ]
+      },
+      {
+        "label": "step-9",
+        "frame": 1137,
+        "shortcut": "0x890",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          284.4605407714844,
+          364.50677490234375
+        ]
+      },
+      {
+        "label": "step-10",
+        "frame": 1288,
+        "shortcut": "0x0",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          282.3805389404297
+        ]
+      },
+      {
+        "label": "step-11",
+        "frame": 1373,
+        "shortcut": "0x0",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      },
+      {
+        "label": "step-12",
+        "frame": 1373,
+        "shortcut": "0x0",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      },
+      {
+        "label": "step-13",
+        "frame": 1478,
+        "shortcut": "0x0",
+        "ivan_in_party": 0,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "four-party",
+    "ok": true,
+    "samples": [
+      {
+        "label": "start",
+        "frame": 742,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          352.0
+        ]
+      },
+      {
+        "label": "step-0",
+        "frame": 742,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          352.0
+        ]
+      },
+      {
+        "label": "step-1",
+        "frame": 785,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-2",
+        "frame": 866,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-3",
+        "frame": 866,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-4",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-5",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-6",
+        "frame": 980,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-7",
+        "frame": 1004,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          328.0,
+          342.5021667480469
+        ]
+      },
+      {
+        "label": "step-8",
+        "frame": 1069,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          325.523681640625,
+          364.50677490234375
+        ]
+      },
+      {
+        "label": "step-9",
+        "frame": 1137,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          284.4605407714844,
+          364.50677490234375
+        ]
+      },
+      {
+        "label": "step-10",
+        "frame": 1288,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          282.3805389404297
+        ]
+      },
+      {
+        "label": "step-11",
+        "frame": 1373,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      },
+      {
+        "label": "step-12",
+        "frame": 1373,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 0,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      },
+      {
+        "label": "step-13",
+        "frame": 1478,
+        "shortcut": "0x890",
+        "ivan_in_party": 1,
+        "reveal_active": 1,
+        "xz": [
+          282.9724426269531,
+          270.87657165527344
+        ]
+      }
+    ]
+  }
+]

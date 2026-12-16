@@ -1,0 +1,124 @@
+{
+  "id": "nythera_receiver",
+  "label": "NytheraReceiver",
+  "library": "rift_archive",
+  "tileset": "map_191",
+  "size": [
+    36,
+    30
+  ],
+  "seed": 45945,
+  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending.",
+  "sections": [
+    {
+      "name": "receiver",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              12,
+              5,
+              12,
+              3
+            ],
+            [
+              8,
+              8,
+              20,
+              5
+            ],
+            [
+              5,
+              13,
+              26,
+              8
+            ],
+            [
+              8,
+              21,
+              20,
+              4
+            ],
+            [
+              15,
+              25,
+              6,
+              5
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            8,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            27,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            12,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            23,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            15,
+            29,
+            4,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 16,
+      "y": 28
+    }
+  ],
+  "targets": [
+    {
+      "x": 18,
+      "y": 12
+    },
+    {
+      "x": 18,
+      "y": 18
+    }
+  ],
+  "composite": true
+}

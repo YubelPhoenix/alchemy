@@ -1,0 +1,50 @@
+{
+  "name": "Round192 lower floor not accessible before ward release",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolWard",
+    "entrance": 3,
+    "xz": [
+      568,
+      328
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa95",
+      "0xb8f",
+      "0xb90"
+    ],
+    "shortcut_l": "0x8c",
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.1
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.8,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa95": 0,
+          "0xb8f": 0,
+          "0xb90": 0
+        }
+      }
+    },
+    {
+      "shot": "locked-entry"
+    }
+  ]
+}

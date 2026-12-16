@@ -1,0 +1,735 @@
+{
+  "status": "detached_static_pass",
+  "profile": "observatory-optics-preview",
+  "map": "fab_observatory_desert_hall",
+  "map_row": 255,
+  "bounds": [
+    768,
+    512
+  ],
+  "clock_enabled_source": false,
+  "dependencies": {
+    "games/tbs/src/map/fab_observatory_desert_hall/metatiles.tsv": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/shapes.tsv": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/map.txt": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/palette.png": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/tiles_a.png": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/tiles_b.png": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/tiles_c.png": [
+      255
+    ],
+    "games/tbs/src/map/fab_observatory_desert_hall/tiles_d.png": [
+      255
+    ]
+  },
+  "allocations": [
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 12,
+        "tiles": 88,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 68
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 4,
+        "tiles": 40,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 28
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 12,
+        "tiles": 88,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 68
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 4,
+        "tiles": 40,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 28
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 12,
+        "tiles": 88,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 68
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 4,
+        "tiles": 40,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 28
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "normal",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 16,
+        "tiles": 96,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 80
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 12,
+        "tiles": 88,
+        "palette": 16,
+        "blend": 1,
+        "audio": 1,
+        "work": 68
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "strained",
+      "active": [
+        {
+          "id": "machine-preview",
+          "kind": "machinery",
+          "count": 1,
+          "priority": 75
+        },
+        {
+          "id": "optical-dust-preview",
+          "kind": "dust",
+          "count": 3,
+          "priority": 50
+        }
+      ],
+      "dropped": [],
+      "budget": {
+        "obj": 8,
+        "tiles": 48,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 40
+      },
+      "used": {
+        "obj": 4,
+        "tiles": 8,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 12
+      },
+      "remaining": {
+        "obj": 4,
+        "tiles": 40,
+        "palette": 8,
+        "blend": 0,
+        "audio": 0,
+        "work": 28
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ambient",
+      "load": "critical",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    }
+  ],
+  "owners": [
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "script",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "ui",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    },
+    {
+      "phase": "fixed",
+      "grade": 0,
+      "owner": "transition",
+      "load": "normal",
+      "active": [],
+      "dropped": [
+        {
+          "id": "machine-preview",
+          "requested": 1,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        },
+        {
+          "id": "optical-dust-preview",
+          "requested": 3,
+          "granted": 0,
+          "reason": "budget or renderer ownership"
+        }
+      ],
+      "budget": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "used": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "remaining": {
+        "obj": 0,
+        "tiles": 0,
+        "palette": 0,
+        "blend": 0,
+        "audio": 0,
+        "work": 0
+      },
+      "status": "static_budget_only"
+    }
+  ],
+  "runtime_status": "not_registered",
+  "native_status": "unverified",
+  "preview_scope": "symbolic placement overlay on real source map; not native rendering",
+  "profile_sha256": "f7527d6411197720abd565d0576719e246f9686c3b126bdbaec132cab3e8ba78"
+}

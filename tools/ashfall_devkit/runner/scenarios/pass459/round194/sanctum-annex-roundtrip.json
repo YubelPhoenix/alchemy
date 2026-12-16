@@ -1,0 +1,755 @@
+{
+  "name": "round194-sanctum-connected-annex",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralRitual",
+    "entrance": 1,
+    "xz": [
+      216,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x962",
+      "0x873",
+      "0x3",
+      "0x918",
+      "0x8f8",
+      "0x919"
+    ],
+    "clear": [
+      "0xce0",
+      "0xce1",
+      "0xce2",
+      "0xce3",
+      "0xce4",
+      "0xce5",
+      "0xce6"
+    ],
+    "shortcut_l": "0xc18",
+    "shortcut_r": "0xc"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xbb"
+      ]
+    },
+    {
+      "shot": "opened-gate"
+    },
+    {
+      "walk_to": [
+        360,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "shot": "crossed-gate"
+    },
+    {
+      "walk_to": [
+        424,
+        185
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "shot": "inscription"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_delta": {
+          "0xbb": 0
+        },
+        "flags": {
+          "0x919": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        488,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        488,
+        72
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        424,
+        72
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "shot": "north-arch"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum"
+      }
+    },
+    {
+      "shot": "sanctum-arrival"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 0,
+          "0xce1": 0,
+          "0xce2": 0,
+          "0xce3": 0,
+          "0xce4": 0,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        168,
+        472
+      ],
+      "map": "fab_forbidden_sanctum",
+      "tol": 3,
+      "budget": 140,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "00-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.15,
+      "wait": 0.5
+    },
+    {
+      "shot": "01-early"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "shot": "02-after"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        248,
+        472
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        248,
+        440
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        440
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        472
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        616,
+        472
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "03-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "R",
+      "hold": 0.15,
+      "wait": 0.5
+    },
+    {
+      "shot": "04-early"
+    },
+    {
+      "wait": 3
+    },
+    {
+      "shot": "05-after"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce1": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        552,
+        472
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        440
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        280,
+        440
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        280,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        248,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        248,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        168,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "SELECT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "06-isaac-abilities"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "07-isaac-page2"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2
+    },
+    {
+      "shot": "move-target"
+    },
+    {
+      "press": "UP",
+      "hold": 1.3,
+      "wait": 3
+    },
+    {
+      "shot": "move-response"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 0
+        }
+      }
+    },
+    {
+      "shot": "stone-after"
+    },
+    {
+      "walk_to": [
+        248,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        248,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        616,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "reveal-arrival"
+    },
+    {
+      "press": "SELECT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6
+    },
+    {
+      "shot": "ivan-reveal-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 5
+    },
+    {
+      "shot": "reveal-response"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce0": 1,
+          "0xce1": 1,
+          "0xce2": 1,
+          "0xce3": 1
+        }
+      }
+    },
+    {
+      "shot": "seal-open"
+    },
+    {
+      "walk_to": [
+        552,
+        296
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        552,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        280
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "walk_to": [
+        376,
+        216
+      ],
+      "tol": 4,
+      "budget": 100,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "gate-before"
+    },
+    {
+      "walk_to": [
+        376,
+        104
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "archive-reached"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "guardian-offer"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 15,
+      "wait": 0.8
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 410,
+        "sequence_result": 0,
+        "flags": {
+          "0xce4": 1,
+          "0xce5": 0,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "rite-warden"
+    },
+    {
+      "fight": {
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "entrance": 2,
+        "sequence_result": 1,
+        "flags": {
+          "0xce4": 0,
+          "0xce5": 1,
+          "0xce6": 0
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "remember_items": [
+        "0xba"
+      ]
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "shot": "archive-record"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xce5": 1,
+          "0xce6": 1
+        },
+        "item_delta": {
+          "0xba": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "archive-reward"
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xba": 1
+        },
+        "flags": {
+          "0xce6": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xce3",
+          "0xce5",
+          "0xce6"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ForbiddenSanctum",
+        "flags": {
+          "0xce3": 1,
+          "0xce5": 1,
+          "0xce6": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "persisted-reward"
+    },
+    {
+      "walk_to": [
+        376,
+        632
+      ],
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_ForbiddenSanctum"
+    },
+    {
+      "shot": "south-exit-after-victory"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x919": 1,
+          "0xce3": 1,
+          "0xce5": 1,
+          "0xce6": 1
+        },
+        "item_delta": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "ritual-return"
+    }
+  ],
+  "note": "Diagnostic late party starts in Ritual with prior Wraith victory seeded; seven Sanctum flags initially clear. Native entrance, controller-only four rites, actual guardian victory/reward/duplicate/save/reload and reciprocal return. Not a natural campaign or earned Wraith arrival."
+}

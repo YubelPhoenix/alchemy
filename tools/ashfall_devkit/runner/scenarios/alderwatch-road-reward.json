@@ -1,0 +1,75 @@
+{
+  "name": "alderwatch-road-reward",
+  "note": "Established road quest, diagnostic all three accounts collected; not natural acceptance.",
+  "requires_symbols": [
+    "MsgAlderwatchRoadsReturn"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AlderwatchHall",
+    "entrance": 1,
+    "xz": [
+      120,
+      96
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11",
+      "0xa15",
+      "0xa16",
+      "0xa17",
+      "0xa18"
+    ],
+    "clear": [
+      "0xa19"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa15": 1,
+          "0xa16": 1,
+          "0xa17": 1,
+          "0xa18": 1,
+          "0xa19": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.4
+    },
+    {
+      "shot": "record-keeper"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.2,
+      "times": 7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa19": 1
+        },
+        "coins": 140
+      },
+      "label": "native road reward +40"
+    },
+    {
+      "shot": "after-reward"
+    }
+  ]
+}

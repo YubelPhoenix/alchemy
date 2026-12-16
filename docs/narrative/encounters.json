@@ -1,0 +1,1429 @@
+{
+  "schema": 1,
+  "baseline": "78ceca02b4",
+  "scope": "Initial source-indexed Heart/Isaac chain and recently implemented independent character exchanges. Not a complete campaign inventory. Missing rows mean unaudited, never proof of no meeting. Flags are existing runtime markers, not new flags or guarantees of witness knowledge.",
+  "characters": {
+    "aja": "Aja",
+    "ash-jenna": "Ash Jenna",
+    "mystery": "???",
+    "heart": "Heart",
+    "kegare": "Kegare",
+    "sarah": "Sarah",
+    "isaac": "Isaac",
+    "jezera": "Jezera (developer-only name)",
+    "wraith": "Vengeful Wraith",
+    "atropos": "Menardi Atropos",
+    "ivan": "Ivan"
+  },
+  "rules": [
+    "Review all prior reachable contacts before authoring a new encounter. Distinguish shared alternative branches, optional encounters, echoes, hearsay, player-only scenes, battles and victories.",
+    "Record participants, trigger and completion/branch flags, what each participant knows and relationship before/after, dialogue/physical participation, concealed facts, and evidence. Never infer a skipped optional event.",
+    "Heart retains Dark Dawn vanity, pride and contempt; Isaac’s resemblance to Matthew provokes murderous hatred, not an actual wrong by Isaac. Her restraint requires context; never assume reconciliation. Black overworld silhouette and ??? Heart speaker label preserved.",
+    "When Isaac is present in a hostile personal encounter, review his reaction and dialogue; deliberate silence must have a reason. Independent NPC relationships must not make him disappear.",
+    "No new cinematic duels until Heart vs Ash Jenna visually accepted; Claude owns cinematic assets/choreography. No mandatory edits or main merge.",
+    "R351 author: build direct, consequential relationships among all original characters, explicitly including the burgundy visitor. Isaac must speak and actively participate during interactions, not solely after others have finished. Audit prior actual scenes and avoid duplicate introductions."
+  ],
+  "meetings": [
+    {
+      "id": "heart-pair-first",
+      "location": "Fuchin Temple OR Altin",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "alternate first contact",
+      "source": [
+        {
+          "scene": "fuchin_temple.c",
+          "function": "FuchinTemple_EarlyPairScene",
+          "sha256": "ce689e84cd3ef84c8c6e03d8d4f94b0c66c0f218852100f0d851399ecc52c290"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_MeetEarlyPair",
+          "sha256": "3ae9aa8626fd3db0be5f33bf3f571239896096935ea9642349c736aeab814a0d"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+      },
+      "knowledge_and_branch_limits": "Shared flag prevents a second first encounter; cannot infer which location from shared flag. No early identity reveal. Imil witness changes first three lines only; original shared pair flag and Fuchin ape incident remain independent.",
+      "relationship_after": "Heart recognizes the resemblance and threatens Isaac; commander restrains her. Isaac refuses their inquiry.",
+      "isaac_participation": "Explicit dialogue and refusal.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "heart-pair-kalay",
+      "location": "Kalay palace grounds",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "conditional reunion",
+      "source": [
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TalkToPair",
+          "sha256": "4a0640bc76b7103cc9f62a2c2a1ba2b3fb75e5c0acf735ed053a2ce0fc601345"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+        "FLAG_WEYARD_PAIR_SURVEY": "0xa26"
+      },
+      "knowledge_and_branch_limits": "Requires early pair contact. Survey branch additionally needs the guard; Fuchin callback requires its own resolved flag.",
+      "relationship_after": "Heart confronts Isaac while commander pursues a survey; guard branch advances investigation.",
+      "isaac_participation": "Explicit dialogue.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "heart-pair-tunnel",
+      "location": "Kalay tunnel entrance",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional investigation",
+      "source": [
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TalkToTunnelPair",
+          "sha256": "2e52cebb8eea048ba787abda90376462dc55240fc018bc14dda8da1d8bdd0ecb"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TunnelSurveyAvailable",
+          "sha256": "4d55f884bde4e308dedb44fb73ba6889dd72d0c0fa114dfac4c2193cdf9bd2eb"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_PAIR_SURVEY": "0xa26",
+        "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+        "FLAG_WEYARD_FRAGMENT_WITNESSED": "0xa2d",
+        "FLAG_WEYARD_TUNNEL_DISTURBANCE": "0xa29"
+      },
+      "knowledge_and_branch_limits": "Requires palace survey; party witnesses disturbance and fragment exchange, not origin.",
+      "relationship_after": "Heart disregards order and departs; commander remains to investigate.",
+      "isaac_participation": "Present and addressed; no explicit leader speech in this function.",
+      "review": "open",
+      "issue": "Review Isaac’s agency in this existing scene; do not silently rewrite."
+    },
+    {
+      "id": "heart-private-return",
+      "location": "Kalay tunnel entrance",
+      "participants": [
+        "heart",
+        "isaac"
+      ],
+      "kind": "optional return",
+      "source": [
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TalkToTunnelHeart",
+          "sha256": "5aa05170d4e5fb3a06ff95ca41361ebd0a76931de9e6e5ee33a3b33951f1bf47"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_HeartReturnConfidence",
+          "sha256": "e03d52e58e3d051ae2a0dfe04090b75315bc7fcbf9bd4fc787a336a8347c943b"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_HeartReturnAvailable",
+          "sha256": "5444262eff0ddb92f1e822ca0b22be546dc59f74285becf6d8d83b41a2871b42"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+        "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+        "FLAG_WEYARD_HEART_MAP_WITNESSED": "0xa1f",
+        "FLAG_HEART_CONFIDENCE_KEPT": "0xbce",
+        "FLAG_HEART_CONFIDENCE_DECLINED": "0xbcf"
+      },
+      "knowledge_and_branch_limits": "Return after survey; map question only if map witnessed. Choice saves a mutually exclusive outcome; legacy completed returns have neither bit.",
+      "relationship_after": "Heart investigates alone. A promise yields a private blocked-drain account at Suhalla; refusal withholds it. Independent Survey evidence remains available; no alliance established.",
+      "isaac_participation": "Conditional map question plus player choice.",
+      "review": "open",
+      "issue": "R374 implements persistent choice and recall; natural earned connected route and characterization acceptance remain open.",
+      "beat_id": "heart-kalay-private-confidence"
+    },
+    {
+      "id": "heart-pair-break",
+      "location": "Kalay palace grounds",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "conditional confrontation",
+      "source": [
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_PairBreak",
+          "sha256": "465e1c98371f1380a316d5975dbe9fb84a428f093ee534609d8a712c0bff51de"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_PairBreakAvailable",
+          "sha256": "aa2bf82b2bad4a2aeace46c278705c8278f8dc85e5879f4bb597514f0e17c2f8"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_PAIR_KALAY": "0xa23",
+        "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+        "FLAG_WEYARD_PAIR_BREAK": "0xa35"
+      },
+      "knowledge_and_branch_limits": "Requires private return and palace pair; independent of Survey Sarah exchange.",
+      "relationship_after": "Commander intimidates Heart; she departs under pressure.",
+      "isaac_participation": "Explicit dialogue.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "sarah-heart-survey",
+      "location": "Kalay Survey Cavern excavation",
+      "participants": [
+        "heart",
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional meeting",
+      "source": [
+        {
+          "scene": "survey_excavation_scene.inc",
+          "function": "SurveyExcavation_SarahHeartAvailable",
+          "sha256": "dc6e9acd460387a7b5883e39725c00d40acac7072a3ba17ba063d4da296c3b2e"
+        },
+        {
+          "scene": "survey_excavation_scene.inc",
+          "function": "SurveyExcavation_SarahHeartExchange",
+          "sha256": "f894fc9e03b909e2c3a0eab158252cde3e70fc078d09aa11967bb2b0b3413023"
+        }
+      ],
+      "state_flags": {
+        "FLAG_SURVEY_CREW_TOOLS_RETURNED": "0xa6e",
+        "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED": "0xb02",
+        "FLAG_WEYARD_TUNNEL_SURVEY": "0xa27",
+        "FLAG_WEYARD_HEART_RETURN": "0xa2e",
+        "FLAG_DARK_SARAH_FOUGHT": "0x8e5",
+        "FLAG_COLOSSO_OVER": "0x950",
+        "FLAG_DARK_HEART_MET": "0xa0e",
+        "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+        "FLAG_SURVEY_SARAH_HEART_MET": "0xb9e"
+      },
+      "knowledge_and_branch_limits": "Existing gate requires crew/records/survey/private return and Sarah spar; excludes Colosso, later Heart meeting, Rift victory and repeat. Isaac and Heart have already met. Sarah has no automatic access to Isaac’s prior knowledge.",
+      "relationship_after": "Heart threatens Isaac; Isaac challenges her grievance. Sarah directly addresses Isaac and asks to question Heart herself; Isaac warns her. Sarah then offers Heart a bargain, is rejected and resolves to investigate alone. No alliance or identity revelation.",
+      "isaac_participation": "Explicit hostile recognition and spoken response; exchanges a direct warning with Sarah before her investigation.",
+      "review": "open",
+      "issue": "R372 re-read confirms hostile recognition and reciprocal Sarah/Isaac dialogue already implemented in R225; preserve. Six exact-build seeded native Survey regressions pass; author characterization, full visual review and natural progression remain open.",
+      "beat_id": "sarah-heart-survey-exchange"
+    },
+    {
+      "id": "heart-desert-contact",
+      "location": "Suhalla Desert south",
+      "participants": [
+        "heart",
+        "isaac"
+      ],
+      "kind": "conditional road contact",
+      "source": [
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_HeartRoadContact",
+          "sha256": "681cccf696b4520835e8f709bfa9adedb69a23e90b37e5e802b80bfb4740798a"
+        }
+      ],
+      "state_flags": {
+        "FLAG_COLOSSO_OVER": "0x950",
+        "FLAG_WEYARD_HEART_DESERT_CONTACT": "0xb1a",
+        "FLAG_WEYARD_HEART_DESERT_WARN": "0xb1b"
+      },
+      "knowledge_and_branch_limits": "Post-Colosso, before Heart victory, actor present. Warning optional; contact is not personal introduction.",
+      "relationship_after": "Heart threatens party; Iodem offers warning choice.",
+      "isaac_participation": "Player warning choice, no explicit leader dialogue in contact.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "heart-desert-duel",
+      "location": "Suhalla Desert south",
+      "participants": [
+        "heart",
+        "isaac"
+      ],
+      "kind": "optional confrontation and battle",
+      "source": [
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "sha256": "f86e5f69760ecb72f18a0150ae66eb1fd337d2e3514e686c0994b5873b21a7cc"
+        },
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_HeartAftermath",
+          "sha256": "89586275b90a111c6279d1c2017eb69d14c66d9ea83c336ca13262d385946655"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_HEART_MET": "0xa0e",
+        "FLAG_DARK_HEART_FOUGHT": "0xa00",
+        "FLAG_DARK_HEART_BEATEN": "0xa01",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+        "FLAG_DARK_MYSTERY_DONE": "0x8db",
+        "FLAG_HEART_CONFIDENCE_KEPT": "0xbce",
+        "FLAG_HEART_CONFIDENCE_DECLINED": "0xbcf"
+      },
+      "knowledge_and_branch_limits": "Recognition and recall branch on prior contact/Rift and specific survey flags. Met/fought/victory differ. Do not infer victory from contact. R374 conditional private account for a promise; refusal withholds it, old saves get original answer. Independent Survey evidence and all battle gates unchanged.",
+      "relationship_after": "Hostility over Matthew; battle outcome changes subsequent recognition.",
+      "isaac_participation": "Explicit dialogue and optional battle.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "rift-pair-echoes",
+      "location": "Umbral Rift fountain, maze, memory",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "echoes, not physical meetings",
+      "source": [
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_PairEcho",
+          "sha256": "48ca37589660c716777339a4ff28cfbf5407cf988ff3437ea164598ec0bd3b77"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_ApproachFountainEcho",
+          "sha256": "120439f7f4e9077163027770ebbee8f89ce7280eb17ede8e3427c69d6418722a"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_ApproachMazeEcho",
+          "sha256": "01cc748704528d191e9570ca09b41fc29ff903f642b71fb323f91e74a450326d"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_ApproachMemoryEcho",
+          "sha256": "151c9806731d62e1bde87f42a87cea3dd9732bd33a676c876fa4fa66a7d2a27a"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_RIFT_PAIR_FOUNTAIN": "0x8de",
+        "FLAG_DARK_RIFT_PAIR_MAZE": "0x8df",
+        "FLAG_DARK_RIFT_PAIR_MEMORY": "0x8f1"
+      },
+      "knowledge_and_branch_limits": "Each sighting separate; do not treat echoes as live conversations or knowledge possessed by Heart.",
+      "relationship_after": "Party observes traces of pair, not new mutual relationship.",
+      "isaac_participation": "Isaac comments after fountain/maze; Mia after memory.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "rift-throne",
+      "location": "Umbral Rift throne",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional live confrontation and aftermath",
+      "source": [
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_TalkToMystery",
+          "sha256": "f1c7ddd6318282bff9c2d6f151655b01ec8e556698fe0c576fe32541f88b9103"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_Aftermath",
+          "sha256": "ce272536bcf72ad9535e20ba93ddf67e01379520f1551b1f53440e79cd6ac0f2"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+        "FLAG_DARK_HEART_MET": "0xa0e",
+        "FLAG_DARK_HEART_BEATEN": "0xa01",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+      },
+      "knowledge_and_branch_limits": "Heart recognition varies with desert/earlier pair state; after victory separate aftermath. No fixed ordering relative to Suhalla assumed.",
+      "relationship_after": "Heart confronts Isaac; commander rebukes her; paired defeat and aftermath develop their coercive relationship.",
+      "isaac_participation": "Explicit dialogue.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "mystery-venus",
+      "location": "Venus Lighthouse exterior",
+      "participants": [
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional solo confrontation; Heart discussed, not present",
+      "source": [
+        {
+          "scene": "venus_lighthouse.c",
+          "function": "VenusLighthouse_TalkToMysteryLeader",
+          "sha256": "838120f60fe1a0718588e78ebdf77fa297f6c0ba0f0e7a2dc919e8e5fdde381c"
+        },
+        {
+          "scene": "venus_lighthouse.c",
+          "function": "VenusLighthouse_MysteryLeaderAftermath",
+          "sha256": "a3d60d2ff9af5682fa655501d10ad9e3369e8a14e3857e08eeda6774ec122c93"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_MYSTERY_DONE": "0x8db",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_DARK_RIFT_BEATEN": "0x8dc",
+        "FLAG_WEYARD_MYSTERY_ROAD_MET": "0xb1c",
+        "FLAG_DARK_HEART_MET": "0xa0e",
+        "FLAG_DARK_HEART_BEATEN": "0xa01"
+      },
+      "knowledge_and_branch_limits": "Post-Colosso; earlier recognition and Heart knowledge conditional. Not another physical meeting with Heart.",
+      "relationship_after": "Commander explains or refers to prior history according to player knowledge.",
+      "isaac_participation": "Explicit dialogue.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "aja-kegare-xian",
+      "location": "Xian",
+      "participants": [
+        "aja",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "conditional direct exchange",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_AjaReliefExchange",
+          "sha256": "16e39a2e62b979de27363f82a8b7c6d02a92104de7f9965e65896d80c8b197b5"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_AJA_XIAN_BARGAIN": "0xb91"
+      },
+      "knowledge_and_branch_limits": "Bargain and precise actor/leader positions required; relief completion alone cannot prove exchange occurred.",
+      "relationship_after": "Conditional escort bargain, with explicit unsafe-road refusal. No simulated escort, alliance, or delivery.",
+      "isaac_participation": "Round236: Isaac walks to separate orchard position, questions one-day escort if road is blocked; Aja answers with a turn-back condition. Kegare retains independent request and credit. Isaac returns to original integer position.",
+      "review": "open",
+      "issue": "No dedicated witness flag; relief alone does not establish exchange. Connected southern diagnostic verified, northern navigation and author staging/character review open.",
+      "beat_id": "aja-kegare-xian-escort-bargain"
+    },
+    {
+      "id": "sarah-aja-tolbi",
+      "location": "Tolbi",
+      "participants": [
+        "sarah",
+        "aja",
+        "isaac"
+      ],
+      "kind": "conditional direct exchange",
+      "source": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_SarahAjaAvailable",
+          "sha256": "e8834e6a2674e369fe800294507becc60bd4fbe77a8921fefd20492daa4e9461"
+        },
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_SarahAjaExchange",
+          "sha256": "02f4a481f9748462a795db89bcbb9230d6bd45eb876803a12c1b19a289083b3e"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_SARAH_LIST_REQUEST": "0xa5b",
+        "FLAG_WEYARD_SARAH_LIST_VERIFIED": "0xa5c",
+        "FLAG_WEYARD_SARAH_LIST_CLOSED": "0xa5d"
+      },
+      "knowledge_and_branch_limits": "Dock witness and active verified list required; list closure is not proof exchange occurred on every route.",
+      "relationship_after": "Sarah questions Aja; Aja distinguishes testimony from hired work; Sarah asserts independence.",
+      "isaac_participation": "Present; surrounding Sarah event contains Isaac dialogue.",
+      "review": "open",
+      "issue": "No dedicated exchange flag; future callback needs evidence.",
+      "beat_id": "sarah-aja-tolbi-exchange"
+    },
+    {
+      "id": "sarah-ash-lalivero",
+      "location": "Lalivero",
+      "participants": [
+        "sarah",
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "conditional direct exchange",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_SarahAshExchange",
+          "sha256": "060cf190bb38fbb5ad344735fc110f70006755148e1579df7d07930c12a3be26"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToAshJenna",
+          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_SarahAshFollowup",
+          "sha256": "231ec5596e601b744bd8c9d8b3120b8c3350e05f6404188e775bcdc820361f0f"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToSarah",
+          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee",
+        "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
+        "FLAG_SARAH_ASH_EXCHANGE_WITNESSED": "0xbb4",
+        "FLAG_SARAH_ASH_FOLLOWUP_DONE": "0xbb5"
+      },
+      "knowledge_and_branch_limits": "After Venus on existing farewell path, if both actors at anchors and Sarah remains; completion of farewell does not prove optional exchange. New marker set only after the actual optional exchange; old farewell completion alone never grants witness knowledge.",
+      "relationship_after": "Ash Jenna taunts Sarah; Sarah rejects pressure and continues investigation. Sarah later tells Isaac she will meet the next boat herself, only after witnessed exchange.",
+      "isaac_participation": "Present; surrounding farewell addresses Isaac.",
+      "review": "open",
+      "issue": "R340 relocated Ash to open lane; connected diagnostic witness, follow-up, no-witness and departed controls pass. Alternate approach, full visual/author review and natural arrival remain open.",
+      "beat_id": "sarah-ash-lalivero-exchange"
+    },
+    {
+      "id": "jezera-nythera-first",
+      "location": "Nythera",
+      "participants": [
+        "jezera",
+        "isaac"
+      ],
+      "kind": "conditional first physical encounter",
+      "source": [
+        {
+          "scene": "northroad.c",
+          "function": "Northroad_MoonlightFirstArrival",
+          "sha256": "9692cf4f83d7eb8f7d8bda0f8e565faa1307dbb213d36706c2afb7da74738326"
+        }
+      ],
+      "state_flags": {
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Actual entrance event only; later Talk/Mind Read and aid are optional and independently gated. Name and nature not revealed. Do not edit Claude’s exterior.",
+      "relationship_after": "She attacks, recovers, apologizes and retreats; fascination without declared romance or allegiance.",
+      "isaac_participation": "Explicit response and aftermath dialogue.",
+      "review": "source-indexed; visual/natural acceptance not inferred"
+    },
+    {
+      "id": "jezera-veylan-aid",
+      "location": "Port Veylan",
+      "participants": [
+        "jezera",
+        "isaac"
+      ],
+      "kind": "conditional aid with choice",
+      "source": [
+        {
+          "scene": "northroad.c",
+          "function": "Northroad_TalkBurgundyAtVeylan",
+          "sha256": "3437a4dfc386e676856d20bd3e66ca25b21e4314377ebdc240839d9298480dd3"
+        }
+      ],
+      "state_flags": {
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+        "FLAG_MOONLIGHT_VISITOR_AID": "0xcfb"
+      },
+      "knowledge_and_branch_limits": "Actor and talk gated by first Nythera meeting; no name or species disclosure. Aid flag only proves accepted item, not refusal or full-bag dialogue. No geography/ship change.",
+      "relationship_after": "Isaac challenges her motive; she recalls his restraint, offers aid without insistence. Refusal permits retry.",
+      "isaac_participation": "Explicit question and real Yes/No response.",
+      "review": "open",
+      "issue": "Natural traversal, independent recurring actions/relationships, alternate approach staging and visual acceptance remain open.",
+      "beat_id": "jezera-veylan-aid-choice"
+    },
+    {
+      "id": "aja-commander-courtyard",
+      "location": "Babi Palace entrance courtyard",
+      "participants": [
+        "aja",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "conditional character-to-character confrontation",
+      "source": [
+        {
+          "scene": "babi_palace.c",
+          "function": "BabiPalace_AjaCommanderExchange",
+          "sha256": "4babab9ca3acdd431112229a5d99b0664d514c453ef0d0ec7c987a6b77fe4936"
+        },
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_WitnessAjaCommand",
+          "sha256": "1089387d90345427f19834fbce45bdb79ac579c23f7e5ab8a913a1eb80e02ee0"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_AJA_COMMANDER_MET": "0xbaf",
+        "FLAG_WEYARD_AJA_SUPPLY_WITNESSED": "0xa1a"
+      },
+      "knowledge_and_branch_limits": "Optional pre-audience post-Colosso meeting after supply bargain; prior pair meeting NOT required. Suhalla callback requires actual courtyard witness. No identity disclosure, duel, mandatory gate or new caravan mechanics.",
+      "relationship_after": "Aja refuses use of her grain routes for concealment; commander leaves to find her own road; the quartermaster checks wagons. Witness-gated later supply negotiation confirms grain arrived and no unauthorized passenger was found.",
+      "isaac_participation": "Directly challenges the commander over risk to the drivers, asks Aja about the grain route, later asks about the wagons in Suhalla if he witnessed the dispute.",
+      "review": "open",
+      "issue": "R351 final diagnostic close north approach, same-visit appearance and witness-gated Suhalla callback passed; alternate approaches failed intermediate tests and some portrait boxes obscure Aja/captain. Natural route and author visual approval remain open.",
+      "beat_id": "aja-commander-grain-dispute"
+    },
+    {
+      "id": "aja-ash-docks",
+      "location": "Tolbi Docks before Colosso",
+      "participants": [
+        "aja",
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "conditional direct conflict",
+      "source": [
+        {
+          "scene": "kalay_tolbi_docks.c",
+          "function": "KalayTolbiDocks_AjaAshExchange",
+          "sha256": "b39e34960ee09bd965c74d5c62db8c65f0e90adcc72d0e5f2ca8539008c60a35"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87",
+        "FLAG_WEYARD_AJA_ASH_DOCKS_MET": "0xbb0"
+      },
+      "beat_id": "aja-ash-docks-exchange",
+      "knowledge_and_branch_limits": "Actual prior decoy flag required; no new evidence regarding Jenna. If a safe anchor is unavailable the optional exchange can be skipped. Merchant warning is only remembered after flag set.",
+      "relationship_after": "Aja rejects a fabricated sighting for practical reasons; Ash Jenna questions her hold over workers. Merchant commits to warn the crew and reports having done so.",
+      "isaac_participation": "Explicit objection to involving sailors.",
+      "review": "Ten exact-build diagnostics, one continuous landfall-to-Aja walk; author and natural route acceptance open.",
+      "issue": "Alternate approach, actor footprint and safe-anchor skip coverage remain open; no additional cinematic duel."
+    },
+    {
+      "id": "jezera-suhalla-healing",
+      "location": "Suhalla Gate",
+      "participants": [
+        "jezera",
+        "isaac"
+      ],
+      "kind": "conditional optional observation of wounded guard",
+      "source": [
+        {
+          "scene": "suhalla_gate.c",
+          "function": "SuhallaGate_TalkToBurgundy",
+          "sha256": "c99c3a327f1cc9ffb041908cf34eb5d1effca5b3d71b1342d67d1b316879a819"
+        }
+      ],
+      "state_flags": {
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+        "FLAG_SUHALLA_GATE_ATTACK_SEEN": "0x89f",
+        "FLAG_WEYARD_GATE_PLY_AID": "0xa7c"
+      },
+      "knowledge_and_branch_limits": "No appearance without first Nythera encounter. After briefing, existing guard must be present. No claim visitor witnessed the treatment, only observes current state. Earlier fallback and Mind Read unchanged.",
+      "relationship_after": "Shows interest in human healing rather than repeating an insult; an optional actionable clue and response. No new alliance or relationship with other named characters.",
+      "isaac_participation": "Initiates optional conversation; existing Ply action is independent and never forced.",
+      "review": "open",
+      "issue": "Native seeded branch controls passed; full connected earned treatment route, alternate approach, moving shot and author approval remain open. Lower textbox partially obscures east guard.",
+      "beat_id": "jezera-suhalla-healing-observation"
+    },
+    {
+      "id": "wraith-maze-spoken",
+      "location": "Umbral Rift / Twin Maze",
+      "participants": [
+        "wraith",
+        "ivan",
+        "isaac"
+      ],
+      "kind": "optional spoken encounter",
+      "source": [
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_WraithApproach",
+          "sha256": "f102957e861719ba0ff02ca4642141c05dcb6349a5d74d10b75dae7373a374ab"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_WraithVanish",
+          "sha256": "4c876924a55ff353fe2bd6e67335307494335defb6f6a871250d78b79095eb69"
+        }
+      ],
+      "state_flags": {
+        "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+        "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+      },
+      "knowledge_and_branch_limits": "Only completed spoken approach sets the witness flag; the silent Fractured Hall glimpse cannot supply name knowledge. Ivan knows only that the apparition addressed him by name.",
+      "relationship_after": "Wraith recognizes Ivan, who is confused; she vanishes before explaining.",
+      "isaac_participation": "Leader turns toward apparition; Ivan replies for himself.",
+      "review": "R346 exact source indexed; optional diagnostic coverage, not natural acceptance"
+    },
+    {
+      "id": "wraith-ritual-greeting",
+      "location": "Umbral Rift / Ritual Room",
+      "participants": [
+        "wraith",
+        "ivan",
+        "isaac"
+      ],
+      "kind": "conditional reunion or first spoken contact",
+      "source": [
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_RitualGreeting",
+          "sha256": "f5058fd74c46a12dc99268b413a5c2fa0de68d3f2b69d8cfe3634f2c0cb7896f"
+        },
+        {
+          "scene": "umbral_rift.c",
+          "function": "UmbralRift_SeeRitual",
+          "sha256": "6e660dba4f0e7edf7d6c623e084621323f29ec90964eeaa221ae533a53cc81a2"
+        }
+      ],
+      "state_flags": {
+        "FLAG_RIFT_WRAITH_APPROACHED": "0xb44",
+        "FLAG_RIFT_WRAITH_GLIMPSED": "0xb43",
+        "FLAG_DARK_RIFT_KARIS_FOUGHT": "0x918",
+        "FLAG_DARK_RIFT_KARIS_BEATEN": "0x919"
+      },
+      "knowledge_and_branch_limits": "Only spoken approach changes greeting. Ivan recalls her knowing his name but does not recognize her identity; glimpse-only and bypass use original first greeting. No extra duel gate.",
+      "relationship_after": "Wraith recognizes Ivan; he cannot place her. Battle and aftermath remain unchanged.",
+      "isaac_participation": "Existing party exchange; Ivan addresses his own confusion.",
+      "review": "R346 revised callback, three seeded native greeting variants reach battle; natural connected route and author review open"
+    },
+    {
+      "id": "jezera-sarah-tolbi",
+      "location": "Tolbi after Colosso",
+      "participants": [
+        "jezera",
+        "sarah",
+        "isaac"
+      ],
+      "kind": "conditional direct exchange",
+      "source": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_JezeraSarahAvailable",
+          "sha256": "7d4adaba71785fd228d7f622b2312e6eccd1ffb1c4edd3e0e7c7864530d6304f"
+        },
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_JezeraSarahExchange",
+          "sha256": "221a0281bcdc6475ad0240252e0b04c488b73e7e72b83697399f763a0a81acc7"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_SARAH_TOLBI_MET": "0xbba",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Actual first Nythera meeting required; Sarah must still be present. No new clues, romance, hidden name or species disclosure. Prior Aja exchange is independent.",
+      "relationship_after": "Sarah rejects Jezera as a useless witness rather than accepting her contempt. Isaac openly sides with Sarah; Jezera shows disdain for human concerns.",
+      "isaac_participation": "Two spoken interjections, directly challenges contempt and chooses to support Sarah.",
+      "review": "open",
+      "issue": "R352 both approach directions, same-scene repeat and native Save/Continue passed; independent fresh-entry controls restore original position. Full natural campaign access, later consequence, boundary review and author visual approval remain open. No relation to Aja or Kegare beyond actual witness.",
+      "beat_id": "jezera-sarah-tolbi-dispute"
+    },
+    {
+      "id": "jezera-kegare-lalivero",
+      "location": "Lalivero after Venus",
+      "participants": [
+        "jezera",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "conditional direct exchange and later Mia callback",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraKegareAvailable",
+          "sha256": "ad9f116a00ee6428a2223ce02e0645b7d4b4ef3cafc40be6933ad7acdb186457"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraKegareExchange",
+          "sha256": "dfb83b400aefb397d06e26196e03b893643007230a37cb7d74abe58e3d69babb"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToKegare",
+          "sha256": "4e43a4028f71b53933df6bc9672c364a80d6143a80e734e77c20b41e1391d951"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_KEGARE_LALIVERO_MET": "0xbbb",
+        "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Actual old man trust witness and first Nythera meeting required. Jezera remarks on the visible resemblance, not hidden origins. No knowledge of Kegare’s true name or form, no battle forced, no identity reveal. Return visit before first accepted challenge. Callback works with or without the earlier Mogall encounter.",
+      "relationship_after": "Jezera despises Kegare’s need for human approval; Kegare challenges her isolation. Isaac separates kindness from impersonation. Mia later takes up Isaac’s argument in the existing challenge, without surrendering her own agency.",
+      "isaac_participation": "Two spoken interventions addressed directly to Kegare and Jezera.",
+      "review": "open",
+      "issue": "R354 six final native diagnostics/66 steps: witnessed exchange, same-map native Continue and repeat, never-met and unearned trust controls, witnessed first challenge with and without Mogall, unwitnessed challenge to battle entry. Callback samples read back; battle unit validation, victory, connected earned prior trust and subsequent challenge route, alternate talk approaches and full visual review remain open.",
+      "beat_id": "jezera-kegare-lalivero-dispute"
+    },
+    {
+      "id": "jezera-aja-lalivero",
+      "location": "Lalivero before Venus",
+      "participants": [
+        "jezera",
+        "aja",
+        "isaac"
+      ],
+      "kind": "conditional dispute and later witness callback",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraAjaAvailable",
+          "sha256": "e5b152e6c25b8e8cf45275e40b45d8f66bb100560310a4297d7cd4ce615b0562"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraAjaExchange",
+          "sha256": "e2d5d897501a16ff6f1051fae7b3ecb493bdef09c3d3ac3a10b88d9867cf25e5"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_WitnessAjaExecution",
+          "sha256": "00bd36e93e57f242e9149cbc6d5b0681979329fee67957fedaf0cd102c71f6da"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_AJA_LALIVERO_MET": "0xbbc",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+        "FLAG_WEYARD_AJA_EXECUTION_WITNESSED": "0xa1d"
+      },
+      "knowledge_and_branch_limits": "Earlier Nythera contact and wounded soldiers required; no revelation of Masanari name or vessel, prior world or unverified source details; no execution forced.",
+      "relationship_after": "Jezera dismisses territorial conquest; Aja shows how prior defeat informs patient territorial strategy. Isaac learns a fragment of her past and independently challenges the orders; captain can still be confronted separately.",
+      "isaac_participation": "Questions Aja and the captain, defends refugees, and recalls the captain’s testimony if he sees the existing confrontation.",
+      "review": "open",
+      "issue": "Native and editorial verification pending; do not mark relationship complete.",
+      "beat_id": "jezera-aja-lalivero-dispute"
+    },
+    {
+      "id": "jezera-ash-tolbi",
+      "location": "Tolbi after Colosso; Lalivero after Venus",
+      "participants": [
+        "jezera",
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "conditional embedded confrontation and later farewell variant",
+      "source": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_JezeraAshAvailable",
+          "sha256": "66545436dc877b349a15e22df736450f9efdfa906263a2683f8a0d18ed7d793f"
+        },
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_JezeraAshExchange",
+          "sha256": "213e2c9581dae4a97701d0270842e992591ab2168e6dbdce48183c79a62b49a1"
+        },
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_MeetAshJenna",
+          "sha256": "2126e9b99d576a280bfa168c5680c4bf7a3b6725f62f92f970861029299f9f1a"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToAshJenna",
+          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_ASH_TOLBI_MET": "0xbbd",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+        "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d"
+      },
+      "knowledge_and_branch_limits": "Existing post-Colosso Ash confrontation, first Nythera meeting, exact nearby actors; original exit and protest unchanged. No hidden origin or redemption. Farewell variant only if witness flag earned.",
+      "relationship_after": "Jezera dismisses attachment; Ash reacts to visible indifference and Isaac turns away after her threats, setting up her existing protest and later fear-driven farewell.",
+      "isaac_participation": "Directly rejects threats to his friends and physically turns away; existing active dialogue retained.",
+      "review": "open",
+      "issue": "R356 five final-build native diagnostics/66 steps passed, including original fallback, before/after Sarah exchange, both farewell variants and Save/Continue. Existing Tolbi and Lalivero scenes preserved. Continuous earned Tolbi-to-Lalivero chain, natural route, all approach/actor visibility and author review remain open.",
+      "beat_id": "jezera-ash-tolbi-dispute"
+    },
+    {
+      "id": "jezera-heart-desert",
+      "location": "Southern Suhalla Desert after Colosso",
+      "participants": [
+        "jezera",
+        "heart",
+        "isaac"
+      ],
+      "kind": "optional direct contact, independent of challenge",
+      "source": [
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_JezeraHeartExchange",
+          "sha256": "1ce56a1ffd6c45904fe276f400d710ddd98736bad9404499d10fd8363d98a128"
+        },
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "sha256": "f86e5f69760ecb72f18a0150ae66eb1fd337d2e3514e686c0994b5873b21a7cc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_HEART_DESERT_MET": "0xbbe",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa",
+        "FLAG_COLOSSO_OVER": "0x950",
+        "FLAG_DARK_HEART_BEATEN": "0xa01"
+      },
+      "knowledge_and_branch_limits": "Actual prior Nythera meeting; no name, origin or Matthew revelation before existing duel. Original duel is independent.",
+      "relationship_after": "Jezera mocks Heart’s fixation; Heart rejects her authority; Isaac rejects being spoken for. Optional duel recalls the witnessed dispute.",
+      "isaac_participation": "Questions Heart, insists on deciding his own actions.",
+      "review": "open",
+      "issue": "Final native diagnostic initial contact and never-met control passed; Xian witnessed/unwitnessed Lalivero recall and original relief skip pass. Heart challenge callback remains static-only. Earned campaign and visual/editorial review remain open.",
+      "beat_id": "jezera-heart-desert-dispute"
+    },
+    {
+      "id": "jezera-kegare-xian",
+      "location": "Xian before Altin relief is completed",
+      "participants": [
+        "jezera",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional direct contact",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_JezeraReliefDispute",
+          "sha256": "dd1e1d97cf950acde07b72bf2b57f9658bca6290f0fa174c0b1ec6e278b7ce0f"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_JezeraKegareExchange",
+          "sha256": "dfb83b400aefb397d06e26196e03b893643007230a37cb7d74abe58e3d69babb"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_KEGARE_XIAN_MET": "0xbbf",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Actual prior Nythera meeting; Kegare relief available, independent of relief completion. No concealed identity disclosure.",
+      "relationship_after": "Jezera refuses relief, Isaac rebukes her; later Lalivero witnessed recall replaces opening line.",
+      "isaac_participation": "Directly tells Jezera to stand aside and defends people waiting for food.",
+      "review": "open",
+      "issue": "Final native diagnostic initial contact and never-met control passed; Xian witnessed/unwitnessed Lalivero recall and original relief skip pass. Heart challenge callback remains static-only. Earned campaign and visual/editorial review remain open.",
+      "beat_id": "jezera-kegare-xian-dispute"
+    },
+    {
+      "id": "ash-jenna-mogall-escort",
+      "location": "Mogall forest after the traveler escort, before Lamakan",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "optional post-rescue confrontation",
+      "source": [
+        {
+          "scene": "mogall_forest.c",
+          "function": "MogallForest_AshEscortExchange",
+          "sha256": "ede00509b568fff7754e5413c01ce0f7a3349c858e46d4a428e4b96f3ac4d66c"
+        },
+        {
+          "scene": "lamakan_desert.c",
+          "function": "LamakanDesert_AshJennaWatches",
+          "sha256": "8baf873c250e5585e0530889caed6c074d0283814751fd61cd52b8131afc69cc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_JENNA_MOGALL_MET": "0xbc0",
+        "FLAG_WEYARD_ASH_EARLY": "0xa20",
+        "FLAG_WEYARD_MOGALL_ESCORT_DONE": "0xb23"
+      },
+      "knowledge_and_branch_limits": "Actual early Ash encounter and completed traveler escort, before Lamakan. No new knowledge of her origin. No gate on escort.",
+      "relationship_after": "Ash resents Isaac returning for a stranger, threatens his friendships; Lamakan callback conditional on witness.",
+      "isaac_participation": "Answers and questions her, rejects her threat.",
+      "review": "open",
+      "issue": "R358 final native diagnostics 7/7, including contact, Save/Continue, escort bypass, both Lamakan variants and three absence controls. Full earned route and visual/editorial review remain open.",
+      "beat_id": "ash-jenna-mogall-escort-contact"
+    },
+    {
+      "id": "sarah-altin-road",
+      "location": "Drained Altin, before Lamakan and first arrival at Kalay",
+      "participants": [
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional midgame investigation",
+      "source": [
+        {
+          "scene": "altin.c",
+          "function": "Altin_SarahRoadExchange",
+          "sha256": "e18d5c14e95006b9e8f17f0153a6fa5fb49ec0e0af07f2f3e8dca5a214c8bc9a"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TalkToSarah",
+          "sha256": "cf9bcc19e54f23f2b8569b29db7048f654e1760f46df68645151219b569ab974"
+        }
+      ],
+      "state_flags": {
+        "FLAG_SARAH_ALTIN_MET": "0xbc1",
+        "FLAG_WEYARD_SARAH_VAULT_MET": "0xcf9",
+        "FLAG_KALAY_REACHED": "0x87a"
+      },
+      "knowledge_and_branch_limits": "Vault acquaintance and three drains plus Hydros defeated. Kalay reached, Lamakan beaten, Colosso and later Sarah flags explicitly forbid contact. No later knowledge or family identity revelation.",
+      "relationship_after": "Sarah continues her search independently, asks travelers on the westbound road; witnessed Kalay callback rules out a lead.",
+      "isaac_participation": "Questions her investigation and warns her about the desert.",
+      "review": "open",
+      "issue": "R359 final 8/8 native diagnostics (44 steps), including five absence controls, witnessed/unwitnessed Kalay, and Save/Continue. Narrativeforge full scoped pass. Natural earned route, physical relief activity, actual travel and wider editorial/visual review remain open.",
+      "beat_id": "sarah-altin-road-contact"
+    },
+    {
+      "id": "heart-mystery-imil-light",
+      "location": "Cured Imil, after Mercury and before Fuchin/Mogall",
+      "participants": [
+        "heart",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional early independent inquiry",
+      "source": [
+        {
+          "scene": "imil.c",
+          "function": "Imil_PairLightInquiry",
+          "sha256": "780ce5465928a3e60e3bbc4179862303217e4207d9e627e21ad33769d6292f23"
+        },
+        {
+          "scene": "fuchin_temple.c",
+          "function": "FuchinTemple_EarlyPairScene",
+          "sha256": "ce689e84cd3ef84c8c6e03d8d4f94b0c66c0f218852100f0d851399ecc52c290"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_MeetEarlyPair",
+          "sha256": "3ae9aa8626fd3db0be5f33bf3f571239896096935ea9642349c736aeab814a0d"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_PAIR_IMIL_MET": "0xbc2",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_SATUROS_BEATEN_AT_MERCURY": "0x881"
+      },
+      "knowledge_and_branch_limits": "Before Fuchin pair, Nyunpa enlightenment, Mogall ape, Altin drain, Kalay, Colosso; no names or origins revealed. Existing Fuchin/Altin first pair remains required for its own callbacks.",
+      "relationship_after": "High Empyror seeks information about light and Psynergy; Heart resents the resemblance; Isaac refuses to be questioned without answers. Later pair exchange recognizes contact if witnessed.",
+      "isaac_participation": "Questions her presence at the lighthouse and asks both strangers who they are.",
+      "review": "open",
+      "issue": "R360 final 12/12 native diagnostic passes/70 steps, including both Imil contacts, save/reload, six absence controls, and both Fuchin/Altin variants. Natural earned route, staged exit, full visual/editorial review and broader character arcs remain open.",
+      "beat_id": "heart-mystery-imil-light-contact"
+    },
+    {
+      "id": "kegare-imil-glimpse",
+      "location": "Cured Imil after reunion, before Mogall",
+      "participants": [
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional concealed encounter",
+      "source": [
+        {
+          "scene": "imil.c",
+          "function": "Imil_KegareGlimpse",
+          "sha256": "2fdf1017ee92630796737d9dfd0acdb666c5462b30bb29f2d63da4fd3925486c"
+        },
+        {
+          "scene": "mogall_forest.c",
+          "function": "MogallForest_MeetKegare",
+          "sha256": "e5da65e9cb598d88d5d1356802f6fbcfffe006f31cc8d879a73045fc03a2893a"
+        }
+      ],
+      "state_flags": {
+        "FLAG_KEGARE_IMIL_GLIMPSE": "0xbc3",
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21"
+      },
+      "knowledge_and_branch_limits": "After Mercury and Mia reunion, before Nyunpa, Mogall or later progression. No identity or visible mimicry reveal; original Mogall transformation independent.",
+      "relationship_after": "Isaac notices the stranger studying Mia; recognizes her repeated question during the actual transformation if witnessed.",
+      "isaac_participation": "Questions her attention to Mia and unsettling suggestion.",
+      "review": "open",
+      "issue": "Native and editorial verification pending.",
+      "beat_id": "kegare-imil-glimpse-contact"
+    },
+    {
+      "id": "kegare-suhalla-road",
+      "location": "Suhalla after Babi audience, before gate/Lalivero",
+      "participants": [
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional recurring encounter",
+      "source": [
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_KegareRoadExchange",
+          "sha256": "1ccfca14ef1a6bf740bca1939b31b04a2921c1950bc63dd44b2868c02aedc35a"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToKegare",
+          "sha256": "4e43a4028f71b53933df6bc9672c364a80d6143a80e734e77c20b41e1391d951"
+        }
+      ],
+      "state_flags": {
+        "FLAG_KEGARE_SUHALLA_MET": "0xbc4",
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21"
+      },
+      "knowledge_and_branch_limits": "Actual Mogall transformation required, Mia in party, before gate attack and Lalivero wounded soldiers. Kegare reports an offscreen treatment, not a mechanically earned rescue; no name or origin revelation. Existing challenge and its defeat/retry remain independent.",
+      "relationship_after": "Isaac urges Kegare to accept gratitude as herself; later Mia asks whether she returned, and Kegare admits she did not.",
+      "isaac_participation": "Questions the impersonation and asks her to return under her own name.",
+      "review": "open",
+      "issue": "R362 final 12 native diagnostic cases/86 steps passed, including four contacts and native Save/Continue, six absence controls and both challenge entries; witness-dependent callback and final dialogue images reviewed. Natural connected route, arbitrary diagonal/civilian clearance, battle victory and editorial/author review open. No physical healing verified.",
+      "beat_id": "kegare-suhalla-road-contact"
+    },
+    {
+      "id": "jezera-mystery-xian",
+      "location": "Xian, post-Mercury and before first Altin drain, orchard relief actors absent",
+      "participants": [
+        "jezera",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional direct confrontation",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_JezeraEmpyrorExchange",
+          "sha256": "31014bb7ee93a3c1caf36206634d2f16ca8c5b1887b2fc78e3c3f2e81c5eb07d"
+        },
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_JezeraHeartExchange",
+          "sha256": "1ce56a1ffd6c45904fe276f400d710ddd98736bad9404499d10fd8363d98a128"
+        }
+      ],
+      "state_flags": {
+        "FLAG_JEZERA_EMPYROR_XIAN_MET": "0xbc5",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Prior Nythera meeting and actual early pair (Fuchin or first-entry Altin fallback) required; after Mercury and before first Altin drain, Hsu, Kalay and Colosso. No overlap with active orchard relief on entry. Isaac refuses demonstration, no new power or identity claim. Heart callback requires witnessed exchange.",
+      "relationship_after": "Jezera mocks the inquiry and the High Empyror rejects her interference; Isaac independently refuses both. Later Heart acknowledges her superior without claiming knowledge of the Xian exchange.",
+      "isaac_participation": "Refuses to demonstrate Psynergy on command and rejects Jezera’s claim to authority; speaks again to Heart if witnessed.",
+      "review": "open",
+      "issue": "R363 17 exact-build seeded diagnostics/126 steps pass; four cardinal approaches, ten absence controls, post-relief and both later Heart branches. Visual samples and east motion replay reviewed; natural route, diagonal and moving civilian clearance, literary/author review open.",
+      "beat_id": "jezera-mystery-xian-contact"
+    },
+    {
+      "id": "aja-heart-suhalla",
+      "location": "Suhalla village, after Babi audience and Aja command witness",
+      "participants": [
+        "aja",
+        "heart",
+        "isaac"
+      ],
+      "kind": "optional direct conflict and later callback",
+      "source": [
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_AjaHeartExchange",
+          "sha256": "ebe2cac4d7f0d38c344534f347afbc90fa326584632006ce7a708af29943f661"
+        },
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_AjaHeartEligible",
+          "sha256": "bafcc7768c9418b8e21b7f72190ea1b8fcc9b476dd4d86348b4d0f7027cc7962"
+        },
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "sha256": "f86e5f69760ecb72f18a0150ae66eb1fd337d2e3514e686c0994b5873b21a7cc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_AJA_HEART_SUHALLA_MET": "0xbc6",
+        "FLAG_WEYARD_AJA_COMMAND_WITNESSED": "0xa1b",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+      },
+      "knowledge_and_branch_limits": "Actual prior pair and command witness; no new identity, no forced recruitment, excludes late gate and challenge.",
+      "relationship_after": "Heart refuses Aja’s attempt at recruitment and pursues her own route; later challenge recalls that refusal only if witnessed.",
+      "isaac_participation": "Warns Heart of the existing bargain and asks about her independent route later.",
+      "review": "R364 final 14 native seeded scenarios /120 steps passed; four cardinal approaches, same-visit activation, seven absence controls, both recall variants and Save/Continue. Author/natural acceptance open.",
+      "issue": "Sampled dialogue actors clear; diagonal and moving civilian clearance, continuous motion and earned linked route remain open.",
+      "beat_id": "aja-heart-suhalla-contact"
+    },
+    {
+      "id": "ash-jenna-heart-altin",
+      "location": "Drained Altin, upper road, before Lamakan",
+      "participants": [
+        "ash-jenna",
+        "heart",
+        "isaac"
+      ],
+      "kind": "optional direct conflict and later callback",
+      "source": [
+        {
+          "scene": "altin.c",
+          "function": "Altin_AshHeartExchange",
+          "sha256": "7b0757d29dd12b01c3ef4a7ece0b10d531ec71b15e483aefd17d85c20a648c21"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_ShouldMeetAshHeart",
+          "sha256": "71ff3788cb61f13547d90e97bb00f8b5e46b74052ca98c61b615a26c51df35ac"
+        },
+        {
+          "scene": "lamakan_desert.c",
+          "function": "LamakanDesert_AshJennaWatches",
+          "sha256": "8baf873c250e5585e0530889caed6c074d0283814751fd61cd52b8131afc69cc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_HEART_ALTIN_MET": "0xbc7",
+        "FLAG_WEYARD_ASH_EARLY": "0xa20",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+      },
+      "knowledge_and_branch_limits": "Earlier introductions required; no new identity, no spectator duel, no claim of injury by Isaac; before Lamakan and Kalay.",
+      "relationship_after": "Heart rejects Ash Jenna’s suggestion to target Isaac’s friends and leaves. Lamakan remembers the dispute only when witnessed.",
+      "isaac_participation": "Challenges both, chooses to leave and recalls Heart’s refusal later.",
+      "review": "R365 11 final native seeded diagnostics passed: east/west contacts, seven absence controls, both Lamakan variants and native Save/Continue. Four static Eventforge approach plans. Natural and author acceptance open.",
+      "issue": "Sampled principal actor dialogue clear; incidental lower resident obscured by some dialogue, full motion replay, north/south physical access, diagonal and moving civilian clearance and earned route unverified.",
+      "beat_id": "ash-jenna-heart-altin-contact"
+    },
+    {
+      "id": "ash-jenna-kegare-xian",
+      "location": "Xian after relief, before Altin",
+      "participants": [
+        "ash-jenna",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional direct conflict and later callback",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_AshKegareExchange",
+          "sha256": "e2be014873c4d882c61744a04a3dd47150702a3f642ab06b0585147c5e5e2555"
+        },
+        {
+          "scene": "xian.c",
+          "function": "Xian_AshKegareAvailable",
+          "sha256": "7b8d5edbb645c4de89a91a2ea8465b768d96b90c815c55b5ffa81c82de0a54ee"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_KegareSupplies",
+          "sha256": "1a8bbe3a5a6280c63e1c85d19079c306570626e6f80a6b870e5e74635ac0ff2c"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_KEGARE_XIAN_MET": "0xbc8",
+        "FLAG_WEYARD_ASH_EARLY": "0xa20",
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21",
+        "FLAG_WEYARD_KEGARE_XIAN_RELIEF": "0xa3f"
+      },
+      "knowledge_and_branch_limits": "Earlier meetings and relief required; mutually exclusive with active Jezera/High Empyror in same lane; no new identity, no forced quest.",
+      "relationship_after": "Kegare refuses Ash Jenna’s encouragement to replace Mia entirely, yet still clings to borrowed trust; witnessed later callback.",
+      "isaac_participation": "Rejects replacing Mia, recognizes Kegare’s own work, challenges her later use of Mia’s trust.",
+      "review": "R366 final 14 exact-ROM native seeded diagnostics /100 steps, four cardinal contacts, eight absence controls, both Altin callbacks and Save/Continue. Four Eventforge modeled shots. Natural and author acceptance open.",
+      "issue": "Sampled dialogue reviewed, full motion replay, diagonal and moving civilian clearance, earned chain and same-visit activation after prior encounter clears remain open.",
+      "beat_id": "ash-jenna-kegare-xian-contact"
+    },
+    {
+      "id": "ash-jenna-empyror-altin",
+      "location": "Drained Altin, after Heart departs and before Lamakan",
+      "participants": [
+        "ash-jenna",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional direct exchange with specific future payoff",
+      "source": [
+        {
+          "scene": "altin.c",
+          "function": "Altin_AshEmpyrorExchange",
+          "sha256": "44198bee65240a4f23956b97e04e77c9ddf6e3d1a65512c026dc34aabe5f5bcf"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_AshHeartExchange",
+          "sha256": "7b0757d29dd12b01c3ef4a7ece0b10d531ec71b15e483aefd17d85c20a648c21"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_ShouldMeetAshHeart",
+          "sha256": "71ff3788cb61f13547d90e97bb00f8b5e46b74052ca98c61b615a26c51df35ac"
+        },
+        {
+          "scene": "lamakan_desert.c",
+          "function": "LamakanDesert_AshJennaFinale",
+          "sha256": "cef160316db75c25f6b99ebc353f5595467dd8115a99ce16014e9bab446b9429"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_EMPYROR_ALTIN_MET": "0xbc9",
+        "FLAG_WEYARD_ASH_EARLY": "0xa20",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22"
+      },
+      "knowledge_and_branch_limits": "Only within the existing earlier-witness-gated Altin encounter, before Lamakan; no revealed identity or invented mechanism of foreknowledge; callback requires witnessed forecast.",
+      "relationship_after": "Ash Jenna challenges the High Empyror’s foreknowledge and rejects her authority. The already-established Lamakan demand fulfills the prediction.",
+      "isaac_participation": "Questions the stranger’s knowledge of Jenna and recognizes the later fulfillment.",
+      "review": "R367 final native mGBA 16/16 seeded diagnostics /101 steps including two cardinal contacts, seven absence controls, two Lamakan payoff variants and five earlier-scene regressions; four Eventforge modeled approaches. Source and native diagnostic only.",
+      "issue": "Full moving footage, north/south/diagonal contact, moving civilian clearance, naturally earned sequence and author visual/editorial review remain open; initial hidden shadow and civilian overlap corrected.",
+      "beat_id": "ash-jenna-empyror-altin-contact"
+    },
+    {
+      "id": "heart-kegare-suhalla",
+      "location": "Suhalla road, after Aja returns to captain",
+      "participants": [
+        "heart",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional direct exchange with later recall",
+      "source": [
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_HeartKegareExchange",
+          "sha256": "5c68064428d68147e24cec7b3f45f1e94ef0ec72d210655b8a2885c325d5eabc"
+        },
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_AjaHeartExchange",
+          "sha256": "ebe2cac4d7f0d38c344534f347afbc90fa326584632006ce7a708af29943f661"
+        },
+        {
+          "scene": "suhalla.c",
+          "function": "Suhalla_KegareRoadAvailable",
+          "sha256": "909f68a36deef313ab910c24db4afef330a92487605d000d79e95b1e9dc3e81b"
+        },
+        {
+          "scene": "suhalla_desert.c",
+          "function": "SuhallaDesert_TalkToHeart",
+          "sha256": "f86e5f69760ecb72f18a0150ae66eb1fd337d2e3514e686c0994b5873b21a7cc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_HEART_KEGARE_SUHALLA_MET": "0xbca",
+        "FLAG_WEYARD_PAIR_EARLY": "0xa22",
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21"
+      },
+      "knowledge_and_branch_limits": "Only within original Heart road encounter and while original Kegare road contact remains available; does not reveal Heart’s true face or Kegare’s name; no new powers, no battle changes.",
+      "relationship_after": "Heart rejects Kegare’s use of another face. Kegare questions whether Heart would accept isolation. Isaac raises the consequences for Mia. Desert recall only if witnessed.",
+      "isaac_participation": "Challenges impersonation on Mia’s behalf, later recalls Heart’s own stated desire.",
+      "review": "R368 final candidate: ten exact-build seeded native scenarios passed, including four contact directions, saves, independent road event, both desert duel branches.",
+      "issue": "Natural acquisition, continuous movement, moving civilian and diagonal clearance, editorial/author review remain open.",
+      "beat_id": "heart-kegare-suhalla-contact"
+    },
+    {
+      "id": "kegare-empyror-xian",
+      "location": "Xian orchard after relief, with competing scenes absent",
+      "participants": [
+        "kegare",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional direct exchange with later recall",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_KegareEmpyrorExchange",
+          "sha256": "de9c3018aa8f307e68586949523ff0a1ed57f6de3da91f2c4c6547d36585538b"
+        },
+        {
+          "scene": "xian.c",
+          "function": "Xian_KegareEmpyrorAvailable",
+          "sha256": "0a126887f3f31c6b42f9d90e1b7e18c5d422027e2e0e4b731add3d567ac0a0bf"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_KegareSupplies",
+          "sha256": "1a8bbe3a5a6280c63e1c85d19079c306570626e6f80a6b870e5e74635ac0ff2c"
+        }
+      ],
+      "state_flags": {
+        "FLAG_KEGARE_EMPYROR_XIAN_MET": "0xbcb"
+      },
+      "knowledge_and_branch_limits": "Established foreknowledge anticipates an existing optional event, not guaranteed player acquisition. No new identity, powers, or mandatory gate.",
+      "relationship_after": "Kegare learns of the miner’s future offer; Isaac urges her to leave it; the original witnessed Altin incident pays off the prediction.",
+      "isaac_participation": "Questions foreknowledge and challenges the choice; recalls the offer in Altin.",
+      "review": "R369 final 15/15 exact-build seeded native diagnostics /103 steps: four cardinal contacts, nine absence controls, both original Altin callback variants, native Save/Continue; four Eventforge modeled approaches.",
+      "issue": "Tight south composition, full continuous movement, diagonal/civilian clearance, earned Xian-to-Altin route and author visual/editorial review remain open; prior active orchard meetings require reentry before new actor templates are reevaluated.",
+      "beat_id": "kegare-empyror-xian-contact"
+    },
+    {
+      "id": "sarah-kegare-altin",
+      "location": "Altin drained ledge during original medicine incident, if Sarah has not departed",
+      "participants": [
+        "sarah",
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional direct exchange with restitution-dependent recall",
+      "source": [
+        {
+          "scene": "altin.c",
+          "function": "Altin_SarahKegareExchange",
+          "sha256": "184684fc1b28a6dad526d7169104f6c07cb2ed210375117853b35851d16e8a75"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_ShouldMeetSarah",
+          "sha256": "3cf7254599eec8e8524096b6c7531fb245543819f69c001346262cebb21a97f6"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_ShouldMeetKegare",
+          "sha256": "7c3ba45030343affbb2bd138597136f1c1e5dc23ae8b47c4cb22aa2630a5674b"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_KegareSupplies",
+          "sha256": "1a8bbe3a5a6280c63e1c85d19079c306570626e6f80a6b870e5e74635ac0ff2c"
+        },
+        {
+          "scene": "altin.c",
+          "function": "Altin_SarahRoadExchange",
+          "sha256": "e18d5c14e95006b9e8f17f0153a6fa5fb49ec0e0af07f2f3e8dca5a214c8bc9a"
+        }
+      ],
+      "state_flags": {
+        "FLAG_SARAH_KEGARE_ALTIN_MET": "0xbcc"
+      },
+      "knowledge_and_branch_limits": "Isaac recognizes the already witnessed impersonation; Sarah learns from him. No concealed identity disclosure, no changes to medicine or relief gates.",
+      "relationship_after": "Sarah offers concrete aid, Kegare deflects, Isaac challenges the deception and asks Sarah to help the miner; later dialogue reflects actual restitution.",
+      "isaac_participation": "Identifies Kegare’s deception, asks Sarah to stay with the miner, and reports the medicine outcome.",
+      "review": "R370 final 12/12 exact-build seeded diagnostics/144 steps: four cardinal contacts and native Save/Continue, five fallback/ledge controls and three restitution-dependent Sarah variants; four Eventforge plans. Sampled principal actors reviewed. R482: actual four-direction staged-camera revision, 8/8 native diagnostics (108 steps); east 333 samples, 4/7 candidate beats, zero detected opaque overlaps, 14 unresolved mask samples and Isaac correction window rectangle conflict. Native artistic acceptance open.",
+      "issue": "Earliest medicine dialogue already has portrait overlap on some approaches; Sarah callback portrait partly covers Isaac. Continuous motion, diagonal and moving civilian clearance, naturally acquired chain and author review remain open; initial south fixture lower level could not interact, initial upper-level movement corrected. Southern initial contact has measured seven-pixel center spacing; separation staged before new dialogue.",
+      "beat_id": "sarah-kegare-altin-contact"
+    },
+    {
+      "id": "sarah-empyror-tolbi",
+      "location": "Tolbi after Colosso, vacant Aja anchor",
+      "participants": [
+        "sarah",
+        "mystery",
+        "isaac"
+      ],
+      "kind": "optional direct exchange with post-Venus eyewitness recall",
+      "source": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_SarahEmpyrorAvailable",
+          "sha256": "a28a6395f3938386d8c40b2c2c7c1abb00585a4a1e271dc9ec1c90cd632a291c"
+        },
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_SarahEmpyrorExchange",
+          "sha256": "7c1fb2d38f5aad5cdf24ab33f61c62b27e541a568a8ff6b0adfc78b44493fb18"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToSarah",
+          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+        }
+      ],
+      "state_flags": {
+        "FLAG_SARAH_EMPYROR_TOLBI_MET": "0xbcd"
+      },
+      "knowledge_and_branch_limits": "High Empyror knows the name Sarah will hear; she does not disclose identity, kinship, Felix/Sheba fate or mechanism of foreknowledge. No existing quest or battle changes.",
+      "relationship_after": "Sarah challenges the basis for the concealed leader’s knowledge and chooses eyewitness inquiry. Isaac challenges refusal to help and protects Sheba’s agency.",
+      "isaac_participation": "Asks why the stranger will not help, insists Sheba speaks for herself, and questions foreknowledge after witnessing Venus.",
+      "review": "R371 final 14/14 exact-build seeded native diagnostics/88 steps: four cardinal contacts and Save/Continue, eight availability controls, witnessed/unwitnessed Lalivero eyewitness recall; four Eventforge modeled approaches.",
+      "issue": "Initial civilian alignment and portrait overlap refined; north composition remains tight. Continuous motion, diagonal and moving civilian clearance, earned connected route and author visual/editorial review remain open. Initial callback fixtures targeted incorrect coordinates; east-side contact corrected. Existing active competing Tolbi actors require reentry for template reevaluation.",
+      "beat_id": "sarah-empyror-tolbi-contact"
+    }
+  ],
+  "coverage_remaining": [
+    "Audit every Aja, Ash Jenna, Kegare, Sarah, Jezera and other original-character scene and all pairwise relationships beyond indexed meetings.",
+    "R372 repaired eight unprotected Heart confidence/return lines; review remaining variants and Matthew knowledge boundaries before further edits.",
+    "Sarah–Heart Survey: R225 prior recognition and reciprocal Sarah/Isaac dialogue already implemented; preserve existing scene and gates. Six R372 exact-build seeded native regressions passed; full visual, author characterization and natural progression review remain open."
+  ]
+}

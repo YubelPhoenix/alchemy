@@ -1,0 +1,225 @@
+{
+  "name": "sol-mercury-return-center",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        696,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          664,
+          168,
+          8
+        ]
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          632,
+          168,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        616,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          616,
+          200,
+          8
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          616,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        600,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          600,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          568,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        552,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          552,
+          296,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        552,
+        328
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        536,
+        328
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        504,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "shot": "mercury-return-center"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83c",
+          "0x83d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x83c": 1,
+          "0x83d": 1
+        }
+      }
+    }
+  ]
+}

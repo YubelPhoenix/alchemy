@@ -1,0 +1,36 @@
+{
+  "id": "charm_trade",
+  "scene_file": "games/tbs/src/scene/alderwatch.c",
+  "include_after": "alderwatch_services.inc",
+  "flags": ["bought", "refused_once"],
+  "messages": {
+    "offer": "I carved this charm myself. Would you buy it for 20 coins?",
+    "poor": "You do not have 20 coins yet. Come back when you do.",
+    "full": "Your bag is full. Make some room first.",
+    "sold": "It is yours. May it keep you safe.",
+    "declined": "Maybe another day.",
+    "regret": "Still thinking about the charm?",
+    "after": "I hope the charm serves you well."
+  },
+  "npcs": [
+    {
+      "name": "carver", "table": "sAlderwatchItemShopTriggers", "actor": 9,
+      "when": [
+        {"if": {"flag": "bought"}, "script": [{"say": "after"}]},
+        {"if": {"flag": "refused_once"}, "script": [{"say": "regret"},
+          {"ask": "offer", "yes": [{"if": {"coins_at_least": 20},
+              "then": [{"give_item": "ITEM_HERB", "once_flag": "bought", "full_say": "full"}, {"if": {"flag": "bought"}, "then": [{"take_coins": 20}, {"say": "sold"}]}],
+              "else": [{"say": "poor"}]}],
+           "no": [{"say": "declined"}]}]}
+      ],
+      "chain_first": true,
+      "script": [
+        {"ask": "offer",
+         "yes": [{"if": {"coins_at_least": 20},
+            "then": [{"give_item": "ITEM_HERB", "once_flag": "bought", "full_say": "full"}, {"if": {"flag": "bought"}, "then": [{"take_coins": 20}, {"say": "sold"}]}],
+            "else": [{"say": "poor"}]}],
+         "no": [{"set": "refused_once"}, {"say": "declined"}]}
+      ]
+    }
+  ]
+}

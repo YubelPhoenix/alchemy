@@ -1,0 +1,19 @@
+--- a/gsmap/project.py
++++ b/gsmap/project.py
+@@ -487,13 +487,15 @@
+                 key = _label_key(label, "Field") or camel(folder)
+                 self.maps[key] = MapInfo.from_tables(key, path, maps_dir, os.path.join(self.root, "games"))
+             return
+-        paths = (p for name in layout.MAP_FILES for p in glob.glob(os.path.join(self.root, layout.MAPS, "*", name)))
++        paths = (p for name in layout.MAP_FILES for p in glob.glob(os.path.join(self.root, layout.MAPS, "**", name), recursive=True))
+         for path in sorted(paths):
+             text = open(path, encoding="utf-8").read()
+             # Field_Altin, or a numbered map Field_Map001 (most were numbered before 2026-11-13).
+             m = re.search(r"^Field_?(?:Map(\d+)|(\w+)):", text, re.M)
+             if m and "map_header" in text:
+                 key = m.group(1) or m.group(2)
++                if key in self.maps:
++                    raise ValueError(f"duplicate legacy map {key}: {self.maps[key].path} and {path}")
+                 self.maps[key] = MapInfo(
+                     key, os.path.dirname(path), text, os.path.join(self.root, "games")
+                 )

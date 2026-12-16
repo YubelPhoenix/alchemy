@@ -1,0 +1,3 @@
+3ed5eeec93279fd9e412081c4274c247ceda98bdca64d2a7fcc603245a74416d  out/tbs-en/tbs-en.gba
+d4255713381740fde27fbfa4c752887c6f463a9cc54b6f1d2821fae0289c9f01  out/tbs-en/tbs-en.elf
+9fb974a7b1891ac9fe9d32d63cf64753b096fa78f0f4067ae23d07a0639a59ae  /mnt/data/ashfall-recovery/build-kit/qa/pass247/original.sav

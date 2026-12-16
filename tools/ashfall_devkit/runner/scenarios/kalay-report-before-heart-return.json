@@ -1,0 +1,16 @@
+{
+  "name": "Kalay written report before Heart returns",
+  "note": "Diagnostic prerequisites from prior tunnel survey and read drain record; Heart's private return explicitly unset. Ordinary inputs thereafter.",
+  "start": {"mode":"diagnostic","scene":"SceneId_KalayTunnelEntrance","entrance":3,"xz":[264,198],"flags":["0xa26","0xa27","0xa50","0xa58","0x912"],"clear":["0xa2e","0xa59","0xa5a","0xa52","0xa53","0xa6c","0x915","0x941","0x950"]},
+  "steps":[
+    {"expect":{"flags":{"0xa26":1,"0xa27":1,"0xa50":1,"0xa58":1,"0xa2e":0,"0xa59":0,"0xa5a":0}}},
+    {"press":"LEFT","hold":0.08,"wait":0.4},
+    {"shot":"approach"},
+    {"press":"A","hold":0.18,"wait":1},
+    {"free":true,"wait":0.8,"max":36},
+    {"expect":{"flags":{"0xa2e":0,"0xa59":1,"0xa5a":0},"dialogue":"closed"}},
+    {"shot":"report-accepted-before-return"},
+    {"native_save":{"flags":["0xa2e","0xa59","0xa5a"]}},
+    {"reload":{"scene":"SceneId_KalayTunnelEntrance","flags":{"0xa2e":0,"0xa59":1,"0xa5a":0}}}
+  ]
+}

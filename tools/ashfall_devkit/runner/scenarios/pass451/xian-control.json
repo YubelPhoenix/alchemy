@@ -1,0 +1,59 @@
+{
+  "name": "xian-control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 0,
+    "xz": [
+      328,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb2a",
+      "0xb28",
+      "0x895"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "greeting"
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 10
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "dialogue": "closed",
+        "flags": {
+          "0xb2a": 0
+        }
+      }
+    }
+  ]
+}

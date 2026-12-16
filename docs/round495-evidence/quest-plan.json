@@ -1,0 +1,97 @@
+{
+  "start": [
+    "lower",
+    20,
+    37
+  ],
+  "goal": [
+    "lower",
+    36,
+    11
+  ],
+  "goal_requires": [
+    "ledger",
+    "roster",
+    "victory_and_latch",
+    "rescue"
+  ],
+  "links": [],
+  "puzzles": [
+    {
+      "key": "ledger",
+      "floor": "lower",
+      "cast_from": [
+        [
+          7,
+          29
+        ]
+      ]
+    },
+    {
+      "key": "roster",
+      "floor": "lower",
+      "cast_from": [
+        [
+          35,
+          29
+        ]
+      ]
+    },
+    {
+      "key": "victory_and_latch",
+      "floor": "lower",
+      "cast_from": [
+        [
+          19,
+          31
+        ]
+      ],
+      "requires": [
+        "ledger",
+        "roster"
+      ],
+      "opens": {
+        "lower": [
+          [
+            20,
+            26,
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "key": "rescue",
+      "floor": "lower",
+      "cast_from": [
+        [
+          9,
+          11
+        ]
+      ],
+      "requires": [
+        "victory_and_latch"
+      ],
+      "opens": {
+        "lower": [
+          [
+            31,
+            18,
+            2,
+            1
+          ],
+          [
+            9,
+            5,
+            2,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "floors": {
+    "lower": "/mnt/data/recovery/ashfall/docs/round469-evidence/detention.json"
+  }
+}

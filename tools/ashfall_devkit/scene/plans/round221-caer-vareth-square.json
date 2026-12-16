@@ -1,0 +1,45 @@
+{
+  "name": "Northroad_CaerVarethSquareExchange",
+  "doc": "Installed northern court: two citizens recall a living custom and the impossible bells.",
+  "map": "Field_FabCaerVareth",
+  "actors": [
+    "ACTOR_CAER_CANDLEKEEPER",
+    "ACTOR_CAER_BELLWITNESS",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        152,
+        160
+      ]
+    },
+    {
+      "face": "ACTOR_CAER_CANDLEKEEPER",
+      "toward": "ACTOR_CAER_BELLWITNESS"
+    },
+    {
+      "say": "ACTOR_CAER_CANDLEKEEPER",
+      "msg": "MsgCaerVarethCaerVarethMaritime8",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_CAER_BELLWITNESS",
+      "toward": "ACTOR_CAER_CANDLEKEEPER"
+    },
+    {
+      "say": "ACTOR_CAER_BELLWITNESS",
+      "msg": "MsgCaerVarethCaerVarethMaritime9",
+      "window": "bottom"
+    }
+  ],
+  "scene": "SceneId_NorthroadCaerVareth",
+  "side_stage": {
+    "actor": "ACTOR_CAER_CANDLEKEEPER",
+    "anchor": [
+      136,
+      120
+    ],
+    "offset": 24
+  }
+}

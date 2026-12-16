@@ -1,0 +1,7 @@
+# Pass 241 — Northroad rest host regression
+
+Local-only; base local commit 48210993fd299e2352ff870cf42dd6385041a72f, game source corresponding to remote Pass 238. No changes to game source, ROM, GitHub, or main. The workspace survived the current turn.
+
+Added tools/qa/test_northroad_rest.py. It compiles actual Inn_RoomPrice, Inn_CheckIn, and Inn_PlaySleep function bodies with test doubles. All 26 nonempty living-member patterns in parties of one to four are checked against 12 vanilla prices, Alderwatch's flat 10 and Northroad's flat 8; two repeated paid rests per pattern. Six check-in scenarios (decline, seven coins, exactly eight coins, each with/without a native portrait) check charge, healing, messages, fallback window closure, and work release. Static trigger equivalence verifies existing exit and Mind Read and actor ID, and the override is scoped to refuge. Two unittest methods passed. Host compiler's signedness warning for the existing native comparison is suppressed only in the test harness. Mock layouts and timing are not native ABI or graphical evidence. No emulator test was performed in this pass. Natural navigation, actual GUI, fade/music, and save/reload are outstanding. Clean rebuild from archive and 35 remote non-runtime paths still outstanding.
+
+Claude priorities: independent combat analysis, remaining dialogue source mapping, expanded budgets, and isolated editor export acceptance; no remote writes or new CI required. Do not duplicate the local rest regression work.

@@ -1,0 +1,915 @@
+{
+ "status": "failed",
+ "evidence": "STATIC (collision model, tables, composite limits); native play is the runner scenario",
+ "maps": [
+  {
+   "spec": "port_veylan",
+   "status": "failed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "failed",
+     "found": [
+      {
+       "prefab": "house_dome",
+       "at": [
+        1,
+        21
+       ],
+       "cells_lost": 2
+      }
+     ]
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 6
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 567
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {
+      "warehouse": 1,
+      "inn": 1,
+      "house_small": 1,
+      "house_east": 1,
+      "house_dome": 1
+     },
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.061,
+      "occupied_share": 0.47,
+      "largest_open_square": 7,
+      "placements": 68,
+      "prefab_use": {
+       "coast_north": 1,
+       "pier": 1,
+       "warehouse": 1,
+       "inn": 1,
+       "palm": 4,
+       "flower_bank": 5,
+       "shrub": 8,
+       "well": 1,
+       "cargo_pair": 6,
+       "pier_foot": 2,
+       "house_small": 1,
+       "house_east": 1,
+       "house_dome": 1,
+       "jars": 1,
+       "fence_h": 5,
+       "red_tree": 1,
+       "garden_fence_nw": 1,
+       "garden_fence_rail": 1,
+       "garden_fence_right": 4,
+       "garden_fence_left": 3,
+       "ground_kalay_23_23": 1,
+       "ground_kalay_3_13": 1,
+       "ground_kalay_5_27": 1,
+       "ground_kalay_23_12": 1,
+       "ground_kalay_24_18": 1,
+       "ground_kalay_11_18": 2,
+       "ground_kalay_5_31": 1,
+       "ground_kalay_17_27": 1,
+       "ground_kalay_31_31": 1,
+       "ground_kalay_24_25": 1,
+       "ground_kalay_11_20": 1,
+       "ground_kalay_0_28": 1,
+       "well_upper_clear": 1,
+       "finish_kalay_1_5": 1,
+       "finish_kalay_23_12": 2,
+       "finish_kalay_3_13": 1,
+       "yard_pots": 1
+      },
+      "mean_nearest_neighbour": 1.75,
+      "same_prefab_touching_across_ops": 13,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      36,
+      30
+     ],
+     "metatiles": 493,
+     "metatile_limit": 4095,
+     "shapes": 18,
+     "shape_limit": 256,
+     "actors": 5,
+     "actor_limit": 24,
+     "composite": {
+      "tiles": 757,
+      "tile_limit": 1024,
+      "palette_rows": 14,
+      "palette_limit": 14,
+      "source_rows": 22,
+      "colour_merge_steps": 2,
+      "sources": [
+       "map_093",
+       "map_106"
+      ],
+      "animated_tiles": 36,
+      "animation_frames_in_sheet_d": 0,
+      "unresolved_tile_words": 0,
+      "rows_beyond_map_palette": 0,
+      "palette_capacity": {
+       "free_rows": 0,
+       "writable_slots_in_allocated_rows": 22,
+       "source_color_references": 263,
+       "changed_color_references": 64,
+       "max_channel_error": 16,
+       "rows": [
+        {
+         "row": 0,
+         "allocated_slots": 15,
+         "writable_slots": 0,
+         "source_referenced_slots": 15,
+         "fixed": false
+        },
+        {
+         "row": 1,
+         "allocated_slots": 15,
+         "writable_slots": 0,
+         "source_referenced_slots": 15,
+         "fixed": false
+        },
+        {
+         "row": 2,
+         "allocated_slots": 13,
+         "writable_slots": 2,
+         "source_referenced_slots": 13,
+         "fixed": false
+        },
+        {
+         "row": 3,
+         "allocated_slots": 14,
+         "writable_slots": 1,
+         "source_referenced_slots": 14,
+         "fixed": false
+        },
+        {
+         "row": 4,
+         "allocated_slots": 14,
+         "writable_slots": 1,
+         "source_referenced_slots": 14,
+         "fixed": false
+        },
+        {
+         "row": 5,
+         "allocated_slots": 14,
+         "writable_slots": 1,
+         "source_referenced_slots": 14,
+         "fixed": false
+        },
+        {
+         "row": 6,
+         "allocated_slots": 14,
+         "writable_slots": 1,
+         "source_referenced_slots": 14,
+         "fixed": false
+        },
+        {
+         "row": 7,
+         "allocated_slots": 11,
+         "writable_slots": 4,
+         "source_referenced_slots": 11,
+         "fixed": false
+        },
+        {
+         "row": 8,
+         "allocated_slots": 14,
+         "writable_slots": 1,
+         "source_referenced_slots": 14,
+         "fixed": false
+        },
+        {
+         "row": 9,
+         "allocated_slots": 12,
+         "writable_slots": 3,
+         "source_referenced_slots": 12,
+         "fixed": false
+        },
+        {
+         "row": 10,
+         "allocated_slots": 11,
+         "writable_slots": 4,
+         "source_referenced_slots": 11,
+         "fixed": false
+        },
+        {
+         "row": 11,
+         "allocated_slots": 15,
+         "writable_slots": 0,
+         "source_referenced_slots": 15,
+         "fixed": false
+        },
+        {
+         "row": 12,
+         "allocated_slots": 15,
+         "writable_slots": 0,
+         "source_referenced_slots": 15,
+         "fixed": false
+        },
+        {
+         "row": 13,
+         "allocated_slots": 11,
+         "writable_slots": 4,
+         "source_referenced_slots": 11,
+         "fixed": false
+        }
+       ],
+       "note": "Color references counted per source palette row; writable slots do not guarantee donor fit. Explicit authored palette scaling precedes this comparison."
+      }
+     },
+     "note": "composite merged colours up to 2 GBA step(s) apart to fit 14 palette rows"
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 567,
+      "intended_unreachable": [],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 43
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 3191,
+       "metatiles.delta1.lz": 2538,
+       "shapes.table.lz": 40,
+       "tileset_anims.script.lz": 435,
+       "palette.gbapal.lz": 443,
+       "tiles_a.4bpp.mtf": 9826,
+       "tiles_b.4bpp.mtf": 5292,
+       "tiles_c.4bpp.mtf": 319,
+       "tiles_d.4bpp.mtf": 1907
+      },
+      "total": 23991,
+      "new_resources": 6,
+      "note": "composite: its own palette and four tile sheets (resources counted in total)"
+     },
+     "terrain_review": null
+    }
+   }
+  },
+  {
+   "spec": "veylan_storehouse",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 49
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.326,
+      "occupied_share": 0.597,
+      "largest_open_square": 4,
+      "placements": 1,
+      "prefab_use": {
+       "room_hearth": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      16
+     ],
+     "metatiles": 266,
+     "metatile_limit": 4095,
+     "shapes": 11,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 49,
+      "intended_unreachable": [],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 10
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 1522,
+       "metatiles.delta1.lz": 1381,
+       "shapes.table.lz": 27,
+       "tileset_anims.script.lz": 229,
+       "blend.script.lz": 15
+      },
+      "total": 3174,
+      "new_resources": 1,
+      "note": "borrows the primary palette and tile sheets: no new graphics resources"
+     },
+     "terrain_review": null
+    }
+   }
+  },
+  {
+   "spec": "veylan_lodging",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [],
+     "reachable_cells": 49
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.326,
+      "occupied_share": 0.597,
+      "largest_open_square": 4,
+      "placements": 1,
+      "prefab_use": {
+       "room_hearth": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      18,
+      16
+     ],
+     "metatiles": 266,
+     "metatile_limit": 4095,
+     "shapes": 11,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 49,
+      "intended_unreachable": [],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 10
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 1522,
+       "metatiles.delta1.lz": 1381,
+       "shapes.table.lz": 27,
+       "tileset_anims.script.lz": 229,
+       "blend.script.lz": 15
+      },
+      "total": 3174,
+      "new_resources": 1,
+      "note": "borrows the primary palette and tile sheets: no new graphics resources"
+     },
+     "terrain_review": null
+    }
+   }
+  },
+  {
+   "spec": "veylan_netmaker",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       10
+      ],
+      [
+       5,
+       10
+      ],
+      [
+       6,
+       3
+      ],
+      [
+       7,
+       3
+      ]
+     ],
+     "reachable_cells": 31
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.319,
+      "occupied_share": 0.665,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_00": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      14,
+      13
+     ],
+     "metatiles": 166,
+     "metatile_limit": 4095,
+     "shapes": 8,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 31,
+      "intended_unreachable": [
+       [
+        3,
+        10
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        7,
+        3
+       ]
+      ],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 17
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 1233,
+       "metatiles.delta1.lz": 848,
+       "shapes.table.lz": 21,
+       "tileset_anims.script.lz": 346,
+       "blend.script.lz": 15
+      },
+      "total": 2463,
+      "new_resources": 1,
+      "note": "borrows the primary palette and tile sheets: no new graphics resources"
+     },
+     "terrain_review": null
+    }
+   }
+  },
+  {
+   "spec": "veylan_quay_home",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       8,
+       3
+      ],
+      [
+       9,
+       3
+      ],
+      [
+       11,
+       5
+      ],
+      [
+       11,
+       6
+      ]
+     ],
+     "reachable_cells": 31
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.33,
+      "occupied_share": 0.672,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_01": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      15,
+      13
+     ],
+     "metatiles": 158,
+     "metatile_limit": 4095,
+     "shapes": 9,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 31,
+      "intended_unreachable": [
+       [
+        8,
+        3
+       ],
+       [
+        9,
+        3
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        11,
+        6
+       ]
+      ],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 12
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 1272,
+       "metatiles.delta1.lz": 769,
+       "shapes.table.lz": 26,
+       "tileset_anims.script.lz": 346,
+       "blend.script.lz": 15
+      },
+      "total": 2428,
+      "new_resources": 1,
+      "note": "borrows the primary palette and tile sheets: no new graphics resources"
+     },
+     "terrain_review": null
+    }
+   }
+  },
+  {
+   "spec": "veylan_pilot_home",
+   "status": "passed",
+   "checks": {
+    "incomplete_buildings": {
+     "status": "passed",
+     "found": []
+    },
+    "water_edges": {
+     "status": "passed",
+     "cells": [],
+     "count": 0,
+     "directions": []
+    },
+    "entrances": {
+     "status": "passed",
+     "unreachable_or_blocked": [],
+     "entrances": 1
+    },
+    "reachability": {
+     "status": "passed",
+     "unreachable_triggers": [],
+     "unreachable_targets": [],
+     "intended_unreachable": [
+      [
+       4,
+       3
+      ]
+     ],
+     "reachable_cells": 25
+    },
+    "islands": {
+     "status": "passed",
+     "found": [],
+     "count": 0,
+     "isolated_cells": 0
+    },
+    "repetition": {
+     "status": "passed",
+     "building_use": {},
+     "dominant": [],
+     "side_by_side": [],
+     "composition": {
+      "mirror_symmetry": 0.361,
+      "occupied_share": 0.635,
+      "largest_open_square": 2,
+      "placements": 1,
+      "prefab_use": {
+       "room_09": 1
+      },
+      "mean_nearest_neighbour": null,
+      "same_prefab_touching_across_ops": 0,
+      "notes": [
+       "mirror_symmetry above ~0.6 reads as artificial",
+       "largest_open_square under 3 reads as cluttered",
+       "composition numbers inform review; they do not approve a map"
+      ]
+     }
+    },
+    "assets": {
+     "status": "passed",
+     "note": "library rows and prefab rectangles validated on load; cell references checked on disk"
+    },
+    "limits": {
+     "status": "passed",
+     "over": [],
+     "size": [
+      13,
+      12
+     ],
+     "metatiles": 152,
+     "metatile_limit": 4095,
+     "shapes": 7,
+     "shape_limit": 256,
+     "actors": 1,
+     "actor_limit": 24,
+     "composite": null
+    },
+    "disk_build": {
+     "status": "passed",
+     "invalid_cell_references": [],
+     "prefab_damage": [],
+     "reachability": {
+      "status": "passed",
+      "evidence": "STATIC",
+      "reachable_cells": 25,
+      "intended_unreachable": [
+       [
+        4,
+        3
+       ]
+      ],
+      "unreachable_triggers": [],
+      "unreachable_targets": [],
+      "targets": 4
+     },
+     "manual_edits": [],
+     "budget": {
+      "status": "passed",
+      "evidence": "encoded with tools/out/ags-graphics",
+      "bytes": {
+       "map.grid.lz": 1179,
+       "metatiles.delta1.lz": 823,
+       "shapes.table.lz": 20,
+       "tileset_anims.script.lz": 346,
+       "blend.script.lz": 15
+      },
+      "total": 2383,
+      "new_resources": 1,
+      "note": "borrows the primary palette and tile sheets: no new graphics resources"
+     },
+     "terrain_review": null
+    }
+   }
+  }
+ ],
+ "flags": {
+  "status": "not_applicable",
+  "note": "global flags not audited"
+ },
+ "summary": {
+  "port_veylan": [
+   "incomplete_buildings"
+  ],
+  "veylan_storehouse": [],
+  "veylan_lodging": [],
+  "veylan_netmaker": [],
+  "veylan_quay_home": [],
+  "veylan_pilot_home": []
+ }
+}

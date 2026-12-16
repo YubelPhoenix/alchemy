@@ -1,0 +1,162 @@
+{
+  "evidence": "DETACHED STATIC \u2014 no ROM or world-route installation",
+  "palms": 21,
+  "complete_palm_metatiles": 8,
+  "rejected_old_ops": 33,
+  "edge_cells": 176,
+  "solid_edge_cells": 174,
+  "reachable_edge": [
+    [
+      5,
+      37
+    ],
+    [
+      6,
+      37
+    ]
+  ],
+  "proposed_exit": 1,
+  "reachability": {
+    "status": "passed",
+    "evidence": "STATIC",
+    "reachable_cells": 1526,
+    "intended_unreachable": [],
+    "unreachable_triggers": [],
+    "unreachable_targets": [],
+    "targets": 26
+  },
+  "ashcol_candidates": 100,
+  "entrances": [
+    {
+      "id": 1,
+      "x": 5,
+      "y": 36
+    },
+    {
+      "id": 2,
+      "x": 6,
+      "y": 16
+    },
+    {
+      "id": 3,
+      "x": 11,
+      "y": 11
+    },
+    {
+      "id": 4,
+      "x": 30,
+      "y": 10
+    },
+    {
+      "id": 5,
+      "x": 36,
+      "y": 17
+    },
+    {
+      "id": 6,
+      "x": 45,
+      "y": 12
+    },
+    {
+      "id": 7,
+      "x": 4,
+      "y": 32
+    },
+    {
+      "id": 8,
+      "x": 12,
+      "y": 34
+    },
+    {
+      "id": 9,
+      "x": 26,
+      "y": 29
+    },
+    {
+      "id": 10,
+      "x": 40,
+      "y": 34
+    }
+  ],
+  "npcs": [
+    {
+      "x": 8,
+      "y": 17
+    },
+    {
+      "x": 33,
+      "y": 12
+    },
+    {
+      "x": 27,
+      "y": 10
+    },
+    {
+      "x": 40,
+      "y": 19
+    },
+    {
+      "x": 17,
+      "y": 26
+    },
+    {
+      "x": 8,
+      "y": 29
+    },
+    {
+      "x": 14,
+      "y": 24
+    },
+    {
+      "x": 36,
+      "y": 33
+    },
+    {
+      "x": 19,
+      "y": 17
+    },
+    {
+      "x": 25,
+      "y": 17
+    },
+    {
+      "x": 31,
+      "y": 19
+    },
+    {
+      "x": 23,
+      "y": 29
+    }
+  ],
+  "composition": {
+    "mirror_symmetry": 0.135,
+    "occupied_share": 0.219,
+    "largest_open_square": 9,
+    "placements": 217,
+    "prefab_use": {
+      "tolbi_dome": 3,
+      "tolbi_house_b": 2,
+      "tolbi_house": 1,
+      "tolbi_cottage": 1,
+      "tolbi_inn": 1,
+      "tolbi_shop": 1,
+      "fountain": 1,
+      "market_produce": 1,
+      "market_crockery": 1,
+      "jar_pair": 1,
+      "bank_face_a": 58,
+      "bank_face_b": 44,
+      "bank_face_c": 58,
+      "bank_face_d": 43,
+      "gate_arch": 1
+    },
+    "mean_nearest_neighbour": 1.29,
+    "same_prefab_touching_across_ops": 28,
+    "notes": [
+      "mirror_symmetry above ~0.6 reads as artificial",
+      "largest_open_square under 3 reads as cluttered",
+      "composition numbers inform review; they do not approve a map"
+    ]
+  },
+  "warning": "South gate requires actual scene/world route before production; native collision and actor verification outstanding."
+}

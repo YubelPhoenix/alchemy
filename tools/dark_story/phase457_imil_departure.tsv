@@ -1,0 +1,5 @@
+# Healed Imil: genuine vanilla dialogue, existing event conditions unchanged.
+05690	MsgImilTheMercuryLighthouseIsShiningMia	The beacon is shining.\nWe should be relieved.{page_break}But {actor_name:4} will leave\nus soon, won't she?{end_wait}
+05705	MsgImilItsNiceThatTheFountainCan	The fountain can heal\nus again, but {actor_name:4}\nnever turned us away.{end_wait}
+05719	MsgImilImGladTheBeaconHasBeen	The beacon is lit and\nthe fountain flows.{page_break}We will miss {actor_name:4}\nwhen she leaves us.{end_wait}
+05721	MsgImilTheyCameToOurVillageAnd	They came to our village.\nNow the fountain flows.{page_break}I hope someone helps\nthem when they are\nin need, as they did us.{end_wait}

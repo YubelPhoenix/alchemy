@@ -1,0 +1,157 @@
+{
+  "name": "gaol-archive-vest-unequip",
+  "note": "Unmodified native save from equipped diagnostic; compare derived stats after native removal.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GaolArchive",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "removed"
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_GaolArchive"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xac9",
+          "0xab4"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolArchive",
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        },
+        "flags": {
+          "0xac9": 1,
+          "0xab4": 1
+        }
+      }
+    }
+  ]
+}

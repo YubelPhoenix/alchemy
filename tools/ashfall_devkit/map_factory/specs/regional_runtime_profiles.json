@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "profiles": [
+    {
+      "scene": "NorthroadCaerVareth",
+      "map": "Field_FabCaerVareth",
+      "lighting": "cycle",
+      "group": "capital",
+      "tasks": [
+        "Northroad_UpdateCaerFireflies",
+        "Northroad_UpdateCaerSmoke",
+        "Northroad_UpdateCaerRipple",
+        "Northroad_UpdateCaerCat",
+        "Northroad_UpdateCaerWind",
+        "Northroad_UpdateCaerCanopy",
+        "Northroad_UpdateCaerSound",
+        "Northroad_UpdateCaerResident"
+      ]
+    },
+    {
+      "scene": "NorthroadCaerVarethIn03",
+      "map": "Field_FabCaerVarethIn03",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "ObservatoryExterior",
+      "map": "Field_FabObservatoryExterior",
+      "lighting": "cycle",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateFootprints"
+      ]
+    },
+    {
+      "scene": "ObservatoryHall",
+      "map": "Field_FabObservatoryDesertHall",
+      "lighting": "authored",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateMotes",
+        "Observatory_UpdatePulse"
+      ]
+    },
+    {
+      "scene": "ObservatoryAscent",
+      "map": "Field_FabObservatoryAscent",
+      "lighting": "authored",
+      "group": "observatory",
+      "tasks": []
+    },
+    {
+      "scene": "ObservatorySummit",
+      "map": "Field_FabObservatoryDesertSummit",
+      "lighting": "cycle",
+      "group": "observatory",
+      "tasks": [
+        "Observatory_UpdateHeat"
+      ]
+    },
+    {
+      "scene": "NorthroadCaerVarethIn01",
+      "map": "Field_FabCaerVarethIn01",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn02",
+      "map": "Field_FabCaerVarethIn02",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn04",
+      "map": "Field_FabCaerVarethIn04",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn05",
+      "map": "Field_FabCaerVarethIn05",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn06",
+      "map": "Field_FabCaerVarethIn06",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn07",
+      "map": "Field_FabCaerVarethIn07",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn08",
+      "map": "Field_FabCaerVarethIn08",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    },
+    {
+      "scene": "NorthroadCaerVarethIn09",
+      "map": "Field_FabCaerVarethIn09",
+      "lighting": "authored",
+      "group": "capital",
+      "tasks": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Xian_AjaStageNorth",
+  "doc": "Side-step the leader on the flat lane when approaching Aja along the north-south axis.",
+  "map": "Field_Map072",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        392,
+        280
+      ]
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        408,
+        280
+      ]
+    }
+  ]
+}
