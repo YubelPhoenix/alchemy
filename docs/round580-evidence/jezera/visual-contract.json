@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "name": "jezera-expression-deltas",
+  "comparisons": [
+    {
+      "id": "amused",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "baseline": {
+        "path": "canvas-jezera-composed.png",
+        "sha256": "6503359cc1980f0b9afdedb1bcf0c32c1059ca48a7d05a352d81fa766e9dd877"
+      },
+      "candidate": {
+        "path": "canvas-jezera-amused.png",
+        "sha256": "a708e0d228ccdf0451e968a5f6f1b669dd8197735e291af4df033984c27e3025"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "contempt",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "baseline": {
+        "path": "canvas-jezera-composed.png",
+        "sha256": "6503359cc1980f0b9afdedb1bcf0c32c1059ca48a7d05a352d81fa766e9dd877"
+      },
+      "candidate": {
+        "path": "canvas-jezera-contempt.png",
+        "sha256": "884288b49f5d7292f4660e054d88075825f7309a6c7430e20932cb29b4486ac6"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "anger",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "baseline": {
+        "path": "canvas-jezera-composed.png",
+        "sha256": "6503359cc1980f0b9afdedb1bcf0c32c1059ca48a7d05a352d81fa766e9dd877"
+      },
+      "candidate": {
+        "path": "canvas-jezera-anger.png",
+        "sha256": "a5cc72354ae5274b2653e2f2bc98e2e2da57c1c539b9b671914ae304592286e4"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "baseline": {
+        "path": "canvas-jezera-composed.png",
+        "sha256": "6503359cc1980f0b9afdedb1bcf0c32c1059ca48a7d05a352d81fa766e9dd877"
+      },
+      "candidate": {
+        "path": "canvas-jezera-surprise.png",
+        "sha256": "f6b7c69f8dbbfe81702df5503b543c081d224f656c3288e8067761715c561826"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    }
+  ]
+}

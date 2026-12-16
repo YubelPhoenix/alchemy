@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "name": "jezera-expression-deltas",
+  "status": "static_pass",
+  "inputs": {
+    "/mnt/data/ashfall-r563/docs/round580-evidence/jezera/canvas-jezera-composed.png": "6503359cc1980f0b9afdedb1bcf0c32c1059ca48a7d05a352d81fa766e9dd877",
+    "/mnt/data/ashfall-r563/docs/round580-evidence/jezera/canvas-jezera-amused.png": "a708e0d228ccdf0451e968a5f6f1b669dd8197735e291af4df033984c27e3025",
+    "/mnt/data/ashfall-r563/docs/round580-evidence/jezera/canvas-jezera-contempt.png": "884288b49f5d7292f4660e054d88075825f7309a6c7430e20932cb29b4486ac6",
+    "/mnt/data/ashfall-r563/docs/round580-evidence/jezera/canvas-jezera-anger.png": "a5cc72354ae5274b2653e2f2bc98e2e2da57c1c539b9b671914ae304592286e4",
+    "/mnt/data/ashfall-r563/docs/round580-evidence/jezera/canvas-jezera-surprise.png": "f6b7c69f8dbbfe81702df5503b543c081d224f656c3288e8067761715c561826"
+  },
+  "changed_inputs": [],
+  "checks": [
+    {
+      "id": "amused",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "9e3bf3831c5872c51d4f9e38be7325215c3ba7bee29a08a9397666a30a14d2e2",
+      "candidate_pixels_sha256": "e55003faaf75a28b131a0a4c18ee997fd865d9dcbbbaf81047fa7b693ab5fba7",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 4,
+        "max_channel_delta": 88,
+        "changed_bbox": [
+          120,
+          86,
+          125,
+          88
+        ],
+        "limits": {
+          "max_changed_pixels": 40,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "pixels": 320,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "pixels": 288,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    },
+    {
+      "id": "contempt",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "9e3bf3831c5872c51d4f9e38be7325215c3ba7bee29a08a9397666a30a14d2e2",
+      "candidate_pixels_sha256": "3079819cb3614ba65481ce14ebe68d85dd207d9ebaed889c796283d36a770b44",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 7,
+        "max_channel_delta": 200,
+        "changed_bbox": [
+          111,
+          76,
+          126,
+          77
+        ],
+        "limits": {
+          "max_changed_pixels": 40,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "pixels": 320,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "pixels": 288,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    },
+    {
+      "id": "anger",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "9e3bf3831c5872c51d4f9e38be7325215c3ba7bee29a08a9397666a30a14d2e2",
+      "candidate_pixels_sha256": "abe4ab3a2e0305c5f6b9310d685cc28aff5957b29fc69bb82ada97923c6fafe5",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 11,
+        "max_channel_delta": 176,
+        "changed_bbox": [
+          111,
+          75,
+          126,
+          88
+        ],
+        "limits": {
+          "max_changed_pixels": 40,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "pixels": 320,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "pixels": 288,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    },
+    {
+      "id": "surprise",
+      "kind": "synthetic_frame",
+      "context": "Synthetic 240x160 static review canvas, actual native-size 32x32 indexed source-derived portrait; no emulator claim",
+      "size": [
+        240,
+        160
+      ],
+      "baseline_pixels_sha256": "9e3bf3831c5872c51d4f9e38be7325215c3ba7bee29a08a9397666a30a14d2e2",
+      "candidate_pixels_sha256": "66b551c4a14e7f8bd87be95dd9b572b535fdd58717e3a1abf4d8df1b7b0f5d5c",
+      "comparison": {
+        "pixels": 38400,
+        "changed_pixels": 9,
+        "max_channel_delta": 192,
+        "changed_bbox": [
+          112,
+          74,
+          126,
+          89
+        ],
+        "limits": {
+          "max_changed_pixels": 40,
+          "max_channel_delta": 255
+        },
+        "status": "static_pass"
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            104,
+            64,
+            32,
+            10
+          ],
+          "pixels": 320,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            104,
+            89,
+            32,
+            7
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            104,
+            64,
+            7,
+            32
+          ],
+          "pixels": 224,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            127,
+            64,
+            9,
+            32
+          ],
+          "pixels": 288,
+          "changed_pixels": 0,
+          "max_channel_delta": 0,
+          "changed_bbox": null,
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          },
+          "status": "static_pass"
+        }
+      ],
+      "status": "static_pass"
+    }
+  ],
+  "native_status": "unverified",
+  "visual_acceptance": "not_evaluated",
+  "note": "Pinned pixel contracts, repetition and reference-relative composition heuristics only. Source provenance, alignment, animation and artistic approval require independent evidence.",
+  "manifest_sha256": "ebc3847abe80f1c56a9505dc73c0bd312bf7bc8bb5a6adfe7849f5d53429d710"
+}

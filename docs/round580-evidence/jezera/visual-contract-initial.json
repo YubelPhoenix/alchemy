@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "name": "jezera-expression-deltas",
+  "comparisons": [
+    {
+      "id": "amused",
+      "kind": "synthetic_frame",
+      "context": "32x32 indexed source-derived Jezera portrait; expressions only",
+      "baseline": {
+        "path": "jezera-composed.png",
+        "sha256": "f2d76eaa82b5cb79935ce8488637f7e05f6682b5a1a7f39295c04ca2339d53c5"
+      },
+      "candidate": {
+        "path": "jezera-amused.png",
+        "sha256": "58d9246c68320ba4712a4926f8fbdaf977ffdfc2f175a3da1696ae92cd8191b6"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            0,
+            0,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            0,
+            25,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            0,
+            0,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            23,
+            0,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "contempt",
+      "kind": "synthetic_frame",
+      "context": "32x32 indexed source-derived Jezera portrait; expressions only",
+      "baseline": {
+        "path": "jezera-composed.png",
+        "sha256": "f2d76eaa82b5cb79935ce8488637f7e05f6682b5a1a7f39295c04ca2339d53c5"
+      },
+      "candidate": {
+        "path": "jezera-contempt.png",
+        "sha256": "87718c67805f8773b744c3eb131c98edbeb0f726c9bbe9e25a88007820002dd5"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            0,
+            0,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            0,
+            25,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            0,
+            0,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            23,
+            0,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "anger",
+      "kind": "synthetic_frame",
+      "context": "32x32 indexed source-derived Jezera portrait; expressions only",
+      "baseline": {
+        "path": "jezera-composed.png",
+        "sha256": "f2d76eaa82b5cb79935ce8488637f7e05f6682b5a1a7f39295c04ca2339d53c5"
+      },
+      "candidate": {
+        "path": "jezera-anger.png",
+        "sha256": "1fa4f7b9218444e1bd480c0796fac27f5bcb3912173136494ad823f2317cd864"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            0,
+            0,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            0,
+            25,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            0,
+            0,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            23,
+            0,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "surprise",
+      "kind": "synthetic_frame",
+      "context": "32x32 indexed source-derived Jezera portrait; expressions only",
+      "baseline": {
+        "path": "jezera-composed.png",
+        "sha256": "f2d76eaa82b5cb79935ce8488637f7e05f6682b5a1a7f39295c04ca2339d53c5"
+      },
+      "candidate": {
+        "path": "jezera-surprise.png",
+        "sha256": "8ac49c8697334dccb6d182c105f878503669a477e4978dc228989efb98aeef97"
+      },
+      "limits": {
+        "max_changed_pixels": 40,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "top-silhouette",
+          "rect": [
+            0,
+            0,
+            32,
+            10
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "lower-cloak",
+          "rect": [
+            0,
+            25,
+            32,
+            7
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "left-border",
+          "rect": [
+            0,
+            0,
+            7,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "right-border",
+          "rect": [
+            23,
+            0,
+            9,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    }
+  ]
+}
