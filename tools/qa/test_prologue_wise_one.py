@@ -22,10 +22,20 @@ class PrologueWiseOne(unittest.TestCase):
             used = [int(n) for n in re.findall(r'\bframe (\d+)', (TBS / f'graphics/sprite/spr_{script}.tsv').read_text())]
             self.assertTrue(all(n % 2 == 0 and n + 1 < frames for n in used))     # front and side pairs
 
-    def test_jenna_is_the_lost_age_original(self):
-        for end in ('png', 'tsv'):
-            self.assertEqual((TLA / f'graphics/sprite/spr_513.{end}').read_bytes(),
-                             (TBS / f'graphics/sprite/spr_513.{end}').read_bytes())
+    def test_jenna_uses_original_lost_age_body_and_matching_sword(self):
+        # The prologue has a fixed light blade. Compose the matching native
+        # TLA layer rather than attaching the incompatible TBS weapon poses.
+        with Image.open(TLA / 'graphics/sprite/spr_513.png') as body, \
+             Image.open(TLA / 'graphics/sprite/spr_516.png') as sword, \
+             Image.open(TBS / 'graphics/sprite/spr_513.png') as actual:
+            self.assertEqual(body.size, sword.size)
+            self.assertEqual(body.size, actual.size)
+            self.assertEqual(body.getpalette(), sword.getpalette())
+            self.assertEqual(body.getpalette(), actual.getpalette())
+            self.assertEqual(actual.tobytes(), bytes(w or b for b, w in
+                             zip(body.tobytes(), sword.tobytes())))
+        self.assertEqual((TLA / 'graphics/sprite/spr_513.tsv').read_bytes(),
+                         (TBS / 'graphics/sprite/spr_513.tsv').read_bytes())
 
     def test_registered_in_every_edition(self):
         for edition in ('sprites', 'spriteja', 'spriteit'):

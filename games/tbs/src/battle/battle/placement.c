@@ -269,8 +269,8 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
     actor->overlay = 0;
   }
 
-  // The Lost Age's Jenna carries no separate weapon: the overlays are drawn
-  // for this game's own poses.
+  // The prologue's Jenna includes the matching Lost Age sword layer.
+  // Do not also attach a weapon drawn for this game's different poses.
   if (sprite == SPRITE_PROLOGUE_JENNA)
     actor->overlay = 0;
 

@@ -160,6 +160,7 @@ void AnotherVale_RunRoundEnd(void) {
 /// AnotherVale_RestoreNewGame.
 void AnotherVale_PrepareParty(void) {
   struct Unit *jenna = Unit_GetFar(JENNA);
+  s32 weaponSlot;
   s32 i;
 
   GameFlag_ClearFar(FLAG_CHILDHOOD);
@@ -168,6 +169,10 @@ void AnotherVale_PrepareParty(void) {
   Party_AddMemberFar(JENNA);
   gSaveBlock.leaderActorId = JENNA;
   Unit_LevelUpToFar(JENNA, 30);
+  // Temporary native light blade; the new-game restore clears this inventory.
+  weaponSlot = Inventory_AddItemFar(JENNA, ITEM_HUNTERS_SWORD);
+  if (weaponSlot >= 0)
+    Inventory_EquipFar(JENNA, weaponSlot);
   for (i = 0; i < 4; i++)
     Djinn_GiveFar(JENNA, 2, i);
   Unit_CalculateFar(JENNA);

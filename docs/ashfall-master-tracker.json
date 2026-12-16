@@ -16201,9 +16201,9 @@
       "id": "another-vale",
       "group": "Mandatory campaign",
       "name": "Another Vale — playable cinematic opening",
-      "last_known_pass": 569,
+      "last_known_pass": 570,
       "evidence_level": "diagnostic",
-      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md",
+      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter’s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.",
       "next": "Complete storyboard battle/skip/replay contracts, verify byte-exact save isolation and native renderer/summon budget, compose original native music. No duplicate Claude work.",
       "status": "open",
       "source": "docs/ashfall-round564-another-vale.md",
@@ -16318,21 +16318,28 @@
           "round": 569,
           "who": "GPT",
           "change": "Implemented formation-scoped timed Meteor and barrier passage; full native build and fresh-cartridge diagnostic with zero spoils. docs/ashfall-round569-forced-summon.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 570,
+          "who": "GPT",
+          "change": "Author noted missing visible weapon; equip a temporary Hunter’s Sword and compose native matching blade without altering animation timing or normal Jenna. docs/ashfall-round570-jenna-weapon.md"
         }
       ],
       "regressions": [],
       "audit": {
-        "audited_pass": 569,
+        "audited_pass": 570,
         "classification": "partial",
-        "last_implementation_pass": 569,
-        "last_evidence_pass": 569,
+        "last_implementation_pass": 570,
+        "last_evidence_pass": 570,
         "last_text_pass": 568,
         "blocked_by": [],
         "findings": [
           "docs/ashfall-round564-another-vale.md",
           "R565 Claude Wise One prototype integrated, full link only; no native prologue verification.",
           "docs/ashfall-round568-prologue-integration.md",
-          "docs/ashfall-round569-forced-summon.md"
+          "docs/ashfall-round569-forced-summon.md",
+          "docs/ashfall-round570-jenna-weapon.md"
         ],
         "open_native_failures": []
       }
@@ -17751,6 +17758,13 @@
         "another-vale"
       ],
       "substantive": true
+    },
+    {
+      "pass": 570,
+      "entries": [
+        "another-vale"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -17917,7 +17931,7 @@
       "from": 378
     }
   ],
-  "working_pass": 569,
+  "working_pass": 570,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",
