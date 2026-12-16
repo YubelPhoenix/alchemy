@@ -16187,6 +16187,131 @@
           }
         ]
       }
+    },
+    {
+      "id": "another-vale",
+      "group": "Mandatory campaign",
+      "name": "Another Vale — playable cinematic opening",
+      "last_known_pass": 564,
+      "evidence_level": "host",
+      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md",
+      "next": "Complete state isolation/reset and title/battle integration; coordinate Claude rendering and test native paths.",
+      "status": "open",
+      "source": "docs/ashfall-round564-another-vale.md",
+      "owner": "GPT",
+      "contributors": [
+        "Claude"
+      ],
+      "scheduling_status": "active",
+      "scheduling_next": "Independent state isolation and new-game/replay flow after phase module; coordinate shared files with Claude.",
+      "development": {
+        "state": "active",
+        "since": "2026-12-16",
+        "round": 564,
+        "commit": "348ccb551504f996f370d77bdaaf8ff46a1492d9"
+      },
+      "release": {
+        "state": "pending",
+        "since": "2026-12-16",
+        "evidence": [],
+        "signoff": null
+      },
+      "requirements": [
+        {
+          "id": "another-vale-phase-unit",
+          "text": "Implement isolated C phase controller with barrier pressure, turn deadlines, hazard/summon requests, HP-zero and skip exits; host and target compile proof.",
+          "kind": "D",
+          "status": "met",
+          "evidence": [
+            "docs/ashfall-round564-another-vale.md",
+            "docs/round564-evidence/host.log",
+            "docs/round564-evidence/arm-compile.log"
+          ]
+        },
+        {
+          "id": "another-vale-battle-runtime",
+          "text": "Integrate encounter-specific battle setup, calibrated player and hazard mechanics, forced summon, voluntary departure; no Wise One attacks, injury, defeat, spoils or game over; prove ordinary battles unchanged.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-isolation",
+          "text": "Isolate and restore SaveBlock, flags, stats, equipment, XP, coins, items, actor/scene snapshots, clock, RNG and transient engine state; prevent all flash writes during the prologue.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-flow",
+          "text": "Integrate new-game opening, immediate skip, session-safe title replay with existing saves, title transition and unchanged original Isaac opening. No persistent marker without safe agreement.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-renderer",
+          "text": "Coordinate Claude-owned 128x128 Wise One renderer and burning Vale cinematics, memory and performance; integrate only verified shared contract.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-music",
+          "text": "Compose and audition original music with native Golden Sun soundbank and sequence engine, no substitute synth.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-native",
+          "text": "Native mGBA start, skip early/mid/late, summon and HP-zero, timeout, replay, original opening, ordinary battle reward/defeat, existing save byte comparison, Continue and performance evidence.",
+          "kind": "D",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-natural",
+          "text": "Author natural opening, skip and replay feedback, then normal Isaac campaign.",
+          "kind": "N",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "another-vale-release",
+          "text": "Author review of cinematic quality, ambiguity, music and release acceptance.",
+          "kind": "R",
+          "status": "open",
+          "evidence": []
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-16",
+          "round": 564,
+          "who": "Author",
+          "change": "Approved ambitious Another Vale option and final Wise One storyboard after R563; explicit scope exception. No main merge or alteration to existing Isaac opening/protected dialogue. Claude owns rendering and cinematic art; GPT owns mechanics, state, title, music and native tests."
+        },
+        {
+          "date": "2026-12-16",
+          "round": 564,
+          "who": "GPT",
+          "change": "Implemented isolated encounter phase controller; host and ARM compile evidence, no production hook or native claim. docs/ashfall-round564-another-vale.md"
+        }
+      ],
+      "regressions": [],
+      "audit": {
+        "audited_pass": 564,
+        "classification": "partial",
+        "last_implementation_pass": 564,
+        "last_evidence_pass": 564,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "docs/ashfall-round564-another-vale.md"
+        ],
+        "open_native_failures": []
+      }
     }
   ],
   "passes": [
@@ -17565,6 +17690,13 @@
         "tracker"
       ],
       "substantive": true
+    },
+    {
+      "pass": 564,
+      "entries": [
+        "another-vale"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -17731,7 +17863,7 @@
       "from": 378
     }
   ],
-  "working_pass": 563,
+  "working_pass": 564,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

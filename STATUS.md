@@ -5,8 +5,8 @@
 The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
 
 - Integration checkpoint: `63bf8dde1078e551d0db49fbdfad4f5ffd326878` (2026-12-10)
-- Pass: 563
-- Assignments: 71 (71 converted to schema 2, 0 legacy)
+- Pass: 564
+- Assignments: 72 (72 converted to schema 2, 0 legacy)
 
 ## Five-forge delivery status
 
@@ -72,6 +72,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | --- | --- |
 | `abilities` | abilities-r145-01 [D] Finish outstanding optional combat/Psynergy/summon tactics and representative balance; no scope expansion.; abilities-r145-02 [N] Verify … |
 | `aja` | aja-r145-01 [D] Address Claude N9 and midgame absence: deepen personal voice and political arc without premature identity revelation; preserve approved battle … |
+| `another-vale` (with Claude) | another-vale-battle-runtime [D] Integrate encounter-specific battle setup, calibrated player and hazard mechanics, forced summon, voluntary departure; no Wise … |
 | `architecture` (with Claude) | architecture-r145-01 [D] Cross-cutting duty: per-location forge-based architectural and collision review only for active locations or documented regressions; n… |
 | `ash-jenna` | ash-jenna-r145-01 [D] Connect Lamakan and Tolbi motivations and address midgame absence with author-coordinated scenes; preserve optional Vale superboss.; ash-… |
 | `atmosphereforge` (with Claude) | atmosphereforge-r347-lighting [D] Author approved emissive windows and lanterns, localized shadows and clock transitions; coordinate shared renderer and actual… |
