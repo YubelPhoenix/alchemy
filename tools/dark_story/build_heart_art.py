@@ -123,6 +123,20 @@ for n in range(FRAMES):
     assert ys.max() <= FRAME - 1 and xs.min() >= 0 and xs.max() < FRAME
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "heart_idle", (1, 11))
+# R567: compact three-quarter attack art, using the existing idle anatomy.
+# Pairs 2/3 and 4/5 use the same camera convention as the idle pair.
+from rear_battle_frames import packed_size
+pixels = np.array(indexed)
+for slot, name in ((2, "heart_approach_front"), (3, "heart_approach_rear"),
+                   (4, "heart_strike_front"), (5, "heart_strike_rear")):
+    pose = Image.open(ROOT / "assets/rear_battle" / f"{name}.png")
+    if pose.mode != "P" or pose.size != (64, 64) or pose.getpalette()[:672] != palette[:672]:
+        raise ValueError(f"Invalid Heart attack pose: {name}")
+    pixels[slot * FRAME:(slot + 1) * FRAME] = np.asarray(pose)
+if pixels.max() > 223 or packed_size(pixels) > 16384:
+    raise ValueError("Heart attack poses exceed native palette or cache limits")
+indexed = Image.fromarray(pixels, "P")
+indexed.putpalette(palette)
 indexed.save(DEST, optimize=False)
 print(f"Rebuilt {DEST.relative_to(ROOT)}: {FRAMES} frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")

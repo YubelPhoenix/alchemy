@@ -16,7 +16,8 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   case 487: /* Kegare */
     return frame == 4 ? nativeFacing : fallback;
   case 484: /* Heart */
-    return (frame == 0 || frame == 10) ? nativeFacing : fallback;
+    return (frame == 0 || frame == 2 || frame == 4 || frame == 10)
+               ? nativeFacing : fallback;
   case 491: /* Vengeful Wraith */
     return frame == 6 ? nativeFacing : fallback;
   case 492: /* Menardi Atropos */
