@@ -75,6 +75,7 @@ static void (*const sRestoreNewGame)(void) = AnotherVale_RestoreNewGame;
 static const struct SceneEntrance sEntrances[] = {
     {ANOTHER_VALE_FROM_FILE_SCREEN, CONDITION_ALWAYS, 217, 0, 776, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {ANOTHER_VALE_AFTER_BATTLE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {ANOTHER_VALE_SKIPPED_BATTLE, CONDITION_ALWAYS, POND_X, 0, 760, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 static const u32 sExits[] = {
@@ -435,6 +436,12 @@ s32 AnotherVale_Initialize(void) {
   sVale.walking = sVale.leaving = 0;
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   GameFlag_Set(FLAG_MENUS_RAISE_TRIGGER);
+  if (gSaveBlock.entrance == ANOTHER_VALE_SKIPPED_BATTLE) {
+    Event_Start();
+    Leave(1);
+    Event_End();
+    return 0;
+  }
   BurnPalette(gSaveBlock.entrance == ANOTHER_VALE_AFTER_BATTLE);
   PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   if (gSaveBlock.entrance == ANOTHER_VALE_AFTER_BATTLE) {

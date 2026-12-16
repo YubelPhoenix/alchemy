@@ -3,6 +3,7 @@
 // Part of screens.c.
 
 #include "../screens_internal.h"
+#include "another_vale.h"
 
 /// Classifies ability `act` for the target selection (the `kind` of
 /// BattleTarget_RunSelection, enum BattleTargetHint), which shows what it
@@ -179,6 +180,10 @@ s32 Battle_CollectPartyCommands(struct BattleAction *commands, u16 *actors,
     } else {
       mode = COMMAND_ICON_FIGHT;
     }
+    if (mode == ANOTHER_VALE_SKIP_COMMAND) {
+      commandCount = -1;
+      break;
+    }
     // Status: the party's Status screens, from the first party member; the
     // debug build with Start held lists the enemies instead.
     if (mode == COMMAND_ICON_STATUS) {
@@ -302,6 +307,10 @@ s32 Battle_CollectPartyCommands(struct BattleAction *commands, u16 *actors,
         continue;
       }
       BattleHighlight_SetModesFar(signatureHeader, 0);
+      if (mode == ANOTHER_VALE_SKIP_COMMAND) {
+        commandCount = -1;
+        goto commands_done;
+      }
       // B: back to the party member before, or from the first to the party's
       // row.
       if (mode == -1) {
@@ -767,6 +776,7 @@ s32 Battle_CollectPartyCommands(struct BattleAction *commands, u16 *actors,
     break;
   }
 
+commands_done:
   // Publish completion, then wait for the peer to finish or disconnect.
   if (state->linkTimer != 0) {
     transferWords = (u16 *)gSerialTransfer.payload;

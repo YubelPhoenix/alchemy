@@ -5,7 +5,7 @@
 The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
 
 - Integration checkpoint: `63bf8dde1078e551d0db49fbdfad4f5ffd326878` (2026-12-10)
-- Pass: 571
+- Pass: 572
 - Assignments: 72 (72 converted to schema 2, 0 legacy)
 
 ## Five-forge delivery status
