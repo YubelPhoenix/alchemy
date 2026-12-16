@@ -12,7 +12,9 @@ def test_scoped_sword_arc():
     assert 'gBattleCamera' not in body
     assert 'IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(unitId)->id)' in body
     assert 'initialVelocityY = gravity * (travelDivisor - 1) / 2;' in body
-    assert 'WaitFrames(aja ? AJA_PREPARE_FRAMES : JENNA_PREPARE_FRAMES);' in body
+    assert 'if (!aja && actor->y.fixed == 0' in body
+    assert 'WaitFrames(JENNA_PREPARE_FRAMES);' in body
+    assert 'AJA_PREPARE_FRAMES' not in body
     assert 'speed = (speed << 9) / (2 * travelDivisor - ramp + 1);' in body
     assert 'actor->snapToTarget = 1;' in body
     assert 'Actor_SetMoveTargetFar(actor, x, 0, z);' in body

@@ -98,3 +98,14 @@ def test_aja_ground_shadow_is_independent_of_pose_offsets():
     draw = (SRC / 'field/field/sprite_draw.c').read_text()
     assert 'SET_VECTOR(ground, point[0], 0, point[2]);' in draw
     assert 'canvas -=' not in draw
+
+
+def test_aja_retreat_has_lower_arc_and_standing_landing():
+    motion = (SRC / 'battle/battle/motion.c').read_text()
+    assert '#define AJA_RETREAT_GRAVITY 0x4000' in motion
+    assert '#define SWORD_RETREAT_GRAVITY 0x7000' in motion
+    assert 'retreatGravity = aja ? AJA_RETREAT_GRAVITY : SWORD_RETREAT_GRAVITY;' in motion
+    assert 'WaitFrames(ASHFALL_SWORD_LEAP_FRAMES);\n          Actor_SelectAnimationFar(actor, POSE_STANDING);' in motion
+    heights = [n * 0x4000 * (15 - n) // 2 for n in range(16)]
+    assert heights[0] == heights[-1] == 0
+    assert max(heights) == 7 * 65536

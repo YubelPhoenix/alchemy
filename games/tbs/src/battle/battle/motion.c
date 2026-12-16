@@ -9,10 +9,10 @@
 #define NO_MOVE_TARGET 0x80000000
 #define SWORD_LEAP_GRAVITY 0xab85
 #define SWORD_RETREAT_GRAVITY 0x7000
+#define AJA_RETREAT_GRAVITY 0x4000
 #define SWORD_RETREAT_POSE 6
 #define SWORD_RETREAT_MIN_DISTANCE 8
 #define SWORD_PREPARE_POSE 7
-#define AJA_PREPARE_FRAMES 5
 #define AJA_APPROACH_PERCENT 62
 #define JENNA_PREPARE_FRAMES 4
 #define SWORD_LANDING_FRAMES 3
@@ -70,17 +70,25 @@ void BattleMotion_ReturnToSpot(s32 unitId) {
       s32 distance = Iwram_Sqrt(dx * dx + dz * dz);
       if (actor->y.fixed == 0 && distance >= (SWORD_RETREAT_MIN_DISTANCE << 8)) {
         s32 speed = (distance << 8) / ASHFALL_SWORD_LEAP_FRAMES;
+        s32 aja = IS_AJA_ENEMY(Unit_GetFar(unitId)->id);
+        s32 retreatGravity = aja ? AJA_RETREAT_GRAVITY : SWORD_RETREAT_GRAVITY;
         actor->velocityX = 0;
         actor->velocityZ = 0;
         actor->acceleration = speed;
         actor->speedLimit = speed;
-        actor->gravity = SWORD_RETREAT_GRAVITY;
-        actor->velocityY = SWORD_RETREAT_GRAVITY * (ASHFALL_SWORD_LEAP_FRAMES - 1) / 2;
+        actor->gravity = retreatGravity;
+        actor->velocityY = retreatGravity * (ASHFALL_SWORD_LEAP_FRAMES - 1) / 2;
         Actor_SelectAnimationFar(actor, SWORD_RETREAT_POSE);
         Actor_SetAnimationSpeedFar(actor, 16);
         // DispatchAction resets all sprite motion after this action returns.
         // Finish the local hop before that reset can truncate its trajectory.
-        WaitFrames(ASHFALL_SWORD_LEAP_FRAMES + SWORD_LANDING_FRAMES + 1);
+        if (aja) {
+          WaitFrames(ASHFALL_SWORD_LEAP_FRAMES);
+          Actor_SelectAnimationFar(actor, POSE_STANDING);
+          WaitFrames(SWORD_LANDING_FRAMES + 1);
+        } else {
+          WaitFrames(ASHFALL_SWORD_LEAP_FRAMES + SWORD_LANDING_FRAMES + 1);
+        }
       } else {
         Actor_SelectAnimationFar(actor, POSE_STANDING);
       }
@@ -277,9 +285,9 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
     gravity = aja ? AJA_LEAP_GRAVITY : JENNA_LEAP_GRAVITY;
     initialVelocityY = gravity * (travelDivisor - 1) / 2;
     actor->bounce = 0;
-    // Anticipation belongs to the grounded actor, not the airborne approach.
-    // Do not restart a preparation pose during a chained airborne attack.
-    if (actor->y.fixed == 0 && actor->x.fixed == actorSlot->anchorX &&
+    // Ash Jenna retains her grounded anticipation. Aja goes directly from
+    // standing to the single airborne pose, without the extra crouch.
+    if (!aja && actor->y.fixed == 0 && actor->x.fixed == actorSlot->anchorX &&
         actor->z.fixed == actorSlot->anchorZ) {
       actor->velocityX = 0;
       actor->velocityZ = 0;
@@ -289,7 +297,7 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
       actor->facing = ArcTan2(dz, dx);
       Actor_SelectAnimationFar(actor, SWORD_PREPARE_POSE);
       Actor_SetAnimationSpeedFar(actor, 16);
-      WaitFrames(aja ? AJA_PREPARE_FRAMES : JENNA_PREPARE_FRAMES);
+      WaitFrames(JENNA_PREPARE_FRAMES);
     }
   }
   // Her normal 19-frame leap ends with a six-frame grounded strike.
