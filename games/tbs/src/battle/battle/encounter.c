@@ -328,12 +328,8 @@ s32 Battle_Run(s32 enemyGroup) {
     }
     battle->arrowTiles = VramCache_AllocEntry(128);
     PartyStatus_DrawFar(battle->partyStatus);
-    if (actionCount < 0) {
-      if (AnotherVale_IsBattle() &&
-          gSaveBlock.afterBattleEntrance == ANOTHER_VALE_SKIPPED_BATTLE)
-        goto won;
+    if (actionCount < 0)
       goto aborted;
-    }
 
     // Each action, until one side is down or the party runs. The round's
     // first action waits 10 frames facing the party first.
@@ -409,8 +405,7 @@ won:
   if (AnotherVale_IsBattle()) {
     // The prologue: no fanfare, no line, no spoils. Silence.
     Sound_PlaySongFar(SONG_FADE_OUT_BGM);
-    if (gSaveBlock.afterBattleEntrance != ANOTHER_VALE_SKIPPED_BATTLE)
-      WaitFrames(90);
+    WaitFrames(90);
   } else if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0) {
     if (battle->isLink != 0)
       Sound_PlaySongFar(MUS_VICTORY);

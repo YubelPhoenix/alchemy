@@ -14,12 +14,8 @@ struct BattleTurn;
 /// SceneId_AnotherVale's entrances.
 enum {
   ANOTHER_VALE_FROM_FILE_SCREEN = 1,
-  ANOTHER_VALE_AFTER_BATTLE = 2,
-  ANOTHER_VALE_SKIPPED_BATTLE = 3
+  ANOTHER_VALE_AFTER_BATTLE = 2
 };
-
-/// Internal command-row result, returned only after confirmed START.
-#define ANOTHER_VALE_SKIP_COMMAND (-3)
 
 /// The random seed from just before the File Screen made the new game, kept in
 /// four save bytes that no code names; a new save block clears them.

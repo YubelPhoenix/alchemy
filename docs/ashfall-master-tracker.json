@@ -16201,10 +16201,10 @@
       "id": "another-vale",
       "group": "Mandatory campaign",
       "name": "Another Vale — playable cinematic opening",
-      "last_known_pass": 572,
+      "last_known_pass": 573,
       "evidence_level": "diagnostic",
-      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter’s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.\nR571: author-approved native TLA Doom Dragon sequence and temporary Aura series implemented; English build, native sequencer and three cast/bedroom routes pass. Exact TLA casting effects, audible audition and full isolation remain open. docs/ashfall-round571-prologue-music-healing.md\nR572: formation-scoped START skip in both battle command rows, cancel/confirm native verified. Four routes reach bedroom with identical SaveBlock, flags and scene snapshots; RNG/other isolation and replay remain open. docs/ashfall-round572-prologue-skip.md",
-      "next": "Complete title replay and existing-save Continue/flash checks; resolve RNG/transient isolation and remaining skip scope, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure; return to balanced rotation.",
+      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter’s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.\nR571: author-approved native TLA Doom Dragon sequence and temporary Aura series implemented; English build, native sequencer and three cast/bedroom routes pass. Exact TLA casting effects, audible audition and full isolation remain open. docs/ashfall-round571-prologue-music-healing.md\nR572: formation-scoped START skip in both battle command rows, cancel/confirm native verified. Four routes reach bedroom with identical SaveBlock, flags and scene snapshots; RNG/other isolation and replay remain open. docs/ashfall-round572-prologue-skip.md\nR573: author supersedes battle skip; remove R572 battle-only prompt and keep field skip. Native R572 pre-prompt capture is clean; prompt corrupts top of Wise One. Runtime restored to R571, 22 focused tests pass; rebuilt native proof pending. docs/ashfall-round573-field-only-skip.md",
+      "next": "Verify field-only skip and clean Wise One in rebuilt ROM; title replay, existing-save Continue/flash and RNG isolation, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure remain open. No battle skip or idle blink requirement.",
       "status": "open",
       "source": "docs/ashfall-round564-another-vale.md",
       "owner": "GPT",
@@ -16212,7 +16212,7 @@
         "Claude"
       ],
       "scheduling_status": "active",
-      "scheduling_next": "Complete title replay and existing-save Continue/flash checks; resolve RNG/transient isolation and remaining skip scope, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure; return to balanced rotation.",
+      "scheduling_next": "Verify field-only skip and clean Wise One in rebuilt ROM; title replay, existing-save Continue/flash and RNG isolation, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure remain open. No battle skip or idle blink requirement.",
       "development": {
         "state": "active",
         "since": "2026-12-16",
@@ -16257,13 +16257,14 @@
         },
         {
           "id": "another-vale-flow",
-          "text": "Integrate new-game opening, immediate skip, session-safe title replay with existing saves, title transition and unchanged original Isaac opening. No persistent marker without safe agreement.",
+          "text": "Integrate new-game opening, immediate field-only skip (no skip during battle), session-safe title replay with existing saves, title transition and unchanged original Isaac opening. No persistent marker without safe agreement.",
           "kind": "D",
           "status": "open",
           "evidence": [
             "docs/ashfall-round572-prologue-skip.md",
             "docs/round572-evidence/native-branches.json",
-            "docs/round572-evidence/native-skip.png"
+            "docs/round572-evidence/native-skip.png",
+            "docs/ashfall-round573-field-only-skip.md"
           ]
         },
         {
@@ -16285,13 +16286,14 @@
         },
         {
           "id": "another-vale-native",
-          "text": "Native mGBA start, skip early/mid/late, summon and HP-zero, timeout, replay, original opening, ordinary battle reward/defeat, existing save byte comparison, Continue and performance evidence.",
+          "text": "Native mGBA start, pre-battle and field skip, unskippable battle, summon and HP-zero, timeout, replay, original opening, ordinary battle reward/defeat, existing save byte comparison, Continue and performance evidence.",
           "kind": "D",
           "status": "open",
           "evidence": [
             "docs/ashfall-round572-prologue-skip.md",
             "docs/round572-evidence/native-branches.json",
-            "docs/round572-evidence/native-skip.png"
+            "docs/round572-evidence/native-skip.png",
+            "docs/ashfall-round573-field-only-skip.md"
           ]
         },
         {
@@ -16368,14 +16370,20 @@
           "round": 572,
           "who": "GPT",
           "change": "Implemented formation-scoped command-row skip and native four-route restore comparison; no claim of full isolation or replay. docs/ashfall-round572-prologue-skip.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 573,
+          "who": "GPT",
+          "change": "Author-directed removal of battle skip; field skip and Wise One eye behavior unchanged. docs/ashfall-round573-field-only-skip.md"
         }
       ],
       "regressions": [],
       "audit": {
-        "audited_pass": 572,
+        "audited_pass": 573,
         "classification": "partial",
-        "last_implementation_pass": 572,
-        "last_evidence_pass": 572,
+        "last_implementation_pass": 573,
+        "last_evidence_pass": 573,
         "last_text_pass": 568,
         "blocked_by": [],
         "findings": [
@@ -16385,9 +16393,15 @@
           "docs/ashfall-round569-forced-summon.md",
           "docs/ashfall-round570-jenna-weapon.md",
           "docs/ashfall-round571-prologue-music-healing.md",
-          "docs/ashfall-round572-prologue-skip.md"
+          "docs/ashfall-round572-prologue-skip.md",
+          "docs/ashfall-round573-field-only-skip.md"
         ],
-        "open_native_failures": []
+        "open_native_failures": [
+          {
+            "run": "docs/round572-evidence/native-skip.png",
+            "error": "R572 battle skip prompt causes top-edge Wise One corruption; R573 removes prompt, native clearance pending."
+          }
+        ]
       }
     }
   ],
@@ -17825,6 +17839,13 @@
         "another-vale"
       ],
       "substantive": true
+    },
+    {
+      "pass": 573,
+      "entries": [
+        "another-vale"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -17991,7 +18012,7 @@
       "from": 378
     }
   ],
-  "working_pass": 572,
+  "working_pass": 573,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

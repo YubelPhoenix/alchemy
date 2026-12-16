@@ -48,19 +48,16 @@ class PrologueScene(unittest.TestCase):
         self.assertLess(prepare.index("Inventory_EquipFar"), prepare.index("Unit_CalculateFar"))
         self.assertNotIn("Inventory_AddItemFar", battle.split("void AnotherVale_RestoreNewGame(void)")[1])
 
-    def test_battle_skip_is_formation_scoped_and_uses_normal_cleanup(self):
-        row = (TBS / 'src/window/screens/command_row.c').read_text()
-        party = (TBS / 'src/window/screens/party_commands.c').read_text()
-        encounter = (TBS / 'src/battle/battle/encounter.c').read_text()
+    def test_skip_remains_outside_battle(self):
         scene = (TBS / 'src/scene/another_vale.c').read_text()
-        self.assertRegex(row, r'if \(\(keys & KEY_START\) &&\s+gBattleWork->formation == FORMATION_ANOTHER_VALE\)')
-        self.assertIn('YesNoMenu_Run(1, 0, 0, NO)', row)
-        self.assertLess(row.index('Free(selectionUi)'), row.index('Message_ShowAndWait(MsgAnotherValeSkip'))
-        self.assertRegex(row, r'if \(answer != YES\)\s+goto restart_row;\s+gSaveBlock.afterBattleEntrance = ANOTHER_VALE_SKIPPED_BATTLE;')
-        self.assertEqual(party.count('mode == ANOTHER_VALE_SKIP_COMMAND'), 2)
-        self.assertIn('goto commands_done;', party)
-        self.assertRegex(encounter, r'if \(AnotherVale_IsBattle\(\) &&\s+gSaveBlock.afterBattleEntrance == ANOTHER_VALE_SKIPPED_BATTLE\)\s+goto won;')
-        self.assertRegex(scene, r'if \(gSaveBlock.entrance == ANOTHER_VALE_SKIPPED_BATTLE\) \{\s+Event_Start\(\);\s+Leave\(1\);\s+Event_End\(\);')
+        self.assertRegex(scene, r'if \(gKeysPressed & KEY_START\)\s+AskSkip\(\);')
+        self.assertIn('FieldMessage_Show(MsgAnotherValeSkip', scene)
+        for path in ('include/another_vale.h', 'src/window/screens/command_row.c',
+                     'src/window/screens/party_commands.c', 'src/battle/battle/encounter.c'):
+            source = (TBS / path).read_text()
+            self.assertNotIn('ANOTHER_VALE_SKIP_COMMAND', source)
+            self.assertNotIn('ANOTHER_VALE_SKIPPED_BATTLE', source)
+            self.assertNotIn('MsgAnotherValeSkip', source)
 
     def test_backdrop_is_reproducible(self):
         self.assertEqual(subprocess.run([sys.executable, str(ROOT / 'tools/dark_story/build_another_vale_backdrop.py'), '--check']).returncode, 0)

@@ -3,8 +3,6 @@
 // Part of screens.c.
 
 #include "../screens_internal.h"
-#include "another_vale.h"
-#include "heart_campaign.h"
 
 /// Opens a message at (x, y), waits for its text to finish, and returns its
 /// window so the caller can hold it open for a separate prompt.
@@ -50,7 +48,6 @@ s32 BattleCommandRow_Run(s32 mode) {
   s32 iconSlot;
   s32 i, kindCount;
 
-restart_row:
   work = WINDOW_WORK;
   // One 1 KB entry for the selected icon's 32x32, 256-colour sprite.
   iconSlot = VramCache_AllocEntry(0x400);
@@ -300,11 +297,6 @@ restart_row:
         navigation->tutorialDelay--;
       }
     }
-    if ((keys & KEY_START) &&
-        gBattleWork->formation == FORMATION_ANOTHER_VALE) {
-      command = ANOTHER_VALE_SKIP_COMMAND;
-      break;
-    }
     if ((keys & KEYS_SHOULDERS) && mode != COMMAND_ROW_PARTY) {
       command = -2;
       break;
@@ -375,15 +367,6 @@ restart_row:
   Free(selectionUi);
   work->holdTilemapUpload = 0;
   WaitFrames(1);
-  if (command == ANOTHER_VALE_SKIP_COMMAND) {
-    struct Window *prompt = Message_ShowAndWait(MsgAnotherValeSkip, 0, 0);
-    s32 answer = YesNoMenu_Run(1, 0, 0, NO);
-    Window_Close(prompt, 1);
-    WaitFrames(1);
-    if (answer != YES)
-      goto restart_row;
-    gSaveBlock.afterBattleEntrance = ANOTHER_VALE_SKIPPED_BATTLE;
-  }
   return command;
 }
 
