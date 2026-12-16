@@ -1,0 +1,1 @@
+{"scenario": "R562 Saturos disclosure diagnostic attempt", "ok": false, "error": "until {'scene': 'SceneId_WorldMap'} not reached in 24 presses: ['scene 58 != SceneId_WorldMap(2)']"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

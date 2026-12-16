@@ -61,7 +61,7 @@ static struct Trigger sNorthroadMoonlightVillageTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 14, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside6Mind) },
     { TRIGGER_TALK, 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7Mind) },
-    { TRIGGER_TALK, 17, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightVisitorReturn) },
+    { TRIGGER_TALK, 17, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), EVENT(Nythera_TalkJezera) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 17, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightVisitorReturnMind) },
     { TRIGGERS_END },
 };
@@ -166,9 +166,9 @@ static struct ActorTemplate sNorthroadMoonlightMeetingHouseActors[] = {
 };
 static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfter) },
+    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), EVENT(Nythera_TalkLampkeeper) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfterMind) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Nythera_TalkLampkeeper) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6Mind) },
     { TRIGGERS_END },
 };

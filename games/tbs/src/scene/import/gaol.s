@@ -28,4 +28,5 @@
 	.set import.FieldCamera_MoveWithinMapBounds, 1
 	.set import.FieldCamera_WaitForArrival, 1
 	.set import.FieldCamera_FollowActor, 1
+	.set import.MapGrid_GetMetatileBehaviorAt, 1
 	.include "games/tbs/src/system/overlay.inc"

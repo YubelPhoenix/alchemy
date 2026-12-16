@@ -19,7 +19,7 @@ def behavior(text):
 def test_exterior_regeneration_and_budgets(tmp_path):
     result=o.build(tmp_path)
     for name in ('map.s','map.txt','metatiles.tsv','shapes.tsv','palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png'):
-        assert (MAP/name).read_bytes()==(tmp_path/name).read_bytes(),name
+        assert __import__('same_file').same(MAP/name,tmp_path/name),name
     assert result['tiles']['unresolved_tile_words']==0
     assert result['tiles']['tiles']<=1024 and result['tiles']['palette_rows']<=14
     assert result['tiles']['rows_beyond_map_palette']==0

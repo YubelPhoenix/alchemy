@@ -1609,6 +1609,31 @@
    "name": "FLAG_HEART_ASH_SPECTATOR_DUEL_DONE",
    "owner": "Claude",
    "state": "reserved"
+  },
+  "0xbe6": {
+   "name": "FLAG_OSSUARY_FATHER_REMEMBERED",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xd00": {
+   "name": "FLAG_AQUEDUCT_GUARDIAN_CLEARED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xbe7": {
+   "name": "FLAG_WEYARD_ALEX_DISCLOSED",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xbe8": {
+   "name": "FLAG_WEYARD_KALAY_ALEX_REFLECTION",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xd01": {
+   "name": "FLAG_AQUEDUCT_GUARDIAN_PENDING",
+   "owner": "Claude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

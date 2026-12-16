@@ -34,3 +34,11 @@ def test_exact_diagnostic_outcomes(contract):
 def test_reject_inconsistent_receipts(contract,mutate):
     c=copy.deepcopy(contract);mutate(c['cases'][1]['report'])
     with pytest.raises(ValueError):df.review(c)
+
+
+def test_historical_receipts_do_not_certify_current_build(contract):
+    result = df.review(contract)
+    assert result['current_build_native_verified'] is False
+    assert result['balance_acceptance'] == 'not_evaluated'
+    assert result['native_status'] == 'historical_diagnostic_reports_sources_changed'
+    assert all(case['sources_changed_since'] for case in result['results'])

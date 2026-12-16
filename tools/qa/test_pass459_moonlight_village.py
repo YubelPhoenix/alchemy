@@ -100,10 +100,9 @@ class Village(unittest.TestCase):
         self.assertIn('Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(176), PIXELS(840))', self.scene); self.assertIn((176 // 16, 840 // 16), self.seen)
 
     def test_moon_pool_planes_and_no_global_tint(self):
+        # The pool's water is on the middle layer over its reflection; walls, steps and bridge decks share that layer (under people).
         px, py, pw, ph = n.POND
-        for y, row in enumerate(self.cv.cells[1]):
-            for x, words in enumerate(row):
-                if not (px <= x < px + pw and py <= y < py + ph): self.assertFalse(any(words), (x, y))
+        self.assertTrue(any(any(self.cv.cells[1][y][x]) for y in range(py, py + ph) for x in range(px, px + pw)))
         self.assertNotIn('SceneId_NorthroadMoonlightVillage', (ROOT / 'games/tbs/include/ashfall_day_night.h').read_text())
 
     def test_fog_is_scene_local_and_bounded(self):

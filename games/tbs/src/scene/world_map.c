@@ -2642,6 +2642,8 @@ static void WorldMap_MiaBeatsMenardi(void) {
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkAerieMenardiRetreat);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 20);
+  Actor_FaceActor(ACTOR_WM_MENARDI, ACTOR_WM_FELIX, 20);
+  Actor_FaceActor(ACTOR_WM_FELIX, ACTOR_WM_MENARDI, 0);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 30);
   Sound_PlaySong(SE_WARP);
   Actor_SetSpriteColorById(ACTOR_WM_MENARDI, SPRITE_COLOR_BLINK);
@@ -2698,6 +2700,13 @@ static void WorldMap_MiaRejoinsParty(void) {
   Event_SetMessageId(MsgDarkAerieIvanTogether);
   WorldMap_MiaSay(ACTOR_IVAN, 20);
   WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionGaret);
+  WorldMap_MiaSay(ACTOR_GARET, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionMia);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgWeyardMercuryReunionVow);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  GameFlag_Set(FLAG_WEYARD_ALEX_DISCLOSED);
   GameFlag_Set(FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED);
   GameFlag_Set(FLAG_SATUROS_BEATEN_AT_MERCURY);
   // Hand the world map back: it was frozen and zoomed in for the scene.

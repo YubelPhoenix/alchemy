@@ -1,0 +1,1152 @@
+{
+  "scenario": "Cistern Beast escape and connected retry",
+  "rom_sha256": "ad552f1e369a595557bc64483338d615e89170623f4c49b767664dc75360e66a",
+  "elf_sha256": "bbcc9a4157b1640ce538d75dc297d4168e7ef81c2b1d744a08f0ab228d132f7e",
+  "scenario_sha256": "91703546ddfae944024df575a05fe4d3976ccfb8513a6d04d89e2220edb8bf80",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductRegulator",
+    "entrance": 2,
+    "xz": [
+      168,
+      232
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7"
+    ],
+    "clear": [
+      "0xd00",
+      "0xd01",
+      "0xb3a",
+      "0xaf8"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_AqueductRegulator",
+          "flags": {
+            "0xaf7": 1,
+            "0xd00": 0,
+            "0xd01": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xaf7": 1,
+          "0xd00": 0,
+          "0xd01": 0
+        },
+        "scene": 252,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 688,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "until": {
+          "facing": 49152
+        },
+        "press": "UP",
+        "hold": 0.06,
+        "wait": 0.25,
+        "max": 6
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 252,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 779,
+        "x": 168.0,
+        "y": -32.0,
+        "z": 232.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "chains"
+      },
+      "file": "chains.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "until": {
+          "scene": 510,
+          "entrance": 427,
+          "flags": {
+            "0xd01": 1,
+            "0xd00": 0
+          }
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8,
+        "max": 30,
+        "shots": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 8,
+      "step": {
+        "wait": 9
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "shot": "battle-after-wait"
+      },
+      "file": "battle-after-wait.png"
+    },
+    {
+      "i": 10,
+      "step": {
+        "battle_checkpoint": "cistern-start"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 427,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "9": 1,
+              "84": 1,
+              "124": 1,
+              "151": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 0,
+            "level": 30,
+            "hp": 422,
+            "hp_max": 422,
+            "pp": 87,
+            "pp_max": 87,
+            "attack": 340,
+            "defense": 207,
+            "agility": 130,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "6": 1,
+              "82": 1,
+              "123": 1,
+              "152": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 1,
+            "level": 30,
+            "hp": 370,
+            "hp_max": 370,
+            "pp": 108,
+            "pp_max": 108,
+            "attack": 329,
+            "defense": 156,
+            "agility": 117,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "63": 1,
+              "112": 1,
+              "142": 1,
+              "170": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 2,
+            "level": 30,
+            "hp": 222,
+            "hp_max": 222,
+            "pp": 223,
+            "pp_max": 223,
+            "attack": 189,
+            "defense": 123,
+            "agility": 296,
+            "enemy_id": null
+          },
+          {
+            "inventory": {
+              "64": 1,
+              "113": 1,
+              "141": 1,
+              "171": 1,
+              "182": 4,
+              "186": 2,
+              "189": 2
+            },
+            "unit": 3,
+            "level": 30,
+            "hp": 314,
+            "hp_max": 314,
+            "pp": 204,
+            "pp_max": 204,
+            "attack": 229,
+            "defense": 183,
+            "agility": 126,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 19,
+            "hp": 1700,
+            "hp_max": 1700,
+            "pp": 160,
+            "pp_max": 160,
+            "attack": 200,
+            "defense": 50,
+            "agility": 66,
+            "enemy_id": 197
+          }
+        ]
+      },
+      "file": "cistern-start.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "shot": "cistern-beast"
+      },
+      "file": "cistern-beast.png"
+    },
+    {
+      "i": 12,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "fight-menu"
+      },
+      "file": "fight-menu.png"
+    },
+    {
+      "i": 14,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "shot": "run-selected"
+      },
+      "file": "run-selected.png"
+    },
+    {
+      "i": 16,
+      "step": {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 3
+      }
+    },
+    {
+      "i": 17,
+      "step": {
+        "shot": "run-attempt"
+      },
+      "file": "run-attempt.png"
+    },
+    {
+      "i": 18,
+      "step": {
+        "until": {
+          "scene": "SceneId_AqueductRegulator",
+          "flags": {
+            "0xd00": 0,
+            "0xd01": 0
+          },
+          "sequence_result": 999
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.7,
+        "max": 40
+      },
+      "presses": 3
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "near": [
+            176,
+            344,
+            4
+          ],
+          "flags": {
+            "0xd00": 0,
+            "0xd01": 0,
+            "0xb3a": 0,
+            "0xaf8": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xaf8": 0,
+          "0xb3a": 0,
+          "0xd00": 0,
+          "0xd01": 0
+        },
+        "scene": 252,
+        "entrance": 2,
+        "sequence_result": 999,
+        "frame": 2055,
+        "x": 176.0,
+        "y": 0.0,
+        "z": 344.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "escaped"
+      },
+      "file": "escaped.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "walk_to": [
+          56,
+          344
+        ],
+        "tol": 3,
+        "budget": 80,
+        "expect_scene": "SceneId_AqueductRegulator"
+      },
+      "end": {
+        "flags": {},
+        "scene": 252,
+        "entrance": 2,
+        "sequence_result": 999,
+        "frame": 5271,
+        "x": 180.6299285888672,
+        "y": 0.0,
+        "z": 343.07606506347656,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 422,
+        "ppMax": 87,
+        "hp": 422,
+        "pp": 87,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          252,
+          176,
+          344
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          181,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ],
+        [
+          252,
+          167,
+          343
+        ]
+      ],
+      "file": "FAIL-21.png",
+      "ok": false
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r562-rhythm/escape-retry-ladder.json",
+  "status": "failed",
+  "current_step": {
+    "index": 21,
+    "step": {
+      "walk_to": [
+        56,
+        344
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 252,
+      "entrance": 2,
+      "sequence_result": 999,
+      "frame": 2055,
+      "x": 176.0,
+      "y": 0.0,
+      "z": 344.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 422,
+      "ppMax": 87,
+      "hp": 422,
+      "pp": 87,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 252,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 580,
+    "x": 168.0,
+    "y": -32.0,
+    "z": 232.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 422,
+    "ppMax": 87,
+    "hp": 422,
+    "pp": 87,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 20,
+    "state": {
+      "flags": {},
+      "scene": 252,
+      "entrance": 2,
+      "sequence_result": 999,
+      "frame": 2055,
+      "x": 176.0,
+      "y": 0.0,
+      "z": 344.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 422,
+      "ppMax": 87,
+      "hp": 422,
+      "pp": 87,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "trace": [
+    [
+      252,
+      176,
+      344
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      181,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ],
+    [
+      252,
+      167,
+      343
+    ]
+  ],
+  "error": "walk_to did not reach (56,344) within 3: (180.6,343.1)"
+}

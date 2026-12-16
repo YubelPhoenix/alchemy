@@ -1,0 +1,100 @@
+{
+  "name": "R562 Kalay guest room actual doorway",
+  "note": "Seeded diagnostic fixture, not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsA",
+    "entrance": 13,
+    "xz": [
+      632,
+      648
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x881",
+      "0x89f",
+      "0x8e2",
+      "0x96f"
+    ],
+    "clear": [
+      "0xbe8",
+      "0x109"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "corridor"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsA",
+        "entrance": 18,
+        "dialogue": "open",
+        "flags": {
+          "0xbe8": 0
+        }
+      }
+    },
+    {
+      "shot": "ivan-first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbe8": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 24,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbe8": 1
+        }
+      }
+    },
+    {
+      "shot": "rest-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbe8"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsA",
+        "flags": {
+          "0xbe8": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

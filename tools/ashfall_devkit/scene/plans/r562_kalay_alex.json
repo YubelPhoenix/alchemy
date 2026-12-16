@@ -1,0 +1,18 @@
+{
+  "name": "KalayInteriors_AlexReflection",
+  "doc": "Approved Story Draft 2, F2; native guest-room arrival or earned Mercury disclosure branch.",
+  "actors": [
+    "ACTOR_IVAN",
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgWeyardKalayAlexIvan"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardKalayAlexMia"
+    }
+  ]
+}

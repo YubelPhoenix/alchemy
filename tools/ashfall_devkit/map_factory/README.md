@@ -333,3 +333,15 @@ These are static allocation checks, not native or artistic acceptance.
 ### Layered native perimeter (opt-in, flat organic settlements)
 
 `layered_boundary` takes `profile` (`source`, `rect: [x,y,w,h]`, `north`, `south`, `repeat: [interior-column,interior-row]`, all relative to the source rect except its origin) and `reviewed_sha256` from `boundary_profile.review(profile)`. It repeats a reviewed horizontal column, the original corner strips, and a reviewed side row. The strips must have flat `MB_WALL` source records and visible, resolved upper-layer art with safe metadata. It supports a one-column side wall, north/south thicknesses, and declared side-edge exit triggers only; it is not a coastline, elevated terrain or arbitrary gate builder. Townforge's flat organic input accepts the same object without `op` and reserves the full thickness before generating lots. Forge QA checks surviving art and metadata; frame cells are excluded from interior density. This is a static donor contract, not semantic or native approval. See `docs/round307-evidence/Town-Input.json` and `Landscape-Spec.json` for detached diagnostics.
+
+### Land-first settlement candidates (R562, Claude)
+
+`python3 townforge.py settlement specs/settlements/eldermere_candidate.json --out /tmp/eldermere --best 12 --map`
+selects a detached candidate using the land-first generator. Use `--seed N` for a specific site;
+all candidates must pass movement and foreground-layer checks. Candidate output cannot target `games/`.
+The exported map files, previews and plan are **static**, not a production registration or a native test.
+The existing `town`, `preview`, `combine` and `tour` commands retain their existing behavior.
+Existing-town replacement still requires an explicit mapping of stable scene/door/actor IDs, quest and
+service preservation, legacy save migration and native reciprocal-route verification. Do not copy a
+detached export directly into a production map. Streams/bridges, additional art kits and integration
+remain open; the current Eldermere example has five doors, not the existing six interiors.

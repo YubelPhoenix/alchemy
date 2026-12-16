@@ -1,0 +1,235 @@
+{
+  "name": "Cistern Beast escape and connected retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductRegulator",
+    "entrance": 2,
+    "xz": [
+      168,
+      232
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7"
+    ],
+    "clear": [
+      "0xd00",
+      "0xd01",
+      "0xb3a",
+      "0xaf8"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductRegulator",
+        "flags": {
+          "0xaf7": 1,
+          "0xd00": 0,
+          "0xd01": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.25,
+      "max": 6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "chains"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 427,
+        "flags": {
+          "0xd01": 1,
+          "0xd00": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 9
+    },
+    {
+      "shot": "battle-after-wait"
+    },
+    {
+      "battle_checkpoint": "cistern-start"
+    },
+    {
+      "shot": "cistern-beast"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "shot": "fight-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "run-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "shot": "run-attempt"
+    },
+    {
+      "until": {
+        "scene": "SceneId_AqueductRegulator",
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0
+        },
+        "sequence_result": 999
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 40
+    },
+    {
+      "expect": {
+        "near": [
+          176,
+          344,
+          4
+        ],
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0,
+          "0xb3a": 0,
+          "0xaf8": 0
+        }
+      }
+    },
+    {
+      "shot": "escaped"
+    },
+    {
+      "walk_to": [
+        168,
+        232
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_AqueductRegulator"
+    },
+    {
+      "expect": {
+        "height": [
+          30,
+          34
+        ],
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.25,
+      "max": 6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "chains"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 427,
+        "flags": {
+          "0xd01": 1,
+          "0xd00": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 9
+    },
+    {
+      "shot": "battle-after-wait"
+    },
+    {
+      "battle_checkpoint": "cistern-start"
+    },
+    {
+      "shot": "cistern-beast"
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 427,
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 1
+        }
+      }
+    }
+  ]
+}

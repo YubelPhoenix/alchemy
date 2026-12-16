@@ -1,0 +1,145 @@
+{
+  "round": 563,
+  "classification": "source integration and seeded native diagnostics; no natural or release acceptance",
+  "r561_snapshot_commit": "f62800dfb583a80440f05c71628c66b2c67b361a",
+  "r562_tree": "267ac2e798befe5175e51cd0d780539428d11c11",
+  "combined_pre_fix_tree": "838ab2f90765755f7f619a3d597c7e97e32857ec",
+  "rom_sha256": "8df76d72b64e2216ebca7110dde5b1f032aac9cb73c6a04a9a5b7d82bb1c9a9d",
+  "elf_sha256": "f74f85eb3eceaae9fc792a652860997c040202a7426eed98d4308e2123a8544a",
+  "native": [
+    {
+      "scenario": "R563 Named-framed",
+      "status": "passed",
+      "steps": 21
+    },
+    {
+      "scenario": "R563 door-2",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 door-3",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 legacy-new-lower",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 bridge",
+      "status": "passed",
+      "steps": 7
+    },
+    {
+      "scenario": "R563 door-6",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 wall visibility rift",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 wall visibility dunrath",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 legacy-r552-east",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 legacy-new-upper",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 door-5",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 Sealed-framed",
+      "status": "passed",
+      "steps": 24
+    },
+    {
+      "scenario": "R563 legacy-r552-west",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 door-1",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 door-4",
+      "status": "passed",
+      "steps": 9
+    },
+    {
+      "scenario": "R563 new-upper-save",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 wall visibility gaol",
+      "status": "passed",
+      "steps": 5
+    },
+    {
+      "scenario": "R563 new-lower-save",
+      "status": "passed",
+      "steps": 5
+    }
+  ],
+  "original_inputs": {
+    "docs/narrative/literary-scope.json": "db5bbd9c452dd3772ccd3225ea3f252ca8b67baaddb5b1b491daf6a840d71cae",
+    "docs/round273-evidence/Boundary-Fixture.json": "3b03760bff26327b99cf76088f38f7b6d88c5d48445cd004f2698b388d41064a",
+    "docs/round274-evidence/Terrace-Input.json": "4b5fc534350a8bab6a21bb0b925b8cda81b202b6be6ac082e15a280ae70b04b9",
+    "docs/round275-evidence/Fixture-Spec.json": "9f43d4b58c49f8457e0a64acbe6a619abfd806cf9bf52856ab3b0c64202aa1b2",
+    "docs/round276-evidence/Architecture-Fixture.json": "4089c340681cdd028cf693a105cd59c875ee310af9c8e35818f93e849e429b44",
+    "docs/round292-evidence/Benchmark-Spec.json": "2e8043a7529ea6880ce239b061280783decc52bc545ef4d5c95be62aebab8eb9",
+    "docs/round292-evidence/Town-Input.json": "10a097eac4512be00546b35f82c7ad9e4c011a4d9dcdca9e3a74ef2b30e38add",
+    "docs/round293-evidence/Benchmark-Spec.json": "4d378e3903c2a75ba00cc2e3d436ea1f1ef33e9a6c6dd7da4ecbfd2953888a25",
+    "docs/round293-evidence/Town-Input.json": "4c23a9613410540d2da7c9e075782e39a7ca7b04db3c49954107b1cc73e8dee5",
+    "docs/round306-evidence/benchmark.tsv": "20b8e0df7d79b2df33e1440e2faa9c3551031901738bd01721c9ec9b4ecef164",
+    "docs/round307-evidence/Town-Input.json": "aa560f92fb6b0f14cf88b50b5fa3281c9a265daac32cbe3945b66555d5235788",
+    "docs/round308-evidence/Dungeon-Input.json": "143df32f20e1dd0f337bf5812d5234b2a04dd1e2777abe7178a364d68943de78",
+    "docs/round309-evidence/Dungeon-Input.json": "a4578f42e549f2dd538047548f9339903f84370e04c54f35b28ed0790c6380bd",
+    "docs/round318-evidence/Town-Input.json": "9c3bd654e8a4e7c21a05e62e5aeae733c5adfb8358bd9291acd289fc15e53a9f",
+    "docs/round319-evidence/Branched-Input.json": "e58f2e66cf3a38d5bac8ca5e16f432ec14e2fc6fc82cfbe7a05271a2cefbc85f",
+    "docs/round319-evidence/Town-Input.json": "dcb3109279c85e198efb0456a2b4d57fd04b620bb90b585bf125d36182ab9420",
+    "docs/round322-evidence/Town-Input.json": "efedcd51acb614a4e1fd6729b37c0fb468bb509263dad9c9577efa7f47d492ac",
+    "docs/round323-evidence/Dungeon-Input.json": "5dd1ce906ab1c7247b9ee29480eb920ddbe2c1b3de83f12d2fe136c126c72e1e",
+    "docs/round348-evidence/Dusk-recheck.json": "1fbae0c7b8e19b3ca1304679ab81f446f0be3816d83121d43f800936c714d922",
+    "docs/round419-evidence/kalay-dialogue-contract.json": "a33c87d77a80b0f3a11bef2200a589c242c0cc9856da262651769d4482b2c2c8",
+    "docs/round419-evidence/tolbi-dialogue-contract.json": "a30c89d1a6da06b38ad88f2bd0812e0e6a45775791a60c70e32d01d2b2df48c3",
+    "docs/round419-evidence/xian-dialogue-contract.json": "a2c160d706d38f68006ed651d993c4b38862bd38c3770b9d6b9b048ca0ecb515",
+    "docs/round427-evidence/tolbi-bound-contract.json": "2cbb404fa7013c98817012c8c794a4a375d2a1c777b1da32e2d9959122c75c1c",
+    "docs/round423-evidence/off-intro-samples.json": "0574e5892859ea77a5b103e894066399d11f602f4c6e147929ab3d6b96391f4e"
+  },
+  "host": {
+    "eldermere_connected": 26,
+    "migration_c_harness": 1,
+    "initial_hidden_battleforge": {
+      "passed": 149,
+      "failed": 1,
+      "subtests_passed": 137,
+      "failure": "six obsolete recovery paths; all original data values verified; fixed"
+    },
+    "focused_post_fix": 13
+  },
+  "remaining": [
+    "original historical commit ancestry absent in standalone snapshot",
+    "complete post-fix host suite not rerun",
+    "Eldermere native inn/shop, waterfall/smoke/ripple load, diagonal native perimeter, genuine old cartridge migration, public route and natural acceptance still open",
+    "hidden-head lamp glow checks across 12 maps and ritual actor priority still open",
+    "shared lighting/heap/performance and balance gates unchanged"
+  ]
+}

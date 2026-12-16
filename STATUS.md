@@ -5,12 +5,12 @@
 The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
 
 - Integration checkpoint: `63bf8dde1078e551d0db49fbdfad4f5ffd326878` (2026-12-10)
-- Pass: 561
+- Pass: 563
 - Assignments: 71 (71 converted to schema 2, 0 legacy)
 
 ## Five-forge delivery status
 
-Last contract review: R511. Scoped acceptance is technical only; open follow-ups remain required. See `docs/ashfall-five-forge-completion-register.json` for finite targets and evidence.
+Last contract review: R563. Scoped acceptance is technical only; open follow-ups remain required. See `docs/ashfall-five-forge-completion-register.json` for finite targets and evidence.
 
 | Forge | Scoped accepted | Partial | Open |
 | --- | ---: | ---: | ---: |
@@ -92,6 +92,7 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | `maritime-e1` | maritime-e1-r145-01 [D] Finish remaining ship acquisition/voyage gameplay, excluding terrain and mandatory story ownership.; maritime-e1-r145-02 [N] Verify ear… |
 | `maritime-e2` | maritime-e2-r145-01 [D] Resolve remaining ship/marker/mooring persistence and scripted-exclusion defects; preserve Gaia Falls boundary.; maritime-e2-r145-02 [N… |
 | `maritime-e3` (with Claude) | maritime-e3-r145-01 [D] Finish Port Veylan gameplay and harbor transitions, coordinating any terrain changes with Claude.; maritime-e3-r145-02 [N] Verify multi… |
+| `mournhollow` | mournhollow-04 [N] Natural archive-to-village arrival.; mournhollow-05 [R] Approve all six maps and architecture, narrative and animation.; mournhollow-r562-fa… |
 | `mystery` | mystery-r145-01 [D] Strengthen authority and setup for protected Venus speech; preserve exact name ??? and author-approved dialogue.; mystery-r145-02 [N] Verif… |
 | `native` (with Claude) | native-r145-01 [D] Cross-cutting: exact-build QA of own optional content, collision, transitions, reward and save checks; support Claude on agreed handoff only… |
 | `observatory` | observatory-r145-02 [N] Verify earned post-Heart world arrival, Suhalla bypass and actual legacy migration; retain already-passing diagnostic reciprocal tower/… |
@@ -127,7 +128,6 @@ Open delivery queue (includes scoped follow-ups): blocker 3; blocked renderer 1;
 | --- | --- | --- | --- |
 | `ending` | Author | pending | - |
 | `maritime-e7` | GPT | pending | - |
-| `mournhollow` | GPT | pending | - |
 | `music` | GPT | pending | - |
 | `parish` | GPT | pending | - |
 | `release` | Author | pending | - |

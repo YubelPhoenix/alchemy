@@ -14,7 +14,9 @@ class OssuaryPreview(unittest.TestCase):
   for idx,name,exit_cells in [(220,'Gallery',{(14,3),(15,3)}),(221,'Vault',{(5,19),(6,19),(7,19),(8,19)})]:
    d=p.load(idx)
    self.assertEqual(d['scenes'],['Ossuary'+name]);self.assertEqual(d['label'],'Field_EditorOssuary'+name)
-   self.assertEqual(p.rows[idx][1:4],p.rows[162][1:4])
+   self.assertEqual(p.rows[idx][2:4],p.rows[162][2:4])
+   self.assertEqual([j for j,row in enumerate(p.rows) if row[1]=='Tileset_EditorOssuaryPalette'],[220,221])   # these two rooms' own dark colours
+   self.assertEqual(p.rows[162][1],'Tileset_Palette45')
    self.assertEqual(p.rows[idx][4],"Tileset_EditorOssuaryTilesC")
    self.assertEqual(p.rows[idx][5],p.rows[162][5])
    self.assertFalse(any(row[4]==p.rows[idx][4] for j,row in enumerate(p.rows) if j not in (220,221)))

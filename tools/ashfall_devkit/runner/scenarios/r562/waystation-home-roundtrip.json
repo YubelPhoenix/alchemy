@@ -1,0 +1,137 @@
+{
+  "name": "R562 Waystation raised exterior: gate to home and return",
+  "note": "Diagnostic fixture updated to installed scene coordinates; ordinary controller inputs; no natural campaign credit.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      280,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa82",
+      "0xa83",
+      "0xab6",
+      "0xab7",
+      "0xab8"
+    ],
+    "coins": 0
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadWaystation",
+        "near": [
+          280,
+          456,
+          8
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "gate"
+    },
+    {
+      "walk_to": [
+        392,
+        424
+      ],
+      "map": "map_editor_northroadwaystation",
+      "avoid": [
+        [
+          296,
+          200
+        ],
+        [
+          408,
+          232
+        ],
+        [
+          344,
+          312
+        ],
+        [
+          216,
+          440
+        ],
+        [
+          344,
+          408
+        ],
+        [
+          312,
+          312
+        ],
+        [
+          232,
+          200
+        ],
+        [
+          424,
+          216
+        ],
+        [
+          360,
+          408
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadWaystation"
+    },
+    {
+      "shot": "door-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHome"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        136,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadWaystation"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadWaystation",
+        "near": [
+          392,
+          424,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

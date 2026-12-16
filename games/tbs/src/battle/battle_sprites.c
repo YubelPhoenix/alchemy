@@ -1147,5 +1147,12 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 1,
         .effectHeight = 42,
     },
+    // Enemy id 197: the Cistern Beast, Toadonpa's artwork with its broken chains.
+    {
+        .animation = 474,
+        .attackHop = 5,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
 };
 // clang-format on

@@ -3,6 +3,7 @@
 // Part of screens.c.
 
 #include "../screens_internal.h"
+#include "heart_campaign.h"
 
 #define COUNTDOWN_START_FRAMES 900 ///< 15 seconds
 #define FRAMES_PER_SECOND 60
@@ -152,6 +153,10 @@ s32 Message_ShowLocalizedAndWait(void) {
   if (gSaveBlock.battleType == 2 || mode <= 2 || (result = 1, mode > 4)) {
     result = 0;
   }
+  /* Optional Aqueduct guardian: the author approved retreat and retry.
+     Keep the scripted entry (no surprise roll) and every other battle rule. */
+  if (mode == BATTLE_TYPE_SCRIPTED && battle->formation == FORMATION_CISTERN_BEAST)
+    result = 0;
   if (result == 0) {
     if ((s8)battle->challengeFlag != 0) {
       result = 1;

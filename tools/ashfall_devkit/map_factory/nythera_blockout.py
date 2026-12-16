@@ -27,6 +27,7 @@ from collections import deque
 from pathlib import Path
 from types import SimpleNamespace
 from PIL import Image, ImageDraw
+from composite import PLACEHOLDER
 from tla_moonlight import load, night_palette, metatile, first_frames, Composite
 from moonlight_village import nocturnal_terrain
 import mapfab, viewer, terrain
@@ -82,6 +83,39 @@ def level(x, y):
 def ground_row(x, y):
     h, kind = level(x, y)
     return y + h // 2
+
+
+def dress_cave(cv, x0, y0):
+    """December 16: the way into the facility was a black hole beside a wide stair. Dressed stones, a moon on the keystone and a
+    faint light from inside. Drawn over the cliff on the middle layer, under people; no cell changes what it does."""
+    import math
+    L, M, S, K = (160, 176, 216), (112, 128, 184), (64, 72, 136), (24, 24, 56); G = [(136, 208, 208), (80, 152, 168), (48, 104, 136), (32, 64, 96)]
+    px = {}
+    for y in range(48):
+        for x in range(48):
+            u, v = x - 23.5, y - 13.5; r = math.hypot(u, v); inner = r < 7 if v < 0 else abs(u) < 7; frame = (r < 12 if v < 0 else abs(u) < 12) and not inner
+            if y < 29 and inner and y < 27:                              # light from far inside, strongest low down
+                d = math.hypot(u / 5.5, (y - 25) / 13.); k = int(d * 4.2 + ((x + y) % 2) * .45)
+                if k < 4: px[(x, y)] = G[k]
+            elif y < 30 and frame:
+                joint = (int(math.degrees(math.atan2(-v, u)) + 180) % 36 < 4) if v < 0 else (y - 14) % 6 == 5
+                edge = (r > 11 if v < 0 else abs(u) > 11); lip = (r < 8 if v < 0 else abs(u) < 8)
+                px[(x, y)] = K if joint or edge else S if lip else L if (u < 0) == (v >= 0 or u < 0) and (x + y) % 5 else M
+    for x, y in ((22, 3), (23, 2), (24, 2), (21, 4), (21, 5), (22, 6), (23, 7), (24, 7)): px[(x, y)] = (224, 232, 248)
+    comp = cv.comp
+    for cy in range(3):
+        for cx in range(3):
+            words = []
+            for q in range(4):
+                tile = [px.get((cx * 16 + q % 2 * 8 + i % 8, cy * 16 + q // 2 * 8 + i // 8)) for i in range(64)]; cols = sorted({c for c in tile if c})
+                if not cols: words.append(0); continue
+                key = ('merged', tuple(cols))
+                if key not in comp.vrows: comp.vrows[key] = len(comp.vrow_rgb); comp.vrow_rgb.append([(0, 0, 0)] + cols + [(0, 0, 0)] * (15 - len(cols))); comp.vrow_used.append(set(range(1, len(cols) + 1)))
+                vt = (comp.vrows[key], tuple(cols.index(c) + 1 if c else 0 for c in tile))
+                if vt not in comp.vtile_index: comp.vtile_index[vt] = len(comp.vtiles); comp.vtiles.append(vt)
+                words.append(PLACEHOLDER | comp.vtile_index[vt] << 2)
+            li = 2 if cy == 0 and any(cv.cells[2][y0][x0 + cx]) else 1                # the arch covers the mouth's own brow, which is in front already
+            cv.cells[li][y0 + cy][x0 + cx] = cv.merge(tuple(words), cv.cells[li][y0 + cy][x0 + cx])
 
 
 def doors():
@@ -180,7 +214,7 @@ def build():
         w = [tuple(comp.translate(v, l, metatile(village, l, sx, sy))) for l in range(3)]
         cv.put(0, x, y, w[0])
         if 0 <= x < W and 0 <= y < H:
-            cv.cells[2][y][x] = cv.merge(w[2], w[1])
+            cv.cells[1][y][x], cv.cells[2][y][x] = w[1], w[2]          # Garoh's walls are under a person, its roofs over him
         if solid:
             cv.solid(x, y)
 
@@ -282,7 +316,9 @@ def build():
         for c in (0, 1):
             for k in range(3):
                 cv.put(0, sx + c, lip + 1 + k, native(kalay, 0, sx0 + 1 + c, sy0 + k))
-                cv.cells[2][lip + 1 + k][sx + c] = cv.merge(native(kalay, 2, sx0 + 1 + c, sy0 + k), native(kalay, 1, sx0 + 1 + c, sy0 + k))
+                # Kalay's stones belong to its middle layer: under whoever stands on the step, never over them.
+                cv.cells[1][lip + 1 + k][sx + c] = native(kalay, 1, sx0 + 1 + c, sy0 + k)
+                cv.cells[2][lip + 1 + k][sx + c] = native(kalay, 2, sx0 + 1 + c, sy0 + k)
                 a, b = ((4, 3), (3, 1), (1, 0))[k]; cell = (sx + c, lip + hi // 2 - 1 + k)
                 cv.shape[cell] = (2, lo + a, lo + b, 0); cv.blocked.discard(cell)
 
@@ -315,7 +351,7 @@ def build():
                 up = mirror(cv.merge(native(vale, 2, sx, sy), native(vale, 1, sx, sy)))
             bank = 72 <= sy <= 73 and sx > 14 or sy in (78, 79) and 14 < sx < 18
             if share > (.5 if falling else .03) or (bank and share >= 0 and sx < 20 and cv.cells[0][y][x]):
-                cv.put(0, x, y, mirror(tuple(comp.translate(vale, 0, ground)))); cv.cells[2][y][x] = up
+                cv.put(0, x, y, mirror(tuple(comp.translate(vale, 0, ground)))); cv.cells[1][y][x] = (0, 0, 0, 0); cv.cells[2][y][x] = up
                 if share > .2 or bank:
                     water.add((x, y)); cv.solid(x, y)
             elif any(up):
@@ -330,13 +366,16 @@ def build():
             for k in (1, 2, 3):
                 if k in (1, 2) and sx in (9, 17):
                     cv.put(0, x, y + k, mirror(native(vale, 0, sx, 81 + k)))
-                cv.over(x, y + k, mirror(cv.merge(native(vale, 2, sx, 81 + k), native(vale, 1, sx, 81 + k))))
+                # The deck and far rope go under a walker (middle layer), only the near rope over him, as in Vale.
+                cv.put(1, x, y + k, mirror(native(vale, 1, sx, 81 + k)))
+                cv.over(x, y + k, mirror(native(vale, 2, sx, 81 + k)))
             cell = (x, ground_row(x, y + 2)); decks.append(cell); cv.blocked.discard(cell)
 
     # The facility cave, buildings, Moon Pool, well.
     cx, cy = CAVE
     garoh(10, 14, cx, cy); garoh(10, 15, cx, cy + 1)
     cave = (cx, cy + 1 + C // 2); cv.blocked.discard(cave); cv.shape[cave] = (0, C, 0, 0)
+    dress_cave(cv, cx - 1, cy)
     footprints = {}
     for name, ((sx, sy, w, h), (dx, dy), door) in BUILDINGS.items():
         footprints[name] = [dx, dy, w, h]
@@ -345,13 +384,13 @@ def build():
                 x, y, cell = dx + xx, dy + yy, (sx + xx, sy + yy)
                 if cell == (20, 19):                                   # the corner of Garoh's well, not the inn
                     continue
-                under = cv.cells[0][y][x]; behind = cv.cells[2][y][x]; garoh(*cell, x, y)
+                under = cv.cells[0][y][x]; behind = cv.merge(cv.cells[2][y][x], cv.cells[1][y][x]); garoh(*cell, x, y)
                 if name != 'meeting_house' and yy < h - 3:             # above the walls only the hut's own pixels are wanted
-                    cv.cells[0][y][x] = under; cv.cells[2][y][x] = cv.merge(cv.cells[2][y][x], behind)
+                    cv.cells[0][y][x] = under; cv.cells[1][y][x] = cv.merge(cv.cells[1][y][x], behind)
                 if cell in ((12, 21), (12, 22)):                       # a neighbour's coffin lids share the western hut's last column
-                    cv.cells[2][y][x] = tuple(comp.translate(v, 2, metatile(village, 2, *cell)))
+                    cv.cells[1][y][x] = (0, 0, 0, 0)
                 if cell == (9, 21) or cell == (10, 21):                # the weapon shop's sign: its roof is whole behind it
-                    cv.cells[2][y][x] = tuple(comp.translate(v, 1, metatile(village, 1, *cell)))
+                    cv.cells[2][y][x] = (0, 0, 0, 0)
                 if level(x, y)[1] == 'ground':
                     cv.solid(x, y)
     sill = doors()['meeting_house']; cv.blocked.discard((sill[0], ground_row(*sill)))
@@ -425,7 +464,7 @@ def build():
         trunk = {c for c in art if c[1] >= ty + h - solid}; rim = all(x < WEST or x > EAST for x, _ in art)
         if set(art) & (STAGE | bodies() | set(FLOWERS)):
             return False
-        if not trunk or any(any(cv.cells[2][y][x]) or (x, y) in water or (y < NORTH if rim else level(x, y)[1] != 'ground') for x, y in art):
+        if not trunk or any(any(cv.cells[1][y][x]) or any(cv.cells[2][y][x]) or (x, y) in water or (y < NORTH if rim else level(x, y)[1] != 'ground') for x, y in art):
             return False
         if trunk & paths or (not rim and (len({level(x, y)[0] for x, y in art}) > 1 or any(not WEST < x < EAST for x, _ in art))):
             return False

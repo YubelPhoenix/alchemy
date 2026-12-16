@@ -1807,6 +1807,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 427: the Sunken Aqueduct's guardian (scripted only, once).
+    [FORMATION_CISTERN_BEAST] = {
+        .memberIds = {ENEMY_ROW_CISTERN_BEAST},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

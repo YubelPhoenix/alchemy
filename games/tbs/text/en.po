@@ -17007,7 +17007,7 @@ msgstr ""
 msgctxt "message"
 msgid "03831"
 msgstr ""
-"What's it, {actor_name:2}?{end_wait}"
+"What is it, {actor_name:2}?{end_wait}"
 
 msgctxt "message"
 msgid "03832"
@@ -17098,7 +17098,7 @@ msgstr ""
 msgctxt "message"
 msgid "03847"
 msgstr ""
-"What's it, {actor_name:1}?\n"
+"What is it, {actor_name:1}?\n"
 "Do you still think about\n"
 "that night?{end_now}"
 
@@ -19700,7 +19700,7 @@ msgctxt "message"
 msgid "04269"
 msgstr ""
 "Is that acceptable?{page_break}{actor_name:5} won't let us\n"
-"hurt you, Jenna.\n"
+"hurt you, {actor_name:6}.\n"
 "He made that clear.{end_wait}"
 
 msgctxt "message"
@@ -19715,7 +19715,7 @@ msgid "04271"
 msgstr ""
 "Should we give them\n"
 "the Stars to save\n"
-"Jenna and Kraden?{end_now}"
+"{actor_name:6} and Kraden?{end_now}"
 
 msgctxt "MsgSolSanctumGuessTakeElemental"
 msgid "04272"
@@ -19762,11 +19762,11 @@ msgstr "Give them to me.{pause_20_skippable}\nI'll take responsibility.{end_wait
 msgctxt "message"
 msgid "04279"
 msgstr ""
-"Felix. Take them.{end_wait}"
+"{actor_name:5}. Take them.{end_wait}"
 
 msgctxt "message"
 msgid "04280"
-msgstr "Give Felix the Stars.\nKeep your hands where\nI can see them.{end_wait}"
+msgstr "Give {actor_name:5} the Stars.\nKeep your hands where\nI can see them.{end_wait}"
 
 msgctxt "message"
 msgid "04281"
@@ -19824,7 +19824,7 @@ msgstr ""
 
 msgctxt "MsgSolSanctumDontWantAnything"
 msgid "04291"
-msgstr "You want Jenna and\nKraden to live,\ndon't you?{end_now}"
+msgstr "You want {actor_name:6} and\nKraden to live,\ndon't you?{end_now}"
 
 msgctxt "MsgSolSanctumThankCooperation"
 msgid "04292"
@@ -19840,7 +19840,7 @@ msgstr ""
 msgctxt "MsgSolSanctumDoubtHowFeel"
 msgid "04294"
 msgstr ""
-"Think of Jenna and Kraden.\n"
+"Think of {actor_name:6}\nand Kraden.\n"
 "I'll ask you again.{page_break}You don't want anything\n"
 "to happen to them,\n"
 "do you?{end_now}"
@@ -19859,7 +19859,7 @@ msgstr ""
 msgctxt "MsgSolSanctumJennaMyBrotherIsAlive"
 msgid "04297"
 msgstr ""
-"Felix is alive.\n"
+"{actor_name:5} is alive.\n"
 "Why didn't he come home?{end_wait}"
 
 msgctxt "MsgSolSanctumSaturosBringTheFinalStar"
@@ -24313,7 +24313,7 @@ msgstr ""
 msgctxt "message"
 msgid "05020"
 msgstr ""
-"Jenna and Kraden are\n"
+"{actor_name:6} and Kraden are\n"
 "still out there.\n"
 "I can't ignore that.{end_wait}"
 
@@ -25342,7 +25342,7 @@ msgstr ""
 msgctxt "MsgBilibinYehveChangeHeart"
 msgid "05186"
 msgstr ""
-"What's it?{pause_20_skippable} Yeh want tae\n"
+"What is it?{pause_20_skippable} Yeh want tae\n"
 "go intae that cursed\n"
 "forest after all?{end_now}"
 
@@ -55490,7 +55490,7 @@ msgctxt "message"
 msgid "10038"
 msgstr ""
 "We can answer your\n"
-"questions later. Sheba\n"
+"questions later. {actor_name:7}\n"
 "is still in danger.{end_wait}"
 
 msgctxt "message"
@@ -57331,7 +57331,7 @@ msgstr ""
 msgctxt "message"
 msgid "10333"
 msgstr ""
-"Felix sent {actor_name:6}\n"
+"{actor_name:5} sent {actor_name:6}\n"
 "toward the ship.{end_wait}"
 
 msgctxt "message"
@@ -57405,7 +57405,7 @@ msgctxt "message"
 msgid "10345"
 msgstr ""
 "I won't call that chance.\n"
-"Not with Sheba.{end_wait}"
+"Not with {actor_name:7}.{end_wait}"
 
 msgctxt "message"
 msgid "10346"
@@ -57423,7 +57423,7 @@ msgstr ""
 msgctxt "message"
 msgid "10348"
 msgstr ""
-"Sheba may be an Adept,\n"
+"{actor_name:7} may be an Adept,\n"
 "like the rest of us.{end_wait}"
 
 msgctxt "message"
@@ -57487,7 +57487,7 @@ msgctxt "message"
 msgid "10358"
 msgstr ""
 "{actor_name:2}, please.\n"
-"He's worried for Sheba.{end_wait}"
+"He's worried for {actor_name:7}.{end_wait}"
 
 msgctxt "message"
 msgid "10359"
@@ -57838,7 +57838,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "10413"
-msgstr "All that way, {actor_name:1}.\nWe still haven't found\nJenna or Kraden.{end_wait}"
+msgstr "All that way, {actor_name:1}.\nWe still haven't found\n{actor_name:6} or Kraden.{end_wait}"
 
 msgctxt "message"
 msgid "10414"
@@ -58537,7 +58537,7 @@ msgstr ""
 msgctxt "message"
 msgid "10520"
 msgstr ""
-"If Felix were here,\n"
+"If {actor_name:5} were here,\n"
 "he'd know what to do.\n"
 "Wouldn't he?{end_wait}"
 
@@ -58545,7 +58545,7 @@ msgctxt "message"
 msgid "10521"
 msgstr ""
 "I don't know where\n"
-"Felix is.{pause_20_skippable} I saw the\n"
+"{actor_name:5} is.{pause_20_skippable} I saw the\n"
 "Venus beacon burning.{end_wait}"
 
 msgctxt "message"
@@ -60152,13 +60152,11 @@ msgstr "I'll get the lift moving.\nDon't give up yet.{end_wait}"
 
 msgctxt "MsgDarkAerieMiaJenna"
 msgid "10783"
-msgstr "Menardi! Let them go.\nThey've done enough\nfor you already.{end_wait}"
+msgstr "Menardi! Let them go.\nThe beacon is lit.{end_wait}"
 
 msgctxt "MsgDarkAerieMenardiWhichReal"
 msgid "10784"
-msgstr ""
-"You came alone.\n"
-"That was foolish.{end_wait}"
+msgstr "One beacon, healer.\nThere are others.{end_wait}"
 
 msgctxt "MsgDarkAerieKradenWarn"
 msgid "10785"
@@ -60166,27 +60164,27 @@ msgstr "Mia, wait! Don't fight\nher without the others.{end_wait}"
 
 msgctxt "MsgDarkAerieMiaFear"
 msgid "10786"
-msgstr "I won't let her drag\nyou any farther.{end_wait}"
+msgstr "I can't leave you here.{end_wait}"
 
 msgctxt "MsgDarkAerieMiaGiveBack"
 msgid "10787"
-msgstr "The beacon is lit.\nWhat else could you\npossibly need from them?{end_wait}"
+msgstr "You've taken what you\nwanted from my clan.\nWhy do you need them?{end_wait}"
 
 msgctxt "MsgDarkAerieMenardiAlone"
 msgid "10788"
-msgstr "I still need them alive.\nThat's all you need\nto know.{end_wait}"
+msgstr "The scholar knows the\nway. And Felix won't\nleave without Jenna.{end_wait}"
 
 msgctxt "MsgDarkAerieMiaAngry"
 msgid "10789"
-msgstr "Then I won't let you\ntake them any farther.{end_wait}"
+msgstr "Then you'll have to\nget past me.{end_wait}"
 
 msgctxt "MsgDarkAerieMenardiRetreat"
 msgid "10790"
-msgstr "You're stronger than\nI expected, healer.{end_wait}"
+msgstr "You fought well, healer.\nBut the Stars are still\nmine.{end_wait}"
 
 msgctxt "MsgDarkAerieMenardiTakes"
 msgid "10791"
-msgstr "But I still have them.\nTry to follow me, and\nI'll make you regret it.{end_wait}"
+msgstr "Felix, we're leaving.\nWe've lost enough time.{end_wait}"
 
 msgctxt "MsgDarkAerieGaretHurt"
 msgid "10792"
@@ -60237,33 +60235,27 @@ msgstr ""
 
 msgctxt "MsgDarkDuelMiaLost"
 msgid "10802"
-msgstr "The ledge is connected\nto the lower path.{end_wait}"
+msgstr "I can reach the lower\npath from here.{end_wait}"
 
 msgctxt "MsgDarkDuelMiaStop"
 msgid "10803"
-msgstr "I'll follow Menardi.\nShe can't be far.{end_wait}"
+msgstr "If I stay here, we'll\nlose the captives.{end_wait}"
 
 msgctxt "MsgDarkDuelIsaacNotEnemy"
 msgid "10804"
-msgstr ""
-"Don't let her\n"
-"corner you, Mia.{end_wait}"
+msgstr "And if you need us?{end_wait}"
 
 msgctxt "MsgDarkDuelMiaTrust"
 msgid "10805"
-msgstr ""
-"I won't. Just keep\n"
-"Saturos here.{end_wait}"
+msgstr "I'll call if I can.\nI can't wait for you.{end_wait}"
 
 msgctxt "MsgDarkDuelMiaKeepUp"
 msgid "10806"
-msgstr "I'll meet you there.\nBe careful.{end_wait}"
+msgstr "I'll find you when I\ncan. Stay alive.{end_wait}"
 
 msgctxt "MsgDarkDuelSaturosResumes"
 msgid "10807"
-msgstr ""
-"That leaves three of you.\n"
-"Come. I'll make this quick.{end_wait}"
+msgstr "Menardi knows her task.\nI intend to finish mine.{end_wait}"
 
 msgctxt "MsgDarkTolbiJennaFound"
 msgid "10808"
@@ -67368,7 +67360,7 @@ msgstr "A cold draft rises from\nthe eastern grave.\nRead the burial records.{en
 
 msgctxt "MsgWeyardOssuaryGuardianChoice"
 msgid "12351"
-msgstr "Something stirs beneath\nthe eastern stone.\nConfront it?{end_now}"
+msgstr "The counting stops.\nOpen the grave?{end_now}"
 
 msgctxt "MsgWeyardOssuaryGuardianAfter"
 msgid "12352"
@@ -68132,11 +68124,11 @@ msgstr "The mark has worn away.\nReveal may make it clear.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryWestImpression"
 msgid "12542"
-msgstr "A family mark: two lines\nbeneath an arch. We copy\nit without moving stone.{end_wait}"
+msgstr "A family mark: two lines\nbeneath an arch.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryEastImpression"
 msgid "12543"
-msgstr "A family mark: a circle\nwith a line through it.\nWe copy the pattern.{end_wait}"
+msgstr "A family mark: a circle\nwith a line through it.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryImpressionsCompared"
 msgid "12544"
@@ -68492,7 +68484,7 @@ msgstr "We copied the eastern mark.\nThe western one is still\nmissing.{end_wait
 
 msgctxt "MsgWeyardOssuaryCopiedMark"
 msgid "12632"
-msgstr "We have already copied\nthis family mark.{end_wait}"
+msgstr "The family mark remains\nclear.{end_wait}"
 
 msgctxt "MsgWeyardXianHouseAnonymous"
 msgid "12633"
@@ -69616,7 +69608,7 @@ msgstr "A traveler spoke of this\non the road through Mogall.\nNow we have a rec
 
 msgctxt "MsgWeyardAqueductNeedOutlet"
 msgid "12911"
-msgstr "West inlet is closed.\nFind the exposed outlet\nin the western basin.{end_wait}"
+msgstr "West inlet is closed.\nA stone blocks the outlet\nin the lower tunnel.{end_wait}"
 
 msgctxt "MsgWeyardAqueductNeedEast"
 msgid "12912"
@@ -72889,3 +72881,452 @@ msgstr "Don't look at me like\nthat. Not you.{end_wait}"
 msgctxt "MsgHeartGondowanIsaacAfter"
 msgid "13727"
 msgstr "I won't chase you.\nWe have people to warn.{end_wait}"
+
+
+msgctxt "MsgNytheraStoryCalm"
+msgid "13728"
+msgstr "The dark no longer reaches\nthe road. Leave the lamp\nburning.{end_wait}"
+
+msgctxt "MsgNytheraStoryVerse"
+msgid "13729"
+msgstr "Ilse has been gone nine\nnights. We are beginning to\nlose the ends of her.{end_wait}"
+
+msgctxt "MsgNytheraStoryLamps"
+msgid "13730"
+msgstr "Is that why you leave the\nlamps burning?{end_wait}"
+
+msgctxt "MsgNytheraStoryWord"
+msgid "13731"
+msgstr "A lamp is easier than a\nword.{end_wait}"
+
+msgctxt "MsgNytheraStoryQuestion"
+msgid "13732"
+msgstr "Why are all of you women?\nYou are not human, are you?{end_wait}"
+
+msgctxt "MsgNytheraStoryListener"
+msgid "13733"
+msgstr "Long ago, one woman tended\nthe light beneath the\nfalls. We call her the{end_wait}"
+
+msgctxt "MsgNytheraStoryListener2"
+msgid "13734"
+msgstr "Listener.{end_wait}"
+
+msgctxt "MsgNytheraStorySong"
+msgid "13735"
+msgstr "She sang to it in the dark.\nAfter she died, the light\nremembered her song.{end_wait}"
+
+msgctxt "MsgNytheraStoryBorn"
+msgid "13736"
+msgstr "In time, we rose from the\npond. She was the only\nperson the light had known.{end_wait}"
+
+msgctxt "MsgNytheraStoryPeople"
+msgid "13737"
+msgstr "We are each our own person.\nWe do not breathe. We share\nthe light's pulse.{end_wait}"
+
+msgctxt "MsgNytheraStoryNight"
+msgid "13738"
+msgstr "The machine holds the night\nin place. Daylight would\ndissolve us.{end_wait}"
+
+msgctxt "MsgNytheraStoryNames"
+msgid "13739"
+msgstr "Each of us has a verse.\nWhen one goes out, we sing\nit so she is not forgotten.{end_wait}"
+
+msgctxt "MsgNytheraStoryRed"
+msgid "13740"
+msgstr "A woman in red attacked me\noutside.{end_wait}"
+
+msgctxt "MsgNytheraStoryLast"
+msgid "13741"
+msgstr "Ah. Our last. She will be\namong the flowers,\npretending not to wait for{end_wait}"
+
+msgctxt "MsgNytheraStoryLast2"
+msgid "13742"
+msgstr "us.{end_wait}"
+
+msgctxt "MsgNytheraStoryName"
+msgid "13743"
+msgstr "What's her name?{end_wait}"
+
+msgctxt "MsgNytheraStoryNameless"
+msgid "13744"
+msgstr "She has not let us give her\none.{end_wait}"
+
+msgctxt "MsgNytheraStoryGuilt"
+msgid "13745"
+msgstr "I was on that mountain. I'm\npart of why this happened.{end_wait}"
+
+msgctxt "MsgNytheraStoryIntent"
+msgid "13746"
+msgstr "Did you mean it?{end_wait}"
+
+msgctxt "MsgNytheraStoryNo"
+msgid "13747"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgNytheraStoryRemember"
+msgid "13748"
+msgstr "Then we shall remember it\naccurately. That you broke\nit. That you came.{end_wait}"
+
+msgctxt "MsgNytheraStoryAge"
+msgid "13749"
+msgstr "Our last woke the night\nyour mountain burned. She\nhas been alive for one{end_wait}"
+
+msgctxt "MsgNytheraStoryAge2"
+msgid "13750"
+msgstr "season.{end_wait}"
+
+msgctxt "MsgNytheraStoryLegacyAsk"
+msgid "13751"
+msgstr "You hit me when I arrived.\nWhy?{end_wait}"
+
+msgctxt "MsgNytheraStoryLegacyAnswer"
+msgid "13752"
+msgstr "You smelled of the\nmountain. I thought you had\ncome to finish what it{end_wait}"
+
+msgctxt "MsgNytheraStoryLegacyAnswer2"
+msgid "13753"
+msgstr "started.{end_wait}"
+
+msgctxt "MsgNytheraStoryQuiet"
+msgid "13754"
+msgstr "They can hear one another\nagain. I cannot hear them.{end_wait}"
+
+msgctxt "MsgNytheraStorySorry"
+msgid "13755"
+msgstr "I'm sorry.{end_wait}"
+
+msgctxt "MsgNytheraStorySilence"
+msgid "13756"
+msgstr "Do not be. It is an\nexcellent silence.{end_wait}"
+
+msgctxt "MsgNytheraStoryRisk"
+msgid "13757"
+msgstr "You have one heart. You\nrisked it for thirteen\nstrangers and their lamps.{end_wait}"
+
+msgctxt "MsgNytheraStoryHadTo"
+msgid "13758"
+msgstr "Someone had to.{end_wait}"
+
+msgctxt "MsgNytheraStoryIrritating"
+msgid "13759"
+msgstr "No. No one had to. That is\nwhat I find so irritating.{end_wait}"
+
+msgctxt "MsgNytheraStoryFollow"
+msgid "13760"
+msgstr "Are you following us?{end_wait}"
+
+msgctxt "MsgNytheraStoryWalking"
+msgid "13761"
+msgstr "I am walking. You happen to\nbe in front.{end_wait}"
+
+msgctxt "MsgNytheraStoryAfter"
+msgid "13762"
+msgstr "Do not look so pleased with\nyourself, human.{end_wait}"
+
+msgctxt "MsgNytheraStoryWalk"
+msgid "13763"
+msgstr "You walk like a man\ncarrying furniture.{end_wait}"
+
+msgctxt "MsgNytheraStoryAttack"
+msgid "13764"
+msgstr "You tried to kill me.{end_wait}"
+
+msgctxt "MsgNytheraStoryRetort"
+msgid "13765"
+msgstr "Had I tried, we should not\nbe speaking.{end_wait}"
+
+msgctxt "MsgNytheraStoryDemand"
+msgid "13766"
+msgstr "You hit me. I want to know\nwhy.{end_wait}"
+
+msgctxt "MsgNytheraStoryMountain"
+msgid "13767"
+msgstr "You smell of a burning\nmountain. The night it\nburned, something broke.{end_wait}"
+
+msgctxt "MsgNytheraStoryFour"
+msgid "13768"
+msgstr "Four of them have gone out\nsince. I assumed you had\ncome for the rest.{end_wait}"
+
+msgctxt "MsgNytheraStoryAleph"
+msgid "13769"
+msgstr "Mt. Aleph. We were there. I\nhad to hand over the\nElemental Stars.{end_wait}"
+
+msgctxt "MsgNytheraStoryLie"
+msgid "13770"
+msgstr "You might have lied. I\nwould not have known.{end_wait}"
+
+msgctxt "MsgNytheraStoryWomen"
+msgid "13771"
+msgstr "None of you are breathing.\nWhat are you?{end_wait}"
+
+msgctxt "MsgNytheraStoryWise"
+msgid "13772"
+msgstr "Older than your villages.\nWiser than your kings.{end_wait}"
+
+msgctxt "MsgNytheraStoryTrue"
+msgid "13773"
+msgstr "The Lampkeeper will tell\nyou something sentimental\nabout a song. It is also{end_wait}"
+
+msgctxt "MsgNytheraStoryTrue2"
+msgid "13774"
+msgstr "true.{end_wait}"
+
+msgctxt "MsgNytheraStoryStop"
+msgid "13775"
+msgstr "Why did you stop?{end_wait}"
+
+msgctxt "MsgNytheraStoryPulse"
+msgid "13776"
+msgstr "We have one pulse here, for\nall of us. I have never\nheard another.{end_wait}"
+
+msgctxt "MsgNytheraStoryHeart"
+msgid "13777"
+msgstr "Yours was by itself.\nNothing would go on beating\nwhen it stopped.{end_wait}"
+
+msgctxt "MsgNytheraStoryVirtue"
+msgid "13778"
+msgstr "I disliked the thought. Do\nnot make it a virtue.{end_wait}"
+
+msgctxt "MsgNytheraStoryHelp"
+msgid "13779"
+msgstr "Show us what broke.{end_wait}"
+
+msgctxt "MsgNytheraStoryStrangers"
+msgid "13780"
+msgstr "Why? They are nothing to\nyou. You have known them\nfor an hour.{end_wait}"
+
+msgctxt "MsgNytheraStoryMatter"
+msgid "13781"
+msgstr "Does that matter?{end_wait}"
+
+msgctxt "MsgNytheraStoryDoor"
+msgid "13782"
+msgstr "There is a door by the\nfalls. Bring the one with\nthe cold hands.{end_wait}"
+
+msgctxt "MsgNytheraStoryOpinion"
+msgid "13783"
+msgstr "Try not to touch anything\nwith an opinion.{end_wait}"
+
+msgctxt "MsgNytheraStoryReminder"
+msgid "13784"
+msgstr "The door by the falls,\nhuman. Do try to keep up.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryCounting"
+msgid "13785"
+msgstr "One hundred and twelve.\nOne hundred and\nthirteen...{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGaretCounting"
+msgid "13786"
+msgstr "He's counting them.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryIvanCounting"
+msgid "13787"
+msgstr "He's counting us.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryMiaQuiet"
+msgid "13788"
+msgstr "It's quiet.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryNumbersFade"
+msgid "13789"
+msgstr "The numbers have faded\nfrom the register. There\nis room to write.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryFatherIvan"
+msgid "13790"
+msgstr "Two lines and an arch.\nIt's the door from the\npicture.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryFatherGaret"
+msgid "13791"
+msgstr "He's here, then.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryFatherMia"
+msgid "13792"
+msgstr "There are three more with\nno mark at all.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryFatherNames"
+msgid "13793"
+msgstr "Someone knows who they are.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryFatherLook"
+msgid "13794"
+msgstr "Then we'll tell people\nwhere to look.{end_wait}"
+
+msgctxt "MsgWeyardImilAlexHistory"
+msgid "13795"
+msgstr "Mia looks after us all.\nShe had an apprentice\nonce. Alex.{page_break}He left without a word.\nShe still sets out his cup.{end_wait}"
+
+msgctxt "MsgWeyardMercuryAlexIvan"
+msgid "13796"
+msgstr "Mia said only two people\ncould open this tower.{end_wait}"
+
+msgctxt "MsgWeyardMercuryAlexSaturos"
+msgid "13797"
+msgstr "Then ask her about\nthe other one.{end_wait}"
+
+msgctxt "MsgWeyardMercuryAlexGaret"
+msgid "13798"
+msgstr "Alex? He let you in?{end_wait}"
+
+msgctxt "MsgWeyardMercuryAlexDoor"
+msgid "13799"
+msgstr "He opened the door.\nHe never told us why.{page_break}I did not like that either.{end_wait}"
+
+msgctxt "MsgWeyardMercuryReunionGaret"
+msgid "13800"
+msgstr "Mia... Saturos said\nsomeone opened the tower\nfor him.{end_wait}"
+
+msgctxt "MsgWeyardMercuryReunionMia"
+msgid "13801"
+msgstr "Don't. I know who it was.{page_break}I knew when I saw the door.\nI wanted to be wrong.{end_wait}"
+
+msgctxt "MsgWeyardMercuryReunionVow"
+msgid "13802"
+msgstr "I taught him our clan's\nvow. To keep this beacon\ndark.{page_break}He learned it faster\nthan anyone.{end_wait}"
+
+msgctxt "MsgWeyardKalayAlexIvan"
+msgid "13803"
+msgstr "You're still awake.\nIs it Alex?{end_wait}"
+
+msgctxt "MsgWeyardKalayAlexMia"
+msgid "13804"
+msgstr "I keep thinking I'll see\nhim on the road, and be\nangry.{page_break}Then I think I'd ask if\nhe was eating.{end_wait}"
+
+msgctxt "MsgWeyardRiftAlexFriend"
+msgid "13805"
+msgstr "Alex opened Mercury\nLighthouse. He was my\nfriend.{page_break}What is this Apollo Lens?{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainSeal"
+msgid "13806"
+msgstr "You gave your seal freely,\nCaptain, and I fed your men\nas I promised.{page_break}I do not recall offering\nto return it.{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainVoice"
+msgid "13807"
+msgstr "Then I'll tell them myself.\nThey know my voice.{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainDifficulty"
+msgid "13808"
+msgstr "Yes. That is precisely\nthe difficulty.{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainGaret"
+msgid "13809"
+msgstr "Move! She just killed\nyour captain!{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainSoldier"
+msgid "13810"
+msgstr "Our wounded are in her\nwagons! Please! If she\nleaves, they die!{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainMia"
+msgid "13811"
+msgstr "Isaac, he's still\nbreathing. Help me!{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainLast"
+msgid "13812"
+msgstr "Their names... She never\nasked... their names...{end_wait}"
+
+
+msgctxt "MsgWeyardCaptainChoice"
+msgid "13813"
+msgstr "You chose the dying man\nover the guilty one.{page_break}I had wondered whether\nyou would.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallLoad"
+msgid "13814"
+msgstr "Load the wagons. We leave\nbefore the tide turns.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallOrders"
+msgid "13815"
+msgstr "You have your orders, and\nthey bear your captain's\nseal.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallBuried"
+msgid "13816"
+msgstr "He's dead, ma'am.\nWe buried him.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallBors"
+msgid "13817"
+msgstr "Bors. That's my name.\nYou never asked.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallWounded"
+msgid "13818"
+msgstr "Your wounded eat because\nI allow it.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallTable"
+msgid "13819"
+msgstr "They ate at my table last\nnight. They'll eat there\nagain.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallIodem"
+msgid "13820"
+msgstr "Every post has new orders.\nLord Babi's seal, and my\nown hand.{page_break}Your papers open no doors,\nmadam.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallMany"
+msgid "13821"
+msgstr "I was once undone by a\nhandful of people. I\nresolved never again to{page_break}overlook the few. It did\nnot occur to me to count\nthe many.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallSeal"
+msgid "13822"
+msgstr "Leave the seal.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallLittle"
+msgid "13823"
+msgstr "You did very little here,\nboy. You should find that\nmore alarming than I do.{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallGaret"
+msgid "13824"
+msgstr "What's that supposed\nto mean?{end_wait}"
+
+
+msgctxt "MsgWeyardDownfallIvan"
+msgid "13825"
+msgstr "That they didn't need us.\nI think it frightened her.{end_wait}"
+
+msgctxt "MsgEnemyCisternBeast"
+msgid "13826"
+msgstr "Cistern Beast"
+
+msgctxt "MsgAqueductGuardianChains"
+msgid "13827"
+msgstr "Chains scrape the stone\nbehind the door.{end_wait}"
+
+msgctxt "MsgAqueductGuardianGaret"
+msgid "13828"
+msgstr "Something's in there.{end_wait}"
+
+msgctxt "MsgAqueductGuardianIvan"
+msgid "13829"
+msgstr "It's afraid. It has never\nheard the water stop.{end_wait}"
+
+msgctxt "MsgAqueductGuardianChoice"
+msgid "13830"
+msgstr "Open the door?{end_wait}"
+
+msgctxt "MsgAqueductGuardianGone"
+msgid "13831"
+msgstr "The beast drags itself to\nthe open channel. The\nwater carries it out.{end_wait}"
+
+msgctxt "MsgAqueductGuardianMia"
+msgid "13832"
+msgstr "They chained it here to\nguard the water.{end_wait}"
+
+msgctxt "MsgAqueductGuardianGaretAfter"
+msgid "13833"
+msgstr "And then they left it.{end_wait}"
+
+msgctxt "MsgAqueductSecondRecord"
+msgid "13834"
+msgstr "The fields below dried\nin the second summer.\nWe watched from the wall.{page_break}Our cisterns stayed full.\nOur neighbours left.\nSome never reached the road.{page_break}We kept the water\nand lost the valley.\nOpen the gates, if you can.{end_wait}"

@@ -28,7 +28,7 @@ int xp(int level,int base,int rnd){struct Unit u={(u8)level};u16 reward=base;rol
 
 
 def test_actual_profiles_and_sarah_override():
-    d=pf.load(); assert len(d['reward_profiles'])==183
+    d=pf.load(); assert len(d['reward_profiles'])==len(d['enemies'])>=183
     assert d['reward_profiles'][178]['normal']['xp_each']==4200
     assert d['reward_profiles'][178]['djinn_bonus']['coins']==[2925,2925]
     assert [(s['coins'],s['xp_each']) for s in d['sarah_stages']]==[(150,240),(500,780),(900,1560),(1500,2700)]

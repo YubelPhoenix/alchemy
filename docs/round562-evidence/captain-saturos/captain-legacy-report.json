@@ -1,0 +1,418 @@
+{
+  "scenario": "R562 captain legacy in-town fallback",
+  "rom_sha256": "2c3e344ef82b45265c6e21968aee411aa8773dd78674e7751854533d74c1acda",
+  "elf_sha256": "b993960ea18cd59ac653eef85bd5e9fc07829072803c49d48f1398f0316853aa",
+  "scenario_sha256": "1e23d528f923d1256d439d18c28d4e92b47cce25fd2aca48b79f1d49f9c5fdd5",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      240,
+      416
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8",
+      "0x1",
+      "0x2",
+      "0x3"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xa1a",
+      "0xa1b",
+      "0xa38"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "flags": {
+            "0xa1d": 0
+          },
+          "actor_xz": {
+            "26": [
+              216,
+              416
+            ],
+            "27": [
+              200,
+              416
+            ]
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1d": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 626,
+        "x": 240.0,
+        "y": 0.0,
+        "z": 416.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true,
+      "actor_xz": {
+        "26": [
+          216.0,
+          416.0
+        ],
+        "27": [
+          200.0,
+          416.0
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.12,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 736,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 26,
+        "voice_sound": 284,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa1d": 1
+          }
+        },
+        "max": 65,
+        "wait": 1.1,
+        "hold": 0.16,
+        "shots": true
+      },
+      "presses": 19
+    },
+    {
+      "i": 5,
+      "step": {
+        "free": true,
+        "max": 15,
+        "wait": 0.7,
+        "reject_menu": true
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xa1d": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1d": 1
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 2197,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 57152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xa1d",
+            "0xa1a",
+            "0xa1b",
+            "0xa38"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-7.png",
+      "file_saved": "save-done-7.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "ec8a7ef75139f6e5f82f2b409e499773ddb7cd11813a3568fc947fbb6fdd045a",
+        "after_sha256": "22953f8deefb8005366bae8fde0fe6098ecfbb5f7244e3ada2827ee13371bea5",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              6,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "ec8a7ef75139f6e5f82f2b409e499773ddb7cd11813a3568fc947fbb6fdd045a"
+        },
+        "file": "native-save-7.sav"
+      },
+      "saved_file": {
+        "scene": 178,
+        "flags": {
+          "0xa1d": 1,
+          "0xa1a": 0,
+          "0xa1b": 0,
+          "0xa38": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "22953f8deefb8005366bae8fde0fe6098ecfbb5f7244e3ada2827ee13371bea5",
+      "state": {
+        "flags": {},
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 57152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "flags": {
+            "0xa1d": 1,
+            "0xa1a": 0,
+            "0xa1b": 0,
+            "0xa38": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1a": 0,
+          "0xa1b": 0,
+          "0xa1d": 1,
+          "0xa38": 0
+        },
+        "scene": 178,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 627,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 57152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "execution-continue"
+      },
+      "file": "execution-continue.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/r562-evidence/captain/legacy.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 178,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 578,
+    "x": 240.0,
+    "y": 0.0,
+    "z": 416.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 10,
+    "state": {
+      "flags": {},
+      "scene": 178,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 627,
+      "x": 248.0,
+      "y": 0.0,
+      "z": 424.0,
+      "facing": 57152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "be0c5a2b4baa4035bc3c5f8e00704170b2ee3a1795dbd81af7aa9cf2135ade7d",
+    "inputs": 118
+  }
+}

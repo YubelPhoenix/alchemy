@@ -255,6 +255,7 @@ static void Northroad_MoonlightFirstArrival(void) {
 }
 
 
+#include "nythera_story.inc"
 #include "nythera_scene_tables.inc"
 #include "nythera_dispatch.inc"
 

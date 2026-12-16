@@ -38,7 +38,7 @@ def test_every_building_keeps_every_pixel(built):
                 want = set()
                 for li in ((1,) if cell in sign else (1, 2)):
                     want |= drawn(tla_moonlight.metatile(village, li, *cell), lambda e: viewer.tile_pixels(village['art'], village['header'][7 + li] * 512 + (e & 1023), e))
-                assert want <= drawn(cv.cells[2][dy + yy][dx + xx], mine), (name, cell)
+                assert want <= drawn(cv.cells[1][dy + yy][dx + xx], mine) | drawn(cv.cells[2][dy + yy][dx + xx], mine), (name, cell)
 
 
 def test_budget_and_reach(built):
@@ -103,3 +103,19 @@ def test_first_meeting_plan_walks_only_open_ground(built):
     assert ns.check(m, plan) == []
     plan['beats'][0]['to'] = [8, 792]                                  # into the west wall
     assert ns.check(m, plan)
+
+
+def test_nothing_underfoot_or_behind_is_drawn_over_a_person(built):
+    """December 15: Isaac lost his body on the entrance stair, because stair stones, bridge decks and walls sat on the front layer."""
+    cv, *_ = built
+    for sx, lip, hi, _ in nb.STAIRS:
+        lip = lip if lip is not None else next(l for h, l in nb.LIPS[sx] if h == hi)
+        for x in (sx, sx + 1):
+            assert not any(any(cv.cells[2][lip + 1 + k][x]) for k in range(3)), ('stair', x, lip)
+        assert any(cv.cells[1][lip + 3][sx])                           # the last step's stones, still there
+    for y in nb.BRIDGES.values():
+        for x in range(nb.RIVER - 6, nb.RIVER + 1):
+            assert any(cv.cells[1][y + 2][x]) and not any(cv.cells[2][y + 2][x]), ('deck', x, y)
+    for name, (x, y) in nb.doors().items():                            # the wall behind whoever stands at a door
+        row = y if name == 'meeting_house' else y - 1
+        assert not any(cv.cells[2][row][x]), name

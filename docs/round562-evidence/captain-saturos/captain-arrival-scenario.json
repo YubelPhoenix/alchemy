@@ -1,0 +1,119 @@
+{
+  "name": "R562 mandatory captain actual world-map entrance (seeded prior briefing)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 20,
+    "xz": [
+      5996,
+      2936
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xa1a",
+      "0xa1b",
+      "0xa38"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "world-start"
+    },
+    {
+      "press": "UP",
+      "hold": 1.0,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "open",
+        "flags": {
+          "0xa1d": 0
+        }
+      }
+    },
+    {
+      "shot": "automatic-start"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa1d": 1
+        }
+      },
+      "press": "A",
+      "max": 60,
+      "wait": 1.2,
+      "hold": 0.12,
+      "shots": true
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa1d": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "z": {
+          "min": 428, "max": 500
+        },
+        "flags": {
+          "0xa1d": 1
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa1d"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xa1d": 1
+        }
+      }
+    },
+    {
+      "shot": "continue"
+    }
+  ]
+}

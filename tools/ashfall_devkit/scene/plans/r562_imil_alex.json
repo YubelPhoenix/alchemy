@@ -1,0 +1,13 @@
+{
+  "name": "Imil_AlexHistory",
+  "doc": "Approved Draft 2; inserted into existing enclosing native event, which owns lock and transition.",
+  "actors": [
+    "ACTOR_OLD_WOMAN"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_OLD_WOMAN",
+      "msg": "MsgWeyardImilAlexHistory"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ def test_maintenance_export(tmp_path):
     root=o.legacy.t.ROOT
     installed=root/'games/tbs/src/map/fab_observatory_ascent'
     for name in ('map.txt','map.s','metatiles.tsv','shapes.tsv','palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png'):
-        assert (installed/name).read_bytes()==(tmp_path/name).read_bytes(),name
+        assert __import__('same_file').same(installed/name,tmp_path/name),name
     assert (root/'games/tbs/src/scene/observatory_maintenance.inc').read_bytes()==(tmp_path/'observatory_maintenance.inc').read_bytes()
     layers=o.m.parse_grid((tmp_path/'map.txt').read_text(),o.W,o.H)
     def attr(x,y):return layers[0][y*o.W+x][1:]

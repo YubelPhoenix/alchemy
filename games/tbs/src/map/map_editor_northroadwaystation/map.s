@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_EditorNorthroadWaystation
 Field_EditorNorthroadWaystation:
-	map_header 0, 0, 60, 52, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 62, 60, 3, 2, 1, 1, 1, 1, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 60, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 52, 16, 16, 0, 0, 255, 255
+	map_layer 62, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 60, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorNorthroadWaystation, .LField_EditorNorthroadWaystation_METATILES
 	map_offset Field_EditorNorthroadWaystation, .LField_EditorNorthroadWaystation_SHAPES
 	map_offset Field_EditorNorthroadWaystation, .LField_EditorNorthroadWaystation_GRID

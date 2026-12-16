@@ -1,0 +1,1 @@
+{"scenario": "R562 Aja mandatory downfall and original farewell", "ok": false, "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x0'}"} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

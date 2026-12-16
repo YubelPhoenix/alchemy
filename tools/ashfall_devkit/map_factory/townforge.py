@@ -3,6 +3,7 @@
 
     python3 townforge.py town TOWN.json [--out DIR] [--seed N]       exterior + interior specs, integration plan
     python3 townforge.py preview TOWN.json --png P [--seed N]        render the exterior (no files written)
+    python3 townforge.py settlement SPEC.json --out DIR --best N    detached land-first settlement candidate
     python3 townforge.py combine TOWN.json DUNGEON.json --out DIR    both, linked, in one integration plan
     python3 townforge.py tour GEN --town ID --dungeon ID --out S.json the runner scenario that plays it (after integrate)
 
@@ -1021,9 +1022,23 @@ def main(argv=None):
     v.add_argument('--try-seeds', nargs='+', type=int, help='ordered diagnostic seed candidates (max 16; first feasible plan)')
     tr = sub.add_parser('tour'); tr.add_argument('gen'); tr.add_argument('--town', required=True); tr.add_argument('--dungeon', required=True)
     tr.add_argument('--prefix', default='Northroad'); tr.add_argument('--out', required=True)
+    organic = sub.add_parser('settlement', help='land-first detached candidate; never modifies game files')
+    organic.add_argument('spec', type=Path)
+    organic.add_argument('--out', type=Path, required=True)
+    organic.add_argument('--seed', type=int)
+    organic.add_argument('--best', type=int, default=0)
+    organic.add_argument('--map', action='store_true')
     c = sub.add_parser('combine'); c.add_argument('town'); c.add_argument('dungeon'); c.add_argument('--out', required=True)
     c.add_argument('--id', default='forge_demo')
     a = ap.parse_args(argv)
+    if a.cmd == 'settlement':
+        import settlement
+        args = [str(a.spec), '--out', str(a.out), '--best', str(a.best)]
+        if a.seed is not None:
+            args.extend(['--seed', str(a.seed)])
+        if a.map:
+            args.append('--map')
+        return settlement.main(args)
     if a.cmd == 'tour':
         sc = tour(a.gen, a.town, a.dungeon, a.prefix, a.out)
         print(json.dumps(dict(scenario=a.out, steps=len(sc['steps'])), indent=1)); return 0

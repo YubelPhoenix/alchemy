@@ -3713,6 +3713,26 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 440,
         .experience = 520,
     },
+    // Row 189: the Cistern Beast, the Sunken Aqueduct's optional guardian. It
+    // keeps a rhythm the player can learn: Spasm (490) is the warning, Deluge
+    // (35) follows. Weak to Mars. Estimated balance, no battle run yet.
+    {
+        .name = "              ",
+        .level = 19,
+        .hp = 1700,
+        .pp = 160,
+        .atk = 200,
+        .def = 50,
+        .agi = 66,
+        .luck = 12,
+        .turns = 1,
+        .elementPreset = 24,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {ABILITY_ATTACK, 424, 490, 35, ABILITY_ATTACK, ABILITY_ATTACK, 490, 35},
+        .coins = 900,
+        .experience = 350,
+    },
     {
         .name = "\xff",
     },

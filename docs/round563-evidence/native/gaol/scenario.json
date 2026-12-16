@@ -1,0 +1,44 @@
+{
+  "name": "R563 wall visibility gaol",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      152,
+      56
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention",
+        "near": [
+          152,
+          56,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "north-wall"
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.3
+    },
+    {
+      "shot": "against-wall"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolDetention"
+      }
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+ "spec": {
+  "id": "eldermere_candidate",
+  "profile": "farming",
+  "kit": "bilibin",
+  "size": [
+   38,
+   36
+  ],
+  "seed": 0,
+  "tune": {
+   "houses": 4.6,
+   "plots": 3
+  }
+ },
+ "seed": 0,
+ "doors": [
+  {
+   "kind": "house",
+   "building": "gable_house",
+   "at": [
+    26,
+    20
+   ]
+  },
+  {
+   "kind": "house",
+   "building": "tall_house",
+   "at": [
+    8,
+    25
+   ]
+  },
+  {
+   "kind": "shop",
+   "building": "shop",
+   "at": [
+    14,
+    11
+   ]
+  },
+  {
+   "kind": "house",
+   "building": "cottage",
+   "at": [
+    32,
+    16
+   ]
+  },
+  {
+   "kind": "inn",
+   "building": "inn",
+   "at": [
+    29,
+    31
+   ]
+  }
+ ],
+ "people": [
+  {
+   "role": "elder",
+   "at": [
+    15,
+    20
+   ],
+   "face": "EAST",
+   "why": "resting by the well"
+  },
+  {
+   "role": "guard",
+   "at": [
+    27,
+    32
+   ],
+   "face": "SOUTH",
+   "why": "watching the way in"
+  },
+  {
+   "role": "merchant",
+   "at": [
+    16,
+    11
+   ],
+   "face": "WEST",
+   "why": "minding the shop"
+  },
+  {
+   "role": "traveller",
+   "at": [
+    25,
+    32
+   ],
+   "face": "NORTH",
+   "why": "arriving at the inn"
+  },
+  {
+   "role": "child",
+   "at": [
+    16,
+    22
+   ],
+   "face": "WEST",
+   "why": "playing on the green"
+  },
+  {
+   "role": "child",
+   "at": [
+    18,
+    21
+   ],
+   "face": "WEST",
+   "why": "playing on the green"
+  }
+ ],
+ "yards": [
+  {
+   "house": "gable_house",
+   "stores": 3,
+   "full": true
+  },
+  {
+   "house": "tall_house",
+   "stores": 0,
+   "full": true
+  },
+  {
+   "house": "shop",
+   "stores": 3,
+   "full": true
+  },
+  {
+   "house": "cottage",
+   "stores": 0,
+   "full": true
+  },
+  {
+   "house": "inn",
+   "stores": 2,
+   "full": true
+  }
+ ],
+ "stairs": [
+  [
+   4,
+   0,
+   12
+  ],
+  [
+   21,
+   0,
+   11
+  ],
+  [
+   32,
+   1,
+   23
+  ],
+  [
+   12,
+   1,
+   25
+  ]
+ ],
+ "entry": [
+  26,
+  35
+ ],
+ "notes": [
+  "5 of 6 houses fit",
+  "no room for orchard"
+ ],
+ "evidence": "STATIC"
+}

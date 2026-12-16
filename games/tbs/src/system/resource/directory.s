@@ -725,6 +725,7 @@ Resource_DirectoryTable:
 	resource Tileset_FabGaolDetentionPalette, Tileset_FabGaolDetentionPalette
 	resource Tileset_FabGaolDetentionTilesA, Tileset_FabGaolDetentionTilesA
 	resource Overlay557, Resource_Overlay557
+	resource Tileset_EditorOssuaryPalette, Tileset_EditorOssuaryPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

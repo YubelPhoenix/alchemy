@@ -1024,7 +1024,12 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre052, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre042, ACTOR_RIFT_MYSTERY);
   Event_WaitFrames(30);
-  UmbralRift_Say(MsgDarkRiftPre047, ACTOR_MIA);
+  // Only the revised Mercury reunion establishes this fact on-screen.
+  // Legacy saves retain the original question rather than assume knowledge.
+  if (GameFlag_Get(FLAG_WEYARD_ALEX_DISCLOSED))
+    UmbralRift_Say(MsgWeyardRiftAlexFriend, ACTOR_MIA);
+  else
+    UmbralRift_Say(MsgDarkRiftPre047, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftPre048, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre049, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre050, ACTOR_RIFT_MYSTERY);

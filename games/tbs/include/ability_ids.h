@@ -11,6 +11,7 @@ enum AbilityId {
   ABILITY_GROWTH = 0x0c,
   ABILITY_FROST = 0x18,
   ABILITY_DOUSE = 0x21,
+  ABILITY_SPASM = 0x1ea, ///< Cistern Beast warning; native self-heal animation.
   ABILITY_WHIRLWIND = 0x4e,
   ABILITY_PLY = 0x5d,
   ABILITY_PSY_DRAIN = 0x7e, ///< Psynergy that costs no PP

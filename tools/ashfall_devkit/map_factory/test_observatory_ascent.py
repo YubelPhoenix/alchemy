@@ -9,11 +9,12 @@ def test_ascent_regeneration(tmp_path):
     report=a.build(tmp_path)
     installed=a.t.ROOT/'games/tbs/src/map/fab_observatory_ascent'
     for name in ('map.s','map.txt','metatiles.tsv','shapes.tsv','palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png'):
-        historical = {'map.s': 'b2ee59c42fffd5eb1aa8b43d9db274b712a0d3f83f97ffca9528d81fb3aaa317', 'map.txt': '861ede35ca5552e80b558a41276ce1ca55aafeca06a27bb61d8b2e89f3723bcb', 'tiles_a.png': '74e6c4d426bc959f613003a4deb96f2bd3074d91992a01c626ac0495f0b34052', 'metatiles.tsv': '3ee3358a2e0995874343428773ab1ba243a9365facb79a03a1ba4c167da6b7ef'}
+        historical = {'map.s': 'b2ee59c42fffd5eb1aa8b43d9db274b712a0d3f83f97ffca9528d81fb3aaa317', 'map.txt': '861ede35ca5552e80b558a41276ce1ca55aafeca06a27bb61d8b2e89f3723bcb', 'tiles_a.png': '628f6a9960f1599e34e488f35a02843691345e1f15225b22d25ca09baf0abb3b', 'metatiles.tsv': '3ee3358a2e0995874343428773ab1ba243a9365facb79a03a1ba4c167da6b7ef'}
         if name in historical:
-            assert hashlib.sha256((tmp_path/name).read_bytes()).hexdigest()==historical[name],name
+            data=__import__('PIL.Image').Image.open(tmp_path/name).tobytes() if name.endswith('.png') else (tmp_path/name).read_bytes()      # pixels: PNG packing varies
+            assert hashlib.sha256(data).hexdigest()==historical[name],name
         else:
-            assert (installed/name).read_bytes()==(tmp_path/name).read_bytes(),name
+            assert __import__('same_file').same(installed/name,tmp_path/name),name
     assert report['height_pixels']==32
     assert report['tiles']['unresolved_tile_words']==0
     assert report['tiles']['tiles']<=1024 and report['tiles']['palette_rows']<=14

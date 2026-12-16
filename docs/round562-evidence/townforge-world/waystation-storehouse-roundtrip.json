@@ -1,0 +1,550 @@
+{
+  "scenario": "R562 Waystation raised exterior: gate to storehouse and return",
+  "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+  "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+  "scenario_sha256": "cdaf756ecf9fc4ed2ab6cf5e45629d486ac5aa6d6bd081dfdb06bf1f5aaa874a",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      280,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa82",
+      "0xa83",
+      "0xab6",
+      "0xab7",
+      "0xab8"
+    ],
+    "coins": 0
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            280,
+            456,
+            8
+          ],
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 456.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "gate"
+      },
+      "file": "gate.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "walk_to": [
+          440,
+          216
+        ],
+        "map": "map_editor_northroadwaystation",
+        "avoid": [
+          [
+            296,
+            200
+          ],
+          [
+            408,
+            232
+          ],
+          [
+            344,
+            312
+          ],
+          [
+            216,
+            440
+          ],
+          [
+            344,
+            408
+          ],
+          [
+            312,
+            312
+          ],
+          [
+            232,
+            200
+          ],
+          [
+            424,
+            216
+          ],
+          [
+            360,
+            408
+          ]
+        ],
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tol": 5,
+        "budget": 80,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "route": {
+        "cells": 26,
+        "waypoints": [
+          [
+            296,
+            456
+          ],
+          [
+            296,
+            328
+          ],
+          [
+            328,
+            328
+          ],
+          [
+            328,
+            296
+          ],
+          [
+            440,
+            296
+          ],
+          [
+            440,
+            216
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1478,
+        "x": 435.98851013183594,
+        "y": 0.0,
+        "z": 220.4471435546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          280,
+          456
+        ],
+        [
+          225,
+          291,
+          456
+        ],
+        [
+          225,
+          291,
+          456
+        ],
+        [
+          225,
+          291,
+          421
+        ],
+        [
+          225,
+          291,
+          387
+        ],
+        [
+          225,
+          291,
+          352
+        ],
+        [
+          225,
+          291,
+          336
+        ],
+        [
+          225,
+          291,
+          331
+        ],
+        [
+          225,
+          291,
+          331
+        ],
+        [
+          225,
+          317,
+          330
+        ],
+        [
+          225,
+          323,
+          330
+        ],
+        [
+          225,
+          323,
+          330
+        ],
+        [
+          225,
+          323,
+          306
+        ],
+        [
+          225,
+          323,
+          300
+        ],
+        [
+          225,
+          323,
+          300
+        ],
+        [
+          225,
+          336,
+          300
+        ],
+        [
+          225,
+          336,
+          300
+        ],
+        [
+          225,
+          336,
+          300
+        ],
+        [
+          225,
+          336,
+          300
+        ],
+        [
+          225,
+          336,
+          300
+        ],
+        [
+          225,
+          336,
+          287
+        ],
+        [
+          225,
+          370,
+          287
+        ],
+        [
+          225,
+          405,
+          287
+        ],
+        [
+          225,
+          429,
+          287
+        ],
+        [
+          225,
+          436,
+          287
+        ],
+        [
+          225,
+          436,
+          292
+        ],
+        [
+          225,
+          436,
+          292
+        ],
+        [
+          225,
+          436,
+          257
+        ],
+        [
+          225,
+          436,
+          228
+        ],
+        [
+          225,
+          436,
+          220
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "door-approach"
+      },
+      "file": "door-approach.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "UP",
+        "hold": 0.65,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadStorehouse"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 227,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1646,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "interior"
+      },
+      "file": "interior.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "walk_to": [
+          136,
+          232
+        ],
+        "tol": 5,
+        "budget": 45,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 3,
+        "sequence_result": 0,
+        "frame": 1689,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          227,
+          136,
+          184
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            440,
+            216,
+            12
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 3,
+        "sequence_result": 0,
+        "frame": 1766,
+        "x": 440.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "returned"
+      },
+      "file": "returned.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall562/tools/ashfall_devkit/runner/scenarios/r562/waystation-storehouse-roundtrip.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 225,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 280.0,
+    "y": 0.0,
+    "z": 456.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 10,
+    "state": {
+      "flags": {},
+      "scene": 225,
+      "entrance": 3,
+      "sequence_result": 0,
+      "frame": 1766,
+      "x": 440.0,
+      "y": 0.0,
+      "z": 216.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "7a534bce937a4d486e7faabc5a31a188c2b1aefa0afad0121ba057c8b813ecd9",
+    "inputs": 84
+  }
+}

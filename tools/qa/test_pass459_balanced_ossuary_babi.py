@@ -23,7 +23,9 @@ def test_ossuary_encounter_preserves_gameplay_and_new_art_is_reserved():
 def test_crypt_cells_and_routes():
  p='games/tbs/src/map/map_editor_ossuaryvault/map.txt';before=mapfab.viewer.grid(old(p))[1];after=mapfab.viewer.grid(read(p))[1];s=mapfab.Source.get('map_editor_ossuaryvault');assert (s.W,s.H)==(34,20)
  allowed={(y+oy)*128+x+ox for ox,oy in [(0,0),(34,0),(0,20)] for x in range(26,29) for y in range(13,15)}
- assert {i for i,(a,b) in enumerate(zip(before,after)) if a!=b}<=allowed
+ # The December 15 rebuild redraws the room; behaviour and shape changed only where four empty strips were opened.
+ opened={4*128+x for x in (10,14,24,29)}
+ assert {i for i,(a,b) in enumerate(zip(before,after)) if a[1:]!=b[1:]}<=allowed|opened and all(after[i][1:]==(0,0) for i in opened)
  assert s.cell(0,27,14)[1:]==(57,2)
  seen,_=sim.reach(core.Map(ROOT,'Field_EditorOssuaryVault'),[(6,18)])
  assert all((x,y) in seen for y in range(s.H) for x in range(s.W) if s.cell(0,x,y)[1]==0)

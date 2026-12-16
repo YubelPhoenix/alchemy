@@ -1,0 +1,311 @@
+{
+  "scenario": "R562 mandatory captain actual world-map entrance (seeded prior briefing)",
+  "rom_sha256": "2c3e344ef82b45265c6e21968aee411aa8773dd78674e7751854533d74c1acda",
+  "elf_sha256": "b993960ea18cd59ac653eef85bd5e9fc07829072803c49d48f1398f0316853aa",
+  "scenario_sha256": "18e9867cdb2e57d6f02273e5e8d51595290fb507fdb4e4a7c1c47d055b751e09",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 20,
+    "xz": [
+      5996,
+      2936
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9b8"
+    ],
+    "clear": [
+      "0x9a7",
+      "0xa1d",
+      "0xa1a",
+      "0xa1b",
+      "0xa38"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "world-start"
+      },
+      "file": "world-start.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 1.0,
+        "wait": 2
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "dialogue": "open",
+          "flags": {
+            "0xa1d": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1d": 0
+        },
+        "scene": 178,
+        "entrance": 20,
+        "sequence_result": 0,
+        "frame": 820,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 284
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "automatic-start"
+      },
+      "file": "automatic-start.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "until": {
+          "flags": {
+            "0xa1d": 1
+          }
+        },
+        "press": "A",
+        "max": 60,
+        "wait": 1.2,
+        "hold": 0.12,
+        "shots": true
+      },
+      "presses": 19
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 5
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "scene": "SceneId_Lalivero",
+          "flags": {
+            "0xa1d": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1d": 1
+        },
+        "scene": 178,
+        "entrance": 20,
+        "sequence_result": 0,
+        "frame": 2617,
+        "x": 248.0,
+        "y": 0.0,
+        "z": 424.0,
+        "facing": 57152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.4,
+        "wait": 0.3
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Lalivero",
+          "z": {
+            "min": 428,
+            "max": 500
+          },
+          "flags": {
+            "0xa1d": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa1d": 1
+        },
+        "scene": 2,
+        "entrance": 30,
+        "sequence_result": 0,
+        "frame": 2644,
+        "x": 5996.0,
+        "y": 0.0,
+        "z": 2930.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": false,
+      "file": "FAIL-9.png",
+      "bad": [
+        "scene 2 != SceneId_Lalivero(178)",
+        "z=2930.0 not in [428,500]"
+      ]
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r562-evidence/captain/arrival-banner.json",
+  "status": "failed",
+  "current_step": {
+    "index": 9,
+    "step": {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "z": {
+          "min": 428,
+          "max": 500
+        },
+        "flags": {
+          "0xa1d": 1
+        }
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 2644,
+      "x": 5996.0,
+      "y": 0.0,
+      "z": 2930.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 2,
+    "entrance": 20,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 5996.0,
+    "y": 0.0,
+    "z": 2936.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 2,
+      "entrance": 30,
+      "sequence_result": 0,
+      "frame": 2644,
+      "x": 5996.0,
+      "y": 0.0,
+      "z": 2930.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "expect: scene 2 != SceneId_Lalivero(178); z=2930.0 not in [428,500]"
+}

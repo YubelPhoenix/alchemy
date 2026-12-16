@@ -1,0 +1,28 @@
+{
+  "name": "WorldMap_menardi_retreat",
+  "doc": "Dialogue and facing contract for existing world-map event; native world-map geometry, zoom, battle and warp are not modeled.",
+  "actors": [
+    "ACTOR_MIA",
+    "ACTOR_WM_MENARDI",
+    "ACTOR_WM_JENNA",
+    "ACTOR_WM_FELIX"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_WM_MENARDI",
+      "msg": "MsgDarkAerieMenardiRetreat"
+    },
+    {
+      "face": "ACTOR_WM_MENARDI",
+      "toward": "ACTOR_WM_FELIX"
+    },
+    {
+      "face": "ACTOR_WM_FELIX",
+      "toward": "ACTOR_WM_MENARDI"
+    },
+    {
+      "say": "ACTOR_WM_MENARDI",
+      "msg": "MsgDarkAerieMenardiTakes"
+    }
+  ]
+}

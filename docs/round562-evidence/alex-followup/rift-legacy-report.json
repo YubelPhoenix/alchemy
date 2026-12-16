@@ -1,0 +1,305 @@
+{
+  "scenario": "R562 rift-legacy",
+  "rom_sha256": "6ebab6c60dc43e8a684a7ea0b5b413da61569d70ffa0358b94fa36aa4f9102a3",
+  "elf_sha256": "0c248c6c1e2d10f33207aa7fbc2e34254e24b99f25a4966bd76f85a46dc09098",
+  "scenario_sha256": "b741f0646c0e3bf4d64027746774b6c3809d768ba9326ab8c6b96c50efce314d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      376,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa0e"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c",
+      "0xa02",
+      "0xa01",
+      "0xbe7"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "expect": {
+          "scene": "SceneId_UmbralThrone"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 201,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 703,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "audience"
+      },
+      "file": "audience.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          376,
+          168
+        ],
+        "tol": 5,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 201,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 743,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          201,
+          376,
+          184
+        ],
+        [
+          201,
+          376,
+          173
+        ],
+        [
+          201,
+          376,
+          171
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "dais-approach"
+      },
+      "file": "dais-approach.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 201,
+        "entrance": 0,
+        "sequence_result": 0,
+        "frame": 800,
+        "x": 343.61985778808594,
+        "y": 0.0,
+        "z": 148.09226989746094,
+        "facing": 50496,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 9,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "dialogue"
+      },
+      "file": "dialogue.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "or_battle": true,
+        "max": 160,
+        "wait": 0.65,
+        "shots": true
+      },
+      "presses": 112,
+      "battle_started": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 389,
+          "sequence_result": 0,
+          "flags": {
+            "0xa0c": 1,
+            "0x8dc": 0,
+            "0xa01": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8dc": 0,
+          "0xa01": 0,
+          "0xa0c": 1
+        },
+        "scene": 510,
+        "entrance": 389,
+        "sequence_result": 0,
+        "frame": 5943,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r562-evidence/alex-followup/rift-legacy.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 201,
+    "entrance": 0,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 376.0,
+    "y": 0.0,
+    "z": 184.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {
+        "0x8dc": 0,
+        "0xa01": 0,
+        "0xa0c": 1
+      },
+      "scene": 510,
+      "entrance": 389,
+      "sequence_result": 0,
+      "frame": 5943,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "c282313a5132201203501750ac0326fcec92a642a296b50fa0e6e59c3eeaf899",
+    "inputs": 262
+  }
+}

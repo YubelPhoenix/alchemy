@@ -191,6 +191,9 @@ select_again:
       else if (failedChoices != 0 &&
                unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN)
         selection = 2;
+      else if (failedChoices != 0 &&
+               unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST)
+        selection = 0; // Attack without consuming another warning-cycle slot.
       else if (failedChoices != 0 && sarahVault)
         selection = 0; // Legal basic attack; keep the announced rhythm.
       else
@@ -385,7 +388,13 @@ select_again:
     switch (targetMode) {
     case ABILITY_TARGET_ALLIES:
     case ABILITY_TARGET_SELF:
-      allyTarget = BattleAI_ChooseTarget(request->unitId, ability);
+      // Spasm is the Beast's warning, not merely a useful self-heal.
+      // Preserve the warning even when the party has dealt no damage.
+      if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CISTERN_BEAST &&
+          abilityId == ABILITY_SPASM)
+        allyTarget = Battle_FindTaggedSlotByValue(request->unitId);
+      else
+        allyTarget = BattleAI_ChooseTarget(request->unitId, ability);
       if (allyTarget == TARGET_PICK_SIDE_EMPTY) {
         allyIsParty = 0;
         if (request->unitId <= (u32)ALLY_MAX)

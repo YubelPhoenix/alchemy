@@ -1,0 +1,70 @@
+{
+  "round": 562,
+  "status": "open diagnostic candidate",
+  "base_tree": "7215c41940c2a34213a61b564351e9f90af8ba42",
+  "native_reports": {
+    "decline": {
+      "ok": true,
+      "steps": 15,
+      "rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+      "elf_sha256": "be419b407e9bcb970463f9ea4839a58acaee22a5f1a3cf850ba655165d37868c"
+    },
+    "defeat-party": {
+      "ok": true,
+      "steps": 15,
+      "rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+      "elf_sha256": "be419b407e9bcb970463f9ea4839a58acaee22a5f1a3cf850ba655165d37868c"
+    },
+    "victory-save": {
+      "ok": true,
+      "steps": 31,
+      "rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+      "elf_sha256": "be419b407e9bcb970463f9ea4839a58acaee22a5f1a3cf850ba655165d37868c"
+    },
+    "escape": {
+      "ok": true,
+      "steps": 21,
+      "rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+      "elf_sha256": "be419b407e9bcb970463f9ea4839a58acaee22a5f1a3cf850ba655165d37868c"
+    },
+    "legacy": {
+      "ok": true,
+      "steps": 20,
+      "rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+      "elf_sha256": "be419b407e9bcb970463f9ea4839a58acaee22a5f1a3cf850ba655165d37868c"
+    }
+  },
+  "host_tests": {
+    "passed": 35,
+    "expected_failures": 2,
+    "exact_action_order_static": true
+  },
+  "allocations": {
+    "enemy": 189,
+    "formation": 427,
+    "zone": 128,
+    "clear_flag": "0xd00",
+    "pending_flag": "0xd01",
+    "message_ids": "13826\u201313834",
+    "conflicts": 0
+  },
+  "overlay": {
+    "used_bytes": 28232,
+    "free_bytes": 4536
+  },
+  "changes": [
+    "Scene imports integrated; Cistern Beast integrated with message remap and flag registration.",
+    "EN-only linker bank boundary moved 32 bytes (0x080a1880 to 0x080a18a0); remaining menu padding 0x44c.",
+    "Allow Run only for scripted formation 427; clear pending flag on defeat.",
+    "Restore Nythera returning actor conditional to FLAG_MOONLIGHT_ATTACK_SEEN."
+  ],
+  "fixture": "Seeded drained regulator entrance. Four-member roster explicitly initialized; weak fixture levels 1,1,4,10; victory uses level-30 endgame_fixture with three Djinn. Legacy uses seeded prior reward flags, not actual earned old save.",
+  "limits": [
+    "No natural campaign or natural-level balance.",
+    "No full observed eight-turn action rotation, Psy Seal or low PP test.",
+    "No connected retry after defeat or escape; weak defeat follows fixture default restart.",
+    "No complete connected gallery route or author visual approval.",
+    "Varethia terrain stack applies in isolated index but is not integrated; old-save rescue, king grave and sailing tests required.",
+    "Exact spectator commit 0d97924a76 remains unavailable; four recovered bundles were nonmatching."
+  ]
+}

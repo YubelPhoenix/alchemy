@@ -1,0 +1,23 @@
+....... [  4%]
+.....................................F.................................. [ 52%]
+.......................................................................  [100%]
+=================================== FAILURES ===================================
+________________________ test_recorded_parties_by_level ________________________
+
+data = {'defines': {'ASHFALL_SWORD_LEAP_FRAMES': 15, 'ENEMY_ANT_LION': 138, 'ENEMY_AZART_IRON_SHIELD': 132, 'ENEMY_AZART_PADD...ance 10)', 'fields': {'enemies': [51, 23, 7, 12], 'level': 2, 'rate': 35, 'weights': [12, 8, 4, 4]}, 'line': 41}, ...]}
+
+    def test_recorded_parties_by_level(data):
+        assert [p['level'] for p in bf.parties()] == sorted(p['level'] for p in bf.parties())
+        assert bf.party_for('9')['level'] == 8 and bf.party_for(99)['level'] == 35
+        for p in bf.parties():
+>           assert (Path(bf.__file__).resolve().parents[3] / p['source']).is_file()
+E           AssertionError: assert False
+E            +  where False = is_file()
+E            +    where is_file = (PosixPath('/mnt/data/ashfall-r563') / 'docs/r561-recovered/round558-evidence/party-8.json').is_file
+
+tools/ashfall_devkit/battleforge/test_battleforge.py:150: AssertionError
+=========================== short test summary info ============================
+FAILED tools/ashfall_devkit/battleforge/test_battleforge.py::test_recorded_parties_by_level - AssertionError: assert False
+ +  where False = is_file()
+ +    where is_file = (PosixPath('/mnt/data/ashfall-r563') / 'docs/r561-recovered/round558-evidence/party-8.json').is_file
+1 failed, 149 passed, 137 subtests passed in 58.73s

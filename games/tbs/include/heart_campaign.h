@@ -63,5 +63,8 @@
 #define FORMATION_KEGARE_ALTIN 425
 #define ENEMY_ROW_HEART_GONDOWAN 188
 #define FORMATION_HEART_GONDOWAN 426
-#define ENEMY_ROW_LAST ENEMY_ROW_HEART_GONDOWAN
+/* The Sunken Aqueduct's optional guardian. 421 stays reserved for the spectator duel. */
+#define ENEMY_ROW_CISTERN_BEAST 189
+#define FORMATION_CISTERN_BEAST 427
+#define ENEMY_ROW_LAST ENEMY_ROW_CISTERN_BEAST
 #endif

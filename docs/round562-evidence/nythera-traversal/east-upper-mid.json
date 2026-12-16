@@ -1,0 +1,90 @@
+{
+  "name": "R562 Nythera east-upper stair up/down mid-stair layer inspection",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 1,
+    "xz": [
+      456,
+      296
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "height": [
+          63,
+          67
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 0.05
+    },
+    {
+      "shot": "mid-ascent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.95,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "height": [
+          95,
+          99
+        ]
+      }
+    },
+    {
+      "shot": "terrace"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.9,
+      "wait": 0.05
+    },
+    {
+      "shot": "mid-descent"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.95,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "height": [
+          63,
+          67
+        ]
+      }
+    },
+    {
+      "shot": "below"
+    }
+  ]
+}

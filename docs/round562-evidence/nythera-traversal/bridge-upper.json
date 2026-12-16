@@ -1,0 +1,97 @@
+{
+  "name": "R562 Nythera bridge-upper both directions",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 1,
+    "xz": [
+      296,
+      216
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "near": [
+          296,
+          216,
+          5
+        ],
+        "height": [
+          95,
+          99
+        ]
+      }
+    },
+    {
+      "shot": "west-bank"
+    },
+    {
+      "walk_to": [
+        360,
+        216
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "shot": "mid-eastbound"
+    },
+    {
+      "walk_to": [
+        424,
+        216
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "shot": "east-bank"
+    },
+    {
+      "walk_to": [
+        360,
+        216
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "shot": "mid-westbound"
+    },
+    {
+      "walk_to": [
+        296,
+        216
+      ],
+      "tol": 5,
+      "budget": 8
+    },
+    {
+      "expect": {
+        "near": [
+          296,
+          216,
+          6
+        ],
+        "height": [
+          95,
+          99
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

@@ -468,6 +468,7 @@ static void Northroad_UpdateCaerSound(void) {
     Sound_PlaySong(CV_SOUND_CUE);
 }
 #include "capital_regional_profiles.inc"
+#include "eldermere_ambient.inc"
 
 /* R550: only kept positions inside the two new civic arcade supports need relocation.
  * Ordinary arrivals and all other saved positions retain their existing placement. */
@@ -514,15 +515,39 @@ static void Northroad_EldermereSettleKeptPosition(void) {
     MapGrid_CenterOnFollowedPoint();
 }
 
+#include "eldermere_land_settle.inc"
+
+/* A save made in the earlier Waystation may stand where there is now a tree, a wall or a cliff: put the party at the south road. */
+static void Northroad_SettleWaystation(void) {
+    struct Actor *leader;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL || MapGrid_GetMetatileBehaviorAt(0, leader->x.fixed, leader->z.fixed) != 255)
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(280), PIXELS(456));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
 s32 Northroad_Initialize(void) {
+    if (NORTHROAD_SCENE_IS(NorthroadWaystation))
+        Northroad_SettleWaystation();
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
     if (Northroad_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     QuestSepulcher_OnEnter();
     QuestHollowCrown_OnEnter();
     if (NORTHROAD_SCENE_IS(NorthroadEldermere)) {
-        Northroad_EldermereSettleKeptPosition();
+        /* Only saves predating this layout use either historical relocation mask.
+         * Mark ordinary first arrivals too, so subsequent saves keep their position. */
+        if (!GameFlag_Get(FLAG_ELDERMERE_LAND_V2)) {
+            Northroad_EldermereSettleKeptPosition();
+            Northroad_EldermereSettleLandPosition();
+            GameFlag_Set(FLAG_ELDERMERE_LAND_V2);
+        }
         Northroad_EldermereRestoreConsequence();
+        Task_AddFrame(Eldermere_UpdateAmbient, TASK_PASS_FRAME);
     }
     if (NORTHROAD_SCENE_IS(NorthroadCaerVareth)) {
         Northroad_CaerSettleArcadePosition();

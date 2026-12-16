@@ -52,6 +52,61 @@
 #define ENEMY_UNIT_FIRST 0x80
 
 
+// Mercury's solo Menardi formation alone has a temporary level floor.
+// Store only level-up fields, not inventory, Djinn, conditions or HP/PP:
+// genuine battle consumption and reward processing must remain intact.
+#define FORMATION_MERCURY_MENARDI_SOLO 382
+#define MIA_DUEL_LEVEL_FLOOR 24
+struct MiaDuelProgression {
+  u32 experience;
+  s16 baseHp, basePp;
+  u16 baseAttack, baseDefense, baseAgility;
+  u8 level, baseLuck, baseActionCount, baseHpRegen, basePpRegen;
+};
+
+static s32 MiaDuel_Begin(s32 formation, struct MiaDuelProgression *saved) {
+  struct Unit *mia;
+  if (formation != FORMATION_MERCURY_MENARDI_SOLO ||
+      gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED ||
+      GameFlag_GetFar(FLAG_LINK_BATTLE) ||
+      Party_CountMembersFar() != 1 || gSaveBlock.party[0] != MIA)
+    return 0;
+  mia = Unit_GetFar(MIA);
+  if (mia->level >= MIA_DUEL_LEVEL_FLOOR)
+    return 0;
+  saved->experience = mia->experience;
+  saved->baseHp = mia->baseHp;
+  saved->basePp = mia->basePp;
+  saved->baseAttack = mia->baseAttack;
+  saved->baseDefense = mia->baseDefense;
+  saved->baseAgility = mia->baseAgility;
+  saved->level = mia->level;
+  saved->baseLuck = mia->baseLuck;
+  saved->baseActionCount = mia->baseActionCount;
+  saved->baseHpRegen = mia->baseHpRegen;
+  saved->basePpRegen = mia->basePpRegen;
+  Unit_LevelUpToFar(MIA, MIA_DUEL_LEVEL_FLOOR);
+  Party_RestoreHpPpFar(0);
+  return 1;
+}
+
+static void MiaDuel_Restore(const struct MiaDuelProgression *saved) {
+  struct Unit *mia = Unit_GetFar(MIA);
+  mia->experience = saved->experience;
+  mia->baseHp = saved->baseHp;
+  mia->basePp = saved->basePp;
+  mia->baseAttack = saved->baseAttack;
+  mia->baseDefense = saved->baseDefense;
+  mia->baseAgility = saved->baseAgility;
+  mia->level = saved->level;
+  mia->baseLuck = saved->baseLuck;
+  mia->baseActionCount = saved->baseActionCount;
+  mia->baseHpRegen = saved->baseHpRegen;
+  mia->basePpRegen = saved->basePpRegen;
+  Unit_RefreshPsynergyFar(MIA);
+  Unit_CalculateFar(MIA);
+}
+
 s32 Battle_Run(s32 enemyGroup) {
   struct BattleCamera *camera;
   s32 *focus;
@@ -72,6 +127,8 @@ s32 Battle_Run(s32 enemyGroup) {
   UNUSED u8 unused[48]; // never used: the native frame keeps these 48 bytes
   // The fill word Dma_Fill32Cell reads its zero from.
   volatile u32 fill;
+  struct MiaDuelProgression miaProgression;
+  s32 miaBoosted = MiaDuel_Begin(enemyGroup, &miaProgression);
 
   // The battle's work areas. The actor system's sprite and layer pools
   // are taken here from EWRAM first: ActorSystem_InitializeFar's own requests
@@ -351,6 +408,11 @@ won:
         BattleMessage_WaitForAdvance();
       }
     }
+    // Award real experience against Mia's original level and growth.
+    if (miaBoosted) {
+      MiaDuel_Restore(&miaProgression);
+      miaBoosted = 0;
+    }
     Battle_AwardSpoils();
   }
   Sound_PlaySongFar(SONG_FADE_OUT_BGM);
@@ -395,6 +457,9 @@ fled:
   result = BATTLE_OUTCOME_FLED;
 
 finished:
+  // Defeat, flight and aborted battles also discard the temporary growth.
+  if (miaBoosted)
+    MiaDuel_Restore(&miaProgression);
   // Every way out: Djinn recover one step, the next battle starts normally,
   // and the per-frame sorting and the affine scanlines (block 10) go.
   BattleParty_ResetActiveRuntimeFields();

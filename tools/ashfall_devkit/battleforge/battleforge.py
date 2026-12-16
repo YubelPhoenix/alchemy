@@ -7,8 +7,10 @@
     python3 battleforge.py propose BASE LEVEL [--role regular|elite|boss] [--name NAME] [--row N]
                                                      a new enemy row scaled from a native one, as C to review
     python3 battleforge.py formation ID MEMBERS...   a formation entry as C (MEMBER = row[:min[:max]])
-    python3 battleforge.py estimate ROW --party FIXTURE.json
-                                                     a rough fight estimate against a party fixture
+    python3 battleforge.py estimate ROW --party FIXTURE.json|LEVEL
+                                                     a rough fight estimate against a party fixture, or the recorded
+                                                     party nearest that level (parties.json)
+    python3 battleforge.py levels ROW[xCOUNT]|fID ... the same fight (fID: a formation) against every recorded party, level 8 to 35
     python3 battleforge.py align [--formation ID] [--preview OUT.png [--order IDS]] [--strict]
                                                      enemy ground alignment: feet against the battle spot per
                                                      class, pose landings, back frames, formation spread
@@ -380,6 +382,39 @@ def estimate(row, party, data=None, enemy=None):
                 note='neutral landed noncritical plain hits, uniform roll assumption; no special actor/target hooks, guard, action order or native battle acceptance')
 
 
+def parties():
+    return json.loads((Path(__file__).parent / 'parties.json').read_text())['parties']
+
+
+def party_for(text):
+    """A fixture file, or a level: the recorded party nearest it (a tie takes the lower)."""
+    if not str(text).isdigit():
+        return json.loads(Path(text).read_text())
+    return min(parties(), key=lambda p: (abs(p['level'] - int(text)), p['level']))
+
+
+def formation_foes(i, data):
+    f = data['formations'][i]['fields']
+    foes = [(row, n) for row, n in zip(f.get('memberIds', ()), f.get('maximumCounts', ())) if n]
+    if not foes: raise ValueError(f'formation {i} is empty')
+    return foes
+
+
+def levels(foes, data=None):
+    """[(row, count)] against every recorded party: rounds to clear them one at a time, and the share of the party's HP
+    the first full enemy round takes. Plain attacks only, as estimate: a way to see where a fight sits, not a verdict."""
+    data = data or load()
+    if not foes or any(n < 1 for _, n in foes):
+        raise ValueError('levels needs at least one enemy')
+    out = []
+    for p in parties():
+        e = [(estimate(row, p, data), n) for row, n in foes]
+        out.append(dict(level=p['level'], heroes=len(p['members']), rounds_to_fell=round(sum(r['rounds_to_fell'] * n for r, n in e), 1),
+                        first_round_share_of_party_hp=round(sum(r['enemy_round_share_of_party_hp'] * n for r, n in e), 3),
+                        worst_single_burst=max(r['focused_burst_share'] for r, _ in e)))
+    return out
+
+
 # --------------------------------------------------------------------------- CLI
 
 def main(argv=None):
@@ -390,7 +425,8 @@ def main(argv=None):
     a.add_argument('--role', choices=list(ROLE), default='regular'); a.add_argument('--name'); a.add_argument('--row', type=int); a.add_argument('--owner', choices=list(registry.OWNERS))
     a = sub.add_parser('formation'); a.add_argument('id', type=int); a.add_argument('members', nargs='+')
     a.add_argument('--owner', choices=list(registry.OWNERS)); a.add_argument('--comment', default='Battleforge proposal'); a.add_argument('--layout', type=int)
-    a = sub.add_parser('estimate'); a.add_argument('row', type=int); a.add_argument('--party', required=True)
+    a = sub.add_parser('estimate'); a.add_argument('row', type=int); a.add_argument('--party', required=True, help='a fixture file, or a level')
+    a = sub.add_parser('levels'); a.add_argument('foes', nargs='+', help='ROW, ROWxCOUNT or fID: a formation at its fullest')
     a = sub.add_parser('turn-order'); a.add_argument('contract', type=Path)
     a = sub.add_parser('summon-state'); a.add_argument('contract', type=Path)
     a = sub.add_parser('class-state'); a.add_argument('contract', type=Path)
@@ -440,7 +476,16 @@ def main(argv=None):
             return 1
         print(formation_c(args.id, ms, args.comment, args.layout))
     elif args.cmd == 'estimate':
-        print(json.dumps(estimate(args.row, json.loads(Path(args.party).read_text()), data), indent=1))
+        print(json.dumps(estimate(args.row, party_for(args.party), data), indent=1))
+    elif args.cmd == 'levels':
+        foes = []
+        for f in args.foes:
+            if f[0] == 'f': foes += formation_foes(int(f[1:]), data)
+            else: foes.append((int(f.split('x')[0]), int((f.split('x') + ['1'])[1])))
+        print('against ' + ', '.join(f'{n} x row {row}' for row, n in foes))
+        print('party  heroes  rounds to win  HP lost in one enemy round  worst on one hero   (synthetic parties, plain attacks only)')
+        for r in levels(foes, data):
+            print(f"  {r['level']:2}      {r['heroes']}        {r['rounds_to_fell']:6}              {r['first_round_share_of_party_hp']:6.1%}                 {r['worst_single_burst']:6.1%}")
     elif args.cmd == 'turn-order':
         import turn_order
         try: print(json.dumps(turn_order.review(json.loads(args.contract.read_text())), indent=2))

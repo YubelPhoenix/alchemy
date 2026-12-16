@@ -20,11 +20,14 @@ ENEMY_ROW_MAX = 242
 VANILLA_ROWS, VANILLA_FORMATIONS = 164, 380
 OWNERS = {'ayre': dict(enemy_rows=(184, 223), formations=(422, 469)), 'claude': dict(enemy_rows=(224, 242), formations=(470, 499))}
 RESERVED_FORMATIONS = {421: ('claude', 'duel migration')}
+# Contiguous append reserved for Claude's guardian; do not fill with placeholders.
+APPEND_OWNER = {'enemy_rows': {189: 'claude'}, 'formations': {427: 'claude'}}
 SENTINEL = '\\xff'
 
 
 def _owner(kind, value):
-    return next((o for o, r in OWNERS.items() if r[kind][0] <= value <= r[kind][1]), None)
+    return APPEND_OWNER.get(kind, {}).get(value) or next(
+        (o for o, r in OWNERS.items() if r[kind][0] <= value <= r[kind][1]), None)
 
 
 def is_sentinel(entry):
@@ -35,9 +38,14 @@ def next_free(data):
     """The next unused id in each developer's range, None when it is full. Formation 421 is never offered."""
     out = {}
     for o, r in OWNERS.items():
-        a, b = r['enemy_rows']; c, d = r['formations']; rows, forms = data['enemies'], data['formations']
-        out[o] = dict(enemy_row=next((k for k in range(a, b + 1) if k >= len(rows) or not rows[k]['fields']), None),
-                      formation=next((k for k in range(c, d + 1) if k >= len(forms) or not forms[k]['fields']), None))
+        rows, forms = data['enemies'], data['formations']
+        def available(kind, entries):
+            a, b = r[kind]
+            candidates = sorted(set(range(a, b + 1)) | set(APPEND_OWNER[kind]))
+            return next((k for k in candidates if _owner(kind, k) == o and
+                         (k >= len(entries) or not entries[k]['fields'])), None)
+        out[o] = dict(enemy_row=available('enemy_rows', rows),
+                      formation=available('formations', forms))
     return out
 
 

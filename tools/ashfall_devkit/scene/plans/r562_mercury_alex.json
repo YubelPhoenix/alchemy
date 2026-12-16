@@ -1,0 +1,27 @@
+{
+  "name": "MercuryLighthouseAerie_AlexDisclosure",
+  "doc": "Approved Draft 2; inserted into existing enclosing native event, which owns lock and transition.",
+  "actors": [
+    "ACTOR_IVAN",
+    "ACTOR_SATUROS",
+    "ACTOR_GARET"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgWeyardMercuryAlexIvan"
+    },
+    {
+      "say": "ACTOR_SATUROS",
+      "msg": "MsgWeyardMercuryAlexSaturos"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardMercuryAlexGaret"
+    },
+    {
+      "say": "ACTOR_SATUROS",
+      "msg": "MsgWeyardMercuryAlexDoor"
+    }
+  ]
+}

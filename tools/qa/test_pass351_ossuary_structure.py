@@ -19,6 +19,7 @@ class Structure(unittest.TestCase):
     for xx in (x,x+1): self.assertEqual(cell(xx,y),(0,0))
    self.assertEqual(cell(x,5),(50 if x==5 else 51,0))
    for y in (3,4):self.assertEqual(cell(x,y),(255,0))
-  for x in (11,19,27):
-   for y in range(3,8): self.assertEqual(cell(x,y),(255,0))
+  for x,first in ((11,4),(19,4),(27,3)):                          # family stones stand where the dark strips were
+   for y in range(first,8): self.assertEqual(cell(x,y),(255,0))
+  for x in (11,19): self.assertEqual(cell(x,3),(0,0))
 if __name__=='__main__':unittest.main()

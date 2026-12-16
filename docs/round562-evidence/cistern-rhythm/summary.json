@@ -1,0 +1,701 @@
+{
+  "round": 562,
+  "rom_sha256": "ad552f1e369a595557bc64483338d615e89170623f4c49b767664dc75360e66a",
+  "baseline_rom_sha256": "a8886fd57557629e30600f6b39ba8dc2a759f0efbceee76ec8baca13fdd5387a",
+  "scope": "Cistern Beast only. Seeded native diagnostics, not natural progression.",
+  "expected_actions": [
+    1,
+    424,
+    490,
+    35,
+    1,
+    1,
+    490,
+    35
+  ],
+  "observed": {
+    "baseline": {
+      "status": "passed",
+      "end_states": [
+        {
+          "frame": 2193,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 2834,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 3467,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 3932,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 4373,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 5022,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 0
+        },
+        {
+          "frame": 5495,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 6136,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 4
+        }
+      ],
+      "intended_cycle_pass": false
+    },
+    "fixed": {
+      "status": "passed",
+      "end_states": [
+        {
+          "frame": 2193,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 2834,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 3371,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 4012,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 4533,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 5054,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 5591,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 6216,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 0
+        }
+      ],
+      "intended_cycle_pass": true
+    },
+    "seal": {
+      "status": "passed",
+      "end_states": [
+        {
+          "frame": 2193,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 2842,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 3802,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 6,
+          "memory": 6
+        },
+        {
+          "frame": 4706,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 6,
+          "memory": 8
+        },
+        {
+          "frame": 5187,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 5620,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 6580,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 6,
+          "memory": 14
+        },
+        {
+          "frame": 7492,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 6,
+          "memory": 0
+        }
+      ]
+    },
+    "low-pp": {
+      "status": "passed",
+      "end_states": [
+        {
+          "frame": 2193,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 2842,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 3363,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 160,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 4012,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 4533,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 5054,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 5591,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 140,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 6216,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 0
+        },
+        {
+          "frame": 7182,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 7831,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 8368,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 120,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 8993,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 100,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 9458,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 100,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 9923,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 100,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 10452,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 100,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 11077,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 80,
+          "seal": 0,
+          "memory": 0
+        },
+        {
+          "frame": 11550,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 80,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 12207,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 80,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 12744,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 80,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 13393,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 60,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 14343,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 60,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 14808,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 60,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 15321,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 60,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 15970,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 40,
+          "seal": 0,
+          "memory": 0
+        },
+        {
+          "frame": 16443,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 40,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 17100,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 40,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 17629,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 40,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 18262,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 20,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 18735,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 20,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 19256,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 20,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 19793,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 20,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 20442,
+          "unit": 128,
+          "ability": 35,
+          "command": 1,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 0
+        },
+        {
+          "frame": 21400,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 2
+        },
+        {
+          "frame": 22041,
+          "unit": 128,
+          "ability": 424,
+          "command": 4,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 4
+        },
+        {
+          "frame": 22562,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 6
+        },
+        {
+          "frame": 23011,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 8
+        },
+        {
+          "frame": 23460,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 10
+        },
+        {
+          "frame": 23925,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 12
+        },
+        {
+          "frame": 24446,
+          "unit": 128,
+          "ability": 490,
+          "command": 4,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 14
+        },
+        {
+          "frame": 24895,
+          "unit": 128,
+          "ability": 1,
+          "command": 0,
+          "hp": 1700,
+          "pp": 0,
+          "seal": 0,
+          "memory": 0
+        }
+      ]
+    },
+    "escape-retry-ladder2": {
+      "status": "passed"
+    },
+    "defeat-retry-saved": {
+      "status": "passed"
+    },
+    "victory-save": {
+      "status": "passed"
+    }
+  },
+  "host_tests": "48 passed, 2 xfailed, 1 xpassed",
+  "remaining": [
+    "Natural-level difficulty",
+    "Full connected gallery route",
+    "Author visual acceptance",
+    "Ordinary-enemy broad native regression"
+  ],
+  "host_expected_failures": [
+    "Pass371 native tileset animation/valid shapes",
+    "Pass371 state strips/routes"
+  ],
+  "host_unexpected_pass": "Pass457 reciprocal and label (known-failure marker retained)"
+}

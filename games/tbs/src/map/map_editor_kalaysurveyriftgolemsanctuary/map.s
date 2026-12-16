@@ -3,7 +3,7 @@
 	.balign 4
 	.global Field_EditorKalaySurveyRiftGolemSanctuary
 Field_EditorKalaySurveyRiftGolemSanctuary:
-	map_header 0, 0, 60, 52, 3, 1, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 60, 52, 3, 2, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 60, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 52, 16, 16, 0, 0, 255, 255

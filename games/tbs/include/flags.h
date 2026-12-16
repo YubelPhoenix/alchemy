@@ -3422,6 +3422,9 @@
 
 /* GPT: unique Aqueduct equipment claim; old Vial claims stay valid. */
 #define FLAG_AQUEDUCT_RING_CLAIMED 0xb3a
+/* Claude: the Aqueduct guardian, beaten and gone to the river; and a battle asked for but not yet answered. */
+#define FLAG_AQUEDUCT_GUARDIAN_CLEARED 0xd00
+#define FLAG_AQUEDUCT_GUARDIAN_PENDING 0xd01
 
 /* GPT: independent Blackmere yard and dispatch counts after the anonymous report. */
 #define FLAG_BLACKMERE_YARD_TALLY 0xb3b
@@ -3680,3 +3683,16 @@
 /* R561: Heart at Gondowan. Independent of the optional desert duel. */
 #define FLAG_HEART_GONDOWAN_WON 0xbe0
 #define FLAG_HEART_GONDOWAN_PENDING 0xbe1
+
+#define FLAG_NYTHERA_LORE_HEARD 0xbe2
+#define FLAG_NYTHERA_JEZERA_TALKED 0xbe3
+#define FLAG_NYTHERA_LAMP_END 0xbe4
+#define FLAG_NYTHERA_JEZERA_END 0xbe5
+#define FLAG_OSSUARY_FATHER_REMEMBERED 0xbe6
+
+/* R562: earned Alex disclosure and one-time Kalay reflection. */
+#define FLAG_WEYARD_ALEX_DISCLOSED 0xbe7
+#define FLAG_WEYARD_KALAY_ALEX_REFLECTION 0xbe8
+
+/* R563: one-time migration to the approved Eldermere land layout. */
+#define FLAG_ELDERMERE_LAND_V2 0xbe9

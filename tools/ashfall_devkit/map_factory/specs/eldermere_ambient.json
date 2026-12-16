@@ -1,0 +1,67 @@
+{
+ "map": "fab_eldermere",
+ "prefix": "Eldermere",
+ "policy": "outdoor",
+ "note": "Eldermere land, December 16 2026: lived-in chimneys and the pool under the fall.",
+ "emitters": [
+  {
+   "id": "farm-west-chimney",
+   "kind": "smoke",
+   "at": [
+    151,
+    274
+   ],
+   "lift": 160
+  },
+  {
+   "id": "farm-middle-chimney",
+   "kind": "smoke",
+   "at": [
+    263,
+    290
+   ],
+   "lift": 160
+  },
+  {
+   "id": "farm-east-chimney",
+   "kind": "smoke",
+   "at": [
+    376,
+    264
+   ],
+   "lift": 143
+  },
+  {
+   "id": "inn-chimney",
+   "kind": "smoke",
+   "at": [
+    263,
+    440
+   ],
+   "lift": 118
+  },
+  {
+   "id": "lane-house-chimney",
+   "kind": "smoke",
+   "at": [
+    601,
+    440
+   ],
+   "lift": 106
+  },
+  {
+   "id": "fall-pool",
+   "kind": "ripple",
+   "at": [
+    712,
+    328
+   ],
+   "lift": 0,
+   "spread": [
+    -10,
+    0,
+    12
+   ]
+  }
+ ]
+}

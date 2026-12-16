@@ -39,7 +39,7 @@ FORM = '    {\n        .memberIds = {20},\n        .minimumCounts = {1},\n      
 
 def test_the_tree_is_clean_and_offers_agreed_ids(tbs):
     assert problems(tbs) == ''
-    assert ar.next_free(load(tbs)) == dict(ayre=dict(enemy_row=189, formation=427), claude=dict(enemy_row=224, formation=470))
+    assert ar.next_free(load(tbs)) == dict(ayre=dict(enemy_row=190, formation=428), claude=dict(enemy_row=224, formation=470))
 
 
 def test_designated_ids_are_read_and_duplicates_refused(tbs):
@@ -53,7 +53,7 @@ def test_designated_ids_are_read_and_duplicates_refused(tbs):
 
 def test_an_enemy_arrives_complete(tbs):
     edit(tbs, FILES[0], END, ENEMY + END); r = problems(tbs)
-    assert 'row 189 has no battle sprite' in r and 'row 189 has no name mapping' in r and 'ENEMY_ROW_LAST is 188' in r
+    assert 'row 190 has no battle sprite' in r and 'row 190 has no name mapping' in r and 'ENEMY_ROW_LAST is 189' in r
 
 
 def test_a_gap_in_the_enemy_rows_is_refused(tbs):
@@ -70,7 +70,7 @@ def test_no_row_the_game_refuses(tbs):
 
 def test_no_zero_hp_placeholder(tbs):
     edit(tbs, FILES[0], END, ENEMY.replace('.hp = 90', '.hp = 0') + END)
-    assert 'row 189: hp is zero' in problems(tbs)
+    assert 'row 190: hp is zero' in problems(tbs)
 
 
 def test_sentinel_is_last_and_single(tbs):
@@ -101,8 +101,16 @@ def test_requests_outside_the_agreement():
     assert ar.enemy_row_problems(243, d) and ar.enemy_row_problems(20, d) and ar.enemy_row_problems(224, d, 'ayre') and not ar.enemy_row_problems(224, d, 'claude')
 
 
-@pytest.mark.parametrize("member", [189, 224, 242, 243, 255, -1, "UNKNOWN_ENEMY_ROW"])
+@pytest.mark.parametrize("member", [190, 224, 242, 243, 255, -1, "UNKNOWN_ENEMY_ROW"])
 def test_existing_formation_rejects_non_live_member(tbs, member):
     data = load(tbs)
     data['formations'][420]['fields']['memberIds'] = [member]
     assert f'formation 420: member row {member}' in ' | '.join(ar.check(data, tbs))
+
+
+def test_cistern_append_reservation():
+    d = bf.load()
+    assert ar.enemy_row_problems(189, d, 'claude') == ['enemy row 189 is already used']
+    assert ar.enemy_row_problems(189, d, 'ayre')
+    assert ar.formation_problems(427, ['20'], d, 'claude') == ['formation 427 is already used']
+    assert ar.formation_problems(427, ['20'], d, 'ayre')

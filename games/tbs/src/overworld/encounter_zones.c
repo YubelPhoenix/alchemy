@@ -837,5 +837,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 10,
         .enemies = {FORMATION_ASH_JENNA_BILIBIN, FORMATION_HEART_GONDOWAN},
     },
+    // 128: the Sunken Aqueduct's guardian, scripted only.
+    {
+        .level = 19,
+        .enemies = {FORMATION_CISTERN_BEAST},
+    },
 };
 // clang-format on

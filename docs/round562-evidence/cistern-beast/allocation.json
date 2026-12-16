@@ -1,0 +1,16 @@
+{
+ "problems": [],
+ "next_free": {
+  "ayre": {
+   "enemy_row": 190,
+   "formation": 428
+  },
+  "claude": {
+   "enemy_row": 224,
+   "formation": 470
+  }
+ },
+ "reserved": {
+  "421": "duel migration"
+ }
+}

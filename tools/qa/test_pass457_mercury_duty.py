@@ -10,7 +10,7 @@ def test_mercury_duty_vanilla_and_live_sequence():
         assert old[i]!=new[i];validate(i,old[i][1],new[i][1])
     s=(ROOT/'games/tbs/src/scene/world_map.c').read_text().split('static void WorldMap_MiaRejoinsParty(void) {')[1].split('static void WorldMap_ShowEndingEvent(void)')[0]
     actual=re.findall(r'Event_SetMessageId\(([^)]+)\);|WorldMap_MiaSay\((ACTOR_\w+), 20\);',s)
-    assert [a or b for a,b in actual]==['MsgDarkAerieGaretHurt','ACTOR_GARET','5657','ACTOR_MIA','MsgDarkAerieMiaTookThem','ACTOR_MIA','5659','ACTOR_MIA','MsgDarkAerieIvanTogether','ACTOR_IVAN','ACTOR_MIA']
+    assert [a or b for a,b in actual]==['MsgDarkAerieGaretHurt','ACTOR_GARET','5657','ACTOR_MIA','MsgDarkAerieMiaTookThem','ACTOR_MIA','5659','ACTOR_MIA','MsgDarkAerieIvanTogether','ACTOR_IVAN','ACTOR_MIA','MsgWeyardMercuryReunionGaret','ACTOR_GARET','MsgWeyardMercuryReunionMia','ACTOR_MIA','MsgWeyardMercuryReunionVow','ACTOR_MIA']
     assert s.index('GameFlag_Set(FLAG_SATUROS_BEATEN_AT_MERCURY)')>s.index('Event_SetMessageId(MsgDarkAerieIvanTogether)')
     assert s.index('GameFlag_Set(FLAG_DARK_MIA_REUNITED)')>s.index('WorldMap_Unfreeze()')
     aerie=(ROOT/'games/tbs/src/scene/mercury_lighthouse_aerie.c').read_text()

@@ -141,3 +141,19 @@ def test_estimate_rejects_dead_party_and_flags_focused_risk(data):
     party['members'][0]['hp']=0
     with pytest.raises(ValueError):
         bf.estimate(None,party,data,enemy)
+
+
+def test_recorded_parties_by_level(data):
+    assert [p['level'] for p in bf.parties()] == sorted(p['level'] for p in bf.parties())
+    assert bf.party_for('9')['level'] == 8 and bf.party_for(99)['level'] == 35
+    for p in bf.parties():
+        assert (Path(bf.__file__).resolve().parents[3] / p['source']).is_file()
+    one, two = bf.levels([(188, 1)], data), bf.levels([(188, 2)], data)
+    assert all(b['rounds_to_fell'] == round(2 * a['rounds_to_fell'], 1) for a, b in zip(one, two))
+    assert [r['rounds_to_fell'] for r in one] == sorted((r['rounds_to_fell'] for r in one), reverse=True)
+
+
+def test_a_whole_formation_is_weighed(data):
+    group = next(i for i, f in enumerate(data['formations']) if sum(f['fields'].get('maximumCounts') or [0]) > 2)
+    foes = bf.formation_foes(group, data)
+    assert sum(n for _, n in foes) > 2 and bf.levels(foes, data)[0]['rounds_to_fell'] >= bf.levels(foes[:1], data)[0]['rounds_to_fell']

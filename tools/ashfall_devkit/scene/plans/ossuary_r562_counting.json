@@ -1,0 +1,21 @@
+{
+  "name": "Ossuary_Counting",
+  "doc": "Approved R562 dialogue; enclosing existing event owns event lock. Native staging pending.",
+  "actors": [
+    "ACTOR_GARET",
+    "ACTOR_IVAN"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgWeyardOssuaryCounting"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardOssuaryGaretCounting"
+    },
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgWeyardOssuaryIvanCounting"
+    }
+  ]
+}

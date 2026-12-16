@@ -1378,6 +1378,10 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   while (Actor_GetById(ACTOR_MIA)->timer == 0) {
     WaitFrames(1);
   }
+  // The old woman explains Alex before the party follows Mia.
+  Actor_FaceActor(ACTOR_OLD_WOMAN, ACTOR_PARTY_LEADER, 10);
+  Event_SetMessageId(MsgWeyardImilAlexHistory);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_SOUTH, 10);

@@ -1,0 +1,22 @@
+{
+  "name": "WorldMap_AlexReunion",
+  "doc": "Approved Draft 2; inserted into existing enclosing native event, which owns lock and transition.",
+  "actors": [
+    "ACTOR_GARET",
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgWeyardMercuryReunionGaret"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardMercuryReunionMia"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgWeyardMercuryReunionVow"
+    }
+  ]
+}

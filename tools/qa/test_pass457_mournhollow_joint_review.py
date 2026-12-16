@@ -61,12 +61,13 @@ def test_replacements_and_additions_registered():
 def test_gallery_pavement_preserves_all_behavior_and_shapes():
     sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'));import mapfab
     s=mapfab.Source.get('map_editor_ossuarygallery')
+    # Four cells opened in the December 15 rebuild: (11,3) (19,3) (10,14) (18,14). None closed.
     # The entire raw map grid is pinned by behavior/shape rather than its art.
     raw=(ROOT/'games/tbs/src/map/map_editor_ossuarygallery/map.txt').read_text().splitlines()[1:]
     attrs=[cell.split(':')[1:] for line in raw for cell in line.split()]
-    assert hashlib.sha256(json.dumps(attrs,separators=(',',':')).encode()).hexdigest()=='7983e1c5ab3824c9acb0bd2adda028d75fecca470ab3f11ff66741149a151e6c'
+    assert hashlib.sha256(json.dumps(attrs,separators=(',',':')).encode()).hexdigest()=='814d5c903891cdd705c8d6a6df5d0929ef86badab6367635949ab3b89519b503'
     for y in (17,18):
         for x in range(5,25):
             assert s.cell(0,x,y)[1:]==(0,0)
-            assert s.cell(0,x,y)[0] in (0xc3,0xc4,0xc5,0xab,0xb2)
+            assert s.cell(0,x,y)[0] in (0x5a,0xc3,0xc5)
     assert not mapfab.project().render(s.row)[1]

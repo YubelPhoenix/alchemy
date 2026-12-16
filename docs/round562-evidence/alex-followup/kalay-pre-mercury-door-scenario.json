@@ -1,0 +1,52 @@
+{
+  "name": "R562 kalay-pre-mercury",
+  "note": "Seeded diagnostic fixture, not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsA",
+    "entrance": 13,
+    "xz": [
+      632,
+      648
+    ],
+    "flags": [
+      "0x1",
+      "0x2",
+      "0x3",
+      "0x89f",
+      "0x8e2",
+      "0x96f"
+    ],
+    "clear": [
+      "0xbe8",
+      "0x109",
+      "0x881"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsA",
+        "dialogue": "closed",
+        "flags": {
+          "0xbe8": 0
+        },
+        "entrance": 18
+      }
+    },
+    {
+      "shot": "no-premature-scene"
+    }
+  ]
+}

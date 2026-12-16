@@ -1,0 +1,231 @@
+{
+  "scenario": "Pass459 Waystation connected entry, all doors and wood quest",
+  "rom_sha256": "8754fb2066ead4fe4a3a0daa04fa14f113b870ffcf665465b33ef2811f206202",
+  "elf_sha256": "7ba65d8bac962caa0c808212c2568c865ce0a2015dff64b07e1de5f15033086c",
+  "scenario_sha256": "c57a19cf10b774aba03b4afc613d8f4be0858c31a7c8b10d73c68b1dbdf24bda",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      216,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa82",
+      "0xa83",
+      "0xab6",
+      "0xab7",
+      "0xab8"
+    ],
+    "coins": 0
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            216,
+            392,
+            8
+          ],
+          "dialogue": "closed"
+        },
+        "label": "exterior arrival point (entrance 1)"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 632,
+        "x": 216.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          136,
+          184
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation",
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "file": "FAIL-1.png"
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall562/tools/ashfall_devkit/runner/scenarios/pass459-waystation-connected.json",
+  "status": "failed",
+  "current_step": {
+    "index": 1,
+    "step": {
+      "walk_to": [
+        136,
+        184
+      ],
+      "map": "map_editor_northroadwaystation",
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadWaystation",
+      "avoid": [
+        [
+          152,
+          200
+        ],
+        [
+          376,
+          248
+        ],
+        [
+          360,
+          328
+        ],
+        [
+          248,
+          360
+        ],
+        [
+          184,
+          296
+        ]
+      ]
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 225,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 632,
+      "x": 216.0,
+      "y": 0.0,
+      "z": 392.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 225,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 584,
+    "x": 216.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 0,
+    "state": {
+      "flags": {},
+      "scene": 225,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 632,
+      "x": 216.0,
+      "y": 0.0,
+      "z": 392.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "walk_to: map_editor_northroadwaystation: no route from cell (13, 24) to cell (8, 11) in the collision model"
+}
