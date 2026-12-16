@@ -1,0 +1,4 @@
+387 [{'inventory': {'28': 1}, 'unit': 128, 'level': 33, 'hp': 2800, 'hp_max': 2800, 'pp': 300, 'pp_max': 300, 'attack': 250, 'defense': 130, 'agility': 140, 'enemy_id': 8}]
+1 leap False land False return False frames 0
+2 leap True land True return True frames 105
+OK True

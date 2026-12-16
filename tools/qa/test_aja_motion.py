@@ -19,7 +19,7 @@ def test_scoped_leap_pose_sequences():
     wraith, aja, jenna = leap(491), leap(493), leap(477)
     assert wraith == [('2', '15'), ('4', '6')]
     assert aja == [('34', '14'), ('4', '7')]
-    assert jenna == [('14', '6'), ('2', '7'), ('4', '8')]
+    assert jenna == [('14', '15'), ('4', '6')]  # R581 native airborne pose through landing
     stage = (SRC / 'battle/battle/staging.c').read_text()
     assert stage.count('? ASHFALL_SWORD_LEAP_FRAMES') == 2
 

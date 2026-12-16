@@ -1,0 +1,65 @@
+..F.................................                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_scoped_leap_pose_sequences ________________________
+
+    def test_scoped_leap_pose_sequences():
+        wraith, aja, jenna = leap(491), leap(493), leap(477)
+        assert wraith == [('2', '15'), ('4', '6')]
+        assert aja == [('34', '14'), ('4', '7')]
+>       assert jenna == [('14', '6'), ('2', '7'), ('4', '8')]
+E       AssertionError: assert [('14', '15'), ('4', '6')] == [('14', '6'),...), ('4', '8')]
+E         
+E         At index 0 diff: ('14', '15') != ('14', '6')
+E         Right contains one more item: ('4', '8')
+E         
+E         Full diff:
+E           [
+E               (
+E                   '14',
+E         -         '6',
+E         ?          ^
+E         +         '15',
+E         ?          ^^
+E         -     ),
+E         -     (
+E         -         '2',
+E         -         '7',
+E               ),
+E               (
+E                   '4',
+E         -         '8',
+E         ?          ^
+E         +         '6',
+E         ?          ^
+E               ),
+E           ]
+
+tools/qa/test_aja_motion.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_aja_motion.py::test_scoped_leap_pose_sequences - AssertionError: assert [('14', '15'), ('4', '6')] == [('14', '6'),...), ('4', '8')]
+  
+  At index 0 diff: ('14', '15') != ('14', '6')
+  Right contains one more item: ('4', '8')
+  
+  Full diff:
+    [
+        (
+            '14',
+  -         '6',
+  ?          ^
+  +         '15',
+  ?          ^^
+  -     ),
+  -     (
+  -         '2',
+  -         '7',
+        ),
+        (
+            '4',
+  -         '8',
+  ?          ^
+  +         '6',
+  ?          ^
+        ),
+    ]
+1 failed, 35 passed in 13.96s
