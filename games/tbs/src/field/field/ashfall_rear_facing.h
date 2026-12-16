@@ -26,6 +26,12 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
+/* Imported Jenna cells 14/15 have the native TLA kind-22 convention.
+ * Do not change the existing grounded slash or other characters. */
+static s32 AshfallJennaUsesNativeLeap(u32 id, s32 frame) {
+  return (id & 0xfff) == 477 && frame == 14;
+}
+
 /* Aja's rear images (tools/dark_story/refine_aja_battle.py): frame 5 is the
  * back of frame 4, the start of her turning slash, in POSE_LEAP (2) only. Her
  * standing frames 0 and 10 to 26, her cast (6) and her damage pose (8) each

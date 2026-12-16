@@ -1,0 +1,22 @@
+{
+  "fixture": "seeded defensive four-member roster; ordinary buttons, read-only actor memory",
+  "rom_sha256": "26d73f7961bb03ac64d144c1aa3e0e54eb72eda3a098af54e17bc25744b448de",
+  "frames": 105,
+  "airborne_frame_counts": {
+    "15": 42
+  },
+  "same_motion_and_party_as_r581": true,
+  "max_leap_y": 24.0,
+  "returned_anchor": true,
+  "tested_camera_yaws": [
+    57913
+  ],
+  "evidence_level": "seeded native diagnostic",
+  "not_verified": [
+    "other camera sectors in live battle",
+    "normal physical contact",
+    "target overlap",
+    "prologue replay",
+    "author visual acceptance"
+  ]
+}
