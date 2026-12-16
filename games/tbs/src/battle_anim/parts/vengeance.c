@@ -2,6 +2,7 @@
 /// The original TLA tiled BG/window implementation is not shared by TBS.
 #include "../battle_anim_internal.h"
 #include "heart_campaign.h"
+#include "another_vale.h"
 
 extern const u8 gVengeanceArt[];
 
@@ -61,6 +62,8 @@ void BattleAnim_RunVengeance(struct BattleAnimArgs *args) {
         draw(canvas, tip, x - 4 + direction * 12, y - 6, 9, 12);
       } else if (hits[variant][i]) {
         draw(canvas, spark, tx - 3, ty - 6, 7, 13);
+        if (age == 10)
+          AnotherVale_BarrierImpact(args->targets[0], WISE_BARRIER_PSYNERGY);
       }
     }
     if (frame == 108) {

@@ -522,7 +522,7 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
         if ((spriteId = battleObject->overlay) != 0) {
           entry =
               (struct SpriteAnimHeadView *)Sprite_AddAnimFar(record, spriteId);
-          entry->priority = 1;
+          entry->priority = spriteId == SPRITE_WISE_ONE_BARRIER ? 2 : 1;
         }
         if ((spriteId = battleObject->animation) != 0) {
           entry =

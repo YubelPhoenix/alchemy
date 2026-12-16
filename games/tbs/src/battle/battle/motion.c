@@ -226,6 +226,8 @@ void BattleMotion_ApplyKnockback(s32 unitId, s32 variant) {
   s32 targetX;
   s32 anchorX;
 
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    return;
   battleObject = BattleObject_Get(unitId);
   actor = battleObject->actor;
   if (Unit_GetFar(unitId)->id != ENEMY_FUSION_DRAGON) {

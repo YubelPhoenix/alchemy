@@ -92,14 +92,43 @@ s32 AnotherVale_PrepareRound(struct BattleAction *actions) {
   return 1;
 }
 
+/// Run only the shell layer, not a body pose or a damage flash. Far access
+/// lets the native multi-impact animations use this same actor-bound layer.
+void AnotherVale_BarrierImpact(s32 unitId, s32 reaction) {
+  struct BattleObject *object;
+  struct Sprite *body;
+  s32 i;
+  if (!AnotherVale_IsBattle() || unitId != FIRST_ENEMY_UNIT)
+    return;
+  object = GetBattleObjectSlotFar(unitId);
+  if (object == 0 || object->actor == 0)
+    return;
+  body = GetMotionRecordFar(object->actor, 0);
+  if (body == 0)
+    return;
+  for (i = 0; i < body->count; i++) {
+    struct SpriteAnim *layer = body->entries[i];
+    if (layer != 0 && layer->animationId == SPRITE_WISE_ONE_BARRIER) {
+      SpriteAnim_StartFar(layer, reaction);
+      body->dirty = 1;
+      return;
+    }
+  }
+}
+
 /// The Wise One's barrier absorbs all ordinary outcomes, including statuses.
 /// A final Meteor reaching the target marks passage without injury or defeat.
 s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId) {
   if (!AnotherVale_IsBattle() || targetId != FIRST_ENEMY_UNIT)
     return 0;
   if (plan->unitId == JENNA && plan->command == COMMAND_SUMMON &&
-      plan->abilityId == ABILITY_METEOR && AnotherVale_Round() >= ROUND_OFFER)
+      plan->abilityId == ABILITY_METEOR && AnotherVale_Round() >= ROUND_OFFER) {
     gBattleWork->unusedAfterEscapes |= FINAL_SUMMON_PASSED;
+    AnotherVale_BarrierImpact(targetId, WISE_BARRIER_METEOR);
+  } else {
+    AnotherVale_BarrierImpact(targetId, plan->command == COMMAND_ATTACK &&
+        plan->abilityId != ABILITY_VENGEANCE ? WISE_BARRIER_PHYSICAL : WISE_BARRIER_PSYNERGY);
+  }
   return 1;
 }
 

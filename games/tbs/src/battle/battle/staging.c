@@ -528,6 +528,8 @@ s32 BattleStaging_RunAttack(struct BattleTurn *plan, s32 mode) {
   Unit_GetFar(work.effect.targets[0]);
   critical = plan->targetCritical[0];
   missed = plan->targetMultiplier[0] == 0;
+  if (Unit_GetFar(work.effect.targets[0])->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    missed = 0;
 
   // The run up: as long as the attacker's POSE_LEAP, with its class's hop
   // height (16.16).

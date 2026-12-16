@@ -25,6 +25,8 @@ s32 AnotherVale_IsBattle(void);
 s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
                              s32 message);
 s32 AnotherVale_PrepareRound(struct BattleAction *actions);
+enum { WISE_BARRIER_PHYSICAL = 9, WISE_BARRIER_PSYNERGY, WISE_BARRIER_METEOR };
+void AnotherVale_BarrierImpact(s32 unitId, s32 reaction);
 s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId);
 s32 AnotherVale_Finished(void);
 void AnotherVale_RunRoundEnd(void);

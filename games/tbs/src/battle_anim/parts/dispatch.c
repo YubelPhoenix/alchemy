@@ -1,3 +1,5 @@
+#include "enemy_ids.h"
+#include "heart_campaign.h"
 /// @file
 /// Running summon and table animations, and shared target helpers.
 // Part of battle_anim.c.
@@ -266,6 +268,9 @@ void BattleAnim_TintBattler(s32 unitId, s32 palette, s32 animation,
   struct BattleAnimWork *work;
   s32 groupIndex;
 
+  // The prologue's shell, not its owner, reacts to native hit flashes.
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    return;
   slot = GetBattleObjectSlotFar(unitId);
   work = HEAP_SLOT_BLOCK(HEAP_SLOT_BATTLE_ANIM);
   groupIndex = 0;
