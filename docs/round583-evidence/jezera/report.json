@@ -1,0 +1,407 @@
+{
+  "source_sha256": "12c7f09cbcd075f8ea989ba7d613bb5ab4e692c8e325ebcb4bd01f6177b578e8",
+  "candidate_sha256": "255e5ca88e5f50e987be65ae54e7878dc428774abd58256d376af36b95d2c958",
+  "frame_count": 33,
+  "shared_palette": true,
+  "timing_unchanged": true,
+  "frames": [
+    {
+      "frame": 0,
+      "direction": 0,
+      "changed_pixels": 74,
+      "silhouette_preserved": true,
+      "bounds": [
+        9,
+        4,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 1,
+      "direction": 1,
+      "changed_pixels": 55,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        25,
+        31
+      ]
+    },
+    {
+      "frame": 2,
+      "direction": 2,
+      "changed_pixels": 89,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 3,
+      "direction": 0,
+      "changed_pixels": 74,
+      "silhouette_preserved": true,
+      "bounds": [
+        9,
+        4,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 4,
+      "direction": 1,
+      "changed_pixels": 55,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        25,
+        31
+      ]
+    },
+    {
+      "frame": 5,
+      "direction": 2,
+      "changed_pixels": 89,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 6,
+      "direction": 0,
+      "changed_pixels": 75,
+      "silhouette_preserved": true,
+      "bounds": [
+        9,
+        5,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 7,
+      "direction": 1,
+      "changed_pixels": 55,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        26,
+        31
+      ]
+    },
+    {
+      "frame": 8,
+      "direction": 2,
+      "changed_pixels": 88,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 9,
+      "direction": 0,
+      "changed_pixels": 82,
+      "silhouette_preserved": true,
+      "bounds": [
+        9,
+        4,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 10,
+      "direction": 1,
+      "changed_pixels": 56,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 11,
+      "direction": 2,
+      "changed_pixels": 81,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 12,
+      "direction": 0,
+      "changed_pixels": 73,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 13,
+      "direction": 1,
+      "changed_pixels": 57,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 14,
+      "direction": 2,
+      "changed_pixels": 102,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        23,
+        31
+      ]
+    },
+    {
+      "frame": 15,
+      "direction": 0,
+      "changed_pixels": 87,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        5,
+        26,
+        32
+      ]
+    },
+    {
+      "frame": 16,
+      "direction": 1,
+      "changed_pixels": 104,
+      "silhouette_preserved": true,
+      "bounds": [
+        5,
+        4,
+        25,
+        31
+      ]
+    },
+    {
+      "frame": 17,
+      "direction": 2,
+      "changed_pixels": 107,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 18,
+      "direction": 0,
+      "changed_pixels": 82,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        4,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 19,
+      "direction": 1,
+      "changed_pixels": 87,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        3,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 20,
+      "direction": 2,
+      "changed_pixels": 95,
+      "silhouette_preserved": true,
+      "bounds": [
+        8,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 21,
+      "direction": 0,
+      "changed_pixels": 90,
+      "silhouette_preserved": true,
+      "bounds": [
+        6,
+        3,
+        25,
+        29
+      ]
+    },
+    {
+      "frame": 22,
+      "direction": 1,
+      "changed_pixels": 102,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        3,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 23,
+      "direction": 2,
+      "changed_pixels": 135,
+      "silhouette_preserved": true,
+      "bounds": [
+        5,
+        2,
+        27,
+        30
+      ]
+    },
+    {
+      "frame": 24,
+      "direction": 0,
+      "changed_pixels": 78,
+      "silhouette_preserved": true,
+      "bounds": [
+        6,
+        5,
+        24,
+        32
+      ]
+    },
+    {
+      "frame": 25,
+      "direction": 1,
+      "changed_pixels": 105,
+      "silhouette_preserved": true,
+      "bounds": [
+        5,
+        4,
+        25,
+        32
+      ]
+    },
+    {
+      "frame": 26,
+      "direction": 2,
+      "changed_pixels": 146,
+      "silhouette_preserved": true,
+      "bounds": [
+        4,
+        3,
+        25,
+        31
+      ]
+    },
+    {
+      "frame": 27,
+      "direction": 0,
+      "changed_pixels": 82,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        4,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 28,
+      "direction": 1,
+      "changed_pixels": 86,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        3,
+        24,
+        31
+      ]
+    },
+    {
+      "frame": 29,
+      "direction": 2,
+      "changed_pixels": 118,
+      "silhouette_preserved": true,
+      "bounds": [
+        6,
+        3,
+        24,
+        30
+      ]
+    },
+    {
+      "frame": 30,
+      "direction": 0,
+      "changed_pixels": 96,
+      "silhouette_preserved": true,
+      "bounds": [
+        6,
+        3,
+        25,
+        30
+      ]
+    },
+    {
+      "frame": 31,
+      "direction": 1,
+      "changed_pixels": 91,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        3,
+        25,
+        29
+      ]
+    },
+    {
+      "frame": 32,
+      "direction": 2,
+      "changed_pixels": 109,
+      "silhouette_preserved": true,
+      "bounds": [
+        7,
+        2,
+        25,
+        30
+      ]
+    }
+  ],
+  "evidence": "static_source_art_only",
+  "production_integrated": false
+}

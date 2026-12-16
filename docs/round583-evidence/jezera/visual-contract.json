@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "jezera-walk-study",
+  "comparisons": [
+    {
+      "id": "direction-0",
+      "kind": "synthetic_frame",
+      "context": "Detached native-source 32x32 indexed sprite on synthetic 240x160 canvas, not emulator output",
+      "baseline": {
+        "path": "original-0.png",
+        "sha256": "945d351a7061228246622a8ed0505d0779a02a373c512d7110accdab8971d0f2"
+      },
+      "candidate": {
+        "path": "candidate-0.png",
+        "sha256": "43a7aad7500a8ecbd0d5c642b50798a8dd724236ab39bfcf52d71d28b8a34c18"
+      },
+      "limits": {
+        "max_changed_pixels": 1024,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "outside-top",
+          "rect": [
+            0,
+            0,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-bottom",
+          "rect": [
+            0,
+            96,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-left",
+          "rect": [
+            0,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-right",
+          "rect": [
+            136,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "direction-1",
+      "kind": "synthetic_frame",
+      "context": "Detached native-source 32x32 indexed sprite on synthetic 240x160 canvas, not emulator output",
+      "baseline": {
+        "path": "original-1.png",
+        "sha256": "62913fe410c69aa0f3253b154325483584a9e5a02ce8ece56e082106c699a780"
+      },
+      "candidate": {
+        "path": "candidate-1.png",
+        "sha256": "4511cb0049661d52615320321de77ae00cfe5d42b90ad6870920b5b0811a57dd"
+      },
+      "limits": {
+        "max_changed_pixels": 1024,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "outside-top",
+          "rect": [
+            0,
+            0,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-bottom",
+          "rect": [
+            0,
+            96,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-left",
+          "rect": [
+            0,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-right",
+          "rect": [
+            136,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "direction-2",
+      "kind": "synthetic_frame",
+      "context": "Detached native-source 32x32 indexed sprite on synthetic 240x160 canvas, not emulator output",
+      "baseline": {
+        "path": "original-2.png",
+        "sha256": "d378cbb6aa9c8e010a753938db1a3a44ae6bcce7ae38949a06d0bf0ed2962aa2"
+      },
+      "candidate": {
+        "path": "candidate-2.png",
+        "sha256": "6ba98d965e832c3c27f359973cca9866f68fa4974686e5515542ca7e360d4f61"
+      },
+      "limits": {
+        "max_changed_pixels": 1024,
+        "max_channel_delta": 255
+      },
+      "regions": [
+        {
+          "id": "outside-top",
+          "rect": [
+            0,
+            0,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-bottom",
+          "rect": [
+            0,
+            96,
+            240,
+            64
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-left",
+          "rect": [
+            0,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        },
+        {
+          "id": "outside-right",
+          "rect": [
+            136,
+            64,
+            104,
+            32
+          ],
+          "limits": {
+            "max_changed_pixels": 0,
+            "max_channel_delta": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -8457,7 +8457,8 @@
           "Pass457 Heart presentation: narrowly scoped Event_ShowMessageAndWait change defers Heart portrait close until message acknowledgement, timeout or fast-forward completion; ordinary speakers retain prior behavior. Exact-source host test covers eight combinations of speaker flag, timeout and fast-forward. Native 480 prior-build throne captured Heart dark mugshot and voice_sound 268; failed assertion used scripted_voice_sound while conversation active. New-build 481 interrupted before reaching Heart. New-build 482 Fuchin interaction passed: flag set, voice 268, dark mugshot visible after 3.5 seconds; A advances, flag clears, next portrait and voice 276. Prior-build control 483 also passed and reading screenshots byte-identical; this does not prove a visible improvement or the reported missing-portrait root cause. Scoped source change is a candidate only, not full character/Throne acceptance. Full native later dialogue, aftermath, audio and natural arrival remain open.",
           "Pass459 NPC identity: ten actor placements corrected; family sprite guard added to original overlay and forge-plan checks. Custom donor art visual provenance remains open.",
           "Round75: Jezera moved to independent flat northern street position (376,184) both Lalivero visits. Native Talk/Mind Read and Kegare combined farewell verify separation; no sprite asset changes.",
-          "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md"
+          "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md",
+          "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md"
         ],
         "open_native_failures": [
           {
@@ -8615,6 +8616,12 @@
           "round": 580,
           "who": "GPT",
           "change": "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 583,
+          "who": "GPT",
+          "change": "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md"
         }
       ],
       "regressions": []
@@ -14042,7 +14049,8 @@
           "R557 author-authorized integration of Claude candidate 5 and dedicated resource 0x557, 10 stable scene IDs; full ROM and overlay checks pass. Northroad 9468 B free, Nythera 26416 B free. 49/51 candidate diagnostics pass; 2 ungated historical exits reproduce on R556. Isaac 45->36 HP, 1HP/0HP controls and damage Save/Continue pass. Display red flash follows HP update by 2 replay frames; native audio and matched prior candidate timing remain unverified. No natural complete facility run or final author visual acceptance. docs/ashfall-round557-nythera-overlay.md.",
           "R562 author confirmed prior ROM loading issue resolved; remaining native traversal/story verification unchanged.",
           "R562 combined ROM: 18 native mGBA 0.10.5 seeded diagnostics passed: five stairs ascent/descent, five repeated midpoint captures, both bridges east/west, five building doors and facility reciprocal returns. Reviewed midpoint screenshots preserve Isaac over stairs and deck. Remaining tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio, connected facility and approved scenes remain open. No natural/release acceptance. docs/round562-evidence/nythera-traversal/results.json.",
-          "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md"
+          "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md",
+          "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md"
         ],
         "open_native_failures": [],
         "next_step": "Complete approved Nythera storyline and connected facility guardian outcomes, tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio and author visual acceptance; all five stairs, both bridges and six doors diagnostic-passed. Loading issue author-confirmed resolved. Preserve Claude exterior ownership."
@@ -14122,7 +14130,12 @@
             "docs/jezera/Jezera-design-brief.md",
             "docs/ashfall-round580-jezera-portrait-study.md",
             "docs/round580-evidence/jezera/comparison.png",
-            "docs/round580-evidence/jezera/visual-report.json"
+            "docs/round580-evidence/jezera/visual-report.json",
+            "docs/ashfall-round583-jezera-walk-study.md",
+            "docs/round583-evidence/jezera/report.json",
+            "docs/round583-evidence/jezera/comparison.png",
+            "docs/round583-evidence/jezera/encoder-receipt.json",
+            "docs/round583-evidence/jezera/visual-report.json"
           ]
         }
       ],
@@ -14165,6 +14178,12 @@
           "round": 580,
           "who": "GPT",
           "change": "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 583,
+          "who": "GPT",
+          "change": "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md"
         }
       ],
       "regressions": [],
@@ -18121,6 +18140,13 @@
         "ash-jenna"
       ],
       "substantive": true
+    },
+    {
+      "pass": 583,
+      "entries": [
+        "sprites"
+      ],
+      "substantive": false
     }
   ],
   "pass_log_gaps": [
@@ -18287,7 +18313,7 @@
       "from": 378
     }
   ],
-  "working_pass": 582,
+  "working_pass": 583,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",
