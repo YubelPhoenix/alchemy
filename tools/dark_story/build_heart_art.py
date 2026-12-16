@@ -123,6 +123,15 @@ for n in range(FRAMES):
     assert ys.max() <= FRAME - 1 and xs.min() >= 0 and xs.max() < FRAME
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "heart_idle", (1, 11))
+# Author R567 correction: reduce only the strike silhouette. Keep the original
+# dash, strike drawing, native vertical scale, ground row and frame duration.
+# Compress around the cell centre, not the artwork's moving centroid.
+STRIKE_WIDTH = 52
+for index in (4, 5):
+    frame = indexed.crop((0, index * FRAME, FRAME, (index + 1) * FRAME))
+    narrow = frame.resize((STRIKE_WIDTH, FRAME), Image.Resampling.NEAREST)
+    indexed.paste(0, (0, index * FRAME, FRAME, (index + 1) * FRAME))
+    indexed.paste(narrow, ((FRAME - STRIKE_WIDTH) // 2, index * FRAME))
 indexed.save(DEST, optimize=False)
 print(f"Rebuilt {DEST.relative_to(ROOT)}: {FRAMES} frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")
