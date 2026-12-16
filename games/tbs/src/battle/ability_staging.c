@@ -618,9 +618,9 @@ const u32 gAbilityAnimations[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_WISH, // Aura (provisional native TBS effect)
+    BATTLE_ANIM_WISH | (1 << ANIM_VARIANT_SHIFT), // Healing Aura
+    BATTLE_ANIM_WISH | (2 << ANIM_VARIANT_SHIFT), // Cool Aura
     BATTLE_ANIM_CURE, // Cure
     BATTLE_ANIM_CURE | (1 << ANIM_VARIANT_SHIFT), // Cure Well
     BATTLE_ANIM_CURE | (2 << ANIM_VARIANT_SHIFT), // Potent Cure

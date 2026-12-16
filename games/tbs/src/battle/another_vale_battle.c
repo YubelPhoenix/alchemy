@@ -108,6 +108,8 @@ s32 AnotherVale_Finished(void) {
   if (!AnotherVale_IsBattle())
     return 0;
   if (gBattleWork->unusedAfterEscapes & FINAL_SUMMON_PASSED) {
+    // End the music with his eye closure, after Meteor staging.
+    Sound_PlaySongFar(MUS_SILENCE);
     Actor_SelectAnimationFar(BattleObject_Get(FIRST_ENEMY_UNIT)->actor,
                              WISE_ONE_POSE_EYE_CLOSES);
     WaitFrames(60);
@@ -176,6 +178,11 @@ void AnotherVale_PrepareParty(void) {
   for (i = 0; i < 4; i++)
     Djinn_GiveFar(JENNA, 2, i);
   Unit_CalculateFar(JENNA);
+  // These permanent-list entries survive Djinn class changes in this battle
+  // only. RestoreNewGame rebuilds the normal campaign from scratch.
+  Unit_LearnPsynergyFar(JENNA, ABILITY_AURA);
+  Unit_LearnPsynergyFar(JENNA, ABILITY_HEALING_AURA);
+  Unit_LearnPsynergyFar(JENNA, ABILITY_COOL_AURA);
   jenna->hp = jenna->hpMax;
   jenna->pp = jenna->ppMax;
   // The prologue never names her: "She casts Flare!". The player's name for

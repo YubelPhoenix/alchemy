@@ -13,6 +13,9 @@ enum AbilityId {
   ABILITY_DOUSE = 0x21,
   ABILITY_SPASM = 0x1ea, ///< Cistern Beast warning; native self-heal animation.
   ABILITY_WHIRLWIND = 0x4e,
+  ABILITY_AURA = 0x57, ///< Another Vale: native TLA healing series
+  ABILITY_HEALING_AURA = 0x58,
+  ABILITY_COOL_AURA = 0x59,
   ABILITY_PLY = 0x5d,
   ABILITY_PSY_DRAIN = 0x7e, ///< Psynergy that costs no PP
   ABILITY_MOVE = 0x8c,

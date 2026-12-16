@@ -16201,10 +16201,10 @@
       "id": "another-vale",
       "group": "Mandatory campaign",
       "name": "Another Vale — playable cinematic opening",
-      "last_known_pass": 570,
+      "last_known_pass": 571,
       "evidence_level": "diagnostic",
-      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter’s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.",
-      "next": "Complete storyboard battle/skip/replay contracts, verify byte-exact save isolation and native renderer/summon budget, compose original native music. No duplicate Claude work.",
+      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter’s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.\nR571: author-approved native TLA Doom Dragon sequence and temporary Aura series implemented; English build, native sequencer and three cast/bedroom routes pass. Exact TLA casting effects, audible audition and full isolation remain open. docs/ashfall-round571-prologue-music-healing.md",
+      "next": "Complete remaining storyboard battle/skip/replay contracts, verify byte-exact save isolation and renderer/summon budget, port exact TLA Aura effects, audition approved Doom Dragon native sequence; no duplicate Claude work.",
       "status": "open",
       "source": "docs/ashfall-round564-another-vale.md",
       "owner": "GPT",
@@ -16212,7 +16212,7 @@
         "Claude"
       ],
       "scheduling_status": "active",
-      "scheduling_next": "Complete storyboard battle/skip/replay contracts, verify byte-exact save isolation and native renderer/summon budget, compose original native music. No duplicate Claude work.",
+      "scheduling_next": "Complete remaining storyboard battle/skip/replay contracts, verify byte-exact save isolation and renderer/summon budget, port exact TLA Aura effects, audition approved Doom Dragon native sequence; no duplicate Claude work.",
       "development": {
         "state": "active",
         "since": "2026-12-16",
@@ -16267,10 +16267,13 @@
         },
         {
           "id": "another-vale-music",
-          "text": "Compose and audition original music with native Golden Sun soundbank and sequence engine, no substitute synth.",
+          "text": "Use author-approved TLA Doom Dragon sequence with compatible native instrument data and precise cut to silence after Meteor; verify native playback and audible audition, no external recording or GM synth.",
           "kind": "D",
           "status": "open",
-          "evidence": []
+          "evidence": [
+            "docs/ashfall-round571-prologue-music-healing.md",
+            "docs/round571-evidence/native-music.json"
+          ]
         },
         {
           "id": "another-vale-native",
@@ -16292,6 +16295,17 @@
           "kind": "R",
           "status": "open",
           "evidence": []
+        },
+        {
+          "id": "another-vale-aura",
+          "text": "Temporary TLA Aura, Healing Aura and Cool Aura: native costs, powers, icons, exact TLA effects, ordinary-input cast and PP/HP verification, removal after prologue. Verify balance and class-state persistence.",
+          "kind": "D",
+          "status": "open",
+          "evidence": [
+            "docs/ashfall-round571-prologue-music-healing.md",
+            "docs/round571-evidence/native-casts.json",
+            "docs/round571-evidence/native-healing.png"
+          ]
         }
       ],
       "history": [
@@ -16324,14 +16338,26 @@
           "round": 570,
           "who": "GPT",
           "change": "Author noted missing visible weapon; equip a temporary Hunter’s Sword and compose native matching blade without altering animation timing or normal Jenna. docs/ashfall-round570-jenna-weapon.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 571,
+          "who": "Author",
+          "change": "Approved TLA Doom Dragon instead of original prologue battle composition; approved Aura series for temporary Jenna."
+        },
+        {
+          "date": "2026-12-16",
+          "round": 571,
+          "who": "GPT",
+          "change": "Implemented native sequence and Aura data, icons and temporary acquisition; final ROM and native diagnostic passes; exact TLA effect and audible audition open. docs/ashfall-round571-prologue-music-healing.md"
         }
       ],
       "regressions": [],
       "audit": {
-        "audited_pass": 570,
+        "audited_pass": 571,
         "classification": "partial",
-        "last_implementation_pass": 570,
-        "last_evidence_pass": 570,
+        "last_implementation_pass": 571,
+        "last_evidence_pass": 571,
         "last_text_pass": 568,
         "blocked_by": [],
         "findings": [
@@ -16339,7 +16365,8 @@
           "R565 Claude Wise One prototype integrated, full link only; no native prologue verification.",
           "docs/ashfall-round568-prologue-integration.md",
           "docs/ashfall-round569-forced-summon.md",
-          "docs/ashfall-round570-jenna-weapon.md"
+          "docs/ashfall-round570-jenna-weapon.md",
+          "docs/ashfall-round571-prologue-music-healing.md"
         ],
         "open_native_failures": []
       }
@@ -17765,6 +17792,13 @@
         "another-vale"
       ],
       "substantive": true
+    },
+    {
+      "pass": 571,
+      "entries": [
+        "another-vale"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -17931,7 +17965,7 @@
       "from": 378
     }
   ],
-  "working_pass": 570,
+  "working_pass": 571,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

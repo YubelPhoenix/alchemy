@@ -3671,15 +3671,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00906"
-msgstr "?"
+msgstr "Aura"
 
 msgctxt "message"
 msgid "00907"
-msgstr "?"
+msgstr "Healing Aura"
 
 msgctxt "message"
 msgid "00908"
-msgstr "?"
+msgstr "Cool Aura"
 
 msgctxt "message"
 msgid "00909"
@@ -5787,15 +5787,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01425"
-msgstr "?"
+msgstr "Restore 50 HP to the whole party."
 
 msgctxt "message"
 msgid "01426"
-msgstr "?"
+msgstr "Restore 100 HP to the whole party."
 
 msgctxt "message"
 msgid "01427"
-msgstr "?"
+msgstr "Restore 200 HP to the whole party."
 
 msgctxt "message"
 msgid "01428"

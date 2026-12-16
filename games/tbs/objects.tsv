@@ -1080,6 +1080,8 @@ main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_aja_battle	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_ashfall_antagonists	.rodata
 main	rom_tail_03	games/tbs/sound/songs/mus_alderwatch_v4	.rodata
+main	rom_tail_03	games/tbs/sound/songs/mus_another_vale_doom	.rodata
+main	rom_tail_03	games/tbs/sound/songs/another_vale_doom_voices	.rodata
 main	rom_tail_03	games/tbs/src/game/enemies	.rodata
 main	rom_tail_03	games/tbs/src/scene/ship_rooms_rom	.rodata
 main	rom_tail_03	games/tbs/src/scene/vale_rom	.rodata

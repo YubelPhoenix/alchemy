@@ -238,7 +238,7 @@ static void TheWiseOneIsWatching(void) {
   FadeAll(RGB(31, 31, 31), 16);
   WaitFrames(18);
   gSaveBlock.special = (u16)(s32)&ResourceId_AnotherValeBackdrop;
-  gSaveBlock.battleMusic = MUS_FUSION_DRAGON_BATTLE;
+  gSaveBlock.battleMusic = MUS_ANOTHER_VALE_DOOM;
   gSaveBlock.sequenceResult = 0;
   gSaveBlock.battleType = BATTLE_TYPE_SCRIPTED;
   Event_SetAfterBattleDestination((s32)&SceneId_AnotherVale, ANOTHER_VALE_AFTER_BATTLE);

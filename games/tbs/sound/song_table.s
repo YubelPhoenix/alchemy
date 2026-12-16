@@ -63,7 +63,7 @@ gSongTable:
 	song sound_053, 1
 	song sound_054, 1
 	song sound_055, 1
-	song dummy_song_header, 0
+	song mus_another_vale_doom, 1
 	song dummy_song_header, 0
 	song sound_058, 1
 	song sound_059, 1

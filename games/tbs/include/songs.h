@@ -157,6 +157,8 @@
 /// Plays as the boulder chases the party down Altin Peak, and after a link
 /// battle's own music (Battle_Run).
 #define MUS_BOULDER_CHASE 55
+/// Another Vale only: imported native TLA Doom Dragon battle sequence.
+#define MUS_ANOTHER_VALE_DOOM 56
 /// Plays when a battle is won (Battle_Run), except during the Djinn
 /// lesson (FLAG_DJINN_LESSON).
 #define MUS_VICTORY 58

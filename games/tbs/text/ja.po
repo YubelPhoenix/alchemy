@@ -3652,15 +3652,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00906"
-msgstr "?"
+msgstr "オーラ"
 
 msgctxt "message"
 msgid "00907"
-msgstr "?"
+msgstr "ヒールオーラ"
 
 msgctxt "message"
 msgid "00908"
-msgstr "?"
+msgstr "クリアオーラ"
 
 msgctxt "message"
 msgid "00909"
@@ -5728,15 +5728,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01425"
-msgstr "?"
+msgstr "オーラの力で ぜんいんのHPを50かいふく"
 
 msgctxt "message"
 msgid "01426"
-msgstr "?"
+msgstr "オーラの力で ぜんいんのHPを100かいふく"
 
 msgctxt "message"
 msgid "01427"
-msgstr "?"
+msgstr "オーラの力で ぜんいんのHPを200かいふく"
 
 msgctxt "message"
 msgid "01428"

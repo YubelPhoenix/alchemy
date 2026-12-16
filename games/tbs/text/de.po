@@ -4646,15 +4646,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01153"
-msgstr "?"
+msgstr "Aura"
 
 msgctxt "message"
 msgid "01154"
-msgstr "?"
+msgstr "Heil-Aura"
 
 msgctxt "message"
 msgid "01155"
-msgstr "?"
+msgstr "Polare Aura"
 
 msgctxt "message"
 msgid "01156"
@@ -6722,15 +6722,15 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01672"
-msgstr "?"
+msgstr "Füllt 50 KP für jeden auf."
 
 msgctxt "message"
 msgid "01673"
-msgstr "?"
+msgstr "Füllt 100 KP für jeden auf."
 
 msgctxt "message"
 msgid "01674"
-msgstr "?"
+msgstr "Füllt 200 KP für jeden auf."
 
 msgctxt "message"
 msgid "01675"

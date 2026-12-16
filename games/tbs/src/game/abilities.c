@@ -753,20 +753,35 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .targetMode = ABILITY_TARGET_ONE,
         .element = ELEMENT_VENUS,
     },
-    // ?
+    // Aura (TLA, learned only by Another Vale Jenna)
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,
+        .element = ELEMENT_MARS,
+        .icon = 160,
+        .range = ABILITY_RANGE_ALL,
+        .ppCost = 7,
+        .power = 50,
     },
-    // ?
+    // Healing Aura (TLA, learned only by Another Vale Jenna)
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,
+        .element = ELEMENT_MARS,
+        .icon = 161,
+        .range = ABILITY_RANGE_ALL,
+        .ppCost = 11,
+        .power = 100,
     },
-    // ?
+    // Cool Aura (TLA, learned only by Another Vale Jenna)
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_HEAL_HP,
+        .element = ELEMENT_MARS,
+        .icon = 162,
+        .range = ABILITY_RANGE_ALL,
+        .ppCost = 16,
+        .power = 200,
     },
     // Cure
     {
