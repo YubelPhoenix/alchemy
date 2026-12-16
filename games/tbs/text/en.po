@@ -615,7 +615,7 @@ msgstr "Light Blade: Unleashes Rapid Smash"
 
 msgctxt "message"
 msgid "00145"
-msgstr "?"
+msgstr "Light Blade: Unleashes Vengeance"
 
 msgctxt "message"
 msgid "00146"
@@ -1692,7 +1692,7 @@ msgstr "{article_class:2}Bandit's Sword"
 
 msgctxt "message"
 msgid "00414"
-msgstr "?"
+msgstr "{article_class:6}Tisiphone Edge"
 
 msgctxt "message"
 msgid "00415"
@@ -4170,7 +4170,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01028"
-msgstr "?"
+msgstr "Vengeance"
 
 msgctxt "message"
 msgid "01029"

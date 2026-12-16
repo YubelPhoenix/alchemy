@@ -526,7 +526,7 @@ msgstr "Dolch: Entfesselt Blitzhieb"
 
 msgctxt "message"
 msgid "00123"
-msgstr "?"
+msgstr "Dolch: Entfesselt Vergeltung"
 
 msgctxt "message"
 msgid "00124"
@@ -1602,7 +1602,7 @@ msgstr "Gauner-Schwert"
 
 msgctxt "message"
 msgid "00392"
-msgstr "?"
+msgstr "Tisiphone"
 
 msgctxt "message"
 msgid "00393"
@@ -2678,7 +2678,7 @@ msgstr "Banditen-Schwerter"
 
 msgctxt "message"
 msgid "00661"
-msgstr "?"
+msgstr "Tisiphones"
 
 msgctxt "message"
 msgid "00662"
@@ -5134,7 +5134,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01275"
-msgstr "?"
+msgstr "Vergeltung"
 
 msgctxt "message"
 msgid "01276"

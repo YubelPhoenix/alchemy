@@ -411,7 +411,7 @@ static void BossAI_AshNoteTurn(struct Unit *unit,
     memory &= ~(3u << ASH_ANNIHILATION_SHIFT);
     memory |= count << ASH_ANNIHILATION_SHIFT;
   }
-  if (slot == ASH_SEVERE_BLOW)
+  if (slot == ASH_SEVERE_BLOW || request->parameter == ABILITY_VENGEANCE)
     memory |= ASH_SEVERE_USED_BIT;
   if (slot == ASH_PSY_DRAIN)
     memory |= ASH_DRAIN_USED_BIT;

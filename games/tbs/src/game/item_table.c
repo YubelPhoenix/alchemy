@@ -314,8 +314,18 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 234,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
+    // Tisiphone Edge (TLA item 293; alternate Jenna only)
+    {
+        .price = 23000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x20,
+        .icon = 255,
+        .primaryBonus = 178,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_VENGEANCE,
+        .element = ELEMENT_NONE,
+    },
     // ?
     {0},
     // ?

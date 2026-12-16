@@ -526,7 +526,7 @@ msgstr "Lama leggera: scatena Colpo rapido"
 
 msgctxt "message"
 msgid "00123"
-msgstr "?"
+msgstr "Lama leggera: scatena Vendetta"
 
 msgctxt "message"
 msgid "00124"
@@ -1602,7 +1602,7 @@ msgstr "Spada da ladro"
 
 msgctxt "message"
 msgid "00392"
-msgstr "?"
+msgstr "Lama di Tisifo"
 
 msgctxt "message"
 msgid "00393"
@@ -2678,7 +2678,7 @@ msgstr "Spade da ladro"
 
 msgctxt "message"
 msgid "00661"
-msgstr "?"
+msgstr "Lame di Tisifo"
 
 msgctxt "message"
 msgid "00662"
@@ -5134,7 +5134,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01275"
-msgstr "?"
+msgstr "Vendetta"
 
 msgctxt "message"
 msgid "01276"

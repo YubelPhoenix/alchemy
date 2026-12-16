@@ -526,7 +526,7 @@ msgstr "Sabre: lance Vive Lame"
 
 msgctxt "message"
 msgid "00123"
-msgstr "?"
+msgstr "Sabre: lance Vengeance"
 
 msgctxt "message"
 msgid "00124"
@@ -1602,7 +1602,7 @@ msgstr "Cimeterre"
 
 msgctxt "message"
 msgid "00392"
-msgstr "?"
+msgstr "Epée Tisiphone"
 
 msgctxt "message"
 msgid "00393"
@@ -2678,7 +2678,7 @@ msgstr "Cimeterres"
 
 msgctxt "message"
 msgid "00661"
-msgstr "?"
+msgstr "Epées Tisiphone"
 
 msgctxt "message"
 msgid "00662"
@@ -5134,7 +5134,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01275"
-msgstr "?"
+msgstr "Vengeance"
 
 msgctxt "message"
 msgid "01276"

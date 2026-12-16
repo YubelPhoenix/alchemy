@@ -180,6 +180,10 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
       }
     }
   }
+  // Same alternate Jenna as Another Vale. Enemy stats remain authored;
+  // the equipped weapon is not a drop or a usable consumable.
+  if (IS_ASH_JENNA_ENEMY(enemyId) && count < INVENTORY_SLOTS)
+    unit->inventory[count++] = ITEM_TISIPHONE_EDGE | INVENTORY_EQUIPPED;
   if (index == ENEMY_ROW_SARAH) {
     // Sarah carries as many Potions as her fight allows; her row holds the
     // most.

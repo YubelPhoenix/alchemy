@@ -608,7 +608,7 @@ msgstr "武器:かるめの剣 スピードスマッシュ発動"
 
 msgctxt "message"
 msgid "00145"
-msgstr "?"
+msgstr "武器:かるめの剣 ヘブンベンジェンス発動"
 
 msgctxt "message"
 msgid "00146"
@@ -1684,7 +1684,7 @@ msgstr "バンディットソード"
 
 msgctxt "message"
 msgid "00414"
-msgstr "?"
+msgstr "ティシフォンソード"
 
 msgctxt "message"
 msgid "00415"
@@ -4140,7 +4140,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "01028"
-msgstr "?"
+msgstr "ヘブンベンジェンス"
 
 msgctxt "message"
 msgid "01029"

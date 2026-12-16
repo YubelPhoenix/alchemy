@@ -117,9 +117,11 @@ SECTIONS
                      DEFINED(TBS_EDITION_EN)                            ? 0x080c9c00 :
                                                                           0x080c9000);
         INCLUDE "rom_main_08.ld"
+        /* R578 Vengeance: borrow 0x300 from measured 0x590 credits padding. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e7000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080f1600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080f3000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080f0300 :
                                                                           0x080f0000);
         INCLUDE "rom_main_09.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e9000 :

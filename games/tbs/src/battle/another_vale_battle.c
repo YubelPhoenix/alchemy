@@ -172,7 +172,7 @@ void AnotherVale_PrepareParty(void) {
   gSaveBlock.leaderActorId = JENNA;
   Unit_LevelUpToFar(JENNA, 30);
   // Temporary native light blade; the new-game restore clears this inventory.
-  weaponSlot = Inventory_AddItemFar(JENNA, ITEM_HUNTERS_SWORD);
+  weaponSlot = Inventory_AddItemFar(JENNA, ITEM_TISIPHONE_EDGE);
   if (weaponSlot >= 0)
     Inventory_EquipFar(JENNA, weaponSlot);
   for (i = 0; i < 4; i++)

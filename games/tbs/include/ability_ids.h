@@ -31,6 +31,7 @@ enum AbilityId {
   ABILITY_AVOID = 0x96,
   /// Rolls its hit as it is planned.
   ABILITY_ANNIHILATION = 0xb2,
+  ABILITY_VENGEANCE = 0xd1,
   ABILITY_DROWN = 0xdb,
   /// The first of the enemy abilities BattleTurn_Build announces in
   /// their own words; the others run from ABILITY_SONIC_WAVE to

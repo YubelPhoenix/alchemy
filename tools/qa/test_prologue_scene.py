@@ -44,7 +44,7 @@ class PrologueScene(unittest.TestCase):
     def test_temporary_weapon_is_equipped_before_final_stat_calculation(self):
         battle = (TBS / "src/battle/another_vale_battle.c").read_text()
         prepare = battle.split("void AnotherVale_PrepareParty(void)")[1].split("void AnotherVale_RestoreNewGame(void)")[0]
-        self.assertRegex(prepare, r"weaponSlot = Inventory_AddItemFar\(JENNA, ITEM_HUNTERS_SWORD\);\s+if \(weaponSlot >= 0\)\s+Inventory_EquipFar\(JENNA, weaponSlot\);")
+        self.assertRegex(prepare, r"weaponSlot = Inventory_AddItemFar\(JENNA, ITEM_TISIPHONE_EDGE\);\s+if \(weaponSlot >= 0\)\s+Inventory_EquipFar\(JENNA, weaponSlot\);")
         self.assertLess(prepare.index("Inventory_EquipFar"), prepare.index("Unit_CalculateFar"))
         self.assertNotIn("Inventory_AddItemFar", battle.split("void AnotherVale_RestoreNewGame(void)")[1])
 

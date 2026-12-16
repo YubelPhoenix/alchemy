@@ -167,7 +167,8 @@ enum AbilityEffect {
   ABILITY_EFFECT_ACT_TWICE = 66,      ///< Kite
   ABILITY_EFFECT_SEAL_2_TURNS = 67,   ///< Luff
   ABILITY_EFFECT_TRIPLE_BLOW_60 = 68, ///< Sonic Smash
-  ABILITY_EFFECT_PSY_LEECH = 69       ///< Psy Leech
+  ABILITY_EFFECT_PSY_LEECH = 69,      ///< Psy Leech
+  ABILITY_EFFECT_VENGEANCE = 89       ///< TLA Vengeance multiplier roll
 };
 
 /// AbilityDefinition.targetMode: whom an ability may target, from its user's

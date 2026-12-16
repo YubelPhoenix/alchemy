@@ -1907,10 +1907,14 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .targetMode = ABILITY_TARGET_ONE,
         .element = ELEMENT_VENUS,
     },
-    // ?
+    // Vengeance (TLA ability 529)
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
         .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_VENGEANCE,
+        .range = 1,
+        .power = 71,
     },
     // Terra Strike
     {

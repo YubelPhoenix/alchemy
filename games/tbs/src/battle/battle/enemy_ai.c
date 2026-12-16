@@ -251,6 +251,14 @@ select_again:
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
   }
+  // Preserve the early Bilibin balance pending intended-party native tests.
+  // Later Ash Jenna fights share the signature weapon's native 35% proc.
+  if (retry != 0 && failedChoices == 0 && !useItem &&
+      IS_ASH_JENNA_ENEMY(unit->id) &&
+      unit->id != ENEMY_ID_FIRST + ENEMY_ROW_ASH_JENNA_BILIBIN &&
+      (abilityId == ABILITY_ATTACK || abilityId == ABILITY_SEVERE_BLOW) &&
+      (Battle_RandomFar() & 0xffff) < (35 * 65536 / 100))
+    abilityId = ABILITY_VENGEANCE;
   request->command = COMMAND_ENEMY_ABILITY;
   if (useItem != 0 && retry != 0) {
     if (!(INVENTORY_ITEM_ID_MASK & unit->inventory[0])) {

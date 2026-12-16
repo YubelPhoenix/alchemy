@@ -425,6 +425,15 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     abilityId = request->parameter;
     if (BattleTurn_SetTargets(abilityId) == TURN_REPORTED)
       return TURN_REPORTED;
+    if (abilityId == ABILITY_VENGEANCE && IS_ASH_JENNA_ENEMY(actor->id)) {
+      MessageArgument_PushFar(request->unitId, MESSAGE_ARGUMENT_ACTOR);
+      MessageArgument_PushFar(ITEM_TISIPHONE_EDGE, MESSAGE_ARGUMENT_ITEM);
+      BattleMessage_ShowAndWaitFar(MsgWeaponHowls);
+      BattlePlayback_MarkMessage();
+      MessageArgument_PushFar(abilityId, MESSAGE_ARGUMENT_ABILITY);
+      BattleMessage_ShowAndWaitFar(MsgWeaponHowls + 1);
+      break;
+    }
     // Ashfall: Heart screams Matthew's name before Outer Space; the usual
     // line follows beneath it, as a weapon's howl and its unleash do.
     if (abilityId == ABILITY_HEART_OUTER_SPACE) {
@@ -699,7 +708,14 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     plan->element = ability->element;
     plan->animation = 0;
     plan->abilityId = abilityId;
-    if (ability->effect == ABILITY_EFFECT_DOUBLE_BLOW_60 ||
+    if (ability->effect == ABILITY_EFFECT_VENGEANCE) {
+      // TLA: 128/256 triple, 51/256 double, 77/256 single.
+      s32 roll = Battle_RandomFar() & 255;
+      s32 amount = roll <= 127 ? 2 : roll <= 178 ? 1 : 0;
+      s32 index;
+      for (index = 0; index < plan->targetCount; index++)
+        plan->targetMultiplier[index] += amount;
+    } else if (ability->effect == ABILITY_EFFECT_DOUBLE_BLOW_60 ||
         ability->effect == ABILITY_EFFECT_DOUBLE_BLOW_1_IN_8 ||
         ability->effect == ABILITY_EFFECT_DOUBLE_BLOW_1_IN_4 ||
         ability->effect == ABILITY_EFFECT_TRIPLE_BLOW_1_IN_8 ||

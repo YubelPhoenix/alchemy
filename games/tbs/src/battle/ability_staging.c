@@ -218,7 +218,7 @@ const u8 gAbilityStaging[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
+    STAGING_ENEMY_CAST, // Vengeance
     STAGING_ATTACK, // Terra Strike
     STAGING_ATTACK, // Poison Cloud
     STAGING_ATTACK, // Deadly Poison
@@ -740,7 +740,7 @@ const u32 gAbilityAnimations[] = {
     0, // ?
     0, // ?
     0, // ?
-    0, // ?
+    BATTLE_ANIM_VENGEANCE, // Vengeance
     0x6c | ANIM_BY_ID_RANGE, // Terra Strike
     0x6d | ANIM_BY_ID_RANGE, // Poison Cloud
     0x6e | ANIM_BY_ID_RANGE, // Deadly Poison
