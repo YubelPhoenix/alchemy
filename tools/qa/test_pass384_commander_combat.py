@@ -11,7 +11,7 @@ class CommanderCombat(unittest.TestCase):
   run_c('''#include <assert.h>
 typedef int s32;
 #define PARTY_JOIN_ENABLED 1
-enum{ALLY_MAX=3,JOIN_ALONE=0,JOIN_MIA,JOIN_GARET,JOIN_IVAN,BRINK_STRIKING=2,ENEMY_ID_FIRST=8,ENEMY_ROW_MYSTERY_CAMPAIGN=171};
+enum{ALLY_MAX=3,JOIN_ALONE=0,JOIN_MIA,JOIN_GARET,JOIN_IVAN,BRINK_STRIKING=2,ENEMY_ID_FIRST=8,ENEMY_ROW_MYSTERY_CAMPAIGN=171,ENEMY_ROW_WISE_ONE=190};
 struct Unit {int id,actionsPerRound;};
 struct BattleWork {int isLink,joinStage,joinBrink,joinEdge;};
 static struct BattleWork state,*gBattleWork=&state;
@@ -30,6 +30,7 @@ int main(void){
  state.isLink=0;state.joinBrink=BRINK_STRIKING;state.joinStage=JOIN_ALONE;mystery=4;
  assert(PartyJoin_ClampDamage(0,100,1)==99);assert(PartyJoin_ClampDamage(4,100,1)==1);
  for(int stage=0;stage<4;stage++){state.joinStage=stage;assert(PartyJoin_ActionCount(&leader)==(stage==JOIN_IVAN?2:1));assert(PartyJoin_ActionCount(&other)==1);}
+ struct Unit wiseOne={8+190,1};for(int stage=0;stage<4;stage++){state.joinStage=stage;assert(PartyJoin_ActionCount(&wiseOne)==0);}
  return 0;
 }
 ''')

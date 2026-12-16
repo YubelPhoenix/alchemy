@@ -26,3 +26,15 @@ def test_wrong_token_list_is_refused():
     o = json.loads(json.dumps(OVERRIDES)); o['04288']['removed_runtime_tokens'] = ['{actor_name:5}']
     with pytest.raises(ValueError, match='reviewed'):
         v.verify(TEXT, load_replacements(), o)
+
+
+def test_exact_player_name_addition_is_required():
+    key = '06658'
+    replacements = {key: load_replacements()[key]}
+    approved = {key: json.loads(json.dumps(OVERRIDES[key]))}
+    assert v.verify(TEXT, replacements, approved)['exact_overrides'] == [key]
+    for wrong in ([], ['{actor_name:1}'], ['{actor_name:2}', '{actor_name:2}']):
+        candidate = json.loads(json.dumps(approved))
+        candidate[key]['added_runtime_tokens'] = wrong
+        with pytest.raises(ValueError, match='run-time tokens added'):
+            v.verify(TEXT, replacements, candidate)

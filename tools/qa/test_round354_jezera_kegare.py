@@ -41,5 +41,6 @@ def test_no_reveal_and_layout():
     assert [int(i) for i,_ in messages]==list(range(13515,13524))
     for _,msg in messages:
         assert 'Jezera' not in msg and 'Empyror' not in msg
-        lines=msg.replace('{end_wait}','').split('\\n')
+        # A name is measured as the layout rule measures it, eight columns.
+        lines=msg.replace('{end_wait}','').replace('{actor_name:1}','X'*8).split('\\n')
         assert len(lines)<=3 and all(len(l)<=27 for l in lines)

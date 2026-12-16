@@ -33,5 +33,5 @@ def test_victory_only_completion_and_concealed_identity():
     assert 'index == ENEMY_ROW_KEGARE_CAMPAIGN ? 104 + MsgEnemyName' in party
     text = entries((ROOT / 'games/tbs/text/en.po').read_text())
     for i in range(13697,13703):
-        page = text[str(i)][1].removesuffix('{end_wait}').split(r'\n')
+        page = text[str(i)][1].removesuffix('{end_wait}').replace('{actor_name:1}', 'X' * 8).split(r'\n')
         assert len(page) <= 3 and max(map(len,page)) <= 27

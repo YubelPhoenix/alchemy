@@ -34596,7 +34596,7 @@ msgstr ""
 msgctxt "message"
 msgid "06658"
 msgstr ""
-"I trust her, Garet.\n"
+"I trust her, {actor_name:2}.\n"
 "Perhaps she'll explain\n"
 "when this is over.{end_wait}"
 
@@ -38039,7 +38039,7 @@ msgstr ""
 msgctxt "MsgValeItMustBeNiceToBe"
 msgid "07233"
 msgstr ""
-"Garet has good friends\n"
+"{actor_name:2} has good friends\n"
 "to share the road with.{page_break}I just hope they all\n"
 "make it home again.{end_wait}"
 
@@ -59370,7 +59370,7 @@ msgstr ""
 
 msgctxt "MsgBilibinLooksLikeEggSoupSoftEggs"
 msgid "10646"
-msgstr "Egg soup. It smells good\nenough to make Isaac\nforget the long walk.{end_wait}"
+msgstr "Egg soup. It smells good\nenough to make {actor_name:1}\nforget the long walk.{end_wait}"
 
 msgctxt "MsgBilibinFreshOmelettesBilibinoOmelettesUseWild"
 msgid "10647"
@@ -60125,7 +60125,7 @@ msgstr ""
 msgctxt "MsgDarkAerieMiaSorry"
 msgid "10777"
 msgstr ""
-"Garet, he's stalling.\n"
+"{actor_name:2}, he's stalling.\n"
 "We need to move.{end_wait}"
 
 msgctxt "MsgDarkAerieSaturosGo"
@@ -60261,7 +60261,7 @@ msgctxt "MsgDarkTolbiJennaFound"
 msgid "10808"
 msgstr ""
 "I heard them cheering.\n"
-"Isaac, the hero\n"
+"{actor_name:1}, the hero\n"
 "of Colosso.{page_break}What a pity they don't\n"
 "know how much you've\n"
 "already lost.{end_wait}"
@@ -60306,7 +60306,7 @@ msgid "10814"
 msgstr ""
 "Trust won't stop\n"
 "a blade, Mia.{page_break}Would you still stay\n"
-"if Isaac led you\n"
+"if {actor_name:1} led you\n"
 "into another defeat?{end_wait}"
 
 msgctxt "MsgDarkTolbiMiaPlace"
@@ -60420,7 +60420,7 @@ msgstr ""
 msgctxt "MsgDarkHeartIsaacName"
 msgid "10832"
 msgstr ""
-"My name is Isaac.\n"
+"My name is {actor_name:1}.\n"
 "I don't know Matthew.\n"
 "You've mistaken me.{end_wait}"
 
@@ -60467,7 +60467,7 @@ msgctxt "MsgDarkHeartIsaacNotHim"
 msgid "10838"
 msgstr ""
 "I didn't do that.\n"
-"My name is Isaac.\n"
+"My name is {actor_name:1}.\n"
 "I'm sorry you were hurt.{end_wait}"
 
 msgctxt "MsgDarkHeartWorld"
@@ -60606,7 +60606,7 @@ msgstr ""
 msgctxt "MsgDarkFinaleJenna1"
 msgid "10864"
 msgstr ""
-"Still fighting, Isaac?\n"
+"Still fighting, {actor_name:1}?\n"
 "Some things never change.{end_wait}"
 
 msgctxt "MsgDarkFinaleIsaac1"
@@ -60672,12 +60672,12 @@ msgstr ""
 "You still have a home.\n"
 "You still have friends.{page_break}I wonder how long\n"
 "they'll keep following\n"
-"you, Isaac.{end_wait}"
+"you, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgDarkFinaleIvanLeave"
 msgid "10875"
 msgstr ""
-"Isaac, she knows things\n"
+"{actor_name:1}, she knows things\n"
 "she shouldn't. But that\n"
 "doesn't prove her story.{end_wait}"
 
@@ -60704,7 +60704,7 @@ msgctxt "MsgDarkFinaleGaretEnough"
 msgid "10879"
 msgstr ""
 "She's not going to tell us.\n"
-"Come on, Isaac.{end_wait}"
+"Come on, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgDarkFinaleMiaKeepMoving"
 msgid "10880"
@@ -60723,7 +60723,7 @@ msgstr ""
 msgctxt "MsgDarkFinaleJennaMet"
 msgid "10882"
 msgstr ""
-"You again, Isaac.\n"
+"You again, {actor_name:1}.\n"
 "I'm surprised the desert\n"
 "didn't finish you.{end_wait}"
 
@@ -60749,13 +60749,13 @@ msgctxt "MsgDarkTolbiJennaProtest"
 msgid "10887"
 msgstr ""
 "Don't turn your back\n"
-"on me, Isaac.{page_break}Not when I'm still\n"
+"on me, {actor_name:1}.{page_break}Not when I'm still\n"
 "talking to you.{end_wait}"
 
 msgctxt "MsgDarkTolbiGaretMove"
 msgid "10888"
 msgstr ""
-"Let's go, Isaac.\n"
+"Let's go, {actor_name:1}.\n"
 "We still have a long\n"
 "way to go.{end_wait}"
 
@@ -60775,7 +60775,7 @@ msgstr ""
 
 msgctxt "MsgDarkLaliveroAshSurvival"
 msgid "10891"
-msgstr "You watched them fall.\nAll that power, Isaac.\nDid it help?{end_wait}"
+msgstr "You watched them fall.\nAll that power, {actor_name:1}.\nDid it help?{end_wait}"
 
 msgctxt "MsgDarkLaliveroIsaacSearch"
 msgid "10892"
@@ -60875,7 +60875,7 @@ msgctxt "MsgDarkLaliveroAshFarewell"
 msgid "10906"
 msgstr ""
 "Keep saying that,\n"
-"Isaac.{page_break}One day someone\n"
+"{actor_name:1}.{page_break}One day someone\n"
 "will walk away.\n"
 "Then we'll see.{end_wait}"
 
@@ -60900,7 +60900,7 @@ msgstr "It's so easy, isn't it?\nI'm right here, and all\nyou have to do is swin
 
 msgctxt "MsgDarkAshValeBeaten"
 msgid "10911"
-msgstr "You won, Isaac.\nAnd she's still gone.{page_break}Go home to your mother.\nJenna doesn't have\nthat luxury, does she?{end_wait}"
+msgstr "You won, {actor_name:1}.\nAnd she's still gone.{page_break}Go home to your mother.\nJenna doesn't have\nthat luxury, does she?{end_wait}"
 
 msgctxt "MsgDarkAshGateGreet"
 msgid "10912"
@@ -60923,14 +60923,14 @@ msgid "10914"
 msgstr ""
 "I can keep you here.\n"
 "Every moment we fight\n"
-"is time they don't have.{page_break}Go on, Isaac.\n"
+"is time they don't have.{page_break}Go on, {actor_name:1}.\n"
 "Let's see how much\n"
 "your strength is worth.{end_wait}"
 
 msgctxt "MsgDarkAshGateBeaten"
 msgid "10915"
 msgstr ""
-"You won, Isaac.\n"
+"You won, {actor_name:1}.\n"
 "Those guards are\n"
 "still waiting.{page_break}I hope you didn't\n"
 "take too long.{end_wait}"
@@ -60941,7 +60941,7 @@ msgstr "Which friend will it be?"
 
 msgctxt "MsgDarkAshValePunished"
 msgid "10917"
-msgstr "Look at them, Isaac.\nThey trusted you."
+msgstr "Look at them, {actor_name:1}.\nThey trusted you."
 
 msgctxt "MsgDarkSarahGreet"
 msgid "10918"
@@ -60973,7 +60973,7 @@ msgstr "Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{pag
 
 msgctxt "MsgDarkSarahVaultBeaten"
 msgid "10923"
-msgstr "You got inside my reach.\nNot many manage that.{page_break}I hope our roads cross\nagain, Isaac. I owe you\na better match.{end_wait}"
+msgstr "You got inside my reach.\nNot many manage that.{page_break}I hope our roads cross\nagain, {actor_name:1}. I owe you\na better match.{end_wait}"
 
 msgctxt "MsgDarkSarahTolbiGreet"
 msgid "10924"
@@ -61020,7 +61020,7 @@ msgstr "I can't be sure.\nBut I can't ignore it.{page_break}I may have to fight\
 
 msgctxt "MsgDarkSarahLaliveroBeaten"
 msgid "10931"
-msgstr "You make me work for it,\nIsaac. Thank you.{page_break}I'll speak to the people\nwho raised Sheba.\nThey may know more.{end_wait}"
+msgstr "You make me work for it,\n{actor_name:1}. Thank you.{page_break}I'll speak to the people\nwho raised Sheba.\nThey may know more.{end_wait}"
 
 msgctxt "MsgDarkKegareBeaten"
 msgid "10932"
@@ -61094,7 +61094,7 @@ msgstr ""
 msgctxt "MsgDarkMystery10"
 msgid "10943"
 msgstr ""
-"Not yet, Isaac.\n"
+"Not yet, {actor_name:1}.\n"
 "Not for a long while.\n"
 "That is the point.{end_wait}"
 
@@ -61172,7 +61172,7 @@ msgctxt "MsgDarkMystery19"
 msgid "10952"
 msgstr ""
 "That you're worth\n"
-"the trouble, Isaac.{end_wait}"
+"the trouble, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgDarkMystery20"
 msgid "10953"
@@ -61203,7 +61203,7 @@ msgstr ""
 msgctxt "MsgDarkMystery24"
 msgid "10957"
 msgstr ""
-"Thirty years, Isaac.\n"
+"Thirty years, {actor_name:1}.\n"
 "I will see you then.{end_wait}"
 
 msgctxt "MsgDarkMystery25"
@@ -61214,7 +61214,7 @@ msgstr ""
 msgctxt "MsgDarkMysteryGaretBound"
 msgid "10959"
 msgstr ""
-"Isaac! I can't move!\n"
+"{actor_name:1}! I can't move!\n"
 "What did you do to us?{end_wait}"
 
 msgctxt "MsgDarkMysteryIvanBound"
@@ -61225,10 +61225,7 @@ msgstr ""
 
 msgctxt "MsgDarkMysteryMiaBound"
 msgid "10961"
-msgstr ""
-"She's been waiting for us.\n"
-"Isaac, don't believe this\n"
-"was a chance meeting.{end_wait}"
+msgstr "She's been waiting for us.\n{actor_name:1}, don't believe\nthis was a chance meeting.{end_wait}"
 
 msgctxt "MsgDarkMysteryIsaacDefies"
 msgid "10962"
@@ -61238,10 +61235,7 @@ msgstr ""
 
 msgctxt "MsgDarkMysteryAnswerDefies"
 msgid "10963"
-msgstr ""
-"They're unharmed.\n"
-"But they won't interfere.\n"
-"This is between us, Isaac.{page_break}Show me what you can do.{end_wait}"
+msgstr "They're unharmed. But they\nwon't interfere. This is\nbetween us, {actor_name:1}.{page_break}Show me what you can do.{end_wait}"
 
 msgctxt "MsgDarkMysteryMiaAfter"
 msgid "10964"
@@ -61258,7 +61252,7 @@ msgctxt "MsgDarkMysteryGaretAfter"
 msgid "10966"
 msgstr ""
 "You scared the life\n"
-"out of me, Isaac.\n"
+"out of me, {actor_name:1}.\n"
 "Are you all right?{end_wait}"
 
 msgctxt "MsgDarkMysteryIsaacChecksParty"
@@ -61350,11 +61344,11 @@ msgstr "???: I've seen what comes\nnext."
 
 msgctxt "MsgPartyJoinGaretArrives"
 msgid "10982"
-msgstr "Garet: Get away from him!"
+msgstr "{actor_name:2}: Get away\nfrom him!"
 
 msgctxt "MsgPartyJoinIvanArrives"
 msgid "10983"
-msgstr "Ivan: I told you, Isaac.\nWe'd find a way."
+msgstr "Ivan: I told you, {actor_name:1}.\nWe'd find a way."
 
 msgctxt "MsgPartyJoinMysteryNotAlone"
 msgid "10984"
@@ -61374,7 +61368,7 @@ msgstr "???: Your story ends at\nhome,"
 
 msgctxt "MsgPartyJoinGaretArrives2"
 msgid "10988"
-msgstr "Garet: I didn't let him go\nalone that night."
+msgstr "{actor_name:2}: I didn't let\nhim go alone that night."
 
 msgctxt "MsgPartyJoinIvanArrives2"
 msgid "10989"
@@ -61386,11 +61380,11 @@ msgstr "???: Your healer was right.\nHe was never alone."
 
 msgctxt "MsgPartyJoinGaretArrives3"
 msgid "10991"
-msgstr "Garet: I'm not starting\nnow!"
+msgstr "{actor_name:2}: I'm not starting\nnow!"
 
 msgctxt "MsgPartyJoinGaretCount"
 msgid "10992"
-msgstr "Garet: Then I'll make this\nfight count!"
+msgstr "{actor_name:2}: Then I'll make\nthis fight count!"
 
 msgctxt "MsgPartyJoinMysteryProphecyIvan"
 msgid "10993"
@@ -61479,7 +61473,7 @@ msgstr ""
 msgctxt "MsgDarkRiftMaze002"
 msgid "11009"
 msgstr ""
-"Isaac... Sol Sanctum?{end_wait}"
+"{actor_name:1}... Sol Sanctum?{end_wait}"
 
 msgctxt "MsgDarkRiftMaze003"
 msgid "11010"
@@ -61773,9 +61767,7 @@ msgstr ""
 
 msgctxt "MsgDarkRiftPre024"
 msgid "11060"
-msgstr ""
-"My name is Isaac. I'm not\n"
-"Matthew.{end_wait}"
+msgstr "My name is {actor_name:1}.\nI'm not Matthew.{end_wait}"
 
 msgctxt "MsgDarkRiftPre025"
 msgid "11061"
@@ -62342,7 +62334,7 @@ msgctxt "MsgDarkRiftPost025"
 msgid "11157"
 msgstr ""
 "Why is she so interested\n"
-"in your Psynergy, Isaac?{end_wait}"
+"in your Psynergy, {actor_name:1}?{end_wait}"
 
 msgctxt "MsgDarkRiftPost026"
 msgid "11158"
@@ -62707,7 +62699,7 @@ msgstr ""
 msgctxt "MsgDarkAtroposIntro004"
 msgid "11220"
 msgstr ""
-"Wait, Garet. Something's\n"
+"Wait, {actor_name:2}. Something's\n"
 "different about her.{end_wait}"
 
 msgctxt "MsgDarkAtroposIntro005"
@@ -62781,7 +62773,7 @@ msgstr ""
 msgctxt "MsgDarkAtroposIntro016"
 msgid "11232"
 msgstr ""
-"Isaac, we can't let her\n"
+"{actor_name:1}, we can't let her\n"
 "leave this place.{end_wait}"
 
 msgctxt "MsgDarkAtroposIntro017"
@@ -63638,7 +63630,7 @@ msgstr "His men will hear\nthat he died refusing\nan order.{page_break}Let them 
 
 msgctxt "MsgWeyardExecutionAjaRepeat"
 msgid "11433"
-msgstr "His men still need\nfood, Isaac. They know\nwhere to find it.{end_wait}"
+msgstr "His men still need\nfood, {actor_name:1}. They know\nwhere to find it.{end_wait}"
 
 msgctxt "MsgWeyardExecutionAjaThought"
 msgid "11434"
@@ -63714,7 +63706,7 @@ msgstr "I searched for the\nplaces I remembered.\nNone of them were here.{page_b
 
 msgctxt "MsgWeyardEarlyAsh1"
 msgid "11452"
-msgstr "Isaac. I've been\nwaiting for you.{end_wait}"
+msgstr "{actor_name:1}. I've been\nwaiting for you.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshIsaac"
 msgid "11453"
@@ -63722,7 +63714,7 @@ msgstr "Jenna...? What happened\nto your clothes?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAsh2"
 msgid "11454"
-msgstr "Come on, Isaac.\nJust you and me.\nGaret can wait.{end_wait}"
+msgstr "Come on, {actor_name:1}.\nJust you and me.\n{actor_name:2} can wait.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRefusal"
 msgid "11455"
@@ -63770,7 +63762,7 @@ msgstr "Look again. This isn't\nwhere we came from.{end_wait}"
 
 msgctxt "MsgWeyardEarlyPairIsaac"
 msgid "11466"
-msgstr "Do you know me?\nMy name is Isaac.{end_wait}"
+msgstr "Do you know me?\nMy name is {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardEarlyHeart2"
 msgid "11467"
@@ -63794,7 +63786,7 @@ msgstr "You again. Still keeping\nyour friends close?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRecallIsaac"
 msgid "11472"
-msgstr "You tried to make me\nleave Garet behind.{end_wait}"
+msgstr "You tried to make me\nleave {actor_name:2} behind.{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegareRecall"
 msgid "11473"
@@ -63806,11 +63798,11 @@ msgstr "You've been following us?\nWhat do you want?{end_wait}"
 
 msgctxt "MsgWeyardEarlyHeartRecall"
 msgid "11475"
-msgstr "Isaac. That's the name\nyou gave me. But you\nhave Matthew's face.{end_wait}"
+msgstr "{actor_name:1}. That's the name\nyou gave me. But you\nhave Matthew's face.{end_wait}"
 
 msgctxt "MsgWeyardEarlyHeartRecallIsaac"
 msgid "11476"
-msgstr "I told you before.\nMy name is Isaac.\nI don't know Matthew.{end_wait}"
+msgstr "I told you before.\nMy name is {actor_name:1}.\nI don't know Matthew.{end_wait}"
 
 msgctxt "MsgWeyardEarlyMysteryRecall"
 msgid "11477"
@@ -63866,7 +63858,7 @@ msgstr "Keep it, then. Compare\nthe roads with his account.\nI expect an answer.
 
 msgctxt "MsgWeyardPairKalayRepeat"
 msgid "11490"
-msgstr "We have what we need.\nGo on, Isaac.{end_wait}"
+msgstr "We have what we need.\nGo on, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardPairKalayHeartMind"
 msgid "11491"
@@ -63882,7 +63874,7 @@ msgstr "Your map in Kalay.\nDid you find any\nof those places?{end_wait}"
 
 msgctxt "MsgWeyardAshLeaveJenna"
 msgid "11494"
-msgstr "Go home, Isaac.\nLeave Jenna with them.\nYou still have a choice.{end_wait}"
+msgstr "Go home, {actor_name:1}.\nLeave Jenna with them.\nYou still have a choice.{end_wait}"
 
 msgctxt "MsgWeyardAshIsaacRefuses"
 msgid "11495"
@@ -63894,7 +63886,7 @@ msgstr "You told me to leave\nJenna behind. Is this\nwhat you meant?{end_wait}"
 
 msgctxt "MsgWeyardAshGateDelay"
 msgid "11497"
-msgstr "I don't need to win,\nIsaac. I only need\nyou to be too late.{end_wait}"
+msgstr "I don't need to win,\n{actor_name:1}. I only need\nyou to be too late.{end_wait}"
 
 msgctxt "MsgWeyardAltinKegareSupplies"
 msgid "11498"
@@ -63966,7 +63958,7 @@ msgstr "Heart, have him mark\nits course on the map.\nThen follow it.{end_wait}"
 
 msgctxt "MsgWeyardSurveyHeart"
 msgid "11515"
-msgstr "Isaac. Where are you\ngoing after this?{end_wait}"
+msgstr "{actor_name:1}. Where are you\ngoing after this?{end_wait}"
 
 msgctxt "MsgWeyardSurveyIsaac"
 msgid "11516"
@@ -64002,7 +63994,7 @@ msgstr "I've seen her before.\nWhy is she here?{end_wait}"
 
 msgctxt "MsgWeyardRiftHeartEarlyIsaac"
 msgid "11524"
-msgstr "I told you my name\nwhen we met. I'm Isaac.\nNot Matthew.{end_wait}"
+msgstr "I told you my name\nwhen we met. I'm {actor_name:1}.\nNot Matthew.{end_wait}"
 
 msgctxt "MsgWeyardTunnelRequest"
 msgid "11525"
@@ -64022,7 +64014,7 @@ msgstr "Faintly. It was much\nstronger a moment ago.{end_wait}"
 
 msgctxt "MsgWeyardTunnelHeartChoice"
 msgid "11529"
-msgstr "...Isaac.\nI have something to\nsettle with you.{end_wait}"
+msgstr "...{actor_name:1}.\nI have something to\nsettle with you.{end_wait}"
 
 msgctxt "MsgWeyardTunnelOrder"
 msgid "11530"
@@ -64042,7 +64034,7 @@ msgstr "On your map? Here.\nBut neither of you\nis going inside.{end_wait}"
 
 msgctxt "MsgWeyardTunnelDeparture"
 msgid "11534"
-msgstr "She knows better than\nto leave me waiting.\nExcuse me, Isaac.{end_wait}"
+msgstr "She knows better than\nto leave me waiting.\nExcuse me, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardTunnelGuardThought"
 msgid "11535"
@@ -64218,11 +64210,11 @@ msgstr "She sent me to find you.\nShe said your friend\nhad got away.{end_wait}"
 
 msgctxt "MsgWeyardAshLeadBait"
 msgid "11578"
-msgstr "Jenna's just outside\ntown, Isaac. Hurry!\nShe wants you alone.{end_wait}"
+msgstr "Jenna's just outside\ntown, {actor_name:1}. Hurry!\nShe wants you alone.{end_wait}"
 
 msgctxt "MsgWeyardAshLeadGaret"
 msgid "11579"
-msgstr "Isaac, wait! Since when\ndo we take her word\nfor anything?{end_wait}"
+msgstr "{actor_name:1}, wait! Since when\ndo we take her word\nfor anything?{end_wait}"
 
 msgctxt "MsgWeyardAshLeadDoubt"
 msgid "11580"
@@ -64450,7 +64442,7 @@ msgstr "I met her on the road.\nShe told me what\nMatthew did to you.{end_wait}"
 
 msgctxt "MsgWeyardHeartRoadRecallAnswer"
 msgid "11636"
-msgstr "She told you that?\nWhat else did she say?{page_break}I am not here for\nyour pity, Isaac.{end_wait}"
+msgstr "She told you that?\nWhat else did she say?{page_break}I am not here for\nyour pity, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardSarahSparChoice"
 msgid "11637"
@@ -64570,7 +64562,7 @@ msgstr "I should have killed her.\nHer power is still of use.{end_wait}"
 
 msgctxt "MsgWeyardPairBreakGuardAfter"
 msgid "11666"
-msgstr "I have never seen\nanything like that.\nThank you, Isaac.{end_wait}"
+msgstr "I have never seen\nanything like that.\nThank you, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardPairBreakGuardRepeat"
 msgid "11667"
@@ -64670,7 +64662,7 @@ msgstr "A folded letter lies\nwhere the crates stood.{end_wait}"
 
 msgctxt "MsgWeyardAshCacheLetter"
 msgid "11691"
-msgstr "Tell Isaac that Jenna\nis waiting for him.{page_break}Make sure the others\nleave for Imil first.\nHe must come alone.{end_wait}"
+msgstr "Tell {actor_name:1} that Jenna\nis waiting for him.{page_break}Make sure the others\nleave for Imil first.\nHe must come alone.{end_wait}"
 
 msgctxt "MsgWeyardAshCacheIsaac"
 msgid "11692"
@@ -65014,7 +65006,7 @@ msgstr "Survey record:\nThe lower channel caved\nin after the flooding.{page_bre
 
 msgctxt "MsgSurveyDownstreamInference"
 msgid "11777"
-msgstr "Isaac: The other end of\nthe waterway... Could this\nbe what Heart sought?{end_wait}"
+msgstr "{actor_name:1}: The other end of\nthe waterway... Could this\nbe what Heart sought?{end_wait}"
 
 msgctxt "MsgWeyardSarahReunionReportIsaac"
 msgid "11778"
@@ -65650,7 +65642,7 @@ msgstr "Survey team: stop here.\nThe stone figure ahead\nmoves when approached.{
 
 msgctxt "MsgSurveyGuardianIsaac"
 msgid "11935"
-msgstr "Isaac: I found a warning\nin the ruins. The stone\nguardian is defeated.{end_wait}"
+msgstr "{actor_name:1}: I found a warning\nin the ruins. The stone\nguardian is defeated.{end_wait}"
 
 msgctxt "MsgSurveyGuardianSoldier"
 msgid "11936"
@@ -65670,11 +65662,11 @@ msgstr "The watch told us what\nyou did. I never thought\nI'd come back here.{pa
 
 msgctxt "MsgSurveyCrewCrateFind"
 msgid "11940"
-msgstr "A roll of worn survey tools\nlies under the lid. Isaac\nkeeps it for its owner.{end_wait}"
+msgstr "A roll of worn survey tools\nlies under the lid.{page_break}{actor_name:1} keeps it for\nits owner.{end_wait}"
 
 msgctxt "MsgSurveyCrewCrateTaken"
 msgid "11941"
-msgstr "Isaac has the tool roll.\nIt must reach its owner.{end_wait}"
+msgstr "{actor_name:1} has the tool roll.\nIt must reach its owner.{end_wait}"
 
 msgctxt "MsgSurveyCrewCrateEmpty"
 msgid "11942"
@@ -66042,7 +66034,7 @@ msgstr "One of the men at the\ngate was in terrible\npain.{page_break}We stayed 
 
 msgctxt "MsgWeyardAshGatePlyAnswer"
 msgid "12033"
-msgstr "For how long, Isaac?\nWill you be there when\nthe pain returns?{end_wait}"
+msgstr "For how long, {actor_name:1}?\nWill you be there when\nthe pain returns?{end_wait}"
 
 msgctxt "MsgWeyardAshGatePlyResolve"
 msgid "12034"
@@ -66246,7 +66238,7 @@ msgstr "You are not here to\nsettle old grievances.\nHe is of use to me.{page_br
 
 msgctxt "MsgWeyardCampaignMysteryInquiry"
 msgid "12084"
-msgstr "Tell me, Isaac.\nWhat are the limits\nof your Psynergy?{end_wait}"
+msgstr "Tell me, {actor_name:1}.\nWhat are the limits\nof your Psynergy?{end_wait}"
 
 msgctxt "MsgWeyardCampaignIsaacRefusal"
 msgid "12085"
@@ -66258,7 +66250,7 @@ msgstr "Very well. I will see\nwhat you can do when\nyou have no choice.{end_wai
 
 msgctxt "MsgWeyardCampaignHydrosIvan"
 msgid "12087"
-msgstr "Those two strangers...\nThey wanted to know what\nIsaac could do.{end_wait}"
+msgstr "Those two strangers...\nThey wanted to know what\n{actor_name:1} could do.{end_wait}"
 
 msgctxt "MsgWeyardCampaignHydrosMia"
 msgid "12088"
@@ -66282,7 +66274,7 @@ msgstr "All right. Until we know\nmore, it stays with us.{end_wait}"
 
 msgctxt "MsgWeyardCampaignLayanaIvan"
 msgid "12093"
-msgstr "Two strangers sought\nIsaac out on the road.\nOne seemed afraid.{page_break}They asked about his\nPsynergy. We don't know\nwhat they intend.{end_wait}"
+msgstr "Two strangers sought\n{actor_name:1} out on the road.\nOne seemed afraid.{page_break}They asked about his\nPsynergy. We don't know\nwhat they intend.{end_wait}"
 
 msgctxt "MsgWeyardCampaignLayanaOrder"
 msgid "12094"
@@ -66294,7 +66286,7 @@ msgstr "Understood. We will watch\nthe road as we travel.{end_wait}"
 
 msgctxt "MsgWeyardCampaignLayanaPrivate"
 msgid "12096"
-msgstr "We'll keep our other\nconcern between us,\nIsaac. For now.{end_wait}"
+msgstr "We'll keep our other\nconcern between us,\n{actor_name:1}. For now.{end_wait}"
 
 msgctxt "MsgWeyardCampaignAjaIodem"
 msgid "12097"
@@ -66912,7 +66904,7 @@ msgstr "You took Hammet's records.\nNow you want command\nof the roads as well.{
 
 msgctxt "MsgWeyardAjaSuhallaAccountReply"
 msgid "12239"
-msgstr "Records are useful,\nIsaac. So is knowing\nwho can enforce them.{end_wait}"
+msgstr "Records are useful,\n{actor_name:1}. So is knowing\nwho can enforce them.{end_wait}"
 
 msgctxt "MsgWeyardGaolArchiveLedger"
 msgid "12240"
@@ -67420,7 +67412,7 @@ msgstr "He didn't know her name.\nHe thanked her anyway.{end_wait}"
 
 msgctxt "MsgWeyardKegareAfterMia"
 msgid "12366"
-msgstr "She helped him, Isaac.\nThat much was real.{end_wait}"
+msgstr "She helped him, {actor_name:1}.\nThat much was real.{end_wait}"
 
 msgctxt "MsgWeyardKegareAfterIsaacReply"
 msgid "12367"
@@ -67552,7 +67544,7 @@ msgstr "Your packs are full.\nI will keep it here\nfor your next visit.{end_wait
 
 msgctxt "MsgWeyardMournhollowWorkshopReward"
 msgid "12399"
-msgstr "Isaac received a\nSmoke Bomb!{end_wait}"
+msgstr "{actor_name:1} received a\nSmoke Bomb!{end_wait}"
 
 msgctxt "MsgWeyardSarahMournhollowIsaac"
 msgid "12400"
@@ -67660,7 +67652,7 @@ msgstr "I have a spare Vial.\nYour bag is full, so\nI will keep it here.{end_wai
 
 msgctxt "MsgWeyardParishReward"
 msgid "12426"
-msgstr "Isaac received a Vial!{end_wait}"
+msgstr "{actor_name:1} received a Vial!{end_wait}"
 
 msgctxt "MsgWeyardVeilrestRefugee"
 msgid "12427"
@@ -67844,7 +67836,7 @@ msgstr "A woman in Suhalla gave\nus cloth for the men\nat the gate. We took it.{
 
 msgctxt "MsgWeyardAshClothReply"
 msgid "12472"
-msgstr "Bandages cannot undo\nwhat happened to them.\nYou know that, Isaac.{end_wait}"
+msgstr "Bandages cannot undo\nwhat happened to them.\nYou know that, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardAshClothResolve"
 msgid "12473"
@@ -67912,7 +67904,7 @@ msgstr "Your bags are full.\nI will keep it here\nuntil you return.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestProvisionReward"
 msgid "12489"
-msgstr "Isaac received a Nut!{end_wait}"
+msgstr "{actor_name:1} received a Nut!{end_wait}"
 
 msgctxt "MsgWeyardVeilrestProvisionRepeat"
 msgid "12490"
@@ -67988,7 +67980,7 @@ msgstr "The well is full of\nclear water.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestWaterDrawn"
 msgid "12508"
-msgstr "Isaac drew a full bucket\nof clean water.{end_wait}"
+msgstr "{actor_name:1} drew a full bucket\nof clean water.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestWellEmpty"
 msgid "12509"
@@ -68016,7 +68008,7 @@ msgstr "Give him an Herb?{end_now}"
 
 msgctxt "MsgWeyardMogallSplintFound"
 msgid "12515"
-msgstr "Isaac picked up a stout\nbranch for a splint.{end_wait}"
+msgstr "{actor_name:1} picked up a stout\nbranch for a splint.{end_wait}"
 
 msgctxt "MsgWeyardMogallRescueSplint"
 msgid "12516"
@@ -68052,7 +68044,7 @@ msgstr "Survey sheet: The intake\nwas cleared after the\nflood. Check lower drai
 
 msgctxt "MsgWeyardSurveyChannelComparison"
 msgid "12524"
-msgstr "Isaac: The water had\na way in, but the drain\nwas blocked.{page_break}We can rule out a route.\nThe fragment's origin\nis still unknown.{end_wait}"
+msgstr "{actor_name:1}: The water had\na way in, but the drain\nwas blocked.{page_break}We can rule out a route.\nThe fragment's origin\nis still unknown.{end_wait}"
 
 msgctxt "MsgWeyardSurveyHeartEvidence"
 msgid "12525"
@@ -68212,7 +68204,7 @@ msgstr "I will keep them here\nuntil you have room.{end_wait}"
 
 msgctxt "MsgSurveyGuardianDirectReport"
 msgid "12564"
-msgstr "Isaac: The stone guardian\nin the ruins is defeated.\nThe crew can return.{end_wait}"
+msgstr "{actor_name:1}: The stone\nguardian in the ruins is\ndefeated.{page_break}The crew can return.{end_wait}"
 
 msgctxt "MsgWeyardFragmentVenusCopyIsaac"
 msgid "12565"
@@ -69036,7 +69028,7 @@ msgstr "Your bags are full. I'll\nkeep the Hard Nut here.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowJointReward"
 msgid "12768"
-msgstr "Isaac received a Hard Nut!{end_wait}"
+msgstr "{actor_name:1} received a\nHard Nut!{end_wait}"
 
 msgctxt "MsgWeyardCoastalReliefBoat"
 msgid "12769"
@@ -69500,7 +69492,7 @@ msgstr "When I last saw Felix,\nJenna was with him.\nHave you seen them?{end_wai
 
 msgctxt "MsgWeyardAshFelixLeverage"
 msgid "12884"
-msgstr "Would you follow me\nif I said yes, Isaac?\nEven now?{end_wait}"
+msgstr "Would you follow me\nif I said yes, {actor_name:1}?\nEven now?{end_wait}"
 
 msgctxt "MsgWeyardAshFelixAnswer"
 msgid "12885"
@@ -70008,7 +70000,7 @@ msgstr "Ash Jenna asked me what\nI'd do if I couldn't\nsave everyone.{end_wait}"
 
 msgctxt "MsgWeyardFarewellGaretAnswer"
 msgid "13011"
-msgstr "You don't have to be\nthe one who saves\nall of us, Isaac.{end_wait}"
+msgstr "You don't have to be\nthe one who saves\nall of us, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgWeyardFarewellIsaacTrust"
 msgid "13012"
@@ -70598,7 +70590,7 @@ msgstr "I keep spare provisions\nfor sailors. Need\nanything for the crossing?{e
 
 msgctxt "MsgWeyardHeartDesertReunion"
 msgid "13157"
-msgstr "Isaac. I had hoped our\npaths would not cross\nagain.{end_wait}"
+msgstr "{actor_name:1}. I had hoped our\npaths would not cross\nagain.{end_wait}"
 
 msgctxt "MsgWeyardHeartDesertReunionIsaac"
 msgid "13158"
@@ -70642,7 +70634,7 @@ msgstr "You think I can go\nback to her like this?\nYou have no idea.{end_wait}"
 
 msgctxt "MsgWeyardHeartDesertReunionLeave"
 msgid "13168"
-msgstr "Don't follow me, Isaac.\nI have to face her\nsooner or later.{end_wait}"
+msgstr "Don't follow me, {actor_name:1}.\nI have to face her\nsooner or later.{end_wait}"
 
 msgctxt "MsgWeyardMysteryVenusReunion"
 msgid "13169"
@@ -70686,7 +70678,7 @@ msgstr "You could have helped\nher instead.{end_wait}"
 
 msgctxt "MsgWeyardMysteryVenusAuthority"
 msgid "13179"
-msgstr "She answers to me,\nIsaac. I will not\ncoddle my commanders.{end_wait}"
+msgstr "She answers to me,\n{actor_name:1}. I will not\ncoddle my commanders.{end_wait}"
 
 msgctxt "MsgWeyardMysteryVenusPowerQuestion"
 msgid "13180"
@@ -70770,7 +70762,7 @@ msgstr "The lamp is ready. I\nhope the next boat sees\nit before the rocks.{end_
 
 msgctxt "MsgWeyardAshCodaDockRecall"
 msgid "13200"
-msgstr "At Tolbi, a rumor was\nall it took to make you\nrun, Isaac.{page_break}And now? Not everyone\nmade it back, did they?{end_wait}"
+msgstr "At Tolbi, a rumor was\nall it took to make you\nrun, {actor_name:1}.{page_break}And now? Not everyone\nmade it back, did they?{end_wait}"
 
 msgctxt "MsgWeyardAshCodaGateRecall"
 msgid "13201"
@@ -70926,7 +70918,7 @@ msgstr "The packs are full.\nLeave the medicine here.{end_wait}"
 
 msgctxt "MsgGaolServiceFound"
 msgid "13239"
-msgstr "Isaac found an Elixir!{end_wait}"
+msgstr "{actor_name:1} found an Elixir!{end_wait}"
 
 msgctxt "MsgGaolServiceEmpty"
 msgid "13240"
@@ -71398,7 +71390,7 @@ msgstr "The intake was clear.\nThen the water climbed\npast my knees.{page_break
 
 msgctxt "MsgSurveyCrewHeartQuestion"
 msgid "13357"
-msgstr "Isaac: Then the flood\nexplains the collapse.\nNot Heart's fragment.{end_wait}"
+msgstr "{actor_name:1}: Then the flood\nexplains the collapse.\nNot Heart's fragment.{end_wait}"
 
 msgctxt "MsgSurveySarahHeartAsk"
 msgid "13358"
@@ -71434,7 +71426,7 @@ msgstr "As though you deserve\nan explanation.{end_wait}"
 
 msgctxt "MsgSurveySarahAddressesIsaac"
 msgid "13366"
-msgstr "Isaac, let me question her.\nI have a lead of my own.{end_wait}"
+msgstr "{actor_name:1}, let me question\nher. I have a lead of\nmy own.{end_wait}"
 
 msgctxt "MsgSurveyIsaacWarnsSarah"
 msgid "13367"
@@ -71458,7 +71450,7 @@ msgstr "There is no room to carry\nthe medicine.{end_wait}"
 
 msgctxt "MsgGaolSupplyFound"
 msgid "13372"
-msgstr "Isaac obtained a Vial!{end_wait}"
+msgstr "{actor_name:1} obtained a Vial!{end_wait}"
 
 msgctxt "MsgGaolSupplyEmpty"
 msgid "13373"
@@ -71967,7 +71959,7 @@ msgstr "No room? Keep your kit.\nCome back when you have\nspace for it.{end_wait
 
 msgctxt "MsgDunrathRescueSuppliesReceived"
 msgid "13499"
-msgstr "Isaac received a\nSleep Bomb!{end_wait}"
+msgstr "{actor_name:1} received a\nSleep Bomb!{end_wait}"
 
 msgctxt "MsgGaolEastHint"
 msgid "13500"
@@ -72056,7 +72048,7 @@ msgstr "He was frightened. She\nstayed. That matters,\nwhether you like it or no
 
 msgctxt "MsgJezeraKegareKegareReply"
 msgid "13521"
-msgstr "You still see her when\nyou look at me, Isaac.\nI know what I am doing.{end_wait}"
+msgstr "You still see her when\nyou look at me, {actor_name:1}.\nI know what I am doing.{end_wait}"
 
 msgctxt "MsgJezeraKegareChallengeMia"
 msgid "13522"
@@ -72088,7 +72080,7 @@ msgstr "I lent her my seal.\nShe turns refugees away\nin my name.{end_wait}"
 
 msgctxt "MsgJezeraAjaJezera"
 msgid "13529"
-msgstr "You heard him, Isaac.\nWhy waste your time\non their little disputes?{end_wait}"
+msgstr "You heard him, {actor_name:1}.\nWhy waste your time\non their little disputes?{end_wait}"
 
 msgctxt "MsgJezeraAjaIsaacReply"
 msgid "13530"
@@ -72116,7 +72108,7 @@ msgstr "Nor do I care.{end_wait}"
 
 msgctxt "MsgJezeraAshIsaac"
 msgid "13536"
-msgstr "You heard Garet and Mia.\nWe're leaving.{end_wait}"
+msgstr "You heard {actor_name:2} and Mia.\nWe're leaving.{end_wait}"
 
 msgctxt "MsgJezeraAshRecall"
 msgid "13537"
@@ -72152,7 +72144,7 @@ msgstr "I will decide that\nfor myself.{end_wait}"
 
 msgctxt "MsgJezeraHeartRecall"
 msgid "13545"
-msgstr "You spoke of my face.\nI told you, I am Isaac.{end_wait}"
+msgstr "You spoke of my face.\nI told you, I am {actor_name:1}.{end_wait}"
 
 msgctxt "MsgJezeraHeartAnswer"
 msgid "13546"
@@ -72176,7 +72168,7 @@ msgstr "Then stand aside.\nWe can move them\nwithout you.{end_wait}"
 
 msgctxt "MsgJezeraXianReply"
 msgid "13551"
-msgstr "You waste your strength\non such little things,\nIsaac.{end_wait}"
+msgstr "You waste your strength\non such little things,\n{actor_name:1}.{end_wait}"
 
 msgctxt "MsgJezeraXianIsaacReply"
 msgid "13552"
@@ -72272,7 +72264,7 @@ msgstr "As expected, you have\nleft the north behind.{end_wait}"
 
 msgctxt "MsgWeyardImilIsaacRecall"
 msgid "13575"
-msgstr "My name is Isaac.\nYou asked about my power\nin Imil. Why?{end_wait}"
+msgstr "My name is {actor_name:1}.\nYou asked about my power\nin Imil. Why?{end_wait}"
 
 msgctxt "MsgKegareImilWatch"
 msgid "13576"
@@ -72332,7 +72324,7 @@ msgstr "No. She was waiting\nfor you, not me.{end_wait}"
 
 msgctxt "MsgJezeraEmpyrorXianOrder"
 msgid "13590"
-msgstr "Isaac. Show me the power\nyou used at the tower.{end_wait}"
+msgstr "{actor_name:1}. Show me the power\nyou used at the tower.{end_wait}"
 
 msgctxt "MsgJezeraEmpyrorXianScorn"
 msgid "13591"
@@ -72380,7 +72372,7 @@ msgstr "She traded food for\nthe captain's seal.\nDon't owe her a favor.{end_wai
 
 msgctxt "MsgAjaHeartReply"
 msgid "13602"
-msgstr "I offered her a guide,\nIsaac. She's free to go\nwithout one.{end_wait}"
+msgstr "I offered her a guide,\n{actor_name:1}. She's free to go\nwithout one.{end_wait}"
 
 msgctxt "MsgAjaHeartResolve"
 msgid "13603"
@@ -72436,7 +72428,7 @@ msgstr "That woman at Altin\nwould not listen to you.{end_wait}"
 
 msgctxt "MsgAshHeartLamakanAsh"
 msgid "13616"
-msgstr "She had no reason to stay.\nYou do, Isaac. Think\nof your dear Jenna.{end_wait}"
+msgstr "She had no reason to stay.\nYou do, {actor_name:1}. Think\nof your dear Jenna.{end_wait}"
 
 msgctxt "MsgAshKegareXianQuestion"
 msgid "13617"
@@ -72636,7 +72628,7 @@ msgstr "If you know where she is,\nwhy won't you help us?{end_wait}"
 
 msgctxt "MsgSarahEmpyrorPurpose"
 msgid "13666"
-msgstr "Your path lies there,\nIsaac. I need not\nlead you by the hand.{end_wait}"
+msgstr "Your path lies there,\n{actor_name:1}. I need not\nlead you by the hand.{end_wait}"
 
 msgctxt "MsgSarahEmpyrorSarah"
 msgid "13667"
@@ -72700,7 +72692,7 @@ msgstr "Your bag is full. I'll\nkeep it here for you.{end_wait}"
 
 msgctxt "MsgGaolDetentionReward"
 msgid "13682"
-msgstr "Isaac received\na Water of Life!{end_wait}"
+msgstr "{actor_name:1} received\na Water of Life!{end_wait}"
 
 msgctxt "MsgGaolDetentionQuiet"
 msgid "13683"
@@ -72764,7 +72756,7 @@ msgstr "Let me borrow your place.\nI wonder if they would\nnotice you were gone.
 
 msgctxt "MsgKegareMogallMiaBefore"
 msgid "13698"
-msgstr "You won't take my place.\nIsaac, guard when she\ngathers that cold air.{end_wait}"
+msgstr "You won't take my place.\n{actor_name:1}, guard when she\ngathers that cold air.{end_wait}"
 
 msgctxt "MsgKegareMogallWon"
 msgid "13699"
@@ -73223,7 +73215,7 @@ msgstr "Our wounded are in her\nwagons! Please! If she\nleaves, they die!{end_wa
 
 msgctxt "MsgWeyardCaptainMia"
 msgid "13811"
-msgstr "Isaac, he's still\nbreathing. Help me!{end_wait}"
+msgstr "{actor_name:1}, he's still\nbreathing. Help me!{end_wait}"
 
 
 msgctxt "MsgWeyardCaptainLast"
@@ -73330,3 +73322,43 @@ msgstr "And then they left it.{end_wait}"
 msgctxt "MsgAqueductSecondRecord"
 msgid "13834"
 msgstr "The fields below dried\nin the second summer.\nWe watched from the wall.{page_break}Our cisterns stayed full.\nOur neighbours left.\nSome never reached the road.{page_break}We kept the water\nand lost the valley.\nOpen the gates, if you can.{end_wait}"
+
+msgctxt "MsgAnotherValeCounted"
+msgid "13835"
+msgstr "I counted them.\nI kept counting.{end_wait}"
+
+msgctxt "MsgAnotherValeAnyone"
+msgid "13836"
+msgstr "...Anyone?{end_wait}"
+
+msgctxt "MsgAnotherValeRoof"
+msgid "13837"
+msgstr "A burning roof falls!"
+
+msgctxt "MsgAnotherValeHint"
+msgid "13838"
+msgstr "Press START to skip.{end_now}"
+
+msgctxt "MsgAnotherValeSkip"
+msgid "13839"
+msgstr "Skip the prologue?{end_now}"
+
+msgctxt "MsgAnotherValeComeOut"
+msgid "13840"
+msgstr "It's over.\nYou can come out now.{end_wait}"
+
+msgctxt "MsgAnotherValeNames"
+msgid "13841"
+msgstr "{actor_name:2}?\n{actor_name:1}?{end_wait}"
+
+msgctxt "MsgAnotherValeQuiet"
+msgid "13842"
+msgstr "I won.\nSo why is it so quiet?{end_wait}"
+
+msgctxt "MsgAnotherValeVoice"
+msgid "13843"
+msgstr "{actor_name:1}, wake up!{end_wait}"
+
+msgctxt "MsgAnotherValeIsaac"
+msgid "13844"
+msgstr "...{actor_name:1}?{end_wait}"

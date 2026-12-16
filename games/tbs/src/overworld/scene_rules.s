@@ -40,6 +40,7 @@
 	.balign 4
 	.global gScene_MusicRules
 gScene_MusicRules:
+	scene_music AnotherVale, -1, -1, 19
 	scene_music Mournhollow, -1, -1, 22
 	scene_music MournhollowRecords, -1, -1, 22
 	scene_music MournhollowCottage, -1, -1, 22

@@ -81,11 +81,13 @@ SECTIONS
            R559: scoped Aja slot guard reaches 0x080a186c; reserve
            0x40 from measured R558 menu padding of 0x4ac.
            R562 Cistern Beast: bank 04 reaches 0x080a1888; reserve
-           0x20 more from remaining menu padding (EN only). */
+           0x20 more from remaining menu padding (EN only).
+           Another Vale's scene and music rows reach 0x080a18a4:
+           reserve 0x20 more (EN only). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a18a0 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a18c0 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

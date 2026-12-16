@@ -1,41 +1,29 @@
-#ifndef ALCHEMY_ANOTHER_VALE_H
-#define ALCHEMY_ANOTHER_VALE_H
+#ifndef ANOTHER_VALE_H
+#define ANOTHER_VALE_H
 
-/* Another Vale: caller-owned encounter state, not part of SaveBlock.
- * No enemy HP, reward, save flag, RNG or renderer is accessed here. */
-enum AnotherValePhase {
-  ANOTHER_VALE_WATCHING,
-  ANOTHER_VALE_BARRIER_BENDS,
-  ANOTHER_VALE_SUMMON_OFFERED,
-  ANOTHER_VALE_AFTERMATH,
-  ANOTHER_VALE_SKIPPED
+/// @file
+/// The playable prologue, "Another Vale" (scene/another_vale.c and
+/// battle/another_vale_battle.c).
+
+#include "types.h"
+
+struct BattlePlaybackQueue;
+
+/// SceneId_AnotherVale's entrances.
+enum {
+  ANOTHER_VALE_FROM_FILE_SCREEN = 1,
+  ANOTHER_VALE_AFTER_BATTLE = 2
 };
 
-enum AnotherValeAction {
-  ANOTHER_VALE_NO_ACTION,
-  ANOTHER_VALE_ENVIRONMENT_HAZARD,
-  ANOTHER_VALE_FORCE_SUMMON
-};
+/// The random seed from just before the File Screen made the new game, kept in
+/// four save bytes that no code names; a new save block clears them.
+#define ANOTHER_VALE_SEED (*(u32 *)gSaveBlock.unusedAfterStartStamp)
 
-struct AnotherValeFight {
-  unsigned int barrierPressure;
-  unsigned int bendThreshold;
-  unsigned int summonThreshold;
-  unsigned char turn;
-  unsigned char turnOpen;
-  unsigned char phase;
-};
-
-/* The integration supplies calibrated, ordered positive barrier thresholds.
- * The turn deadlines are fixed by the approved storyboard. */
-int AnotherVale_Init(struct AnotherValeFight *fight, unsigned int bend,
-                     unsigned int summon);
-enum AnotherValeAction AnotherVale_BeginTurn(struct AnotherValeFight *fight);
-void AnotherVale_RecordBarrierHit(struct AnotherValeFight *fight,
-                                  unsigned int pressure);
-void AnotherVale_EndTurn(struct AnotherValeFight *fight);
-void AnotherVale_PlayerFell(struct AnotherValeFight *fight);
-int AnotherVale_SummonPassedBarrier(struct AnotherValeFight *fight);
-void AnotherVale_Skip(struct AnotherValeFight *fight);
+s32 AnotherVale_IsBattle(void);
+s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
+                             s32 message);
+void AnotherVale_RunRoundEnd(void);
+void AnotherVale_PrepareParty(void);
+void AnotherVale_RestoreNewGame(void);
 
 #endif

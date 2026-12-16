@@ -248,7 +248,10 @@
     "N302": {
       "context": "MsgDarkLaliveroAshSurvival",
       "tsv": "And you couldn't\\nsave either one.\\nThat must hurt.{end_wait}",
-      "effective": "You watched them fall.\\nAll that power, Isaac.\\nDid it help?{end_wait}"
+      "effective": "You watched them fall.\\nAll that power, {actor_name:1}.\\nDid it help?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
     },
     "N304": {
       "context": "MsgDarkLaliveroAshSearch",
@@ -608,7 +611,10 @@
     "12884": {
       "context": "MsgWeyardAshFelixLeverage",
       "tsv": "You still think I will\\nlead you to them.{page_break}What if I sent you\\nin the wrong direction?\\nHow far would you go?{end_wait}",
-      "effective": "Would you follow me\\nif I said yes, Isaac?\\nEven now?{end_wait}"
+      "effective": "Would you follow me\\nif I said yes, {actor_name:1}?\\nEven now?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
     },
     "12885": {
       "context": "MsgWeyardAshFelixAnswer",
@@ -1204,6 +1210,350 @@
       "context": "MsgWeyardBabiFaranRevealHint",
       "tsv": "He saw a flash by the\\nwall. Look to the left\\nof the sealed door.{end_wait}",
       "effective": "A flash by the wall...\\nTry Reveal to the left\\nof the sealed door.{end_wait}"
+    },
+    "06658": {
+      "context": "message",
+      "tsv": "I trust her, Garet.\\nPerhaps she'll explain\\nwhen this is over.{end_wait}",
+      "effective": "I trust her, {actor_name:2}.\\nPerhaps she'll explain\\nwhen this is over.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N365": {
+      "context": "MsgDarkMystery10",
+      "tsv": "Not yet, Isaac.\\nNot for a long while.\\nThat is the point.{end_wait}",
+      "effective": "Not yet, {actor_name:1}.\\nNot for a long while.\\nThat is the point.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N374": {
+      "context": "MsgDarkMystery19",
+      "tsv": "That you're worth\\nthe trouble, Isaac.{end_wait}",
+      "effective": "That you're worth\\nthe trouble, {actor_name:1}.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N379": {
+      "context": "MsgDarkMystery24",
+      "tsv": "Thirty years, Isaac.\\nI will see you then.{end_wait}",
+      "effective": "Thirty years, {actor_name:1}.\\nI will see you then.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N381": {
+      "context": "MsgDarkMysteryGaretBound",
+      "tsv": "Isaac! I can't move!\\nWhat did you do to us?{end_wait}",
+      "effective": "{actor_name:1}! I can't move!\\nWhat did you do to us?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N383": {
+      "context": "MsgDarkMysteryMiaBound",
+      "tsv": "She's been waiting for us.\\nIsaac, don't believe this\\nwas a chance meeting.{end_wait}",
+      "effective": "She's been waiting for us.\\n{actor_name:1}, don't believe\\nthis was a chance meeting.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N385": {
+      "context": "MsgDarkMysteryAnswerDefies",
+      "tsv": "They're unharmed.\\nBut they won't interfere.\\nThis is between us, Isaac.{page_break}Show me what you can do.{end_wait}",
+      "effective": "They're unharmed. But they\\nwon't interfere. This is\\nbetween us, {actor_name:1}.{page_break}Show me what you can do.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N388": {
+      "context": "MsgDarkMysteryGaretAfter",
+      "tsv": "You scared the life\\nout of me, Isaac.\\nAre you all right?{end_wait}",
+      "effective": "You scared the life\\nout of me, {actor_name:1}.\\nAre you all right?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N511": {
+      "context": "MsgDarkRiftMaze002",
+      "tsv": "Isaac... Sol Sanctum?{end_wait}",
+      "effective": "{actor_name:1}... Sol Sanctum?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N562": {
+      "context": "MsgDarkRiftPre024",
+      "tsv": "My name is Isaac. I'm not\\nMatthew.{end_wait}",
+      "effective": "My name is {actor_name:1}.\\nI'm not Matthew.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N659": {
+      "context": "MsgDarkRiftPost025",
+      "tsv": "Why is she so interested\\nin your Psynergy, Isaac?{end_wait}",
+      "effective": "Why is she so interested\\nin your Psynergy, {actor_name:1}?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N40": {
+      "context": "MsgDarkAerieMiaSorry",
+      "tsv": "Garet, he's stalling.\\nWe need to move.{end_wait}",
+      "effective": "{actor_name:2}, he's stalling.\\nWe need to move.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "07233": {
+      "context": "MsgValeItMustBeNiceToBe",
+      "tsv": "Garet has good friends\\nto share the road with.{page_break}I just hope they all\\nmake it home again.{end_wait}",
+      "effective": "{actor_name:2} has good friends\\nto share the road with.{page_break}I just hope they all\\nmake it home again.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N74": {
+      "context": "MsgDarkTolbiJennaFound",
+      "tsv": "I heard them cheering.\\nIsaac, the hero\\nof Colosso.{page_break}What a pity they don't\\nknow how much you've\\nalready lost.{end_wait}",
+      "effective": "I heard them cheering.\\n{actor_name:1}, the hero\\nof Colosso.{page_break}What a pity they don't\\nknow how much you've\\nalready lost.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N80": {
+      "context": "MsgDarkTolbiJennaMia",
+      "tsv": "Trust won't stop\\na blade, Mia.{page_break}Would you still stay\\nif Isaac led you\\ninto another defeat?{end_wait}",
+      "effective": "Trust won't stop\\na blade, Mia.{page_break}Would you still stay\\nif {actor_name:1} led you\\ninto another defeat?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N240": {
+      "context": "MsgDarkTolbiJennaProtest",
+      "tsv": "Don't turn your back\\non me, Isaac.{page_break}Not when I'm still\\ntalking to you.{end_wait}",
+      "effective": "Don't turn your back\\non me, {actor_name:1}.{page_break}Not when I'm still\\ntalking to you.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N241": {
+      "context": "MsgDarkTolbiGaretMove",
+      "tsv": "Let's go, Isaac.\\nWe still have a long\\nway to go.{end_wait}",
+      "effective": "Let's go, {actor_name:1}.\\nWe still have a long\\nway to go.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N124": {
+      "context": "MsgDarkHeartIsaacName",
+      "tsv": "My name is Isaac.\\nI don't know Matthew.\\nYou've mistaken me.{end_wait}",
+      "effective": "My name is {actor_name:1}.\\nI don't know Matthew.\\nYou've mistaken me.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N130": {
+      "context": "MsgDarkHeartIsaacNotHim",
+      "tsv": "I didn't do that.\\nMy name is Isaac.\\nI'm sorry you were hurt.{end_wait}",
+      "effective": "I didn't do that.\\nMy name is {actor_name:1}.\\nI'm sorry you were hurt.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "10646": {
+      "context": "MsgBilibinLooksLikeEggSoupSoftEggs",
+      "tsv": "Egg soup. It smells good\\nenough to make Isaac\\nforget the long walk.{end_wait}",
+      "effective": "Egg soup. It smells good\\nenough to make {actor_name:1}\\nforget the long walk.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "12768": {
+      "context": "MsgWeyardMournhollowJointReward",
+      "tsv": "Isaac received a Hard Nut!{end_wait}",
+      "effective": "{actor_name:1} received a\\nHard Nut!{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "11578": {
+      "context": "MsgWeyardAshLeadBait",
+      "tsv": "Jenna's just outside\\ntown, Isaac. Hurry!\\nShe wants you alone.{end_wait}",
+      "effective": "Jenna's just outside\\ntown, {actor_name:1}. Hurry!\\nShe wants you alone.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "11579": {
+      "context": "MsgWeyardAshLeadGaret",
+      "tsv": "Isaac, wait! Since when\\ndo we take her word\\nfor anything?{end_wait}",
+      "effective": "{actor_name:1}, wait! Since when\\ndo we take her word\\nfor anything?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "13357": {
+      "context": "MsgSurveyCrewHeartQuestion",
+      "tsv": "Isaac: Then the flood\\nexplains the collapse.\\nNot Heart's fragment.{end_wait}",
+      "effective": "{actor_name:1}: Then the flood\\nexplains the collapse.\\nNot Heart's fragment.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N224": {
+      "context": "MsgDarkFinaleJennaMet",
+      "tsv": "You again, Isaac.\\nI'm surprised the desert\\ndidn't finish you.{end_wait}",
+      "effective": "You again, {actor_name:1}.\\nI'm surprised the desert\\ndidn't finish you.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N195": {
+      "context": "MsgDarkFinaleJenna1",
+      "tsv": "Still fighting, Isaac?\\nSome things never change.{end_wait}",
+      "effective": "Still fighting, {actor_name:1}?\\nSome things never change.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N210": {
+      "context": "MsgDarkFinaleJennaCruel",
+      "tsv": "You still have a home.\\nYou still have friends.{page_break}I wonder how long\\nthey'll keep following\\nyou, Isaac.{end_wait}",
+      "effective": "You still have a home.\\nYou still have friends.{page_break}I wonder how long\\nthey'll keep following\\nyou, {actor_name:1}.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N211": {
+      "context": "MsgDarkFinaleIvanLeave",
+      "tsv": "Isaac, she knows things\\nshe shouldn't. But that\\ndoesn't prove her story.{end_wait}",
+      "effective": "{actor_name:1}, she knows things\\nshe shouldn't. But that\\ndoesn't prove her story.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N215": {
+      "context": "MsgDarkFinaleGaretEnough",
+      "tsv": "She's not going to tell us.\\nCome on, Isaac.{end_wait}",
+      "effective": "She's not going to tell us.\\nCome on, {actor_name:1}.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N317": {
+      "context": "MsgDarkLaliveroAshFarewell",
+      "tsv": "Keep saying that,\\nIsaac.{page_break}One day someone\\nwill walk away.\\nThen we'll see.{end_wait}",
+      "effective": "Keep saying that,\\n{actor_name:1}.{page_break}One day someone\\nwill walk away.\\nThen we'll see.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N333": {
+      "context": "MsgDarkAshValeBeaten",
+      "tsv": "You won, Isaac.\\nAnd she's still gone.{page_break}Go home to your mother.\\nJenna doesn't have\\nthat luxury, does she?{end_wait}",
+      "effective": "You won, {actor_name:1}.\\nAnd she's still gone.{page_break}Go home to your mother.\\nJenna doesn't have\\nthat luxury, does she?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N336": {
+      "context": "MsgDarkAshGateChallenge",
+      "tsv": "I can keep you here.\\nEvery moment we fight\\nis time they don't have.{page_break}Go on, Isaac.\\nLet's see how much\\nyour strength is worth.{end_wait}",
+      "effective": "I can keep you here.\\nEvery moment we fight\\nis time they don't have.{page_break}Go on, {actor_name:1}.\\nLet's see how much\\nyour strength is worth.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N337": {
+      "context": "MsgDarkAshGateBeaten",
+      "tsv": "You won, Isaac.\\nThose guards are\\nstill waiting.{page_break}I hope you didn't\\ntake too long.{end_wait}",
+      "effective": "You won, {actor_name:1}.\\nThose guards are\\nstill waiting.{page_break}I hope you didn't\\ntake too long.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N339": {
+      "context": "MsgDarkAshValePunished",
+      "tsv": "Look at them, Isaac.\\nThey trusted you.",
+      "effective": "Look at them, {actor_name:1}.\\nThey trusted you.",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N345": {
+      "context": "MsgDarkSarahVaultBeaten",
+      "tsv": "You got inside my reach.\\nNot many manage that.{page_break}I hope our roads cross\\nagain, Isaac. I owe you\\na better match.{end_wait}",
+      "effective": "You got inside my reach.\\nNot many manage that.{page_break}I hope our roads cross\\nagain, {actor_name:1}. I owe you\\na better match.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N353": {
+      "context": "MsgDarkSarahLaliveroBeaten",
+      "tsv": "You make me work for it,\\nIsaac. Thank you.{page_break}I'll speak to the people\\nwho raised Sheba.\\nThey may know more.{end_wait}",
+      "effective": "You make me work for it,\\n{actor_name:1}. Thank you.{page_break}I'll speak to the people\\nwho raised Sheba.\\nThey may know more.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N963": {
+      "context": "MsgDarkAtroposIntro004",
+      "tsv": "Wait, Garet. Something's\\ndifferent about her.{end_wait}",
+      "effective": "Wait, {actor_name:2}. Something's\\ndifferent about her.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N975": {
+      "context": "MsgDarkAtroposIntro016",
+      "tsv": "Isaac, we can't let her\\nleave this place.{end_wait}",
+      "effective": "{actor_name:1}, we can't let her\\nleave this place.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "N404": {
+      "context": "MsgPartyJoinGaretArrives",
+      "tsv": "Garet: Get away from him!",
+      "effective": "{actor_name:2}: Get away\\nfrom him!",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N410": {
+      "context": "MsgPartyJoinGaretArrives2",
+      "tsv": "Garet: I didn't let him go\\nalone that night.",
+      "effective": "{actor_name:2}: I didn't let\\nhim go alone that night.",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N413": {
+      "context": "MsgPartyJoinGaretArrives3",
+      "tsv": "Garet: I'm not starting\\nnow!",
+      "effective": "{actor_name:2}: I'm not starting\\nnow!",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N414": {
+      "context": "MsgPartyJoinGaretCount",
+      "tsv": "Garet: Then I'll make this\\nfight count!",
+      "effective": "{actor_name:2}: Then I'll make\\nthis fight count!",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "N405": {
+      "context": "MsgPartyJoinIvanArrives",
+      "tsv": "Ivan: I told you, Isaac.\\nWe'd find a way.",
+      "effective": "Ivan: I told you, {actor_name:1}.\\nWe'd find a way.",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

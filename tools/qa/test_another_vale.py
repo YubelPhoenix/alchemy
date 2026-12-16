@@ -11,7 +11,7 @@ def test_phase_and_exit_contract(tmp_path):
     source.write_text(r'''
 #include <assert.h>
 #include <limits.h>
-#include "another_vale.h"
+#include "another_vale_phase.h"
 
 static void deadline_route(void) {
   struct AnotherValeFight f;

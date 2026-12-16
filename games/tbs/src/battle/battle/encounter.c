@@ -2,6 +2,7 @@
 /// A whole battle, Battle_Run, and the lists of the units in it.
 // Part of battle.c.
 
+#include "another_vale.h"
 #include "../battle_internal.h"
 
 /// Battle_Run's results besides the number of enemies defeated.
@@ -370,6 +371,7 @@ s32 Battle_Run(s32 enemyGroup) {
       WaitFrames(20);
       // Ashfall: the "???" battle's story between rounds (party_join.c).
       PartyJoin_RunRoundEnd();
+      AnotherVale_RunRoundEnd();
     }
     if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0)
       continue;
@@ -394,7 +396,11 @@ won:
   // rewritten as that class to carry the name, bare: letter 26 is past every
   // edition's last (BattleUnit_Set). DEFEAT_BY_PARTY_MEMBER shows no line.
   Battle_ClearSerialTransferPayload();
-  if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0) {
+  if (AnotherVale_IsBattle()) {
+    // The prologue: no fanfare, no line, no spoils. Silence.
+    Sound_PlaySongFar(SONG_FADE_OUT_BGM);
+    WaitFrames(90);
+  } else if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0) {
     if (battle->isLink != 0)
       Sound_PlaySongFar(MUS_VICTORY);
     if (battle->spoils.defeated != 0) {

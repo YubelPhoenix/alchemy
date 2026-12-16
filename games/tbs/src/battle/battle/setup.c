@@ -4,6 +4,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "another_vale.h"
 #include "ashfall_day_night.h"
 
 /// Runs each frame of a battle. In a link battle it first checks the link:
@@ -109,6 +110,9 @@ void BattleIntro_AnnounceEncounter(s32 enemyCount) {
   s32 announced;
 
   battle = gBattleWork;
+  // The prologue announces no one.
+  if (AnotherVale_IsBattle())
+    return;
   MessageArgument_ClearAllFar();
   BattleEnemy_List(enemies);
 

@@ -3733,12 +3733,12 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 900,
         .experience = 350,
     },
-    // Row 190: the prologue's Wise One. Placeholder numbers for the rendering
-    // test; the fight's rules belong to the prologue. No coins, no experience.
+    // Row 190: the prologue's Wise One. He never acts
+    // (battle/another_vale_battle.c). No coins, no experience.
     {
         .name = "              ",
         .level = 30,
-        .hp = 2400,
+        .hp = 1200,
         .pp = 0,
         .atk = 1,
         .def = 60,

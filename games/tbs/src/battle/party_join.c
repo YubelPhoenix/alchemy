@@ -562,6 +562,9 @@ s32 PartyJoin_ActionCount(struct Unit *unit) {
       gBattleWork->joinStage == JOIN_IVAN)
     return 2;
 #endif
+  // The prologue's Wise One never acts.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE)
+    return 0;
   return unit->actionsPerRound;
 }
 

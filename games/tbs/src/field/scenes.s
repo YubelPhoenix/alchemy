@@ -336,6 +336,8 @@ gScenes:
 	scene NorthroadSepulcherF1, 0x44f, 0x11, 2, 0x127
 	scene NorthroadSepulcherF2, 0x44f, 0x11, 2, 0x128
 	scene GaolDetention, 0x468, 0x2e, 1, 0x129
+@ The playable prologue: the plaza of Vale in another world.
+	scene AnotherVale, 0x55a, 0x03, 2, 0x04
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

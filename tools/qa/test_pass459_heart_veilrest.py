@@ -34,7 +34,14 @@ def test_dialogue_catalogue_and_ledger():
         assert all(len(line)<=27 for page in row['text'].replace('{end_wait}','').split('{page_break}') for line in page.split('\n'))
     base=subprocess.check_output(['git','show','f13b2c8bae:games/tbs/text/en.po'],cwd=ROOT,text=True)
     protected=lambda p:dict((re.search(r'msgctxt "(.*?)"',b).group(1),b) for b in p.split('\n\n') if re.search(r'msgctxt "MsgDarkRift(?:Pre|Post)',b))
-    assert protected(s)==protected(base)
+    # The author approved (2026-12-16) that these two lines use the name the
+    # player chose. Every other protected entry, and every other word, is as it was.
+    expected=protected(base)
+    for context,old,new in (('MsgDarkRiftPre024','msgstr ""\n"My name is Isaac. I\'m not\\n"\n"Matthew.{end_wait}"','msgstr "My name is {actor_name:1}.\\nI\'m not Matthew.{end_wait}"'),
+                            ('MsgDarkRiftPost025','Isaac?{end_wait}','{actor_name:1}?{end_wait}')):
+        assert expected[context].count(old)==1
+        expected[context]=expected[context].replace(old,new)
+    assert protected(s)==expected
 
 def test_infirmary_routes_and_art():
     sys.path[:0]=[str(ROOT/'tools/qa/collision'),str(ROOT/'tools/qa/map_graphics')]

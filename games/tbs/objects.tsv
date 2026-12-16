@@ -1098,6 +1098,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 557	text	games/tbs/src/scene/entry/nythera
 557	text	games/tbs/src/scene/nythera
 557	text	games/tbs/src/scene/import/nythera
+55a	text	games/tbs/src/scene/entry/another_vale
+55a	text	games/tbs/src/scene/another_vale
+55a	text	games/tbs/src/scene/import/another_vale
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1162,3 +1165,5 @@ main	rom_tail_02	games/tbs/src/map/fab_gaol_detention/map
 main	rom_tail_02	games/tbs/src/battle/formations
 main	rom_tail_02	games/tbs/src/battle/debug_presets
 main	rom_tail_02	games/tbs/src/scene/nythera_fog_bank
+main	rom_tail_02	games/tbs/src/graphics/battle_bg/another_vale
+main	rom_tail_02	games/tbs/src/battle/another_vale_battle

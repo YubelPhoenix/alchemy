@@ -20,6 +20,7 @@ enum {
   TITLE_AFTER_RUN = 2, ///< Title_Run
   TITLE_FROM_LEMURIAN_SHIP = 9,
   TITLE_FROM_WORLD_MAP = 10,
+  TITLE_AFTER_ANOTHER_VALE = 20, ///< the playable prologue ends
 };
 
 /// SceneId_FileScreen's entrances and exits.

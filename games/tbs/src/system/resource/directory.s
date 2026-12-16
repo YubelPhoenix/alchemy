@@ -727,6 +727,8 @@ Resource_DirectoryTable:
 	resource Overlay557, Resource_Overlay557
 	resource Tileset_EditorOssuaryPalette, Tileset_EditorOssuaryPalette
 	resource WiseOneSprites, Monster_WiseOneSprites
+	resource Overlay55A, Resource_Overlay55A
+	resource AnotherValeBackdrop, Battle_AnotherValeBackdrop
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

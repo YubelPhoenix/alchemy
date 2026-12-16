@@ -3,6 +3,7 @@
 /// continue, copy and delete), the door to the Battle Arena and the transfer of
 /// a save's data, by link or as a password.
 
+#include "another_vale.h"
 #include "scene_ids.h"
 #include "unit/menu/file_screen.h"
 #include "unit/overworld/overworld.h"
@@ -511,7 +512,9 @@ menu_top:;
     // Hidden button codes expand the list of names offered for a new game:
     // Isaac alone, with the first code to Mia, with the second to Sheba. B on
     // the first name goes back to the menu.
+    v5 = gRandomSeed;
     SaveBlock_InitializeDefaults();
+    ANOTHER_VALE_SEED = v5;
     WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
     v5 = 1;
     v7 = 0;
@@ -536,8 +539,10 @@ menu_top:;
       }
     }
     Party_StartChildhood();
-    gSaveBlock.sceneId = (s32)&SceneId_CottageRoomsB;
-    gSaveBlock.entrance = COTTAGE_ROOMS_B_FROM_VALE_PLAZA_SOUTHEAST;
+    // Ashfall: the playable prologue first. It ends at the title, which hands
+    // over to Isaac's bedroom with this same new game.
+    gSaveBlock.sceneId = (s32)&SceneId_AnotherVale;
+    gSaveBlock.entrance = ANOTHER_VALE_FROM_FILE_SCREEN;
     goto leave;
   }
   // Continue a file where it was saved, except: a file from another build of
