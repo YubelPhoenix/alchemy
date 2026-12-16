@@ -1813,6 +1813,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 428: the playable prologue (scripted only).
+    [FORMATION_ANOTHER_VALE] = {
+        .memberIds = {ENEMY_ROW_WISE_ONE},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

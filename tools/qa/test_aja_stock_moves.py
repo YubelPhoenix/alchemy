@@ -55,10 +55,10 @@ def test_xian_swift_strike_uses_resistance_opening():
 
     source = (ROOT / 'battle/battle/boss_ai.c').read_text()
     branch = source.split('  // Xian Aja tests whether', 1)[1]
-    branch = branch[branch.index('  if (user->id'):branch.index('  // The chief joins')]
+    branch = branch[branch.index('  if ((user->id'):branch.index('  // The chief joins')]
     run_c('''#include <assert.h>
 typedef int s32;
-enum { ENEMY_ID_FIRST=8, ENEMY_ROW_AJA_XIAN=183, ALLY_MAX=7,
+enum { ENEMY_ID_FIRST=8, ENEMY_ROW_AJA_XIAN=183, ENEMY_ROW_AJA_KALAY=186, ALLY_MAX=7,
        ABILITY_TARGET_FOES=1, ELEMENT_JUPITER=3,
        ABILITY_FORMULA_MASK=15, ABILITY_FORMULA_ATTACK=3,
        ABILITY_EFFECT_TRIPLE_BLOW_1_IN_4=23, BOSS_AIM_STOCK=-1 };

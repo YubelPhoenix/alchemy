@@ -4,6 +4,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "heart_campaign.h"
 
 #define UNIT_MAX 14 ///< the party's and the enemies' units together
 
@@ -144,6 +145,12 @@ void BattleObject_UpdateSpritePriorities(void) {
         case ACTOR_SPRITE_ONE: {
           record = actor->sprite;
           record->image.priority = sidePriorities[1];
+          // Only Aja crosses into the party's depth band. Equal OAM
+          // priority lets the native distance ordering decide overlap;
+          // never bring the entire enemy side over the whole party.
+          if (IS_AJA_ENEMY(Unit_GetFar(unitIds[unitIndex])->id) &&
+              (record->lastNo == POSE_LEAP || record->lastNo == 6))
+            record->image.priority = sidePriorities[0];
           break;
         }
         case ACTOR_SPRITE_GROUP: {
@@ -347,6 +354,19 @@ s32 BattleObject_UpdatePose(s32 unitId) {
     pose = POSE_ENEMY_DOWN - pose;
   }
 
+  // The prologue's Wise One never flinches or falls: his eye narrows as the
+  // fight goes on, and closes when it ends.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE) {
+    if (unit->hp == 0)
+      pose = WISE_ONE_POSE_EYE_CLOSES;
+    else if (unit->hp * 3 < unit->hpMax)
+      pose = WISE_ONE_POSE_FACING;
+    else if (unit->hp * 3 < unit->hpMax * 2)
+      pose = WISE_ONE_POSE_NARROWED;
+    else
+      pose = WISE_ONE_POSE_WATCHING;
+  }
+
   Actor_SelectAnimationFar(BattleObject_Get(unitId)->actor, pose);
   Actor_SetAnimationSpeedFar(BattleObject_Get(unitId)->actor,
                              (unitId & 3) + 14);
@@ -513,7 +533,13 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
           SpriteAnim_StartFar((struct SpriteAnim *)entry, 0);
           entry->priority = 3;
         }
-        if ((spriteId = battleObject->shadow) != 0) {
+        if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&
+            (battleObject->resource & SPRITE_ID_MASK) == 493) {
+          // Body pose offsets must never move the ground shadow. Use the
+          // existing independent projected shadow (also visible mid-leap).
+          record->flags |= SPRITE_FLAG_SHADOW;
+          battleObject->shadowEntry = 0;
+        } else if ((spriteId = battleObject->shadow) != 0) {
           if (record->width == 32)
             spriteId = NARROW_SHADOW_SPRITE;
           entry =

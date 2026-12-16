@@ -3,6 +3,7 @@
 
 #include "battle_summon.h"
 #include "ashfall_aja_hd.h"
+#include "heart_campaign.h"
 
 // clang-format off
 const struct BattleSpriteDefinition gBattleSprites[] = {
@@ -1152,6 +1153,12 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .animation = 474,
         .attackHop = 5,
         .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 198: the prologue's Wise One, his own field sprite enlarged.
+    {
+        .animation = SPRITE_WISE_ONE_BATTLE,
+        .attackAnim = 1,
         .effectHeight = 42,
     },
 };

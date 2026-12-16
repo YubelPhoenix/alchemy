@@ -13,9 +13,10 @@
 #define SWORD_RETREAT_MIN_DISTANCE 8
 #define SWORD_PREPARE_POSE 7
 #define AJA_PREPARE_FRAMES 5
+#define AJA_APPROACH_PERCENT 62
 #define JENNA_PREPARE_FRAMES 4
 #define SWORD_LANDING_FRAMES 3
-#define AJA_LEAP_GRAVITY 0x9c00
+#define AJA_LEAP_GRAVITY 0xf000
 #define JENNA_LEAP_GRAVITY 0xc000
 #define SWORD_SPEED_ROUNDUP 0x400
 
@@ -248,7 +249,11 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   struct BattleObject *targetSlot = BattleObject_Get(targetId);
   struct Actor *actor = actorSlot->actor;
   struct Actor *target = targetSlot->actor;
-  s32 percent = 75;
+  // Aja's sword reaches farther than any other blade: at the usual three
+  // quarters its point passed behind the target. She stops a sword's length
+  // away instead.
+  s32 percent =
+      IS_AJA_ENEMY(Unit_GetFar(unitId)->id) ? AJA_APPROACH_PERCENT : 75;
   s32 dx = target->x.fixed - actor->x.fixed;
   s32 startX = actor->x.fixed;
   s32 stepX = percent * dx / 100;

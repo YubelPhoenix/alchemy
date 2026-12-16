@@ -75,7 +75,9 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
       sprite = BATTLE_CHARACTER(IVAN);
       break;
     case JENNA:
-      sprite = BATTLE_CHARACTER(JENNA);
+      sprite = gBattleWork->formation == FORMATION_ANOTHER_VALE
+                   ? SPRITE_PROLOGUE_JENNA
+                   : BATTLE_CHARACTER(JENNA);
       break;
     case ISAAC:
     default:
@@ -266,6 +268,11 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
     }
     actor->overlay = 0;
   }
+
+  // The Lost Age's Jenna carries no separate weapon: the overlays are drawn
+  // for this game's own poses.
+  if (sprite == SPRITE_PROLOGUE_JENNA)
+    actor->overlay = 0;
 
   // Face the centre of the battlefield (0x8000 is half a turn, so the
   // angle points back along the line to the origin); enemies are drawn at

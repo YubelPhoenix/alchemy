@@ -66,5 +66,17 @@
 /* The Sunken Aqueduct's optional guardian. 421 stays reserved for the spectator duel. */
 #define ENEMY_ROW_CISTERN_BEAST 189
 #define FORMATION_CISTERN_BEAST 427
-#define ENEMY_ROW_LAST ENEMY_ROW_CISTERN_BEAST
+/* The playable prologue, "Another Vale". Proposed slots: renumber here only. */
+#define ENEMY_ROW_WISE_ONE 190
+#define FORMATION_ANOTHER_VALE 428
+#define SPRITE_WISE_ONE_BATTLE 512
+/* The Lost Age's Jenna, for the prologue's fight alone. */
+#define SPRITE_PROLOGUE_JENNA 513
+/* The Wise One's own animations after the six battle poses (spr_512.tsv). */
+#define WISE_ONE_POSE_WATCHING 1
+#define WISE_ONE_POSE_FACING 3
+#define WISE_ONE_POSE_NARROWED 6
+#define WISE_ONE_POSE_EYE_CLOSES 7
+#define WISE_ONE_POSE_LOOKING_DOWN 8
+#define ENEMY_ROW_LAST ENEMY_ROW_WISE_ONE
 #endif

@@ -3,6 +3,7 @@
 // Part of battle.c.
 
 #include "../battle_internal.h"
+#include "heart_campaign.h"
 
 // _call_via_r0 is given the value of IwramIrqModeWord, the instruction
 // `orr r3, r3, #0x92` in irq.s, not its address, so it would branch to
@@ -72,6 +73,10 @@ s32 BattlePlayback_SchedulePhase(s32 frames) {
 /// PLAY_FELLED's timer from here counts the Djinn bonus's colour cycle, kept
 /// apart from the counts of the fall itself (0 to 36).
 #define FELLED_FLASH 0x400
+/// PLAY_FELLED's timer from here holds the prologue's Wise One as his eye
+/// closes: 28 frames to close it, then stillness.
+#define WISE_ONE_LEAVES 0x800
+#define WISE_ONE_LEAVES_FRAMES 120
 /// The Djinn bonus's colour cycle lasts 30 frames.
 #define FELLED_FLASH_FRAMES 30
 
@@ -327,6 +332,23 @@ void BattlePlayback_Run(void) {
       // SPRITE_COLOR_GREY and its own defeat sound, out of the lists at 4, and
       // from 5 the dissolve, four steps a frame, until its tiles are cleared
       // and its actor released.
+      // The prologue's Wise One is not struck down: no cry and no grey flash.
+      // His eye closes, he waits, and then he is gone (the dissolve).
+      if (Unit_GetFar(events->unitId)->id ==
+          ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE) {
+        if (events->timer == 0) {
+          Actor_SelectAnimationFar(BattleObject_Get(events->unitId)->actor,
+                                   WISE_ONE_POSE_EYE_CLOSES);
+          events->timer = WISE_ONE_LEAVES;
+          return;
+        }
+        if (events->timer >= WISE_ONE_LEAVES) {
+          events->timer++;
+          if (events->timer > WISE_ONE_LEAVES + WISE_ONE_LEAVES_FRAMES)
+            events->timer = 4;
+          return;
+        }
+      }
       if (events->timer == 0 || events->timer >= FELLED_FLASH) {
         s32 colorMode = SPRITE_COLOR_GREY;
 

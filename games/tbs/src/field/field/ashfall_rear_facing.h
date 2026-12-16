@@ -26,11 +26,11 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
-/* Aja's single rear-facing image, frame 5, is drawn as the back of frame 4,
- * the start of her turning slash in POSE_LEAP (2). Show it only there. Her
- * idle has no rear art: seen from behind she keeps her front idle with the
- * normal camera mirroring, as enemies without rear frames do, so she never
- * stands in an attack pose. Blank and unknown frames stay untouched. */
+/* Aja's rear images (tools/dark_story/refine_aja_battle.py): frame 5 is the
+ * back of frame 4, the start of her turning slash, in POSE_LEAP (2) only. Her
+ * standing frames 0 and 10 to 26, her cast (6) and her damage pose (8) each
+ * have their back in the next frame. The run and the spinning follow-through
+ * turn by themselves and have none. */
 static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
@@ -41,12 +41,22 @@ static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
          frame < (number == 493 ? 36 : 14);
 }
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
-  return pose == 2 && frame == 4 && (nativeFacing & 1) &&
-         AshfallAjaFrameValid(id, frame);
+  if (!(nativeFacing & 1) || !AshfallAjaFrameValid(id, frame))
+    return 0;
+  if (frame == 4)
+    return pose == 2;
+  return (id & 0xfff) == 493 && !(frame & 1) &&
+         (frame == 0 || frame == 6 || frame == 8 ||
+          (frame >= 10 && frame <= 26));
+}
+/* Her standing backs are drawn the native way round, like Saturos's; the
+ * older slash back is drawn the other way. */
+static u32 AshfallAjaRearMirror(s32 rearFrame, u32 nativeFacing) {
+  return (rearFrame == 5 ? nativeFacing ^ 0x80 : nativeFacing) & 0x80;
 }
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
-    return 5;
+    return frame + 1;
   return frame;
 }
 
@@ -61,13 +71,14 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
-/* Aja's run-up (frame 2) and strike (frame 4) are drawn facing left, the
+/* Aja's run-up (frame 2), strike (frame 4) and spin (28 to 32) are drawn facing left, the
  * opposite of Heart's dash and strike, which share this unmirrored battle
  * path; mirror them so she faces the way she runs. Her rear frame 5 stands
  * for frame 4 and is mirrored with it. Idle, cast and damage stay as drawn. */
 static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
   return (animationId & 0xfff) == 493 &&
-         (frameBase == 2 || frameBase == 4 || frameBase == 34);
+         (frameBase == 2 || frameBase == 4 || frameBase == 28 ||
+          frameBase == 30 || frameBase == 32 || frameBase == 34);
 }
 
 /* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
@@ -104,6 +115,10 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
     if (frame == 4)
       return -14;
     if (frame == 5)
+      return -10;
+    if (frame == 28)
+      return -15;
+    if (frame == 30 || frame == 32)
       return -10;
     break;
   case 477:

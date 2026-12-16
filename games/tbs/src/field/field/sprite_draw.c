@@ -198,7 +198,7 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
                                  animation->lastNo)) {
             frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
                                         animation->lastNo);
-            facing = (nativeFacing ^ 0x80) & 0x80;
+            facing = AshfallAjaRearMirror(frame, nativeFacing);
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
                                        facing);

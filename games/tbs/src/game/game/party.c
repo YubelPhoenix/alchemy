@@ -144,6 +144,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_SURVEY_GOLEM ? MsgSurveyRiftGolem
                            : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
                            : index == ENEMY_ROW_CISTERN_BEAST ? MsgEnemyCisternBeast
+                           : index == ENEMY_ROW_WISE_ONE ? MsgEnemyName // blanked below
                            : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
                            : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName
                            : index == ENEMY_ROW_OSSUARY_GHOST_GUARD ? MsgEnemyGraveKeeper
@@ -152,6 +153,9 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                                ? MsgEnemyBlightcap + index - ENEMY_ROW_BLIGHTCAP
                                           : index + MsgEnemyName,
                        name, 15);
+  // The prologue never names the Wise One.
+  if (index == ENEMY_ROW_WISE_ONE)
+    name[0] = 0;
   for (i = 0; i < 14 && name[i] != 0; i++)
     unit->name[i] = name[i];
   // Enemies of one kind are told apart by a letter after the name; past the

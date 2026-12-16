@@ -3733,6 +3733,24 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 900,
         .experience = 350,
     },
+    // Row 190: the prologue's Wise One. Placeholder numbers for the rendering
+    // test; the fight's rules belong to the prologue. No coins, no experience.
+    {
+        .name = "              ",
+        .level = 30,
+        .hp = 2400,
+        .pp = 0,
+        .atk = 1,
+        .def = 60,
+        .agi = 1,
+        .luck = 99,
+        .turns = 1,
+        .elementPreset = 24,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK,
+                      ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+    },
     {
         .name = "\xff",
     },

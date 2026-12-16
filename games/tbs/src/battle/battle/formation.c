@@ -12,7 +12,7 @@ extern u16 gBattleFormation_LevelMatchedEnemies[];
 
 /// The rows of gFormations: through the last one formations.c defines. A
 /// formation past it falls back to formation 1 (tools/qa/test_formation_count.py).
-#define FORMATION_COUNT (FORMATION_CISTERN_BEAST + 1)
+#define FORMATION_COUNT (FORMATION_ANOTHER_VALE + 1)
 
 // How many name letters tell the enemies of one class apart: 26 in Japanese,
 // 9 in the localizations.

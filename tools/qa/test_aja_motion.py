@@ -18,7 +18,7 @@ def leap(sprite):
 def test_scoped_leap_pose_sequences():
     wraith, aja, jenna = leap(491), leap(493), leap(477)
     assert wraith == [('2', '15'), ('4', '6')]
-    assert aja == [('34', '4'), ('2', '6'), ('34', '4'), ('4', '7')]
+    assert aja == [('34', '14'), ('4', '7')]
     assert jenna == [('14', '6'), ('2', '7'), ('4', '8')]
     stage = (SRC / 'battle/battle/staging.c').read_text()
     assert stage.count('? ASHFALL_SWORD_LEAP_FRAMES') == 2
@@ -28,7 +28,7 @@ def test_stops_short_of_the_target_like_heart():
     body = (SRC / 'battle/battle/motion.c').read_text().split('void BattleMotion_ApproachTarget(', 1)[1].split('\n}\n', 1)[0]
     # no camera-relative destination (the old 32 px foreground override)
     assert 'gBattleCamera' not in body and 'eye[' not in body and '32 * 65536' not in body
-    assert 's32 percent = 75;' in body
+    assert 'IS_AJA_ENEMY(Unit_GetFar(unitId)->id) ? AJA_APPROACH_PERCENT : 75;' in body
     assert 'initialVelocityY = gravity * (travelDivisor - 1) / 2;' in body
 
 
@@ -83,6 +83,18 @@ def test_run_and_strike_face_like_heart():
     battle mirrors exactly those two frames (and the rear frame standing for 4)."""
     head = (SRC / 'field/field/ashfall_rear_facing.h').read_text()
     body = head.split('static s32 AshfallAjaMirrorsLeap(', 1)[1].split('}', 1)[0]
-    assert '493' in body and 'frameBase == 2 || frameBase == 4 || frameBase == 34' in body
+    assert '493' in body and all(f'frameBase == {n}' in body for n in (2, 4, 28, 30, 32, 34))
     draw = (SRC / 'field/field/sprite_draw.c').read_text()
     assert 'AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))\n      facing ^= 0x80;' in draw
+
+
+def test_aja_ground_shadow_is_independent_of_pose_offsets():
+    objects = (SRC / 'battle/battle/objects.c').read_text()
+    scope = objects.split('if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id) &&', 1)[1]
+    branch = scope.split('} else if ((spriteId = battleObject->shadow) != 0)', 1)[0]
+    assert '(battleObject->resource & SPRITE_ID_MASK) == 493' in branch
+    assert 'record->flags |= SPRITE_FLAG_SHADOW;' in branch
+    assert 'battleObject->shadowEntry = 0;' in branch
+    draw = (SRC / 'field/field/sprite_draw.c').read_text()
+    assert 'SET_VECTOR(ground, point[0], 0, point[2]);' in draw
+    assert 'canvas -=' not in draw
