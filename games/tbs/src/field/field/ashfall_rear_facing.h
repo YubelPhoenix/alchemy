@@ -81,10 +81,8 @@ static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
           frameBase == 30 || frameBase == 32 || frameBase == 34);
 }
 
-/* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
- * row 41, 53 and 55 against 62 for her idle), so a grounded actor looked
- * airborne. Draw them lower, in sprite pixels, so the feet meet the floor as
- * Heart's do in every frame. The artwork itself is unchanged. */
+/* Legacy unused preparation/spin cells retain their old offsets. The active
+ * leap and strike pixels share a ground pivot baked by refine_aja_battle.py. */
 static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
   if ((animationId & 0xfff) != 493)
     return 0;
@@ -92,11 +90,12 @@ static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
   case 2:
   case 3:
     return 62 - 41;
+  // R576: active strike and airborne frames have baked ground pivots.
   case 4:
-    return 62 - 53;
+  case 5:
   case 34:
   case 35:
-    return 62 - 52;
+    return 0;
   case 28:
   case 29:
     return 62 - 55;
@@ -110,12 +109,9 @@ static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
 static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
   switch (animationId & 0xfff) {
   case 493:
-    if (frame == 2 || frame == 3 || frame == 34 || frame == 35)
+    // Active leap/strike cells use the same baked pivot.
+    if (frame == 2 || frame == 3)
       return 14;
-    if (frame == 4)
-      return -14;
-    if (frame == 5)
-      return -10;
     if (frame == 28)
       return -15;
     if (frame == 30 || frame == 32)

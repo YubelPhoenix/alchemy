@@ -28,7 +28,8 @@ def test_stops_short_of_the_target_like_heart():
     body = (SRC / 'battle/battle/motion.c').read_text().split('void BattleMotion_ApproachTarget(', 1)[1].split('\n}\n', 1)[0]
     # no camera-relative destination (the old 32 px foreground override)
     assert 'gBattleCamera' not in body and 'eye[' not in body and '32 * 65536' not in body
-    assert 'IS_AJA_ENEMY(Unit_GetFar(unitId)->id) ? AJA_APPROACH_PERCENT : 75;' in body
+    assert 'x = target->x.fixed - AJA_STRIKE_STANDOFF;' in body
+    assert 'z = target->z.fixed;' in body
     assert 'initialVelocityY = gravity * (travelDivisor - 1) / 2;' in body
 
 

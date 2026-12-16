@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[2] / 'games/tbs'
 
 def test_scoped_sword_arc():
     body = (ROOT / 'src/battle/battle/motion.c').read_text().split('void BattleMotion_ApproachTarget(', 1)[1].split('void BattleMotion_RestartLeap(', 1)[0]
-    assert '? AJA_APPROACH_PERCENT : 75;' in body
+    assert 'x = target->x.fixed - AJA_STRIKE_STANDOFF;' in body
+    assert 'z = target->z.fixed;' in body
     assert 's32 stepX = percent * dx / 100;' in body
     assert 's32 stepZ = percent * dz / 100;' in body
     assert 'gBattleCamera' not in body

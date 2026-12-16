@@ -185,6 +185,47 @@ def rear(k, hair, x, y, cut=16):
     return o
 
 
+def grounded_slash(front_slash, idle):
+    """Keep the authored upper-body slash, with the standing boot baseline.
+
+    Reuse the matching native-colour leg pixels rather than moving the whole
+    airborne pose downward. Lower the blade tip for a body-level slash.
+    """
+    o = front_slash.copy()
+    # The sword hand is at x32; lower the extended blade progressively.
+    for x in range(32):
+        column = o[:, x].copy()
+        o[:, x] = 0
+        shift = (31 - x) * 9 // 31
+        o[shift:, x] = column[:CELL - shift]
+    # The standing hips and slash hips overlap at x40..50; preserve the
+    # slash torso, then transplant the standing lower leg at its own scale.
+    o[44:, 32:] = 0
+    legs = idle[44:, 32:53]
+    o[44:, 39:60] = legs
+    return o
+
+
+def bake_attack_pivot(pose, dx, dy, blade_side):
+    """Store the ground pivot in the pixels, not in frame-dependent OAM.
+
+    On GBA, newly uploaded OBJ pixels can appear before the next OAM position
+    is committed. A frame-dependent render offset therefore flashes at the
+    old position. Bake the translation here. The 64x64 cells are fixed;
+    compress only the outer blade strip to keep its point inside the cell.
+    """
+    o = np.zeros_like(pose)
+    for y, x in zip(*np.where(pose != 0)):
+        nx, ny = x + dx, y + dy
+        if blade_side == 'left' and x < 32 and 20 <= y <= 48:
+            nx = x * (32 + dx) // 32
+        elif blade_side == 'right' and x >= 32 and 20 <= y <= 38:
+            nx = 32 + dx + (x - 32) * (31 - dx) // 31
+        if 0 <= nx < CELL and 0 <= ny < CELL:
+            o[ny, nx] = pose[y, x]
+    return o
+
+
 def build():
     out = [cell(k).copy() for k in range(source.height // CELL)]
     for n, k in enumerate(IDLE):
@@ -194,7 +235,9 @@ def build():
     out[8], out[9] = front(8, (36, 6, False), cut=17), rear(8, 2, 13, 5, 18)
     for k in (2, 34):
         out[k] = out[k + 1] = front(k, (8, 4, True), cut=14)
-    out[4], out[5] = front(4, (41, 5, True), cut=15), front(5)
+    out[4] = bake_attack_pivot(grounded_slash(front(4, (41, 5, True), cut=15), out[0]), -14, 0, 'left')
+    out[5] = bake_attack_pivot(front(5), -10, 0, 'left')
+    out[34] = out[35] = bake_attack_pivot(out[34], 14, 10, 'right')
     for k in SPARE:
         out[k] = np.zeros((CELL, CELL), int)
         out[k][CELL - 1, CELL // 2] = OUT

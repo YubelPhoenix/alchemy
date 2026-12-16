@@ -13,7 +13,7 @@
 #define SWORD_RETREAT_POSE 6
 #define SWORD_RETREAT_MIN_DISTANCE 8
 #define SWORD_PREPARE_POSE 7
-#define AJA_APPROACH_PERCENT 62
+#define AJA_STRIKE_STANDOFF (36 * 65536)
 #define JENNA_PREPARE_FRAMES 4
 #define SWORD_LANDING_FRAMES 3
 #define AJA_LEAP_GRAVITY 0xf000
@@ -257,11 +257,9 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   struct BattleObject *targetSlot = BattleObject_Get(targetId);
   struct Actor *actor = actorSlot->actor;
   struct Actor *target = targetSlot->actor;
-  // Aja's sword reaches farther than any other blade: at the usual three
-  // quarters its point passed behind the target. She stops a sword's length
-  // away instead.
-  s32 percent =
-      IS_AJA_ENEMY(Unit_GetFar(unitId)->id) ? AJA_APPROACH_PERCENT : 75;
+  // Other units retain the stock three-quarter approach. Aja lands in the
+  // selected target's lane at a fixed sword-length distance.
+  s32 percent = 75;
   s32 dx = target->x.fixed - actor->x.fixed;
   s32 startX = actor->x.fixed;
   s32 stepX = percent * dx / 100;
@@ -271,12 +269,23 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   s32 x = startX + stepX;
   s32 z = startZ + stepZ;
   // The distance is taken in 1/256 pixels, so its square fits 32 bits.
-  s32 cellX = stepX >> 8;
-  s32 cellZ = stepZ >> 8;
+  s32 cellX;
+  s32 cellZ;
   s32 speed;
   s32 gravity = SWORD_LEAP_GRAVITY;
   s32 atropos = Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS;
   s32 swordLeap = IS_ASHFALL_SWORD_LEAP_ENEMY(Unit_GetFar(unitId)->id);
+  if (IS_AJA_ENEMY(Unit_GetFar(unitId)->id)) {
+    if (dx > AJA_STRIKE_STANDOFF)
+      x = target->x.fixed - AJA_STRIKE_STANDOFF;
+    else if (dx < -AJA_STRIKE_STANDOFF)
+      x = target->x.fixed + AJA_STRIKE_STANDOFF;
+    else
+      x = startX;
+    z = target->z.fixed;
+  }
+  cellX = (x - startX) >> 8;
+  cellZ = (z - startZ) >> 8;
   // Native Actor_UpdateBattle applies gravity after the first upward frame.
   // v = g * (n - 1) / 2 lands at the end of the n-frame approach.
   // The strike pose begins at contact, not during a horizontal slide.

@@ -1,0 +1,285 @@
+{
+  "diagnostic": true,
+  "ok": true,
+  "rounds": 12,
+  "rom_sha256": "785d41b7175ab3cc447335ad707fb4e4b7674a74b491487f8c9b90cbe0cfd98b",
+  "elf_sha256": "27d9e6c867e9cbc707c890a11c466a318c4b515b480d0e450d57c035b8a0cd5c",
+  "strikes": [
+    {
+      "round": 1,
+      "ability": 1,
+      "target": 2,
+      "rear": false,
+      "strike_frame": 2479,
+      "actor": [
+        44.0,
+        0.0,
+        -16.0
+      ],
+      "target_anchor": [
+        80.0,
+        -16.0
+      ],
+      "target_current": [
+        80.0,
+        -16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 2,
+      "ability": 468,
+      "target": 1,
+      "rear": true,
+      "strike_frame": 2945,
+      "actor": [
+        44.0,
+        0.0,
+        16.0
+      ],
+      "target_anchor": [
+        80.0,
+        16.0
+      ],
+      "target_current": [
+        87.96875,
+        16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 3,
+      "ability": 468,
+      "target": 0,
+      "rear": true,
+      "strike_frame": 3443,
+      "actor": [
+        44.0,
+        0.0,
+        48.0
+      ],
+      "target_anchor": [
+        80.0,
+        48.0
+      ],
+      "target_current": [
+        87.96875,
+        48.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 4,
+      "ability": 456,
+      "target": 1,
+      "rear": true,
+      "strike_frame": 3941,
+      "actor": [
+        44.0,
+        0.0,
+        16.0
+      ],
+      "target_anchor": [
+        80.0,
+        16.0
+      ],
+      "target_current": [
+        87.96875,
+        16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 6,
+      "ability": 468,
+      "target": 1,
+      "rear": true,
+      "strike_frame": 4829,
+      "actor": [
+        44.0,
+        0.0,
+        16.0
+      ],
+      "target_anchor": [
+        80.0,
+        16.0
+      ],
+      "target_current": [
+        87.96875,
+        16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 7,
+      "ability": 225,
+      "target": 2,
+      "rear": false,
+      "strike_frame": 5371,
+      "actor": [
+        44.0,
+        0.0,
+        -16.0
+      ],
+      "target_anchor": [
+        80.0,
+        -16.0
+      ],
+      "target_current": [
+        80.0,
+        -16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 8,
+      "ability": 456,
+      "target": 1,
+      "rear": true,
+      "strike_frame": 5801,
+      "actor": [
+        44.0,
+        0.0,
+        16.0
+      ],
+      "target_anchor": [
+        80.0,
+        16.0
+      ],
+      "target_current": [
+        87.96875,
+        16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 9,
+      "ability": 1,
+      "target": 2,
+      "rear": false,
+      "strike_frame": 6277,
+      "actor": [
+        44.0,
+        0.0,
+        -16.0
+      ],
+      "target_anchor": [
+        80.0,
+        -16.0
+      ],
+      "target_current": [
+        80.0,
+        -16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 10,
+      "ability": 468,
+      "target": 2,
+      "rear": true,
+      "strike_frame": 6695,
+      "actor": [
+        44.0,
+        0.0,
+        -16.0
+      ],
+      "target_anchor": [
+        80.0,
+        -16.0
+      ],
+      "target_current": [
+        87.96875,
+        -16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 11,
+      "ability": 232,
+      "target": 1,
+      "rear": false,
+      "strike_frame": 7175,
+      "actor": [
+        44.0,
+        0.0,
+        16.0
+      ],
+      "target_anchor": [
+        80.0,
+        16.0
+      ],
+      "target_current": [
+        80.0,
+        16.0
+      ],
+      "returned": true
+    },
+    {
+      "round": 12,
+      "ability": 471,
+      "target": 3,
+      "rear": true,
+      "strike_frame": 7666,
+      "actor": [
+        44.0,
+        0.0,
+        -48.0
+      ],
+      "target_anchor": [
+        80.0,
+        -48.0
+      ],
+      "target_current": [
+        87.96875,
+        -48.0
+      ],
+      "returned": true
+    }
+  ],
+  "target_camera_combinations": [
+    [
+      0,
+      true
+    ],
+    [
+      1,
+      false
+    ],
+    [
+      1,
+      true
+    ],
+    [
+      2,
+      false
+    ],
+    [
+      2,
+      true
+    ],
+    [
+      3,
+      true
+    ]
+  ],
+  "missing_target_camera_combinations": [
+    [
+      0,
+      false
+    ],
+    [
+      3,
+      false
+    ]
+  ],
+  "changed_sprite_cells": [
+    4,
+    5,
+    34,
+    35
+  ],
+  "palette_unchanged": true,
+  "forward_leap_apex": 26.25,
+  "limitations": "Seeded defensive fixture, no natural campaign or combat balance acceptance. Actual pixel blade contact and all angle combinations remain subject to author review. No changes to Heart or Wise One."
+}
