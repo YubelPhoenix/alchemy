@@ -311,7 +311,9 @@ s32 Battle_Run(s32 enemyGroup) {
     // Every unit's action for the round, in turn order.
     Iwram_ClearWords(battle->actions, sizeof(battle->actions));
     VramCache_FreeEntry(battle->arrowTiles);
-    if (GameFlag_GetFar(FLAG_AUTO_BATTLE) == 0) {
+    if (AnotherVale_PrepareRound(battle->actions)) {
+      actionCount = 1;
+    } else if (GameFlag_GetFar(FLAG_AUTO_BATTLE) == 0) {
       // The free-memory reads around the command menu change nothing: each
       // only subtracts, and its result is dropped.
       // XXX (no evidence): who read them; a debug build might have shown the
@@ -347,6 +349,8 @@ s32 Battle_Run(s32 enemyGroup) {
       Heap_GetRemainingEwram();
       // Ashfall: the end of her Gotterkanone turn in the "???" battle.
       PartyJoin_RunAfterAction();
+      if (AnotherVale_Finished())
+        goto won;
       if (BattleUnit_ListLiving(BATTLE_SIDE_MASK_PARTY, 0) == 0)
         goto party_lost;
       if (BattleUnit_ListLiving(BATTLE_SIDE_MASK_ENEMIES, 0) == 0) {
@@ -372,6 +376,8 @@ s32 Battle_Run(s32 enemyGroup) {
       // Ashfall: the "???" battle's story between rounds (party_join.c).
       PartyJoin_RunRoundEnd();
       AnotherVale_RunRoundEnd();
+      if (AnotherVale_Finished())
+        goto won;
     }
     if (GameFlag_GetFar(FLAG_DJINN_LESSON) == 0)
       continue;

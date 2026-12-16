@@ -3,14 +3,14 @@
 /// tail beside party_join.c, because the battle bank is full.
 ///
 /// He never acts. What hurts her is the village: a roof falls at the end of
-/// each round, and always leaves her at least 1 HP, so the fight cannot be
-/// lost or stall. Nothing on the screen names him or says what was done to
+/// later rounds. Exhaustion leads to the same aftermath, not defeat. Nothing on the screen names him or says what was done to
 /// him, and no fanfare plays.
 
 #include "battle_internal.h"
 #include "heart_campaign.h"
 #include "text/msg_ids.h"
 #include "farcall/game.h"
+#include "farcall/field.h"
 #include "unit/game/game.h"
 #include "farcall/runtime.h"
 #include "save_block.h"
@@ -21,10 +21,19 @@
 /// and party_join.c counts its own battle with.
 #define UNIT_NAME_KEPT_IN 7
 #define ROOF_DAMAGE_PERCENT 12
-/// By the end of these rounds his eye is fixed on her, and then anything ends
-/// it, however little was dealt before.
-#define ROUND_FACING 4
-#define ROUND_ENDING 6
+/// The low bits count completed rounds; the high bit records the final
+/// summon reaching the barrier, not damage or defeat.
+#define ROUND_BENDING 3
+#define ROUND_OFFER 6
+#define ROUND_FORCE 9
+#define SUMMON_METEOR_INDEX 14
+#define FINAL_SUMMON_PASSED 0x80
+#define ROUND_COUNT_MASK 0x7f
+#define MARS_DJINN_COUNT 4
+
+static s32 AnotherVale_Round(void) {
+  return (gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) + 1;
+}
 
 s32 AnotherVale_IsBattle(void) {
   return gBattleWork->formation == FORMATION_ANOTHER_VALE;
@@ -54,7 +63,61 @@ s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
   return 0;
 }
 
-/// The end of a round. Called by Battle_Run.
+/// Keep the final summon available even if earlier summons used the Djinn.
+/// This is temporary prologue state, never Isaac's inventory.
+static void AnotherVale_OfferMeteor(void) {
+  s32 i;
+  for (i = 0; i < MARS_DJINN_COUNT; i++) {
+    Djinn_PutOnStandbyFar(JENNA, ELEMENT_MARS, i);
+    DjinnRecovery_AddStandbyFar(JENNA, ELEMENT_MARS, i);
+  }
+  Unit_CalculateFar(JENNA);
+}
+
+/// Returns one when the ordinary command menu should be bypassed.
+s32 AnotherVale_PrepareRound(struct BattleAction *actions) {
+  s32 round;
+  if (!AnotherVale_IsBattle())
+    return 0;
+  round = AnotherVale_Round();
+  if (round == ROUND_OFFER || round >= ROUND_FORCE)
+    AnotherVale_OfferMeteor();
+  if (round < ROUND_FORCE)
+    return 0;
+  actions[0].unitId = JENNA;
+  actions[0].command = COMMAND_SUMMON;
+  actions[0].parameter = SUMMON_METEOR_INDEX;
+  actions[0].target = 0x80;
+  actions[0].range = Ability_Get(ABILITY_METEOR)->range;
+  return 1;
+}
+
+/// The Wise One's barrier absorbs all ordinary outcomes, including statuses.
+/// A final Meteor reaching the target marks passage without injury or defeat.
+s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId) {
+  if (!AnotherVale_IsBattle() || targetId != FIRST_ENEMY_UNIT)
+    return 0;
+  if (plan->unitId == JENNA && plan->command == COMMAND_SUMMON &&
+      plan->abilityId == ABILITY_METEOR && AnotherVale_Round() >= ROUND_OFFER)
+    gBattleWork->unusedAfterEscapes |= FINAL_SUMMON_PASSED;
+  return 1;
+}
+
+/// Called only after the native action staging has completed.
+s32 AnotherVale_Finished(void) {
+  if (!AnotherVale_IsBattle())
+    return 0;
+  if (gBattleWork->unusedAfterEscapes & FINAL_SUMMON_PASSED) {
+    Actor_SelectAnimationFar(BattleObject_Get(FIRST_ENEMY_UNIT)->actor,
+                             WISE_ONE_POSE_EYE_CLOSES);
+    WaitFrames(60);
+    return 1;
+  }
+  return Unit_GetFar(JENNA)->hp == 0;
+}
+
+/// The end of a round. The existing renderer reads the target's HP bands
+/// as eye-pose selectors, not physical damage. Never take that proxy to zero.
 void AnotherVale_RunRoundEnd(void) {
   struct Unit *jenna;
   struct Unit *wiseOne;
@@ -66,9 +129,19 @@ void AnotherVale_RunRoundEnd(void) {
   wiseOne = Unit_GetFar(FIRST_ENEMY_UNIT);
   gBattleWork->unusedAfterEscapes++;
 
+  if (AnotherVale_Round() >= ROUND_BENDING &&
+      wiseOne->hp * 3 >= wiseOne->hpMax * 2)
+    Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 2 - wiseOne->hp);
+  if (AnotherVale_Round() >= ROUND_OFFER &&
+      wiseOne->hp * 3 >= wiseOne->hpMax)
+    Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 3 - 1 - wiseOne->hp);
+  BattleObject_UpdatePose(FIRST_ENEMY_UNIT);
+
+  if (gBattleWork->unusedAfterEscapes < ROUND_BENDING)
+    return;
   damage = jenna->hpMax * ROOF_DAMAGE_PERCENT / 100;
-  if (damage > jenna->hp - 1)
-    damage = jenna->hp - 1;
+  if (damage > jenna->hp)
+    damage = jenna->hp;
   Sound_PlaySongFar(SE_CRASH);
   BattlePlayback_Reset();
   if (damage > 0) {
@@ -80,15 +153,6 @@ void AnotherVale_RunRoundEnd(void) {
   BattlePlayback_RunAll();
   BattlePlayback_Reset();
   BattleMessage_CloseFar();
-
-  // Through Unit_AddHpFar, which keeps the HP gauge in step: the engine refills
-  // a unit whose gauge and HP disagree.
-  if (gBattleWork->unusedAfterEscapes >= ROUND_ENDING)
-    Unit_AddHpFar(FIRST_ENEMY_UNIT, 1 - wiseOne->hp);
-  else if (gBattleWork->unusedAfterEscapes >= ROUND_FACING &&
-           wiseOne->hp * 3 >= wiseOne->hpMax)
-    Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 3 - 1 - wiseOne->hp);
-  BattleObject_UpdatePose(FIRST_ENEMY_UNIT);
 }
 
 /// The prologue's party: Jenna alone, grown, with her own Fire and enough Mars

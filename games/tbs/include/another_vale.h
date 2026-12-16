@@ -8,6 +8,8 @@
 #include "types.h"
 
 struct BattlePlaybackQueue;
+struct BattleAction;
+struct BattleTurn;
 
 /// SceneId_AnotherVale's entrances.
 enum {
@@ -22,6 +24,9 @@ enum {
 s32 AnotherVale_IsBattle(void);
 s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
                              s32 message);
+s32 AnotherVale_PrepareRound(struct BattleAction *actions);
+s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId);
+s32 AnotherVale_Finished(void);
 void AnotherVale_RunRoundEnd(void);
 void AnotherVale_PrepareParty(void);
 void AnotherVale_RestoreNewGame(void);

@@ -5,6 +5,7 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
+#include "another_vale.h"
 
 /// Returns 1 for an effect that still applies when the ability's damage has
 /// just knocked its target out: the drains, which give the damage they dealt
@@ -163,6 +164,13 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   //------------------------------------------------------------------
   // 1. Setup
   //------------------------------------------------------------------
+  if (AnotherVale_AbsorbTarget(plan, plan->targetIds[slot])) {
+#ifdef UBFIX
+    return;
+#else
+    return 0;
+#endif
+  }
   elementBonus = 0;
   battle = gBattleWork;
   halveDefense = 0;
