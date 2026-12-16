@@ -19,6 +19,8 @@ Aja Salisbury is the vessel possessed by Masanari Hattori Hanzo, Hanzo’s mothe
 ### Ash Jenna
 The evil alternate Jenna from the author's sprite animation. Everyone around her died; the loss of her world and loved ones changed her outlook and she became evil. She remains cruel and unrepentant, yet fears being left alone, as ??? explains in protected Venus Lighthouse dialogue. Show the contradiction through her actions and reactions to separation; do not excuse her cruelty, invent redemption, or reveal the history prematurely. Her claim concerning the Wise One is her own belief, not independently proven by Isaac. Her hostility toward the party and its bonds is intentional. Vale is her permanent optional superboss location only, not a restriction on narrative appearances; do not move the superboss. Existing Lamakan, Tolbi, Suhalla and Lalivero scenes are implemented and remain untouched unless the author separately approves changing their presence or dialogue. The existing ordinary optional battle at Suhalla Gate is distinct from her Vale superboss; the current Suhalla medicine incident is retained; it is not a new recruitment or redemption arc.
 
+Author R577 clarification: the unnamed Jenna in Another Vale is Ash Jenna herself, before her later antagonistic appearances, not the original campaign Jenna. Tisiphone Edge is her signature/default weapon in the prologue and later encounters, with its native TLA Vengeance unleash. Preserve the concealed identity and original campaign Jenna equipment isolation. Implementation tracked separately.
+
 ### ???
 The canonical name and player-facing speaker label are exactly `???`. High Empyror is her title, not a revealed identity or substitute name. Keep her distinct from `??? Heart`.
 

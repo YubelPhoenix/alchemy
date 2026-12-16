@@ -20,7 +20,8 @@ class PrologueWiseOne(unittest.TestCase):
                 self.assertLessEqual(max(im.tobytes()), 223)
                 frames = im.height // im.width
             used = [int(n) for n in re.findall(r'\bframe (\d+)', (TBS / f'graphics/sprite/spr_{script}.tsv').read_text())]
-            self.assertTrue(all(n % 2 == 0 and n + 1 < frames for n in used))     # front and side pairs
+            directions = 5 if script == 512 else 2
+            self.assertTrue(all(n % directions == 0 and n + directions - 1 < frames for n in used))
 
     def test_jenna_uses_original_lost_age_body_and_matching_sword(self):
         # The prologue has a fixed light blade. Compose the matching native
@@ -41,6 +42,8 @@ class PrologueWiseOne(unittest.TestCase):
         for edition in ('sprites', 'spriteja', 'spriteit'):
             rows = [r.split('\t')[0] for r in (TBS / f'graphics/sprite/{edition}.tsv').read_text().splitlines()[1:]]
             self.assertEqual(rows[512:514], ['SPR_512', 'SPR_513'])
+            row = (TBS / f'graphics/sprite/{edition}.tsv').read_text().splitlines()[513].split('\t')
+            self.assertEqual(row[4], '5')
         self.assertIn('ResourceId_WiseOneSprites, 512', (TBS / 'system/resource/animdata.s').read_text())
 
     def test_only_the_prologue_formation_changes_jenna(self):
@@ -54,9 +57,22 @@ class PrologueWiseOne(unittest.TestCase):
         self.assertIn('else if (unit->hp * 3 < unit->hpMax * 2)\n      pose = WISE_ONE_POSE_FACING;', branch)
         self.assertIn('else\n      pose = WISE_ONE_POSE_WATCHING;', branch)
         anim = (TBS / 'graphics/sprite/spr_512.tsv').read_text().splitlines()
-        self.assertEqual(set(re.findall(r'frame (\d+)', anim[1])), {'0', '2', '4'})
-        self.assertEqual(set(re.findall(r'frame (\d+)', anim[3])), {'10'})
-        self.assertIn('frame 14', anim[7])
+        self.assertEqual(set(re.findall(r'frame (\d+)', anim[1])), {'0', '5', '10'})
+        self.assertEqual(set(re.findall(r'frame (\d+)', anim[3])), {'5'})
+        self.assertIn('frame 20', anim[7])
+
+    def test_wise_one_native_five_direction_groups(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('wise_art', ROOT / 'tools/dark_story/build_wise_one_battle.py')
+        art = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(art)
+        self.assertEqual([list(group) for group, _ in art.POSES[:5]],
+                         [list(range(5)), list(range(5)), list(range(5)),
+                          list(range(5, 10)), list(range(10, 15))])
+        sheet = art.build()
+        for base in (0, 5, 10, 15, 20):
+            frames = [sheet.crop((0, (base + i)*64, 64, (base + i + 1)*64)).tobytes() for i in range(5)]
+            self.assertEqual(len(set(frames)), 5)
 
     def test_aja_renderer_untouched(self):
         self.assertIn('#define ASHFALL_AJA_HD 0', (ROOT / 'games/tbs/include/ashfall_aja_hd.h').read_text())
