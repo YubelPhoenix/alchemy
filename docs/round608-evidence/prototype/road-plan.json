@@ -1,0 +1,57 @@
+{
+  "name": "Lalivero_KegareRoadDialogue",
+  "doc": "R608 third meeting: explicit earlier wins, name reveal and Mia/Isaac resolve. Runtime owns actor materialization and battle dispatch.",
+  "scene": "SceneId_Lalivero",
+  "map": "Field_Map159",
+  "actors": [
+    "ACTOR_KEGARE_BEFORE_VENUS",
+    "ACTOR_MIA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_KEGARE_BEFORE_VENUS"
+    },
+    {
+      "face": "ACTOR_KEGARE_BEFORE_VENUS",
+      "toward": "ACTOR_PARTY_LEADER"
+    },
+    {
+      "say": "ACTOR_KEGARE_BEFORE_VENUS",
+      "msg": "MsgKegareRoadOpening",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgKegareRoadMia",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_KEGARE_BEFORE_VENUS",
+      "msg": "MsgWeyardKegareReunionName",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_KEGARE_BEFORE_VENUS",
+      "msg": "MsgWeyardKegareReunionThreat",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgDarkKegareMiaResolves",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkKegareIsaacReady",
+      "window": "bottom",
+      "portrait": "left"
+    }
+  ]
+}

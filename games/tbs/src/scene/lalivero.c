@@ -2109,7 +2109,13 @@ static void Lalivero_TalkToKegare(void) {
   } else {
     GameFlag_Set(FLAG_DARK_KEGARE_MET);
     if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON)) {
+      Event_SetMessageId(MsgKegareRoadOpening);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+      Event_SetMessageId(MsgKegareRoadMia);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
       Event_SetMessageId(MsgWeyardKegareReunionOpening);
       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
       Event_SetMessageId(MsgWeyardKegareReunionForest);

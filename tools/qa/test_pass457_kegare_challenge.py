@@ -47,7 +47,8 @@ if(decision){SAY(MsgWeyardKegareChallengeDefer);SAY(MsgWeyardKegareMiaDefer);}
 else{
  if(met){SAY(MsgWeyardKegareChallengeReturn);}
  else{
-  if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardKegareReunionOpening);SAY(MsgWeyardKegareReunionForest);}
+  if(HAS(FLAG_WEYARD_KEGARE_EARLY)&&HAS(FLAG_KEGARE_ALTIN_GATE_WON)){SAY(MsgKegareRoadOpening);SAY(MsgKegareRoadMia);}
+  else if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardKegareReunionOpening);SAY(MsgWeyardKegareReunionForest);}
   else if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)){SAY(MsgWeyardKegareTrustBattle);}
   else{SAY(MsgDarkKegareRise);SAY(MsgDarkKegareIsaac);}
   if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)&&HAS(FLAG_JEZERA_KEGARE_LALIVERO_MET)){SAY(MsgJezeraKegareChallengeMia);SAY(MsgJezeraKegareChallengeKegare);}
@@ -55,6 +56,7 @@ else{
   if(HAS(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)){SAY(MsgWeyardKegareLaliveroRecall);}
   if(HAS(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)){SAY(MsgWeyardKegareRouteMia);SAY(MsgWeyardKegareRouteAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)){SAY(MsgWeyardKegareAltinMia);SAY(MsgWeyardKegareAltinAnswer);}
+  if(HAS(FLAG_KEGARE_SUHALLA_MET)){SAY(MsgKegareSuhallaMiaRecall);SAY(MsgKegareSuhallaAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)){
    SAY(MsgWeyardKegareMedicineMia);SAY(MsgWeyardKegareMedicineAnswer);
    if(HAS(FLAG_WEYARD_ALTIN_SHOP_CLEARED)){SAY(MsgWeyardKegareMinerMia);SAY(MsgWeyardKegareMinerAnswer);}

@@ -73546,3 +73546,19 @@ msgstr "So you'll help us?{end_wait}"
 msgctxt "MsgNytheraRevealNearby"
 msgid "13890"
 msgstr "I will help myself. You may\nstand nearby.{end_wait}"
+
+msgctxt "MsgKegareRoadOpening"
+msgid "13891"
+msgstr "You kept her in Mogall.\nYou chose her at Altin.\nWhat did I get wrong?{end_wait}"
+
+msgctxt "MsgKegareRoadMia"
+msgid "13892"
+msgstr "We've fought twice, and I\nstill don't know your name.{end_wait}"
+
+msgctxt "MsgAjaKalayRoadRecall"
+msgid "13893"
+msgstr "You defeated me at Kalay.\nYet the grain is mine, and\nthe captain needs it.{end_wait}"
+
+msgctxt "MsgAjaKalayRoadIsaac"
+msgid "13894"
+msgstr "You can't buy their lives\nwith their own food.{end_wait}"

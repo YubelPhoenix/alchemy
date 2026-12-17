@@ -163,6 +163,12 @@ static void Suhalla_WitnessAjaCommand(void) {
     Event_SetMessageId(MsgWeyardAjaSuhallaAccountReply);
     Event_ShowMessageAndWait(ACTOR_WEYARD_AJA,0);
   }
+  if (GameFlag_Get(FLAG_AJA_KALAY_DUEL_WON)) {
+    Event_SetMessageId(MsgAjaKalayRoadRecall);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+    Event_SetMessageId(MsgAjaKalayRoadIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   Event_SetMessageId(MsgWeyardSuhallaAja03);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
