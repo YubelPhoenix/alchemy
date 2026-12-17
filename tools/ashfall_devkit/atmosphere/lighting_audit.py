@@ -23,11 +23,17 @@ def audit(root=profile.ROOT):
     source=(root/SOURCE).read_text()
     start=source.index('static unsigned AshfallTown_PaletteEntry(')
     end=source.index('\nstatic void AshfallTown_BuildAmbient(',start)
+    # Lower Weyard introduced a second palette policy and its own helper.
+    # Compile both actual functions; do not mock the below-world branch.
+    below_start=source.index('enum { BELOW_OPEN = 8, BELOW_ROOM, BELOW_STONE };')
+    below_end=source.index('\n/* Experimental exterior policy:',below_start)
     # Compile the actual palette-entry function without rewriting its body.
     code='''#include "ashfall_day_night.h"
 #include "ashfall_atmosphere_palette_fast.h"
+typedef unsigned char u8;
+typedef signed int s32;
 struct PaletteFade { unsigned short palette[224]; };
-'''+source[start:end]+'''
+'''+source[below_start:below_end]+'\n'+source[start:end]+'''
 unsigned grade(unsigned phase) {return AshfallBattle_Grade(ASHFALL_CLOCK_TAG|phase);}
 unsigned color(unsigned c,unsigned g,unsigned policy,unsigned index) {
   struct PaletteFade work; work.palette[index]=(unsigned short)c;
@@ -36,7 +42,9 @@ unsigned color(unsigned c,unsigned g,unsigned policy,unsigned index) {
 '''
     with tempfile.TemporaryDirectory() as td:
         c=Path(td)/'lighting.c'; so=Path(td)/'lighting.so'; c.write_text(code)
-        subprocess.run(['cc','-std=c89','-Wall','-Werror','-shared','-fPIC','-O2','-I',str(root/'games/tbs/include'),str(c),'-o',str(so)],check=True,capture_output=True,text=True)
+        compiled = subprocess.run(['cc','-std=c89','-Wall','-Werror','-shared','-fPIC','-O2','-I',str(root/'games/tbs/include'),str(c),'-o',str(so)],capture_output=True,text=True)
+        if compiled.returncode:
+            raise ValueError(f'Native palette source could not be host-compiled:\n{compiled.stderr}')
         lib=ctypes.CDLL(str(so)); grade=lib.grade; grade.argtypes=[ctypes.c_uint];grade.restype=ctypes.c_uint
         color=lib.color;color.argtypes=[ctypes.c_uint]*4;color.restype=ctypes.c_uint
         counts={'clock':0,'palette_endpoints':0,'palette_intermediate':0}; mismatches=[]; failures=0; old_dawn_differences=0
