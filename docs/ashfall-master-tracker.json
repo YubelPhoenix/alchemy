@@ -46,7 +46,8 @@
     "original_town_perimeter": "Author Dec 14: visually believable continuous barriers matching collision on every original town perimeter; only intended entrances/exits may permit departure. Verify cardinal and diagonal edge contact, corners and reciprocal exits in native mGBA, actual Townforge/Map Factory/Ashcol. Respect Claude reservations and accepted locations; flag newly evidenced defects. No invisible offscreen exits or premature acceptance.",
     "principal_character_battle_expansion": "Author directive after R500 (Dec 14): explicitly authorizes additional meaningful battles with existing new principal characters throughout the game, especially characters with only one or two currently playable fights. Audit live dispatch, callbacks, reachable routes and existing encounter counts (do not count unused formations, hirelings or dialogue as direct fights); prioritize early/mid/late arc gaps, avoid uniform quotas, preserve protected superboss fights, character canon, concealment, pursuit gap, player choices and established routes. Use actual Eventforge, Battleforge and relevant Progressionforge/Campaignforge, native mGBA screenshots, defeat/retry/victory/save checks and representative balance. Preserve standing 30/25/15/10/10/10 allocation and all ownership restrictions; no Nythera changes/tests; Jezera encounters require coordination where ownership overlaps. Scope exception only for author-authorized principal-character battles, not other new content. No mandatory natural playthrough by GPT or main merge/push. See docs/ashfall-r501-character-battle-directive.md. Author additionally requires genuinely challenging fights because the party gains power rapidly; benchmark actual classes, equipment, Djinn, summons, healing, and intended-level plus strong-party configurations. No HP-only balancing or forced victory acceptance.",
     "kegare_palette": "R506 author-requested revision: black/charcoal hair and costume, antique gold/bronze rather than violet accents, restored teal eyes, slate-gray independent 32x32 mugshot background. Preserve original Mia likeness, donor art, shared native palette, geometry and original Mia assets. No generated art. R507 owner-reported residual dark iris pixels and white portrait clothing corrected using full original visible-eye clusters and charcoal clothing highlights. All 12 battle frames checked against source masks, 8 focused tests passed, native Lalivero diagnostic entry passed. Original donor and Mia preserved. R507 owner explicitly approved the final artwork in chat before R508. Preserve approved design; exhaustive native animation capture remains pending.",
-    "claude_forge_integration_r546": "Author authorized Claude forge fixes and local integration. R546 all 33 patch files plus seven negative validator cases and corrected native diagnostic expectations. Scope-limited evidence only; no main merge/push, no new shared allocations until coordination and sparse-row safety, no Nythera integration. docs/round546-evidence/summary.json."
+    "claude_forge_integration_r546": "Author authorized Claude forge fixes and local integration. R546 all 33 patch files plus seven negative validator cases and corrected native diagnostic expectations. Scope-limited evidence only; no main merge/push, no new shared allocations until coordination and sparse-row safety, no Nythera integration. docs/round546-evidence/summary.json.",
+    "lower_weyard_campaign": "Author direction after R611: Lower Weyard is a substantial independent second campaign in Isaac's largely unshown TLA period, after Venus and before Jupiter reunion, with no lighthouses. Preserve 72 assignments, balanced allocation, Claude terrain reservations, and the original ending and pursuit gap. Varethia first, then Namaris; other regions and landmarks planned separately in docs/lower-weyard-campaign-plan.json. Specific mythology, character outcomes, names, placement, unlock/return and surface relocation require review before installation. No main merge."
   },
   "entries": [
     {
@@ -11414,6 +11415,18 @@
             "docs/narrative/literary-regression-baseline.json",
             "docs/narrative/literary-decisions.json"
           ]
+        },
+        {
+          "id": "continuity-r612-lower-campaign",
+          "kind": "D",
+          "status": "open",
+          "text": "Review separate Lower Weyard campaign framework (Isaac post-Venus, before TLA reunion); reconcile chronological gates, previous character outcomes, protected Heart and source binding audit before implementing new story. Preserve existing 72 assignments. New region requirements provisional in lower-weyard-campaign-plan.json.",
+          "evidence": [
+            "docs/ashfall-round612-lower-weyard-campaign.md",
+            "docs/lower-weyard-campaign-plan.json",
+            "docs/round612-evidence/narrative-timeline.json",
+            "docs/round612-evidence/geography-inventory.json"
+          ]
         }
       ],
       "history": [
@@ -18850,6 +18863,16 @@
       ],
       "substantive": true,
       "pass": 611
+    },
+    {
+      "entries": [
+        "continuity",
+        "maritime-e4",
+        "maritime-e5",
+        "maritime-e6"
+      ],
+      "substantive": false,
+      "pass": 612
     }
   ],
   "pass_log_gaps": [
@@ -19016,7 +19039,7 @@
       "from": 378
     }
   ],
-  "working_pass": 611,
+  "working_pass": 612,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

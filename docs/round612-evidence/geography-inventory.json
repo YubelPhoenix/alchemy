@@ -1,0 +1,875 @@
+{
+  "checkpoint": "bd6050342247d6a95a6c53dc36250051d75332ba",
+  "terrain_sha256": "cd22cf5671ae3641f28c155c4ffd7d78e7d972c29dfa6af7f69f5e3220423fa4",
+  "grid_world_bounds": [
+    5120,
+    0,
+    14336,
+    7168
+  ],
+  "regions": [
+    {
+      "name": "Sunless Sea",
+      "light_code": 0,
+      "land_samples": 502515,
+      "walk_samples": 172077
+    },
+    {
+      "name": "Varethia",
+      "light_code": 1,
+      "land_samples": 239022,
+      "walk_samples": 177012
+    },
+    {
+      "name": "Namaris",
+      "light_code": 2,
+      "land_samples": 269311,
+      "walk_samples": 212950
+    },
+    {
+      "name": "Drowned Reach",
+      "light_code": 3,
+      "land_samples": 147523,
+      "walk_samples": 84226
+    },
+    {
+      "name": "Hollow Lands",
+      "light_code": 4,
+      "land_samples": 163706,
+      "walk_samples": 92300
+    },
+    {
+      "name": "Obsidian Expanse",
+      "light_code": 5,
+      "land_samples": 232447,
+      "walk_samples": 188500
+    },
+    {
+      "name": "Zealandia",
+      "light_code": 6,
+      "land_samples": 47866,
+      "walk_samples": 25051
+    }
+  ],
+  "registered_places": [
+    {
+      "name": "Passage",
+      "x": 6132,
+      "z": 2976,
+      "light_region": "Hollow Lands"
+    },
+    {
+      "name": "Port Veylan",
+      "x": 7896,
+      "z": 3948,
+      "light_region": "Varethia"
+    },
+    {
+      "name": "Eldermere",
+      "x": 8000,
+      "z": 4144,
+      "light_region": "Varethia"
+    },
+    {
+      "name": "Caer Vareth",
+      "x": 8840,
+      "z": 3972,
+      "light_region": "Varethia"
+    },
+    {
+      "name": "Dunrath Citadel",
+      "x": 8520,
+      "z": 4068,
+      "light_region": "Varethia"
+    },
+    {
+      "name": "Hollow Crown",
+      "x": 9280,
+      "z": 4576,
+      "light_region": "Varethia"
+    },
+    {
+      "name": "Sepulcher of Kings",
+      "x": 8448,
+      "z": 4616,
+      "light_region": "Varethia"
+    }
+  ],
+  "components_64_or_more_samples": [
+    {
+      "id": 1,
+      "land_samples": 817753,
+      "walk_samples": 443361,
+      "bounds": [
+        5120,
+        0,
+        14336,
+        7168
+      ],
+      "touches_grid_edge": true,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 420750,
+        "Varethia": 0,
+        "Namaris": 1227,
+        "Drowned Reach": 0,
+        "Hollow Lands": 163438,
+        "Obsidian Expanse": 232338,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 79,
+      "land_samples": 267052,
+      "walk_samples": 212012,
+      "bounds": [
+        11688,
+        1484,
+        13568,
+        6068
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Namaris",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 267052,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 157,
+      "land_samples": 209848,
+      "walk_samples": 154264,
+      "bounds": [
+        6504,
+        2876,
+        9552,
+        5304
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 209848,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 5,
+      "land_samples": 81621,
+      "walk_samples": 5363,
+      "bounds": [
+        6024,
+        0,
+        11032,
+        476
+      ],
+      "touches_grid_edge": true,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 62335,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 19286,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 23,
+      "land_samples": 36670,
+      "walk_samples": 28610,
+      "bounds": [
+        10696,
+        480,
+        11912,
+        1396
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 36670,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 6,
+      "land_samples": 28454,
+      "walk_samples": 2010,
+      "bounds": [
+        10984,
+        0,
+        12480,
+        440
+      ],
+      "touches_grid_edge": true,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 12127,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 16327,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 216,
+      "land_samples": 24241,
+      "walk_samples": 14046,
+      "bounds": [
+        10688,
+        3808,
+        11384,
+        4952
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Zealandia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 24241
+      }
+    },
+    {
+      "id": 38,
+      "land_samples": 24058,
+      "walk_samples": 19264,
+      "bounds": [
+        8744,
+        768,
+        9912,
+        1688
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 24058,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 139,
+      "land_samples": 23360,
+      "walk_samples": 10921,
+      "bounds": [
+        9896,
+        2592,
+        10736,
+        3828
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Zealandia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 23360
+      }
+    },
+    {
+      "id": 46,
+      "land_samples": 22903,
+      "walk_samples": 14282,
+      "bounds": [
+        9480,
+        896,
+        10328,
+        1884
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 22903,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 59,
+      "land_samples": 18942,
+      "walk_samples": 11848,
+      "bounds": [
+        10408,
+        1056,
+        11160,
+        1976
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 18942,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 136,
+      "land_samples": 14790,
+      "walk_samples": 11372,
+      "bounds": [
+        7944,
+        2508,
+        8736,
+        3000
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 14790,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 119,
+      "land_samples": 10875,
+      "walk_samples": 8332,
+      "bounds": [
+        8768,
+        2080,
+        9272,
+        2836
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 10875,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 20,
+      "land_samples": 4360,
+      "walk_samples": 3157,
+      "bounds": [
+        9472,
+        416,
+        9848,
+        696
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 4360,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 215,
+      "land_samples": 1845,
+      "walk_samples": 1661,
+      "bounds": [
+        6984,
+        3772,
+        7200,
+        3956
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 785,
+        "Varethia": 1060,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 319,
+      "land_samples": 1575,
+      "walk_samples": 752,
+      "bounds": [
+        7776,
+        5948,
+        7992,
+        6104
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 1575,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 40,
+      "land_samples": 1409,
+      "walk_samples": 1166,
+      "bounds": [
+        10336,
+        828,
+        10496,
+        1016
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 1409,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 156,
+      "land_samples": 1371,
+      "walk_samples": 1184,
+      "bounds": [
+        6920,
+        2876,
+        7128,
+        3028
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 1371,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 326,
+      "land_samples": 1224,
+      "walk_samples": 1079,
+      "bounds": [
+        12560,
+        6188,
+        12760,
+        6328
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 1224,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 31,
+      "land_samples": 1213,
+      "walk_samples": 953,
+      "bounds": [
+        9192,
+        668,
+        9400,
+        824
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 1213,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 308,
+      "land_samples": 1091,
+      "walk_samples": 885,
+      "bounds": [
+        6904,
+        5536,
+        7064,
+        5688
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 419,
+        "Varethia": 672,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 190,
+      "land_samples": 1088,
+      "walk_samples": 932,
+      "bounds": [
+        8184,
+        3296,
+        8344,
+        3480
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 1088,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 103,
+      "land_samples": 1034,
+      "walk_samples": 1018,
+      "bounds": [
+        10920,
+        1788,
+        11064,
+        1972
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 1034,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 170,
+      "land_samples": 784,
+      "walk_samples": 783,
+      "bounds": [
+        11592,
+        3004,
+        11712,
+        3124
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Namaris",
+      "light_region_samples": {
+        "Sunless Sea": 313,
+        "Varethia": 0,
+        "Namaris": 471,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 335,
+      "land_samples": 491,
+      "walk_samples": 490,
+      "bounds": [
+        12944,
+        6380,
+        13056,
+        6484
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 491,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 44,
+      "land_samples": 472,
+      "walk_samples": 330,
+      "bounds": [
+        10624,
+        864,
+        10744,
+        952
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 472,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 253,
+      "land_samples": 448,
+      "walk_samples": 334,
+      "bounds": [
+        13800,
+        4416,
+        13880,
+        4536
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 308,
+        "Varethia": 0,
+        "Namaris": 140,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 281,
+      "land_samples": 368,
+      "walk_samples": 368,
+      "bounds": [
+        8320,
+        4720,
+        8416,
+        4804
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Varethia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 368,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 305,
+      "land_samples": 269,
+      "walk_samples": 143,
+      "bounds": [
+        9728,
+        5316,
+        9824,
+        5400
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 202,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 67,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 51,
+      "land_samples": 231,
+      "walk_samples": 154,
+      "bounds": [
+        8704,
+        992,
+        8760,
+        1080
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 231,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 347,
+      "land_samples": 192,
+      "walk_samples": 192,
+      "bounds": [
+        12832,
+        6752,
+        12896,
+        6816
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Sunless Sea",
+      "light_region_samples": {
+        "Sunless Sea": 192,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 92,
+      "land_samples": 160,
+      "walk_samples": 114,
+      "bounds": [
+        10464,
+        1600,
+        10520,
+        1664
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 160,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 43,
+      "land_samples": 151,
+      "walk_samples": 79,
+      "bounds": [
+        8992,
+        864,
+        9056,
+        924
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Drowned Reach",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 151,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    },
+    {
+      "id": 276,
+      "land_samples": 133,
+      "walk_samples": 74,
+      "bounds": [
+        11456,
+        4676,
+        11520,
+        4728
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Zealandia",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 0,
+        "Obsidian Expanse": 0,
+        "Zealandia": 133
+      }
+    },
+    {
+      "id": 107,
+      "land_samples": 77,
+      "walk_samples": 77,
+      "bounds": [
+        5540,
+        1820,
+        5544,
+        2128
+      ],
+      "touches_grid_edge": false,
+      "dominant_light_region": "Hollow Lands",
+      "light_region_samples": {
+        "Sunless Sea": 0,
+        "Varethia": 0,
+        "Namaris": 0,
+        "Drowned Reach": 0,
+        "Hollow Lands": 77,
+        "Obsidian Expanse": 0,
+        "Zealandia": 0
+      }
+    }
+  ],
+  "notes": [
+    "Static two-bank 4-pixel collision samples from Worldforge native.cell_collision. Not a sailing or walking route test.",
+    "Connected components include blocked mountain perimeter and may cross light regions; do not treat them as independent named islands. Small fragments under 64 samples omitted.",
+    "Light regions are renderer zones, not political borders. No new entrances or sites allocated."
+  ]
+}
