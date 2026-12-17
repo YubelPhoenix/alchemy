@@ -37,6 +37,39 @@ static void IntakeThought(void) { Witness(FLAG_GAOL_INTAKE_WITNESS,MsgWeyardGaol
 static void WardLedger(void) { Read(FLAG_GAOL_WARD_LEDGER,MsgWeyardGaolWardLedger); }
 static void WardWitness(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardWitness); }
 static void WardThought(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardThought); }
+/* Tam is the existing ward witness, not the separate detention rescue.
+ * Account is earned only after the actual permanent gate release; old saves
+ * with that gate open can still hear it. The drawing is optional evidence. */
+static void BlackmereSay(s32 actor,s32 msg);
+static void WardTamAccount(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_TAM_ACCOUNT)) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardGaolWardFreed);
+   Event_End();
+   return;
+ }
+ BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamMorning);
+ if (GameFlag_Get(FLAG_IN_PARTY(MIA)))
+   BlackmereSay(ACTOR_MIA | SPEAKER_WINDOW_ABOVE,MsgMournhollowTamMia);
+ else
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowTamIsaac);
+ BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamFlour);
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowTamShowDrawing);
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamDrawing);
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamNoDrawing);
+ }
+ BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamEscape);
+ if (GameFlag_Get(FLAG_IN_PARTY(GARET)))
+   BlackmereSay(ACTOR_GARET | SPEAKER_WINDOW_ABOVE,MsgMournhollowTamGaret);
+ else
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowTamGaret);
+ BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamFather);
+ BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowTamTrail);
+ GameFlag_Set(FLAG_MOURNHOLLOW_TAM_ACCOUNT);
+ Event_End();
+}
 /* Written accounts let the party investigate without pressing detainees to
  * speak. Keep physical records and verbal testimony independently tracked. */
 static void IntakeScraps(void) { Read(FLAG_GAOL_INTAKE_SCRAPS,MsgWeyardGaolScraps); }
@@ -78,7 +111,7 @@ static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360
 static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,BlackmereDepot,2),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
 static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXIT(3,GaolServiceLower,1),SCENE_EXITS_END};
 static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
-static const struct ActorTemplate wardActors[]={{SPRITE_WOMAN_IN_BLUE_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct Trigger intakeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_INTAKE_OPEN),2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(IntakeLedger)},
@@ -91,7 +124,7 @@ static const struct Trigger wardTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),2},
  {TRIGGER_EXIT,3,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),3},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(WardLedger)},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),MSGNO(MsgWeyardGaolWardFreed)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),EVENT(WardTamAccount)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WardWitness)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(WardWitness)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(WardSelector)},

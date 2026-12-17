@@ -3712,3 +3712,6 @@
 
 /* R563: one-time migration to the approved Eldermere land layout. */
 #define FLAG_ELDERMERE_LAND_V2 0xbe9
+
+/* R586: Tam has given his account after the ward gates open. */
+#define FLAG_MOURNHOLLOW_TAM_ACCOUNT 0xbea

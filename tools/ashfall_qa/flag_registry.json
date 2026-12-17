@@ -1841,6 +1841,11 @@
    "owner": "Claude",
    "state": "reserved",
    "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xbea": {
+   "name": "FLAG_MOURNHOLLOW_TAM_ACCOUNT",
+   "owner": "GPT",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

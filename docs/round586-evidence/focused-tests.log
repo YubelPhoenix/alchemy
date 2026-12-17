@@ -1,0 +1,17 @@
+F...........................................................             [100%]
+=================================== FAILURES ===================================
+__________ test_original_settlements_do_not_place_vale_family_sprites __________
+
+    def test_original_settlements_do_not_place_vale_family_sprites():
+        paths=[SCENE/'gaol.c',*SCENE.glob('northroad*.inc'),*SCENE.glob('alderwatch*.inc'),SCENE/'northroad.c',SCENE/'alderwatch.c',SCENE/'umbral_rift.c',SCENE/'observatory_desert.inc',SCENE/'forbidden_sanctum.inc']
+        for p in paths:
+            tokens=set(re.findall(r'\bSPRITE_[A-Z0-9_]+\b',p.read_text()))
+>           assert not tokens&RESERVED,(p.name,tokens&RESERVED)
+E           AssertionError: ('northroad_scene_tables.inc', {'SPRITE_MAN_IN_TEAL_SHIRT'})
+E           assert not ({'SPRITE_FIRE', 'SPRITE_MAN_IN_BLUE_BANDANA', 'SPRITE_MAN_IN_GREEN_SHIRT', 'SPRITE_MAN_IN_TEAL_SHIRT', 'SPRITE_MAN_WITH_DARK_HAIR', 'SPRITE_MAN_WITH_GLASSES', ...} & {'SPRITE_BOY_WITH_ORANGE_HAIR', 'SPRITE_DORA', 'SPRITE_KYLE', 'SPRITE_MAN_IN_TEAL_SHIRT', 'SPRITE_OLD_MAN_WITH_WHITE_HAIR', 'SPRITE_WOMAN_IN_GREEN_HEADSCARF', ...})
+
+tools/qa/test_pass459_npc_identity.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tools/qa/test_pass459_npc_identity.py::test_original_settlements_do_not_place_vale_family_sprites - AssertionError: ('northroad_scene_tables.inc', {'SPRITE_MAN_IN_TEAL_SHIRT'})
+assert not ({'SPRITE_FIRE', 'SPRITE_MAN_IN_BLUE_BANDANA', 'SPRITE_MAN_IN_GREEN_SHIRT', 'SPRITE_MAN_IN_TEAL_SHIRT', 'SPRITE_MAN_WITH_DARK_HAIR', 'SPRITE_MAN_WITH_GLASSES', ...} & {'SPRITE_BOY_WITH_ORANGE_HAIR', 'SPRITE_DORA', 'SPRITE_KYLE', 'SPRITE_MAN_IN_TEAL_SHIRT', 'SPRITE_OLD_MAN_WITH_WHITE_HAIR', 'SPRITE_WOMAN_IN_GREEN_HEADSCARF', ...})
+1 failed, 59 passed in 11.80s

@@ -73418,3 +73418,47 @@ msgstr "So where'd the people go?{end_wait}"
 msgctxt "MsgMournhollowClerkGaol"
 msgid "13858"
 msgstr "The carts that brought no\nflour weren't empty when\nthey left.{page_break}Ask at the old gaol.\nPlease. I have a daughter.\nI can't be the one to ask.{end_wait}"
+
+msgctxt "MsgMournhollowTamMorning"
+msgid "13859"
+msgstr "Is it morning?\nThey used to tell us\nwhen it was morning.{end_wait}"
+
+msgctxt "MsgMournhollowTamMia"
+msgid "13860"
+msgstr "It's morning.\nThe gate's open.{end_wait}"
+
+msgctxt "MsgMournhollowTamIsaac"
+msgid "13861"
+msgstr "The gate's open.\nYou're free to leave.{end_wait}"
+
+msgctxt "MsgMournhollowTamFlour"
+msgid "13862"
+msgstr "They said we owed for\nthe flour.{page_break}We never had any flour.{end_wait}"
+
+msgctxt "MsgMournhollowTamShowDrawing"
+msgid "13863"
+msgstr "Is this yours?{end_wait}"
+
+msgctxt "MsgMournhollowTamDrawing"
+msgid "13864"
+msgstr "That's me.\nI'm not that tall.{end_wait}"
+
+msgctxt "MsgMournhollowTamNoDrawing"
+msgid "13865"
+msgstr "Nessa drew our family.\nFour people by our door.{end_wait}"
+
+msgctxt "MsgMournhollowTamEscape"
+msgid "13866"
+msgstr "I got my mother and\nNessa out through\nthe drain.{page_break}I said I'd be right\nbehind them.{end_wait}"
+
+msgctxt "MsgMournhollowTamGaret"
+msgid "13867"
+msgstr "And your father?{end_wait}"
+
+msgctxt "MsgMournhollowTamFather"
+msgid "13868"
+msgstr "He's the reason there\nwas time.{end_wait}"
+
+msgctxt "MsgMournhollowTamTrail"
+msgid "13869"
+msgstr "They took the old trail\nto Veilrest.\nI'll find them.{end_wait}"

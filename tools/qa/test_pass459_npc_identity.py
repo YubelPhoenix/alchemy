@@ -20,8 +20,9 @@ def test_original_settlements_do_not_place_vale_family_sprites():
 def test_replacement_prisoner_keeps_identity_slot_and_released_dialogue():
     code=(SCENE/'gaol.c').read_text()
     row=code.split('static const struct ActorTemplate wardActors[]=',1)[1].split('};',1)[0]
-    assert 'SPRITE_WOMAN_IN_BLUE_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104)' in row
-    assert 'TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),MSGNO(MsgWeyardGaolWardFreed)' in code
+    assert 'SPRITE_BOY_WITH_FAIR_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104)' in row
+    assert 'TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),EVENT(WardTamAccount)' in code
+    assert 'BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardGaolWardFreed)' in code
     assert 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),MSGNO(MsgWeyardGaolWardFreedMind)' in code
 
 def test_veylan_generator_and_runtime_use_same_generic_sprites():
