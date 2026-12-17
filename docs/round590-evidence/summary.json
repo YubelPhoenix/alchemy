@@ -1,0 +1,159 @@
+{
+  "base": "5d3c3f9068b2f0a73492cbcc9b6ac2cbd6f62303",
+  "rom_sha256": "313bc299a46108f3b6a2f79f3839c829de693410b11051da1408a90da0813070",
+  "elf_sha256": "5aed9aad65f64dba87c63a24b3f43e922cc8032f55766e2ade0fc95b686f18d7",
+  "candidate_native_scenarios": [
+    {
+      "name": "CaerVarethIn01",
+      "passed": true,
+      "steps": 13
+    },
+    {
+      "name": "CaerVarethIn02",
+      "passed": true,
+      "steps": 13
+    },
+    {
+      "name": "CaerVarethIn03",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn04",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn05",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn06",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn07",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn08",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "CaerVarethIn09",
+      "passed": true,
+      "steps": 9
+    },
+    {
+      "name": "arcade",
+      "passed": true,
+      "steps": 31
+    },
+    {
+      "name": "inn-gate-to-balcony",
+      "passed": true,
+      "steps": 5
+    },
+    {
+      "name": "inn-upper-facade",
+      "passed": true,
+      "steps": 5
+    },
+    {
+      "name": "shop-gate-to-balcony",
+      "passed": true,
+      "steps": 5
+    },
+    {
+      "name": "shop-upper-facade",
+      "passed": true,
+      "steps": 5
+    },
+    {
+      "name": "square",
+      "passed": true,
+      "steps": 10
+    },
+    {
+      "name": "stair-1",
+      "passed": true,
+      "steps": 8
+    },
+    {
+      "name": "stair-2",
+      "passed": true,
+      "steps": 8
+    },
+    {
+      "name": "stair-3",
+      "passed": true,
+      "steps": 8
+    }
+  ],
+  "additional_motion_scenarios": {
+    "south": {
+      "samples": 90,
+      "max_pixels_per_frame_sampled": 1.0014572143554688,
+      "metrics": {
+        "first": {
+          "samples": 120,
+          "unknown_frames": [],
+          "clipped_samples": 0,
+          "peak_pair_overlap": 0,
+          "peak_window_overlap": 0,
+          "candlekeeper_x": [
+            111.98298645019531
+          ]
+        },
+        "second": {
+          "samples": 120,
+          "unknown_frames": [],
+          "clipped_samples": 0,
+          "peak_pair_overlap": 0,
+          "peak_window_overlap": 0,
+          "candlekeeper_x": [
+            111.98298645019531
+          ]
+        }
+      }
+    },
+    "west": {
+      "samples": 93,
+      "max_pixels_per_frame_sampled": 1.0013961791992188,
+      "metrics": {
+        "first": {
+          "samples": 120,
+          "unknown_frames": [],
+          "clipped_samples": 0,
+          "peak_pair_overlap": 0,
+          "peak_window_overlap": 0,
+          "candlekeeper_x": [
+            160.01724243164062
+          ]
+        },
+        "second": {
+          "samples": 120,
+          "unknown_frames": [],
+          "clipped_samples": 0,
+          "peak_pair_overlap": 0,
+          "peak_window_overlap": 0,
+          "candlekeeper_x": [
+            160.01724243164062
+          ]
+        }
+      }
+    }
+  },
+  "focused_host": 5,
+  "known_limitations": [
+    "Both upper facade doors replaced with matching native masonry; no new interiors, changed collision, elevation or event scripts.",
+    "First art candidate occluded Isaac at inn landing; corrected layer placement and verified on final ROM.",
+    "First candidate two stair waypoint failures; final uses existing R587 verified routes.",
+    "One historical strict-scope test deselected because it intentionally rejects later edits; no full suite claim.",
+    "Native diagnostic starts with seeded saves; not naturally progressed campaign. No complete building/perimeter or all-quest acceptance."
+  ]
+}
