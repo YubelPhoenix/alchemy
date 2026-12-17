@@ -1,0 +1,59 @@
+{
+  "base": "f5dffec7",
+  "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff",
+  "native_scenarios": [
+    {
+      "name": "candidate",
+      "passed": true,
+      "steps": 27,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    },
+    {
+      "name": "day",
+      "passed": true,
+      "steps": 13,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    },
+    {
+      "name": "connected",
+      "passed": true,
+      "steps": 41,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    },
+    {
+      "name": "record",
+      "passed": true,
+      "steps": 115,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    },
+    {
+      "name": "move",
+      "passed": true,
+      "steps": 53,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    },
+    {
+      "name": "gate",
+      "passed": true,
+      "steps": 8,
+      "rom_sha256": "4a8013f7b287f3f9818fe6d40e992a4380081c63f1d944dc9d0729c6bfd890ff"
+    }
+  ],
+  "total_steps": 257,
+  "baseline_motion": {
+    "ok": true,
+    "error": null,
+    "frames": 349,
+    "max_actor_step": 189.31091235717778,
+    "distinct_actor_positions": 126
+  },
+  "candidate_motion": {
+    "ok": true,
+    "error": null,
+    "frames": 441,
+    "max_actor_step": 2.0027836959027834,
+    "distinct_actor_positions": 226
+  },
+  "host_tests": 30,
+  "scope": "Seeded diagnostic: native input, no natural campaign or author acceptance. Clock seeded; below-world transition plus original record, rescue, supplies and Move puzzle routes. No geometry, dialogue, save layout or resource changes. No full QA or exhaustive collision run."
+}
