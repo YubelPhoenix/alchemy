@@ -96,6 +96,7 @@ static void Northroad_ChallengeReceiver(void) {
     }
     Event_End();
 }
+#include "nythera_reveal.inc"
 /* The final receiver is a separate action, never an automatic reward for
  * victory. Keep containment even if the party cannot carry the crystal. */
 static void Northroad_ContainReceiver(void) {
@@ -110,9 +111,13 @@ static void Northroad_ContainReceiver(void) {
                 Event_End();
                 return;
             }
+            /* Below the view, and before the flag: from then on every
+             * template of hers is unveiled. */
+            Event_CallWithLastActiveActorId(sRevealCloaked);
             GameFlag_Set(FLAG_NYTHERA_CONTAINED);
             Event_PlaySong(SE_STONE_GRIND);
             FieldMessage_Show(MsgNytheraReceiverClosed, FIELD_MESSAGE_ZOOM);
+            Nythera_RevealJezera();
         }
         if (GameFlag_Get(FLAG_NYTHERA_REWARD)) {
             FieldMessage_Show(MsgNytheraReceiverDone, FIELD_MESSAGE_ZOOM);

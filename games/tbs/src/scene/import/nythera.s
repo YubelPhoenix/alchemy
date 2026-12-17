@@ -40,4 +40,6 @@
 	.set import.Sound_PlaySong, 1
 	.set import.PartyInventory_GiveItem, 1
 	.set import.PartyInventory_HasSpace, 1
+	.set import.Event_CallWithLastActiveActorId, 1
+	.set import.FieldEffect_SpawnAttached, 1
 	.include "games/tbs/src/system/overlay.inc"

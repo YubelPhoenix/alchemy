@@ -72897,11 +72897,11 @@ msgstr "Why are all of you women?\nYou are not human, are you?{end_wait}"
 
 msgctxt "MsgNytheraStoryListener"
 msgid "13733"
-msgstr "Long ago, one woman tended\nthe light beneath the\nfalls. We call her the{end_wait}"
+msgstr "Long ago, one woman tended\nthe light beneath the\nfalls.{end_wait}"
 
 msgctxt "MsgNytheraStoryListener2"
 msgid "13734"
-msgstr "Listener.{end_wait}"
+msgstr "We call her the Listener.{end_wait}"
 
 msgctxt "MsgNytheraStorySong"
 msgid "13735"
@@ -72929,11 +72929,11 @@ msgstr "A woman in red attacked me\noutside.{end_wait}"
 
 msgctxt "MsgNytheraStoryLast"
 msgid "13741"
-msgstr "Ah. Our last. She will be\namong the flowers,\npretending not to wait for{end_wait}"
+msgstr "Ah. Our last.{end_wait}"
 
 msgctxt "MsgNytheraStoryLast2"
 msgid "13742"
-msgstr "us.{end_wait}"
+msgstr "She will be among the\nflowers, pretending not to\nwait for us.{end_wait}"
 
 msgctxt "MsgNytheraStoryName"
 msgid "13743"
@@ -72961,11 +72961,11 @@ msgstr "Then we shall remember it\naccurately. That you broke\nit. That you came
 
 msgctxt "MsgNytheraStoryAge"
 msgid "13749"
-msgstr "Our last woke the night\nyour mountain burned. She\nhas been alive for one{end_wait}"
+msgstr "Our last woke the night\nyour mountain burned.{end_wait}"
 
 msgctxt "MsgNytheraStoryAge2"
 msgid "13750"
-msgstr "season.{end_wait}"
+msgstr "She has been alive for\none season.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAsk"
 msgid "13751"
@@ -72973,11 +72973,11 @@ msgstr "You hit me when I arrived.\nWhy?{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer"
 msgid "13752"
-msgstr "You smelled of the\nmountain. I thought you had\ncome to finish what it{end_wait}"
+msgstr "You smelled of the\nmountain.{end_wait}"
 
 msgctxt "MsgNytheraStoryLegacyAnswer2"
 msgid "13753"
-msgstr "started.{end_wait}"
+msgstr "I thought you had come\nto finish what it started.{end_wait}"
 
 msgctxt "MsgNytheraStoryQuiet"
 msgid "13754"
@@ -73057,11 +73057,11 @@ msgstr "Older than your villages.\nWiser than your kings.{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue"
 msgid "13773"
-msgstr "The Lampkeeper will tell\nyou something sentimental\nabout a song. It is also{end_wait}"
+msgstr "The Lampkeeper will tell\nyou something sentimental\nabout a song.{end_wait}"
 
 msgctxt "MsgNytheraStoryTrue2"
 msgid "13774"
-msgstr "true.{end_wait}"
+msgstr "It is also true.{end_wait}"
 
 msgctxt "MsgNytheraStoryStop"
 msgid "13775"
@@ -73498,3 +73498,51 @@ msgstr "Press here.\nDon't let go this time.{end_wait}"
 msgctxt "MsgAshGateReturn"
 msgid "13878"
 msgstr "I can't leave her\nbehind us.{end_wait}"
+
+msgctxt "MsgNytheraRevealEnjoying"
+msgid "13879"
+msgstr "Do not turn around. I am\nenjoying this.{end_wait}"
+
+msgctxt "MsgNytheraRevealFollowed"
+msgid "13880"
+msgstr "It's you. You followed us.{end_wait}"
+
+msgctxt "MsgNytheraRevealFail"
+msgid "13881"
+msgstr "I came to watch you fail.\nYou have been very\ninconsiderate.{end_wait}"
+
+msgctxt "MsgNytheraRevealPatience"
+msgid "13882"
+msgstr "This cloak was for the\ncomfort of others. I have\nrun out of patience.{end_wait}"
+
+msgctxt "MsgNytheraRevealWings"
+msgid "13883"
+msgstr "You have wings.{end_wait}"
+
+msgctxt "MsgNytheraRevealHorns"
+msgid "13884"
+msgstr "And horns. And a tail.\nClose your mouth, human.{end_wait}"
+
+msgctxt "MsgNytheraRevealWho"
+msgid "13885"
+msgstr "Who are you?{end_wait}"
+
+msgctxt "MsgNytheraRevealName"
+msgid "13886"
+msgstr "Jezera. I will not say it\ntwice.{end_wait}"
+
+msgctxt "MsgNytheraRevealWhy"
+msgid "13887"
+msgstr "Why tell us now?{end_wait}"
+
+msgctxt "MsgNytheraRevealDoors"
+msgid "13888"
+msgstr "Doors open for you. Locks\nbreak. Monsters die first.\nI intend to walk behind.{end_wait}"
+
+msgctxt "MsgNytheraRevealHelp"
+msgid "13889"
+msgstr "So you'll help us?{end_wait}"
+
+msgctxt "MsgNytheraRevealNearby"
+msgid "13890"
+msgstr "I will help myself. You may\nstand nearby.{end_wait}"

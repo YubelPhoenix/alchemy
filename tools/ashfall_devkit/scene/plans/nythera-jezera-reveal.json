@@ -1,0 +1,159 @@
+{
+  "name": "Nythera_RevealJezera",
+  "doc": "Staging record for scene/nythera_reveal.inc. The entrance from an unknown side, the thrown cloak, the flare and the music are hand-written there.",
+  "scene": "SceneId_NorthroadNytheraReceiver",
+  "map": "Field_FabNytheraReceiver",
+  "movement": "routed",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_REVEAL_CLOAK",
+    "ACTOR_REVEAL_JEZERA"
+  ],
+  "positions": {
+    "ACTOR_REVEAL_CLOAK": [
+      296,
+      328
+    ],
+    "ACTOR_REVEAL_JEZERA": [
+      296,
+      200
+    ]
+  },
+  "beats": [
+    {
+      "camera": [
+        264,
+        216
+      ]
+    },
+    {
+      "walk": "ACTOR_REVEAL_CLOAK",
+      "to": [
+        296,
+        232
+      ],
+      "speed": 1
+    },
+    {
+      "say": "ACTOR_REVEAL_CLOAK",
+      "msg": "MsgNytheraRevealEnjoying",
+      "window": "bottom"
+    },
+    {
+      "emote": "ACTOR_PARTY_LEADER",
+      "kind": "EXCLAMATION"
+    },
+    {
+      "walk": "ACTOR_PARTY_LEADER",
+      "to": [
+        232,
+        200
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_PARTY_LEADER",
+      "toward": "ACTOR_REVEAL_CLOAK",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgNytheraRevealFollowed",
+      "window": "bottom"
+    },
+    {
+      "walk": "ACTOR_REVEAL_CLOAK",
+      "to": [
+        296,
+        200
+      ],
+      "speed": 1
+    },
+    {
+      "face": "ACTOR_REVEAL_CLOAK",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 16
+    },
+    {
+      "say": "ACTOR_REVEAL_CLOAK",
+      "msg": "MsgNytheraRevealFail",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_REVEAL_CLOAK",
+      "msg": "MsgNytheraRevealPatience",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_REVEAL_CLOAK",
+      "dir": "SOUTH",
+      "frames": 40
+    },
+    {
+      "emote": "ACTOR_PARTY_LEADER",
+      "kind": "EXCLAMATION"
+    },
+    {
+      "jump": "ACTOR_PARTY_LEADER",
+      "height": 3,
+      "frames": 30
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgNytheraRevealWings",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_REVEAL_JEZERA",
+      "toward": "ACTOR_PARTY_LEADER",
+      "frames": 12
+    },
+    {
+      "say": "ACTOR_REVEAL_JEZERA",
+      "msg": "MsgNytheraRevealHorns",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgNytheraRevealWho",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_REVEAL_JEZERA",
+      "msg": "MsgNytheraRevealName",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgNytheraRevealWhy",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_REVEAL_JEZERA",
+      "msg": "MsgNytheraRevealDoors",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgNytheraRevealHelp",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_REVEAL_JEZERA",
+      "msg": "MsgNytheraRevealNearby",
+      "window": "bottom"
+    },
+    {
+      "walk": "ACTOR_REVEAL_JEZERA",
+      "to": [
+        296,
+        328
+      ],
+      "speed": 1
+    },
+    {
+      "emote": "ACTOR_PARTY_LEADER",
+      "kind": "ELLIPSIS"
+    }
+  ]
+}

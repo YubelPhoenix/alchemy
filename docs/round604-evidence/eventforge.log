@@ -1,0 +1,26 @@
+   0.0s  camera pans to [264, 216]
+   0.0s  ACTOR_REVEAL_CLOAK walks to [296, 232] (start unknown: not timed)
+   0.0s  ACTOR_REVEAL_CLOAK says MsgNytheraRevealEnjoying
+   2.5s  emote ACTOR_PARTY_LEADER kind=EXCLAMATION
+   2.5s  ACTOR_PARTY_LEADER walks to [232, 200] (start unknown: not timed)
+   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_REVEAL_CLOAK frames=8
+   2.5s  ACTOR_PARTY_LEADER says MsgNytheraRevealFollowed
+   5.0s  ACTOR_REVEAL_CLOAK walks to [296, 200]
+   5.5s  face ACTOR_REVEAL_CLOAK toward=ACTOR_PARTY_LEADER frames=16
+   5.5s  ACTOR_REVEAL_CLOAK says MsgNytheraRevealFail
+   8.0s  ACTOR_REVEAL_CLOAK says MsgNytheraRevealPatience
+  10.5s  face ACTOR_REVEAL_CLOAK dir=SOUTH frames=40
+  10.5s  emote ACTOR_PARTY_LEADER kind=EXCLAMATION
+  10.5s  jump ACTOR_PARTY_LEADER height=3 frames=30
+  10.5s  ACTOR_PARTY_LEADER says MsgNytheraRevealWings
+  13.0s  face ACTOR_REVEAL_JEZERA toward=ACTOR_PARTY_LEADER frames=12
+  13.0s  ACTOR_REVEAL_JEZERA says MsgNytheraRevealHorns
+  15.5s  ACTOR_PARTY_LEADER says MsgNytheraRevealWho
+  18.0s  ACTOR_REVEAL_JEZERA says MsgNytheraRevealName
+  20.5s  ACTOR_PARTY_LEADER says MsgNytheraRevealWhy
+  23.0s  ACTOR_REVEAL_JEZERA says MsgNytheraRevealDoors
+  25.5s  ACTOR_PARTY_LEADER says MsgNytheraRevealHelp
+  28.0s  ACTOR_REVEAL_JEZERA says MsgNytheraRevealNearby
+  30.5s  ACTOR_REVEAL_JEZERA walks to [296, 328] (start unknown: not timed)
+  30.5s  emote ACTOR_PARTY_LEADER kind=ELLIPSIS
+about 30.5 s; ok
