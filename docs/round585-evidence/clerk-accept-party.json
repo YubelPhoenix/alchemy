@@ -1,0 +1,83 @@
+{
+  "name": "R585 clerk accept full party",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereClerkHome",
+    "entrance": 1,
+    "xz": [
+      120,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae1",
+      "0x1",
+      "0x2",
+      "0x3"
+    ],
+    "clear": [
+      "0xae2",
+      "0xae3",
+      "0xb07",
+      "0xb3e",
+      "0xb3f"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "initial"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xae2": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.85,
+      "max": 28,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereClerkHome",
+        "dialogue": "closed",
+        "flags": {
+          "0xae2": 1,
+          "0xae3": 0,
+          "0xb3e": 0,
+          "0xb3f": 0
+        }
+      }
+    },
+    {
+      "shot": "complete"
+    }
+  ]
+}

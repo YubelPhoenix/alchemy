@@ -689,7 +689,14 @@ static void ClerkHomeTalk(void) {
    Event_SetMessageId(MsgWeyardMournhollowClerkChoice);
    Event_OpenMessage(ACTOR_FIRST_PLACED,0);
    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+     /* Eventforge R585: the existing consent gate still controls the testimony. */
      BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkCompare);
+     if (GameFlag_Get(FLAG_IN_PARTY(IVAN)))
+       BlackmereSay(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE,MsgMournhollowClerkIvan);
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowClerkOfficers);
+     if (GameFlag_Get(FLAG_IN_PARTY(GARET)))
+       BlackmereSay(ACTOR_GARET | SPEAKER_WINDOW_ABOVE,MsgMournhollowClerkGaret);
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgMournhollowClerkGaol);
      BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowClerkReply);
      GameFlag_Set(FLAG_MOURNHOLLOW_CLERK_COMPARED);
    } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkDecline);
@@ -907,11 +914,32 @@ static void MournhollowCopyDesk(void) {
  Event_End();
 }
 static const struct Trigger MournhollowRecordsTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowRecords)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowCopyDesk)},{TRIGGERS_END}};
-static void ReadMournhollowCottage(void) { Read(FLAG_MOURNHOLLOW_COTTAGE_READ,MsgWeyardMournhollowCottage); }
+/* Eventforge R585: the existing clue flag also records possession of the
+ * drawing, including old saves. No inventory slot or additional reward. */
+static void ReadMournhollowCottage(void) {
+ Event_Start();
+ FieldMessage_Show(MsgWeyardMournhollowCottage,1);
+ if (!GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ)) {
+   if (GameFlag_Get(FLAG_IN_PARTY(GARET)))
+     BlackmereSay(ACTOR_GARET | SPEAKER_WINDOW_ABOVE,MsgMournhollowDrawingGaret);
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowDrawingIsaac);
+   GameFlag_Set(FLAG_MOURNHOLLOW_COTTAGE_READ);
+ }
+ Event_End();
+}
 static const struct SceneEntrance MournhollowCottageEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowCottageExits[]={SCENE_EXITS(MournhollowCottage),SCENE_EXIT(1,Mournhollow,3),SCENE_EXITS_END};
 static const struct Trigger MournhollowCottageTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowCottage)},{TRIGGERS_END}};
-static void ReadMournhollowHome(void) { Read(FLAG_MOURNHOLLOW_HOME_READ,MsgWeyardMournhollowHome); }
+static void ReadMournhollowHome(void) {
+ Event_Start();
+ FieldMessage_Show(MsgWeyardMournhollowHome,1);
+ if (!GameFlag_Get(FLAG_MOURNHOLLOW_HOME_READ)) {
+   if (GameFlag_Get(FLAG_IN_PARTY(MIA)))
+     BlackmereSay(ACTOR_MIA | SPEAKER_WINDOW_ABOVE,MsgMournhollowCupsMia);
+   GameFlag_Set(FLAG_MOURNHOLLOW_HOME_READ);
+ }
+ Event_End();
+}
 static const struct SceneEntrance MournhollowHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowHomeExits[]={SCENE_EXITS(MournhollowHome),SCENE_EXIT(1,Mournhollow,4),SCENE_EXITS_END};
 static const struct Trigger MournhollowHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowHome)},{TRIGGERS_END}};

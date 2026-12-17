@@ -1,0 +1,19 @@
+{
+  "name": "Mournhollow_cups",
+  "doc": "Approved family story, full-party dialogue path. Existing flag and optional-member guards retained by integration.",
+  "scene": "SceneId_MournhollowHome",
+  "map": "Field_EditorMournhollowHome",
+  "actors": [
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgWeyardMournhollowHome"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgMournhollowCupsMia",
+      "window": "above"
+    }
+  ]
+}

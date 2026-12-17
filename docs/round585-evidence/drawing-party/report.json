@@ -1,0 +1,409 @@
+{
+  "scenario": "R585 drawing physical clue and repeat full party",
+  "rom_sha256": "1580e3fc5e105c92d6ee460be7b613a4087b37a9ac51023a3ccbdd196c6d144e",
+  "elf_sha256": "6edc26b2317c854a984afa5f7722c8ad3a2eec9d4d1c1679ce36588312f3b509",
+  "scenario_sha256": "624fbf5dc543951443f66f1bf15da5b39d7ab7ff5bfcb8babf2581a7669cd6a8",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MournhollowCottage",
+    "entrance": 1,
+    "xz": [
+      120,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x1",
+      "0x2",
+      "0x3"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "press": "UP",
+        "hold": 0.05,
+        "wait": 0.2
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "A",
+        "hold": 0.14,
+        "wait": 1.3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "flags": {
+            "0xade": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xade": 0
+        },
+        "scene": 242,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 734,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 150.51190185546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": 0
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "clue"
+      },
+      "file": "clue.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "until": {
+          "flags": {
+            "0xade": 1
+          }
+        },
+        "press": "A",
+        "hold": 0.12,
+        "wait": 0.8,
+        "max": 18,
+        "shots": true
+      },
+      "presses": 4
+    },
+    {
+      "i": 5,
+      "step": {
+        "free": true,
+        "wait": 0.6,
+        "max": 10
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "scene": "SceneId_MournhollowCottage",
+          "dialogue": "closed",
+          "flags": {
+            "0xade": 1,
+            "0xae1": 0,
+            "0xae2": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xade": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        },
+        "scene": 242,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 978,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 150.51190185546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "A",
+        "hold": 0.14,
+        "wait": 1.3
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "repeat"
+      },
+      "file": "repeat.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "free": true,
+        "wait": 0.6,
+        "max": 10
+      },
+      "presses": 2
+    },
+    {
+      "i": 10,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xade": 1,
+            "0xae1": 0,
+            "0xae2": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xade": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        },
+        "scene": 242,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1174,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 150.51190185546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xade",
+            "0xae1",
+            "0xae2"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-11.png",
+      "file_saved": "save-done-11.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "a60ced1582ea5d3672fe0e111613b4b779d91f30c614269c6f1d295230a4a195",
+        "after_sha256": "cd06c2cfdb09adf23170526caf151828c050d150de99df5d5a30fa2b107acf37",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              15,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              12,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "a60ced1582ea5d3672fe0e111613b4b779d91f30c614269c6f1d295230a4a195"
+        },
+        "file": "native-save-11.sav"
+      },
+      "saved_file": {
+        "scene": 242,
+        "flags": {
+          "0xade": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "reload": {
+          "scene": "SceneId_MournhollowCottage",
+          "flags": {
+            "0xade": 1,
+            "0xae1": 0,
+            "0xae2": 0
+          }
+        }
+      },
+      "input_save_sha256": "cd06c2cfdb09adf23170526caf151828c050d150de99df5d5a30fa2b107acf37",
+      "state": {
+        "flags": {},
+        "scene": 242,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 633,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 150.51190185546875,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "shot": "continued"
+      },
+      "file": "continued.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "scenario_file": "/mnt/data/ashfall-r563/docs/round585-evidence/drawing-party.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 242,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 585,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 152.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 13,
+    "state": {
+      "flags": {},
+      "scene": 242,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 633,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 150.51190185546875,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "0786050ce0df862fd91a18e6f23b0888973a0f092c47d6d584376043d0922a9a",
+    "inputs": 94
+  }
+}

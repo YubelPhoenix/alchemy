@@ -67488,7 +67488,7 @@ msgstr "Keep a copy of the order.\nThe next man they dismiss\nmay need your help
 
 msgctxt "MsgWeyardMournhollowMemorialRepeat"
 msgid "12385"
-msgstr "We have pieced together\nthe village records.\nTheir fate remains unknown.{end_wait}"
+msgstr "The records are here.\nWe must remember the\npeople, not just dates.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowReconstructIsaac"
 msgid "12386"
@@ -67504,7 +67504,7 @@ msgstr "Four homes remain.\nTheir belongings may tell\nus what happened here.{en
 
 msgctxt "MsgWeyardMournhollowClerkRepeat"
 msgid "12389"
-msgstr "I kept the dates you gave\nme. I will not put any\nfamily names on the list.{end_wait}"
+msgstr "The officers signed for\nflour that never came.\nAsk at the old gaol.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowClerkIsaac"
 msgid "12390"
@@ -67520,11 +67520,11 @@ msgstr "Compare the dates without\nsharing household names?{end_now}"
 
 msgctxt "MsgWeyardMournhollowClerkCompare"
 msgid "12393"
-msgstr "These deliveries were\nentered here as received.\nBut the carts never came.{page_break}Someone signed for them\nanyway. I can't tell you\nwhere the people went.{end_wait}"
+msgstr "These deliveries were\nentered as received.\nBut the carts never came.{page_break}I have the signatures.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowClerkReply"
 msgid "12394"
-msgstr "Keep the missing goods\nseparate from the names.\nWe still need both leads.{end_wait}"
+msgstr "We'll look at the gaol.\nKeep those names safe.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowClerkDecline"
 msgid "12395"
@@ -67548,11 +67548,11 @@ msgstr "{actor_name:1} received a\nSmoke Bomb!{end_wait}"
 
 msgctxt "MsgWeyardSarahMournhollowIsaac"
 msgid "12400"
-msgstr "Mournhollow was emptied.\nThe food records show\nmissing deliveries.{end_wait}"
+msgstr "The officers signed for\nfood that never reached\nMournhollow.{end_wait}"
 
 msgctxt "MsgWeyardSarahMournhollowReply"
 msgid "12401"
-msgstr "I will ask the drivers.\nWe have no proof yet\nthat the people were taken.{page_break}I will keep the village\nseparate from my other\nmissing-person reports.{end_wait}"
+msgstr "I'll ask the drivers.\nThe old gaol may hold\nmore answers.{page_break}I'll keep the village\nseparate from my other\nmissing-person reports.{end_wait}"
 
 msgctxt "MsgWeyardGondowanBriefNorth"
 msgid "12402"
@@ -73390,3 +73390,31 @@ msgstr "Hollow Crown"
 msgctxt "MsgLowerWorldSepulcher"
 msgid "13851"
 msgstr "Sepulcher of Kings"
+
+msgctxt "MsgMournhollowDrawingGaret"
+msgid "13852"
+msgstr "Four people and a door.\nWhy cross out the door?{end_wait}"
+
+msgctxt "MsgMournhollowDrawingIsaac"
+msgid "13853"
+msgstr "I'll keep the drawing.{end_wait}"
+
+msgctxt "MsgMournhollowCupsMia"
+msgid "13854"
+msgstr "Two cups. They thought\nthey'd be home for supper.{end_wait}"
+
+msgctxt "MsgMournhollowClerkIvan"
+msgid "13855"
+msgstr "Whose signatures?{end_wait}"
+
+msgctxt "MsgMournhollowClerkOfficers"
+msgid "13856"
+msgstr "...The officers'. All of\nthem. I copied that page\neleven times.{page_break}I never once read it.{end_wait}"
+
+msgctxt "MsgMournhollowClerkGaret"
+msgid "13857"
+msgstr "So where'd the people go?{end_wait}"
+
+msgctxt "MsgMournhollowClerkGaol"
+msgid "13858"
+msgstr "The carts that brought no\nflour weren't empty when\nthey left.{page_break}Ask at the old gaol.\nPlease. I have a daughter.\nI can't be the one to ask.{end_wait}"

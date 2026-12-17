@@ -1,0 +1,40 @@
+{
+  "name": "Mournhollow_clerk",
+  "doc": "Approved family story, full-party dialogue path. Existing flag and optional-member guards retained by integration.",
+  "scene": "SceneId_BlackmereClerkHome",
+  "map": "Field_EditorBlackmereClerkHome",
+  "actors": [
+    "ACTOR_FIRST_PLACED",
+    "ACTOR_IVAN",
+    "ACTOR_GARET",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgWeyardMournhollowClerkCompare"
+    },
+    {
+      "say": "ACTOR_IVAN",
+      "msg": "MsgMournhollowClerkIvan",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowClerkOfficers"
+    },
+    {
+      "say": "ACTOR_GARET",
+      "msg": "MsgMournhollowClerkGaret",
+      "window": "above"
+    },
+    {
+      "say": "ACTOR_FIRST_PLACED",
+      "msg": "MsgMournhollowClerkGaol"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgWeyardMournhollowClerkReply"
+    }
+  ]
+}

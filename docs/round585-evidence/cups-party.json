@@ -1,0 +1,125 @@
+{
+  "name": "R585 cups physical clue and repeat full party",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MournhollowHome",
+    "entrance": 1,
+    "xz": [
+      120,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x1",
+      "0x2",
+      "0x3"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xadf": 0
+        }
+      }
+    },
+    {
+      "shot": "clue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xadf": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 18,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowHome",
+        "dialogue": "closed",
+        "flags": {
+          "0xadf": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xadf": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xadf",
+          "0xae1",
+          "0xae2"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_MournhollowHome",
+        "flags": {
+          "0xadf": 1,
+          "0xae1": 0,
+          "0xae2": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}
