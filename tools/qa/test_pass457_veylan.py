@@ -32,7 +32,7 @@ def test_map_registry_append_only():
 def test_existing_exit_and_actor_contract():
     d=mapfab.Source.get('fab_port_veylan'); assert (d.W,d.H)==(36,30)
     actual={(x,y):d.cell(0,x,y)[1] for y in range(d.H) for x in range(d.W) if 1<=d.cell(0,x,y)[1]<=239}
-    assert actual=={(7,11):1,(8,11):1,(18,12):2,(19,12):2,(9,28):3,(10,28):3,(3,11):4,(22,9):5,(4,27):6}
+    assert actual=={(7,11):1,(8,11):1,(19,12):2,(9,28):3,(10,28):3,(3,11):4,(22,9):5,(4,27):6}
     p='games/tbs/src/scene/northroad_scene_tables.inc'
     current=(ROOT/p).read_text(); old=before(p)
     for key in ('Entrances','Exits','Actors','Triggers'):

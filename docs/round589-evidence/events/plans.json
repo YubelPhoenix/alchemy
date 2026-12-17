@@ -1,0 +1,379 @@
+[
+  {
+    "name": "Jezera-never",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        376,
+        240
+      ],
+      "flags": [
+        "0x855",
+        "0x854",
+        "0x850",
+        "0x96f",
+        "0x89f",
+        "0x8e2",
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ],
+      "clear": [
+        "0xcfb",
+        "0xcfa"
+      ]
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "actor_present": {
+            "12": false
+          },
+          "flags": {
+            "0xcfa": 0
+          }
+        }
+      },
+      {
+        "shot": "never-met"
+      }
+    ]
+  },
+  {
+    "name": "Jezera-decline-retry",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        376,
+        240
+      ],
+      "flags": [
+        "0x855",
+        "0x854",
+        "0x850",
+        "0x96f",
+        "0x89f",
+        "0x8e2",
+        "0xcfa",
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ],
+      "clear": [
+        "0xcfb"
+      ],
+      "clear_inventory": "party"
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "actor_present": {
+            "12": true
+          },
+          "flags": {
+            "0xcfa": 1
+          }
+        }
+      },
+      {
+        "expect": {
+          "actor_xz": {
+            "12": [
+              376,
+              216
+            ]
+          }
+        }
+      },
+      {
+        "press": "UP",
+        "hold": 0.14,
+        "wait": 0.2
+      },
+      {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      },
+      {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        }
+      },
+      {
+        "shot": "encounter"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "shot": "isaac-question"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "shot": "visitor-reply"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2.5
+      },
+      {
+        "shot": "choice-ready"
+      },
+      {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      },
+      {
+        "shot": "choice-no"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "free": true,
+        "max": 15,
+        "wait": 0.65,
+        "reject_menu": true
+      },
+      {
+        "expect": {
+          "flags": {
+            "0xcfb": 0
+          },
+          "item_count": {
+            "0xb6": 0
+          }
+        }
+      },
+      {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      },
+      {
+        "free": true,
+        "max": 40,
+        "wait": 0.65,
+        "reject_menu": true,
+        "shots": true
+      },
+      {
+        "expect": {
+          "flags": {
+            "0xcfb": 1
+          },
+          "item_count": {
+            "0xb6": 1
+          }
+        }
+      },
+      {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      },
+      {
+        "free": true,
+        "max": 15,
+        "wait": 0.65,
+        "reject_menu": true
+      },
+      {
+        "expect": {
+          "flags": {
+            "0xcfb": 1
+          },
+          "item_count": {
+            "0xb6": 1
+          }
+        }
+      },
+      {
+        "native_save": {
+          "flags": [
+            "0xcfa",
+            "0xcfb"
+          ]
+        }
+      },
+      {
+        "reload": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "flags": {
+            "0xcfa": 1,
+            "0xcfb": 1
+          }
+        }
+      },
+      {
+        "expect": {
+          "item_count": {
+            "0xb6": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Jezera-full-decline",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        376,
+        240
+      ],
+      "flags": [
+        "0x855",
+        "0x854",
+        "0x850",
+        "0x96f",
+        "0x89f",
+        "0x8e2",
+        "0xcfa",
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ],
+      "clear": [
+        "0xcfb"
+      ],
+      "fill_inventory": "party"
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "actor_present": {
+            "12": true
+          },
+          "flags": {
+            "0xcfa": 1
+          }
+        }
+      },
+      {
+        "expect": {
+          "actor_xz": {
+            "12": [
+              376,
+              216
+            ]
+          }
+        }
+      },
+      {
+        "press": "UP",
+        "hold": 0.14,
+        "wait": 0.2
+      },
+      {
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2
+      },
+      {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        }
+      },
+      {
+        "shot": "encounter"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 2.5
+      },
+      {
+        "shot": "choice-ready"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "shot": "picker"
+      },
+      {
+        "press": "B",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "shot": "cancel-picker"
+      },
+      {
+        "press": "A",
+        "hold": 0.12,
+        "wait": 1.5
+      },
+      {
+        "free": true,
+        "max": 20,
+        "wait": 0.65,
+        "reject_menu": true,
+        "shots": true
+      },
+      {
+        "expect": {
+          "flags": {
+            "0xcfb": 0
+          },
+          "item_count": {
+            "0xb6": 0
+          }
+        }
+      }
+    ]
+  }
+]

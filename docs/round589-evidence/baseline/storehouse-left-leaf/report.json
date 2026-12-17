@@ -1,0 +1,186 @@
+{
+  "scenario": "storehouse-left-leaf",
+  "rom_sha256": "302013f8de0582f72062a3a00d8052890cd00beca4c66aad49e71c31c81f4860",
+  "elf_sha256": "ab80302ea5e5ac7dff6e8efa7dbc557017175ac2e6da96434b52f2711edf4056",
+  "scenario_sha256": "d3efce84872ffa52d30a83e6b7c770e85010a01d056af0ccc1bd971ea426f4be",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      120,
+      200
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "near": [
+            120,
+            200,
+            4
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 259,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 630,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "after-up"
+      },
+      "file": "after-up.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadVeylanStorehouse"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 260,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 727,
+        "x": 88.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 259,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 582,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 200.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 1999,
+    "ppMax": 108,
+    "hp": 1999,
+    "pp": 108,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 4,
+    "state": {
+      "flags": {},
+      "scene": 260,
+      "entrance": 1,
+      "sequence_result": 0,
+      "frame": 727,
+      "x": 88.0,
+      "y": 0.0,
+      "z": 200.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "9acc086df845362f222aa11bddb89740c9e904263a048c469ce561e852788099",
+    "inputs": 34
+  }
+}

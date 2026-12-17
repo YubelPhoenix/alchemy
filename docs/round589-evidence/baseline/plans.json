@@ -1,0 +1,186 @@
+[
+  {
+    "name": "inn-left-of-visible-door",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        296,
+        216
+      ],
+      "flags": [
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ]
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "near": [
+            296,
+            216,
+            4
+          ]
+        }
+      },
+      {
+        "shot": "approach"
+      },
+      {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      },
+      {
+        "shot": "after-up"
+      },
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadVeylanLodging"
+        }
+      }
+    ]
+  },
+  {
+    "name": "inn-visible-door",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        312,
+        216
+      ],
+      "flags": [
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ]
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "near": [
+            312,
+            216,
+            4
+          ]
+        }
+      },
+      {
+        "shot": "approach"
+      },
+      {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      },
+      {
+        "shot": "after-up"
+      },
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadVeylanLodging"
+        }
+      }
+    ]
+  },
+  {
+    "name": "storehouse-left-leaf",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        120,
+        200
+      ],
+      "flags": [
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ]
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "near": [
+            120,
+            200,
+            4
+          ]
+        }
+      },
+      {
+        "shot": "approach"
+      },
+      {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      },
+      {
+        "shot": "after-up"
+      },
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadVeylanStorehouse"
+        }
+      }
+    ]
+  },
+  {
+    "name": "storehouse-right-leaf",
+    "start": {
+      "mode": "diagnostic",
+      "scene": "SceneId_NorthroadPortVeylan",
+      "entrance": 1,
+      "xz": [
+        136,
+        200
+      ],
+      "flags": [
+        "0xea0",
+        "0xea1",
+        "0xea4",
+        "0xb13"
+      ]
+    },
+    "steps": [
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadPortVeylan",
+          "near": [
+            136,
+            200,
+            4
+          ]
+        }
+      },
+      {
+        "shot": "approach"
+      },
+      {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      },
+      {
+        "shot": "after-up"
+      },
+      {
+        "expect": {
+          "scene": "SceneId_NorthroadVeylanStorehouse"
+        }
+      }
+    ]
+  }
+]
