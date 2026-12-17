@@ -1512,9 +1512,17 @@ static void TunnelRuins_DrawLowerDoor(void) {
   Field_SetMetatileBehaviorAt(0, PIXELS(LOWER_DOOR_COLUMN * 16 + 8),
                               PIXELS(LOWER_DOOR_ROW * 16 + 24), MB_LOWER_DOOR);
 }
-/// The wall opens the first time the party passes it.
+/// The original finale's durable return milestone follows Sheba's fall.
+/// FLAG_VENUS_LIGHTHOUSE_LIT is transient on area changes; the discovery
+/// latch alone is not proof of campaign progress either.
+static s32 TunnelRuins_CanDescend(void) {
+  return GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED);
+}
+/// The wall opens the first time the party passes it after Venus.
 /// Reached by walking along the wall: metatile behavior 20.
 static void TunnelRuins_OpenLowerDoor(void) {
+  if (!TunnelRuins_CanDescend())
+    return;
   Event_Start();
   Sound_PlaySong(SE_STONE_RUMBLE);
   MapGrid_SetScreenShake(PIXELS(1), 0, Q16_ONE);
@@ -1530,6 +1538,20 @@ static void TunnelRuins_SetLowerDoor(void) {
   s32 i;
   /* Coming back up is leaving the world below. */
   GameFlag_Clear(FLAG_LOWER_WORLD_PARTY_BELOW);
+  /* Legacy saves already below may return to the corridor outside the wall.
+   * Keep their discovery latch and ship, but do not reopen early. */
+  if (!TunnelRuins_CanDescend()) {
+    struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+    /* Old saves may have been made on the open stair's tiles, which are
+     * now solid. Move only that footprint to the original corridor. */
+    if (leader->x.part.pixel >= (LOWER_DOOR_COLUMN - 1) * 16 &&
+        leader->x.part.pixel < (LOWER_DOOR_COLUMN + 2) * 16 &&
+        leader->z.part.pixel >= (LOWER_DOOR_ROW - 1) * 16 &&
+        leader->z.part.pixel < LOWER_DOOR_ROW * 16 + 56) {
+      Actor_SetPositionAndReset(ACTOR_PARTY_LEADER, 808, 448);
+    }
+    return;
+  }
   if (GameFlag_Get(FLAG_LOWER_WORLD_DOOR_OPEN)) {
     TunnelRuins_DrawLowerDoor();
     return;

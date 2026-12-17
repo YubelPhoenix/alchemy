@@ -1,0 +1,335 @@
+{
+  "scenario": "R614 returned-only",
+  "rom_sha256": "03b7e7261cd15afc4725738c112cb3b72941ba48ef4f1b3fc9cb4f4273a6bb11",
+  "elf_sha256": "ddbd24ba836304656bbcb9c6092bfda990cf3402ac9d9777abfd3c506afe798a",
+  "scenario_sha256": "9600074d01a1e9a820565052875dd2d28e47f3ea3d9a4e212b67cb948b6a9e95",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TunnelRuinsGreatStatue",
+    "entrance": 14,
+    "xz": [
+      808,
+      448
+    ],
+    "flags": [
+      "0x9a7"
+    ],
+    "clear": [
+      "0x110",
+      "0xea0",
+      "0xea1",
+      "0xea2",
+      "0xea3",
+      "0xea4",
+      "0xb13",
+      "0xb14",
+      "0xb15"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0x110",
+            "0x9a7",
+            "0xea0",
+            "0xea1",
+            "0xea2",
+            "0xea3",
+            "0xea4",
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-0.png",
+      "file_saved": "save-done-0.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "6939c041472e4099fb637fc471e214c6ff2f36061e20998da5d8c901fb6b2009",
+        "after_sha256": "33260ebd43ebf182aea6844ef46b74bae5747c70cf25955c65e6234d3b242664",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              6,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              3,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "6939c041472e4099fb637fc471e214c6ff2f36061e20998da5d8c901fb6b2009"
+        },
+        "file": "native-save-0.sav"
+      },
+      "saved_file": {
+        "scene": 314,
+        "flags": {
+          "0x110": 0,
+          "0x9a7": 1,
+          "0xea0": 1,
+          "0xea1": 1,
+          "0xea2": 0,
+          "0xea3": 0,
+          "0xea4": 1,
+          "0xb13": 0,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 1,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "33260ebd43ebf182aea6844ef46b74bae5747c70cf25955c65e6234d3b242664",
+      "state": {
+        "flags": {},
+        "scene": 314,
+        "entrance": 200,
+        "sequence_result": 0,
+        "frame": 610,
+        "x": 6132.0,
+        "y": 0.0,
+        "z": 3004.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "observations": [
+    {
+      "flags": {
+        "0x110": 0,
+        "0x9a7": 1,
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 0,
+        "0xea1": 0,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 0
+      },
+      "scene": 172,
+      "entrance": 14,
+      "sequence_result": 0,
+      "frame": 691,
+      "x": 808.0,
+      "y": 0.0,
+      "z": 448.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "initial"
+    },
+    {
+      "flags": {
+        "0x110": 0,
+        "0x9a7": 1,
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 1,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 314,
+      "entrance": 200,
+      "sequence_result": 0,
+      "frame": 1440,
+      "x": 6132.0,
+      "y": 0.0,
+      "z": 3004.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "after-approach"
+    },
+    {
+      "flags": {
+        "0x110": 0,
+        "0x9a7": 1,
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 1,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 314,
+      "entrance": 200,
+      "sequence_result": 0,
+      "frame": 670,
+      "x": 6132.0,
+      "y": 0.0,
+      "z": 3004.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "continued"
+    },
+    {
+      "flags": {
+        "0x110": 0,
+        "0x9a7": 1,
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 0,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 172,
+      "entrance": 19,
+      "sequence_result": 0,
+      "frame": 853,
+      "x": 808.0,
+      "y": 0.0,
+      "z": 408.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "returned"
+    },
+    {
+      "flags": {
+        "0x110": 0,
+        "0x9a7": 1,
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 1,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 314,
+      "entrance": 200,
+      "sequence_result": 0,
+      "frame": 994,
+      "x": 6132.0,
+      "y": 0.0,
+      "z": 3004.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "reentered"
+    }
+  ],
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "status": "passed"
+}
