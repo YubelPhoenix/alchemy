@@ -1,0 +1,13 @@
+{
+  "base": "8b81368f8d12e130d2b260f5e0a9c9512048262c",
+  "field_frames": 33,
+  "battle_frames": 18,
+  "portrait_count": 5,
+  "production_integrated": false,
+  "native_replay": "seeded Lalivero encounter, both builds passed; field only",
+  "kind": "detached indexed pixel edit, not generated concept art",
+  "baseline_rom_sha256": "ed2dd3b70085e84fa28337bbc1a3c9ab4fffc21d794465352f0f270335ec6910",
+  "disposable_field_preview_rom_sha256": "54da35ff78edeeacc701506c1dbd072bcb7042dbeb0d9acb6f7a57698e8dc3ae",
+  "preview_substitution": "sprite 499 PNG and TSV in disposable checkout only; production branch unchanged",
+  "portrait_battle_runtime_verified": false
+}

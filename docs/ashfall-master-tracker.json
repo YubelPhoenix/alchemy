@@ -8474,7 +8474,8 @@
           "Round75: Jezera moved to independent flat northern street position (376,184) both Lalivero visits. Native Talk/Mind Read and Kegare combined farewell verify separation; no sprite asset changes.",
           "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md",
           "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md",
-          "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md"
+          "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md",
+          "R594: retained R593 unveiled Jezera foundation, permanent wings, black horns, pointed ears, gold eyes, claws and tail. 33 field cells, 5 portraits, 18 battle cells; native encoder and 41 Visualforge tests passed. Exact R593 baseline and disposable sprite-only preview passed seeded Lalivero encounter/dialogue/Mind Read in mGBA. Production assets unchanged; portrait/battle runtime and final design/movement approval open. docs/ashfall-round594-jezera-vesperai.md."
         ],
         "open_native_failures": [
           {
@@ -8650,6 +8651,12 @@
           "round": 593,
           "who": "GPT",
           "change": "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 594,
+          "who": "GPT",
+          "change": "R594: retained R593 unveiled Jezera foundation, permanent wings, black horns, pointed ears, gold eyes, claws and tail. 33 field cells, 5 portraits, 18 battle cells; native encoder and 41 Visualforge tests passed. Exact R593 baseline and disposable sprite-only preview passed seeded Lalivero encounter/dialogue/Mind Read in mGBA. Production assets unchanged; portrait/battle runtime and final design/movement approval open. docs/ashfall-round594-jezera-vesperai.md."
         }
       ],
       "regressions": []
@@ -14181,7 +14188,8 @@
           "R562 combined ROM: 18 native mGBA 0.10.5 seeded diagnostics passed: five stairs ascent/descent, five repeated midpoint captures, both bridges east/west, five building doors and facility reciprocal returns. Reviewed midpoint screenshots preserve Isaac over stairs and deck. Remaining tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio, connected facility and approved scenes remain open. No natural/release acceptance. docs/round562-evidence/nythera-traversal/results.json.",
           "R580: detached source-derived Jezera five-portrait study with native references, no runtime registration or native visual acceptance. docs/ashfall-round580-jezera-portrait-study.md",
           "R583: detached Jezera 33-cell native-source directional art candidate; retained sprite 499 silhouette/shared palette/TSV, native facial source pixels, isolated native encoder and synthetic Visualforge checks pass. No production integration, native runtime evidence or author approval. docs/ashfall-round583-jezera-walk-study.md",
-          "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md"
+          "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md",
+          "R594: retained R593 unveiled Jezera foundation, permanent wings, black horns, pointed ears, gold eyes, claws and tail. 33 field cells, 5 portraits, 18 battle cells; native encoder and 41 Visualforge tests passed. Exact R593 baseline and disposable sprite-only preview passed seeded Lalivero encounter/dialogue/Mind Read in mGBA. Production assets unchanged; portrait/battle runtime and final design/movement approval open. docs/ashfall-round594-jezera-vesperai.md."
         ],
         "open_native_failures": [],
         "next_step": "Complete approved Nythera storyline and connected facility guardian outcomes, tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio and author visual acceptance; all five stairs, both bridges and six doors diagnostic-passed. Loading issue author-confirmed resolved. Preserve Claude exterior ownership."
@@ -14269,7 +14277,11 @@
             "docs/round583-evidence/jezera/visual-report.json",
             "docs/ashfall-round593-jezera-unveiled.md",
             "docs/round593-evidence/jezera/report.json",
-            "docs/round593-evidence/jezera/encoder-receipt.json"
+            "docs/round593-evidence/jezera/encoder-receipt.json",
+            "docs/ashfall-round594-jezera-vesperai.md",
+            "docs/round594-evidence/jezera/report.json",
+            "docs/round594-evidence/jezera/encoder-receipt.json",
+            "docs/round594-evidence/jezera/native-field-comparison.png"
           ]
         }
       ],
@@ -14324,6 +14336,12 @@
           "round": 593,
           "who": "GPT",
           "change": "R593: detached unveiled art study after author rejected cloak-focused R583; 33 native-source field cells, five 32x32 expressions, 18 native Siren-derived battle frames; isolated native encoders and 41 existing Visualforge tests pass. No installed artwork, allocations, mGBA playback, or author acceptance. Preserve intro 499 and Claude ownership. docs/ashfall-round593-jezera-unveiled.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 594,
+          "who": "GPT",
+          "change": "R594: retained R593 unveiled Jezera foundation, permanent wings, black horns, pointed ears, gold eyes, claws and tail. 33 field cells, 5 portraits, 18 battle cells; native encoder and 41 Visualforge tests passed. Exact R593 baseline and disposable sprite-only preview passed seeded Lalivero encounter/dialogue/Mind Read in mGBA. Production assets unchanged; portrait/battle runtime and final design/movement approval open. docs/ashfall-round594-jezera-vesperai.md."
         }
       ],
       "regressions": [],
@@ -18431,6 +18449,13 @@
         "sprites"
       ],
       "substantive": false
+    },
+    {
+      "pass": 594,
+      "entries": [
+        "sprites"
+      ],
+      "substantive": false
     }
   ],
   "pass_log_gaps": [
@@ -18597,7 +18622,7 @@
       "from": 378
     }
   ],
-  "working_pass": 593,
+  "working_pass": 594,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",
