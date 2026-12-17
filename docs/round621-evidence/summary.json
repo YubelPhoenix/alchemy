@@ -1,0 +1,19 @@
+{
+  "base": "27b7b317d64bd1a2e99edfa37996cacd26fde26d",
+  "rom_sha256": "3b4efa26f11e118b5b22eb5d3a2bccdfbd75846be36e55d65ff05c856842bae3",
+  "elf_sha256": "f24991a893dfcdfe990e9e8a47b912255e57a1bf5e24575fa6b27e6c4ffcdf5c",
+  "synthetic_seed_sha256": "e61737b4fd6295e87ff6af799e287681bd37b2a3f9b40f196e69c21edd571214",
+  "final_runs": 2,
+  "steps": 270,
+  "native_save_reloads": 4,
+  "random_battles_in_final_runs": 0,
+  "world_path_px": 980,
+  "failed_attempts": [
+    "Static closed gate model cannot route open descent",
+    "Level-one diagnostic interrupted by random encounter",
+    "Obsolete pre-R587 house approach blocked by current facade"
+  ],
+  "scope": "Existing quest route verification only; no new runtime, map, battle or narrative edits. No natural or balance approval.",
+  "broad_host_suite": "timed out before final summary",
+  "focused_host_suite": "timed out before final summary"
+}
