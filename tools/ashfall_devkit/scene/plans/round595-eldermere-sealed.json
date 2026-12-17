@@ -1,0 +1,109 @@
+{
+  "name": "Northroad_EldermereSealedConsequence",
+  "doc": "Pan to the resident before walking.",
+  "map": "Field_FabEldermere",
+  "actors": [
+    "ACTOR_ELDERMERE_MILLER",
+    "ACTOR_ELDERMERE_PETITIONER",
+    "ACTOR_ELDERMERE_APPRENTICE"
+  ],
+  "beats": [
+    {
+      "camera": [
+        536,
+        488
+      ]
+    },
+    {
+      "wait": 24
+    },
+    {
+      "camera": {
+        "follow": "ACTOR_ELDERMERE_APPRENTICE"
+      }
+    },
+    {
+      "walk": "ACTOR_ELDERMERE_APPRENTICE",
+      "to": [
+        536,
+        504
+      ],
+      "speed": 2
+    },
+    {
+      "walk": "ACTOR_ELDERMERE_APPRENTICE",
+      "to": [
+        328,
+        504
+      ],
+      "speed": 2
+    },
+    {
+      "face": "ACTOR_ELDERMERE_APPRENTICE",
+      "toward": "ACTOR_ELDERMERE_MILLER",
+      "frames": 8
+    },
+    {
+      "face": "ACTOR_ELDERMERE_MILLER",
+      "toward": "ACTOR_ELDERMERE_APPRENTICE",
+      "frames": 8
+    },
+    {
+      "say": "ACTOR_ELDERMERE_APPRENTICE",
+      "msg": "MsgEldermereSharedShift",
+      "window": "above"
+    },
+    {
+      "camera": "leader"
+    }
+  ],
+  "scene": "SceneId_NorthroadEldermere",
+  "staging": {
+    "positions": {
+      "ACTOR_ELDERMERE_MILLER": [
+        296,
+        504
+      ],
+      "ACTOR_ELDERMERE_PETITIONER": [
+        56,
+        504
+      ],
+      "ACTOR_ELDERMERE_APPRENTICE": [
+        536,
+        488
+      ],
+      "ACTOR_PARTY_LEADER": [
+        80,
+        504
+      ]
+    },
+    "clearance_px": 16,
+    "speaker_safe_rects": {
+      "7": [
+        0,
+        464,
+        680,
+        544
+      ]
+    }
+  },
+  "movement": "routed",
+  "positions": {
+    "ACTOR_ELDERMERE_MILLER": [
+      296,
+      504
+    ],
+    "ACTOR_ELDERMERE_PETITIONER": [
+      56,
+      504
+    ],
+    "ACTOR_ELDERMERE_APPRENTICE": [
+      536,
+      488
+    ],
+    "ACTOR_PARTY_LEADER": [
+      80,
+      504
+    ]
+  }
+}

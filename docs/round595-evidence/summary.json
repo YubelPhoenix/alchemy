@@ -1,0 +1,140 @@
+{
+  "Named": {
+    "samples": 1832,
+    "checkpoints": [
+      1510,
+      1622,
+      2573
+    ],
+    "beats": [
+      {
+        "beat": 6,
+        "message": 13487,
+        "speaker": "ACTOR_ELDERMERE_MILLER",
+        "frame": 2158,
+        "boxes": {
+          "ACTOR_ELDERMERE_MILLER": [
+            88,
+            66,
+            120,
+            98
+          ]
+        },
+        "first_sample": 2090,
+        "last_sample": 2158,
+        "sample_count": 69,
+        "actor_rectangle_overlap_frames": [],
+        "problems": [],
+        "unknown": [],
+        "status": "candidate"
+      }
+    ],
+    "native_stage_review": null,
+    "continuity": {
+      "status": "continuous",
+      "frames": 1832,
+      "pairs": 1831,
+      "unresolved": [],
+      "actors": {
+        "ACTOR_ELDERMERE_MILLER": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 2.002,
+          "largest_step_frame": 2059,
+          "status": "continuous"
+        },
+        "ACTOR_ELDERMERE_PETITIONER": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 0.0,
+          "largest_step_frame": null,
+          "status": "continuous"
+        },
+        "ACTOR_ELDERMERE_APPRENTICE": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 0.0,
+          "largest_step_frame": null,
+          "status": "continuous"
+        },
+        "camera": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 4.003,
+          "largest_step_frame": 1937,
+          "status": "continuous"
+        }
+      },
+      "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+    }
+  },
+  "Sealed": {
+    "samples": 1925,
+    "checkpoints": [
+      1510,
+      1622,
+      2666
+    ],
+    "beats": [
+      {
+        "beat": 7,
+        "message": 13488,
+        "speaker": "ACTOR_ELDERMERE_APPRENTICE",
+        "frame": 2251,
+        "boxes": {
+          "ACTOR_ELDERMERE_APPRENTICE": [
+            104,
+            66,
+            136,
+            98
+          ]
+        },
+        "first_sample": 2179,
+        "last_sample": 2251,
+        "sample_count": 73,
+        "actor_rectangle_overlap_frames": [],
+        "problems": [],
+        "unknown": [],
+        "status": "candidate"
+      }
+    ],
+    "native_stage_review": null,
+    "continuity": {
+      "status": "continuous",
+      "frames": 1925,
+      "pairs": 1924,
+      "unresolved": [],
+      "actors": {
+        "ACTOR_ELDERMERE_MILLER": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 0.0,
+          "largest_step_frame": null,
+          "status": "continuous"
+        },
+        "ACTOR_ELDERMERE_PETITIONER": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 0.0,
+          "largest_step_frame": null,
+          "status": "continuous"
+        },
+        "ACTOR_ELDERMERE_APPRENTICE": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 2.002,
+          "largest_step_frame": 2146,
+          "status": "continuous"
+        },
+        "camera": {
+          "problems": [],
+          "notes": [],
+          "largest_step": 4.016,
+          "largest_step_frame": 2295,
+          "status": "continuous"
+        }
+      },
+      "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+    }
+  }
+}

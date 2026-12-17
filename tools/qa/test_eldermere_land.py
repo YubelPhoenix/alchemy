@@ -41,7 +41,7 @@ def test_every_resident_and_both_petition_walks_stand_on_open_ground(town):
     people = [(int(a) // 16, int(b) // 16) for a, b in re.findall(r'PIXELS\((\d+)\), PIXELS\(0\), PIXELS\((\d+)\)', body)]
     assert len(people) == 6 and set(people) <= seen
     for part in ('Named', 'Sealed'):
-        walks = re.findall(r'Actor_WalkToAndWait\(\w+, (\d+), (\d+)\)', NORTHROAD.split(f'static void Northroad_Eldermere{part}Consequence(void)')[1].split('\n}')[0])
+        walks = re.findall(r'\{\w+, \d+, [01], 0, (\d+), (\d+)\}', NORTHROAD.split(f'static void Northroad_Eldermere{part}Consequence(void)')[1].split('\n}')[0])
         assert walks and all((int(x) // 16, int(z) // 16) in seen for x, z in walks)
     assert all((x, 31) in seen for x in range(6, 36))                        # the south lane they walk along
     assert all((x // 16, 31) in seen for x in (104, 152, 328, 376))          # restored places, and the step aside
