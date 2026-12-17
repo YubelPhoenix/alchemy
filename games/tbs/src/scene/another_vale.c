@@ -403,8 +403,8 @@ static void Silence(void) {
   Import_ActorSetAnimation(ACTOR_JENNA, ANIM_NOD);
   Pause(4);
   Actor_SetAnimationSpeedById(ACTOR_JENNA, 0);
-  Pause(70);
-  Say(MsgAnotherValeQuiet, 40);
+  Pause(110);
+  Say(MsgAnotherValeQuiet, 90);
   // Rain, where there should be none. Then a voice that is not here.
   if (!sVale.leaving) {
     Weather_StartRain();

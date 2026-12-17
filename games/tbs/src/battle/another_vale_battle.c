@@ -16,11 +16,17 @@
 #include "save_block.h"
 #include "songs.h"
 #include "another_vale.h"
+#include "sprite_ids.h"
 
 /// Rounds fought: gBattleWork->unusedAfterEscapes, a byte the engine never reads
 /// and party_join.c counts its own battle with.
 #define UNIT_NAME_KEPT_IN 7
 #define ROOF_DAMAGE_PERCENT 12
+#define ROOF_CHUNKS 3
+#define ROOF_FALL_FRAMES 22
+#define ROOF_SETTLE_FRAMES 12
+#define ROOF_START_HEIGHT 80
+#define ROOF_SHAKE_YAW 0x100
 /// The low bits count completed rounds; the high bit records the final
 /// summon reaching the barrier, not damage or defeat.
 #define ROUND_BENDING 3
@@ -173,6 +179,76 @@ s32 AnotherVale_Finished(void) {
   return Unit_GetFar(JENNA)->hp == 0;
 }
 
+/// Native debris belongs to the village, not to the Wise One. The rock
+/// sprites are temporary projected actors; they never enter the unit list.
+static void AnotherVale_RoofCollapse(void) {
+  static const s8 offsetsX[ROOF_CHUNKS] = {0, -16, 12};
+  static const s8 offsetsZ[ROOF_CHUNKS] = {0, 8, -8};
+  struct BattleObject *object = BattleObject_Get(JENNA);
+  struct Actor *debris[ROOF_CHUNKS];
+  struct BattleCamera *camera = HEAP_SLOT_BLOCK(HEAP_SLOT_CAMERA);
+  u16 originalYaw = camera->yaw;
+  s32 i, frame, height, elapsed;
+
+  BattleMessage_CloseFar();
+  BattleMessage_ShowAndWaitFar(MsgAnotherValeRoof);
+  Sound_PlaySongFar(SE_RUMBLE);
+  if (object == NULL || object->actor == NULL) {
+    WaitFrames(16);
+    Sound_PlaySongFar(SE_CRASH);
+    return;
+  }
+  WaitFrames(8);
+  for (i = 0; i < ROOF_CHUNKS; i++) {
+    debris[i] = Actor_CreateFar(SPRITE_ROCK,
+        object->actor->x.fixed + offsetsX[i] * Q16_ONE,
+        ROOF_START_HEIGHT * Q16_ONE,
+        object->actor->z.fixed + offsetsZ[i] * Q16_ONE);
+    if (debris[i] != NULL) {
+      debris[i]->frozen = 1;
+      debris[i]->velocityX = debris[i]->velocityY = debris[i]->velocityZ = 0;
+      debris[i]->scaleX = debris[i]->scaleY = i == 0 ? Q16_ONE : 3 * Q16_ONE / 4;
+      Actor_SetSpriteFlagsFar(debris[i], 0);
+      // Native grey tumbling rock animation used during Vale's storm.
+      Actor_SelectAnimationFar(debris[i], 3);
+    }
+  }
+  for (frame = 0; frame <= ROOF_FALL_FRAMES + 4; frame++) {
+    for (i = 0; i < ROOF_CHUNKS; i++) {
+      if (debris[i] == NULL)
+        continue;
+      elapsed = frame - i * 2;
+      if (elapsed < 0)
+        elapsed = 0;
+      if (elapsed > ROOF_FALL_FRAMES)
+        elapsed = ROOF_FALL_FRAMES;
+      height = ROOF_START_HEIGHT - elapsed * elapsed * ROOF_START_HEIGHT /
+          (ROOF_FALL_FRAMES * ROOF_FALL_FRAMES);
+      debris[i]->y.fixed = height * Q16_ONE;
+    }
+    if (frame == ROOF_FALL_FRAMES)
+      Sound_PlaySongFar(SE_CRASH);
+    WaitFrames(1);
+  }
+  for (frame = 0; frame < ROOF_SETTLE_FRAMES; frame++) {
+    s32 shake = ROOF_SHAKE_YAW * (ROOF_SETTLE_FRAMES - frame) / ROOF_SETTLE_FRAMES;
+    camera->yaw = originalYaw + ((frame & 1) ? -shake : shake);
+    for (i = 0; i < ROOF_CHUNKS; i++) {
+      if (debris[i] == NULL)
+        continue;
+      // Small fragments spread out as they settle, without touching any unit.
+      debris[i]->x.fixed += offsetsX[i] * (Q16_ONE / 16);
+      debris[i]->z.fixed += offsetsZ[i] * (Q16_ONE / 16);
+    }
+    WaitFrames(1);
+  }
+  camera->yaw = originalYaw;
+  for (i = 0; i < ROOF_CHUNKS; i++) {
+    if (debris[i] != NULL)
+      Actor_ReleaseFar(debris[i]);
+  }
+}
+
 /// The end of a round. The existing renderer reads the target's HP bands
 /// as eye-pose selectors, not physical damage. Never take that proxy to zero.
 void AnotherVale_RunRoundEnd(void) {
@@ -206,16 +282,15 @@ void AnotherVale_RunRoundEnd(void) {
   damage = jenna->hpMax * ROOF_DAMAGE_PERCENT / 100;
   if (damage > jenna->hp)
     damage = jenna->hp;
-  Sound_PlaySongFar(SE_RUMBLE);
-  WaitFrames(16);
-  Sound_PlaySongFar(SE_CRASH);
+  AnotherVale_RoofCollapse();
   BattlePlayback_Reset();
   if (damage > 0) {
     Unit_AddHpFar(JENNA, -damage);
     BattlePlayback_Push(PLAYBACK_HIT, JENNA);
     BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, JENNA);
   }
-  BattlePlayback_Push(PLAYBACK_MESSAGE, MsgAnotherValeRoof);
+  // The hazard text is already visible; wait for its acknowledgement.
+  BattlePlayback_Push(PLAYBACK_MESSAGE, -1);
   BattlePlayback_RunAll();
   BattlePlayback_Reset();
   BattleMessage_CloseFar();

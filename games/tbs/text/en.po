@@ -73353,7 +73353,7 @@ msgstr "{actor_name:2}?\n{actor_name:1}?{end_wait}"
 
 msgctxt "MsgAnotherValeQuiet"
 msgid "13842"
-msgstr "I can still hear you.\nWhy can't I find you?{end_wait}"
+msgstr "Please...\nSomebody answer me.{end_wait}"
 
 msgctxt "MsgAnotherValeVoice"
 msgid "13843"
