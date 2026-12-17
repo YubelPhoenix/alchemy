@@ -343,10 +343,12 @@ s32 SceneManager_Run(s32 entrance) {
           Leader_StopMoving();
           Actor_Snapshot();
           gSaveBlock.returnMusic = -1;
+          work->exit = EXIT_KEEP_DESTINATION;
+          // Keep the live map's identity during the fade. Lower Weyard uses
+          // sceneId to select its own terrain bank while the renderer runs.
+          Field_StartEncounterTransition(work->encounter);
           gSaveBlock.sceneId = SEQUENCE_BATTLE;
           gSaveBlock.entrance = work->encounter;
-          work->exit = EXIT_KEEP_DESTINATION;
-          Field_StartEncounterTransition(work->encounter);
           work->encounterBias = 0;
           work->encounter = 0;
           gSaveBlock.encounterSteps = 0;
