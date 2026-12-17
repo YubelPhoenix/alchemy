@@ -1,0 +1,8 @@
+................................................................                [100%]
+=============================== warnings summary ===============================
+tools/qa/collision/tests/test_collision.py: 3296 warnings
+  /mnt/data/ashfall-r563/tools/qa/collision/core.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return Counter(tile.getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+64 passed, 3296 warnings, 137 subtests passed in 34.62s

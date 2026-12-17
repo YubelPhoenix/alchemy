@@ -19,7 +19,7 @@ from narrative.catalogue import parse_po, PO
 WORD = re.compile(r"[\w]+(?:['’\-][\w]+)*", re.UNICODE)
 END = re.compile(r'\{end_(?:wait|now|keep)\}$')
 TERMINAL = re.compile(r'[.!?…][\s\"\'’”)]*$')
-DYNAMIC = re.compile(r'\{(?:actor_name|protagonist_name|argument_actor_name|item_name|ability_name)[^}]*\}')
+DYNAMIC = re.compile(r'\{(?:actor_name|protagonist_name|argument_actor_name|item_name|ability_name|argument_item_name|argument_ability_name|argument_class_name|argument_signed_number)[^}]*\}')
 HELPER = re.compile(r'\b(?:static\s+)?void\s+(\w+)\s*\(\s*s32\s+(\w+)\s*,\s*s32\s+(\w+)\s*\)\s*\{\s*Event_SetMessageId\(\s*\3\s*\);\s*Event_ShowMessageAndWait\(\s*\2\s*(?:\|[^;]+?)?\s*,\s*0\s*\);\s*\}')
 CALL = re.compile(r'^\s*(\w+)\(\s*((?:[A-Z][A-Z0-9_]*ACTOR[A-Z0-9_]*|ACTOR_\w+|actorId)(?:\s*\+\s*\d+)?)\s*,\s*(Msg\w+)\s*\);\s*$')
 SET = re.compile(r'^\s*Event_SetMessageId\(\s*(Msg\w+)\s*\);\s*$')

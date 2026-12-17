@@ -34,3 +34,11 @@ def test_fourth_weakness_ignored_and_negative_truncation():
 @pytest.mark.parametrize('bad',[{'seed':-1},{'distance':6},{'weak_effects':[]},{'mode':'special'},{'target':{}},{'effect':'UNDEFINED'}])
 def test_reject(bad):
     with pytest.raises(ValueError):s.review(contract(**bad))
+
+
+def test_vengeance_excluded_from_ordinary_status_model():
+    ids, _, _ = s.policy()
+    assert len(ids) == 70
+    assert 'VENGEANCE' not in ids
+    with pytest.raises(ValueError, match='special turn multiplier'):
+        s.review(contract(effect='VENGEANCE'))

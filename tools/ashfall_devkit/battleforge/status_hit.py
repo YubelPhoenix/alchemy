@@ -19,7 +19,10 @@ def function(raw,name):
 def policy():
     text=CALC.read_text(); enum=UNIT.read_text().split('enum AbilityEffect {',1)[1].split('};',1)[0]
     ids={k:int(v) for k,v in re.findall(r'ABILITY_EFFECT_(\w+)\s*=\s*(\d+)',enum)}
-    if sorted(ids.values())!=list(range(70)):raise ValueError('native effect enum changed')
+    # Vengeance is a separate turn-planner multiplier, not a status roll.
+    # Recognize its exact reserved ID without silently admitting future effects.
+    if ids.pop('VENGEANCE', None) != 89 or sorted(ids.values()) != list(range(70)):
+        raise ValueError('native effect enum changed')
     base=function(text,'Battle_GetEffectBaseSuccessRate'); rates={};pending=[]
     for line in base.splitlines():
         match=re.search(r'case ABILITY_EFFECT_(\w+) - 8:',line)
@@ -41,6 +44,8 @@ PINNED={'Battle_Random': '178093e2692d1466a07b273ed90edebc99e487b39c1f30eca792f0
 def review(c):
     if set(c)!={'schema','mode','effect','distance','caster_level','target_level','weak_effects','target','seed'} or c['schema']!=1 or c['mode']!='ordinary_effect_roll':raise ValueError('explicit ordinary effect-roll contract required')
     ids,rates,falloff=policy();effect=c['effect'];target=c['target'];weak=c['weak_effects']
+    if effect == 'VENGEANCE':
+        raise ValueError('Vengeance uses a special turn multiplier, not an ordinary effect roll')
     if effect not in ids or not isinstance(target,dict) or set(target)!=set(FIELDS):raise ValueError('unknown effect or incomplete target')
     for k,m in FIELDS.items():integer(target[k],0,m)
     if not isinstance(weak,list) or len(weak)!=4 or any(x not in ids for x in weak):raise ValueError('four native weakness slots required')

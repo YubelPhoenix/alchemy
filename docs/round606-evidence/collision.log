@@ -1,0 +1,27 @@
+................................................................                [100%]
+=================================== FAILURES ===================================
+____________ Hidden.test_no_ashfall_map_gets_worse [FabCaerVareth] _____________
+
+self = <test_hidden.Hidden testMethod=test_no_ashfall_map_gets_worse>
+
+    def test_no_ashfall_map_gets_worse(self):
+        """Every map, new ones included: the few left are treetops and lamps a person may stand behind (reviewed December 16 2026)."""
+        known = dict(EditorNorthroadWaystation=9, EditorParishExterior=5, FabEldermereIn04=3, FabMoonlightVillage=2, FabEldermereIn02=1, FabEldermereIn03=1, VeilrestKitchen=1, FabCaerVareth=1,
+                     EditorKalaySurveyExcavationOriginal=1, EditorMournhollow=1, ParishMenderHome=1, ParishPantry=1)
+        for n, row in self.row.items():
+            n = n.replace('Field_', '', 1)
+            if n.startswith('Map') and n[3:].isdigit(): continue
+>           with self.subTest(n): self.assertLessEqual(self.walls(self.P.load(row)), known.get(n, 0))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 2 not less than or equal to 1
+
+tools/qa/collision/tests/test_hidden.py:33: AssertionError
+=============================== warnings summary ===============================
+tools/qa/collision/tests/test_collision.py: 3296 warnings
+  /mnt/data/ashfall-r563/tools/qa/collision/core.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    return Counter(tile.getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SUBFAILED[FabCaerVareth] tools/qa/collision/tests/test_hidden.py::Hidden::test_no_ashfall_map_gets_worse - AssertionError: 2 not less than or equal to 1
+1 failed, 64 passed, 3296 warnings, 136 subtests passed in 21.51s

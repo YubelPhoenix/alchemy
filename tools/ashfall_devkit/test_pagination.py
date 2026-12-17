@@ -70,3 +70,9 @@ def test_fingerprint_ignores_only_line_shift():
     a = {'text':'started.', 'line':1, 'source':'a.inc'}
     assert p.fingerprint(a)==p.fingerprint(dict(a,line=9))
     assert p.fingerprint(a)!=p.fingerprint(dict(a,text='ended.'))
+
+
+def test_substituted_item_ability_class_and_number_are_not_orphaned_words():
+    for control in ('argument_item_name:2', 'argument_ability_name', 'argument_class_name:1', 'argument_signed_number'):
+        entries = {'MsgA': (1, 'Received {' + control + '}.{end_wait}')}
+        assert not p.audit(entries, {})['findings']
