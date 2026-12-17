@@ -1846,6 +1846,11 @@
    "name": "FLAG_MOURNHOLLOW_TAM_ACCOUNT",
    "owner": "GPT",
    "state": "registered"
+  },
+  "0xbeb": {
+   "name": "FLAG_ASH_GATE_REQUIRED",
+   "owner": "GPT",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

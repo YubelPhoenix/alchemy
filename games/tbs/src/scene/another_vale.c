@@ -50,9 +50,12 @@ enum {
 enum { ACTOR_WISE_ONE = ACTOR_FIRST_PLACED, ACTOR_FIRST_FIRE, FIRE_COUNT = 12 };
 
 #define POND_X 216
+#define WISE_ONE_WATCH_X (POND_X - 36)
+#define WISE_ONE_WATCH_Z 714
+#define WISE_ONE_WATCH_HEIGHT 18
 #define DOORS_TO_TRY 3
-/// She is not kept waiting for a door she does not find: 70 seconds.
-#define WALK_FRAMES_MAX 4200
+/// She is not kept waiting for a door she does not find: 25 seconds of free exploration.
+#define WALK_FRAMES_MAX 1500
 #define RAISED_TIME_IS_UP 251
 
 struct AnotherVale {
@@ -196,38 +199,37 @@ static void MenuButton(void) {
 /// He is simply there. He has been there the whole time.
 static void TheWiseOneIsWatching(void) {
   struct Actor *wiseOne;
-  s32 i;
 
   sVale.walking = 0;
   Event_Start();
+  Event_PlaySong(SONG_FADE_OUT_ACTION_SE);
   Event_PlaySong(SE_RUMBLE);
   MapGrid_SetShake(PIXELS(2), PIXELS(2), 15 * Q16_ONE / 16);
   Pause(50);
   sVale.dark = 1;
   FadeAll(0, 24);
   Pause(60);
-  // In the dark: she before the pond, and him above the stone in it.
+  // In the dark: she on the same shore; he floats beside, not over, the stone.
   Actor_SetPosition(ACTOR_JENNA, PIXELS(POND_X), PIXELS(756));
-  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
-  Actor_SetPosition(ACTOR_WISE_ONE, PIXELS(POND_X), PIXELS(706));
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTHWEST, 0);
+  Actor_SetPosition(ACTOR_WISE_ONE, PIXELS(WISE_ONE_WATCH_X), PIXELS(WISE_ONE_WATCH_Z));
   wiseOne = Actor_Get(ACTOR_WISE_ONE);
-  wiseOne->motionFlags = ACTOR_FLOATS;
+  wiseOne->motionFlags = ACTOR_FLOATS | ACTOR_FLOATS_HIGH;
+  wiseOne->y.fixed = PIXELS(WISE_ONE_WATCH_HEIGHT);
+  wiseOne->bounce = 0;
   Actor_SetSpriteFlags(wiseOne, 0);
   Actor_SetSpritePriority(ACTOR_WISE_ONE, 1);
   Actor_FaceDirection(ACTOR_WISE_ONE, FACING_SOUTH, 0);
   Import_ActorSetAnimation(ACTOR_WISE_ONE, WISE_ONE_FLOATS);
-  FieldCamera_MoveWithinMapBounds(PIXELS(POND_X), -1, PIXELS(736), 0);
+  FieldCamera_MoveWithinMapBounds(PIXELS(POND_X - 12), -1, PIXELS(728), 0);
   Pause(20);
   PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_StartInterpolation(40);
   sVale.dark = 0;
   Pause(110);
   Import_ActorSetAnimation(ACTOR_WISE_ONE, WISE_ONE_LOOKS_DOWN);
-  // He only floats.
-  for (i = 0; i < 14 && !sVale.leaving; i++) {
-    wiseOne->y.fixed += (i & 2) ? PIXELS(1) : -PIXELS(1);
-    Pause(12);
-  }
+  // Native floating motion continues in silence, without manual height steps.
+  Pause(168);
   if (sVale.leaving) {
     Leave(30);
     Event_End();

@@ -1,0 +1,6589 @@
+{
+  "rom_sha256": "0210235a60b1931401059ce3bcf2e509e5feacdd6c4a7a8f0ee853d29cdacbd6",
+  "elf_sha256": "8bffb6f709cb81c4f18a2dd02b99fc1c4a84f1cf507b83279cdd238830a7a9f2",
+  "first": 3006,
+  "battle_entry": 3324,
+  "ordinary_inputs": true,
+  "samples": [
+    {
+      "frame": 3006,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.140625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32873,
+            1324
+          ],
+          "sprite_rect": [
+            105,
+            51,
+            137,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1856
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32873,
+            1292
+          ],
+          "sprite_rect": [
+            105,
+            86,
+            137,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 9,
+            "base": 5,
+            "timer": 16
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "04e7c78e4a9b60f0c5c639d05e74dc317663b9d83ca04795b8d65b6976b3a860",
+        "queued_sha256": "40991d6be37739c8ace2e9ee389ef593e5241c22e0a403effe2167fa4a2e9b2c",
+        "vblank": 3005
+      }
+    },
+    {
+      "frame": 3012,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.5625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32873,
+            1324
+          ],
+          "sprite_rect": [
+            105,
+            52,
+            137,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1760
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8279,
+            32873,
+            1292
+          ],
+          "sprite_rect": [
+            105,
+            87,
+            137,
+            119
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 320
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "04e7c78e4a9b60f0c5c639d05e74dc317663b9d83ca04795b8d65b6976b3a860",
+        "queued_sha256": "5d33d173fa65e25b04747dc687b7513112b69b1e5101689027e55d0e1c1ae911",
+        "vblank": 3011
+      }
+    },
+    {
+      "frame": 3018,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.234375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1664
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 224
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "da0959f4a07d6ab55ae991d16db49658f12e5ade5b766a7ea34343e5dd2093ad",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3017
+      }
+    },
+    {
+      "frame": 3024,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1584
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8279,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            87,
+            136,
+            119
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 144
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "fa0cc8bf66b3bc2186f810804b0fe762e39e784453d40f3fc4d497fde2d97577",
+        "queued_sha256": "5a23e02347f15e4ce70d062380571831b149c74e9fc0e0fa68e74a48c64cfc98",
+        "vblank": 3023
+      }
+    },
+    {
+      "frame": 3030,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.96875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32873,
+            1324
+          ],
+          "sprite_rect": [
+            105,
+            51,
+            137,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1488
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8279,
+            32873,
+            1292
+          ],
+          "sprite_rect": [
+            105,
+            87,
+            137,
+            119
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 48
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "fa0cc8bf66b3bc2186f810804b0fe762e39e784453d40f3fc4d497fde2d97577",
+        "vblank": 3029
+      }
+    },
+    {
+      "frame": 3036,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.96875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1392
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8279,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            87,
+            136,
+            119
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 9,
+            "base": 5,
+            "timer": 48
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5a23e02347f15e4ce70d062380571831b149c74e9fc0e0fa68e74a48c64cfc98",
+        "queued_sha256": "5a23e02347f15e4ce70d062380571831b149c74e9fc0e0fa68e74a48c64cfc98",
+        "vblank": 3035
+      }
+    },
+    {
+      "frame": 3042,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1296
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2848
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3041
+      }
+    },
+    {
+      "frame": 3048,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1200
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2752
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3047
+      }
+    },
+    {
+      "frame": 3054,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.46875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1104
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2656
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3053
+      }
+    },
+    {
+      "frame": 3060,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.09375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 1008
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2560
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3059
+      }
+    },
+    {
+      "frame": 3066,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 912
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2464
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3065
+      }
+    },
+    {
+      "frame": 3072,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.1875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 816
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2368
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3071
+      }
+    },
+    {
+      "frame": 3078,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.65625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 720
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2272
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3077
+      }
+    },
+    {
+      "frame": 3084,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.34375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 624
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2176
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3083
+      }
+    },
+    {
+      "frame": 3090,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.8125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 528
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 2080
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3089
+      }
+    },
+    {
+      "frame": 3096,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            2.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 432
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1984
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3095
+      }
+    },
+    {
+      "frame": 3102,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.90625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 336
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1888
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3101
+      }
+    },
+    {
+      "frame": 3108,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.53125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 240
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1792
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3107
+      }
+    },
+    {
+      "frame": 3114,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 144
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1696
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3113
+      }
+    },
+    {
+      "frame": 3120,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.3125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 3,
+            "base": 0,
+            "timer": 48
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1600
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3119
+      }
+    },
+    {
+      "frame": 3126,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.03125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 8,
+            "base": 5,
+            "timer": 128
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1504
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3125
+      }
+    },
+    {
+      "frame": 3132,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.03125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 252,
+            "frame": 8,
+            "base": 5,
+            "timer": 32
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1408
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3131
+      }
+    },
+    {
+      "frame": 3138,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 15,
+            "base": 15,
+            "timer": 96
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1312
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3137
+      }
+    },
+    {
+      "frame": 3144,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 15,
+            "base": 15,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1216
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3143
+      }
+    },
+    {
+      "frame": 3150,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.46875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 80
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1120
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3149
+      }
+    },
+    {
+      "frame": 3156,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.09375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 1024
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3155
+      }
+    },
+    {
+      "frame": 3162,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 928
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3161
+      }
+    },
+    {
+      "frame": 3168,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.8125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 832
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3167
+      }
+    },
+    {
+      "frame": 3174,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.34375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 736
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3173
+      }
+    },
+    {
+      "frame": 3180,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.65625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 640
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3179
+      }
+    },
+    {
+      "frame": 3186,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.8125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 544
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3185
+      }
+    },
+    {
+      "frame": 3192,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 448
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3191
+      }
+    },
+    {
+      "frame": 3198,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.90625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 352
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3197
+      }
+    },
+    {
+      "frame": 3204,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.53125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 256
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3203
+      }
+    },
+    {
+      "frame": 3210,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 0,
+          "oam_slots": [],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 160
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3209
+      }
+    },
+    {
+      "frame": 3216,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 4,
+            "base": 0,
+            "timer": 64
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3215
+      }
+    },
+    {
+      "frame": 3222,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.96875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1904
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3221
+      }
+    },
+    {
+      "frame": 3228,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.96875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1808
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3227
+      }
+    },
+    {
+      "frame": 3234,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1712
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3233
+      }
+    },
+    {
+      "frame": 3240,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1616
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3239
+      }
+    },
+    {
+      "frame": 3246,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.53125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1520
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3245
+      }
+    },
+    {
+      "frame": 3252,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.90625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1424
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3251
+      }
+    },
+    {
+      "frame": 3258,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1328
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3257
+      }
+    },
+    {
+      "frame": 3264,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.8125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.046875,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1232
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3263
+      }
+    },
+    {
+      "frame": 3270,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.65625,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.09375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1136
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3269
+      }
+    },
+    {
+      "frame": 3276,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.34375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.109375,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8242,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            50,
+            136,
+            82
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 1040
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "queued_sha256": "9ded162e89d37f29748854b920a7d5e4dbaf5dcb09c9048dc254ea4c1e072970",
+        "vblank": 3275
+      }
+    },
+    {
+      "frame": 3282,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            0.8125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 944
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3281
+      }
+    },
+    {
+      "frame": 3288,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            1.0,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.015625,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8243,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            51,
+            136,
+            83
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 848
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "queued_sha256": "5be139197c6b14372bb31b17289558584bb7a2f969a0a4ae985ea5898518dc9f",
+        "vblank": 3287
+      }
+    },
+    {
+      "frame": 3294,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.09375,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 752
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3293
+      }
+    },
+    {
+      "frame": 3300,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -0.46875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8244,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            52,
+            136,
+            84
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 656
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "queued_sha256": "f10a725bfb57584535f9b0403abc2829fcb75a1cdefed4ee13ddc9c7f39ef7d5",
+        "vblank": 3299
+      }
+    },
+    {
+      "frame": 3306,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.125,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 560
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3305
+      }
+    },
+    {
+      "frame": 3312,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.6875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.078125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 464
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3311
+      }
+    },
+    {
+      "frame": 3318,
+      "scene": 313,
+      "camera_xyz": [
+        216.0,
+        16.0,
+        736.0
+      ],
+      "camera_limit": 4.0,
+      "event_running": true,
+      "speaker": 5,
+      "next_message": 0,
+      "message_window": null,
+      "typing_window": null,
+      "live_windows": [],
+      "portrait_window": null,
+      "actors": {
+        "wise_one": {
+          "xyz": [
+            216.0,
+            -1.96875,
+            706.0
+          ],
+          "facing": 16384,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            -0.03125,
+            0.0
+          ],
+          "speed_limit": 2.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8245,
+            32872,
+            1324
+          ],
+          "sprite_rect": [
+            104,
+            53,
+            136,
+            85
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            1
+          ],
+          "animation": {
+            "number": 2,
+            "resource": 252,
+            "frame": 16,
+            "base": 16,
+            "timer": 0
+          },
+          "queued_oam_slots": [
+            1
+          ]
+        },
+        "jenna": {
+          "xyz": [
+            216.0,
+            16.0,
+            756.0
+          ],
+          "facing": 49152,
+          "kind": 1,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "speed_limit": 1.0,
+          "paused": 0,
+          "target": null,
+          "oam_attrs": [
+            8278,
+            32872,
+            1292
+          ],
+          "sprite_rect": [
+            104,
+            86,
+            136,
+            118
+          ],
+          "sprite_size": [
+            32,
+            32
+          ],
+          "oam_matches": 1,
+          "oam_slots": [
+            0
+          ],
+          "animation": {
+            "number": 1,
+            "resource": 5,
+            "frame": 24,
+            "base": 20,
+            "timer": 368
+          },
+          "queued_oam_slots": [
+            0
+          ]
+        }
+      },
+      "render_context": {
+        "status": "observed",
+        "pending": 1,
+        "tasks_running": 0,
+        "copy_enabled": 1,
+        "vcount": 160,
+        "queued_status": "observed",
+        "hardware_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "queued_sha256": "e07522257ad8c4a564b5dcdb49290c63d229a2dda1cb9549bc1dfc2951ddc32c",
+        "vblank": 3317
+      }
+    }
+  ],
+  "timeline": [
+    [
+      198,
+      8
+    ],
+    [
+      209,
+      0
+    ],
+    [
+      248,
+      8
+    ],
+    [
+      259,
+      0
+    ],
+    [
+      298,
+      1
+    ],
+    [
+      309,
+      0
+    ],
+    [
+      348,
+      1
+    ],
+    [
+      359,
+      0
+    ],
+    [
+      398,
+      1
+    ],
+    [
+      409,
+      0
+    ],
+    [
+      448,
+      1
+    ],
+    [
+      455,
+      0
+    ],
+    [
+      515,
+      1
+    ],
+    [
+      522,
+      0
+    ],
+    [
+      582,
+      1
+    ],
+    [
+      589,
+      0
+    ],
+    [
+      649,
+      1
+    ],
+    [
+      656,
+      0
+    ],
+    [
+      716,
+      1
+    ],
+    [
+      723,
+      0
+    ],
+    [
+      783,
+      1
+    ],
+    [
+      790,
+      0
+    ],
+    [
+      850,
+      1
+    ],
+    [
+      857,
+      0
+    ],
+    [
+      917,
+      1
+    ],
+    [
+      924,
+      0
+    ],
+    [
+      984,
+      1
+    ],
+    [
+      991,
+      0
+    ],
+    [
+      1051,
+      1
+    ],
+    [
+      1058,
+      0
+    ],
+    [
+      1118,
+      1
+    ],
+    [
+      1125,
+      0
+    ],
+    [
+      1185,
+      1
+    ],
+    [
+      1192,
+      0
+    ]
+  ]
+}

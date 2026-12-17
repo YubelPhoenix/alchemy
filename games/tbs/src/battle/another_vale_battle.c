@@ -30,6 +30,9 @@
 #define FINAL_SUMMON_PASSED 0x80
 #define ROUND_COUNT_MASK 0x7f
 #define MARS_DJINN_COUNT 4
+#define DEPARTURE_HOLD_FRAMES 36
+#define DEPARTURE_RISE_FRAMES 80
+#define DEPARTURE_SPEED 0x20000
 
 static s32 AnotherVale_Round(void) {
   return (gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) + 1;
@@ -138,10 +141,23 @@ s32 AnotherVale_Finished(void) {
     return 0;
   if (gBattleWork->unusedAfterEscapes & FINAL_SUMMON_PASSED) {
     // End the music with his eye closure, after Meteor staging.
+    struct BattleObject *object = BattleObject_Get(FIRST_ENEMY_UNIT);
+    struct Actor *actor = object == NULL ? NULL : object->actor;
     Sound_PlaySongFar(MUS_SILENCE);
-    Actor_SelectAnimationFar(BattleObject_Get(FIRST_ENEMY_UNIT)->actor,
-                             WISE_ONE_POSE_EYE_CLOSES);
-    WaitFrames(60);
+    if (actor != NULL) {
+      s32 i;
+      Actor_SelectAnimationFar(actor, WISE_ONE_POSE_EYE_CLOSES);
+      WaitFrames(DEPARTURE_HOLD_FRAMES);
+      // Voluntary ascent, not a damage flash or defeated-enemy dissolve.
+      actor->frozen = 1;
+      actor->velocityX = actor->velocityY = actor->velocityZ = 0;
+      for (i = 0; i < DEPARTURE_RISE_FRAMES; i++) {
+        actor->y.fixed += DEPARTURE_SPEED;
+        WaitFrames(1);
+      }
+      Actor_SetSpriteColorFar(actor, SPRITE_COLOR_HIDDEN);
+    }
+    WaitFrames(24);
     return 1;
   }
   return Unit_GetFar(JENNA)->hp == 0;
@@ -167,12 +183,21 @@ void AnotherVale_RunRoundEnd(void) {
       wiseOne->hp * 3 >= wiseOne->hpMax)
     Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 3 - 1 - wiseOne->hp);
   BattleObject_UpdatePose(FIRST_ENEMY_UNIT);
+  // Reuse the native shell's existing reaction pulses at the two phase
+  // boundaries. This does not injure the Wise One or break the barrier.
+  if (AnotherVale_Round() == ROUND_BENDING || AnotherVale_Round() == ROUND_OFFER) {
+    AnotherVale_BarrierImpact(FIRST_ENEMY_UNIT,
+        AnotherVale_Round() == ROUND_BENDING ? WISE_BARRIER_PHYSICAL : WISE_BARRIER_PSYNERGY);
+    WaitFrames(24);
+  }
 
   if (gBattleWork->unusedAfterEscapes < ROUND_BENDING)
     return;
   damage = jenna->hpMax * ROOF_DAMAGE_PERCENT / 100;
   if (damage > jenna->hp)
     damage = jenna->hp;
+  Sound_PlaySongFar(SE_RUMBLE);
+  WaitFrames(16);
   Sound_PlaySongFar(SE_CRASH);
   BattlePlayback_Reset();
   if (damage > 0) {
@@ -214,14 +239,14 @@ void AnotherVale_PrepareParty(void) {
   Unit_LearnPsynergyFar(JENNA, ABILITY_COOL_AURA);
   jenna->hp = jenna->hpMax;
   jenna->pp = jenna->ppMax;
-  // The prologue never names her: "She casts Flare!". The player's name for
+  // The prologue never names her: "The girl casts Flare!". The player's name for
   // Jenna waits in the unused last unit, where AnotherVale_RestoreNewGame
   // finds it.
   for (i = 0; i < 15; i++) {
-    static const u8 she[4] = "She";
+    static const u8 she[] = "The girl";
 
     ((struct Unit *)Unit_GetFar(UNIT_NAME_KEPT_IN))->name[i] = jenna->name[i];
-    jenna->name[i] = i < 4 ? she[i] : 0;
+    jenna->name[i] = i < sizeof(she) ? she[i] : 0;
   }
 }
 

@@ -104,7 +104,7 @@ enum SuhallaGateCheckpointActorId {
   /// brings him out of the party.
   /// ★ Named from the game: "Iodem..." (MsgSuhallaIodem)
   ACTOR_IODEM,
-  /// Ash Jenna, an optional challenge after Iodem's report, until she is
+  /// Ash Jenna, a compulsory challenge on the new report route, until she is
   /// beaten (FLAG_DARK_ASH_GATE_FOUGHT).
   ACTOR_ASH_JENNA,
   ACTOR_GATE_BURGUNDY
@@ -153,14 +153,40 @@ static void SuhallaGate_TalkToAshJenna(void) {
     return;
   }
   Event_Start();
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 152, 424);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
+    // Companions emerge from the leader at the standard party split point.
+    Actor_SetPosition(ACTOR_MIA, PIXELS(152), PIXELS(424));
+    Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_MIA, 132, 424);
+    Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+    Actor_SetPosition(ACTOR_GARET, PIXELS(152), PIXELS(424));
+    Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_GARET, 176, 440);
+    Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 0);
+  }
   // Eventforge: keep both actors above the bottom dialogue band.
   FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(428), 1);
   FieldCamera_WaitForArrival();
-  Event_SetMessageId(MsgDarkAshGateGreet);
-  SuhallaGate_AshJennaSays();
-  Event_ShowMessageThenWait(
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
+    Event_SetMessageId(MsgAshGateMedicine);
+    SuhallaGate_AshJennaSays();
+    Event_SetMessageId(MsgAshGateMiaBefore);
+    Event_ShowMessageThenWait(ACTOR_MIA | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+    Event_SetMessageId(GameFlag_Get(FLAG_ASH_JENNA_BILIBIN_WON) &&
+        GameFlag_Get(FLAG_WEYARD_ASH_DOCKS_DECOY) ? MsgAshGateIsaacRecall : MsgAshGateIsaacBefore);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
+    Event_SetMessageId(MsgDarkAshGateChallenge);
+    SuhallaGate_AshJennaSays();
+  } else {
+    Event_SetMessageId(MsgDarkAshGateGreet);
+    SuhallaGate_AshJennaSays();
+    Event_ShowMessageThenWait(
         ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
-  SuhallaGate_AshJennaSays();
+    SuhallaGate_AshJennaSays();
+  }
   if (GameFlag_Get(FLAG_DARK_FINALE_DONE)) {
     Event_SetMessageId(MsgWeyardAshGateRecall);
     Event_ShowMessageThenWait(
@@ -213,9 +239,10 @@ static void SuhallaGate_AshJennaAftermath(void) {
   // The party comes back where it stood to face her, not at the gate's
   // south entrance.
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(152), PIXELS(424));
-  Actor_SetPosition(ACTOR_GARET, PIXELS(168), PIXELS(440));
-  Actor_SetPosition(ACTOR_IVAN, PIXELS(136), PIXELS(440));
-  Actor_SetPosition(ACTOR_MIA, PIXELS(152), PIXELS(456));
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
+    Actor_SetPosition(ACTOR_GARET, PIXELS(176), PIXELS(440));
+    Actor_SetPosition(ACTOR_MIA, PIXELS(132), PIXELS(424));
+  }
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
@@ -246,6 +273,27 @@ static void SuhallaGate_AshJennaAftermath(void) {
   AshWarp_Out(ACTOR_ASH_JENNA);
   Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(0), PIXELS(0));
   GameFlag_Set(FLAG_DARK_ASH_GATE_FOUGHT);
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
+    GameFlag_Clear(FLAG_ASH_GATE_REQUIRED);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
+    Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 0);
+    Event_SetMessageId(MsgAshGateIsaacAfter);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgAshGateMiaAfter);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+    Event_SetMessageId(MsgAshGateIsaacHelp);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgAshGateMiaHelp);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+    Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_MIA, 152, 424);
+    Actor_SetPosition(ACTOR_MIA, 0, 0);
+    Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_GARET, 152, 424);
+    Actor_SetPosition(ACTOR_GARET, 0, 0);
+  }
   // Release the fixed camera before player control returns.
   FieldCamera_MoveTo(-1, -1, -1, 0);
   Event_End();
@@ -411,8 +459,9 @@ static void SuhallaGate_EnterHouse(void) {
 /* Only the fresh checkpoint report arms this objective. Preserve the
  * southern retreat route and all existing save progression. */
 static s32 SuhallaGate_WarningPending(void) {
-  return GameFlag_Get(FLAG_WEYARD_GATE_WARNING_PENDING) &&
-      !GameFlag_Get(FLAG_SUHALLA_GATE_SOLDIER_VANISHED);
+  return GameFlag_Get(FLAG_ASH_GATE_REQUIRED) ||
+      (GameFlag_Get(FLAG_WEYARD_GATE_WARNING_PENDING) &&
+       !GameFlag_Get(FLAG_SUHALLA_GATE_SOLDIER_VANISHED));
 }
 static s32 SuhallaGate_WarningRequired(s32 exitTrigger) {
   return exitTrigger == SUHALLA_GATE_CHECKPOINT_TO_WORLD_MAP_EAST &&
@@ -427,7 +476,8 @@ static void GatewayCave_WarningGate(void) {
     return;
   }
   Event_Start();
-  Event_SetMessageId(MsgWeyardGateWarningExit);
+  Event_SetMessageId(GameFlag_Get(FLAG_ASH_GATE_REQUIRED) ?
+      MsgAshGateReturn : MsgWeyardGateWarningExit);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
   Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 664, 616);
@@ -437,7 +487,8 @@ static void SuhallaGate_LeaveForWorldMap(void) {
   s16 exitTrigger = gFieldWork->stepTrigger;
   if (SuhallaGate_WarningRequired(exitTrigger)) {
     Event_Start();
-    Event_SetMessageId(MsgWeyardGateWarningExit);
+    Event_SetMessageId(GameFlag_Get(FLAG_ASH_GATE_REQUIRED) ?
+      MsgAshGateReturn : MsgWeyardGateWarningExit);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     // Use the native east entrance landing instead of a new terrain cell.
     Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
@@ -670,10 +721,14 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
   }
   GameFlag_Set(FLAG_SUHALLA_GATE_ATTACK_SEEN);
   SuhallaGate_OfferAshWarning(1);
-  // After the report, Ash Jenna waits off the passage for optional talk.
-  Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(184), PIXELS(388));
-  Actor_ConfigureSpriteColor(ACTOR_ASH_JENNA, SPRITE_COLOR_NORMAL);
+  // Arm only a fresh report. Old completed reports retain their original route.
+  if (!GameFlag_Get(FLAG_DARK_ASH_GATE_FOUGHT)) {
+    GameFlag_Set(FLAG_ASH_GATE_REQUIRED);
+    Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(184), PIXELS(388));
+    Actor_ConfigureSpriteColor(ACTOR_ASH_JENNA, SPRITE_COLOR_NORMAL);
+  }
   Event_End();
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) SuhallaGate_TalkToAshJenna();
 }
 
 /// In Suhalla Gate (SceneId_SuhallaGateCheckpoint), talking to the east guard.
@@ -906,6 +961,12 @@ static void SuhallaGate_SoldierVanishes(void) {
   unsigned int beat;
 
   Event_Start();
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
+    Event_SetMessageId(MsgAshGateReturn);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+    return;
+  }
 
   Event_SetMessageId(MsgFieldVenusLighthouseWasAttackedBy);
   FieldEvent_ShowMessageThenWait(ACTOR_VANISHING_SOLDIER, 0, 10);
@@ -1102,11 +1163,15 @@ struct ActorTemplate gSuhallaGateCheckpointActorTemplatesAfterAudience[] = {
 #endif
     { SPRITE_IODEM, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_EAST, TALK_FACING_KEEP, 0 },
-    // Ash Jenna waits beside the north passage; passing does not start a fight.
+    // Fresh report starts the confrontation; legacy saves may still initiate talk.
     { SPRITE_ASH_JENNA, FLAG_DARK_ASH_GATE_FOUGHT, MOVEMENT_TYPE_STAND,
         PIXELS(184), 0, PIXELS(388), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
         PIXELS(104), 0, PIXELS(392), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { ACTOR_MIA, IF_FLAG_SET(FLAG_IN_PARTY(MIA)), MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_GARET, IF_FLAG_SET(FLAG_IN_PARTY(GARET)), MOVEMENT_TYPE_STAND,
+        0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1121,6 +1186,7 @@ struct Trigger gSuhallaGateTriggersOther[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 3, CONDITION_ALWAYS, EVENT(SuhallaGate_EnterHouse) },
     { TRIGGER_STEP, 10, FLAG_BABI_SPOKE_AFTER_COLOSSO, EVENT(SuhallaGate_GuardsBlockPassage) },
     { TRIGGER_STEP, 10, FLAG_SUHALLA_GATE_ATTACK_SEEN, EVENT(SuhallaGate_IodemQuestionsGuards) },
+    { TRIGGER_STEP, 10, IF_FLAG_SET(FLAG_ASH_GATE_REQUIRED), EVENT(SuhallaGate_TalkToAshJenna) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaTravelPapersRequired) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToWestGuardAfterAttack) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToEastGuard) },
@@ -1163,6 +1229,8 @@ struct Trigger gGatewayCaveTriggers[] = {
      GATEWAY_CAVE_NORTH_TO_SOUTH},
     {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 3, CONDITION_ALWAYS,
      GATEWAY_CAVE_SOUTH_TO_NORTH},
+    {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_ASH_GATE_REQUIRED),
+     EVENT(GatewayCave_WarningGate)},
     {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_GATE_WARNING_PENDING),
      EVENT(GatewayCave_WarningGate)},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, GATEWAY_CAVE_TO_WORLD_MAP},

@@ -3715,3 +3715,6 @@
 
 /* R586: Tam has given his account after the ward gates open. */
 #define FLAG_MOURNHOLLOW_TAM_ACCOUNT 0xbea
+
+/* R598: fresh Suhalla report arms the required Ash Jenna confrontation. */
+#define FLAG_ASH_GATE_REQUIRED 0xbeb

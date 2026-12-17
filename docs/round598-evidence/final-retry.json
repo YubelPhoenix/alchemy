@@ -1,0 +1,221 @@
+{
+  "scenario": "R598 required retry after report",
+  "rom_sha256": "6049e8b43e148fa8a217d38052efaaa460854771e2365047f29fe455cd588bae",
+  "elf_sha256": "6ade97730f2b8ce4ad472988974b9651beddfdab5add6864421ecbdfa20e9121",
+  "scenario_sha256": "8cdadda2407371cff67dfa4ae52ae3bb5f3396483fd6ad8afac8828797097a8d",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 1,
+    "xz": [
+      120,
+      400
+    ],
+    "flags": [
+      "0x96f",
+      "0x950",
+      "0xbdc",
+      "0xb87",
+      "0x89f",
+      "0xbeb",
+      "0xaa2"
+    ],
+    "clear": [
+      "0x897",
+      "0xaa3",
+      "0x8e2",
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_SuhallaGateCheckpoint",
+          "flags": {
+            "0x89f": 1,
+            "0xbeb": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x89f": 1,
+          "0xbeb": 1
+        },
+        "scene": 169,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 120.0,
+        "y": 128.0,
+        "z": 400.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 584,
+        "ppMax": 105,
+        "hp": 584,
+        "pp": 105,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.35,
+        "wait": 3
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 1.2,
+        "max": 100,
+        "shots": true
+      },
+      "presses": 5
+    },
+    {
+      "i": 3,
+      "step": {
+        "wait": 2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": 510,
+          "entrance": 387,
+          "flags": {
+            "0xbeb": 1,
+            "0x8e2": 0,
+            "0x8e4": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8e2": 0,
+          "0x8e4": 1,
+          "0xbeb": 1
+        },
+        "scene": 510,
+        "entrance": 387,
+        "sequence_result": 0,
+        "frame": 1346,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 584,
+        "ppMax": 105,
+        "hp": 584,
+        "pp": 105,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "retry-entry"
+      },
+      "file": "retry-entry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/r598-native/retry.json",
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 169,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 120.0,
+    "y": 128.0,
+    "z": 400.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 584,
+    "ppMax": 105,
+    "hp": 584,
+    "pp": 105,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 5,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 387,
+      "sequence_result": 0,
+      "frame": 1346,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 584,
+      "ppMax": 105,
+      "hp": 584,
+      "pp": 105,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "02381d6908a0687dfee53163e69c6f35f344dc33112a63b777deec87162ebd56",
+    "inputs": 44
+  }
+}

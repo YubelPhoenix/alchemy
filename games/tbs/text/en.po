@@ -73353,7 +73353,7 @@ msgstr "{actor_name:2}?\n{actor_name:1}?{end_wait}"
 
 msgctxt "MsgAnotherValeQuiet"
 msgid "13842"
-msgstr "I won.\nSo why is it so quiet?{end_wait}"
+msgstr "I can still hear you.\nWhy can't I find you?{end_wait}"
 
 msgctxt "MsgAnotherValeVoice"
 msgid "13843"
@@ -73462,3 +73462,39 @@ msgstr "He's the reason there\nwas time.{end_wait}"
 msgctxt "MsgMournhollowTamTrail"
 msgid "13869"
 msgstr "They took the old trail\nto Veilrest.\nI'll find them.{end_wait}"
+
+msgctxt "MsgAshGateMedicine"
+msgid "13870"
+msgstr "Nine bottles. I counted.\nThey won't help anyone\nnow. Are you coming?{end_wait}"
+
+msgctxt "MsgAshGateMiaBefore"
+msgid "13871"
+msgstr "Isaac, I need your hands!\nHold this man still!{end_wait}"
+
+msgctxt "MsgAshGateIsaacRecall"
+msgid "13872"
+msgstr "The cave. The docks.\nNow this. You're done.{end_wait}"
+
+msgctxt "MsgAshGateIsaacBefore"
+msgid "13873"
+msgstr "You burned their medicine.\nYou're not getting away.{end_wait}"
+
+msgctxt "MsgAshGateIsaacAfter"
+msgid "13874"
+msgstr "She got away. How is he?{end_wait}"
+
+msgctxt "MsgAshGateMiaAfter"
+msgid "13875"
+msgstr "Alive. Garet helped me.\nHe asked where you went.\nI had no answer.{end_wait}"
+
+msgctxt "MsgAshGateIsaacHelp"
+msgid "13876"
+msgstr "Show me what to do.{end_wait}"
+
+msgctxt "MsgAshGateMiaHelp"
+msgid "13877"
+msgstr "Press here.\nDon't let go this time.{end_wait}"
+
+msgctxt "MsgAshGateReturn"
+msgid "13878"
+msgstr "I can't leave her\nbehind us.{end_wait}"
