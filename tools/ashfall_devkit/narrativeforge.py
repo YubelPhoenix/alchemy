@@ -295,6 +295,9 @@ def review(plan, root=ROOT):
 
 def main():
     # Preserve the schema-1/2 contract CLI and add explicit literary subcommands.
+    if len(sys.argv)>1 and sys.argv[1]=='pagination':
+        from literary.pagination import main as pagination_main
+        return pagination_main(sys.argv[2:])
     if len(sys.argv)>1 and sys.argv[1]=='dialogue-contract':
         from literary.dialogue_contract import main as contract_main
         return contract_main(sys.argv[2:])

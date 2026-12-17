@@ -19,13 +19,14 @@ from narrative.cflow import SceneModel, AND, PARTY
 from narrative.engine import VANILLA
 import beat_validator
 import encounter_ledger
+from . import pagination
 
 PROFILE = 'docs/narrative/literary-profiles.json'
 PLAN = 'docs/narrative/literary-scope.json'
 RULES = {
     'speech': 'N2', 'voice': 'N2', 'conversation': 'N3', 'repetition': 'N3',
     'emotion': 'N1', 'exposition': 'N4', 'continuity': 'N6', 'pacing': 'N8',
-    'payoff': 'N7', 'choices': 'N5', 'compare': 'N9', 'dramatic': 'N8',
+    'payoff': 'N7', 'choices': 'N5', 'compare': 'N9', 'dramatic': 'N8', 'pagination': 'N8',
 }
 SPEECH = re.compile(r"\b(?:cannot|can not|(?:do|does|did|is|are|was|were|has|have|had|will|would|shall|should|could|must) not|I (?:am|will|have|would)|(?:you|we|they) (?:are|will|have|would)|(?:he|she|it|that|there|what|who) (?:is|will|has|would)|let us)\b", re.I)
 ADMIN = re.compile(r'\b(?:ledger|petition|registry|manifest|docket|corroborat\w*|dispatch|records?|filing|authorization|permit|testimony|documentation|certif\w*)\b', re.I)
@@ -179,6 +180,25 @@ def audit(root=ROOT, scenes=None, event_plans=()):
             hits=[t for t in profile.get('review_terms',[]) if re.search(r'\b'+re.escape(t)+r'\b',text,re.I)]
             if hits and not vanilla:
                 findings.append(finding('voice','profile_review_terms',f'{ctx}:{char}',{**data,'character':char,'matches':hits,'profile':profile},'Possible voice mismatch; term usage alone does not establish a defect.'))
+    # Catalogue-wide explicit page audit; source pairs restricted to the selected
+    # scene files and their recursive local includes.
+    page_paths = set(paths_c)
+    pending = list(paths_c)
+    while pending:
+        parent = pending.pop()
+        for name in re.findall(r'^[ \t]*#include "([^"]+\.inc)"', parent.read_text(), re.M):
+            child = (parent.parent / name).resolve()
+            if child.is_file() and child not in page_paths:
+                page_paths.add(child)
+                pending.append(child)
+    page_sources = {str(p.relative_to(root)): p.read_text() for p in page_paths}
+    page_report = pagination.audit(cat.entries, page_sources)
+    for item in page_report['findings']:
+        anchor = ':'.join(str(item.get(k, '')) for k in ('context','page','source','previous_context'))
+        evidence = {k:v for k,v in item.items() if k != 'line'}
+        findings.append(finding('pagination', item['rule'], anchor, evidence,
+                                'Review textbox context; preserve intentional short utterances and reflow accidental fragments.',
+                                severity=item['severity']))
     groups=[]
     for (scene,fn),items in sorted(byfn.items()):
         # Distinguish adjacent source locations from guaranteed runtime adjacency.
@@ -238,7 +258,7 @@ def audit(root=ROOT, scenes=None, event_plans=()):
     # Fingerprint source, local includes, headers and the exact profile and plan inputs.
     files=set(paths_c)|{root/PO,root/PROFILE,root/PLAN,root/'docs/narrative/encounters.json',root/'docs/narrative/beats.json',root/'tools/dark_story/heart_canon_pass14.json'}
     files.update((root/'games/tbs/src/scene').rglob('*.inc'));files.update((root/'games/tbs/include').rglob('*.h'))
-    files.update([Path(__file__),root/'tools/qa/narrative/cflow.py',root/'tools/qa/narrative/catalogue.py',root/'tools/qa/beat_validator.py',root/'tools/qa/encounter_ledger.py',root/'tools/ashfall_devkit/scene/eventforge.py',root/'tools/ashfall_devkit/scene/shot_review.py',*event_plans])
+    files.update([Path(__file__),Path(pagination.__file__),root/'tools/qa/narrative/cflow.py',root/'tools/qa/narrative/catalogue.py',root/'tools/qa/beat_validator.py',root/'tools/qa/encounter_ledger.py',root/'tools/ashfall_devkit/scene/eventforge.py',root/'tools/ashfall_devkit/scene/shot_review.py',*event_plans])
     files.update(root/p['path'] for p in beats['protected'])
     fingerprints={str(p.relative_to(root)):filehash(p) for p in sorted(files)}
     # Dedupe same source finding identity while retaining variant evidence.

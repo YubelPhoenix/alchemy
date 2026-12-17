@@ -1,0 +1,75 @@
+{
+  "findings": [
+    {
+      "rule": "orphan_message",
+      "severity": "defect_candidate",
+      "context": "MsgNytheraStoryListener2",
+      "message_id": 13734,
+      "page": 1,
+      "text": "Listener.",
+      "previous_context": "MsgNytheraStoryListener",
+      "previous_message_id": 13733,
+      "previous_text": "Long ago, one woman tended\nthe light beneath the\nfalls. We call her the",
+      "source": "games/tbs/src/scene/nythera_story.inc",
+      "line": 19,
+      "actor": "ACTOR_FIRST_PLACED"
+    },
+    {
+      "rule": "orphan_message",
+      "severity": "defect_candidate",
+      "context": "MsgNytheraStoryLast2",
+      "message_id": 13742,
+      "page": 1,
+      "text": "us.",
+      "previous_context": "MsgNytheraStoryLast",
+      "previous_message_id": 13741,
+      "previous_text": "Ah. Our last. She will be\namong the flowers,\npretending not to wait for",
+      "source": "games/tbs/src/scene/nythera_story.inc",
+      "line": 30,
+      "actor": "ACTOR_FIRST_PLACED"
+    },
+    {
+      "rule": "orphan_message",
+      "severity": "defect_candidate",
+      "context": "MsgNytheraStoryAge2",
+      "message_id": 13750,
+      "page": 1,
+      "text": "season.",
+      "previous_context": "MsgNytheraStoryAge",
+      "previous_message_id": 13749,
+      "previous_text": "Our last woke the night\nyour mountain burned. She\nhas been alive for one",
+      "source": "games/tbs/src/scene/nythera_story.inc",
+      "line": 40,
+      "actor": "ACTOR_FIRST_PLACED"
+    },
+    {
+      "rule": "orphan_message",
+      "severity": "defect_candidate",
+      "context": "MsgNytheraStoryLegacyAnswer2",
+      "message_id": 13753,
+      "page": 1,
+      "text": "started.",
+      "previous_context": "MsgNytheraStoryLegacyAnswer",
+      "previous_message_id": 13752,
+      "previous_text": "You smelled of the\nmountain. I thought you had\ncome to finish what it",
+      "source": "games/tbs/src/scene/nythera_story.inc",
+      "line": 51,
+      "actor": "ACTOR_FIRST_PLACED+9"
+    },
+    {
+      "rule": "orphan_message",
+      "severity": "defect_candidate",
+      "context": "MsgNytheraStoryTrue2",
+      "message_id": 13774,
+      "page": 1,
+      "text": "true.",
+      "previous_context": "MsgNytheraStoryTrue",
+      "previous_message_id": 13773,
+      "previous_text": "The Lampkeeper will tell\nyou something sentimental\nabout a song. It is also",
+      "source": "games/tbs/src/scene/nythera_story.inc",
+      "line": 79,
+      "actor": "ACTOR_FIRST_PLACED+9"
+    }
+  ],
+  "note": "R603 known outstanding source-confirmed Nythera fragments; not approved or waived. Fix during coordinated bundle reconciliation."
+}
