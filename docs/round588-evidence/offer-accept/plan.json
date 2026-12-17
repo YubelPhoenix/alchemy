@@ -1,0 +1,112 @@
+{
+  "name": "Initial Eldermere quest accept",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      80,
+      504
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xbe9"
+    ],
+    "clear": [
+      "0xb96",
+      "0xb97",
+      "0xb98",
+      "0xb99",
+      "0xb9a"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb96": 0,
+          "0xb97": 0,
+          "0xb98": 0,
+          "0xb99": 0,
+          "0xb9a": 0
+        },
+        "actor_near": {
+          "10": [
+            296,
+            504,
+            2
+          ],
+          "11": [
+            56,
+            504,
+            2
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.11,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "offer"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1.0,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb96": 1,
+          "0xb97": 0,
+          "0xb98": 0,
+          "0xb99": 0,
+          "0xb9a": 0
+        },
+        "actor_near": {
+          "10": [
+            296,
+            504,
+            2
+          ],
+          "11": [
+            56,
+            504,
+            2
+          ],
+          "13": [
+            536,
+            488,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "shot": "after"
+    }
+  ]
+}

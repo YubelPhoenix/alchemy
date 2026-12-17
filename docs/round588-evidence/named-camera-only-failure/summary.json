@@ -1,0 +1,9 @@
+{
+  "build": "candidate",
+  "branch": "Named",
+  "ok": true,
+  "error": null,
+  "frames": 860,
+  "max_actor_step": 189.2578125,
+  "distinct_actor_positions": 2
+}

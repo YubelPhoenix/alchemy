@@ -25,7 +25,7 @@ def height(m, x, z): return sim.ground_at(m, x, z) // Q
 def test_seven_entrances_keep_their_place_and_height(town):
     m, seen = town; body = TABLES.split('sNorthroadEldermereEntrances[] = {')[1].split('SCENE_TABLE_END')[0]
     e = [tuple(map(int, v)) for v in re.findall(r'\{ (\d+), CONDITION_ALWAYS, (-?\d+), (-?\d+), (-?\d+),', body)]
-    assert e == [(1, 24, 0, 488), (2, 152, 32, 280), (3, 264, 32, 296), (4, 408, 32, 264), (5, 264, 0, 456), (6, 392, 0, 472), (7, 600, 0, 456)]
+    assert e == [(1, 24, 0, 488), (2, 152, 32, 280), (3, 264, 32, 296), (4, 408, 32, 264), (5, 264, 0, 456), (6, 408, 0, 472), (7, 600, 0, 456)]
     for i, x, y, z in e: assert (x // 16, z // 16) in seen and height(m, x, z) == y, i
 
 

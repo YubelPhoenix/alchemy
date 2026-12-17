@@ -14368,10 +14368,10 @@
       "id": "eldermere",
       "group": "Settlements",
       "name": "Eldermere — Varethia",
-      "last_known_pass": 587,
+      "last_known_pass": 588,
       "evidence_level": "diagnostic",
-      "known": "R218 installed town and six interiors (273–279), six residents, levy petition both branches; R219 door6 repaired and six reciprocal doors retested; R220 native inn and supply shop installed. Public entry unplaced.; R261 proposed icon anchor (8000, 4144), separate return (8040, 4144), existing indexed icon draft and static connected route. Not installed or approved; coordinate actor/entrance/marker capacity with Claude.; R475: 59 local ground cells in two low-crop fields, 236 map-local tiles, no palette/physics/actor/quest/geography changes. Native aisle/cross 14 steps, named/sealed 45 steps including repeat and Save/Continue from diagnostic prerequisites; 8/8 contact probes, 27 static Ashcol findings same locations, 27 host tests. No field interaction, animated crop/routine, artistic or natural acceptance; architecture and regional route remain open. docs/ashfall-round475-eldermere-fields.md; R480: recreated interrupted grain yard; two solid props, seven ground cells, resident wandering; 104 visible fence boundary cells, existing southern cliff and collision retained. Native 8/8 perimeter (four sides, four corners), 6/6 cardinal prop contacts; eight diagonal prop attempts unverified. Five native regression scenarios/66 steps, both petition Save/Continue, farmer 601 samples/445 distinct positions. Ashcol 29 findings (original north H4 run split, no new interior finding). No public access or artistic/natural acceptance. docs/ashfall-round480-eldermere-perimeter.md\nR484 static settlement audit: 7 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 29 exterior Ashcol candidates, 64 total. 7/7 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. docs/ashfall-round484-settlement-audit.md\nR488: 32px upper farm/residential terrace, three functional stairs, middle cottage and east crop plot rearranged, 469 raised reachable flat cells; seven entrance anchors, 23 native scenarios pass incl six reciprocal doors, eight perimeter tests, both petition Save/Continue, farmer and field movement. 53 host tests; Ashcol 68 vs 29 before, adjudication and artistic/old-save/earned/public access remain open. docs/ashfall-round488-eldermere-terrace.md\nR552: two farmhouses relocated with matching collision and door anchors; third 4×6 west farm, rerouted paths, one resident repositioned; all seven anchors and 870 strict reachable cells preserved. 15 candidate local scenarios, 2 byte-exact old-save migrations, 11 collision probes, 20 fixed native viewport seeds pass; 2 prior-ROM native saves as controls. 43 host tests after recovering exact sparse-checkout fixtures; 5 pixel-identical replay checkpoints, 225 frame-numbered samples. Ashcol 67 vs 68 historical candidates (not all adjudicated). Existing three stairs, six interiors and both petition outcomes retained. Straight terrace and lower architecture, more organic terrain, additional consequences, regional access and author approval remain open. docs/ashfall-round552-eldermere-composition.md\nR563: Claude authored approved 55×37 land, east/south expansion, bent ledge, animated stream/fall, bridge, woodland and ambient effects. GPT added one-time persisted layout guard (0xbe9) covering R552 and new 100-cell relocation mask. Native 15/15 seeded scenarios, six reciprocal doors, both existing petition outcomes and Save/Continue, four old-position repairs, two new-layout exact-position reloads, bridge crossing; 26 combined host tests and 1 C harness. Original actual older cartridges, services, all effect/perimeter/native load checks and natural/public access remain open. docs/ashfall-round563-reconciliation.md\nR587: explicit scene title override replaces inherited Imil label; native seeded lower-world arrival title visually verified. Underlying area ID unchanged. Native seeded gate-to-building and reciprocal exits 6/6 registered routes passed; author's visual-door report remains open, no terrain edit or natural acceptance. docs/ashfall-round587-varethia-titles-doors.md",
-      "next": "Preserve approved R563 land and one-time save migration. Finish native inn/shop and effect/VRAM/diagonal perimeter and genuine legacy save checks; expand existing R341 petition consequences and regional narrative. Coordinate public reciprocal access with Claude; no repeat architectural redesign.; R587 user-reported visual door audit: verify every visible/implied door and its actual approach, destination and reciprocal exit; seeded registered routes alone insufficient.",
+      "known": "R218 installed town and six interiors (273–279), six residents, levy petition both branches; R219 door6 repaired and six reciprocal doors retested; R220 native inn and supply shop installed. Public entry unplaced.; R261 proposed icon anchor (8000, 4144), separate return (8040, 4144), existing indexed icon draft and static connected route. Not installed or approved; coordinate actor/entrance/marker capacity with Claude.; R475: 59 local ground cells in two low-crop fields, 236 map-local tiles, no palette/physics/actor/quest/geography changes. Native aisle/cross 14 steps, named/sealed 45 steps including repeat and Save/Continue from diagnostic prerequisites; 8/8 contact probes, 27 static Ashcol findings same locations, 27 host tests. No field interaction, animated crop/routine, artistic or natural acceptance; architecture and regional route remain open. docs/ashfall-round475-eldermere-fields.md; R480: recreated interrupted grain yard; two solid props, seven ground cells, resident wandering; 104 visible fence boundary cells, existing southern cliff and collision retained. Native 8/8 perimeter (four sides, four corners), 6/6 cardinal prop contacts; eight diagonal prop attempts unverified. Five native regression scenarios/66 steps, both petition Save/Continue, farmer 601 samples/445 distinct positions. Ashcol 29 findings (original north H4 run split, no new interior finding). No public access or artistic/natural acceptance. docs/ashfall-round480-eldermere-perimeter.md\nR484 static settlement audit: 7 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 29 exterior Ashcol candidates, 64 total. 7/7 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. docs/ashfall-round484-settlement-audit.md\nR488: 32px upper farm/residential terrace, three functional stairs, middle cottage and east crop plot rearranged, 469 raised reachable flat cells; seven entrance anchors, 23 native scenarios pass incl six reciprocal doors, eight perimeter tests, both petition Save/Continue, farmer and field movement. 53 host tests; Ashcol 68 vs 29 before, adjudication and artistic/old-save/earned/public access remain open. docs/ashfall-round488-eldermere-terrace.md\nR552: two farmhouses relocated with matching collision and door anchors; third 4×6 west farm, rerouted paths, one resident repositioned; all seven anchors and 870 strict reachable cells preserved. 15 candidate local scenarios, 2 byte-exact old-save migrations, 11 collision probes, 20 fixed native viewport seeds pass; 2 prior-ROM native saves as controls. 43 host tests after recovering exact sparse-checkout fixtures; 5 pixel-identical replay checkpoints, 225 frame-numbered samples. Ashcol 67 vs 68 historical candidates (not all adjudicated). Existing three stairs, six interiors and both petition outcomes retained. Straight terrace and lower architecture, more organic terrain, additional consequences, regional access and author approval remain open. docs/ashfall-round552-eldermere-composition.md\nR563: Claude authored approved 55×37 land, east/south expansion, bent ledge, animated stream/fall, bridge, woodland and ambient effects. GPT added one-time persisted layout guard (0xbe9) covering R552 and new 100-cell relocation mask. Native 15/15 seeded scenarios, six reciprocal doors, both existing petition outcomes and Save/Continue, four old-position repairs, two new-layout exact-position reloads, bridge crossing; 26 combined host tests and 1 C harness. Original actual older cartridges, services, all effect/perimeter/native load checks and natural/public access remain open. docs/ashfall-round563-reconciliation.md\nR587: explicit scene title override replaces inherited Imil label; native seeded lower-world arrival title visually verified. Underlying area ID unchanged. Native seeded gate-to-building and reciprocal exits 6/6 registered routes passed; author's visual-door report remains open, no terrain edit or natural acceptance. docs/ashfall-round587-varethia-titles-doors.md\nR588: reproduced named/sealed NPC single-frame jumps (189/204 px); Eventforge camera staging and bounded walk segments reduce maximum to ~2 px/frame in final native replay, both choices persist on Save/Continue and repeat; fresh offer accept/decline pass. Reproduced centered shop door blockage, moved 2 threshold behaviors and corrected return 392→408, 6/6 registered gate-to-building round trips pass. 41 focused host tests pass, perimeter sweep deselected. Other implied doors, alternate approaches and natural acceptance remain open. docs/ashfall-round588-eldermere-defects.md",
+      "next": "Preserve approved R563 land and one-time save migration. Finish native inn/shop and effect/VRAM/diagonal perimeter and genuine legacy save checks; expand existing R341 petition consequences and regional narrative. Coordinate public reciprocal access with Claude; no repeat architectural redesign.; R587 user-reported visual door audit: verify every visible/implied door and its actual approach, destination and reciprocal exit; seeded registered routes alone insufficient. R588: shop threshold and petition movement repaired; verify other visible door alignments and alternate NPC approaches before expanding regional content.",
       "status": "open",
       "source": "docs/maritime-redevelopment/round218/README.md; docs/ashfall-round219-varethia.md; docs/ashfall-round220-varethia.md",
       "owner": "GPT",
@@ -14398,7 +14398,8 @@
           "evidence": [
             "docs/maritime-redevelopment/round218/README.md",
             "docs/ashfall-round219-varethia.md",
-            "docs/ashfall-round220-varethia.md"
+            "docs/ashfall-round220-varethia.md",
+            "docs/ashfall-round588-eldermere-defects.md"
           ]
         },
         {
@@ -14416,7 +14417,8 @@
             "docs/ashfall-round480-eldermere-perimeter.md",
             "docs/ashfall-round488-eldermere-terrace.md",
             "docs/ashfall-round552-eldermere-composition.md",
-            "docs/round563-evidence/summary.json"
+            "docs/round563-evidence/summary.json",
+            "docs/ashfall-round588-eldermere-defects.md"
           ]
         },
         {
@@ -14441,7 +14443,8 @@
             "docs/ashfall-round475-eldermere-fields.md",
             "docs/ashfall-round480-eldermere-perimeter.md",
             "docs/ashfall-round488-eldermere-terrace.md",
-            "docs/ashfall-round552-eldermere-composition.md"
+            "docs/ashfall-round552-eldermere-composition.md",
+            "docs/ashfall-round588-eldermere-defects.md"
           ]
         },
         {
@@ -14541,14 +14544,20 @@
           "round": 587,
           "who": "GPT",
           "change": "R587: explicit scene title override replaces inherited Imil label; native seeded lower-world arrival title visually verified. Underlying area ID unchanged. Native seeded gate-to-building and reciprocal exits 6/6 registered routes passed; author's visual-door report remains open, no terrain edit or natural acceptance. docs/ashfall-round587-varethia-titles-doors.md"
+        },
+        {
+          "date": "2026-12-16",
+          "round": 588,
+          "who": "GPT",
+          "change": "R588: reproduced named/sealed NPC single-frame jumps (189/204 px); Eventforge camera staging and bounded walk segments reduce maximum to ~2 px/frame in final native replay, both choices persist on Save/Continue and repeat; fresh offer accept/decline pass. Reproduced centered shop door blockage, moved 2 threshold behaviors and corrected return 392→408, 6/6 registered gate-to-building round trips pass. 41 focused host tests pass, perimeter sweep deselected. Other implied doors, alternate approaches and natural acceptance remain open. docs/ashfall-round588-eldermere-defects.md"
         }
       ],
       "regressions": [],
       "audit": {
         "audited_pass": 459,
         "classification": "partial",
-        "last_implementation_pass": 587,
-        "last_evidence_pass": 587,
+        "last_implementation_pass": 588,
+        "last_evidence_pass": 588,
         "last_text_pass": 459,
         "date_finding": "Round233 administrative registration, not substantive new development; see exact earlier source and report.",
         "blocked_by": [
@@ -14560,7 +14569,8 @@
           "docs/ashfall-round488-eldermere-terrace.md",
           "R552: two farmhouses relocated with matching collision and door anchors; third 4×6 west farm, rerouted paths, one resident repositioned; all seven anchors and 870 strict reachable cells preserved. 15 candidate local scenarios, 2 byte-exact old-save migrations, 11 collision probes, 20 fixed native viewport seeds pass; 2 prior-ROM native saves as controls. 43 host tests after recovering exact sparse-checkout fixtures; 5 pixel-identical replay checkpoints, 225 frame-numbered samples. Ashcol 67 vs 68 historical candidates (not all adjudicated). Existing three stairs, six interiors and both petition outcomes retained. Straight terrace and lower architecture, more organic terrain, additional consequences, regional access and author approval remain open. docs/ashfall-round552-eldermere-composition.md",
           "R563: Claude authored approved 55×37 land, east/south expansion, bent ledge, animated stream/fall, bridge, woodland and ambient effects. GPT added one-time persisted layout guard (0xbe9) covering R552 and new 100-cell relocation mask. Native 15/15 seeded scenarios, six reciprocal doors, both existing petition outcomes and Save/Continue, four old-position repairs, two new-layout exact-position reloads, bridge crossing; 26 combined host tests and 1 C harness. Original actual older cartridges, services, all effect/perimeter/native load checks and natural/public access remain open. docs/ashfall-round563-reconciliation.md",
-          "R587: explicit scene title override replaces inherited Imil label; native seeded lower-world arrival title visually verified. Underlying area ID unchanged. Native seeded gate-to-building and reciprocal exits 6/6 registered routes passed; author's visual-door report remains open, no terrain edit or natural acceptance. docs/ashfall-round587-varethia-titles-doors.md"
+          "R587: explicit scene title override replaces inherited Imil label; native seeded lower-world arrival title visually verified. Underlying area ID unchanged. Native seeded gate-to-building and reciprocal exits 6/6 registered routes passed; author's visual-door report remains open, no terrain edit or natural acceptance. docs/ashfall-round587-varethia-titles-doors.md",
+          "R588: reproduced named/sealed NPC single-frame jumps (189/204 px); Eventforge camera staging and bounded walk segments reduce maximum to ~2 px/frame in final native replay, both choices persist on Save/Continue and repeat; fresh offer accept/decline pass. Reproduced centered shop door blockage, moved 2 threshold behaviors and corrected return 392→408, 6/6 registered gate-to-building round trips pass. 41 focused host tests pass, perimeter sweep deselected. Other implied doors, alternate approaches and natural acceptance remain open. docs/ashfall-round588-eldermere-defects.md"
         ],
         "open_native_failures": [
           {
@@ -18320,6 +18330,13 @@
       ],
       "substantive": true,
       "pass": 587
+    },
+    {
+      "entries": [
+        "eldermere"
+      ],
+      "substantive": true,
+      "pass": 588
     }
   ],
   "pass_log_gaps": [
@@ -18486,7 +18503,7 @@
       "from": 378
     }
   ],
-  "working_pass": 587,
+  "working_pass": 588,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

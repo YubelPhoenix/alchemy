@@ -280,7 +280,7 @@ static struct SceneEntrance sNorthroadEldermereEntrances[] = {
 { 3, CONDITION_ALWAYS, 264, 32, 296, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 4, CONDITION_ALWAYS, 408, 32, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 5, CONDITION_ALWAYS, 264, 0, 456, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 6, CONDITION_ALWAYS, 392, 0, 472, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 408, 0, 472, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 7, CONDITION_ALWAYS, 600, 0, 456, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
