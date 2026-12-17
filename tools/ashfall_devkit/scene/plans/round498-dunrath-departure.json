@@ -1,6 +1,6 @@
 {
   "name": "Northroad_DunrathDeparture",
-  "doc": "At dusk or night the freed prisoner leaves the detention floor. Warder remains at post to cover departure and preserve reward eligibility.",
+  "doc": "Below Weyard the rescued prisoner can leave on request; on the surface he waits for dusk. Warder remains at post to cover departure and preserve reward eligibility.",
   "map": "Field_FabDunrathCitadelF3",
   "scene": "SceneId_NorthroadDunrathCitadelF3",
   "actors": [

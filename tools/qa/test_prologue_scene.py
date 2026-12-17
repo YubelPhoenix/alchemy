@@ -41,6 +41,17 @@ class PrologueScene(unittest.TestCase):
         battle = (TBS / 'src/battle/another_vale_battle.c').read_text()
         self.assertRegex(battle, r'gRandomSeed = seed;\s+SaveBlock_InitializeDefaultsFar\(\);')
 
+    def test_prologue_is_entered_only_after_confirmed_new_game(self):
+        screen = (TBS / 'src/menu/file_screen.c').read_text()
+        sequence = (TBS / 'src/overworld/overworld/sequence_manager.c').read_text()
+        entry = screen.split('if (v6 == 0) {', 2)[2].split('// Continue a file')[0]
+        self.assertIn('NameEntry_EditMemberName(v7)', entry)
+        self.assertIn('goto menu_top;', entry)
+        self.assertIn('gSaveBlock.sceneId = (s32)&SceneId_AnotherVale;', entry)
+        self.assertEqual(screen.count('&SceneId_AnotherVale'), 1)
+        self.assertNotIn('SceneId_AnotherVale', sequence)
+        self.assertIn('gSaveBlock.sceneId = (s32)&SceneId_Title;', sequence)
+
     def test_temporary_weapon_is_equipped_before_final_stat_calculation(self):
         battle = (TBS / "src/battle/another_vale_battle.c").read_text()
         prepare = battle.split("void AnotherVale_PrepareParty(void)")[1].split("void AnotherVale_RestoreNewGame(void)")[0]
