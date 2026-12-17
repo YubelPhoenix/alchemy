@@ -240,6 +240,18 @@ void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   if (!night) return;
   for (i = 0; i < 128; i++)
     palette[i] = AshfallClock_SunsetColor(palette[i], sunset[i], night[i], amount);
+  /* The grassland bitmap reserves these indices exclusively for its surface
+   * moon and stars. Restore each underlying sky colour below Weyard: the
+   * crystal roof is not a night sky. Keep terrain, effects and surface art. */
+  if (gSaveBlock.returnScene == (s16)(s32)&SceneId_LowerWorld &&
+      (u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop) {
+    palette[60] = palette[96];
+    palette[127] = palette[96];
+    palette[99] = palette[95];
+    palette[126] = palette[96];
+    palette[91] = palette[97];
+    palette[92] = palette[94];
+  }
 }
 /* One environment only until live spell and performance controls pass. */
 int AshfallBattle_GrasslandEligible(s32 resourceId) {

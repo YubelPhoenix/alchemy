@@ -203,21 +203,26 @@ class DayNight(unittest.TestCase):
         code=['typedef unsigned short u16; typedef short s16; typedef int s32;',
               '#define NULL ((void*)0)', '#define BATTLE_TYPE_NORMAL 0', '#define BATTLE_TYPE_SCRIPTED 3', '#define BATTLE_TYPE_NO_ESCAPE 2',
               '#include "ashfall_day_night.h"', '#include "night_backdrop_palettes.inc"',
-              'static char SceneId_WorldMap; static char otherScene;',
+              'static char SceneId_WorldMap; static char SceneId_LowerWorld; static char otherScene;',
               *['static char SceneId_'+n+';' for n in re.findall(r'&SceneId_(\w+)',HEADER.read_text())],
               'static struct {s16 returnScene; unsigned battleType,ashfallDayClock;} gSaveBlock;']
         code+=['static char ResourceId_'+name+';' for name in names]
         code+=[fn,'static char *resources[] = {'+', '.join('&ResourceId_'+name for name in names)+'};',
-               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
+               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:world==3?&SceneId_LowerWorld:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
         (p/'selector.c').write_text('\n'.join(code))
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]
         for i in range(len(names)):
-            for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600)]:
+            for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600),(3,0,10800),(3,0,75600),(3,0,70200),(3,3,75600),(3,2,75600)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
                 want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind==0 and phase==75600 else values
                 if i<len(table_names) and world and kind==0 and phase==70200: want=art.sunset_palette_for(table_names[i])
+                if world==3 and kind==0 and i<len(table_names):
+                    want=art.palette_for(table_names[i])[:]
+                    if table_names[i]=='grassland':
+                        from grassland_sky import CELESTIAL
+                        for slot,(base,_,_) in CELESTIAL.items(): want[slot]=want[base]
                 self.assertEqual(list(arr),want,(i,world,kind,phase))
     def test_all_backgrounds_accounted_for(self):
         self.assertEqual(set(art.BIOMES)|set(art.PROTECTED),{p.stem for p in art.ART.glob("*.png")})
