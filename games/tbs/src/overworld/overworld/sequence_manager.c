@@ -3,6 +3,7 @@
 // Part of overworld.c.
 
 #include "../overworld_internal.h"
+#include "ashfall_lower_world.h"
 
 // The scene overlay's exit table: a header word holding a scene id, then that
 // scene's exits, one packed word each (and a flag word after it when
@@ -188,8 +189,7 @@ void Scene_ReturnFromSequence(s32 result) {
     sceneId = gSaveBlock.defeatScene;
     entrance = gSaveBlock.defeatEntrance;
     if (sceneId == -1 && entrance == -1) {
-      gSaveBlock.sceneId = gSaveBlock.restartScene;
-      gSaveBlock.entrance = gSaveBlock.restartEntrance;
+      AshfallWorlds_Recover(gSaveBlock.returnScene);
     } else {
       if (sceneId != -1)
         gSaveBlock.sceneId = sceneId;

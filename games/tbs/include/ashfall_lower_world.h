@@ -31,6 +31,9 @@ void AshfallWorlds_Enter(void);
 /* Is the party below: on its World Map or in one of its towns? A scene that
  * joins the lower world is added to the list in field/ashfall_worlds.c. */
 int AshfallWorlds_IsBelow(void);
+/* Generic defeat/save recovery: preserve the surface sanctum and both ships. */
+void AshfallWorlds_Recover(s32 origin);
+void AshfallWorlds_ApplyRecoveryEntrance(void);
 /* The flag that holds the surface flag `flag`'s meaning where the party is. */
 int AshfallWorlds_NavalFlag(int flag);
 
@@ -42,4 +45,5 @@ enum LowerWorldPlace {
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_PLACE_COUNT
 };
 #define LOWER_WORLD_FROM_FIRST 200
+#define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + LOWER_PLACE_COUNT)
 #endif

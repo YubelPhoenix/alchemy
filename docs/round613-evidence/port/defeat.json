@@ -1,0 +1,29 @@
+{
+  "flags": {
+    "0xb13": 0,
+    "0xb14": 0,
+    "0xb15": 0,
+    "0xe99": 1,
+    "0xea0": 1,
+    "0xea1": 1,
+    "0xea2": 1,
+    "0xea3": 0,
+    "0xea4": 1
+  },
+  "scene": 314,
+  "entrance": 207,
+  "sequence_result": -1,
+  "frame": 4401,
+  "x": 7912.0,
+  "y": 0.0,
+  "z": 3928.0,
+  "facing": 32768,
+  "coins": 0,
+  "hpMax": 45,
+  "ppMax": 16,
+  "hp": 1,
+  "pp": 0,
+  "talk_actor": null,
+  "voice_sound": null,
+  "scripted_voice_sound": null
+}

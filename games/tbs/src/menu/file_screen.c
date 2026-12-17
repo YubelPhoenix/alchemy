@@ -1,3 +1,4 @@
+#include "ashfall_lower_world.h"
 /// @file
 /// The File Screen overlay: the Golden Sun logo, the start menu (new game,
 /// continue, copy and delete), the door to the Battle Arena and the transfer of
@@ -587,8 +588,7 @@ menu_top:;
       // A file whose saved destination is the title or file screen (it was
       // saved mid-transition) would resume on a black screen, so it resumes
       // at its restart point like a file from another build.
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
     } else if ((gKeysHeld & (KEY_L | KEY_START)) == (KEY_L | KEY_START)) {
       if (FileScreen_GetSaveRecoveryBlockMask() != 0) {
@@ -596,8 +596,7 @@ menu_top:;
                           FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_LOWER);
         goto menu_top;
       }
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
       GameFlag_Set(FLAG_SAVE_RESTARTED_AT_SANCTUM);
     } else if (state->playTime !=
@@ -620,8 +619,7 @@ menu_top:;
                           FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_LOWER);
         goto menu_top;
       }
-      state->sceneId = state->restartScene;
-      state->entrance = state->restartEntrance;
+      AshfallWorlds_Recover(state->sceneId);
       GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
       GameFlag_Set(FLAG_SAVE_RECOVERED_AT_SANCTUM);
     }

@@ -301,8 +301,7 @@ s32 SceneManager_Run(s32 entrance) {
               vitals = Unit_GetFar(gSaveBlock.leaderActorId);
               vitals->hp = 1;
               Unit_UpdateGauges(vitals);
-              gSaveBlock.sceneId = gSaveBlock.restartScene;
-              gSaveBlock.entrance = gSaveBlock.restartEntrance;
+              AshfallWorlds_Recover(gSaveBlock.sceneId);
               WorldMap_Unfreeze();
               result = EXIT_KEEP_DESTINATION;
               goto done;
@@ -613,6 +612,7 @@ void Scene_ApplyEntrance(void) {
     gSaveBlock.z = REGION_FIXED(entranceEntry->z);
     gSaveBlock.heading = entranceEntry->facing;
     gSaveBlock.layer = 0;
+    AshfallWorlds_ApplyRecoveryEntrance();
   }
 
   if (entranceEntry->cameraLeft != -1)

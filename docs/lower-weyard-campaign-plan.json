@@ -7,17 +7,85 @@
   "original_assignments_preserved": 72,
   "inventory": "docs/round612-evidence/geography-inventory.json",
   "gates": [
-    {"id":"LW-01","state":"open","scope":"Defeat recovery, exit/return and ship-state isolation","next":"Reachable stair-shore fallback, earned recovery point, both-world native controls"},
-    {"id":"LW-02","state":"open","scope":"Post-Venus descent and eventual pre-Jupiter return chronology","next":"Author/Claude review of story gates, existing saves and unchanged Venus ending"},
-    {"id":"LW-03","state":"open","scope":"Protected narrative and encounter-source audit","next":"Reconcile stale hashes with approved source history; no protected canon hash bypass"},
-    {"id":"LW-04","state":"open","scope":"Varethia six existing places and complete regional campaign","next":"Complete quests, two kings payoff, no-sun dialogue, icons, native encounters/recovery and natural review"},
-    {"id":"LW-05","state":"blocked_on_LW-04","scope":"Namaris playable vertical slice","next":"Approve local story, port, town, dungeon and consequence before terrain or scene allocation"},
-    {"id":"LW-06","state":"proposal_only","scope":"Zealandia regional story and locations","next":"Resolve Alderwatch reference, review two-island maritime setting"},
-    {"id":"LW-07","state":"proposal_only","scope":"Drowned Reach regional story and locations","next":"Identify safe island hubs and environmental gameplay"},
-    {"id":"LW-08","state":"proposal_only","scope":"Hollow Lands regional story and locations","next":"Distinguish stair access and emergency recovery from later regional unlock"},
-    {"id":"LW-09","state":"proposal_only","scope":"Obsidian Expanse regional story and locations","next":"Define frontier, abyss safety and late-game route"},
-    {"id":"LW-10","state":"proposal_only","scope":"Sunless Sea and isolated landmarks","next":"Select named sites after geography/ownership review; no forced content on every island"},
-    {"id":"LW-11","state":"open","scope":"Character chronology and new encounters","next":"Preserve prior outcomes and optional knowledge; no Jezera combat until art approval"},
-    {"id":"LW-12","state":"proposal_only","scope":"Final regional convergence conflict and surface return","next":"Approve mythology, endpoint and canon bridge before implementation"}
+    {
+      "id": "LW-01",
+      "state": "open",
+      "scope": "Defeat recovery, exit/return and ship-state isolation",
+      "next": "R613 seeded shore/Port Veylan/surface defeat and lower normal/stale-stamp Continue pass. Remaining hazard, beach, actual old-save, reboarding, victory/flee, scripted defeat, exit/return and natural verification open.",
+      "evidence": "docs/ashfall-round613-lower-world-recovery.md"
+    },
+    {
+      "id": "LW-02",
+      "state": "open",
+      "scope": "Post-Venus descent and eventual pre-Jupiter return chronology",
+      "next": "Author/Claude review of story gates, existing saves and unchanged Venus ending"
+    },
+    {
+      "id": "LW-03",
+      "state": "open",
+      "scope": "Protected narrative and encounter-source audit",
+      "next": "Reconcile stale hashes with approved source history; no protected canon hash bypass"
+    },
+    {
+      "id": "LW-04",
+      "state": "open",
+      "scope": "Varethia six existing places and complete regional campaign",
+      "next": "Complete quests, two kings payoff, no-sun dialogue, icons, native encounters/recovery and natural review"
+    },
+    {
+      "id": "LW-05",
+      "state": "blocked_on_LW-04",
+      "scope": "Namaris playable vertical slice",
+      "next": "Approve local story, port, town, dungeon and consequence before terrain or scene allocation"
+    },
+    {
+      "id": "LW-06",
+      "state": "proposal_only",
+      "scope": "Zealandia regional story and locations",
+      "next": "Resolve Alderwatch reference, review two-island maritime setting"
+    },
+    {
+      "id": "LW-07",
+      "state": "proposal_only",
+      "scope": "Drowned Reach regional story and locations",
+      "next": "Identify safe island hubs and environmental gameplay"
+    },
+    {
+      "id": "LW-08",
+      "state": "proposal_only",
+      "scope": "Hollow Lands regional story and locations",
+      "next": "Distinguish stair access and emergency recovery from later regional unlock"
+    },
+    {
+      "id": "LW-09",
+      "state": "proposal_only",
+      "scope": "Obsidian Expanse regional story and locations",
+      "next": "Define frontier, abyss safety and late-game route"
+    },
+    {
+      "id": "LW-10",
+      "state": "proposal_only",
+      "scope": "Sunless Sea and isolated landmarks",
+      "next": "Select named sites after geography/ownership review; no forced content on every island"
+    },
+    {
+      "id": "LW-11",
+      "state": "open",
+      "scope": "Character chronology and new encounters",
+      "next": "Preserve prior outcomes and optional knowledge; no Jezera combat until art approval"
+    },
+    {
+      "id": "LW-12",
+      "state": "proposal_only",
+      "scope": "Final regional convergence conflict and surface return",
+      "next": "Approve mythology, endpoint and canon bridge before implementation"
+    },
+    {
+      "id": "LW-13",
+      "state": "proposal_only",
+      "scope": "World Anchors and Unmooring: distinct monumental landmarks, mythology and consequences without a repeated activation quest",
+      "next": "Review provisional roles and local independent histories; approve names/origins/functions before scene or flag allocation",
+      "proposal": "docs/ashfall-round613-world-anchors-proposal.md"
+    }
   ]
 }

@@ -2,6 +2,10 @@
  * and menu banks have no room to spare. See include/ashfall_lower_world.h. */
 #include "types.h"
 #include "ashfall_lower_world.h"
+#include "ashfall_naval_pilot.h"
+#include "actor.h"
+#include "fixed_math.h"
+#include "scene_tables.h"
 #include "flags.h"
 #include "scene_ids.h"
 #include "save_block.h"
@@ -55,9 +59,8 @@ void AshfallWorlds_Enter(void) {
 
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
-int AshfallWorlds_IsBelow(void) {
-  s32 scene = gSaveBlock.sceneId;
-  if (ASHFALL_IN_LOWER_WORLD) return 1;
+static int IsBelowScene(s32 scene) {
+  if (scene == (s32)&SceneId_LowerWorld) return 1;
   /* Until the surface's Varethia is taken away the same towns stand in both
    * worlds: the flag says which of the two the party walked in from. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
@@ -65,6 +68,37 @@ int AshfallWorlds_IsBelow(void) {
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
 }
 #undef SCENES
+
+int AshfallWorlds_IsBelow(void) {
+  return IsBelowScene(gSaveBlock.sceneId);
+}
+
+/* Choose a recovery entrance using the origin, not the current battle or
+ * file-screen sequence. Do not overwrite the saved surface restart point. */
+void AshfallWorlds_Recover(s32 origin) {
+  if (IsBelowScene(origin)) {
+    gSaveBlock.sceneId = (s32)&SceneId_LowerWorld;
+    gSaveBlock.entrance = LOWER_WORLD_RECOVERY_ENTRANCE;
+    GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+  } else {
+    gSaveBlock.sceneId = gSaveBlock.restartScene;
+    gSaveBlock.entrance = gSaveBlock.restartEntrance;
+  }
+}
+
+/* The initial shore and each successfully recorded berth already have a
+ * walkable endpoint. Reuse it instead of teleporting the ship, or restoring
+ * a snapshot of a dead party at the loss location. No new discovery flags. */
+void AshfallWorlds_ApplyRecoveryEntrance(void) {
+  if (ASHFALL_IN_LOWER_WORLD &&
+      gSaveBlock.entrance == LOWER_WORLD_RECOVERY_ENTRANCE) {
+    gSaveBlock.x = NAVAL_PILOT_LAND_X * Q16_ONE;
+    gSaveBlock.z = NAVAL_PILOT_LAND_Z * Q16_ONE;
+    gSaveBlock.y = 0;
+    gSaveBlock.heading = NAVAL_PILOT_DOCK_HEADING;
+    gSaveBlock.layer = 0;
+  }
+}
 
 int AshfallWorlds_NavalFlag(int flag) {
   if (!AshfallWorlds_IsBelow())

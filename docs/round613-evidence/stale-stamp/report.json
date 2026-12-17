@@ -1,0 +1,35 @@
+{
+  "scenario": "R613 synthetic stale build stamp",
+  "rom_sha256": "7edb62a291e331c8fc9d0cab44fa500dc6fe06ff69f9dac9b3d231a0c8568623",
+  "elf_sha256": "ca39756ee8920a86795df73a5eedb2ce3e6b2d459b880638fddd03d374db4ab4",
+  "scenario_sha256": "84e8be5167ac8eff6a6cfe398aa0cce9414fa4374cf144c632168f58d4e04921",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": null,
+  "steps": [],
+  "ok": true,
+  "evidence": {
+    "start": "",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "status": "passed"
+}
