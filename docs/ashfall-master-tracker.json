@@ -16703,10 +16703,10 @@
       "id": "another-vale",
       "group": "Mandatory campaign",
       "name": "Another Vale \u2014 playable cinematic opening",
-      "last_known_pass": 602,
+      "last_known_pass": 607,
       "evidence_level": "diagnostic",
-      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter\u2019s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.\nR571: author-approved native TLA Doom Dragon sequence and temporary Aura series implemented; English build, native sequencer and three cast/bedroom routes pass. Exact TLA casting effects, audible audition and full isolation remain open. docs/ashfall-round571-prologue-music-healing.md\nR572: formation-scoped START skip in both battle command rows, cancel/confirm native verified. Four routes reach bedroom with identical SaveBlock, flags and scene snapshots; RNG/other isolation and replay remain open. docs/ashfall-round572-prologue-skip.md\nR573: author supersedes battle skip; remove R572 battle-only prompt and keep field skip. Native R572 pre-prompt capture is clean; prompt corrupts top of Wise One. Runtime restored to R571, 22 focused tests pass; rebuilt native proof pending. docs/ashfall-round573-field-only-skip.md\nR574: rebuilt R573, native START leaves command menu active and Wise One crop identical; full battle and field skip reach bedroom with matching persistent data. docs/ashfall-round574-combat-verification.md\nR575: author-identified half-closed middle phase replaced with existing open facing pose; automatic Meteor native replay open-eye snapshots throughout active battle, final closure and original bedroom passed, zero spoils; 15 focused tests, full build and overlay audit. Aja and Heart unchanged. docs/ashfall-round575-wise-one-open-eye.md\nR577: original five native directional views mapped to Wise One battle sprite; normal-input full opening and controlled 16-angle camera diagnostic passed. docs/ashfall-round577-wise-one-directions.md\nR578: native TLA Tisiphone Edge item/icon/stats and Vengeance multiplier/cadence implemented; native prologue three procs and original bedroom inventory restored; seeded Suhalla Ash Jenna proc with real damage. TBS canvas adaptation; Bilibin proc disabled pending balance, exact TLA cinematic, Vale and balance verification remain open. docs/ashfall-round578-tisiphone-vengeance.md\nR579: separate native actor-bound barrier, physical/Psynergy/Vengeance reactions, Meteor breakup; ordinary-input opening and separate cast pass, zero spoils; seeded Suhalla custom summary overwritten and retained as incomplete. No author acceptance. docs/ashfall-round579-wise-one-barrier.md\nR599: Shorter exploration deadline, shell phase cues, roof rumble, anonymous grammar, aftermath and voluntary ascent; full native fresh-cartridge route passed. docs/ashfall-round599-another-vale-polish.md\nR600: Preserved Claude arrival choreography; revised monument separation, native higher float, camera and Jenna facing. Matched before/after native samples, full replay, field skip and battle START regression passed; audio audition remains open. docs/ashfall-round600-wise-one-arrival.md\nR601: native persistent intact/fractured/critical shell loops, phase-preserving reactions and extended Meteor fragmentation; matched fresh-cartridge before/after replay and one native physical contact trace passed. Remaining comprehensive animation, environment, audio and isolation checks open. docs/ashfall-round601-barrier-progression.md\nR602: visible formation-only grey native debris hazard with six native waves and cleanup; revised silent aftermath and plea; full fresh-cartridge replay to bedroom and matching flash; docs/ashfall-round602-environment.md",
-      "next": "R578 Tisiphone Edge/Vengeance candidate native tested; exact TLA cinematic parity, single multiplier, full isolation and author visual review remain open; retain mandatory Meteor/barrier. Title replay, existing-save Continue/flash and RNG isolation, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure remain open. No battle skip or idle blink requirement. R600: voluntary departure and arrival staging now implemented and native-tested; remaining review includes audible audition, visual roof hazard and barrier polish, natural acceptance, existing-save replay and comprehensive isolation. R601: phase-specific shell verified; continue visual hazard and departure presentation, comprehensive attack checks and existing open acceptance. R602: visual rubble and aftermath candidate native-tested; bespoke roof/fire/smoke polish, audible and all-angle verification, ordinary battle regression and isolation remain open.",
+      "known": "R564: approved new scope; independent C phase controller host-tested and original ARM compiled; no production runtime link or native proof. All Claude renderer/architecture ownership preserved. docs/ashfall-round564-another-vale.md\nR565: Claude supplied Wise One battle rendering prototype integrated into linked English ROM; prologue runtime, native renderer acceptance and state isolation remain open.\nR568: Claude supplied playable runtime and new-game flow; integrated and full English build plus two fresh-cartridge ordinary-input native diagnostic routes reach original bedroom. Forced summon, battle skip, replay, independent save isolation, music and author acceptance remain open. docs/ashfall-round568-prologue-integration.md\nR569: ordinary target outcomes absorbed, Meteor offered by turn six and dispatched automatically on turn nine; ordinary-input fresh-cartridge diagnostic reaches aftermath and bedroom with zero recorded spoils. Eye closure shown; voluntary departure, pressure-based acceleration, manual summon, HP-zero, ordinary battle controls, isolation, skip/replay and music remain open. docs/ashfall-round569-forced-summon.md\nR570: prologue-specific Hunter\u2019s Sword loadout and matching native Lost Age blade layer; source and inventory restoration checks. See docs/ashfall-round570-jenna-weapon.md for scope and native results.\nR571: author-approved native TLA Doom Dragon sequence and temporary Aura series implemented; English build, native sequencer and three cast/bedroom routes pass. Exact TLA casting effects, audible audition and full isolation remain open. docs/ashfall-round571-prologue-music-healing.md\nR572: formation-scoped START skip in both battle command rows, cancel/confirm native verified. Four routes reach bedroom with identical SaveBlock, flags and scene snapshots; RNG/other isolation and replay remain open. docs/ashfall-round572-prologue-skip.md\nR573: author supersedes battle skip; remove R572 battle-only prompt and keep field skip. Native R572 pre-prompt capture is clean; prompt corrupts top of Wise One. Runtime restored to R571, 22 focused tests pass; rebuilt native proof pending. docs/ashfall-round573-field-only-skip.md\nR574: rebuilt R573, native START leaves command menu active and Wise One crop identical; full battle and field skip reach bedroom with matching persistent data. docs/ashfall-round574-combat-verification.md\nR575: author-identified half-closed middle phase replaced with existing open facing pose; automatic Meteor native replay open-eye snapshots throughout active battle, final closure and original bedroom passed, zero spoils; 15 focused tests, full build and overlay audit. Aja and Heart unchanged. docs/ashfall-round575-wise-one-open-eye.md\nR577: original five native directional views mapped to Wise One battle sprite; normal-input full opening and controlled 16-angle camera diagnostic passed. docs/ashfall-round577-wise-one-directions.md\nR578: native TLA Tisiphone Edge item/icon/stats and Vengeance multiplier/cadence implemented; native prologue three procs and original bedroom inventory restored; seeded Suhalla Ash Jenna proc with real damage. TBS canvas adaptation; Bilibin proc disabled pending balance, exact TLA cinematic, Vale and balance verification remain open. docs/ashfall-round578-tisiphone-vengeance.md\nR579: separate native actor-bound barrier, physical/Psynergy/Vengeance reactions, Meteor breakup; ordinary-input opening and separate cast pass, zero spoils; seeded Suhalla custom summary overwritten and retained as incomplete. No author acceptance. docs/ashfall-round579-wise-one-barrier.md\nR599: Shorter exploration deadline, shell phase cues, roof rumble, anonymous grammar, aftermath and voluntary ascent; full native fresh-cartridge route passed. docs/ashfall-round599-another-vale-polish.md\nR600: Preserved Claude arrival choreography; revised monument separation, native higher float, camera and Jenna facing. Matched before/after native samples, full replay, field skip and battle START regression passed; audio audition remains open. docs/ashfall-round600-wise-one-arrival.md\nR601: native persistent intact/fractured/critical shell loops, phase-preserving reactions and extended Meteor fragmentation; matched fresh-cartridge before/after replay and one native physical contact trace passed. Remaining comprehensive animation, environment, audio and isolation checks open. docs/ashfall-round601-barrier-progression.md\nR602: visible formation-only grey native debris hazard with six native waves and cleanup; revised silent aftermath and plea; full fresh-cartridge replay to bedroom and matching flash; docs/ashfall-round602-environment.md\nR607: native impact-specific grey dust puffs, staggered rock cleanup, eased 80-frame Wise One departure; six waves and full opening, field skip and battle START regression verified. No author acceptance. docs/ashfall-round607-impact-and-departure.md",
+      "next": "R578 Tisiphone Edge/Vengeance candidate native tested; exact TLA cinematic parity, single multiplier, full isolation and author visual review remain open; retain mandatory Meteor/barrier. Title replay, existing-save Continue/flash and RNG isolation, exact TLA Aura effects, audible audition, manual Meteor and cinematic departure remain open. No battle skip or idle blink requirement. R600: voluntary departure and arrival staging now implemented and native-tested; remaining review includes audible audition, visual roof hazard and barrier polish, natural acceptance, existing-save replay and comprehensive isolation. R601: phase-specific shell verified; continue visual hazard and departure presentation, comprehensive attack checks and existing open acceptance. R602: visual rubble and aftermath candidate native-tested; bespoke roof/fire/smoke polish, audible and all-angle verification, ordinary battle regression and isolation remain open. R607: impact and eased departure native candidate verified; full audiovisual review, ordinary battle regression, manual Meteor/HP-zero and full state isolation remain open.",
       "status": "open",
       "source": "docs/ashfall-round564-another-vale.md",
       "owner": "GPT",
@@ -16714,7 +16714,7 @@
         "Claude"
       ],
       "scheduling_status": "active",
-      "scheduling_next": "R602: visual hazard and aftermath verified on native diagnostic replay; continue attack and audiovisual polish, ordinary battle regression and isolation; author acceptance pending.",
+      "scheduling_next": "R607: impact and departure refinements verified in native replay; resume balanced rotation with character story encounters and Mournhollow, retain audiovisual, isolation and acceptance tasks.",
       "development": {
         "state": "active",
         "since": "2026-12-16",
@@ -16760,7 +16760,10 @@
             "docs/round601-evidence/motion-trace.json",
             "docs/ashfall-round602-environment.md",
             "docs/round602-evidence/full-opening.json",
-            "docs/round602-evidence/debris.png"
+            "docs/round602-evidence/debris.png",
+            "docs/ashfall-round607-impact-and-departure.md",
+            "docs/round607-evidence/full-opening.json",
+            "docs/round607-evidence/impact-review.png"
           ]
         },
         {
@@ -16774,7 +16777,9 @@
             "docs/round572-evidence/native-skip.png",
             "docs/ashfall-round574-combat-verification.md",
             "docs/round574-evidence/report.json",
-            "docs/round574-evidence/after-start.png"
+            "docs/round574-evidence/after-start.png",
+            "docs/ashfall-round607-impact-and-departure.md",
+            "docs/round607-evidence/skip-report.json"
           ]
         },
         {
@@ -16798,7 +16803,9 @@
             "docs/round600-evidence/host.log",
             "docs/ashfall-round602-environment.md",
             "docs/round602-evidence/full-opening.json",
-            "docs/round602-evidence/aftermath.png"
+            "docs/round602-evidence/aftermath.png",
+            "docs/ashfall-round607-impact-and-departure.md",
+            "docs/round607-evidence/skip-report.json"
           ]
         },
         {
@@ -16826,7 +16833,10 @@
             "docs/round601-evidence/motion-trace.json",
             "docs/ashfall-round602-environment.md",
             "docs/round602-evidence/full-opening.json",
-            "docs/round602-evidence/debris.png"
+            "docs/round602-evidence/debris.png",
+            "docs/ashfall-round607-impact-and-departure.md",
+            "docs/round607-evidence/full-opening.json",
+            "docs/round607-evidence/impact-review.png"
           ]
         },
         {
@@ -16865,7 +16875,10 @@
             "docs/ashfall-round601-barrier-progression.md",
             "docs/round601-evidence/full-opening.json",
             "docs/round601-evidence/comparison.png",
-            "docs/round601-evidence/motion-trace.json"
+            "docs/round601-evidence/motion-trace.json",
+            "docs/ashfall-round607-impact-and-departure.md",
+            "docs/round607-evidence/full-opening.json",
+            "docs/round607-evidence/impact-review.png"
           ]
         },
         {
@@ -17022,14 +17035,20 @@
           "round": 602,
           "who": "GPT",
           "change": "R602: native grey debris actors fall, settle and release in six waves; roof text timing and silent aftermath refined. Full replay passed, no spoils, unchanged flash; docs/ashfall-round602-environment.md"
+        },
+        {
+          "date": "2026-12-17",
+          "round": 607,
+          "who": "GPT",
+          "change": "R607: native impact-specific grey dust puffs, staggered rock cleanup, eased 80-frame Wise One departure; six waves and full opening, field skip and battle START regression verified. No author acceptance. docs/ashfall-round607-impact-and-departure.md"
         }
       ],
       "regressions": [],
       "audit": {
         "audited_pass": 577,
         "classification": "partial",
-        "last_implementation_pass": 602,
-        "last_evidence_pass": 602,
+        "last_implementation_pass": 607,
+        "last_evidence_pass": 607,
         "last_text_pass": 602,
         "blocked_by": [],
         "findings": [
@@ -17048,7 +17067,8 @@
           "docs/ashfall-round599-another-vale-polish.md",
           "docs/ashfall-round600-wise-one-arrival.md",
           "docs/ashfall-round601-barrier-progression.md",
-          "docs/ashfall-round602-environment.md"
+          "docs/ashfall-round602-environment.md",
+          "docs/ashfall-round607-impact-and-departure.md"
         ],
         "open_native_failures": []
       }
@@ -18746,6 +18766,13 @@
       ],
       "substantive": true,
       "pass": 606
+    },
+    {
+      "pass": 607,
+      "entries": [
+        "another-vale"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -18912,7 +18939,7 @@
       "from": 378
     }
   ],
-  "working_pass": 606,
+  "working_pass": 607,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

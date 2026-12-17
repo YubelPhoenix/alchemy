@@ -24,7 +24,9 @@
 #define ROOF_DAMAGE_PERCENT 12
 #define ROOF_CHUNKS 3
 #define ROOF_FALL_FRAMES 22
-#define ROOF_SETTLE_FRAMES 12
+#define ROOF_SHAKE_FRAMES 12
+#define ROOF_SETTLE_FRAMES 22
+#define ROOF_CLEAR_FRAME 7
 #define ROOF_START_HEIGHT 80
 #define ROOF_SHAKE_YAW 0x100
 /// The low bits count completed rounds; the high bit records the final
@@ -38,7 +40,8 @@
 #define MARS_DJINN_COUNT 4
 #define DEPARTURE_HOLD_FRAMES 36
 #define DEPARTURE_RISE_FRAMES 80
-#define DEPARTURE_SPEED 0x20000
+#define DEPARTURE_START_SPEED (Q16_ONE / 2)
+#define DEPARTURE_SPEED_GAIN (3 * Q16_ONE)
 #define BARRIER_BENDING_REACTION_OFFSET 3
 #define BARRIER_CRITICAL_REACTION_OFFSET 5
 
@@ -162,13 +165,19 @@ s32 AnotherVale_Finished(void) {
     Sound_PlaySongFar(MUS_SILENCE);
     if (actor != NULL) {
       s32 i;
+      s32 startHeight;
       Actor_SelectAnimationFar(actor, WISE_ONE_POSE_EYE_CLOSES);
       WaitFrames(DEPARTURE_HOLD_FRAMES);
       // Voluntary ascent, not a damage flash or defeated-enemy dissolve.
       actor->frozen = 1;
       actor->velocityX = actor->velocityY = actor->velocityZ = 0;
+      startHeight = actor->y.fixed;
       for (i = 0; i < DEPARTURE_RISE_FRAMES; i++) {
-        actor->y.fixed += DEPARTURE_SPEED;
+        // Begin gently, then accelerate continuously. The summed displacement
+        // remains exactly 160 pixels over the original 80 frames.
+        actor->y.fixed = startHeight + (i + 1) * DEPARTURE_START_SPEED +
+            i * (i + 1) * (DEPARTURE_SPEED_GAIN / 2) /
+                (DEPARTURE_RISE_FRAMES - 1);
         WaitFrames(1);
       }
       Actor_SetSpriteColorFar(actor, SPRITE_COLOR_HIDDEN);
@@ -186,6 +195,7 @@ static void AnotherVale_RoofCollapse(void) {
   static const s8 offsetsZ[ROOF_CHUNKS] = {0, 8, -8};
   struct BattleObject *object = BattleObject_Get(JENNA);
   struct Actor *debris[ROOF_CHUNKS];
+  struct Actor *dust[ROOF_CHUNKS];
   struct BattleCamera *camera = HEAP_SLOT_BLOCK(HEAP_SLOT_CAMERA);
   u16 originalYaw = camera->yaw;
   s32 i, frame, height, elapsed;
@@ -200,6 +210,7 @@ static void AnotherVale_RoofCollapse(void) {
   }
   WaitFrames(8);
   for (i = 0; i < ROOF_CHUNKS; i++) {
+    dust[i] = NULL;
     debris[i] = Actor_CreateFar(SPRITE_ROCK,
         object->actor->x.fixed + offsetsX[i] * Q16_ONE,
         ROOF_START_HEIGHT * Q16_ONE,
@@ -225,20 +236,43 @@ static void AnotherVale_RoofCollapse(void) {
       height = ROOF_START_HEIGHT - elapsed * elapsed * ROOF_START_HEIGHT /
           (ROOF_FALL_FRAMES * ROOF_FALL_FRAMES);
       debris[i]->y.fixed = height * Q16_ONE;
+      if (frame == ROOF_FALL_FRAMES + i * 2) {
+        dust[i] = Actor_CreateFar(SPRITE_DUST_PUFF, debris[i]->x.fixed, 0,
+            debris[i]->z.fixed);
+        if (dust[i] != NULL) {
+          dust[i]->frozen = 1;
+          dust[i]->velocityX = dust[i]->velocityY = dust[i]->velocityZ = 0;
+          dust[i]->scaleX = dust[i]->scaleY = 3 * Q16_ONE / 2;
+          Actor_SetSpriteFlagsFar(dust[i], 0);
+          Actor_SelectAnimationFar(dust[i], 1);
+          Actor_SetSpriteColorFar(dust[i], SPRITE_COLOR_GREY);
+        }
+      }
     }
     if (frame == ROOF_FALL_FRAMES)
       Sound_PlaySongFar(SE_CRASH);
     WaitFrames(1);
   }
   for (frame = 0; frame < ROOF_SETTLE_FRAMES; frame++) {
-    s32 shake = ROOF_SHAKE_YAW * (ROOF_SETTLE_FRAMES - frame) / ROOF_SETTLE_FRAMES;
+    s32 shake = frame < ROOF_SHAKE_FRAMES
+        ? ROOF_SHAKE_YAW * (ROOF_SHAKE_FRAMES - frame) / ROOF_SHAKE_FRAMES : 0;
     camera->yaw = originalYaw + ((frame & 1) ? -shake : shake);
     for (i = 0; i < ROOF_CHUNKS; i++) {
+      if (dust[i] != NULL) {
+        // Let the native puff disperse away from its own impact point.
+        dust[i]->x.fixed += offsetsX[i] * (Q16_ONE / 32);
+        dust[i]->z.fixed += offsetsZ[i] * (Q16_ONE / 32);
+      }
       if (debris[i] == NULL)
         continue;
-      // Small fragments spread out as they settle, without touching any unit.
+      // Settle under the dust; clear the rocks individually rather than
+      // deleting all three in the same frame. Keep the allocation fallback.
       debris[i]->x.fixed += offsetsX[i] * (Q16_ONE / 16);
       debris[i]->z.fixed += offsetsZ[i] * (Q16_ONE / 16);
+      if (dust[i] != NULL && frame == ROOF_CLEAR_FRAME + i * 2) {
+        Actor_ReleaseFar(debris[i]);
+        debris[i] = NULL;
+      }
     }
     WaitFrames(1);
   }
@@ -246,6 +280,8 @@ static void AnotherVale_RoofCollapse(void) {
   for (i = 0; i < ROOF_CHUNKS; i++) {
     if (debris[i] != NULL)
       Actor_ReleaseFar(debris[i]);
+    if (dust[i] != NULL)
+      Actor_ReleaseFar(dust[i]);
   }
 }
 
