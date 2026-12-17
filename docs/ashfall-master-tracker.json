@@ -18926,6 +18926,15 @@
       ],
       "substantive": false,
       "pass": 616
+    },
+    {
+      "entries": [
+        "maritime-e4",
+        "maritime-e5",
+        "maritime-e6"
+      ],
+      "substantive": false,
+      "pass": 617
     }
   ],
   "pass_log_gaps": [
@@ -19092,7 +19101,7 @@
       "from": 378
     }
   ],
-  "working_pass": 616,
+  "working_pass": 617,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

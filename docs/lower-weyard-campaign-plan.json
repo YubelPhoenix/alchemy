@@ -11,7 +11,7 @@
       "id": "LW-01",
       "state": "open",
       "scope": "Defeat recovery, exit/return and ship-state isolation",
-      "next": "R613 seeded shore/Port Veylan/surface defeat and lower normal/stale-stamp Continue pass. Remaining hazard, beach, actual old-save, reboarding, victory/flee, scripted defeat, exit/return and natural verification open.",
+      "next": "R613 seeded shore/Port Veylan/surface defeat and lower normal/stale-stamp Continue pass. Remaining hazard, beach, actual old-save, reboarding, victory/flee, scripted defeat, exit/return and natural verification open. R617 discovered Varethia-only beach serialization window; coordinate lower-only versioned berth/landing extension and legacy migration before other regional landings. No change yet.",
       "evidence": "docs/ashfall-round613-lower-world-recovery.md"
     },
     {
@@ -33,43 +33,43 @@
       "id": "LW-04",
       "state": "open",
       "scope": "Varethia six existing places and complete regional campaign",
-      "next": "Complete quests, two kings payoff, no-sun dialogue, icons, native encounters/recovery and natural review"
+      "next": "Complete quests, two kings payoff, no-sun dialogue, icons, native encounters/recovery and natural review. R617 all six return pads statically clear and connected; native reciprocal tests still required. Coordinate northern offshore/coast work with Claude."
     },
     {
       "id": "LW-05",
       "state": "blocked_on_LW-04",
       "scope": "Namaris playable vertical slice",
-      "next": "Approve local story, port, town, dungeon and consequence before terrain or scene allocation"
+      "next": "Approve local story, port, town, dungeon and consequence before terrain or scene allocation. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-06",
       "state": "proposal_only",
       "scope": "Zealandia regional story and locations",
-      "next": "Resolve Alderwatch reference, review two-island maritime setting"
+      "next": "Resolve Alderwatch reference, review two-island maritime setting. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-07",
       "state": "proposal_only",
       "scope": "Drowned Reach regional story and locations",
-      "next": "Identify safe island hubs and environmental gameplay"
+      "next": "Identify safe island hubs and environmental gameplay. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-08",
       "state": "proposal_only",
       "scope": "Hollow Lands regional story and locations",
-      "next": "Distinguish stair access and emergency recovery from later regional unlock"
+      "next": "Distinguish stair access and emergency recovery from later regional unlock. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-09",
       "state": "proposal_only",
       "scope": "Obsidian Expanse regional story and locations",
-      "next": "Define frontier, abyss safety and late-game route"
+      "next": "Define frontier, abyss safety and late-game route. R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-10",
       "state": "proposal_only",
       "scope": "Sunless Sea and isolated landmarks",
-      "next": "Select named sites after geography/ownership review; no forced content on every island"
+      "next": "Select named sites after geography/ownership review; no forced content on every island R617 full geography audit available; regional access depends on reviewed lower-only beach/berth solution."
     },
     {
       "id": "LW-11",
@@ -98,5 +98,12 @@
     "source": "https://www.reddit.com/r/GoldenSun/comments/1ymqiz9/golden_sun_rom_hack_the_world_at_the_bottom_of/",
     "status": "design_input_not_approval",
     "reviewed_round": 616
+  },
+  "geography_audit": {
+    "round": 617,
+    "report": "docs/ashfall-round617-lower-weyard-geography.md",
+    "inventory": "docs/round617-evidence/geography-audit.json.gz",
+    "map": "docs/round617-evidence/navigation-audit.png",
+    "status": "static_only_no_allocation"
   }
 }
