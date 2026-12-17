@@ -1,0 +1,745 @@
+{
+  "scenario": "EldermereIn03",
+  "rom_sha256": "548e434891e20927879ae4cd0cf8dd1789ab8299f9e22aadd2bf8f4626612ad8",
+  "elf_sha256": "e17287ab030fa0afe06b55e35b86036fac9356b819f473fc285443f5e21c7873",
+  "scenario_sha256": "bd89b9cfd2babcb5987a5debd4637e482ec27412f9317ca9eeb250e2daec2793",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadEldermere",
+    "entrance": 1,
+    "xz": [
+      24,
+      488
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere",
+          "near": [
+            24,
+            488,
+            8
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 629,
+        "x": 24.0,
+        "y": 0.0,
+        "z": 488.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          408,
+          264
+        ],
+        "map": "Field_FabEldermere",
+        "avoid": [],
+        "avoid_behaviors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "tol": 3,
+        "budget": 35,
+        "expect_scene": "SceneId_NorthroadEldermere"
+      },
+      "route": {
+        "cells": 39,
+        "waypoints": [
+          [
+            312,
+            488
+          ],
+          [
+            312,
+            328
+          ],
+          [
+            344,
+            328
+          ],
+          [
+            344,
+            296
+          ],
+          [
+            408,
+            296
+          ],
+          [
+            408,
+            264
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1838,
+        "x": 405.5482177734375,
+        "y": 32.0,
+        "z": 266.1344299316406,
+        "facing": 57344,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "trace": [
+        [
+          288,
+          24,
+          488
+        ],
+        [
+          288,
+          59,
+          488
+        ],
+        [
+          288,
+          93,
+          488
+        ],
+        [
+          288,
+          128,
+          488
+        ],
+        [
+          288,
+          162,
+          488
+        ],
+        [
+          288,
+          197,
+          488
+        ],
+        [
+          288,
+          231,
+          488
+        ],
+        [
+          288,
+          266,
+          488
+        ],
+        [
+          288,
+          299,
+          488
+        ],
+        [
+          288,
+          307,
+          488
+        ],
+        [
+          288,
+          307,
+          488
+        ],
+        [
+          288,
+          307,
+          453
+        ],
+        [
+          288,
+          307,
+          419
+        ],
+        [
+          288,
+          307,
+          384
+        ],
+        [
+          288,
+          307,
+          350
+        ],
+        [
+          288,
+          307,
+          335
+        ],
+        [
+          288,
+          307,
+          332
+        ],
+        [
+          288,
+          307,
+          332
+        ],
+        [
+          288,
+          333,
+          330
+        ],
+        [
+          288,
+          340,
+          330
+        ],
+        [
+          288,
+          340,
+          330
+        ],
+        [
+          288,
+          340,
+          311
+        ],
+        [
+          288,
+          340,
+          306
+        ],
+        [
+          288,
+          340,
+          303
+        ],
+        [
+          288,
+          340,
+          301
+        ],
+        [
+          288,
+          340,
+          301
+        ],
+        [
+          288,
+          345,
+          302
+        ],
+        [
+          288,
+          345,
+          302
+        ],
+        [
+          288,
+          345,
+          302
+        ],
+        [
+          288,
+          345,
+          302
+        ],
+        [
+          288,
+          345,
+          302
+        ],
+        [
+          288,
+          345,
+          294
+        ],
+        [
+          288,
+          379,
+          294
+        ],
+        [
+          288,
+          399,
+          294
+        ],
+        [
+          288,
+          405,
+          294
+        ],
+        [
+          288,
+          405,
+          294
+        ],
+        [
+          288,
+          405,
+          273
+        ],
+        [
+          288,
+          405,
+          268
+        ],
+        [
+          288,
+          405,
+          266
+        ],
+        [
+          288,
+          406,
+          266
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "UP",
+        "hold": 0.55,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermereIn03",
+          "near": [
+            200,
+            200,
+            10
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 291,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 1935,
+        "x": 200.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "inside"
+      },
+      "file": "inside.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.55,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadEldermere",
+          "near": [
+            408,
+            264,
+            12
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 288,
+        "entrance": 4,
+        "sequence_result": 0,
+        "frame": 2032,
+        "x": 408.0,
+        "y": 32.0,
+        "z": 264.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "returned"
+      },
+      "file": "returned.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 288,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 581,
+    "x": 24.0,
+    "y": 0.0,
+    "z": 488.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 1999,
+    "ppMax": 108,
+    "hp": 1999,
+    "pp": 108,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 288,
+      "entrance": 4,
+      "sequence_result": 0,
+      "frame": 2032,
+      "x": 408.0,
+      "y": 32.0,
+      "z": 264.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "609e317bcc4d12a341fa6e63b247ffc907908aa1cad5f5fff9081ec4fff27a29",
+    "inputs": 104
+  }
+}
