@@ -1,0 +1,32 @@
+{
+  "base": "49b4ae91ef496beeb108a9ecc349a6c8ecf7805f",
+  "rom_sha256": "a53ea553ae61b2271e6343e02a5f7d9b1affc81fb9a9c11a5f5655a72da0554d",
+  "elf_sha256": "1c2da67c5ed871a81f8c413bffb6f91ab5b2a1bf17ac27f4b5f4ec6197a5cd6b",
+  "size_before": [
+    48,
+    40
+  ],
+  "size_after": [
+    64,
+    40
+  ],
+  "new_walkable_cells": 169,
+  "old_walkable_lost": 0,
+  "locked_old_cells": 1888,
+  "native_steps": 105,
+  "native_scenarios": 2,
+  "native_save_reloads": 2,
+  "native_wall_contacts": 4,
+  "host_live_tests": 11,
+  "legacy_host_failures": 5,
+  "legacy_failures_reproduced_on_R621": true,
+  "ashcol_existing_findings": 4,
+  "ashcol_new_findings": 0,
+  "film": {
+    "samples": 99,
+    "rgb_exact": 5,
+    "stride": 8,
+    "rom_sha256": "a53ea553ae61b2271e6343e02a5f7d9b1affc81fb9a9c11a5f5655a72da0554d"
+  },
+  "scope": "Eastern burial court architecture, native traversal and original rites regression. No new guardian/puzzle/reward/story, no shared allocations or prologue edits; synthetic seeded party; author visual/natural approval pending."
+}
