@@ -759,7 +759,8 @@ enum SpriteId {
   /// Animated Garoh villager, not used in Vale or the retired watcher storyline.
   SPRITE_TLA_GAROH_VILLAGER = 0x1f2,
   SPRITE_MOONLIGHT_VILLAGER = 0x1c1,
-  SPRITE_MOONLIGHT_BURGUNDY = 0x1f3
+  SPRITE_MOONLIGHT_BURGUNDY = 0x1f3,
+  SPRITE_JEZERA_UNVEILED = 515
 };
 
 /// SPRITE_STUMP's animations beyond its standing frame (spr_212.tsv).

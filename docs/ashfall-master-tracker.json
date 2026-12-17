@@ -14167,11 +14167,11 @@
       "group": "Settlements",
       "owner": "Claude",
       "workstream": "existing_content_completion",
-      "last_known_pass": 562,
+      "last_known_pass": 597,
       "evidence_level": "diagnostic",
       "status": "open",
       "scheduling_status": "claude_owned",
-      "known": "Previously untracked assignment recovered from postmerge tracker: Claude exterior, atmosphere and smooth fog; GPT Jezera; preserve inhabitants/lore.\nR484 static settlement audit: 10 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 143 exterior Ashcol candidates, 180 total. 7/7 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. Ordinary interior edge cells require individual review: fab_moonlightmeeting 2, fab_nythera_access 4, fab_nythera_reflection 4, fab_nythera_spillway 4, fab_nythera_receiver 2. Read-only findings for Claude coordination; no reserved edits. docs/ashfall-round484-settlement-audit.md; R552 preflight: candidate 3 timing test held at Claude request pending candidate 4 Jezera red flash, recoil and persistent nonlethal HP damage; no integration. docs/round552-evidence/claude-coordination.md.\nR557 author-authorized integration of Claude candidate 5 and dedicated resource 0x557, 10 stable scene IDs; full ROM and overlay checks pass. Northroad 9468 B free, Nythera 26416 B free. 49/51 candidate diagnostics pass; 2 ungated historical exits reproduce on R556. Isaac 45->36 HP, 1HP/0HP controls and damage Save/Continue pass. Display red flash follows HP update by 2 replay frames; native audio and matched prior candidate timing remain unverified. No natural complete facility run or final author visual acceptance. docs/ashfall-round557-nythera-overlay.md.\nR562 open candidate: uncommitted story preserved; Claude stair-fix applied. Intermediate candidate native seeded first-arrival replay passed. Full stair/bridge traversal, desktop loading reproduction and complete storyline remain open.\nR562 author confirms desktop ROM loading fixed. Retain prior diagnostic evidence, do not reopen without new reproduction. Complete approved storyline, stair/bridge checks and connected facility.\nR562 combined ROM: 18 native mGBA 0.10.5 seeded diagnostics passed: five stairs ascent/descent, five repeated midpoint captures, both bridges east/west, five building doors and facility reciprocal returns. Reviewed midpoint screenshots preserve Isaac over stairs and deck. Remaining tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio, connected facility and approved scenes remain open. No natural/release acceptance. docs/round562-evidence/nythera-traversal/results.json.\nR562 Claude cave entrance patch checksum verified and applied after stair fix. ROM links; seeded native entrance 7 in/out passes; Isaac visible in front of light. 22 focused tests pass, one actor-condition mismatch outside patch scope remains. Full story, arrival effects and author acceptance open. R562 returning visitor condition restored to FLAG_MOONLIGHT_ATTACK_SEEN; focused host suite passes. No new native first-visit replay in this slice.",
+      "known": "Previously untracked assignment recovered from postmerge tracker: Claude exterior, atmosphere and smooth fog; GPT Jezera; preserve inhabitants/lore.\nR484 static settlement audit: 10 related maps; 0 ordinary exterior edge cells, 0 reachable from primary anchor under strict terrain-only model; 143 exterior Ashcol candidates, 180 total. 7/7 exterior entrance anchors statically reachable. No fresh native or artistic acceptance, existing development/release disposition unchanged. Ordinary interior edge cells require individual review: fab_moonlightmeeting 2, fab_nythera_access 4, fab_nythera_reflection 4, fab_nythera_spillway 4, fab_nythera_receiver 2. Read-only findings for Claude coordination; no reserved edits. docs/ashfall-round484-settlement-audit.md; R552 preflight: candidate 3 timing test held at Claude request pending candidate 4 Jezera red flash, recoil and persistent nonlethal HP damage; no integration. docs/round552-evidence/claude-coordination.md.\nR557 author-authorized integration of Claude candidate 5 and dedicated resource 0x557, 10 stable scene IDs; full ROM and overlay checks pass. Northroad 9468 B free, Nythera 26416 B free. 49/51 candidate diagnostics pass; 2 ungated historical exits reproduce on R556. Isaac 45->36 HP, 1HP/0HP controls and damage Save/Continue pass. Display red flash follows HP update by 2 replay frames; native audio and matched prior candidate timing remain unverified. No natural complete facility run or final author visual acceptance. docs/ashfall-round557-nythera-overlay.md.\nR562 open candidate: uncommitted story preserved; Claude stair-fix applied. Intermediate candidate native seeded first-arrival replay passed. Full stair/bridge traversal, desktop loading reproduction and complete storyline remain open.\nR562 author confirms desktop ROM loading fixed. Retain prior diagnostic evidence, do not reopen without new reproduction. Complete approved storyline, stair/bridge checks and connected facility.\nR562 combined ROM: 18 native mGBA 0.10.5 seeded diagnostics passed: five stairs ascent/descent, five repeated midpoint captures, both bridges east/west, five building doors and facility reciprocal returns. Reviewed midpoint screenshots preserve Isaac over stairs and deck. Remaining tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio, connected facility and approved scenes remain open. No natural/release acceptance. docs/round562-evidence/nythera-traversal/results.json.\nR562 Claude cave entrance patch checksum verified and applied after stair fix. ROM links; seeded native entrance 7 in/out passes; Isaac visible in front of light. 22 focused tests pass, one actor-condition mismatch outside patch scope remains. Full story, arrival effects and author acceptance open. R562 returning visitor condition restored to FLAG_MOONLIGHT_ATTACK_SEEN; focused host suite passes. No new native first-visit replay in this slice.; R597 author approved R594 unveiled field/battle direction and original single portrait; installed saved-state routing (sprite 515/icon 73), original cloaked 499 retained. Seeded native first arrival, pre/post dialogue and Mind Read, and post-state Save/Continue pass. Actual reveal cinematic/name and battle integration open.",
       "next": "Complete approved Nythera storyline and connected facility guardian outcomes, tree/roof occlusion, Moon Pool comparison, matched arrival flash/audio and author visual acceptance; all five stairs, both bridges and six doors diagnostic-passed. Loading issue author-confirmed resolved. Preserve Claude exterior ownership.",
       "audit": {
         "audited_pass": 557,
@@ -14261,7 +14261,7 @@
         },
         {
           "id": "nythera-r579-jezera-art",
-          "text": "Ayre-owned Jezera: native-art directional sprite 499, five expressive 32x32 portraits and battle poses; author comparison approval before integration, preserve concealed name and nonlethal attack; Claude architecture and fog untouched.",
+          "text": "Ayre-owned Jezera: author-approved R594 unveiled directional field/battle design and one original 32x32 portrait. R597 state routing and portrait installed: preserve cloaked intro 499 and no portrait/name before reveal; permanent 515 and icon 73 after facility climax. Coordinate actual cloak-removal cinematic/name reveal with Claude, verify all encounters, battle poses and natural route; exterior/fog untouched.",
           "kind": "D",
           "status": "open",
           "evidence": [
@@ -14281,7 +14281,11 @@
             "docs/ashfall-round594-jezera-vesperai.md",
             "docs/round594-evidence/jezera/report.json",
             "docs/round594-evidence/jezera/encoder-receipt.json",
-            "docs/round594-evidence/jezera/native-field-comparison.png"
+            "docs/round594-evidence/jezera/native-field-comparison.png",
+            "docs/ashfall-round597-jezera-state.md",
+            "docs/round597-evidence/summary.json",
+            "docs/round597-evidence/comparison.png",
+            "docs/round597-evidence/unveiled-save/report.json"
           ]
         }
       ],
@@ -14342,6 +14346,12 @@
           "round": 594,
           "who": "GPT",
           "change": "R594: retained R593 unveiled Jezera foundation, permanent wings, black horns, pointed ears, gold eyes, claws and tail. 33 field cells, 5 portraits, 18 battle cells; native encoder and 41 Visualforge tests passed. Exact R593 baseline and disposable sprite-only preview passed seeded Lalivero encounter/dialogue/Mind Read in mGBA. Production assets unchanged; portrait/battle runtime and final design/movement approval open. docs/ashfall-round594-jezera-vesperai.md."
+        },
+        {
+          "date": "2026-12-16",
+          "round": 597,
+          "who": "GPT",
+          "change": "Author-approved one portrait and permanent unveiled state implemented across all current actor templates using saved facility containment flag. Three native diagnostic routes including first arrival and Save/Continue passed. No exterior/fog or facility scene changes; actual cinematic/name reveal and battle poses remain open. docs/ashfall-round597-jezera-state.md"
         }
       ],
       "regressions": [],
@@ -18497,6 +18507,13 @@
         "sepulcher-of-kings"
       ],
       "substantive": true
+    },
+    {
+      "pass": 597,
+      "entries": [
+        "nythera"
+      ],
+      "substantive": true
     }
   ],
   "pass_log_gaps": [
@@ -18663,7 +18680,7 @@
       "from": 378
     }
   ],
-  "working_pass": 596,
+  "working_pass": 597,
   "scheduling_policy": {
     "as_of": "2026-12-13 / Round 469 (author-authorized balanced development resumption)",
     "source": "Author corrections after Round143; 3b99b90247 active-board approval; gpt/postmerge-tracker-reconciliation ownership; local Round143 evidence.",

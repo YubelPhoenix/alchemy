@@ -527,6 +527,12 @@ s32 Portrait_GetForSpeaker(u32 value) {
   s32 result = -1;
   s32 portraitIndex = 0;
 
+  /* The cloak never exposes Jezera's face, including Mind Read. */
+  if (value == SPRITE_MOONLIGHT_BURGUNDY)
+    return -1;
+  if (value == SPRITE_JEZERA_UNVEILED)
+    return GameFlag_GetFar(FLAG_NYTHERA_CONTAINED) ? 128 + 57 : -1;
+
   /* Alderwatch: own portrait, never remap another speaker. */
   if (value == SPRITE_ALDERWATCH_AJA)
     return 128 + 56;

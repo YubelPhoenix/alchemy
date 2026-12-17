@@ -1,0 +1,20 @@
+{
+  "base": "ffa34a35",
+  "state_flag": "FLAG_NYTHERA_CONTAINED (0xb41)",
+  "cloaked_sprite": 499,
+  "unveiled_sprite": 515,
+  "portrait_icon": 73,
+  "portrait_pixels_equal_to_author_original": true,
+  "r594_field_png_tsv_equal": true,
+  "native": {
+    "cloaked_talk_mind_read": true,
+    "unveiled_talk_mind_read_save_continue": true,
+    "first_arrival": true
+  },
+  "visualforge_tests": 41,
+  "rom_sha256": "59c9fe1f680e43cd32feeb12f743ed945cbbd3cc62e8d9590a9b854c552485ba",
+  "elf_sha256": "33590560e889c464076fbdf942889d496a1908e83e8a33fa09b08ecbaf55e9f6",
+  "reveal_cinematic_installed": false,
+  "battle_asset_installed": false,
+  "natural_progression": false
+}
