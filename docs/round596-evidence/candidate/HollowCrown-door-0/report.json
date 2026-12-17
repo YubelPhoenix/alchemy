@@ -1,0 +1,219 @@
+{
+  "scenario": "HollowCrown-door-0",
+  "rom_sha256": "4c54ecad52decf24182bfeca58b3f1fe5926027fbcb37222af1ad14690a5e0a9",
+  "elf_sha256": "cce152bea3bca909ed31f69de16b0ba039a430563e79c0dc029ff1406bb47aee",
+  "scenario_sha256": "b9c0729c4722ca38e2fad458cc8f6042051c3a808e6003dbc727b324b5ce884f",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHollowCrownF1",
+    "entrance": 2,
+    "xz": [
+      120,
+      40
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xbb0",
+      "0xbb1",
+      "0xbb2",
+      "0xbb3",
+      "0xbb4",
+      "0xbb5",
+      "0xbb6"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "shot": "approach"
+      },
+      "file": "approach.png"
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.65,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF2",
+          "near": [
+            296,
+            600,
+            12
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 309,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 708,
+        "x": 296.0,
+        "y": 0.0,
+        "z": 600.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "shot": "inside"
+      },
+      "file": "inside.png"
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.65,
+        "wait": 1.4
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHollowCrownF1",
+          "near": [
+            120,
+            40,
+            12
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 308,
+        "entrance": 2,
+        "sequence_result": 0,
+        "frame": 814,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 40.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "returned"
+      },
+      "file": "returned.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 308,
+    "entrance": 2,
+    "sequence_result": 0,
+    "frame": 557,
+    "x": 120.0,
+    "y": 0.0,
+    "z": 40.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 6,
+    "state": {
+      "flags": {},
+      "scene": 308,
+      "entrance": 2,
+      "sequence_result": 0,
+      "frame": 814,
+      "x": 120.0,
+      "y": 0.0,
+      "z": 40.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "route": {
+    "file": "route.json",
+    "sha256": "3f3949521bdae1281c33063dd86d9f6024bee7e9009fa83178e7c3691384158d",
+    "inputs": 34
+  }
+}

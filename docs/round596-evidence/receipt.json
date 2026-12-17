@@ -1,0 +1,112 @@
+[
+  {
+    "map": "fab_hollow_crown_f1",
+    "changes": [
+      [
+        0,
+        37,
+        39,
+        [
+          14,
+          255,
+          0
+        ],
+        [
+          10,
+          255,
+          0
+        ]
+      ],
+      [
+        0,
+        38,
+        39,
+        [
+          14,
+          255,
+          0
+        ],
+        [
+          10,
+          255,
+          0
+        ]
+      ]
+    ],
+    "source": "same map x37\u201338 row38 local floor and empty overlay",
+    "unchanged_all_behaviors_shapes": true,
+    "unchanged_tile_palette_tables": true,
+    "old_sha256": "142493810880f3cc4ce47076c3515613d7e8e149258c3d611c9fd7dbb9199bbf",
+    "new_sha256": "0ae0fe1e16be23e0e7edb399ce2920ad786546e195d13ea8df185bf0dbb378a5"
+  },
+  {
+    "map": "fab_sepulcher_f1",
+    "changes": [
+      [
+        0,
+        37,
+        39,
+        [
+          13,
+          255,
+          0
+        ],
+        [
+          5,
+          255,
+          0
+        ]
+      ],
+      [
+        0,
+        38,
+        39,
+        [
+          10,
+          255,
+          0
+        ],
+        [
+          5,
+          255,
+          0
+        ]
+      ],
+      [
+        1,
+        37,
+        39,
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        1,
+        38,
+        39,
+        [
+          16,
+          255,
+          0
+        ],
+        [
+          0,
+          255,
+          0
+        ]
+      ]
+    ],
+    "source": "same map x37\u201338 row38 local floor and empty overlay",
+    "unchanged_all_behaviors_shapes": true,
+    "unchanged_tile_palette_tables": true,
+    "old_sha256": "0588f11fac46719266878f211ae90e5a908c9850ca73fefcc2954539b679ae11",
+    "new_sha256": "3b7589dbe03484de871101d6b31134c0ac9d094acd06cacc22ec3dd23c1ab2c5"
+  }
+]

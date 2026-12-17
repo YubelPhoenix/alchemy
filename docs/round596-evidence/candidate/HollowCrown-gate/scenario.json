@@ -1,0 +1,59 @@
+{
+  "name": "HollowCrown-gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LowerWorld",
+    "entrance": 205,
+    "xz": [
+      9252,
+      4580
+    ],
+    "flags": [
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0xb13"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "outside"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.55,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadHollowCrownF1",
+        "near": [
+          600,
+          600,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LowerWorld",
+        "near": [
+          9252,
+          4580,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}
