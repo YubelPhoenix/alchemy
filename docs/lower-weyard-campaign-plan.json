@@ -25,7 +25,9 @@
       "id": "LW-03",
       "state": "open",
       "scope": "Protected narrative and encounter-source audit",
-      "next": "Reconcile stale hashes with approved source history; no protected canon hash bypass"
+      "next": "R615 reconciled 15 bindings, 41 active encounters and zero binding errors; 280 protected messages pass. Protected R568 token baseline still requires author approval; semantic review and native Rift pending. R616 timeline rerun retains this single error.",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md",
+      "evidence": "docs/ashfall-round615-narrative-reconciliation.md"
     },
     {
       "id": "LW-04",
@@ -79,14 +81,22 @@
       "id": "LW-12",
       "state": "proposal_only",
       "scope": "Final regional convergence conflict and surface return",
-      "next": "Approve mythology, endpoint and canon bridge before implementation"
+      "next": "R616 provisional convergence climax and safe surface return; no new canonical villain, assigned final dungeon, or resolution. R614 post-farewell bridge and pre-Jupiter chronology remain open.",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md"
     },
     {
       "id": "LW-13",
       "state": "proposal_only",
       "scope": "World Anchors and Unmooring: distinct monumental landmarks, mythology and consequences without a repeated activation quest",
-      "next": "Review provisional roles and local independent histories; approve names/origins/functions before scene or flag allocation",
-      "proposal": "docs/ashfall-round613-world-anchors-proposal.md"
+      "next": "R616 review draft defines relative history, physical descent vs exceptional crossings, six different monument roles, independent regional histories, local consequences and proposed institutional conflict. Author/Claude review before implementation; names, mechanics and outcomes not locked.",
+      "proposal": "docs/ashfall-round613-world-anchors-proposal.md",
+      "review_draft": "docs/ashfall-round616-lower-weyard-mythology.md"
     }
-  ]
+  ],
+  "mythology_review": "docs/ashfall-round616-lower-weyard-mythology.md",
+  "community_feedback": {
+    "source": "https://www.reddit.com/r/GoldenSun/comments/1ymqiz9/golden_sun_rom_hack_the_world_at_the_bottom_of/",
+    "status": "design_input_not_approval",
+    "reviewed_round": 616
+  }
 }
