@@ -1417,13 +1417,509 @@
       "isaac_participation": "Directly challenges her demand and refuses to pursue after battle.",
       "review": "R561 native diagnostic victory/defeat and dispatch evidence; R615 source review, no new natural acceptance.",
       "issue": "Natural route and full cross-campaign chronology pending."
+    },
+    {
+      "id": "ash-bilibin-cave",
+      "location": "Bilibin Cave before Mercury",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "mandatory eligible approach and victory",
+      "source": [
+        {
+          "scene": "bilibin_cave.c",
+          "function": "BilibinCave_ShouldMeetAshJenna",
+          "sha256": "f702924d701c36a8cac114c8e0aa9bf1c191b624ba6107028e7d8b7c2f231808"
+        },
+        {
+          "scene": "bilibin_cave.c",
+          "function": "BilibinCave_MeetAshJenna",
+          "sha256": "67a1f14b3dea8b6c4b2c31066efef5a79a16f380196ddf9d3885ce6f50408427"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_JENNA_BILIBIN_WON": "0xbdc",
+        "FLAG_WEYARD_ASH_EARLY": "0xa20"
+      },
+      "knowledge_and_branch_limits": "Victory return sets distinct won flag; early contact alone is not victory. Post-Mercury legacy saves skip. Another Vale is player knowledge only.",
+      "relationship_after": "Ash Jenna survives and withdraws; her claim about the Wise One remains a claim.",
+      "isaac_participation": "Speaks before and after the fight.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Natural progression and balance open (R558)."
+    },
+    {
+      "id": "ash-lamakan-main",
+      "location": "Lamakan Desert",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "approach and post-Manticore encounter",
+      "source": [
+        {
+          "scene": "lamakan_desert.c",
+          "function": "LamakanDesert_AshJennaWatches",
+          "sha256": "8baf873c250e5585e0530889caed6c074d0283814751fd61cd52b8131afc69cc"
+        },
+        {
+          "scene": "lamakan_desert.c",
+          "function": "LamakanDesert_AshJennaFinale",
+          "sha256": "cef160316db75c25f6b99ebc353f5595467dd8115a99ce16014e9bab446b9429"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_ASH_JENNA_LAMAKAN_MET": "0x8b9",
+        "FLAG_DARK_FINALE_DONE": "0xa07"
+      },
+      "knowledge_and_branch_limits": "Approach, Manticore victory and finale are distinct; not Ash Jenna combat victory.",
+      "relationship_after": "Her attack on the party’s bonds escalates.",
+      "isaac_participation": "Responds to her claims and continues the original route.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Preserve Draft 2; natural chronology open."
+    },
+    {
+      "id": "ash-suhalla-gate",
+      "location": "Suhalla Gate",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "required route challenge or legacy optional encounter",
+      "source": [
+        {
+          "scene": "suhalla_gate.c",
+          "function": "SuhallaGate_TalkToAshJenna",
+          "sha256": "6a1d8186cd0fa63597f6daf95f51d60e11c090b0ed2cc5940bdc2fe041118d96"
+        },
+        {
+          "scene": "suhalla_gate.c",
+          "function": "SuhallaGate_AshJennaAftermath",
+          "sha256": "53c5a8e0ab7799199c184fa924c163f23bc290049d5cbc3e64d7b108aa9a43dc"
+        }
+      ],
+      "state_flags": {
+        "FLAG_ASH_GATE_REQUIRED": "0xbeb",
+        "FLAG_DARK_ASH_GATE_PENDING": "0x8e4",
+        "FLAG_DARK_ASH_GATE_FOUGHT": "0x8e2",
+        "FLAG_ASH_JENNA_BILIBIN_WON": "0xbdc",
+        "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87"
+      },
+      "knowledge_and_branch_limits": "FOUGHT set only on current victory aftermath; pending is not victory. Required route flag is cleared after victory; old eligible routes can differ. Recall cave and docks only with both markers.",
+      "relationship_after": "She withdraws; medicine consequences remain, no redemption.",
+      "isaac_participation": "Challenges her; helps Mia after required battle.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "No new natural route or balance evidence."
+    },
+    {
+      "id": "ash-lalivero-coda",
+      "location": "Lalivero after Venus",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "conditional coda",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToAshJenna",
+          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_ASH_JENNA_LALIVERO": "0xa0a",
+        "FLAG_DARK_ASH_JENNA_TOLBI": "0x88d",
+        "FLAG_DARK_ASH_GATE_FOUGHT": "0x8e2",
+        "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87"
+      },
+      "knowledge_and_branch_limits": "Coda needs its own contact; no inference from Venus or optional Vale victory. Only earned clues and confrontations recalled.",
+      "relationship_after": "Still unrepentant; Isaac disputes her justification.",
+      "isaac_participation": "Argues that innocents should not pay for her loss.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Preserve final coda; outstanding approved cut/merge implementation review."
+    },
+    {
+      "id": "ash-vale-superboss",
+      "location": "Vale, optional late return",
+      "participants": [
+        "ash-jenna",
+        "isaac"
+      ],
+      "kind": "optional superboss",
+      "source": [
+        {
+          "scene": "vale.c",
+          "function": "Vale_TalkToAshJenna",
+          "sha256": "e6432d735269aa097c4e39c89b5bc89dafe431387d8d481ef2c3362131e2a0c3"
+        },
+        {
+          "scene": "vale.c",
+          "function": "Vale_AshJennaAftermath",
+          "sha256": "40c39c44f1d0bc7c8dc1a74c1413b2a15f982b0a9b5889b565f2df47a2d11cee"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_ASH_VALE_FOUGHT": "0x8e1",
+        "FLAG_DARK_ASH_VALE_PENDING": "0x8e3"
+      },
+      "knowledge_and_branch_limits": "Won return only sets fought marker in current source; not a mandatory Part II condition. Separate from Suhalla.",
+      "relationship_after": "Warps away; defeat does not establish death.",
+      "isaac_participation": "Chooses confrontation.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Permanent Vale encounter and authored arena protected."
+    },
+    {
+      "id": "aja-xian-duel",
+      "location": "Xian after bargain",
+      "participants": [
+        "aja",
+        "isaac"
+      ],
+      "kind": "optional challenge and aftermath",
+      "source": [
+        {
+          "scene": "xian.c",
+          "function": "Xian_AjaDuel",
+          "sha256": "4cc842ceae3f2f379af2ae6ed79f0d94739d1e1cd64ecb1ec423cb2ad38c3a63"
+        },
+        {
+          "scene": "xian.c",
+          "function": "Xian_AjaDuelAfter",
+          "sha256": "545ea2d7766552b083b031865bfa425d2dd2d63b71269bc61aa50b141b0f25c2"
+        }
+      ],
+      "state_flags": {
+        "FLAG_AJA_XIAN_DUEL_WON": "0xbd9",
+        "FLAG_AJA_XIAN_DUEL_AFTER": "0xbda"
+      },
+      "knowledge_and_branch_limits": "Offer/refusal, won and heard aftermath differ; no political defeat inferred.",
+      "relationship_after": "Aja remains active.",
+      "isaac_participation": "Answers challenge and chooses spar.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Optional branch, no future required knowledge."
+    },
+    {
+      "id": "aja-kalay-duel",
+      "location": "Kalay Docks before ticket handover",
+      "participants": [
+        "aja",
+        "isaac"
+      ],
+      "kind": "mandatory eligible duel",
+      "source": [
+        {
+          "scene": "kalay_tolbi_docks.c",
+          "function": "KalayTolbiDocks_AjaGatePending",
+          "sha256": "1afca4309d61febbf136185834fddf51bebf0a26cf2006043e9ad2b12b46b232"
+        },
+        {
+          "scene": "kalay_tolbi_docks.c",
+          "function": "KalayTolbiDocks_AjaGate",
+          "sha256": "b6d8a8477edf29312c911ea44a3ab09ce9e341661faa944a51676162863e0dff"
+        },
+        {
+          "scene": "kalay_tolbi_docks.c",
+          "function": "KalayTolbiDocks_PrepareKalayDocks",
+          "sha256": "5edfd622fc3767cc7461a8f5e6157f29e485481d3846c58c9b9db6554bdafc6f"
+        }
+      ],
+      "state_flags": {
+        "FLAG_AJA_KALAY_DUEL_WON": "0xbdd",
+        "FLAG_KALAY_DOCKS_TICKET_HANDED_OVER": "0x8a7",
+        "FLAG_ALDERWATCH_AJA_INTRO_DONE": "0xa11"
+      },
+      "knowledge_and_branch_limits": "Victory sets latch before ticket; downstream legacy skip is not victory. Alderwatch callback only with intro marker.",
+      "relationship_after": "Military setback, not final political downfall.",
+      "isaac_participation": "Responds and contests the gate.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R559 seeded evidence, natural balance open."
+    },
+    {
+      "id": "aja-captain-downfall",
+      "location": "Lalivero before Venus execution and after Venus revocation",
+      "participants": [
+        "aja",
+        "isaac"
+      ],
+      "kind": "two distinct political milestones",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_WitnessAjaExecution",
+          "sha256": "f85a81cfedb9d1bfab933195e0354d4e6d4c62e2e287fdefce64a0c268f08c41"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_AjaDownfall",
+          "sha256": "d942c5e9bcc6a89e5aeddc094b0a8cd32ffc3cf6a99ccbf4b64ea67c12963740"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_AJA_EXECUTION_WITNESSED": "0xa1d",
+        "FLAG_WEYARD_LALIVERO_ORDER_REVOKED": "0xa45",
+        "FLAG_IODEM_FAREWELL_SEEN": "0x9ba"
+      },
+      "knowledge_and_branch_limits": "Captain execution is separate from revocation. Downfall before farewell requires witness and not revoked. Legacy revocation can be earned by older errand, not proof of witnessing the full staged scene.",
+      "relationship_after": "Orders lose authority, Aja leaves alive; captain death remains.",
+      "isaac_participation": "Opposes execution and stands with citizens/soldiers.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R562 native seeded scene, physical seal/grave and witness staging still open."
+    },
+    {
+      "id": "kegare-mogall-duel",
+      "location": "Mogall Forest after Mia reunion",
+      "participants": [
+        "kegare",
+        "isaac"
+      ],
+      "kind": "mandatory eligible identity confrontation",
+      "source": [
+        {
+          "scene": "mogall_forest.c",
+          "function": "MogallForest_ShouldMeetKegare",
+          "sha256": "c05e5f51b15616088733de0f23fd1436cefcdafedd755cddbd26c6d4259bd36f"
+        },
+        {
+          "scene": "mogall_forest.c",
+          "function": "MogallForest_MeetKegare",
+          "sha256": "37d644483df1b5e4afd8c00ee74bbe18f7dcda0e1104a23352c0e908f14b5077"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21",
+        "FLAG_KEGARE_IMIL_GLIMPSE": "0xbc3"
+      },
+      "knowledge_and_branch_limits": "Current victory sets EARLY; older builds set it for contact, so a migrated EARLY flag cannot prove battle victory. Imil glimpse is separate.",
+      "relationship_after": "Mia confronts her imitation; Kegare leaves; name withheld.",
+      "isaac_participation": "Isaac and Mia respond directly.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Legacy provenance unresolved; use recognition-only recall until distinct evidence exists."
+    },
+    {
+      "id": "kegare-altin-duel",
+      "location": "Altin Peak west exit after Lift and relief",
+      "participants": [
+        "kegare",
+        "isaac"
+      ],
+      "kind": "mandatory eligible rematch",
+      "source": [
+        {
+          "scene": "altin_peak.c",
+          "function": "AltinPeak_KegareGateEligible",
+          "sha256": "2ab468f1bad2dee2ca92c8698f020e0bd91744b5b700c24559ddc5b543b194b0"
+        },
+        {
+          "scene": "altin_peak.c",
+          "function": "AltinPeak_ChallengeKegare",
+          "sha256": "5d7ec586b8a5560b5b73ce53415186dd643f8fc6f772c8ffc012ad4740cb2f45"
+        },
+        {
+          "scene": "altin_peak.c",
+          "function": "AltinPeak_RestoreWestExitRoom",
+          "sha256": "a4231027f84bd80cb2472149ec50533b57262f0e8ebb022398c03c46019f5b52"
+        }
+      ],
+      "state_flags": {
+        "FLAG_KEGARE_ALTIN_GATE_WON": "0xbde",
+        "FLAG_KEGARE_ALTIN_GATE_PENDING": "0xbdf",
+        "FLAG_WEYARD_KEGARE_EARLY": "0xa21"
+      },
+      "knowledge_and_branch_limits": "Separate victory latch. Legacy downstream saves skip; first meeting wording possible; pending never grants victory.",
+      "relationship_after": "Escalates imitation and Mia pressure, no name reveal.",
+      "isaac_participation": "Responds to Kegare; Mia involvement remains a review item.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R560 seeded verification; natural balance open."
+    },
+    {
+      "id": "kegare-lalivero-resolution",
+      "location": "Lalivero before/after Venus, optional confrontation and post-Venus old man",
+      "participants": [
+        "kegare",
+        "isaac"
+      ],
+      "kind": "optional final battle and independent name-sharing",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToKegare",
+          "sha256": "46a3975f3fdc03f8f80fe8d11f753fdab530f1a21c1880dd93ae843a27f8e1fc"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_SetupKegare",
+          "sha256": "23900c5529044563e6e1b12405fc4c315107551ca5a55c54934bb79a7d7933c8"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_KegareAftermath",
+          "sha256": "83cf10706145cf6f90a3b7478e0d9e25ffc03f0bf8c2e3f7568a57af2a7563af"
+        },
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_OldManAfterVenus",
+          "sha256": "95db02ea549b8928b430bb1ea1b76e70d565bacd3dd13a3b3d2b441f47419101"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_KEGARE_MET": "0xa0f",
+        "FLAG_DARK_KEGARE_FOUGHT": "0x8b6",
+        "FLAG_DARK_KEGARE_WON": "0x8e9",
+        "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
+        "FLAG_WEYARD_KEGARE_NAME_SHARED": "0xa34"
+      },
+      "knowledge_and_branch_limits": "MET is set on first accepted confrontation and the spoken name occurs before the battle request; WON confirms victory, not permanent death. The separately shared-name old-man callback must not be conflated with the party learning her name. Trust needs its own witness; old EARLY flag cannot guarantee two prior fights.",
+      "relationship_after": "Kegare disappears; preserve ambiguity of fate and Mia’s response.",
+      "isaac_participation": "Isaac supports Mia; she is the primary participant.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R608 two-fights line has legacy Mogall provenance ambiguity; use recognition-only fallback for future Part II dialogue pending approved migration. Verify first contact/name on all branches."
+    },
+    {
+      "id": "sarah-vault-intro",
+      "location": "Vault",
+      "participants": [
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional introduction and spar",
+      "source": [
+        {
+          "scene": "vault.c",
+          "function": "Vault_TalkToSarah",
+          "sha256": "a3dc20af78d48ea6c93dc5a03eaca6a42497c1c9a4f91fba72acb2d84cdb449d"
+        },
+        {
+          "scene": "vault.c",
+          "function": "Vault_SarahLeave",
+          "sha256": "1b7fcf26a46f3b8a9dcfbca59dfe5b44b6699edb91f3859569f197367d5d06d1"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_SARAH_VAULT_MET": "0xcf9",
+        "FLAG_DARK_SARAH_VAULT_FOUGHT": "0x8ec"
+      },
+      "knowledge_and_branch_limits": "Met flag independent of choice; fought reflects completed spar; no inference from later route.",
+      "relationship_after": "Independent missing-relative investigation continues.",
+      "isaac_participation": "Can accept or decline.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R516/R528 seeded paths, natural arrival open."
+    },
+    {
+      "id": "sarah-kalay-spar",
+      "location": "Kalay",
+      "participants": [
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional investigation and spar",
+      "source": [
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_TalkToSarah",
+          "sha256": "cf9bcc19e54f23f2b8569b29db7048f654e1760f46df68645151219b569ab974"
+        },
+        {
+          "scene": "kalay.c",
+          "function": "Kalay_SarahAftermath",
+          "sha256": "61f7f5b5a56fbd2dc765181183e1fcd8e93539236e09bc1b85734a556d9a4a00"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_SARAH_KALAY_MET": "0xb37",
+        "FLAG_DARK_SARAH_FOUGHT": "0x8e5"
+      },
+      "knowledge_and_branch_limits": "Prior Vault/Altin/notice knowledge conditional; each report has its own marker.",
+      "relationship_after": "Rivalry grows independently of combat result.",
+      "isaac_participation": "Offers earned evidence and chooses spar.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Do not duplicate errands scheduled to merge."
+    },
+    {
+      "id": "sarah-tolbi-spar",
+      "location": "Tolbi",
+      "participants": [
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional investigation and spar",
+      "source": [
+        {
+          "scene": "tolbi.c",
+          "function": "Tolbi_TalkToSarah",
+          "sha256": "2e622ab51ffa9d8e522d2a35cf1ec2c1bf1278d1a8ca86e0d17a13443fc16c88"
+        }
+      ],
+      "state_flags": {
+        "FLAG_DARK_SARAH_TOLBI_FOUGHT": "0x8ed",
+        "FLAG_WEYARD_SHEBA_REQUEST_SHARED": "0xb79"
+      },
+      "knowledge_and_branch_limits": "Do not assume prior spar or shared request; hearsay is not proof of family identity.",
+      "relationship_after": "Investigation continues.",
+      "isaac_participation": "Reports evidence and chooses spar.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Sarah–??? Sheba prediction scheduled for removal; avoid relying on it."
+    },
+    {
+      "id": "sarah-lalivero-search",
+      "location": "Lalivero after Venus",
+      "participants": [
+        "sarah",
+        "isaac"
+      ],
+      "kind": "optional report and spar",
+      "source": [
+        {
+          "scene": "lalivero.c",
+          "function": "Lalivero_TalkToSarah",
+          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+        }
+      ],
+      "state_flags": {
+        "FLAG_WEYARD_SARAH_VENUS_FALL_SHARED": "0xb39",
+        "FLAG_WEYARD_SHEBA_REQUEST_SHARED": "0xb79",
+        "FLAG_DARK_SARAH_LALIVERO_FOUGHT": "0x8ee"
+      },
+      "knowledge_and_branch_limits": "Actual Venus report and Sheba request share independent markers; spar not required for family clue.",
+      "relationship_after": "She searches boats, no confirmed reunion.",
+      "isaac_participation": "Reports what he witnessed, may spar.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "Faran and independent clue review still needed; preserve TLA Sheba chronology."
+    },
+    {
+      "id": "jezera-nythera-reveal",
+      "location": "Nythera receiver chamber",
+      "participants": [
+        "jezera",
+        "isaac"
+      ],
+      "kind": "optional containment and identity reveal",
+      "source": [
+        {
+          "scene": "nythera.c",
+          "function": "Northroad_ContainReceiver",
+          "sha256": "eb6b6c85e04f674b66b198cfe5ec317bb3e077c88162d4fce70c7f69c8ce9174"
+        }
+      ],
+      "state_flags": {
+        "FLAG_NYTHERA_GUARD_WON": "0xcff",
+        "FLAG_NYTHERA_REFLECTOR_ALIGNED": "0xcfc",
+        "FLAG_NYTHERA_COOLANT_FROZEN": "0xcfd",
+        "FLAG_NYTHERA_CONTAINED": "0xb41",
+        "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
+      },
+      "knowledge_and_branch_limits": "Containment requires guard, reflector, coolant, assent; legacy contained skips cinematic but uses unveiled state. Actual reveal implementation in nythera_reveal.inc; binding here covers its call and persistent state. Reward capacity is independent.",
+      "relationship_after": "Reveals name and unveiled form; pride/self-interest, not romance.",
+      "isaac_participation": "Questions appearance, name and motive.",
+      "review": "source-indexed; no new native or natural acceptance",
+      "issue": "R604 seeded reveal; no battle until art approval; no Claude production changes."
     }
   ],
   "coverage_remaining": [
     "Audit every Aja, Ash Jenna, Kegare, Sarah, Jezera and other original-character scene and all pairwise relationships beyond indexed meetings.",
     "R372 repaired eight unprotected Heart confidence/return lines; review remaining variants and Matthew knowledge boundaries before further edits.",
     "Sarah–Heart Survey: R225 prior recognition and reciprocal Sarah/Isaac dialogue already implemented; preserve existing scene and gates. Six R372 exact-build seeded native regressions passed; full visual, author characterization and natural progression review remain open.",
-    "R615: one approved cut archived separately from active coverage; Gondowan indexed. R608 legacy Mogall early flag and future Lower Weyard character chronology remain open."
+    "R615: one approved cut archived separately from active coverage; Gondowan indexed. R608 legacy Mogall early flag and future Lower Weyard character chronology remain open.",
+    "R619 adds 16 missing encounter/milestone records. Coverage still incomplete: all active/approved-to-cut crossover scenes need reconciliation, and no Part II meeting has been installed. See docs/ashfall-round619-character-chronology.md."
   ],
   "retired_meetings": [
     {
