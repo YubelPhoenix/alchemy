@@ -1,0 +1,89 @@
+{
+  "samples": 473,
+  "checkpoints": [
+    852,
+    1293
+  ],
+  "beats": [
+    {
+      "beat": 3,
+      "message": 13688,
+      "speaker": "ACTOR_DUNRATH_PRISONER",
+      "frame": 947,
+      "boxes": {
+        "ACTOR_DUNRATH_PRISONER": [
+          106,
+          39,
+          138,
+          71
+        ]
+      },
+      "first_sample": 901,
+      "last_sample": 947,
+      "sample_count": 47,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    },
+    {
+      "beat": 5,
+      "message": 13689,
+      "speaker": "ACTOR_DUNRATH_WARDER",
+      "frame": 993,
+      "boxes": {
+        "ACTOR_DUNRATH_WARDER": [
+          138,
+          23,
+          170,
+          55
+        ]
+      },
+      "first_sample": 964,
+      "last_sample": 993,
+      "sample_count": 30,
+      "actor_rectangle_overlap_frames": [],
+      "problems": [],
+      "unknown": [],
+      "status": "candidate"
+    }
+  ],
+  "native_stage_review": null,
+  "continuity": {
+    "status": "continuous",
+    "frames": 473,
+    "pairs": 472,
+    "unresolved": [],
+    "actors": {
+      "ACTOR_DUNRATH_PRISONER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 2.002,
+        "largest_step_frame": 1201,
+        "status": "continuous"
+      },
+      "ACTOR_DUNRATH_WARDER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "ACTOR_PARTY_LEADER": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 0.0,
+        "largest_step_frame": null,
+        "status": "continuous"
+      },
+      "camera": {
+        "problems": [],
+        "notes": [],
+        "largest_step": 4.082,
+        "largest_step_frame": 1253,
+        "status": "continuous"
+      }
+    },
+    "scope": "the sampled route of one native run; art, timing and other branches need their own review"
+  }
+}

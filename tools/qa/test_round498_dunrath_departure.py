@@ -27,7 +27,7 @@ def test_departure_is_gated_and_persists():
  s=current(P); talk=section(s,'static void Northroad_DunrathTalkPrisoner','static void Northroad_DunrathRestore');
  assert talk.index('FLAG_DUNRATH_CELL_RELEASED')<talk.index('FLAG_DUNRATH_PRISONER_RESCUED')<talk.index(FLAG)<talk.index('AshfallClock_Phase(gSaveBlock.ashfallDayClock) >= ASHFALL_DUSK_START')<talk.index('Northroad_DunrathDeparture();')
  depart=section(s,'static void Northroad_DunrathDeparture','static void Northroad_DunrathTalkPrisoner')
- assert depart.index('Actor_WalkToAndWait(ACTOR_DUNRATH_PRISONER, route[i][0]')<depart.index('GameFlag_Set('+FLAG+')')<depart.index('Actor_ReleaseById(ACTOR_DUNRATH_PRISONER)')<depart.index('Event_End()')
+ assert depart.rindex('EVENTFORGE_WALK(walks)')<depart.index('GameFlag_Set('+FLAG+')')<depart.index('Actor_ReleaseById(ACTOR_DUNRATH_PRISONER)')<depart.index('Event_End()')
  restore=section(s,'static void Northroad_DunrathRestore','/* Eldermere choice consequences')
  assert restore.index('Northroad_DunrathOpenCell()')<restore.index('GameFlag_Get('+FLAG+')')<restore.index('Actor_ReleaseById(ACTOR_DUNRATH_PRISONER)')
  warder=section(s,'static void Northroad_DunrathTalkWarder','/// Lead the freed prisoner')
@@ -35,8 +35,10 @@ def test_departure_is_gated_and_persists():
  assert warder.index('GameFlag_Get(FLAG_DUNRATH_RESCUE_SUPPLIES)')<warder.index('PartyInventory_Add(ITEM_SLEEP_BOMB) == -1')<warder.index('GameFlag_Set(FLAG_DUNRATH_RESCUE_SUPPLIES)')
 def test_route_and_map_solver():
  plan=json.loads(PLAN.read_text()); way=[tuple(b['to']) for b in plan['beats'] if b.get('walk')=='ACTOR_DUNRATH_PRISONER'];assert len(way)==8 and way[-1]==(408,680)
- s=section(current(P),'static void Northroad_DunrathDeparture','static void Northroad_DunrathTalkPrisoner');assert tuple(map(int,re.search(r'Actor_WalkToAndWait\(ACTOR_DUNRATH_PRISONER, (\d+), (\d+)\);',s).groups()))==way[0]
- route=re.search(r'route\[\]\[2\] = \{(.*?)\};',s).group(1);assert [tuple(map(int,p)) for p in re.findall(r'\{(\d+),(\d+)\}',route)]==way[1:]
+ s=section(current(P),'static void Northroad_DunrathDeparture','static void Northroad_DunrathTalkPrisoner')
+ assert plan['movement']=='routed'
+ assert [tuple(map(int,p)) for p in re.findall(r'\{ACTOR_DUNRATH_PRISONER, 2, [01], 0, (\d+), (\d+)\}',s)]==way
+ assert s.index('Event_WaitFrames(60)')<s.index('Actor_ReleaseById(ACTOR_DUNRATH_PRISONER)')
  m=core.Map(str(ROOT),'Field_FabDunrathCitadelF3')
  for start in ((616,520),(664,520)):
   a=start

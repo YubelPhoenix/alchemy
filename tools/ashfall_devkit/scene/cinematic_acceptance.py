@@ -51,6 +51,12 @@ def gate(receipt_path, disposition_path):
             actual=review_stage_intervals(receipt['samples'],intervals)
             if actual!=receipt.get('native_stage_review') or any(r['status']!='disjoint_obj_masks' for r in actual):
                 unresolved.append('native stage overlap, clipping or incomplete sample evidence')
+    # Judged again from the samples: a receipt made before this check, or edited, has nothing to show for it.
+    from native_continuity import review as continuity_review
+    continuity=continuity_review(receipt['samples'],list(receipt.get('actors',{})),receipt.get('native_cuts',[]))
+    for name,row in continuity['actors'].items():
+        for p in row['problems']:failures.append(f"{name}: {p['kind']} at frame {p['frame']}, {p['detail']}")
+    unresolved+=['continuity: '+x for x in continuity['unresolved']]
     for name,result in receipt.get('motion_review',{}).items():
         if result['status']=='rejected':failures.append(name+': native motion contract rejected')
         elif result['status']!='candidate':unresolved.append(name+': native motion contract unresolved')

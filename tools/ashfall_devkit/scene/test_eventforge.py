@@ -230,3 +230,53 @@ def test_every_recorded_plan_still_passes_the_vocabulary_checks():
             refused += [f'{p.name}: {x}' for x in ef.check({k: v for k, v in ev.items() if k not in ('staging', 'shots')})
                         if 'no option' in x or 'songs.h' in x or 'not defined' in x or 'jump' in x]
     assert refused == []
+
+
+A, B = 'ACTOR_PARTY_LEADER', 'ACTOR_GARET'
+
+
+def walks(*points, **more):
+    return dict(DEMO, actors=[A, B], beats=[{'walk': A, 'to': list(p), 'speed': 2} for p in points], **more)
+
+
+def test_a_walk_the_engine_would_teleport_is_refused():
+    # The reported scenes: the prisoner's 648 to 456 and the miller's 296 to 104.
+    bad = walks((648, 600), (456, 600))
+    assert any('192 pixels' in p for p in ef.check(bad, walkable=lambda x, z: True))
+    with pytest.raises(ef.EventError):
+        ef.to_c(bad)
+    assert ef.check(walks((648, 600), (468, 600)), walkable=lambda x, z: True) == []       # 180: the engine's own reach
+    assert any('teleports' in p for p in ef.check(walks((104, 504), positions={A: [296, 504]}), walkable=lambda x, z: True))
+    assert ef.long_legs(walks((104, 504)))[1] == [('0', A)]                                # an unknown start is said so
+
+
+def test_long_walks_are_followed_into_both_answers():
+    ev = walks((0, 0))
+    ev['beats'].append({'ask': A, 'msg': 'MsgWeyardAqueductGauge', 'yes': [{'walk': A, 'to': [100, 0]}], 'no': []})
+    ev['beats'].append({'walk': A, 'to': [200, 0]})
+    assert [w for w, _, _ in ef.long_legs(ev)[0]] == ['2']
+
+
+def test_routed_walks_make_one_route_and_stand_once():
+    ev = walks((648, 600), (456, 600), (456, 616), movement='routed')
+    assert ef.check(ev, walkable=lambda x, z: True) == []
+    c = ef.to_c(ev)
+    assert c.count('EVENTFORGE_WALK(walks);') == 1 and 'Actor_WalkTo' not in c and 'Actor_SetSpeed' not in c
+    assert [ln.strip() for ln in c.splitlines() if A in ln] == [
+        f'{{{A}, 2, 1, 0, 648, 600}},', f'{{{A}, 2, 1, 0, 456, 600}},', f'{{{A}, 2, 0, 0, 456, 616}},']
+    assert c.count('{') == c.count('}')
+
+
+def test_routed_together_and_branches():
+    ev = dict(DEMO, actors=[A, B], movement='routed', beats=[
+        {'together': [{'walk': A, 'to': [0, 0]}, {'walk': B, 'to': [400, 0], 'speed': 2}]},
+        {'ask': A, 'msg': 'MsgWeyardAqueductGauge', 'yes': [{'walk': B, 'to': [0, 0]}], 'no': [{'wait': 5}]}])
+    assert ef.check(ev, walkable=lambda x, z: True) == []
+    c = ef.to_c(ev)
+    assert f'{{{A}, 1, 0, 0, 0, 0}},' in c and f'{{{B}, 2, 0, 0, 400, 0}},' in c
+    assert c.index('== 0) {') < c.rindex('EVENTFORGE_WALK') < c.index('} else {') < c.index('Event_WaitFrames(5);')
+    assert c.count('{') == c.count('}') and 'WaitForMoveById' not in c
+
+
+def test_unknown_movement_is_refused():
+    assert any('movement' in p for p in ef.check(walks((0, 0), movement='fast'), walkable=lambda x, z: True))

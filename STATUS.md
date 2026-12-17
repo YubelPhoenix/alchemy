@@ -5,12 +5,12 @@
 The single source of assignment status is `docs/ashfall-master-tracker.json`; this page is generated from it. Read this first in a new conversation, and never rebuild status from chats, round reports or old branches.
 
 - Integration checkpoint: `63bf8dde1078e551d0db49fbdfad4f5ffd326878` (2026-12-10)
-- Pass: 591
+- Pass: 592
 - Assignments: 72 (72 converted to schema 2, 0 legacy)
 
 ## Five-forge delivery status
 
-Last contract review: R563. Scoped acceptance is technical only; open follow-ups remain required. See `docs/ashfall-five-forge-completion-register.json` for finite targets and evidence.
+Last contract review: R592. Scoped acceptance is technical only; open follow-ups remain required. See `docs/ashfall-five-forge-completion-register.json` for finite targets and evidence.
 
 | Forge | Scoped accepted | Partial | Open |
 | --- | ---: | ---: | ---: |

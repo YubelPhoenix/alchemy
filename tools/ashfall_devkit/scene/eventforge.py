@@ -27,6 +27,12 @@ An event file:
          {"walk": "ACTOR_A", "to": [100, 200]}, {"walk": "ACTOR_B", "to": [140, 200]}]}
      ]}
 
+Movement. A plan with "movement": "routed" walks through games/tbs/src/field/eventforge_walk.c (its scene file
+includes "eventforge_walk.h"): any distance, exact landings, no swing at corners, one unbroken walking animation
+over a run of walks, and walkers in a "together" each stop when they arrive. Use it
+for every new event. "positions" ({actor: [x, z]}) tells `check` where walkers start. A plan without it keeps the older calls, so that accepted scenes still match
+their plans, and `check` refuses any walk the engine would turn into a teleport (ENGINE_LEG_LIMIT).
+
 What Eventforge guarantees (fail-closed): the event is wrapped in Event_Start/Event_End, so the player gets
 control back and the camera returns to the leader on every path; every actor a beat uses is declared; facings,
 emotes, animations and songs are names the game defines, and no beat carries an option it does not know; messages exist in text/en.po; a flag exists in flags.h; walk
@@ -49,6 +55,9 @@ ROOT = Path(__file__).resolve().parents[3]
 TBS = ROOT / 'games' / 'tbs'
 FPS = 60
 DEFAULT_SPEED = 1.0          # pixels a frame when a beat gives none (Actor_SetSpeed PIXELS(1))
+# The engine measures a ground walk as the root of a squared 16.16 distance. From 181.02 pixels the square passes 2^31,
+# the root reads 0 and the actor is put on its target in one frame; from 256 it barely moves at all.
+ENGINE_LEG_LIMIT = 181
 SAY_FRAMES = 150             # a message box read at a normal pace, for the length estimate only
 
 
@@ -164,6 +173,15 @@ def check(ev, vocab=None, msgs=None, flagset=None, walkable=None):
             out.append('scene binding requires map')
         elif problem := scene_map_problem(ev['map'], ev['scene']):
             out.append(problem)
+    if ev.get('movement', 'engine') not in ('engine', 'routed'):
+        out.append('movement must be "routed" (or left out for an accepted older plan)')
+    if not out:
+        legs, unknown = long_legs(ev)
+        if not routed(ev):
+            out += [f'beat {w}: {a} walks {d:.0f} pixels in one call; from {ENGINE_LEG_LIMIT} the engine teleports it '
+                    '(set "movement": "routed")' for w, a, d in legs]
+        elif any(len(g) > 8 for g in walk_groups(ev)):
+            out.append('at most eight actors walk at once')
     if 'staging' in ev and not out:
         review = review_staging(ev, walkable)
         out += review['problems']
@@ -175,6 +193,9 @@ def check(ev, vocab=None, msgs=None, flagset=None, walkable=None):
     for name,c in ev.get('native_motion',{}).items():
         if name not in actors or not isinstance(c,dict) or type(c.get('resource')) is not int or c['resource']<0 or not isinstance(c.get('walk_animations'),list) or not c['walk_animations'] or any(type(i)!=int or not 0<=i<256 for i in c['walk_animations']) or type(c.get('min_distinct_poses')) is not int or not 2<=c['min_distinct_poses']<=32 or type(c.get('min_cycle_frames',60)) is not int or not 24<=c.get('min_cycle_frames',60)<=600:
             out.append(f'invalid native motion contract: {name}')
+    if 'native_cuts' in ev:
+        from native_continuity import cut_problems
+        out += cut_problems(ev['native_cuts'], actors)
     if any(n not in actors for n in ev.get('native_visible',[])):
         out.append('native visible actors must be declared')
     if 'native_stage_intervals' in ev:
@@ -183,6 +204,43 @@ def check(ev, vocab=None, msgs=None, flagset=None, walkable=None):
     if not ev.get('beats'):
         out.append('an event needs at least one beat')
     return out
+
+
+def routed(ev):
+    return ev.get('movement') == 'routed'
+
+
+def walk_groups(ev):
+    def run(beats):
+        for b in beats:
+            if 'together' in b:
+                yield b['together']
+            for k in ('yes', 'no'):
+                yield from run(b.get(k, [])) if 'ask' in b else ()
+    return run(ev.get('beats', []))
+
+
+def long_legs(ev):
+    """(legs, unknown): every walk of ENGINE_LEG_LIMIT pixels or more on any branch, and the walks whose start no
+    plan position or earlier walk gives. "positions" ({actor: [x, z]}, or staging.positions) supplies the starts."""
+    start = {**(ev.get('staging') or {}).get('positions', {}), **ev.get('positions', {})}
+    legs, unknown = [], []
+
+    def run(beats, states, where):
+        for i, b in enumerate(beats):
+            if 'ask' in b:
+                states = [s for k in ('yes', 'no') for s in run(b.get(k, []), [dict(x) for x in states], f'{where}{i}.{k}.')]
+            for g in b.get('together', [b] if 'walk' in b else []):
+                for pos in states:
+                    at, p = pos.get(g['walk']), g['to']
+                    if at is None:
+                        unknown.append((f'{where}{i}', g['walk']))
+                    elif math.dist(at, p) >= ENGINE_LEG_LIMIT:
+                        legs.append((f'{where}{i}', g['walk'], math.dist(at, p)))
+                    pos[g['walk']] = p
+        return states
+    run(ev.get('beats', []), [{k: list(v) for k, v in start.items()}], '')
+    return sorted(set(legs)), sorted(set(unknown))
 
 
 def _check_beats(beats, actors, vocab, msgs, walkable, where, depth=0):
@@ -406,8 +464,43 @@ def _c_beat(b, vocab):
 BEATS = ('wait', 'field_message', 'say', 'face', 'emote', 'walk', 'anim', 'jump', 'song', 'camera', 'ask', 'together')
 
 
+def _routes_c(groups):
+    """One call for walks that run together; each group is one actor's walks, [(actor, speed, point), ...]."""
+    out = ['{', '  static const struct EventforgeWalk walks[] = {']
+    for lane in groups:
+        out += [f'    {{{a}, {speed}, {int(i + 1 < len(lane))}, 0, {p[0]}, {p[1]}}},' for i, (a, speed, p) in enumerate(lane)]
+    return out + ['  };', '  EVENTFORGE_WALK(walks);', '}']
+
+
+def _routed_beats(beats, vocab):
+    """Beats as C with every walk routed. Walks of one actor in a row become one route, so its steps never restart."""
+    out, i = [], 0
+    while i < len(beats):
+        b = beats[i]
+        if 'walk' in b:
+            lane = []
+            while i < len(beats) and beats[i].get('walk') == b['walk']:
+                lane.append((b['walk'], beats[i].get('speed', 1), beats[i]['to']))
+                i += 1
+            out += _routes_c([lane])
+            continue
+        if 'together' in b:
+            out += _routes_c([[(g['walk'], g.get('speed', 1), g['to'])] for g in b['together']])
+        elif 'ask' in b:
+            ask = _c_beat({**b, 'yes': [], 'no': []}, vocab)
+            out += ask[:-2] + ['  ' + ln for ln in _routed_beats(b.get('yes', []), vocab)] + ['} else {']
+            out += ['  ' + ln for ln in _routed_beats(b.get('no', []), vocab)] + ['}']
+        else:
+            out += _c_beat(b, vocab)
+        i += 1
+    return out
+
+
 def to_c(ev, vocab=None):
     vocab = vocab or vocabulary()
+    if not routed(ev):
+        if legs := long_legs(ev)[0]:
+            raise EventError(f'beat {legs[0][0]}: a {legs[0][2]:.0f} pixel walk would teleport; set "movement": "routed"')
     lines = []
     if ev.get('doc'):
         lines += [f'/// {ln}' for ln in ev['doc'].splitlines()]
@@ -420,7 +513,7 @@ def to_c(ev, vocab=None):
     stage=ev.get('side_stage')
     if 'side_stage' in ev:
         if problem := side_stage_problem(ev):raise EventError(problem)
-        a=stage['actor']; x,z=stage['anchor']; d=stage['offset']
+        a=stage['actor']; x,z=stage['anchor']; d=stage['offset']  # at most 32 pixels: within the engine's own reach
         body += [f'Actor_SetSpeed({a}, PIXELS(1), PIXELS(1) / 2);',
                  f'Actor_WalkToAndWait({a}, Actor_GetById(ACTOR_PARTY_LEADER)->x.part.pixel >= {x} ? {x-d} : {x+d}, {z});']
     cue = ev.get('environment_cue')
@@ -429,8 +522,11 @@ def to_c(ev, vocab=None):
         if not binding or (ev.get('scene'), ev.get('map')) != binding[:2]:
             raise EventError('invalid environment cue binding')
         body.append(binding[2] + '(1);')
-    for b in ev['beats']:
-        body += _c_beat(b, vocab)
+    if routed(ev):
+        body += _routed_beats(ev['beats'], vocab)
+    else:
+        for b in ev['beats']:
+            body += _c_beat(b, vocab)
     if cue is not None:
         body.append(binding[2] + '(0);')
     if stage is not None:
@@ -540,6 +636,10 @@ def main(argv=None):
         print('PROBLEM: production staging requires scene and map binding');return 1
     walk = map_walkable(ev['map']) if ev.get('map') else None
     problems = check(ev, walkable=walk)
+    if not problems and not routed(ev):
+        for where, a in long_legs(ev)[1]:
+            print(f'NOTE: beat {where}: {a} starts from a place this plan does not give ("positions"): '
+                  f'{ENGINE_LEG_LIMIT} pixels or more would teleport', file=sys.stderr)
     if problems:
         print('\n'.join('PROBLEM: ' + x for x in problems))
         return 1

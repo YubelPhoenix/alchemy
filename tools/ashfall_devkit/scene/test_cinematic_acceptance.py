@@ -2,10 +2,13 @@ import json
 import pytest
 from cinematic_acceptance import gate,sha,CRITERIA
 
+# One whole event, sampled every frame; its first frame carries the RGB evidence.
+SAMPLES=[dict(frame=f,pixel_sha256='test' if f==10 else str(f),event_running=f==11,camera_xyz=[0,0,0],camera_limit=4,actors={}) for f in (10,11,12)]
+
 @pytest.fixture
 def evidence(tmp_path):
     r=tmp_path/'receipt.json';d=tmp_path/'review.json'
-    r.write_text(json.dumps({'samples':[{'frame':10,'pixel_sha256':'test'}], 'checkpoints_verified':[10], 'beats':[{'status':'candidate'}]}))
+    r.write_text(json.dumps({'samples':SAMPLES, 'checkpoints_verified':[10], 'beats':[{'status':'candidate'}]}))
     review={'receipt_sha256':sha(r),'criteria':{k:{'status':'pass','reason':'reviewed','frames':[{'frame':10,'pixel_sha256':'test'}]} for k in CRITERIA}}
     d.write_text(json.dumps(review));return r,d,review
 
@@ -56,3 +59,10 @@ def test_stage_overlap_cannot_be_waived_by_manual_disposition(evidence):
     receipt['native_stage_review'][0]['status']='disjoint_obj_masks'
     r.write_text(json.dumps(receipt));review['receipt_sha256']=sha(r);d.write_text(json.dumps(review))
     assert gate(r,d)['status']=='unresolved'
+
+def test_teleport_in_the_samples_rejects_an_otherwise_reviewed_receipt(evidence):
+    r,d,review=evidence;receipt=json.loads(r.read_text());receipt['actors']={'A':10}
+    for s,x in zip(receipt['samples'],(0,189,189)):
+        s['actors']={'A':dict(xyz=[x-90,0,0],kind=1,velocity=[0,0,0],speed_limit=2,target=None,paused=0)}
+    r.write_text(json.dumps(receipt));review['receipt_sha256']=sha(r);d.write_text(json.dumps(review))
+    g=gate(r,d);assert g['status']=='rejected' and 'teleport at frame 11' in g['failures'][0]

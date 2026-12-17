@@ -56,22 +56,6 @@
     {
       "walk": "ACTOR_DUNRATH_PRISONER",
       "to": [
-        584,
-        600
-      ],
-      "speed": 2
-    },
-    {
-      "walk": "ACTOR_DUNRATH_PRISONER",
-      "to": [
-        520,
-        600
-      ],
-      "speed": 2
-    },
-    {
-      "walk": "ACTOR_DUNRATH_PRISONER",
-      "to": [
         456,
         600
       ],
@@ -123,5 +107,6 @@
     {
       "wait": 60
     }
-  ]
+  ],
+  "movement": "routed"
 }

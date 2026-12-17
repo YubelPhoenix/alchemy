@@ -23,6 +23,7 @@ from narrative.catalogue import parse_po
 from shot_review import intersects, contains
 from native_obj_pixels import (sample_masks, summarize_masks, review_masks, refine_rectangles,
                                stage_contract_problems, review_stage_intervals)
+import native_continuity
 
 SCREEN = [0, 0, 240, 160]
 SIZES = (((8,8),(16,16),(32,32),(64,64)),
@@ -103,6 +104,11 @@ def actor(bus, p, oam):
     if not ptr_ok(p, 0x70): raise ValueError('invalid native actor pointer')
     raw = bus.read(p, 0x70)
     out = dict(xyz=xyz(raw), facing=struct.unpack_from('<H',raw,6)[0], kind=raw[0x54]&15)
+    # struct Actor (include/actor.h): velocity 0x24, speedLimit 0x30, target 0x38, paused 0x5b.
+    target=struct.unpack_from('<iii',raw,0x38)
+    out.update(velocity=[v/65536 for v in struct.unpack_from('<iii',raw,0x24)],
+               speed_limit=struct.unpack_from('<i',raw,0x30)[0]/65536, paused=raw[0x5b],
+               target=None if target[0]==-2**31 else [v/65536 for v in target])
     sp = u32(raw,0x50)
     if out['kind'] == 1 and (ptr_ok(sp,0x38) or 0x03000000 <= sp <= 0x03008000-0x38):
         data = bus.read(sp,0x38)
@@ -130,6 +136,12 @@ def window(bus, p, work):
     if not flags or not opened or not w or not h or x+w>30 or y+h>20:
         return None
     return dict(rect=[8*x,8*y,8*(x+w),8*(y+h)],state=state,frame=frame,flags=flags)
+
+
+def event_running(bus,sym):
+    """FLAG_FIELD_HANDLING_REQUESTS: the field sets it while a trigger's event runs."""
+    f=native_continuity.EVENT_FLAG
+    return bool(bus.read(sym['gGameFlagBytes']+f//8,1)[0]>>(f&7)&1) if 'gGameFlagBytes' in sym else None
 
 
 def sample(session,sym,actor_ids):
@@ -166,6 +178,8 @@ def sample(session,sym,actor_ids):
     # candidate for a settled ordinary message only, not a universal message ID.
     return dict(frame=session.frames,scene=struct.unpack('<H',bus.read(sym['gSaveBlock']+0x1c0,2))[0],
                 camera_xyz=xyz(bus.read(camera,0x70)),
+                camera_limit=struct.unpack_from('<i',bus.read(camera,0x70),0x30)[0]/65536,
+                event_running=event_running(bus,sym),
                 speaker=u32(raw,0x1f4),next_message=struct.unpack_from('<h',raw,0x1d8)[0],
                 message_window=mw,typing_window=typing,live_windows=live_windows,portrait_window=window(bus,u32(raw,0x1fc),ww),
                 actors=actors,render_context=context)
@@ -338,12 +352,14 @@ def capture(args,plan,route,scenario):
     sess=route['sessions'][0]
     if (ident['rom'],ident['elf'],ident['save'])!=(route['rom_sha256'],route['elf_sha256'],sess['save_sha256']):
         raise ValueError('exact ROM/ELF/start save required')
-    if not 0<=args.first<=args.last<=sess['frames'] or not 1<=args.stride<=60 or args.last-args.first>3600:
+    if not 0<=args.first<=args.last<=sess['frames'] or not 1<=args.stride<=60 or args.last-args.first>10800:
         raise ValueError('invalid capture interval')
     ids=json.loads(Path(args.actors).read_text())
     if set(ids)!=set(plan['actors']) or any(type(i)!=int or not 0<=i<66 for i in ids.values()) or len(set(ids.values()))!=len(ids):
         raise ValueError('explicit unique actor bindings required')
     if Path(args.rom).read_bytes()[0xac:0xb0]!=b'AGSE': raise ValueError('English field layout required')
+    cuts=plan.get('native_cuts',[])
+    if problems:=native_continuity.cut_problems(cuts,ids): raise ValueError('; '.join(problems))
     background=plan.get('native_background',{})
     if not isinstance(background,dict) or any(n in ids and ids[n]!=v for n,v in background.items()) or any(type(i)!=int or not 0<=i<66 for i in background.values()) or len(set(dict(ids,**background).values()))!=len(dict(ids,**background)):
         raise ValueError('invalid background actor bindings')
@@ -408,6 +424,9 @@ def capture(args,plan,route,scenario):
                  native_stage_intervals=stage_intervals,
                  native_stage_review=review_stage_intervals(samples,stage_intervals) if stage_intervals is not None else None,
                  obj_decoder_sha256=sha(Path(__file__).with_name("native_obj_pixels.py")) if obj_review is not None else None,
+                 continuity=native_continuity.review(samples,list(ids),cuts),
+                 native_cuts=cuts,
+                 continuity_sha256=sha(native_continuity.__file__),
                  motion_review=gait_review(samples,plan.get('native_motion',{})),
                  background_review=background_review(samples,results,plan.get('native_visible',list(ids)),background,plan.get('native_clearance_px',18)) if background else None,
                  interval=[args.first,args.last,args.stride],samples=samples,beats=results,motion=motion,source_link=source_link,
@@ -422,13 +441,16 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('plan','route','scenario','rom','elf','save','actors','out'): p.add_argument('--'+k,required=True)
     for k in ('first','last'): p.add_argument('--'+k,type=int,required=True)
-    p.add_argument('--stride',type=int,default=4)
+    p.add_argument('--stride',type=int,default=1,help='frames between samples; only 1 can prove continuity')
     p.add_argument('--obj-pixels',action='store_true',help='Decode actual opaque OBJ masks; not full PPU visibility')
     p.add_argument('--trace',help='Narrativeforge trace JSON for source-order provenance')
     a=p.parse_args(argv)
     r=capture(a,json.loads(Path(a.plan).read_text()),json.loads(Path(a.route).read_text()),json.loads(Path(a.scenario).read_text()))
-    print(json.dumps(dict(samples=len(r['samples']),checkpoints=r['checkpoints_verified'],beats=r['beats'],native_stage_review=r['native_stage_review']),indent=2))
-    return int(any(b['status']!='candidate' for b in r['beats']) or
+    print(json.dumps(dict(samples=len(r['samples']),checkpoints=r['checkpoints_verified'],beats=r['beats'],native_stage_review=r['native_stage_review'],
+                          continuity=r['continuity']),indent=2))
+    return int(r['continuity']['status']!='continuous' or
+               any(m['status']=='rejected' for m in r['motion_review'].values()) or
+               any(b['status']!='candidate' for b in r['beats']) or
                any(c['status']!='disjoint_obj_masks' for c in r['native_stage_review'] or []))
 
 

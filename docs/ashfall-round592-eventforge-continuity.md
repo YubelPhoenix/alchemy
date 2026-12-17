@@ -1,0 +1,5 @@
+# R592 — Eventforge continuity correction
+
+R592: Claude safe-movement patch checksum verified; reconciled one objects.tsv insertion with lower-world object. Routed Dunrath departure replaces stop/start walks; exact arrival guard and camera return before actor release. Exact-build Eventforge native reviewer rejects R591 visible disappearance at frame 1209, passes R592 all 473 consecutive frames/472 pairs from before event through after end, zero continuity problems, max 2.002 px. Full 27-step seeded quest/save diagnostic passed. 114 Eventforge host tests passed, 4 skipped; additional 7 passed, 6 blocked by absent historical Git revisions. Engine-wide proposal held. No natural/author acceptance, no full PPU or other route verification. docs/round592-evidence/summary.json.
+
+Claude owns the original audit and safe-movement patch; exact engine proposal remains unapplied pending coordination and native regression. Original source snapshots supplied separately for his review. Jezera remains unintegrated; no artwork or dialogue changes in this round.
