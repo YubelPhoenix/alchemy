@@ -1,0 +1,365 @@
+{
+  "scenario": "R615 Heart unseen",
+  "rom_sha256": "68bd8eb6ea6e827d696f904dafebd6bd0d9cc1e52ea4c0623ba174c2684859a6",
+  "elf_sha256": "e0f97e8dafa0fd3c8e10ef9d71f07f5ce9005d46faec416a54adc1c51d208ea2",
+  "scenario_sha256": "3d67c1366aeb3fdc1f632fc861816dcdb4cd41677d907249f05f781292bd53c1",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      424,
+      1204
+    ],
+    "flags": [
+      "0x950"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xa22",
+      "0x8dc",
+      "0xbe0"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0x950": 1,
+            "0xa00": 0,
+            "0xa01": 0,
+            "0xa22": 0,
+            "0x8dc": 0,
+            "0xbe0": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0x8dc": 0,
+          "0x950": 1,
+          "0xa00": 0,
+          "0xa01": 0,
+          "0xa22": 0,
+          "0xbe0": 0
+        },
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 631,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1204.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "UP",
+        "hold": 0.35,
+        "wait": 0.6
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "facing": 49152,
+          "near": [
+            424,
+            1198,
+            8
+          ]
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 688,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1190.4898986816406,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.25,
+        "wait": 0.8
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "heart-confrontation"
+      },
+      "file": "heart-confrontation.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xa0e": 1
+          },
+          "dialogue": "open"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa0e": 1
+        },
+        "scene": 165,
+        "entrance": 1,
+        "sequence_result": 0,
+        "frame": 751,
+        "x": 424.0,
+        "y": 0.0,
+        "z": 1190.4898986816406,
+        "facing": 61056,
+        "coins": 0,
+        "hpMax": 45,
+        "ppMax": 16,
+        "hp": 45,
+        "pp": 16,
+        "talk_actor": 16,
+        "voice_sound": 268,
+        "scripted_voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "until": {
+          "scene": 510
+        },
+        "press": "A",
+        "hold": 0.15,
+        "wait": 0.55,
+        "max": 65,
+        "shots": true
+      },
+      "presses": 19
+    },
+    {
+      "i": 7,
+      "step": {
+        "wait": 3,
+        "shots": true
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "battle_checkpoint": "heart-formation"
+      },
+      "battle": {
+        "active": true,
+        "scene": 510,
+        "formation": 393,
+        "playback_phase": 0,
+        "party": [
+          {
+            "inventory": {
+              "15": 1,
+              "89": 1,
+              "127": 1,
+              "180": 3
+            },
+            "unit": 0,
+            "level": 1,
+            "hp": 45,
+            "hp_max": 45,
+            "pp": 16,
+            "pp_max": 16,
+            "attack": 25,
+            "defense": 14,
+            "agility": 10,
+            "enemy_id": null
+          }
+        ],
+        "enemies": [
+          {
+            "inventory": {},
+            "unit": 128,
+            "level": 30,
+            "hp": 4400,
+            "hp_max": 4400,
+            "pp": 150,
+            "pp_max": 150,
+            "attack": 300,
+            "defense": 95,
+            "agility": 145,
+            "enemy_id": 177
+          }
+        ]
+      },
+      "file": "heart-formation.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "fight": {
+          "ending": "victory",
+          "max_seconds": 420,
+          "settle": 5,
+          "plan": [
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ]
+        }
+      },
+      "battle": {
+        "ending": "defeat",
+        "sequence_result": -1,
+        "formation": 393,
+        "seconds": 0.848,
+        "game_seconds": 14.333,
+        "result_before": 0,
+        "return_scene": 0
+      },
+      "file": "FAIL-9.png"
+    }
+  ],
+  "ok": false,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "scenario_file": "/mnt/data/ashfall-r612/docs/round615-evidence/unseen-scenario.json",
+  "status": "failed",
+  "current_step": {
+    "index": 9,
+    "step": {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 420,
+        "settle": 5,
+        "plan": [
+          "attack",
+          "attack",
+          "attack",
+          "attack"
+        ]
+      }
+    },
+    "last_state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 393,
+      "sequence_result": 0,
+      "frame": 1722,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 165,
+    "entrance": 1,
+    "sequence_result": 0,
+    "frame": 583,
+    "x": 424.0,
+    "y": 0.0,
+    "z": 1204.0,
+    "facing": 49152,
+    "coins": 0,
+    "hpMax": 45,
+    "ppMax": 16,
+    "hp": 45,
+    "pp": 16,
+    "talk_actor": null,
+    "voice_sound": null,
+    "scripted_voice_sound": null
+  },
+  "last_completed": {
+    "index": 8,
+    "state": {
+      "flags": {},
+      "scene": 510,
+      "entrance": 393,
+      "sequence_result": 0,
+      "frame": 1722,
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "facing": null,
+      "coins": 0,
+      "hpMax": 45,
+      "ppMax": 16,
+      "hp": 45,
+      "pp": 16,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null
+    }
+  },
+  "error": "fight ended defeat, wanted victory"
+}

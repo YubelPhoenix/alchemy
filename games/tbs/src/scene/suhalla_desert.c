@@ -986,9 +986,9 @@ static void SuhallaDesert_TalkToHeart(void) {
   Event_Start();
   GameFlag_Set(FLAG_DARK_HEART_MET);
   SuhallaDesert_FrameHeartDuel();
-  // Earlier introductions and the Rift establish a personal history.
+  // Gondowan establishes a fight, not a spoken name. Only earlier
+  // introductions or the Rift establish her knowledge of the name.
   recognized = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
-      GameFlag_Get(FLAG_HEART_GONDOWAN_WON) ||
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
   if (recognized) {
     Event_SetMessageId(MsgWeyardHeartDesertReunion);
@@ -1001,8 +1001,11 @@ static void SuhallaDesert_TalkToHeart(void) {
     SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
   } else {
     // The brief road contact need not have included a personal introduction.
-    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
-        MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
+    if (GameFlag_Get(FLAG_HEART_GONDOWAN_WON))
+      Event_SetMessageId(MsgHeartGondowanRecall);
+    else
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ?
+          MsgWeyardHeartDesertRoadAgain : MsgDarkHeartShock);
     SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);
     Event_SetMessageId(MsgDarkHeartIsaacName);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0, 2);
@@ -1165,6 +1168,7 @@ static void SuhallaDesert_HeartAftermath(void) {
   Event_WaitTransitionFrames();
   SuhallaDesert_FrameHeartDuel();
   Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      GameFlag_Get(FLAG_HEART_GONDOWAN_WON) ||
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN)) ?
       MsgWeyardHeartDesertReunionLost : MsgDarkHeartBeaten);
   SuhallaDesert_HeartSays(SPEAKER_WINDOW_BOTTOM_BAND);

@@ -257,3 +257,21 @@ def test_ledger_history():
 def test_repository_ledger_and_status_are_current():
     assert bv.main([]) == 0
     assert tr.main(['--check']) == 0
+
+
+def test_retired_beat_kept_with_decision(tmp_path):
+    old = ledger()
+    new = copy.deepcopy(old)
+    beat = new['threads'][0]['beats'][1]
+    beat.update(status='retired', retirement={'reason': 'Approved cut', 'decision': 'cut.md'})
+    assert any('decision does not exist' in x for x in bv.audit(new, {}, tmp_path))
+    (tmp_path / 'cut.md').write_text('Approved cut')
+    assert bv.audit(new, {}, tmp_path) == []
+    assert bv.change_errors(old, new) == []
+    assert any('cannot silently return' in x for x in bv.change_errors(new, old))
+    revived = copy.deepcopy(new)
+    revived['threads'][0]['beats'][0]['requires'] = ['b']
+    assert any('references retired beat' in x for x in bv.audit(revived, {}, tmp_path))
+    revised = copy.deepcopy(new)
+    revised['threads'][0]['beats'][1]['retirement']['reason'] = 'Different cut'
+    assert any('decision changed' in x for x in bv.change_errors(new, revised))

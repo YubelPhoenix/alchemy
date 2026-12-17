@@ -61,7 +61,7 @@
     },
     {
       "encounter": "jezera-nythera-first",
-      "scene": "northroad.c",
+      "scene": "nythera.c",
       "function": "Northroad_MoonlightFirstArrival",
       "speakers": {
         "ACTOR_MOONLIGHT_BURGUNDY": "jezera",
@@ -94,16 +94,6 @@
       "speakers": {
         "ACTOR_BURGUNDY_AFTER_VENUS": "jezera",
         "ACTOR_KEGARE_AFTER_VENUS": "kegare",
-        "ACTOR_PARTY_LEADER": "isaac"
-      }
-    },
-    {
-      "encounter": "jezera-aja-lalivero",
-      "scene": "lalivero.c",
-      "function": "Lalivero_JezeraAjaExchange",
-      "speakers": {
-        "ACTOR_BURGUNDY_BEFORE_VENUS": "jezera",
-        "ACTOR_WEYARD_AJA": "aja",
         "ACTOR_PARTY_LEADER": "isaac"
       }
     },
@@ -297,6 +287,24 @@
       "function": "SuhallaDesert_TalkToHeart",
       "speakers": {
         "ACTOR_DESERT_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-gondowan-gate",
+      "scene": "gondowan_cave.c",
+      "function": "GondowanCave_ChallengeHeart",
+      "speakers": {
+        "ACTOR_GONDOWAN_HEART": "heart",
+        "ACTOR_PARTY_LEADER": "isaac"
+      }
+    },
+    {
+      "encounter": "heart-gondowan-gate",
+      "scene": "gondowan_cave.c",
+      "function": "GondowanCave_HeartAftermath",
+      "speakers": {
+        "ACTOR_GONDOWAN_HEART": "heart",
         "ACTOR_PARTY_LEADER": "isaac"
       }
     }

@@ -44,6 +44,7 @@ LEDGER = 'docs/narrative/beats.json'
 PO = ROOT / 'games/tbs/text/en.po'
 SCENES = ROOT / 'games/tbs/src/scene'
 STATES = ['proposed', 'approved', 'implemented', 'verified']
+RETIRED = 'retired'
 ROUTES = {'mandatory', 'optional', 'conditional'}
 
 
@@ -98,8 +99,15 @@ def audit(led, messages=None, root=ROOT):
     beats = beats_of(led)
     concealed = {c['subject']: c for c in led.get('concealed', [])}
     for i, b in beats.items():
-        if b.get('status') not in STATES or b.get('route') not in ROUTES or not str(b.get('summary', '')).strip():
-            errors.append(f'{i}: needs status {STATES}, route {sorted(ROUTES)} and a summary')
+        if b.get('status') not in (*STATES, RETIRED) or b.get('route') not in ROUTES or not str(b.get('summary', '')).strip():
+            errors.append(f'{i}: needs status {[*STATES, RETIRED]}, route {sorted(ROUTES)} and a summary')
+            continue
+        if b['status'] == RETIRED:
+            decision = b.get('retirement', {})
+            if not isinstance(decision, dict) or not decision.get('reason') or not decision.get('decision'):
+                errors.append(f'{i}: retired beat requires a documented decision and reason')
+            elif not (root / decision['decision']).is_file():
+                errors.append(f'{i}: retirement decision does not exist')
             continue
         if b['route'] == 'conditional' and not str(b.get('condition', '')).strip():
             errors.append(f'{i}: a conditional beat states its condition')
@@ -107,6 +115,8 @@ def audit(led, messages=None, root=ROOT):
             for j in b.get(key, []):
                 if j not in beats:
                     errors.append(f'{i}: {key} names unknown beat {j}')
+                elif beats[j]['status'] == RETIRED:
+                    errors.append(f'{i}: active beat {key} references retired beat {j}')
         if b['route'] == 'mandatory':
             for j in b.get('requires', []):
                 if j in beats and beats[j].get('route') != 'mandatory':
@@ -170,6 +180,13 @@ def change_errors(old, new):
         o_reg, n_reg = b.get('regressions', []), nb[i].get('regressions', [])
         if n_reg[:len(o_reg)] != o_reg:
             errors.append(f'{i}: regressions are append-only')
+        if nb[i].get('status') == RETIRED:
+            if b.get('status') == RETIRED and nb[i].get('retirement') != b.get('retirement'):
+                errors.append(f'{i}: retirement decision changed')
+            continue
+        if b.get('status') == RETIRED:
+            errors.append(f'{i}: retired beat cannot silently return to active status')
+            continue
         try:
             back = STATES.index(nb[i]['status']) < STATES.index(b['status'])
         except (KeyError, ValueError):

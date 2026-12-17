@@ -944,7 +944,8 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftPre017, ACTOR_PARTY_LEADER);
   else if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE))
     UmbralRift_Say(MsgDarkRiftHeartHeard, ACTOR_PARTY_LEADER);
-  else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_DARK_HEART_MET))
+  else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_DARK_HEART_MET) ||
+      GameFlag_Get(FLAG_HEART_GONDOWAN_WON))
     UmbralRift_Say(MsgWeyardRiftHeartEarly, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre019, ACTOR_PARTY_LEADER);

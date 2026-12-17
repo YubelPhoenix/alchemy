@@ -1072,7 +1072,7 @@
         },
         {
           "id": "jezera-aja-lalivero-dispute",
-          "status": "implemented",
+          "status": "retired",
           "route": "conditional",
           "condition": "Pre-Venus Lalivero, after Suhalla gate and wounded soldiers events, previously met burgundy visitor, before captain execution witness; speak to the relocated visitor.",
           "summary": "Jezera dismisses control of territory; Aja hints at having led a clan and learned from reaching too far. Isaac asks about her past and questions the captain, then objects to the refugee exclusion. No possession reveal.",
@@ -1096,11 +1096,15 @@
             "jezera-aja-execution-callback"
           ],
           "evidence": [],
-          "regressions": []
+          "regressions": [],
+          "retirement": {
+            "decision": "docs/narrative/remediation/Ashfall-Cut-and-Merge-List.md",
+            "reason": "Draft 2 removes the exchange and execution callback; historical record retained, not an active route."
+          }
         },
         {
           "id": "jezera-aja-execution-callback",
-          "status": "implemented",
+          "status": "retired",
           "route": "conditional",
           "condition": "Witness the existing captain confrontation after Jezera/Aja dispute.",
           "summary": "Isaac recalls the captain denying the orders earlier; the established outcome and independent knowledge branches are preserved.",
@@ -1116,7 +1120,11 @@
           ],
           "must_precede": [],
           "evidence": [],
-          "regressions": []
+          "regressions": [],
+          "retirement": {
+            "decision": "docs/narrative/remediation/Ashfall-Cut-and-Merge-List.md",
+            "reason": "Draft 2 removes the exchange and execution callback; historical record retained, not an active route."
+          }
         },
         {
           "id": "jezera-ash-tolbi-dispute",

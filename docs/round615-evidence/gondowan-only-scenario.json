@@ -1,0 +1,155 @@
+{
+  "name": "R615 Heart gondowan-only",
+  "note": "Synthetic level-45 party, six Djinn per hero, for routing only. Not natural balance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 1,
+    "xz": [
+      424,
+      1204
+    ],
+    "flags": [
+      "0x950",
+      "0xbe0"
+    ],
+    "clear": [
+      "0xa00",
+      "0xa01",
+      "0xa0e",
+      "0xa22",
+      "0x8dc"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x950": 1,
+          "0xa00": 0,
+          "0xa01": 0,
+          "0xa22": 0,
+          "0x8dc": 0,
+          "0xbe0": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          424,
+          1198,
+          8
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.8
+    },
+    {
+      "shot": "heart-confrontation"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa0e": 1
+        },
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.55,
+      "max": 65,
+      "shots": true
+    },
+    {
+      "wait": 3,
+      "shots": true
+    },
+    {
+      "battle_checkpoint": "heart-formation"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 420,
+        "settle": 5,
+        "plan": [
+          "attack",
+          "attack",
+          "attack",
+          "attack"
+        ]
+      }
+    },
+    {
+      "shot": "heart-aftermath-start"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa01": 1,
+          "0xa00": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaDesertSouth",
+        "flags": {
+          "0xa01": 1,
+          "0xa00": 0
+        }
+      }
+    },
+    {
+      "shot": "heart-departed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa01",
+          "0xa00",
+          "0xbe0"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaDesertSouth",
+        "flags": {
+          "0xa01": 1,
+          "0xa00": 0,
+          "0xbe0": 1
+        }
+      }
+    },
+    {
+      "shot": "heart-continue"
+    }
+  ]
+}
