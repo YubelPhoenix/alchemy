@@ -8,6 +8,8 @@
 #include "scene_exits.h"
 #include "ashfall_naval_pilot.h"
 #include "flags.h"
+#include "keystate.h"
+#include "system/io_reg.h"
 #include "save_block.h"
 #include "unit/overworld/overworld.h"
 #include "unit/overworld/event_commands.h"
@@ -238,22 +240,64 @@ static void Northroad_TalkVeylanLodging(void) {
     Inn_CheckIn(INN_VEYLAN_LODGING, ACTOR_FIRST_PLACED);
     Event_End();
 }
+/* Varethia lies in the world below as well as, for now, on the surface. A town
+ * entered from below leads back there (include/ashfall_lower_world.h). */
+static int (*const sNavalFlag)(int) = AshfallWorlds_NavalFlag;
+static int (*const sIsBelow)(void) = AshfallWorlds_IsBelow;
+static s32 Northroad_IsBelow(void) {
+    return sIsBelow();
+}
+static void Northroad_LeaveToLowerWorld(s32 place) {
+    Sound_PlaySong(SE_MAP_EXIT);
+    Event_SetDestination((s32)&SceneId_LowerWorld, LOWER_WORLD_FROM_FIRST + place);
+}
+/* These five were drawn without a way out: at entrance 1, on the map's edge,
+ * walking on outward leaves. */
+static const struct { char *scene; s16 x0, x1, z0, z1; s16 place; u16 key; } sLowerWorldGates[] = {
+    {&SceneId_NorthroadEldermere, -64, 28, 440, 540, LOWER_ELDERMERE, KEY_LEFT},
+    {&SceneId_NorthroadCaerVareth, 40, 136, 580, 720, LOWER_CAER_VARETH, KEY_DOWN},
+    {&SceneId_NorthroadDunrathCitadelF1, 340, 444, 660, 760, LOWER_DUNRATH, KEY_DOWN},
+    {&SceneId_NorthroadHollowCrownF1, 552, 648, 608, 700, LOWER_HOLLOW_CROWN, KEY_DOWN},
+    {&SceneId_NorthroadSepulcherF1, 552, 648, 608, 700, LOWER_SEPULCHER, KEY_DOWN},
+};
+static void Northroad_WatchLowerWorldGate(void) {
+    struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+    s32 i;
+    if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || gFieldWork->exit) return;
+    for (i = 0; i < 5; i++) {
+        if (gSaveBlock.sceneId == (s16)(s32)sLowerWorldGates[i].scene &&
+            (gKeysHeld & sLowerWorldGates[i].key) &&
+            leader->x.part.pixel >= sLowerWorldGates[i].x0 && leader->x.part.pixel < sLowerWorldGates[i].x1 &&
+            leader->z.part.pixel >= sLowerWorldGates[i].z0 && leader->z.part.pixel < sLowerWorldGates[i].z1) {
+            Northroad_LeaveToLowerWorld(sLowerWorldGates[i].place);
+            return;
+        }
+    }
+}
 #if ASHFALL_NAVAL_EASTERN
 static void Northroad_LeavePortVeylan(void) {
-    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
-        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
-        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK))
+    /* Below, the port is also reached on foot: it never holds the party. */
+    if (Northroad_IsBelow()) {
+        Northroad_LeaveToLowerWorld(LOWER_PORT_VEYLAN);
+        return;
+    }
+    if (GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) &&
+        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_OWNED)) &&
+        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK)))
         Event_SetExitRequest(3);
 }
 /* Explicit departure from the secondary berth: the world-map dock owns the actual hull.
  * Do not change flags, teleport a ship, or bypass the original boarding animation. */
 static void Northroad_TalkVeylanBerth(void) {
     Event_Start();
-    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
-        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
-        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) {
+    if (GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_TRIAL)) &&
+        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_OWNED)) &&
+        GameFlag_Get(sNavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK))) {
         if (QuestVeylanRegister_Ask(11, MsgVeylanBerthReturnOffer))
-            Event_SetExitRequest(3);
+            {
+            if (Northroad_IsBelow()) Northroad_LeaveToLowerWorld(LOWER_PORT_VEYLAN);
+            else Event_SetExitRequest(3);
+        }
     } else {
         QuestVeylanRegister_Say(11, MsgVeylanBerthNoBoat);
     }
@@ -536,6 +580,7 @@ s32 Northroad_Initialize(void) {
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
     if (Northroad_FindScene()) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+    if (Northroad_IsBelow()) Task_AddFrame(Northroad_WatchLowerWorldGate, TASK_PASS_FRAME);
     QuestSepulcher_OnEnter();
     QuestHollowCrown_OnEnter();
     if (NORTHROAD_SCENE_IS(NorthroadEldermere)) {

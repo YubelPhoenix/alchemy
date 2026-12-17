@@ -12,7 +12,7 @@
 /// loads at is WORLD_MAP_ENCOUNTER_REGION_SNOWFIELD, and keeps the set's row in
 /// the perspective work's resources, from which WorldMap_LoadAreaGraphics
 /// reloads all but the last. Not const: the loader reads it through a u32 *.
-u32 gWorldMap_GraphicsResources[2][6] = {
+u32 gWorldMap_GraphicsResources[3][6] = {
     {
         (u32)&ResourceId_WorldMapPaletteA,
         (u32)&ResourceId_WorldMapTilesA,
@@ -28,5 +28,14 @@ u32 gWorldMap_GraphicsResources[2][6] = {
         (u32)&ResourceId_WorldMapTilesH,
         (u32)&ResourceId_WorldMapTilesI,
         (u32)&ResourceId_WorldMapTilesJ,
+    },
+    // The lower world: the first look's tiles under its own light.
+    {
+        (u32)&ResourceId_WorldMapPaletteLower,
+        (u32)&ResourceId_WorldMapTilesA,
+        (u32)&ResourceId_WorldMapTilesB,
+        (u32)&ResourceId_WorldMapTilesC,
+        (u32)&ResourceId_WorldMapTilesD,
+        (u32)&ResourceId_WorldMapTilesE,
     },
 };

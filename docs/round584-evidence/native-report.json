@@ -1,0 +1,303 @@
+{
+  "scenario": "R584 lower-world arrival native save and power-cycle",
+  "rom_sha256": "887a7f9ec820dd099c80e60dd056516856a7ece9dda5df8ea3a04c814581b0d6",
+  "elf_sha256": "a9760d10a728edc5bf363f97797374d568c1832294852bee6183e1f8f89801ab",
+  "scenario_sha256": "eff9e873e2742af8c938c8daea7f2aba1ce547ab473513e6c777bab1b873ba49",
+  "runner_sha256": "5b14bd829a72ca2f61c33f0c50304fb82409c46843616f852328b642f4f6cc58",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_TunnelRuinsGreatStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "i": 4,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xea0",
+            "0xea1",
+            "0xea2",
+            "0xea3",
+            "0xea4",
+            "0xb13",
+            "0xb14",
+            "0xb15"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-4.png",
+      "file_saved": "save-done-4.png",
+      "native_write": {
+        "slot": 0,
+        "before_sha256": "4a9d3e6c90e153748eb18b7136df03f2eaed7a02ebf96a93ac1a355c3c538582",
+        "after_sha256": "95871bc81b8424bcf2efd73d70c4e24ab6a74a8ed709ab7b90747f3d426e157e",
+        "records": [
+          {
+            "record": 0,
+            "before": [
+              13,
+              1
+            ],
+            "after": [
+              0,
+              2
+            ]
+          },
+          {
+            "record": 3,
+            "before": [
+              8,
+              1
+            ],
+            "after": [
+              1,
+              2
+            ]
+          }
+        ],
+        "baseline": {
+          "kind": "observed_flash",
+          "raw_bytes": 65536,
+          "raw_sha256": "4a9d3e6c90e153748eb18b7136df03f2eaed7a02ebf96a93ac1a355c3c538582"
+        },
+        "file": "native-save-4.sav"
+      },
+      "saved_file": {
+        "scene": 314,
+        "flags": {
+          "0xea0": 1,
+          "0xea1": 1,
+          "0xea2": 0,
+          "0xea3": 0,
+          "0xea4": 1,
+          "0xb13": 0,
+          "0xb14": 0,
+          "0xb15": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "reload": true
+      },
+      "input_save_sha256": "95871bc81b8424bcf2efd73d70c4e24ab6a74a8ed709ab7b90747f3d426e157e",
+      "state": {
+        "flags": {},
+        "scene": 314,
+        "entrance": 200,
+        "sequence_result": 0,
+        "frame": 609,
+        "x": 6132.0,
+        "y": 0.0,
+        "z": 3004.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 1999,
+        "ppMax": 108,
+        "hp": 1999,
+        "pp": 108,
+        "talk_actor": null,
+        "voice_sound": null,
+        "scripted_voice_sound": null
+      }
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "observations": [
+    {
+      "flags": {
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 0,
+        "0xea1": 0,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 0
+      },
+      "scene": 172,
+      "entrance": 19,
+      "sequence_result": 0,
+      "frame": 690,
+      "x": 808.0,
+      "y": 0.0,
+      "z": 448.0,
+      "facing": 49152,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "01-tunnel"
+    },
+    {
+      "flags": {
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 1,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 314,
+      "entrance": 200,
+      "sequence_result": 0,
+      "frame": 1559,
+      "x": 6132.0,
+      "y": 0.0,
+      "z": 3004.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "02-arrival"
+    },
+    {
+      "flags": {
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 1,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 314,
+      "entrance": 200,
+      "sequence_result": 0,
+      "frame": 669,
+      "x": 6132.0,
+      "y": 0.0,
+      "z": 3004.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "04-continued"
+    },
+    {
+      "flags": {
+        "0xb13": 0,
+        "0xb14": 0,
+        "0xb15": 0,
+        "0xea0": 0,
+        "0xea1": 1,
+        "0xea2": 0,
+        "0xea3": 0,
+        "0xea4": 1
+      },
+      "scene": 172,
+      "entrance": 19,
+      "sequence_result": 0,
+      "frame": 1036,
+      "x": 808.0,
+      "y": 0.0,
+      "z": 408.0,
+      "facing": 16384,
+      "coins": 0,
+      "hpMax": 1999,
+      "ppMax": 108,
+      "hp": 1999,
+      "pp": 108,
+      "talk_actor": null,
+      "voice_sound": null,
+      "scripted_voice_sound": null,
+      "label": "06-return"
+    }
+  ],
+  "source_save_sha256": "4a9d3e6c90e153748eb18b7136df03f2eaed7a02ebf96a93ac1a355c3c538582",
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "status": "passed"
+}

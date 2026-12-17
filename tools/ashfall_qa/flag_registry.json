@@ -1634,6 +1634,213 @@
    "name": "FLAG_AQUEDUCT_GUARDIAN_PENDING",
    "owner": "Claude",
    "state": "registered"
+  },
+  "0xe98": {
+   "name": "FLAG_LOWER_WORLD_FOUND_FIRST",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xe99": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_1",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xe9a": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_2",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xe9b": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_3",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xe9c": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_4",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xe9d": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_5",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xe9e": {
+   "name": "LOWER_WORLD_DISCOVERY_OFFSET_6",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xea0": {
+   "name": "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea1": {
+   "name": "FLAG_LOWER_WORLD_SHIP_OWNED",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea2": {
+   "name": "FLAG_LOWER_WORLD_SHIP_EAST_DOCK",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea3": {
+   "name": "FLAG_LOWER_WORLD_SHIP_BEACH",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea4": {
+   "name": "FLAG_LOWER_WORLD_DOOR_OPEN",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea8": {
+   "name": "FLAG_LOWER_WORLD_SHIP_BEACH_DATA0",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xea9": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_1",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeaa": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_2",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeab": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_3",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeac": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_4",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xead": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_5",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeae": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_6",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeaf": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_7",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb0": {
+   "name": "FLAG_LOWER_WORLD_SHIP_BEACH_DATA1",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xeb1": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_9",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb2": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_10",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb3": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_11",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb4": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_12",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb5": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_13",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb6": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_14",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb7": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_15",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeb8": {
+   "name": "FLAG_LOWER_WORLD_SHIP_BEACH_DATA2",
+   "owner": "Claude",
+   "state": "registered"
+  },
+  "0xeb9": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_17",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xeba": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_18",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xebb": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_19",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xebc": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_20",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xebd": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_21",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xebe": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_22",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
+  },
+  "0xebf": {
+   "name": "LOWER_WORLD_BEACH_DATA_BIT_23",
+   "owner": "Claude",
+   "state": "reserved",
+   "note": "Occupied by indexed discovery flags or packed beach-berth bits; do not allocate independently."
   }
  },
  "existing_unnamed": {

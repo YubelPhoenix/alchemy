@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/r584-check.py", line 13, in <module>
+    r.make_save();r.start_session(r.save);r.continue_game();r.s.run(60);a=state('01-tunnel')
+    ~~~~~~~~~~~^^
+  File "/mnt/data/ashfall-r563/tools/ashfall_devkit/runner/ashfall_runner.py", line 152, in make_save
+    raise Fail('natural start needs an expected scene and explicit boot_inputs')
+ashfall_runner.Fail: natural start needs an expected scene and explicit boot_inputs
+Traceback (most recent call last):
+  File "/tmp/r584-check.py", line 30, in <module>
+    r.write_report();r.s.stop()
+                     ^^^
+AttributeError: 'Run' object has no attribute 's'. Did you mean: 'sc'?

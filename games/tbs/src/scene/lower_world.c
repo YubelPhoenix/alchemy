@@ -1,0 +1,181 @@
+/// @file
+/// PROTOTYPE: the world beneath Weyard (SceneId_LowerWorld), a second World
+/// Map. See include/ashfall_lower_world.h.
+///
+/// There is no sun. Each land has its own light, and the palette drifts from
+/// one to the next as the party travels: sLights holds the 224 colours of each,
+/// sLightAt which one rules each 8 by 8 block of cells.
+
+#include "event_layer.h"
+#include "actor_script.h"
+#include "actor.h"
+#include "scene_tables.h"
+#include "scene_ids.h"
+#include "scene_exits.h"
+#include "flags.h"
+#include "save_block.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "sprite_ids.h"
+#include "game.h"
+#include "frame.h"
+#include "field.h"
+#include "script_operands.h"
+#include "system/io_reg.h"
+#include "io_reg.h"
+#include "task.h"
+#include "map_grid_scroll.h"
+#include "ashfall_lower_world.h"
+#include "ashfall_naval_pilot.h"
+#include "world_map_render_work.h"
+#include "lower_world_light.inc"
+
+#ifndef ABS
+#define ABS(v) ((v) < 0 ? -(v) : (v))
+#endif
+static u16 sColours[224];
+static u8 sSettled, sLight;
+
+/// Colours move one step of 31 toward the light here, every third frame.
+static void LightTask(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  const u16 *want;
+  s32 i, x, z, light;
+
+  if (leader == NULL || (REG_DISPCNT & 7) != 2) { // a menu, or the R map
+    sSettled = 0;
+    return;
+  }
+  x = ((leader->x.fixed >> 16) - LOWER_MIN_X) >> 8;
+  z = (leader->z.fixed >> 16) >> 8;
+  if (x < 0 || z < 0 || x >= LIGHT_COLUMNS || z >= LIGHT_ROWS)
+    return;
+  light = sLightAt[z][x];
+  if (light != sLight) {
+    sLight = light;
+    sSettled = 0;
+  }
+  if (sSettled || gFrameCount % 3)
+    return;
+  want = sLights[light];
+  sSettled = 1;
+  for (i = 1; i < 224; i++) {
+    s32 a = sColours[i], b = want[i], r = a & 31, g = a >> 5 & 31, l = a >> 10 & 31;
+    if (a != b) {
+      s32 dr = (b & 31) - r, dg = (b >> 5 & 31) - g, db = (b >> 10 & 31) - l;
+      sSettled = 0;
+      r += (dr > 0) - (dr < 0);
+      g += (dg > 0) - (dg < 0);
+      l += (db > 0) - (db < 0);
+      sColours[i] = r | g << 5 | l << 10;
+    }
+    ((volatile u16 *)BG_PLTT)[i] = sColours[i];
+  }
+}
+
+static s32 AlignToMap(struct Actor *actor) {
+  struct WorldMapRenderWork *work = gMapGridWork[0];
+  actor->sprite->rotation = work->rotation;
+  actor->sprite->flags = 0;
+  return 1;
+}
+static const s32 sAlignScript[] = {SC_CALL(AlignToMap), SC_END};
+
+/// Raised past the actor's id, as on the surface (scene/world_map.c).
+#define STEP_TRIGGER_AREA(actorId) (100 + (actorId))
+
+/// Varethia's places stand where docs/varethia-continent chose for them on the
+/// surface. The pictures are the game's own, standing in until each has its own.
+/// {its picture, where that is, where the party comes back to}
+static const struct SceneEntrance sEntrances[] = {
+    {WORLD_MAP_FROM_LALIVERO_EAST, CONDITION_ALWAYS, PASSAGE_X, 0, PASSAGE_Z + 28, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_EAST, 0, -1, -1, -1, -1, 0},
+#define BACK(place, ...) BACK_AT(place, __VA_ARGS__)
+#define BACK_AT(place, x, z) {LOWER_WORLD_FROM_FIRST + place, CONDITION_ALWAYS, x, 0, z, FACING_SOUTH, 0, -1, -1, -1, -1, 0}
+    BACK(LOWER_PASSAGE, PASSAGE_X, PASSAGE_Z + 28),
+    BACK(LOWER_PORT_VEYLAN, 7912, 3928),
+    BACK(LOWER_ELDERMERE, ELDERMERE_BACK),
+    BACK(LOWER_CAER_VARETH, CAER_VARETH_BACK),
+    BACK(LOWER_DUNRATH, DUNRATH_BACK),
+    BACK(LOWER_HOLLOW_CROWN, HOLLOW_CROWN_BACK),
+    BACK(LOWER_SEPULCHER, SEPULCHER_BACK),
+#undef BACK
+#undef BACK_AT
+    {SCENE_TABLE_END},
+};
+static const u32 sExits[] = {
+    SCENE_EXITS(LowerWorld),
+    SCENE_EXIT(LOWER_PASSAGE + 1, TunnelRuinsGreatStatue, TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD),
+    SCENE_EXIT(LOWER_PORT_VEYLAN + 1, NorthroadPortVeylan, 1),
+    SCENE_EXIT(LOWER_ELDERMERE + 1, NorthroadEldermere, 1),
+    SCENE_EXIT(LOWER_CAER_VARETH + 1, NorthroadCaerVareth, 1),
+    SCENE_EXIT(LOWER_DUNRATH + 1, NorthroadDunrathCitadelF1, 1),
+    SCENE_EXIT(LOWER_HOLLOW_CROWN + 1, NorthroadHollowCrownF1, 1),
+    SCENE_EXIT(LOWER_SEPULCHER + 1, NorthroadSepulcherF1, 1),
+    SCENE_EXITS_END,
+};
+#define PLACE(sprite, x, z, facing)                                            \
+  {sprite, CONDITION_ALWAYS, (s32)sAlignScript, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_KEEP, 0}
+static const struct ActorTemplate sActors[] = {
+    PLACE(SPRITE_WORLD_MAP_CAVE, PASSAGE_X, PASSAGE_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_DOCK, NAVAL_VEYLAN_ICON_X, NAVAL_VEYLAN_ICON_Z, FACING_EAST),
+    PLACE(SPRITE_WORLD_MAP_VILLAGE, ELDERMERE_X, ELDERMERE_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_BLUE_ROOFED_TOWN, CAER_VARETH_X, CAER_VARETH_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_GATEHOUSE, DUNRATH_X, DUNRATH_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_TEMPLE, HOLLOW_CROWN_X, HOLLOW_CROWN_Z, FACING_SOUTH),
+    PLACE(SPRITE_WORLD_MAP_CAVE, SEPULCHER_X, SEPULCHER_Z, FACING_SOUTH),
+    {SCENE_TABLE_END},
+};
+#define DOOR(place) {TRIGGER_EXIT, STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + place), CONDITION_ALWAYS, place + 1}
+static const struct Trigger sTriggers[] = {
+    DOOR(LOWER_PASSAGE), DOOR(LOWER_PORT_VEYLAN), DOOR(LOWER_ELDERMERE), DOOR(LOWER_CAER_VARETH),
+    DOOR(LOWER_DUNRATH), DOOR(LOWER_HOLLOW_CROWN), DOOR(LOWER_SEPULCHER),
+    {TRIGGERS_END},
+};
+
+/// As the surface's WorldMap_UpdateAreaContacts: pictures near the view, and
+/// the step into one.
+static void ContactTask(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  s32 i;
+
+  if (leader == NULL)
+    return;
+  for (i = 0; i < LOWER_PLACE_COUNT; i++) {
+    struct Actor *actor = Actor_GetById(ACTOR_FIRST_PLACED + i);
+    s32 dx, dz;
+    if (actor == NULL)
+      continue;
+    dx = ABS(actor->x.fixed - leader->x.fixed) >> 16;
+    dz = ABS(actor->z.fixed - leader->z.fixed) >> 16;
+    actor->spriteStorageKind = dx < 190 && dz < 330;
+    if (dx + dz < 18 && !NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode) &&
+        GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) == 0) {
+      GameFlag_Set(FLAG_LOWER_WORLD_FOUND_FIRST + i);
+      gFieldWork->stepTrigger = STEP_TRIGGER_AREA(ACTOR_FIRST_PLACED + i);
+    }
+  }
+}
+
+s32 LowerWorld_Initialize(void) {
+  s32 i;
+  sSettled = 0;
+  sLight = 0xff;
+  for (i = 0; i < 224; i++)
+    sColours[i] = ((volatile u16 *)BG_PLTT)[i];
+  GameFlag_Set(FLAG_RETREAT_BLOCKED);
+  GameFlag_Clear(FLAG_SHOW_AREA_NAME);
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_CENTRE_LINE, 0);
+  gFieldWork->transitionFrames = 16;
+  WaitFrames(1);
+  FieldCamera_SetSpeedParameters(PIXELS(8), PIXELS(1));
+  Task_Add(LightTask, TASK_PASS_FRAME + 16);
+  Task_Add(ContactTask, TASK_PASS_FRAME);
+  return 0;
+}
+
+const struct SceneEntrance *Scene_GetEntrances(void) { return sEntrances; }
+const u32 *Scene_GetExits(void) { return sExits; }
+const struct ActorTemplate *Scene_GetActorTemplates(void) { return sActors; }
+const struct Trigger *Scene_GetTriggers(void) { return sTriggers; }
+const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

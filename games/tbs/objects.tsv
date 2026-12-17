@@ -1103,6 +1103,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 55a	text	games/tbs/src/scene/entry/another_vale
 55a	text	games/tbs/src/scene/another_vale
 55a	text	games/tbs/src/scene/import/another_vale
+55c	text	games/tbs/src/scene/entry/lower_world
+55c	text	games/tbs/src/scene/lower_world
+55c	text	games/tbs/src/scene/import/lower_world
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1114,6 +1117,7 @@ main	rom_tail_02	games/tbs/src/map/fab_veylan_storehouse/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_lodging/map
 main	rom_tail_02	games/tbs/src/map/map_editor_mournholloweasthome/map
 main	rom_main_02	games/tbs/src/field/naval_eastern
+main	rom_main_02	games/tbs/src/field/ashfall_worlds
 main	rom_tail_02	games/tbs/src/map/fab_veylan_netmaker/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_quay_home/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_pilot_home/map
@@ -1169,3 +1173,4 @@ main	rom_tail_02	games/tbs/src/battle/debug_presets
 main	rom_tail_02	games/tbs/src/scene/nythera_fog_bank
 main	rom_tail_02	games/tbs/src/graphics/battle_bg/another_vale
 main	rom_tail_02	games/tbs/src/battle/another_vale_battle
+main	rom_tail_02	games/tbs/src/map/lower_world

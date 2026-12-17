@@ -22,6 +22,7 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
 }
 #if ASHFALL_DAY_NIGHT
 #include "scene_ids.h"
+#include "ashfall_lower_world.h"
 #include "resource_ids.h"
 #include "speaker.h"
 #include "battle_work.h"
@@ -31,11 +32,38 @@ unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
 #include "ashfall_atmosphere_palette_fast.h"
 #include "iwram_call.h"
 
+extern volatile u32 gFrameCount;
 #define COLOR_HALF 224
+/* The towns of the lower world have no sun, at any hour. In the open, the
+ * crystal roof's thin blue-green light; in a room, lamp and hearth alone, with
+ * nothing brighter than they are behind a window; in deep stone, less again. */
+enum { BELOW_OPEN = 8, BELOW_ROOM, BELOW_STONE };
+static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsigned lamp) {
+  static const u8 light[3][5] = {
+    /* keeps its colour, red, green, blue (of 64), brightest allowed */
+    {42, 28, 39, 46, 21}, {52, 47, 37, 29, 22}, {44, 38, 44, 50, 22}};
+  const u8 *l = light[policy - BELOW_OPEN];
+  s32 ch[3], lum, k, top = 0;
+  ch[0] = c & 31; ch[1] = (c >> 5) & 31; ch[2] = (c >> 10) & 31;
+  if (lamp) return 30u | (23u << 5) | (11u << 10);
+  lum = (2 * ch[0] + 5 * ch[1] + ch[2]) >> 3;
+  for (k = 0; k < 3; k++) {
+    ch[k] = ((lum * (64 - l[0]) + ch[k] * l[0]) * l[k + 1] + 2048) >> 12;
+    if (ch[k] > top) top = ch[k];
+  }
+  /* Daylight is what stands out: draw the brightest colours down together. */
+  if (i && top > l[4] - 4)
+    for (k = 0; k < 3; k++) ch[k] = ch[k] * ((l[4] - 4) * 2 + top) / (3 * top);
+  return ch[0] | (ch[1] << 5) | (ch[2] << 10);
+}
 /* Experimental exterior policy: settlement exteriors and exposed dungeon maps.
  * Enclosed chambers and protected story arenas retain their own lighting.
  * The permanently dark moonlit village is not registered yet. */
 static unsigned AshfallTown_Policy(void) {
+  if (AshfallWorlds_IsBelow() && !ASHFALL_IN_LOWER_WORLD) {
+    if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return BELOW_OPEN;
+    return gSaveBlock.sceneId >= (s32)&SceneId_NorthroadDunrathCitadelF1 ? BELOW_STONE : BELOW_ROOM;
+  }
   /* SceneId symbols are linker absolute values, not C case constants. */
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadCaerVareth) return 4;
@@ -48,6 +76,7 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
                                          unsigned i, unsigned level,
                                          unsigned policy, unsigned weight) {
   unsigned emissive = (policy == 2 && i == 95) || (policy == 4 && i == 191);
+  if (policy >= BELOW_OPEN) return AshfallBelow_Color(work->palette[i], policy, i, emissive);
   if (policy == 4 && i >= 205 && i <= 207)
     return AfLocalLightEntry(work->palette[i], level, weight);
   return AfPaletteEntry(work->palette[i], level, weight, policy == 3, emissive);
@@ -84,7 +113,7 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
   unsigned i, j, c, weight, oldWeight, end;
   u16 *target, *current, *delta;
-  if (!policy || !work) return;
+  if (!policy || policy >= BELOW_OPEN || !work) return;
   prep = (struct AshfallPalettePrep *)(work+1);
   if (*lastLevel == level || work->duration) { prep->cursor=0; return; }
   if (prep->cursor && (prep->grade != level || prep->policy != policy)) prep->cursor=0;
@@ -143,7 +172,14 @@ unsigned AshfallLighting_Level(void) {
 
 void AshfallLighting_Tick(int world, unsigned *lastLevel) {
   gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
-  if (world) {
+  if (world && ASHFALL_IN_LOWER_WORLD) {
+    /* No sun: the crystal sky breathes, eight steps of four seconds. The
+     * overlay (scene/lower_world.c) colours it. */
+    static const u8 breath[8] = {0, 0, 1, 2, 2, 2, 1, 0};
+    REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
+                 BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
+    REG_BLDY = breath[(gFrameCount >> 8) & 7];
+  } else if (world) {
     /* TLA Kibombo: BG1-3 only; neither sprites nor UI. The hardware
      * world-map pilot remains brightness-only, unlike outdoor maps. */
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
@@ -163,9 +199,13 @@ void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   unsigned amount, i;
   if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL ||
       (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
+       gSaveBlock.returnScene != (s16)(s32)&SceneId_LowerWorld &&
        !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene) &&
        !ASHFALL_OUTDOOR_TOWN(gSaveBlock.returnScene))) return;
   amount = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  /* Below there is no day: every field is fought over in the night palette. */
+  if (gSaveBlock.returnScene == (s16)(s32)&SceneId_LowerWorld)
+    amount = ASHFALL_NIGHT_LEVEL;
   if (!amount) return;
   if ((u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop)
     { night = NightPalette_grassland; sunset = SunsetPalette_grassland; }

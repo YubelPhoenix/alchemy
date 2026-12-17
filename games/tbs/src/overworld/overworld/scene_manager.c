@@ -6,6 +6,7 @@
 #include "world_state.h"
 #include "ashfall_naval_pilot.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 #include "ashfall_day_night.h"
 #if ASHFALL_NAVAL_PILOT || ASHFALL_EXTENDED_WORLD
 #include "scene_exits.h"
@@ -91,8 +92,8 @@ s32 SceneManager_Run(s32 entrance) {
         NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance) &&
         gSaveBlock.leaderActorId == 0
 #if ASHFALL_NAVAL_EASTERN
-        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL)
-        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)
+        && GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_TRIAL))
+        && GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_OWNED))
 #endif
         ) {
       if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
@@ -130,7 +131,7 @@ s32 SceneManager_Run(s32 entrance) {
         gSaveBlock.entrance != WORLD_MAP_FROM_WEST_LUNPA_CAVE) ||
        (gSaveBlock.entrance >= WORLD_MAP_FROM_ALDERWATCH &&
         gSaveBlock.entrance <= WORLD_MAP_FROM_PORT_VEYLAN))) {
-    if (!Ashfall_ExtendedPositionInBounds(gSaveBlock.x, gSaveBlock.z)) {
+    if (!AshfallWorlds_InBounds(gSaveBlock.x, gSaveBlock.z)) {
       GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
       skipWorldSnapshot = 1;
     } else {
@@ -138,7 +139,7 @@ s32 SceneManager_Run(s32 entrance) {
         if (gActorSnapshot.slots[i] == ACTOR_SNAPSHOT_EMPTY)
           break;
         if (gActorSnapshot.slots[i] < 8 &&
-            !Ashfall_ExtendedPositionInBounds(gActorSnapshot.actors[i].x.fixed,
+            !AshfallWorlds_InBounds(gActorSnapshot.actors[i].x.fixed,
                                              gActorSnapshot.actors[i].z.fixed)) {
           skipWorldSnapshot = 1;
           break;

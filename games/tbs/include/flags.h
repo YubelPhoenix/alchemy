@@ -3349,6 +3349,22 @@
 #define FLAG_GAOL_DETENTION_RESCUE                       0xbd3
 #define FLAG_GAOL_DETENTION_REWARD                       0xbd4
 
+/// The world below (include/ashfall_lower_world.h): the party is there, in the
+/// open or in one of its towns.
+#define FLAG_LOWER_WORLD_PARTY_BELOW 0xea0
+/// Its own ship's berth, as FLAG_ASHFALL_NAVAL_* are the surface ship's
+/// (AshfallWorlds_NavalFlag): each world's hull stays in its own sea.
+#define FLAG_LOWER_WORLD_SHIP_OWNED 0xea1
+#define FLAG_LOWER_WORLD_SHIP_EAST_DOCK 0xea2
+#define FLAG_LOWER_WORLD_SHIP_BEACH 0xea3
+#define FLAG_LOWER_WORLD_SHIP_BEACH_DATA0 0xea8
+#define FLAG_LOWER_WORLD_SHIP_BEACH_DATA1 0xeb0
+#define FLAG_LOWER_WORLD_SHIP_BEACH_DATA2 0xeb8
+/// The door to it in the Tunnel Ruins has opened (scene/tunnel_ruins.c).
+#define FLAG_LOWER_WORLD_DOOR_OPEN 0xea4
+/// The places below that the party has found, in LowerWorldPlace order: 8.
+#define FLAG_LOWER_WORLD_FOUND_FIRST 0xe98
+
 #endif
 
 /* GPT: independent anonymous archive relay to Sarah. */

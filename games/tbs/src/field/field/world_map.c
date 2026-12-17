@@ -5,6 +5,7 @@
 
 #include "../field_internal.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 
 /// Io_Write16 as an inline function, whose store may move, as these sites
 /// match only through it (the macro keeps the store in place).
@@ -150,15 +151,18 @@ s32 WorldMap_InitializePerspective(void) {
   perspective->scaleX = 0x200000;
   perspective->scaleY = 0x400000;
 #if ASHFALL_EXTENDED_WORLD
-  perspective->limitX = (ASHFALL_WORLD_PIXELS - 32) << 16;
-  perspective->limitY = (ASHFALL_WORLD_PIXELS - 32) << 16;
+  perspective->limitX = ((ASHFALL_IN_LOWER_WORLD ? LOWER_MAX_X : ASHFALL_WORLD_PIXELS) - 32) << 16;
+  perspective->limitY = ((ASHFALL_IN_LOWER_WORLD ? LOWER_MAX_Z : ASHFALL_WORLD_PIXELS) - 32) << 16;
 #else
   perspective->limitX = 0x1fe00000;
   perspective->limitY = 0x1fe00000;
 #endif
   perspective->script = NULL;
+  AshfallWorlds_Enter();
   perspective->tiles =
-      Resource_GetTableEntry((s32)&ResourceId_PerspectiveDataA);
+      Resource_GetTableEntry(ASHFALL_IN_LOWER_WORLD
+                                 ? (s32)&ResourceId_PerspectiveDataLower
+                                 : (s32)&ResourceId_PerspectiveDataA);
   Decompress_TaggedLz(
       Resource_GetTableEntry((s32)&ResourceId_DefaultTileAnimation),
       Ram_MapGridShapes + 0x1000);
@@ -355,6 +359,8 @@ void WorldMap_LoadGraphics(s32 x, s32 z) {
   if (WORLD_MAP_CELLS[((x / 0x200000) & 31) + (((z / 0x200000) & 31) << 5)]
           .kind == WORLD_MAP_ENCOUNTER_REGION_SNOWFIELD)
     graphicsSet = 1;
+  if (ASHFALL_IN_LOWER_WORLD)
+    graphicsSet = 2;
   resources = gWorldMap_GraphicsResources[graphicsSet];
   perspective->resources = resources;
   backdropColor = WORLD_MAP_BG_PALETTE[0];
@@ -663,7 +669,7 @@ void WorldMap_UpdateCurrentTileBlock(void) {
     for (row = 0; row < 2; row++) {
       for (col = 0; col < 2; col++) {
 #if ASHFALL_EXTENDED_WORLD
-        tileId = Ashfall_ExtendedBlockId(firstQuarterX + col, firstQuarterY + row,
+        tileId = AshfallWorlds_BlockId(firstQuarterX + col, firstQuarterY + row,
                                          layer, perspective->tileIds);
 #else
         tileId =
@@ -704,7 +710,7 @@ void WorldMap_PreloadCurrentTileBlock(void) {
     for (row = 0; row < 2; row++) {
       for (col = 0; col < 2; col++) {
 #if ASHFALL_EXTENDED_WORLD
-        tileId = Ashfall_ExtendedBlockId(firstQuarterX + col, firstQuarterY + row,
+        tileId = AshfallWorlds_BlockId(firstQuarterX + col, firstQuarterY + row,
                                          layer, perspective->tileIds);
 #else
         tileId =

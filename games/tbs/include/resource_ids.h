@@ -100,6 +100,9 @@ extern char ResourceId_MercuryLighthouseBackdrop;
 /// Vale's scenes, the stormy night included; the credits open on it.
 extern char ResourceId_ValeStormBackdrop;
 extern char ResourceId_AnotherValeBackdrop;
+extern char ResourceId_PerspectiveDataLower;
+extern char ResourceId_WorldMapPaletteLower;
+extern char ResourceId_WorldMapPictureLower;
 extern char ResourceId_TretTreeBranchBackdrop; ///< SceneId_TretTreeBranch.
 /// Set by the first slot of ENCOUNTER_ZONE_SCRIPTED
 /// (Field_RequestBattleFromEncounterTable), and by the storm opening of

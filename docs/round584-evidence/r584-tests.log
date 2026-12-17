@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tools/ashfall_devkit/worldforge/test_worldforge.py ______
+tools/ashfall_devkit/worldforge/test_worldforge.py:16: in <module>
+    REFERENCE = stock_reference()   # stock table: env override, this checkout, or main from Git
+                ^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/worldforge/reference.py:61: in stock_reference
+    raise RuntimeError('Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit '
+E   RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)
+=========================== short test summary info ============================
+ERROR tools/ashfall_devkit/worldforge/test_worldforge.py - RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall-r563', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 3.20s

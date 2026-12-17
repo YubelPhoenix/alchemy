@@ -1,0 +1,82 @@
+/* Which world a World Map question is about. A separate ROM object: the field
+ * and menu banks have no room to spare. See include/ashfall_lower_world.h. */
+#include "types.h"
+#include "ashfall_lower_world.h"
+#include "flags.h"
+#include "scene_ids.h"
+#include "save_block.h"
+#include "farcall/game.h"
+#include "lower_world_abyss.inc"
+
+int AshfallWorlds_InBounds(int x, int z) {
+  if (ASHFALL_IN_LOWER_WORLD)
+    return x >= (LOWER_MIN_X << 16) && x < (LOWER_MAX_X << 16) && z >= 0 &&
+           (z >> 16) < sAbyss[((x >> 16) - LOWER_MIN_X) >> 5] * 32 - 24;
+  return Ashfall_ExtendedPositionInBounds(x, z);
+}
+
+/* The quarter at (x, z). The story's swaps (tileIds) are the surface's alone. */
+int AshfallWorlds_BlockId(int x, int z, int layer, const unsigned short *original) {
+  if (!ASHFALL_IN_LOWER_WORLD)
+    return Ashfall_ExtendedBlockId(x, z, layer, original);
+  x -= LOWER_QUARTER_X;
+  if (x < 0 || z < 0 || x >= LOWER_QUARTERS_X || z >= LOWER_QUARTERS_Z)
+    return LOWER_SENTINEL + layer;
+  return z * LOWER_QUARTERS_X + x + layer * LOWER_LAYER_BLOCKS;
+}
+
+/* The R map's picture: one transform for the picture, the markers and the hand. */
+static int Axis(int q16, int first, int size, int start, int span) {
+  int pixel = (q16 >> 16) - first;
+  if (pixel <= 0) return start;
+  if (pixel >= size) return start + span - 1;
+  return start + pixel * span / size;
+}
+int AshfallWorlds_ChartX(int x) {
+  if (ASHFALL_IN_LOWER_WORLD)
+    return Axis(x, LOWER_MIN_X, LOWER_MAX_X - LOWER_MIN_X, 20, 200);
+  return Axis(x, 0, ASHFALL_WORLD_PIXELS, 18, 216);
+}
+int AshfallWorlds_ChartY(int z) {
+  if (ASHFALL_IN_LOWER_WORLD)
+    return Axis(z, 0, LOWER_MAX_Z, 2, 156);
+  return Axis(z, 0, 8704, 3, 153);
+}
+
+void AshfallWorlds_Enter(void) {
+  if (ASHFALL_IN_LOWER_WORLD) {
+    GameFlag_SetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+    /* A ship lies waiting at the shore beneath Lalivero. */
+    GameFlag_SetFar(FLAG_LOWER_WORLD_SHIP_OWNED);
+  } else {
+    GameFlag_ClearFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+  }
+}
+
+#define SCENES(first, last) \
+  (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
+int AshfallWorlds_IsBelow(void) {
+  s32 scene = gSaveBlock.sceneId;
+  if (ASHFALL_IN_LOWER_WORLD) return 1;
+  /* Until the surface's Varethia is taken away the same towns stand in both
+   * worlds: the flag says which of the two the party walked in from. */
+  return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
+          SCENES(NorthroadEldermere, NorthroadSepulcherF2)) &&
+         GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
+}
+#undef SCENES
+
+int AshfallWorlds_NavalFlag(int flag) {
+  if (!AshfallWorlds_IsBelow())
+    return flag;
+  switch (flag) {
+  case FLAG_ASHFALL_NAVAL_TRIAL: return FLAG_LOWER_WORLD_PARTY_BELOW;
+  case FLAG_ASHFALL_NAVAL_OWNED: return FLAG_LOWER_WORLD_SHIP_OWNED;
+  case FLAG_ASHFALL_NAVAL_EAST_DOCK: return FLAG_LOWER_WORLD_SHIP_EAST_DOCK;
+  case FLAG_ASHFALL_NAVAL_BEACH: return FLAG_LOWER_WORLD_SHIP_BEACH;
+  case FLAG_ASHFALL_NAVAL_BEACH_DATA0: return FLAG_LOWER_WORLD_SHIP_BEACH_DATA0;
+  case FLAG_ASHFALL_NAVAL_BEACH_DATA1: return FLAG_LOWER_WORLD_SHIP_BEACH_DATA1;
+  case FLAG_ASHFALL_NAVAL_BEACH_DATA2: return FLAG_LOWER_WORLD_SHIP_BEACH_DATA2;
+  }
+  return flag;
+}

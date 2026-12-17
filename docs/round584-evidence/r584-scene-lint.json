@@ -1,0 +1,82 @@
+{
+ "summary": {
+  "scenes": 315,
+  "overlayScenes": [
+   "LowerWorld"
+  ],
+  "exitGroups": [
+   "LowerWorld"
+  ],
+  "entranceTables": 0,
+  "tableSymbols": {
+   "Scene_GetEntrances": {},
+   "Scene_GetActorTemplates": {},
+   "Scene_GetTriggers": {}
+  }
+ },
+ "findings": [
+  {
+   "severity": "ERROR",
+   "code": "DISPATCH_FALLTHROUGH",
+   "message": "Scene_GetEntrances: scene LowerWorld (id 314) has no explicit branch; it silently receives the default table None",
+   "scene": "LowerWorld",
+   "function": "Scene_GetEntrances"
+  },
+  {
+   "severity": "ERROR",
+   "code": "DISPATCH_FALLTHROUGH",
+   "message": "Scene_GetActorTemplates: scene LowerWorld (id 314) has no explicit branch; it silently receives the default table None",
+   "scene": "LowerWorld",
+   "function": "Scene_GetActorTemplates"
+  },
+  {
+   "severity": "ERROR",
+   "code": "DISPATCH_FALLTHROUGH",
+   "message": "Scene_GetTriggers: scene LowerWorld (id 314) has no explicit branch; it silently receives the default table None",
+   "scene": "LowerWorld",
+   "function": "Scene_GetTriggers"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_PASSAGE + 1, TunnelRuinsGreatStatue, TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_PORT_VEYLAN + 1, NorthroadPortVeylan, 1)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_ELDERMERE + 1, NorthroadEldermere, 1)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_CAER_VARETH + 1, NorthroadCaerVareth, 1)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_DUNRATH + 1, NorthroadDunrathCitadelF1, 1)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_HOLLOW_CROWN + 1, NorthroadHollowCrownF1, 1)'",
+   "scene": "LowerWorld"
+  },
+  {
+   "severity": "ERROR",
+   "code": "EXIT_UNRESOLVED",
+   "message": "LowerWorld: cannot resolve 'SCENE_EXIT(LOWER_SEPULCHER + 1, NorthroadSepulcherF1, 1)'",
+   "scene": "LowerWorld"
+  }
+ ]
+}

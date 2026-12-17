@@ -32,6 +32,7 @@
 #endif
 #if ASHFALL_NAVAL_EASTERN
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 #if !ASHFALL_NAVAL_PILOT || !ASHFALL_EXTENDED_WORLD || ASHFALL_NAVAL_TOLBI || ASHFALL_NAVAL_OPEN_OCEAN
 #error Eastern fixture requires only pilot and matching extended terrain
 #endif
@@ -60,7 +61,7 @@
 #define NAVAL_MAIN_WATER_X 6008
 #define NAVAL_MAIN_WATER_Z 2768
 #endif
-#define NAVAL_EAST_DOCK GameFlag_GetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK)
+#define NAVAL_EAST_DOCK GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_EAST_DOCK))
 /* First production-shaped beach candidate is restricted to the registered
  * Varethia envelope; do not unlock mainland story shortcuts. Three flag
  * bytes are reserved, so the existing SaveBlock format is unchanged.
@@ -68,8 +69,8 @@
 #define NAVAL_BEACH_X0 7648
 #define NAVAL_BEACH_Z0 3296
 #define NAVAL_BEACH_SIZE 2048
-#define NAVAL_BEACH_ACTIVE GameFlag_GetFar(FLAG_ASHFALL_NAVAL_BEACH)
-#define NAVAL_BEACH_DATA (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0) | (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1) << 8) | (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2) << 16))
+#define NAVAL_BEACH_ACTIVE GameFlag_GetFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH))
+#define NAVAL_BEACH_DATA (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA0)) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA1)) << 8) | (GameFlag_GetByteFar(AshfallWorlds_NavalFlag(FLAG_ASHFALL_NAVAL_BEACH_DATA2)) << 16))
 #define NAVAL_BEACH_WX(data) (NAVAL_BEACH_X0 + (((data) & 511) << 2))
 #define NAVAL_BEACH_WZ(data) (NAVAL_BEACH_Z0 + ((((data) >> 9) & 511) << 2))
 #define NAVAL_BEACH_DIR(data) (((data) >> 18) & 3)
@@ -133,7 +134,8 @@ int NavalPilot_InsideOcean(int x, int z);
  * (including Gateway Cave, Lunpa's wagon, storm, lighthouse and ending).
  * Legacy fixtures retain their original entrance restriction. */
 #if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
-#define NAVAL_PILOT_OWNED_ENTRANCE(e) (NAVAL_PILOT_VALID_ENTRANCE(e) || \
+#define NAVAL_PILOT_OWNED_ENTRANCE(e) (ASHFALL_IN_LOWER_WORLD || \
+    NAVAL_PILOT_VALID_ENTRANCE(e) || \
     (e) == WORLD_MAP_FROM_VALE_PLAZA || \
     ((e) >= WORLD_MAP_FROM_VAULT_SOUTH && (e) <= WORLD_MAP_FROM_VENUS_LIGHTHOUSE_ENTRY_EAST) || \
     ((e) >= WORLD_MAP_FROM_LUNPA && (e) <= WORLD_MAP_FROM_BILIBIN_CAVE_ENTRANCE) || \

@@ -25,6 +25,7 @@
 	.set import.PartyInventory_Remove, 1
 	.set import.FieldCamera_MoveWithinMapBounds, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Event_SetDestination, 1
 	.set import.PartyInventory_GiveItem, 1
 	.set import.PartyInventory_HasSpace, 1
 	.set import.MapGrid_GetMetatileBehaviorAt, 1

@@ -73362,3 +73362,31 @@ msgstr "{actor_name:1}, wake up!{end_wait}"
 msgctxt "MsgAnotherValeIsaac"
 msgid "13844"
 msgstr "...{actor_name:1}?{end_wait}"
+
+msgctxt "MsgLowerWorldPassage"
+msgid "13845"
+msgstr "The Endless Tunnel"
+
+msgctxt "MsgLowerWorldPortVeylan"
+msgid "13846"
+msgstr "Port Veylan"
+
+msgctxt "MsgLowerWorldEldermere"
+msgid "13847"
+msgstr "Eldermere"
+
+msgctxt "MsgLowerWorldCaerVareth"
+msgid "13848"
+msgstr "Caer Vareth"
+
+msgctxt "MsgLowerWorldDunrath"
+msgid "13849"
+msgstr "Dunrath Citadel"
+
+msgctxt "MsgLowerWorldHollowCrown"
+msgid "13850"
+msgstr "Hollow Crown"
+
+msgctxt "MsgLowerWorldSepulcher"
+msgid "13851"
+msgstr "Sepulcher of Kings"

@@ -8,6 +8,7 @@
 
 #include "../field_internal.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_lower_world.h"
 
 enum {
   SCRIPT_LABEL_SEARCH_WORDS = 1024, ///< script words a jump searches
@@ -445,6 +446,11 @@ s32 FieldCamera_FollowLeaderInBounds(struct Actor *interpreter) {
       gFieldWork->mode == ACTOR_SYSTEM_WORLD_MAP) {
     minX = minZ = 0;
     maxX = maxZ = (ASHFALL_WORLD_PIXELS << 16) - 1;
+    if (ASHFALL_IN_LOWER_WORLD) {
+      minX = LOWER_MIN_X << 16;
+      maxX = (LOWER_MAX_X << 16) - 1;
+      maxZ = (LOWER_MAX_Z << 16) - 1;
+    }
   }
 #endif
   cameraActor->motionFlags = 0;

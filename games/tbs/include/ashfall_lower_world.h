@@ -1,0 +1,45 @@
+#ifndef ASHFALL_LOWER_WORLD_H
+#define ASHFALL_LOWER_WORLD_H
+/* PROTOTYPE: the world beneath Weyard, a second World Map.
+ *
+ * It is its own scene (SceneId_LowerWorld) with its own quarter table
+ * (ResourceId_PerspectiveDataLower) and shares everything else the World Map
+ * has: tiles, metatiles, collision, walking, camera and the ship. Field
+ * coordinates run on from the surface's, so a place keeps its numbers when it
+ * moves down: 18 by 14 quarters of 512 pixels from (5120, 0). */
+#include "ashfall_extended_world.h"
+#include "save_block.h"
+#include "scene_ids.h"
+
+#define LOWER_QUARTER_X 10
+#define LOWER_QUARTERS_X 18
+#define LOWER_QUARTERS_Z 14
+#define LOWER_LAYER_BLOCKS (LOWER_QUARTERS_X * LOWER_QUARTERS_Z)
+#define LOWER_SENTINEL (2 * LOWER_LAYER_BLOCKS)
+#define LOWER_MIN_X (LOWER_QUARTER_X * 512)
+#define LOWER_MAX_X ((LOWER_QUARTER_X + LOWER_QUARTERS_X) * 512)
+#define LOWER_MAX_Z (LOWER_QUARTERS_Z * 512)
+
+#define ASHFALL_IN_LOWER_WORLD ((s16)gSaveBlock.sceneId == (s32)&SceneId_LowerWorld)
+
+int AshfallWorlds_InBounds(int x, int z);
+int AshfallWorlds_BlockId(int x, int z, int layer, const unsigned short *original);
+int AshfallWorlds_ChartX(int x);
+int AshfallWorlds_ChartY(int z);
+/* A World Map is loading: records which world the party is in. */
+void AshfallWorlds_Enter(void);
+/* Is the party below: on its World Map or in one of its towns? A scene that
+ * joins the lower world is added to the list in field/ashfall_worlds.c. */
+int AshfallWorlds_IsBelow(void);
+/* The flag that holds the surface flag `flag`'s meaning where the party is. */
+int AshfallWorlds_NavalFlag(int flag);
+
+/* The places of the lower world, in the order of their doors, their map rows
+ * and their FLAG_LOWER_WORLD_FOUND_FIRST flags. Each is also the exit kind to
+ * it (+1) and, from LOWER_WORLD_FROM_FIRST, the entrance back from it. */
+enum LowerWorldPlace {
+  LOWER_PASSAGE, LOWER_PORT_VEYLAN, LOWER_ELDERMERE, LOWER_CAER_VARETH,
+  LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_PLACE_COUNT
+};
+#define LOWER_WORLD_FROM_FIRST 200
+#endif

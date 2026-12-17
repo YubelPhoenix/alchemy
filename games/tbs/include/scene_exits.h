@@ -5276,6 +5276,7 @@ enum {
           ///< standing in a pit (its render)
   TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST = 17,
   TUNNEL_RUINS_GREAT_STATUE_FROM_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST = 18,
+  TUNNEL_RUINS_GREAT_STATUE_FROM_LOWER_WORLD = 19,
 };
 /// SceneId_TunnelRuinsGreatStatue's exits.
 enum {
@@ -5325,6 +5326,7 @@ enum {
           ///< into the floor once moved onto their columns (its render)
   TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHWEST = 17,
   TUNNEL_RUINS_GREAT_STATUE_TO_TUNNEL_RUINS_LADY_STATUES_SOUTHEAST = 18,
+  TUNNEL_RUINS_GREAT_STATUE_TO_LOWER_WORLD = 19,
 };
 
 /// SceneId_TunnelRuinsLadyStatues's entrances.

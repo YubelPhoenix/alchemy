@@ -729,6 +729,10 @@ Resource_DirectoryTable:
 	resource WiseOneSprites, Monster_WiseOneSprites
 	resource Overlay55A, Resource_Overlay55A
 	resource AnotherValeBackdrop, Battle_AnotherValeBackdrop
+	resource Overlay55C, Resource_Overlay55C
+	resource PerspectiveDataLower, Field_PerspectiveDataLower
+	resource WorldMapPaletteLower, WorldMap_PaletteLower
+	resource WorldMapPictureLower, Field_WorldMapPictureLower
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
