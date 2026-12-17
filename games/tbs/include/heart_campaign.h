@@ -74,6 +74,7 @@
 /* The Lost Age's Jenna, for the prologue's fight alone. */
 #define SPRITE_PROLOGUE_JENNA 513
 /* The Wise One's own animations after the six battle poses (spr_512.tsv). */
+#define WISE_ONE_POSE_CRITICAL 0 /* same open-eye frame, weakened shell */
 #define WISE_ONE_POSE_WATCHING 1
 #define WISE_ONE_POSE_FACING 3
 #define WISE_ONE_POSE_NARROWED 6

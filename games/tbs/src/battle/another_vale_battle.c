@@ -33,6 +33,8 @@
 #define DEPARTURE_HOLD_FRAMES 36
 #define DEPARTURE_RISE_FRAMES 80
 #define DEPARTURE_SPEED 0x20000
+#define BARRIER_BENDING_REACTION_OFFSET 3
+#define BARRIER_CRITICAL_REACTION_OFFSET 5
 
 static s32 AnotherVale_Round(void) {
   return (gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) + 1;
@@ -103,6 +105,14 @@ void AnotherVale_BarrierImpact(s32 unitId, s32 reaction) {
   s32 i;
   if (!AnotherVale_IsBattle() || unitId != FIRST_ENEMY_UNIT)
     return;
+  // Each ordinary impact returns to the current damaged idle loop, not the
+  // pristine shell. Meteor has its own one-way fragmentation animation.
+  if (reaction == WISE_BARRIER_PHYSICAL || reaction == WISE_BARRIER_PSYNERGY) {
+    if (AnotherVale_Round() >= ROUND_OFFER)
+      reaction += BARRIER_CRITICAL_REACTION_OFFSET;
+    else if (AnotherVale_Round() >= ROUND_BENDING)
+      reaction += BARRIER_BENDING_REACTION_OFFSET;
+  }
   object = GetBattleObjectSlotFar(unitId);
   if (object == 0 || object->actor == 0)
     return;

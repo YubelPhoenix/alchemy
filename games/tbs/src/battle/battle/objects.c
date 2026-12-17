@@ -359,6 +359,8 @@ s32 BattleObject_UpdatePose(s32 unitId) {
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE) {
     if (unit->hp == 0)
       pose = WISE_ONE_POSE_EYE_CLOSES;
+    else if (unit->hp * 3 < unit->hpMax)
+      pose = WISE_ONE_POSE_CRITICAL;
     else if (unit->hp * 3 < unit->hpMax * 2)
       pose = WISE_ONE_POSE_FACING;
     else
