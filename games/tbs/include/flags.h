@@ -3718,3 +3718,6 @@
 
 /* R598: fresh Suhalla report arms the required Ash Jenna confrontation. */
 #define FLAG_ASH_GATE_REQUIRED 0xbeb
+
+/* R609: Tam and his family have reunited in Veilrest. */
+#define FLAG_MOURNHOLLOW_REUNITED 0xbec

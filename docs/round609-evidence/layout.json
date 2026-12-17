@@ -1,0 +1,412 @@
+[
+ {
+  "ctx": "MsgMournhollowReunionNessa",
+  "id": 13895,
+  "pages": [
+   [
+    "You said right behind us."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     153
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionTam",
+  "id": 13896,
+  "pages": [
+   [
+    "I was slow."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     69
+    ],
+    "window_tiles": 11,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionDrawing",
+  "id": 13897,
+  "pages": [
+   [
+    "I found this in your home."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     159
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionDoorQuestion",
+  "id": 13898,
+  "pages": [
+   [
+    "Why did you cross out",
+    "the door?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     140,
+     62
+    ],
+    "window_tiles": 19,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionDoorAnswer",
+  "id": 13899,
+  "pages": [
+   [
+    "So they couldn't come",
+    "in again."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     135,
+     49
+    ],
+    "window_tiles": 19,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionHusband",
+  "id": 13900,
+  "pages": [
+   [
+    "And my husband?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     107
+    ],
+    "window_tiles": 15,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionFatherKnown",
+  "id": 13901,
+  "pages": [
+   [
+    "We found his mark in",
+    "the Ossuary."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     131,
+     79
+    ],
+    "window_tiles": 18,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionFatherUnknown",
+  "id": 13902,
+  "pages": [
+   [
+    "I didn't see him again."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     133
+    ],
+    "window_tiles": 19,
+    "extra_gap_256": [
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionMotherDoor",
+  "id": 13903,
+  "pages": [
+   [
+    "He built that door. It",
+    "always stuck in the rain."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     132,
+     155
+    ],
+    "window_tiles": 21,
+    "extra_gap_256": [
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionMotherEat",
+  "id": 13904,
+  "pages": [
+   [
+    "Come and eat. There's",
+    "enough. Enough tonight."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     135,
+     144
+    ],
+    "window_tiles": 20,
+    "extra_gap_256": [
+     426,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionNessaAfter",
+  "id": 13905,
+  "pages": [
+   [
+    "I drew another one.",
+    "This door opens."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     125,
+     101
+    ],
+    "window_tiles": 18,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionTamAfter",
+  "id": 13906,
+  "pages": [
+   [
+    "I'm not going anywhere",
+    "without them again."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     142,
+     119
+    ],
+    "window_tiles": 20,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionTamWaiting",
+  "id": 13907,
+  "pages": [
+   [
+    "Nessa is at the infirmary.",
+    "The healer is with her."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     161,
+     141
+    ],
+    "window_tiles": 22,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionMotherAfter",
+  "id": 13908,
+  "pages": [
+   [
+    "There are three bowls",
+    "on the table tonight."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     142,
+     126
+    ],
+    "window_tiles": 20,
+    "extra_gap_256": [
+     0,
+     512
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionEmptyCell",
+  "id": 13909,
+  "pages": [
+   [
+    "The cell is empty now.",
+    "The gate stands open."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     135,
+     135
+    ],
+    "window_tiles": 19,
+    "extra_gap_256": [
+     0,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionTamReady",
+  "id": 13910,
+  "pages": [
+   [
+    "Mother is inside.",
+    "Please talk to her."
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     103,
+     118
+    ],
+    "window_tiles": 17,
+    "extra_gap_256": [
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ },
+ {
+  "ctx": "MsgMournhollowReunionTamMind",
+  "id": 13911,
+  "pages": [
+   [
+    "I promised I'd come back.",
+    "What if they don't know me?"
+   ]
+  ],
+  "findings": [],
+  "page_metrics": [
+   {
+    "widths_px": [
+     157,
+     177
+    ],
+    "window_tiles": 24,
+    "extra_gap_256": [
+     512,
+     0
+    ],
+    "policy": "capped"
+   }
+  ]
+ }
+]

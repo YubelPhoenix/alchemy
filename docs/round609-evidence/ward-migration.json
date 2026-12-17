@@ -1,0 +1,139 @@
+{
+  "name": "R609 ward account and migration",
+  "note": "Diagnostic released cell; verify actor, native dialogue and visuals, not natural quest acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolWard",
+    "entrance": 1,
+    "xz": [
+      360,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa92",
+      "0xaaa",
+      "0xa95",
+      "0x1",
+      "0x2",
+      "0x3",
+      "0xade"
+    ],
+    "clear": [
+      "0xa94",
+      "0xbea"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "actor_xz": {
+          "8": [
+            360,
+            104
+          ]
+        },
+        "flags": {
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "replacement-prisoner"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "replacement-dialogue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xbea": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8,
+      "max": 26,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xbea": 1,
+          "0xa95": 1,
+          "0xade": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.2
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xbea",
+          "0xa95",
+          "0xade"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xbea": 1,
+          "0xa95": 1,
+          "0xade": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_present": {
+          "8": false
+        },
+        "flags": {
+          "0xbea": 1,
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "ward-empty-after-continue"
+    }
+  ]
+}

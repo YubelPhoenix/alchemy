@@ -1,0 +1,31 @@
+   0.0s  camera pans to [152, 132]
+   0.0s  ACTOR_VEILREST_TAM walks to [88, 168] (start unknown: not timed)
+   0.0s  ACTOR_VEILREST_TAM walks to [88, 136]
+   0.5s  ACTOR_VEILREST_TAM walks to [136, 136]
+   1.3s  ACTOR_VEILREST_MOTHER walks to [216, 104] (start unknown: not timed)
+   1.3s  face ACTOR_VEILREST_MOTHER toward=ACTOR_VEILREST_TAM
+   1.3s  face ACTOR_VEILREST_NESSA toward=ACTOR_VEILREST_TAM
+   1.3s  face ACTOR_VEILREST_TAM toward=ACTOR_VEILREST_NESSA
+   1.3s  emote ACTOR_VEILREST_MOTHER kind=EXCLAMATION
+   1.3s  wait 20 frames
+   1.7s  ACTOR_VEILREST_NESSA says MsgMournhollowReunionNessa
+   4.2s  ACTOR_VEILREST_TAM says MsgMournhollowReunionTam
+   6.7s  ACTOR_VEILREST_NESSA walks to [160, 136] (start unknown: not timed)
+   6.7s  face ACTOR_VEILREST_NESSA toward=ACTOR_VEILREST_TAM
+   6.7s  face ACTOR_VEILREST_TAM toward=ACTOR_VEILREST_NESSA
+   6.7s  wait 24 frames
+   7.1s  ACTOR_PARTY_LEADER says MsgMournhollowReunionDrawing
+   9.6s  ACTOR_GARET says MsgMournhollowReunionDoorQuestion
+  12.1s  ACTOR_VEILREST_NESSA says MsgMournhollowReunionDoorAnswer
+  14.6s  wait 24 frames
+  15.0s  ACTOR_VEILREST_MOTHER says MsgMournhollowReunionHusband
+  17.5s  face ACTOR_VEILREST_TAM toward=ACTOR_VEILREST_MOTHER
+  17.5s  anim ACTOR_VEILREST_TAM name=SHAKE_HEAD
+  17.5s  ACTOR_PARTY_LEADER says MsgMournhollowReunionFatherKnown
+  20.0s  anim ACTOR_VEILREST_MOTHER name=NOD
+  20.0s  ACTOR_VEILREST_MOTHER says MsgMournhollowReunionMotherDoor
+  22.5s  ACTOR_VEILREST_MOTHER says MsgMournhollowReunionMotherEat
+  25.0s  ACTOR_VEILREST_NESSA walks to [168, 120]
+  25.3s  ACTOR_VEILREST_MOTHER walks to [200, 120]
+  25.6s  face ACTOR_VEILREST_NESSA toward=ACTOR_VEILREST_MOTHER
+about 25.6 s; ok

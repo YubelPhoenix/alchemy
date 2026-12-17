@@ -22,6 +22,7 @@
 #include "resource_ids.h"
 #include "game/character_ids.h"
 #include "blackmere_theft.h"
+#include "eventforge_walk.h"
 #define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
 struct GaolStrip { s32 x,y,width,dx,dy; };
 #include "gaol_strips.inc"
@@ -35,7 +36,15 @@ static void IntakeWitness(void) { Witness(FLAG_GAOL_INTAKE_WITNESS,MsgWeyardGaol
  * prisoner to speak. The physical ledger is still independently required. */
 static void IntakeThought(void) { Witness(FLAG_GAOL_INTAKE_WITNESS,MsgWeyardGaolIntakeThought); }
 static void WardLedger(void) { Read(FLAG_GAOL_WARD_LEDGER,MsgWeyardGaolWardLedger); }
-static void WardWitness(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardWitness); }
+static void WardWitness(void) {
+ if (!Actor_GetById(ACTOR_FIRST_PLACED) && GameFlag_Get(FLAG_MOURNHOLLOW_TAM_ACCOUNT)) {
+   Event_Start();
+   FieldMessage_Show(MsgMournhollowReunionEmptyCell,1);
+   Event_End();
+   return;
+ }
+ Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardWitness);
+}
 static void WardThought(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardThought); }
 /* Tam is the existing ward witness, not the separate detention rescue.
  * Account is earned only after the actual permanent gate release; old saves
@@ -111,7 +120,7 @@ static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360
 static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,BlackmereDepot,2),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
 static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXIT(3,GaolServiceLower,1),SCENE_EXITS_END};
 static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
-static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate wardActors[]={{SPRITE_BOY_WITH_FAIR_HAIR,FLAG_MOURNHOLLOW_TAM_ACCOUNT,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct Trigger intakeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_INTAKE_OPEN),2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(IntakeLedger)},
@@ -1084,10 +1093,73 @@ static const struct ActorTemplate parishPantryActors[]={{SPRITE_MAN_IN_GREEN_SHI
 static const struct Trigger parishPantryTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(parishPantryTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardParishPantryMind)},{TRIGGERS_END}};
 static const struct SceneEntrance parishEntrances[]={{1,CONDITION_ALWAYS,280,0,472,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,280,32,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,120,32,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,440,32,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,104,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,456,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance parishHallEntrances[]={{1,CONDITION_ALWAYS,248,0,280,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-/* Refuge households use the same persistent aid state as the infirmary. */
-static void VeilrestFamilyTalk(void) {
+/* Tam uses the existing account as the migration checkpoint. The aid quest
+ * still controls Nessa's placement; no medicine or reward is granted here. */
+#define ACTOR_VEILREST_MOTHER ACTOR_FIRST_PLACED
+#define ACTOR_VEILREST_NESSA (ACTOR_FIRST_PLACED+1)
+#define ACTOR_VEILREST_TAM (ACTOR_FIRST_PLACED+2)
+static void VeilrestFamilyReunion(void) {
+ static const struct EventforgeWalk approach[] = {
+   {ACTOR_VEILREST_TAM,1,1,0,88,168},
+   {ACTOR_VEILREST_TAM,1,1,0,88,136},
+   {ACTOR_VEILREST_TAM,1,0,0,136,136}
+ };
+ static const struct EventforgeWalk motherStep[] = {{ACTOR_VEILREST_MOTHER,1,0,0,216,104}};
+ static const struct EventforgeWalk motherReturn[] = {{ACTOR_VEILREST_MOTHER,1,0,0,200,120}};
+ static const struct EventforgeWalk embrace[] = {{ACTOR_VEILREST_NESSA,1,0,0,160,136}};
+ static const struct EventforgeWalk returnNessa[] = {{ACTOR_VEILREST_NESSA,1,0,0,168,120}};
+ static s32 (*const walk)(const struct EventforgeWalk *,s32)=Eventforge_WalkRoutes;
  Event_Start();
- BlackmereSay(ACTOR_FIRST_PLACED,GameFlag_Get(FLAG_VEILREST_HERB_GIVEN)?MsgWeyardVeilrestFamilyAfter:MsgWeyardVeilrestFamilyBefore);
+ FieldCamera_MoveWithinMapBounds(PIXELS(152),-1,PIXELS(132),1);
+ FieldCamera_WaitForArrival();
+ if (!walk(approach,3) || !walk(motherStep,1)) { Event_End(); return; }
+ Actor_FaceActor(ACTOR_VEILREST_MOTHER,ACTOR_VEILREST_TAM,0);
+ Actor_FaceActor(ACTOR_VEILREST_NESSA,ACTOR_VEILREST_TAM,0);
+ Actor_FaceActor(ACTOR_VEILREST_TAM,ACTOR_VEILREST_NESSA,0);
+ Actor_ShowEmote(ACTOR_VEILREST_MOTHER,EMOTE_IN_FRONT|EMOTE_EXCLAMATION,12);
+ Event_WaitFrames(20);
+ BlackmereSay(ACTOR_VEILREST_NESSA,MsgMournhollowReunionNessa);
+ BlackmereSay(ACTOR_VEILREST_TAM,MsgMournhollowReunionTam);
+ if (!walk(embrace,1)) { Event_End(); return; }
+ Actor_FaceActor(ACTOR_VEILREST_NESSA,ACTOR_VEILREST_TAM,0);
+ Actor_FaceActor(ACTOR_VEILREST_TAM,ACTOR_VEILREST_NESSA,0);
+ Event_WaitFrames(24);
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowReunionDrawing);
+   BlackmereSay(GameFlag_Get(FLAG_IN_PARTY(GARET)) ? ACTOR_GARET|SPEAKER_WINDOW_ABOVE : ACTOR_PARTY_LEADER,MsgMournhollowReunionDoorQuestion);
+   BlackmereSay(ACTOR_VEILREST_NESSA,MsgMournhollowReunionDoorAnswer);
+ }
+ Event_WaitFrames(24);
+ BlackmereSay(ACTOR_VEILREST_MOTHER,MsgMournhollowReunionHusband);
+ Actor_FaceActor(ACTOR_VEILREST_TAM,ACTOR_VEILREST_MOTHER,0);
+ Actor_SetAnimationAndWait(ACTOR_VEILREST_TAM,ANIM_SHAKE_HEAD);
+ if (GameFlag_Get(FLAG_OSSUARY_FATHER_REMEMBERED))
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgMournhollowReunionFatherKnown);
+ else
+   BlackmereSay(ACTOR_VEILREST_TAM,MsgMournhollowReunionFatherUnknown);
+ Actor_SetAnimationAndWait(ACTOR_VEILREST_MOTHER,ANIM_NOD);
+ BlackmereSay(ACTOR_VEILREST_MOTHER,MsgMournhollowReunionMotherDoor);
+ BlackmereSay(ACTOR_VEILREST_MOTHER,MsgMournhollowReunionMotherEat);
+ if (!walk(returnNessa,1) || !walk(motherReturn,1)) { Event_End(); return; }
+ Actor_FaceActor(ACTOR_VEILREST_NESSA,ACTOR_VEILREST_MOTHER,0);
+ GameFlag_Set(FLAG_MOURNHOLLOW_REUNITED);
+ Event_End();
+}
+static void VeilrestFamilyTalk(void) {
+ if (!GameFlag_Get(FLAG_MOURNHOLLOW_REUNITED) &&
+     GameFlag_Get(FLAG_MOURNHOLLOW_TAM_ACCOUNT) &&
+     GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) &&
+     Actor_GetById(ACTOR_VEILREST_TAM) && Actor_GetById(ACTOR_VEILREST_NESSA)) {
+   VeilrestFamilyReunion();
+   return;
+ }
+ Event_Start();
+ BlackmereSay(ACTOR_VEILREST_MOTHER,GameFlag_Get(FLAG_MOURNHOLLOW_REUNITED)?MsgMournhollowReunionMotherAfter:GameFlag_Get(FLAG_VEILREST_HERB_GIVEN)?MsgWeyardVeilrestFamilyAfter:MsgWeyardVeilrestFamilyBefore);
+ Event_End();
+}
+static void VeilrestTamTalk(void) {
+ Event_Start();
+ BlackmereSay(ACTOR_VEILREST_TAM,GameFlag_Get(FLAG_MOURNHOLLOW_REUNITED)?MsgMournhollowReunionTamAfter:GameFlag_Get(FLAG_VEILREST_HERB_GIVEN)?MsgMournhollowReunionTamReady:MsgMournhollowReunionTamWaiting);
  Event_End();
 }
 static void VeilrestProvisionerTalk(void) {
@@ -1107,10 +1179,15 @@ static const u32 veilrestFamilyHomeExits[]={SCENE_EXITS(VeilrestFamilyHome),SCEN
  * Reloading either room after donation moves her home; no new save flags. */
 static const struct ActorTemplate veilrestFamilyHomeActors[]={
  {SPRITE_WOMAN_IN_BLUE_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(120),FACING_WEST,TALK_FACING_PARTY,0},
- {SPRITE_GIRL_IN_PINK,IF_FLAG_SET(FLAG_VEILREST_HERB_GIVEN),MOVEMENT_TYPE_STAND,PIXELS(168),0,PIXELS(120),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+ {SPRITE_GIRL_IN_PINK,IF_FLAG_SET(FLAG_VEILREST_HERB_GIVEN),MOVEMENT_TYPE_STAND,PIXELS(168),0,PIXELS(120),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SPRITE_BOY_WITH_FAIR_HAIR,IF_FLAG_SET(FLAG_MOURNHOLLOW_TAM_ACCOUNT),MOVEMENT_TYPE_STAND,PIXELS(104),0,PIXELS(168),FACING_NORTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
 static const struct Trigger veilrestFamilyHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(VeilrestFamilyTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_VEILREST_HERB_GIVEN),MSGNO(MsgWeyardVeilrestFamilyHomeMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestFamilyMind)},
+ {TRIGGER_TALK,ACTOR_VEILREST_NESSA,IF_FLAG_SET(FLAG_MOURNHOLLOW_REUNITED),MSGNO(MsgMournhollowReunionNessaAfter)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestDaughterHome)},
- {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestDaughterHomeMind)},{TRIGGERS_END}};
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestDaughterHomeMind)},
+ {TRIGGER_TALK,ACTOR_VEILREST_TAM,CONDITION_ALWAYS,EVENT(VeilrestTamTalk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_VEILREST_TAM,IF_FLAG_SET(FLAG_MOURNHOLLOW_REUNITED),MSGNO(MsgMournhollowReunionTamAfter)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_VEILREST_TAM,CONDITION_ALWAYS,MSGNO(MsgMournhollowReunionTamMind)},{TRIGGERS_END}};
 static const struct SceneEntrance veilrestProvisionerEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 veilrestProvisionerExits[]={SCENE_EXITS(VeilrestProvisioner),SCENE_EXIT(1,Veilrest,4),SCENE_EXITS_END};
 static const struct ActorTemplate veilrestProvisionerActors[]={{SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(136),0,PIXELS(152),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
@@ -1523,6 +1600,8 @@ const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(GaolDetenti
 const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(GaolDetention))return detentionTriggers;if(GAOL_IS(GaolServiceLower))return serviceLowerTriggers;if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenTriggers;if(GAOL_IS(VeilrestLodging))return veilrestLodgingTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
+ if(GAOL_IS(VeilrestFamilyHome)&&GameFlag_Get(FLAG_MOURNHOLLOW_REUNITED)&&Actor_GetById(ACTOR_VEILREST_TAM))
+   Actor_SetPosition(ACTOR_VEILREST_TAM,PIXELS(136),PIXELS(136));
  if(GAOL_IS(GaolDetention)) {
   GaolDetention_BattleReturn();
   if(GameFlag_Get(FLAG_GAOL_DETENTION_LATCH)) GaolDetention_OpenGate();

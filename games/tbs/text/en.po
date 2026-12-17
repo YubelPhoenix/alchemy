@@ -73562,3 +73562,71 @@ msgstr "You defeated me at Kalay.\nYet the grain is mine, and\nthe captain needs
 msgctxt "MsgAjaKalayRoadIsaac"
 msgid "13894"
 msgstr "You can't buy their lives\nwith their own food.{end_wait}"
+
+msgctxt "MsgMournhollowReunionNessa"
+msgid "13895"
+msgstr "You said right behind us.{end_wait}"
+
+msgctxt "MsgMournhollowReunionTam"
+msgid "13896"
+msgstr "I was slow.{end_wait}"
+
+msgctxt "MsgMournhollowReunionDrawing"
+msgid "13897"
+msgstr "I found this in your home.{end_wait}"
+
+msgctxt "MsgMournhollowReunionDoorQuestion"
+msgid "13898"
+msgstr "Why did you cross out\nthe door?{end_wait}"
+
+msgctxt "MsgMournhollowReunionDoorAnswer"
+msgid "13899"
+msgstr "So they couldn't come\nin again.{end_wait}"
+
+msgctxt "MsgMournhollowReunionHusband"
+msgid "13900"
+msgstr "And my husband?{end_wait}"
+
+msgctxt "MsgMournhollowReunionFatherKnown"
+msgid "13901"
+msgstr "We found his mark in\nthe Ossuary.{end_wait}"
+
+msgctxt "MsgMournhollowReunionFatherUnknown"
+msgid "13902"
+msgstr "I didn't see him again.{end_wait}"
+
+msgctxt "MsgMournhollowReunionMotherDoor"
+msgid "13903"
+msgstr "He built that door. It\nalways stuck in the rain.{end_wait}"
+
+msgctxt "MsgMournhollowReunionMotherEat"
+msgid "13904"
+msgstr "Come and eat. There's\nenough. Enough tonight.{end_wait}"
+
+msgctxt "MsgMournhollowReunionNessaAfter"
+msgid "13905"
+msgstr "I drew another one.\nThis door opens.{end_wait}"
+
+msgctxt "MsgMournhollowReunionTamAfter"
+msgid "13906"
+msgstr "I'm not going anywhere\nwithout them again.{end_wait}"
+
+msgctxt "MsgMournhollowReunionTamWaiting"
+msgid "13907"
+msgstr "Nessa is at the infirmary.\nThe healer is with her.{end_wait}"
+
+msgctxt "MsgMournhollowReunionMotherAfter"
+msgid "13908"
+msgstr "There are three bowls\non the table tonight.{end_wait}"
+
+msgctxt "MsgMournhollowReunionEmptyCell"
+msgid "13909"
+msgstr "The cell is empty now.\nThe gate stands open.{end_wait}"
+
+msgctxt "MsgMournhollowReunionTamReady"
+msgid "13910"
+msgstr "Mother is inside.\nPlease talk to her.{end_wait}"
+
+msgctxt "MsgMournhollowReunionTamMind"
+msgid "13911"
+msgstr "I promised I'd come back.\nWhat if they don't know me?{end_wait}"
