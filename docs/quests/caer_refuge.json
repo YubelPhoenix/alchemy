@@ -15,7 +15,8 @@
     "after": "The pot is on again. She has a bed for as long as she needs it.",
     "named": "They say two villagers have signed the petition. I hope the city will stand beside them, too.",
     "sealed": "I heard the petition was sealed. Whoever spoke for us can keep their name. We all know what fear costs.",
-    "thanks": "I can finally sleep without listening for boots outside. Thank you."
+    "thanks": "I can finally sleep without listening for boots outside. Thank you.",
+    "court_grain": "The court sent grain. I can take her in now. Come back after I have fetched her."
   },
   "npcs": [
     {
@@ -30,6 +31,29 @@
           "script": [
             {
               "say": "after"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_CAER_TESTIMONY_HEARD"
+              },
+              {
+                "flag": "FLAG_VARETHIA_RETURN_REPORTED"
+              },
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              }
+            ]
+          },
+          "script": [
+            {
+              "set": "sheltered"
+            },
+            {
+              "say": "court_grain"
             }
           ]
         },

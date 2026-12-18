@@ -20,13 +20,25 @@ def lines():
 
 class PrologueScene(unittest.TestCase):
     def test_ids(self):
-        self.assertEqual(sorted(lines()), list(range(13835, 13845)))
+        self.assertEqual(sorted(lines()), list(range(13835, 13845)) + list(range(13919, 13935)))
 
-    def test_no_name_no_blame_and_chosen_names(self):
-        for name, text in lines().values():
-            self.assertNotRegex(text, r'Jenna|Ash|Heart|Wise|Empyror|\?\?\?|Isaac|Garet|Aleph|\{actor_name:[3-9]\}', name)
+    def test_anonymous_speakers_no_blame_and_chosen_names(self):
         said = dict(lines().values())
-        self.assertIn('{actor_name:1}, wake up!', said['Voice'])     # the words MsgValeWake begins with
+        non_speech = {'EnemyCasts', 'Hint', 'Skip', 'Roof', 'Voice'}
+        for name, text in said.items():
+            self.assertNotRegex(text, r'Heart|Empyror|\?\?\?|Garet|Aleph', name)
+            if name not in non_speech:
+                self.assertNotRegex(text, r'^(Ash Jenna|The Wise One):', name)
+        self.assertEqual(said['EnemyCasts'], 'The Wise One casts {argument_ability_name}!')
+        self.assertEqual(said['Names'], r'{actor_name:5}?\n{actor_name:1}?{end_wait}')
+        self.assertEqual(said['ArrivalNames'], r'{actor_name:5}?!\n{actor_name:1}?!{end_wait}')
+        turn = (TBS / 'src/battle/battle/turn.c').read_text()
+        self.assertIn('request->unitId > ALLY_MAX && gBattleWork->formation == FORMATION_ANOTHER_VALE', turn)
+        party = (TBS / 'src/game/game/party.c').read_text()
+        self.assertIn('index == ENEMY_ROW_WISE_ONE ? MsgEnemyWiseOnePrologue', party)
+        battle = (TBS / 'src/battle/another_vale_battle.c').read_text()
+        self.assertIn('static const u8 she[] = "???";', battle)
+        self.assertIn('{actor_name:1}, wake up!', said['Voice'])
         self.assertIn('{actor_name:1}, wake up!', (TBS / 'text/en.po').read_text(encoding='utf-8').split('msgctxt "MsgValeWake"')[1][:120])
 
     def test_layout(self):

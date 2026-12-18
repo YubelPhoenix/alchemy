@@ -1,0 +1,19 @@
+{
+  "name": "Lalivero_AshJennaTolbiRecall",
+  "doc": "Caller owns the event. Only after the witnessed Tolbi exchange. Return to the shared promise and threat.",
+  "actors": [
+    "ACTOR_LALIVERO_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkLaliveroIsaacProof"
+    },
+    {
+      "say": "ACTOR_LALIVERO_ASH_JENNA",
+      "msg": "MsgJezeraAshRecall",
+      "window": "bottom"
+    }
+  ]
+}

@@ -58,7 +58,8 @@ static void Walk_Finish(struct Lane *lane) {
   lane->actor = NULL;
 }
 
-s32 Eventforge_WalkRoutes(const struct EventforgeWalk *walks, s32 count) {
+s32 Eventforge_WalkRoutesWithTick(const struct EventforgeWalk *walks, s32 count,
+                                 s32 (*tick)(void)) {
   struct Lane lanes[EVENTFORGE_WALK_LANES];
   s32 laneCount = 0, whole = 1, i, walking;
 
@@ -109,5 +110,15 @@ s32 Eventforge_WalkRoutes(const struct EventforgeWalk *walks, s32 count) {
     }
     if (!walking) return whole;
     WaitFrames(1);
+    if (tick != NULL && tick()) {
+      for (i = 0; i < laneCount; i++)
+        if (lanes[i].actor != NULL)
+          Walk_Finish(&lanes[i]);
+      return 0;
+    }
   }
+}
+
+s32 Eventforge_WalkRoutes(const struct EventforgeWalk *walks, s32 count) {
+  return Eventforge_WalkRoutesWithTick(walks, count, NULL);
 }

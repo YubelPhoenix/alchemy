@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "R648 distinct earned Mogall victory",
+  "scenes": [
+    "mogall_forest.c",
+    "lalivero.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "kegare-mogall-duel",
+      "witness_flag": "FLAG_KEGARE_MOGALL_WON",
+      "callbacks": [
+        "MsgKegareRoadMia"
+      ]
+    }
+  ]
+}

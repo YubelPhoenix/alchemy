@@ -39,14 +39,136 @@ static void QuestSepulcher_ForceWeight(void) {
     Sound_PlaySong(SE_STONE_RUMBLE);
     Event_Start(); FieldMessage_Show(MsgSepulcherWeightOpened,1); Event_End();
 }
-/* Restore both physical states after entry or Continue. */
+/* Eastern court: the two engraved floor marks are independent Move sockets.
+ * Their earned positions persist; the original royal proof is independent. */
+#define SEPULCHER_WEST_STATUE 10
+#define SEPULCHER_EAST_STATUE 11
+#define SEPULCHER_WEST_X 824
+#define SEPULCHER_EAST_X 952
+#define SEPULCHER_SOCKET_Z 248
+
+static void QuestSepulcher_Socket(s32 actorId, s32 x, s32 flag) {
+    struct Actor *statue = Actor_GetById(actorId);
+    if (!statue || GameFlag_Get(flag)) return;
+    if (statue->x.part.pixel / 16 != x / 16 ||
+        statue->z.part.pixel / 16 != SEPULCHER_SOCKET_Z / 16) return;
+    GameFlag_Set(flag);
+    Sound_PlaySong(SE_FLOOR_SWITCH);
+}
+static void QuestSepulcher_WestSocket(void) {
+    QuestSepulcher_Socket(SEPULCHER_WEST_STATUE, SEPULCHER_WEST_X,
+                         FLAG_SEPULCHER_WEST_SOCKET);
+}
+static void QuestSepulcher_EastSocket(void) {
+    QuestSepulcher_Socket(SEPULCHER_EAST_STATUE, SEPULCHER_EAST_X,
+                         FLAG_SEPULCHER_EAST_SOCKET);
+}
+static void QuestSepulcher_TalkOffering(s32 actor) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_SEPULCHER_OFFERING)) {
+        FieldMessage_Show(MsgSepulcherOfferingTaken, 1);
+    } else if (!GameFlag_Get(FLAG_SEPULCHER_WEST_SOCKET) ||
+               !GameFlag_Get(FLAG_SEPULCHER_EAST_SOCKET)) {
+        FieldMessage_Show(MsgSepulcherSocketHint, 1);
+    } else {
+        FieldMessage_Show(MsgSepulcherOfferingOpen, 1);
+        /* Native Add accepts an existing non-full stack, even in full packs.
+         * Failure leaves the offering here; never invoke the discard picker. */
+        if (PartyInventory_Add(ITEM_WATER_OF_LIFE) == -1) {
+            FieldMessage_Show(MsgSepulcherOfferingFull, 1);
+        } else {
+            GameFlag_Set(FLAG_SEPULCHER_OFFERING);
+            Sound_PlaySong(MUS_TREASURE_FOUND);
+            FieldMessage_Show(MsgSepulcherOfferingReceived, 1);
+        }
+    }
+    Event_End();
+}
+/* A kept position can predate the two new actors, or overlap a reset
+ * unsolved statue. Relocate only the obstructed footprint into the same court. */
+static void QuestSepulcher_SettleSocket(s32 actorId, s32 x, s32 flag) {
+    struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+    s32 z = GameFlag_Get(flag) ? SEPULCHER_SOCKET_Z : SEPULCHER_SOCKET_Z - 16;
+    if (GameFlag_Get(flag))
+        Actor_SetPosition(actorId, PIXELS(x), PIXELS(z));
+    if (leader && leader->x.part.pixel >= x - 12 && leader->x.part.pixel <= x + 12 &&
+        leader->z.part.pixel >= z - 12 && leader->z.part.pixel <= z + 12) {
+        Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(x), PIXELS(z - 32));
+        MapGrid_CenterOnFollowedPoint();
+    }
+}
+/* Optional royal trial. The two seals and succession proof are never consumed.
+ * Dedicated return entrance and pending flag prevent unrelated battles from
+ * clearing the trial. A loss uses ordinary world-aware sanctum recovery. */
+#define SEPULCHER_GUARD_ACTOR 12
+#define SEPULCHER_GUARD_X 856
+#define SEPULCHER_GUARD_Z 120
+#define SEPULCHER_GUARD_RETURN 3
+static void QuestSepulcher_Guardian(s32 actor) {
+    s16 oldSpecial, oldMusic;
+    if (GameFlag_Get(FLAG_SEPULCHER_GUARD_WON) || gFieldWork->encounter ||
+        gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+    Event_Start();
+    if (!GameFlag_Get(FLAG_SEPULCHER_PROOF) ||
+        !GameFlag_Get(FLAG_SEPULCHER_WEST_SOCKET) ||
+        !GameFlag_Get(FLAG_SEPULCHER_EAST_SOCKET)) {
+        FieldMessage_Show(MsgSepulcherGuardLocked,1);
+    } else {
+        Event_SetMessageId(MsgSepulcherGuardChoice);
+        Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+        if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+            oldSpecial=gSaveBlock.special;
+            oldMusic=gSaveBlock.battleMusic;
+            Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN,0);
+            if (gFieldWork->encounter==FORMATION_ROYAL_SENTINEL) {
+                gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+                gSaveBlock.sequenceResult=0;
+                GameFlag_Set(FLAG_SEPULCHER_GUARD_PENDING);
+                Event_SetAfterBattleDestination((s32)&SceneId_NorthroadSepulcherF2,SEPULCHER_GUARD_RETURN);
+                Event_SetDefeatDestination(-1,-1);
+                Battle_SetType(BATTLE_TYPE_SCRIPTED);
+            } else {
+                gFieldWork->encounter=0;
+                gSaveBlock.special=oldSpecial;
+                gSaveBlock.battleMusic=oldMusic;
+            }
+        }
+    }
+    Event_End();
+}
+static void QuestSepulcher_RestoreGuardian(void) {
+    struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
+    s32 pending=GameFlag_Get(FLAG_SEPULCHER_GUARD_PENDING);
+    GameFlag_Clear(FLAG_SEPULCHER_GUARD_PENDING);
+    if (pending && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance==SEPULCHER_GUARD_RETURN && gSaveBlock.sequenceResult==1 &&
+        GameFlag_Get(FLAG_SEPULCHER_PROOF) && GameFlag_Get(FLAG_SEPULCHER_WEST_SOCKET) &&
+        GameFlag_Get(FLAG_SEPULCHER_EAST_SOCKET)) {
+        GameFlag_Set(FLAG_SEPULCHER_GUARD_WON);
+        Actor_ReleaseById(SEPULCHER_GUARD_ACTOR);
+    }
+    if (!GameFlag_Get(FLAG_SEPULCHER_GUARD_WON) && leader &&
+        leader->x.part.pixel >= SEPULCHER_GUARD_X-12 && leader->x.part.pixel <= SEPULCHER_GUARD_X+12 &&
+        leader->z.part.pixel >= SEPULCHER_GUARD_Z-12 && leader->z.part.pixel <= SEPULCHER_GUARD_Z+12) {
+        Actor_SetPosition(ACTOR_PARTY_LEADER,PIXELS(SEPULCHER_GUARD_X),PIXELS(SEPULCHER_GUARD_Z+32));
+        MapGrid_CenterOnFollowedPoint();
+    }
+}
+/* Restore physical states after entry or Continue. */
 static void QuestSepulcher_OnEnter(void) {
     if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadSepulcherF1 && GameFlag_Get(FLAG_SEPULCHER_DESCENT)) {
         QuestSepulcher_StateDescent();
     }
-    if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadSepulcherF2 && GameFlag_Get(FLAG_SEPULCHER_WEIGHT)) {
-        QuestSepulcher_StateInner();
-        Actor_SetPosition(9,PIXELS(264),PIXELS(328));
+    if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadSepulcherF2) {
+        if (GameFlag_Get(FLAG_SEPULCHER_WEIGHT)) {
+            QuestSepulcher_StateInner();
+            Actor_SetPosition(9,PIXELS(264),PIXELS(328));
+        }
+        QuestSepulcher_SettleSocket(SEPULCHER_WEST_STATUE, SEPULCHER_WEST_X,
+                                    FLAG_SEPULCHER_WEST_SOCKET);
+        QuestSepulcher_SettleSocket(SEPULCHER_EAST_STATUE, SEPULCHER_EAST_X,
+                                    FLAG_SEPULCHER_EAST_SOCKET);
+        QuestSepulcher_RestoreGuardian();
     }
 }
 static void QuestSepulcher_TalkEast(s32 actor) {
@@ -106,10 +228,12 @@ static void QuestSepulcher_TalkMemorial(s32 actor) {
             QuestSepulcher_Say(actor, MsgSepulcherMemorialEnd);
             GameFlag_Set(FLAG_SEPULCHER_PROOF);
         }
-        if (PartyInventory_HasSpace() == 0) {
+        if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) {
             QuestSepulcher_Say(actor, MsgSepulcherFull);
-        } else if (PartyInventory_GiveItem(ITEM_PSY_CRYSTAL, 0) != -1) {
+        } else {
             GameFlag_Set(FLAG_SEPULCHER_REWARDED);
+            Sound_PlaySong(MUS_TREASURE_FOUND);
+            FieldMessage_Show(MsgSepulcherMemorialReceived, 1);
         }
         Event_End();
         return;

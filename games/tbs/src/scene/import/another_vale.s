@@ -22,6 +22,8 @@
 	.set import.Import_ActorSetAnimation, 1
 	.set import.Import_ActorSetPosition, 1
 	.set import.MapGrid_SetScreenShake, 1
+	.set import.MapGrid_GetTerrainHeight, 1
+	.set import.MapGrid_GetMetatileBehaviorAt, 1
 	.set import.PaletteFade_SetSource, 1
 	.set import.PaletteFade_SetTarget, 1
 	.set import.PaletteFade_StartInterpolation, 1

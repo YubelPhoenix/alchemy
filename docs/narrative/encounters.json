@@ -466,7 +466,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToAshJenna",
-          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+          "sha256": "7da500f45d8401e9a26b4fee3b04f34e921f6efec514f8098a65346accf21c2b"
         },
         {
           "scene": "lalivero.c",
@@ -476,7 +476,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToSarah",
-          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+          "sha256": "bc906319979fef5e1b07b1cd5234c0d5d4d0cbff7bc5cc174535721e9f0d86ac"
         }
       ],
       "state_flags": {
@@ -744,7 +744,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToKegare",
-          "sha256": "46a3975f3fdc03f8f80fe8d11f753fdab530f1a21c1880dd93ae843a27f8e1fc"
+          "sha256": "a35c311052793010f8704a54975948f6a37768e878b279eaf61fa13c7e09c1a3"
         }
       ],
       "state_flags": {
@@ -752,7 +752,7 @@
         "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
         "FLAG_MOONLIGHT_ATTACK_SEEN": "0xcfa"
       },
-      "knowledge_and_branch_limits": "Actual old man trust witness and first Nythera meeting required. Jezera remarks on the visible resemblance, not hidden origins. No knowledge of Kegare’s true name or form, no battle forced, no identity reveal. Return visit before first accepted challenge. Callback works with or without the earlier Mogall encounter. R608 two-fight callback uses early Mogall and Altin victory flags; actual old-save Mogall combat provenance remains unresolved.",
+      "knowledge_and_branch_limits": "Actual old man trust witness and first Nythera meeting required. Jezera remarks on the visible resemblance, not hidden origins. No knowledge of Kegare’s true name or form, no battle forced, no identity reveal. Return visit before first accepted challenge. Callback works with or without the earlier Mogall encounter. R648: two-fight recall requires distinct earned Mogall and Altin victory markers. Legacy EARLY alone preserves recognition, never proves combat.",
       "relationship_after": "Jezera despises Kegare’s need for human approval; Kegare challenges her isolation. Isaac separates kindness from impersonation. Mia later takes up Isaac’s argument in the existing challenge, without surrendering her own agency.",
       "isaac_participation": "Two spoken interventions addressed directly to Kegare and Jezera.",
       "review": "open; R615 source review: R608 dual fight callback before name reveal, independent of actual Jezera/trust witness; existing gated callback retained.",
@@ -787,7 +787,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToAshJenna",
-          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+          "sha256": "7da500f45d8401e9a26b4fee3b04f34e921f6efec514f8098a65346accf21c2b"
         }
       ],
       "state_flags": {
@@ -987,7 +987,7 @@
         {
           "scene": "mogall_forest.c",
           "function": "MogallForest_MeetKegare",
-          "sha256": "37d644483df1b5e4afd8c00ee74bbe18f7dcda0e1104a23352c0e908f14b5077"
+          "sha256": "3e7ddf31569ab56b0ed564371b3d526c488d87c8d54c2c8a375b13ce60502666"
         }
       ],
       "state_flags": {
@@ -1018,14 +1018,14 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToKegare",
-          "sha256": "46a3975f3fdc03f8f80fe8d11f753fdab530f1a21c1880dd93ae843a27f8e1fc"
+          "sha256": "a35c311052793010f8704a54975948f6a37768e878b279eaf61fa13c7e09c1a3"
         }
       ],
       "state_flags": {
         "FLAG_KEGARE_SUHALLA_MET": "0xbc4",
         "FLAG_WEYARD_KEGARE_EARLY": "0xa21"
       },
-      "knowledge_and_branch_limits": "Actual Mogall transformation required, Mia in party, before gate attack and Lalivero wounded soldiers. Kegare reports an offscreen treatment, not a mechanically earned rescue; no name or origin revelation. Existing challenge and its defeat/retry remain independent. R608 two-fight callback uses early Mogall and Altin victory flags; actual old-save Mogall combat provenance remains unresolved.",
+      "knowledge_and_branch_limits": "Actual Mogall transformation required, Mia in party, before gate attack and Lalivero wounded soldiers. Kegare reports an offscreen treatment, not a mechanically earned rescue; no name or origin revelation. Existing challenge and its defeat/retry remain independent. R648: two-fight recall requires distinct earned Mogall and Altin victory markers. Legacy EARLY alone preserves recognition, never proves combat.",
       "relationship_after": "Isaac urges Kegare to accept gratitude as herself; later Mia asks whether she returned, and Kegare admits she did not.",
       "isaac_participation": "Questions the impersonation and asks her to return under her own name.",
       "review": "open; R615 source review: R608 earned Altin/Mogall opening precedes existing Suhalla-witness callback; no physical healing inferred.",
@@ -1371,7 +1371,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToSarah",
-          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+          "sha256": "bc906319979fef5e1b07b1cd5234c0d5d4d0cbff7bc5cc174535721e9f0d86ac"
         }
       ],
       "state_flags": {
@@ -1523,7 +1523,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToAshJenna",
-          "sha256": "74d770061edc2b62f176c98890809e023e570426e1addb864cc6c9e6bcca33c8"
+          "sha256": "7da500f45d8401e9a26b4fee3b04f34e921f6efec514f8098a65346accf21c2b"
         }
       ],
       "state_flags": {
@@ -1532,7 +1532,7 @@
         "FLAG_DARK_ASH_GATE_FOUGHT": "0x8e2",
         "FLAG_WEYARD_ASH_DOCKS_DECOY": "0xb87"
       },
-      "knowledge_and_branch_limits": "Coda needs its own contact; no inference from Venus or optional Vale victory. Only earned clues and confrontations recalled.",
+      "knowledge_and_branch_limits": "Coda needs its own contact; no inference from Venus or optional Vale victory. Only earned clues and confrontations recalled. Her admission is about her own choice, not an objective explanation of the destruction; all prior optional witness callbacks retain their independent gates.",
       "relationship_after": "Still unrepentant; Isaac disputes her justification.",
       "isaac_participation": "Argues that innocents should not pay for her loss.",
       "review": "source-indexed; no new native or natural acceptance",
@@ -1682,18 +1682,19 @@
         {
           "scene": "mogall_forest.c",
           "function": "MogallForest_MeetKegare",
-          "sha256": "37d644483df1b5e4afd8c00ee74bbe18f7dcda0e1104a23352c0e908f14b5077"
+          "sha256": "3e7ddf31569ab56b0ed564371b3d526c488d87c8d54c2c8a375b13ce60502666"
         }
       ],
       "state_flags": {
         "FLAG_WEYARD_KEGARE_EARLY": "0xa21",
-        "FLAG_KEGARE_IMIL_GLIMPSE": "0xbc3"
+        "FLAG_KEGARE_IMIL_GLIMPSE": "0xbc3",
+        "FLAG_KEGARE_MOGALL_WON": "0xbf2"
       },
-      "knowledge_and_branch_limits": "Current victory sets EARLY; older builds set it for contact, so a migrated EARLY flag cannot prove battle victory. Imil glimpse is separate.",
+      "knowledge_and_branch_limits": "R648: fresh victory return sets both MOGALL_WON and EARLY. Old EARLY alone remains contact, skips encounter as before and cannot prove combat.",
       "relationship_after": "Mia confronts her imitation; Kegare leaves; name withheld.",
       "isaac_participation": "Isaac and Mia respond directly.",
       "review": "source-indexed; no new native or natural acceptance",
-      "issue": "Legacy provenance unresolved; use recognition-only recall until distinct evidence exists."
+      "issue": "Natural balance and full connected route pending. Legacy saves are not forced to replay the encounter."
     },
     {
       "id": "kegare-altin-duel",
@@ -1743,7 +1744,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToKegare",
-          "sha256": "46a3975f3fdc03f8f80fe8d11f753fdab530f1a21c1880dd93ae843a27f8e1fc"
+          "sha256": "a35c311052793010f8704a54975948f6a37768e878b279eaf61fa13c7e09c1a3"
         },
         {
           "scene": "lalivero.c",
@@ -1766,13 +1767,15 @@
         "FLAG_DARK_KEGARE_FOUGHT": "0x8b6",
         "FLAG_DARK_KEGARE_WON": "0x8e9",
         "FLAG_WEYARD_KEGARE_LALIVERO_TRUST": "0xa2b",
-        "FLAG_WEYARD_KEGARE_NAME_SHARED": "0xa34"
+        "FLAG_WEYARD_KEGARE_NAME_SHARED": "0xa34",
+        "FLAG_KEGARE_MOGALL_WON": "0xbf2",
+        "FLAG_KEGARE_ALTIN_GATE_WON": "0xbde"
       },
-      "knowledge_and_branch_limits": "MET is set on first accepted confrontation and the spoken name occurs before the battle request; WON confirms victory, not permanent death. The separately shared-name old-man callback must not be conflated with the party learning her name. Trust needs its own witness; old EARLY flag cannot guarantee two prior fights.",
+      "knowledge_and_branch_limits": "MET is set on first accepted confrontation and the spoken name occurs before the battle request; WON confirms victory, not permanent death. The separately shared-name old-man callback must not be conflated with the party learning her name. Trust needs its own witness; old EARLY flag cannot guarantee two prior fights. R648: distinct wins required for two-fight recall; Altin-only victory uses its own recognition path.",
       "relationship_after": "Kegare disappears; preserve ambiguity of fate and Mia’s response.",
       "isaac_participation": "Isaac supports Mia; she is the primary participant.",
       "review": "source-indexed; no new native or natural acceptance",
-      "issue": "R608 two-fights line has legacy Mogall provenance ambiguity; use recognition-only fallback for future Part II dialogue pending approved migration. Verify first contact/name on all branches."
+      "issue": "R648 separates actual victories from legacy contact; natural connected route and late victory still open."
     },
     {
       "id": "sarah-vault-intro",
@@ -1871,7 +1874,7 @@
         {
           "scene": "lalivero.c",
           "function": "Lalivero_TalkToSarah",
-          "sha256": "ebcaf6d51dbf18bd78c130bceda7efb5effc3f090341bfb42592869b5daec4ed"
+          "sha256": "bc906319979fef5e1b07b1cd5234c0d5d4d0cbff7bc5cc174535721e9f0d86ac"
         }
       ],
       "state_flags": {

@@ -1,0 +1,211 @@
+{
+  "name": "R624 royal trial victory",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadSepulcherF2",
+    "entrance": 3,
+    "xz": [
+      856,
+      152
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xba0",
+      "0xba1",
+      "0xba2",
+      "0xba3",
+      "0xba4",
+      "0xba5",
+      "0xba6",
+      "0xba7",
+      "0xea0",
+      "0xea1",
+      "0xea4",
+      "0x9a7",
+      "0xba8",
+      "0xba9",
+      "0xbaa",
+      "0xbab",
+      "0xbac",
+      "0xbad",
+      "0xbed",
+      "0xbee",
+      "0xbef"
+    ],
+    "clear": [
+      "0xbf0",
+      "0xbf1"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 1,
+          "0xbac": 1,
+          "0xbad": 1,
+          "0xbed": 1,
+          "0xbee": 1,
+          "0xbef": 1,
+          "0xbf0": 0,
+          "0xbf1": 0
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "expect": {
+        "near": [
+          856,
+          152,
+          4
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        856,
+        144
+      ],
+      "expect_scene": "SceneId_NorthroadSepulcherF2",
+      "map": "fab_sepulcher_f2",
+      "avoid": [
+        [
+          856,
+          120
+        ]
+      ],
+      "tol": 2,
+      "budget": 150
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.25,
+      "max": 6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 429,
+        "flags": {
+          "0xbf0": 1,
+          "0xbf1": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 20,
+      "shots": true
+    },
+    {
+      "wait": 5
+    },
+    {
+      "battle_checkpoint": "royal-sentinel"
+    },
+    {
+      "shot": "guardian"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 1,
+          "0xbac": 1,
+          "0xbad": 1,
+          "0xbed": 1,
+          "0xbee": 1,
+          "0xbef": 1,
+          "0xbf0": 0,
+          "0xbf1": 1
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xba8",
+          "0xba9",
+          "0xbaa",
+          "0xbab",
+          "0xbac",
+          "0xbad",
+          "0xbed",
+          "0xbee",
+          "0xbef",
+          "0xbf0",
+          "0xbf1"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadSepulcherF2",
+        "flags": {
+          "0xba8": 1,
+          "0xba9": 1,
+          "0xbaa": 1,
+          "0xbab": 1,
+          "0xbac": 1,
+          "0xbad": 1,
+          "0xbed": 1,
+          "0xbee": 1,
+          "0xbef": 1,
+          "0xbf0": 0,
+          "0xbf1": 1
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

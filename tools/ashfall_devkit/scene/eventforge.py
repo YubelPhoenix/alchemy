@@ -616,6 +616,12 @@ def map_walkable(label):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'film-dialogue':
+        from film_dialogue import main as film_dialogue_main
+        return film_dialogue_main(argv[1:])
+    if argv and argv[0] == 'flight-continuity':
+        from flight_continuity import main as flight_main
+        return flight_main(argv[1:])
     if argv and argv[0] == 'acceptance':
         from cinematic_acceptance import main as acceptance_main
         return acceptance_main(argv[1:])

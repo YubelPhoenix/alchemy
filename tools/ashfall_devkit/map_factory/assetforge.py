@@ -349,6 +349,38 @@ def discover_overlay(source, seed, max_span=12, max_cells=96):
                 status='review-required',note='Pixel-connected metatiles may join separate objects or miss disconnected fragments; inspect complete artwork and ground footprint.')
 
 
+def cinematic_donor(source, seed):
+    """Export transparent, native upper-layer pixels for an upright film prop.
+
+    Use the connected-overlay inventory and actual indexed transparency, not
+    the map viewer's opaque composite. No map changes or polygon-model claim.
+    The connected component still needs semantic/visual curation (e.g. water).
+    """
+    from PIL import Image
+    component = discover_overlay(source, seed)
+    src = mapfab.Source.get(source)
+    ox, oy, w, h = component['rect']
+    result = Image.new('RGBA', (16 * w, 16 * h))
+    for li in sorted((1, 2), key=lambda j: (src.d['header'][4+j], -j), reverse=True):
+        if src.d['header'][4+li] == 0:
+            continue
+        for x, y in component['cells']:
+            cell = src.cell(li, x, y)
+            for corner, e in enumerate(src.d['mt'][cell[0] & 4095]):
+                address = src.d['header'][7+li] * 512 + (e & 1023)
+                idx = mapfab.viewer.tile_pixels(src.d['art'], address, e)
+                if not any(idx):
+                    continue
+                bank = e >> 12
+                mapfab.need(bank < 14, 'cinematic donor: unresolved palette')
+                tile = Image.new('RGBA', (8, 8))
+                tile.putdata([(*src.d['palette'][bank*16+c], 255) if c else (0,0,0,0) for c in idx])
+                result.alpha_composite(tile, ((x-ox)*16+corner%2*8, (y-oy)*16+corner//2*8))
+    mapfab.need(result.getbbox() is not None, 'cinematic donor: empty artwork')
+    return result, dict(component, rgba_sha256=hashlib.sha256(result.tobytes()).hexdigest(),
+                        status='review-required', note='Native upper artwork, transparent index zero. Film projection and visual review required.')
+
+
 def projected_footprint(source, rect, elevation=None):
     """Read signed native tier evidence in screen coordinates, without approving a crop.
 
@@ -835,12 +867,50 @@ def furnished_hall(style, seed=0, size=(48, 40), rooms=5, count=6, props=None, c
     return b, placed, rep
 
 
+def cinematic_sprite_frames(sheet_path, width, height, count, size):
+    """Project a native indexed sprite sheet into a small 4bpp OBJ atlas.
+
+    Index zero stays transparent; use one shared palette across all frames.
+    No generated pixels can become opaque outside the native source silhouette.
+    """
+    from PIL import Image
+    from collections import Counter
+    sheet = Image.open(sheet_path)
+    if sheet.mode != 'P' or sheet.size != (width, height * count) or size not in (8, 16, 32):
+        raise ValueError('unsupported native sprite layout')
+    source = sheet.getpalette()
+    frames = []
+    for i in range(count):
+        native = sheet.crop((0, i * height, width, (i + 1) * height))
+        frames.append(native.resize((size, size), Image.Resampling.NEAREST))
+    used = Counter(v for frame in frames for v in frame.get_flattened_data() if v)
+    rgb = {v: tuple(source[3*v:3*v+3]) for v in used}
+    # Collapse duplicate RGB555 colors, then retain the most frequent native colors.
+    colors = Counter()
+    for v,n in used.items():
+        colors[tuple(c >> 3 for c in rgb[v])] += n
+    pal = [c for c,_ in colors.most_common(15)]
+    lut = {v: 1 + min(range(len(pal)), key=lambda k: sum((pal[k][j] - (rgb[v][j] >> 3))**2 for j in range(3))) for v in used}
+    lut[0] = 0
+    atlas = bytearray()
+    for frame in frames:
+        for ty in range(0,size,8):
+            for tx in range(0,size,8):
+                for y in range(8):
+                    for x in range(0,8,2):
+                        atlas.append(lut[frame.getpixel((tx+x,ty+y))] | lut[frame.getpixel((tx+x+1,ty+y))] << 4)
+    palette = [0] + [r | g << 5 | b << 10 for r,g,b in pal]
+    palette += [0]*(16-len(palette))
+    return bytes(atlas), palette
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
     a = sub.add_parser('harvest'); a.add_argument('maps', nargs='+'); a.add_argument('--sheet'); a.add_argument('--tsv')
     a = sub.add_parser('review-donor'); a.add_argument('prop', help='JSON prop with source/origin/w/h/cells/overhead')
     a = sub.add_parser('discover-overlay'); a.add_argument('map'); a.add_argument('x',type=int); a.add_argument('y',type=int)
+    a = sub.add_parser('cinematic-donor'); a.add_argument('map'); a.add_argument('x',type=int); a.add_argument('y',type=int); a.add_argument('--png',required=True)
     a = sub.add_parser('review-outdoor'); a.add_argument('prop')
     a = sub.add_parser('demo'); a.add_argument('style', choices=list(hb.STYLES)); a.add_argument('--png', required=True)
     a.add_argument('--seed', type=int, default=0); a.add_argument('--count', type=int, default=6)
@@ -856,6 +926,10 @@ def main(argv=None):
         print(json.dumps(donor_review(json.loads(Path(args.prop).read_text())),indent=2))
     elif args.cmd == 'discover-overlay':
         print(json.dumps(discover_overlay(args.map,(args.x,args.y)),indent=2))
+    elif args.cmd == 'cinematic-donor':
+        picture, report = cinematic_donor(args.map, (args.x,args.y))
+        picture.save(args.png)
+        print(json.dumps(report,indent=2))
     elif args.cmd == 'review-outdoor':
         print(json.dumps(outdoor_review(json.loads(Path(args.prop).read_text())),indent=2))
     elif args.cmd == 'demo':

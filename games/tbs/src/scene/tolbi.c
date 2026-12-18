@@ -707,6 +707,13 @@ static void Tolbi_SarahMogallReports(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRescueSarahReply);
     GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
   }
+  /* A missed Kalay contact must not close the earned escort investigation. */
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgSarahEscortIsaac);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgSarahEscortLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
+  }
 }
 
 /// Optional encounter when Sarah has verified the passenger lead and Aja has completed her dock negotiations.

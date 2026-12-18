@@ -1,0 +1,82 @@
+{
+  "round": 654,
+  "base": "d403a38b10f47af62b0bbe77bc2d21a3a0568fe3",
+  "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29",
+  "elf_sha256": "4397e592f2e5febac9d46a48b05fb55a2ff874e3c6c758bf1bbc3d08b2cb8e7d",
+  "blank_void_cells_sealed": 17,
+  "exposed_wall_cells_sealed": 9,
+  "furnishing_base_cells": 3,
+  "audit_before": 30,
+  "audit_after": 13,
+  "native_scenarios": {
+    "final-legacy-east": {
+      "ok": true,
+      "steps": 3,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    },
+    "final-legacy-west": {
+      "ok": true,
+      "steps": 3,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    },
+    "final-legacy-center": {
+      "ok": true,
+      "steps": 3,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    },
+    "final-legacy-wall": {
+      "ok": true,
+      "steps": 3,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    },
+    "final-legacy-gallery": {
+      "ok": true,
+      "steps": 3,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    },
+    "final-earned": {
+      "ok": true,
+      "steps": 36,
+      "rom_sha256": "f4a317cfe590e4b8d531d0943540184d9dc866abb315f312e0ca06e24f069d29"
+    }
+  },
+  "collision_probes": {
+    "final-center": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "final-diagonal": {
+      "passed": 0,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "final-southeast": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 1,
+      "observed": 0
+    },
+    "final-gallery": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "final-interior-east": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    },
+    "final-upper": {
+      "passed": 1,
+      "failed": 0,
+      "unverified": 0,
+      "observed": 0
+    }
+  },
+  "scope": "Local repair; diagnostic starts, no natural acceptance; two diagonal results remain unverified."
+}

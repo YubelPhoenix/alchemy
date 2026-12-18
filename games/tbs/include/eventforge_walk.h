@@ -22,6 +22,10 @@ enum { EVENTFORGE_WALK_LANES = 8 };
  * or 0 if one was given up (its actor is gone, blocked, or far too late). An
  * actor is never placed: one that gives up stands where it got to. */
 s32 Eventforge_WalkRoutes(const struct EventforgeWalk *walks, s32 count);
+/* Optional per-frame scene input hook. A nonzero result stops all lanes
+ * in place, without teleporting. Existing callers retain the same behavior. */
+s32 Eventforge_WalkRoutesWithTick(const struct EventforgeWalk *walks, s32 count,
+                                 s32 (*tick)(void));
 
 /* Scene overlays are out of a direct call's reach of the ROM. */
 #define EVENTFORGE_WALK(table)                                                 \

@@ -26,23 +26,25 @@ def test_source_handler_all_states():
     run_c('''#include <assert.h>
 typedef int s32;
 enum {FLAG_SEPULCHER_WEIGHT, FLAG_SEPULCHER_PROOF, FLAG_SEPULCHER_REWARDED};
-enum {MsgSepulcherAgain=1, MsgSepulcherMemorial, MsgSepulcherIsaacMemorial, MsgSepulcherMemorialEnd, MsgSepulcherFull, MsgSepulcherMemorialLocked};
+enum {MsgSepulcherAgain=1, MsgSepulcherMemorial, MsgSepulcherIsaacMemorial, MsgSepulcherMemorialEnd, MsgSepulcherFull, MsgSepulcherMemorialLocked, MsgSepulcherMemorialReceived};
 enum {ACTOR_PARTY_LEADER=0, ITEM_PSY_CRYSTAL=186};
-static int flags[3], full, result, log[8], n, calls, starts, ends;
+enum {MUS_TREASURE_FOUND=83};
+static int flags[3], full, result, log[8], n, calls, starts, ends,sounds;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
 static void QuestSepulcher_Say(int actor,int msg){assert(actor==8||actor==0);log[n++]=msg;}
-static int PartyInventory_HasSpace(void){return !full;}
-static int PartyInventory_GiveItem(int item,int unused){assert(item==186&&!unused&&!full);calls++;return result;}
+static void FieldMessage_Show(int msg,int mode){assert(mode==1);log[n++]=msg;}
+static void Sound_PlaySong(int song){assert(song==83);sounds++;}
+static int PartyInventory_Add(int item){assert(item==186);calls++;return full?-1:result;}
 '''+src+'''
 int main(void){for(int w=0;w<2;w++)for(int p=0;p<2;p++)for(int r=0;r<2;r++)for(int b=0;b<2;b++)for(int ok=0;ok<2;ok++){
-flags[0]=w;flags[1]=p;flags[2]=r;full=b;result=ok?0:-1;n=calls=starts=ends=0;
+flags[0]=w;flags[1]=p;flags[2]=r;full=b;result=ok?0:-1;n=calls=starts=ends=sounds=0;
 QuestSepulcher_TalkMemorial(8);assert(starts==1&&ends==1&&flags[0]==w);
 if(r){assert(n==1&&log[0]==MsgSepulcherAgain&&calls==0&&flags[1]==p&&flags[2]==1);}
 else if(!w){assert(n==1&&log[0]==MsgSepulcherMemorialLocked&&calls==0&&flags[1]==p&&flags[2]==0);}
-else {assert(flags[1]==1&&flags[2]==(!b&&ok)&&calls==!b);assert(n==(!p?3:0)+b);if(!p)assert(log[0]==MsgSepulcherMemorial&&log[1]==MsgSepulcherIsaacMemorial&&log[2]==MsgSepulcherMemorialEnd);if(b)assert(log[n-1]==MsgSepulcherFull);}
+else {assert(flags[1]==1&&flags[2]==(!b&&ok)&&calls==1);assert(n==(!p?3:0)+1);if(!p)assert(log[0]==MsgSepulcherMemorial&&log[1]==MsgSepulcherIsaacMemorial&&log[2]==MsgSepulcherMemorialEnd);assert(log[n-1]==((b||!ok)?MsgSepulcherFull:MsgSepulcherMemorialReceived));assert(sounds==(!b&&ok));}
 }return 0;}
 ''')
 

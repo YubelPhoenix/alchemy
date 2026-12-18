@@ -1,0 +1,53 @@
+{
+  "base": "08d4dc325f",
+  "rom_sha256": "d635e0dc170693e46a41c2e136815554b5c4310e5dd8f7db0ce053b61eee7d5b",
+  "native_emulator": "mGBA 0.10.5 headless",
+  "route": "Fresh cartridge, controller input, exploration timeout, ordinary attack command selection, no RAM writes; selected wide shots captured every four frames",
+  "scenes": [
+    {
+      "frame": 408,
+      "scene": 313,
+      "entrance": 1
+    },
+    {
+      "frame": 1680,
+      "scene": 313,
+      "entrance": 3
+    },
+    {
+      "frame": 3348,
+      "scene": 313,
+      "entrance": 5
+    },
+    {
+      "frame": 4048,
+      "scene": 510,
+      "entrance": 428
+    },
+    {
+      "frame": 5452,
+      "scene": 313,
+      "entrance": 2
+    },
+    {
+      "frame": 6060,
+      "scene": 313,
+      "entrance": 7
+    },
+    {
+      "frame": 8724,
+      "scene": 8,
+      "entrance": 20
+    }
+  ],
+  "bedroom_reached": true,
+  "host_tests_passed": 48,
+  "roof_spark_origins_checked": 36,
+  "limitations": [
+    "Silent capture; film sections only in exported video, not full opening",
+    "Initial baseline/candidate capture scripts omitted dialogue input in scene 7, so timed out; final input corrected",
+    "No new skip, defeat, voluntary summon, hardware or per-frame CPU verification",
+    "Foreground ridge partially improved; residual coarse terrain and lighting differences remain",
+    "Author visual acceptance pending"
+  ]
+}

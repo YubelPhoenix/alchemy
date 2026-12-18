@@ -1,0 +1,237 @@
+{
+  "round": 649,
+  "base": "c6a503be78d40867e57dce4f9ef29980bcb48b95",
+  "classification": "new playable persistent civilian court consequence; seeded diagnostics",
+  "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+  "runs": {
+    "named-final": {
+      "ok": true,
+      "steps": 72,
+      "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+      "error": null,
+      "last_completed": {
+        "index": 71,
+        "state": {
+          "flags": {
+            "0xbf3": 1,
+            "0xbf4": 1
+          },
+          "scene": 295,
+          "entrance": 9,
+          "sequence_result": 0,
+          "frame": 1496,
+          "x": 472.0,
+          "y": 0.0,
+          "z": 552.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 580,
+          "ppMax": 107,
+          "hp": 580,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "native_saves": 2
+    },
+    "sealed-final": {
+      "ok": true,
+      "steps": 72,
+      "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+      "error": null,
+      "last_completed": {
+        "index": 71,
+        "state": {
+          "flags": {
+            "0xbf3": 1,
+            "0xbf4": 1
+          },
+          "scene": 295,
+          "entrance": 9,
+          "sequence_result": 0,
+          "frame": 1496,
+          "x": 472.0,
+          "y": 0.0,
+          "z": 552.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 580,
+          "ppMax": 107,
+          "hp": 580,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "native_saves": 2
+    },
+    "unreported": {
+      "ok": true,
+      "steps": 6,
+      "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+      "error": null,
+      "last_completed": {
+        "index": 5,
+        "state": {
+          "flags": {
+            "0xbb1": 0,
+            "0xbf3": 0,
+            "0xbf4": 0
+          },
+          "scene": 298,
+          "entrance": 1,
+          "sequence_result": 0,
+          "frame": 827,
+          "x": 104.0,
+          "y": 0.0,
+          "z": 118.51190185546875,
+          "facing": 49152,
+          "coins": 0,
+          "hpMax": 580,
+          "ppMax": 107,
+          "hp": 580,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "native_saves": 0
+    },
+    "named": {
+      "ok": false,
+      "steps": 41,
+      "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+      "error": "walk_to ended in scene 303, wanted 295",
+      "last_completed": {
+        "index": 39,
+        "state": {
+          "flags": {
+            "0xbf3": 1,
+            "0xbf4": 0
+          },
+          "scene": 295,
+          "entrance": 4,
+          "sequence_result": 0,
+          "frame": 1074,
+          "x": 472.0,
+          "y": 32.0,
+          "z": 360.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 580,
+          "ppMax": 107,
+          "hp": 580,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "native_saves": 1
+    },
+    "sealed": {
+      "ok": false,
+      "steps": 41,
+      "rom_sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162",
+      "error": "walk_to ended in scene 303, wanted 295",
+      "last_completed": {
+        "index": 39,
+        "state": {
+          "flags": {
+            "0xbf3": 1,
+            "0xbf4": 0
+          },
+          "scene": 295,
+          "entrance": 4,
+          "sequence_result": 0,
+          "frame": 1074,
+          "x": 472.0,
+          "y": 32.0,
+          "z": 360.0,
+          "facing": 16384,
+          "coins": 0,
+          "hpMax": 580,
+          "ppMax": 107,
+          "hp": 580,
+          "pp": 107,
+          "talk_actor": null,
+          "voice_sound": null,
+          "scripted_voice_sound": null
+        }
+      },
+      "native_saves": 1
+    }
+  },
+  "allocation": "0 errors; 8 preexisting unnamed literal warnings",
+  "static_collision": "11 historical art/collision findings; no terrain edit; candidate mother and approach walkable",
+  "canon": "Author approved Ash Jenna willingly chose evil, red eye consequence, later reveal; not implemented in dialogue yet.",
+  "eventforge": "initial undefined actor names rejected; corrected source actor definitions and generated exact hearing function, native observed",
+  "host_tests": "58 passed",
+  "narrativeforge": "Kegare callback static pass; historical protected Heart fingerprint discrepancy remains",
+  "tracker_audit": "72 entries, 449 warnings, 0 release-blocking errors",
+  "cleanup": {
+    "removed": [
+      {
+        "path": "named/session1/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "named/session0/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "named-final/session1/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "named-final/session2/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "named-final/session0/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "unreported/session0/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "sealed-final/session1/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "sealed-final/session2/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "sealed-final/session0/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "sealed/session1/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      },
+      {
+        "path": "sealed/session0/qa.gba",
+        "bytes": 12544676,
+        "sha256": "f976992eb26669d892dfb4a4d6667bbaa45a2964ec320a5e46af53a2a7f84162"
+      }
+    ],
+    "bytes": 137991436,
+    "library_deletions": 0
+  }
+}

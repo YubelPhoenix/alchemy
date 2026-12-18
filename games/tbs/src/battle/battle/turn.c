@@ -341,7 +341,9 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     // Ashfall: Falling Wind, after Mia's lost beta move, is remembered
     // rather than cast, and its revive follows without a second casting.
     BattleMessage_ShowAndWaitFar(
-        abilityId == ABILITY_FALLING_WIND ? MsgFallingWindRemembered
+        request->unitId > ALLY_MAX && gBattleWork->formation == FORMATION_ANOTHER_VALE
+            ? MsgAnotherValeEnemyCasts
+        : abilityId == ABILITY_FALLING_WIND ? MsgFallingWindRemembered
         : abilityId == ABILITY_FALLING_WIND_REVIVE ? MsgFallingWindSettles
                                                    : MsgActorCasts);
     // Fail if PP is insufficient or Psynergy is sealed (the seal wins); the

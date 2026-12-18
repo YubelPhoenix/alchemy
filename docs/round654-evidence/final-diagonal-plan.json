@@ -1,0 +1,39 @@
+{
+  "name": "R654 final-diagonal",
+  "map": "Field_FabRiftFractured",
+  "start": {
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      552,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "diagonal-wall",
+      "from": [
+        34,
+        14
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

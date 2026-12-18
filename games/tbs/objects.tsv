@@ -1175,3 +1175,6 @@ main	rom_tail_02	games/tbs/src/scene/nythera_fog_bank
 main	rom_tail_02	games/tbs/src/graphics/battle_bg/another_vale
 main	rom_tail_02	games/tbs/src/battle/another_vale_battle
 main	rom_tail_02	games/tbs/src/map/lower_world
+main	rom_tail_02	games/tbs/src/field/another_vale_film
+main	rom_tail_02	games/tbs/src/graphics/another_vale_film
+main	rom_tail_02	games/tbs/src/battle_anim/parts/vengeance

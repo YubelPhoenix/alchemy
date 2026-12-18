@@ -2,9 +2,9 @@
 /// The playable prologue's battle rules, and the party it borrows. In the ROM
 /// tail beside party_join.c, because the battle bank is full.
 ///
-/// He never acts. What hurts her is the village: a roof falls at the end of
-/// later rounds. Exhaustion leads to the same aftermath, not defeat. Nothing on the screen names him or says what was done to
-/// him, and no fanfare plays.
+/// He uses restrained Venus Psynergy; the village is also dangerous:
+/// a roof falls at the end of later rounds. Exhaustion leads to the same aftermath, not defeat. The screen names him, but never describes bodily damage,
+/// and no fanfare plays.
 
 #include "battle_internal.h"
 #include "heart_campaign.h"
@@ -29,31 +29,22 @@
 #define ROOF_CLEAR_FRAME 7
 #define ROOF_START_HEIGHT 80
 #define ROOF_SHAKE_YAW 0x100
-/// The low bits count completed rounds; the high bit records the final
-/// summon reaching the barrier, not damage or defeat.
-#define ROUND_BENDING 3
-#define ROUND_OFFER 6
-#define ROUND_FORCE 9
-#define SUMMON_METEOR_INDEX 14
-#define FINAL_SUMMON_PASSED 0x80
+/// The low bits count completed rounds for environmental hazards only.
+/// The high bit records shell breakage, not the Wise One's defeat.
+#define ROUND_HAZARD_START 3
+#define BARRIER_BROKEN 0x80
 #define ROUND_COUNT_MASK 0x7f
-#define MARS_DJINN_COUNT 4
-#define DEPARTURE_HOLD_FRAMES 36
-#define DEPARTURE_RISE_FRAMES 80
-#define DEPARTURE_START_SPEED (Q16_ONE / 2)
-#define DEPARTURE_SPEED_GAIN (3 * Q16_ONE)
 #define BARRIER_BENDING_REACTION_OFFSET 3
 #define BARRIER_CRITICAL_REACTION_OFFSET 5
-
-static s32 AnotherVale_Round(void) {
-  return (gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) + 1;
-}
+#define WISE_RECOIL_ACCELERATION 0x8000
+#define WISE_RECOIL_SPEED 0x28000
+#define WISE_RECOIL_BREAK_SPEED 0x30000
 
 s32 AnotherVale_IsBattle(void) {
   return gBattleWork->formation == FORMATION_ANOTHER_VALE;
 }
 
-/// Nothing is written about the Wise One. Called by BattlePlayback_Push for a
+/// Suppress bodily damage messages about the Wise One. Called by BattlePlayback_Push for a
 /// message: true if the last name pushed for it is an enemy's.
 s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
                              s32 message) {
@@ -61,7 +52,7 @@ s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
 
   if (!AnotherVale_IsBattle())
     return 0;
-  // "She's Fire Power rises": one line less rather than bad grammar.
+  // Keep elemental stat chatter out of this cinematic encounter.
   if (message >= MsgEarthPowerUp && message < MsgEarthPowerUp + ELEMENT_COUNT)
     return 1;
   for (i = queue->count - 1; i >= 0; i--) {
@@ -77,37 +68,39 @@ s32 AnotherVale_HidesMessage(const struct BattlePlaybackQueue *queue,
   return 0;
 }
 
-/// Keep the final summon available even if earlier summons used the Djinn.
-/// This is temporary prologue state, never Isaac's inventory.
-static void AnotherVale_OfferMeteor(void) {
-  s32 i;
-  for (i = 0; i < MARS_DJINN_COUNT; i++) {
-    Djinn_PutOnStandbyFar(JENNA, ELEMENT_MARS, i);
-    DjinnRecovery_AddStandbyFar(JENNA, ELEMENT_MARS, i);
-  }
-  Unit_CalculateFar(JENNA);
+/// The target HP is a shell-integrity proxy, never bodily damage.
+static s32 AnotherVale_BarrierPhase(void) {
+  const struct Unit *shell = Unit_GetFar(FIRST_ENEMY_UNIT);
+  if (shell->hp * 3 < shell->hpMax)
+    return 2;
+  return shell->hp * 3 < shell->hpMax * 2;
 }
 
-/// Returns one when the ordinary command menu should be bypassed.
-s32 AnotherVale_PrepareRound(struct BattleAction *actions) {
-  s32 round;
-  if (!AnotherVale_IsBattle())
-    return 0;
-  round = AnotherVale_Round();
-  if (round == ROUND_OFFER || round >= ROUND_FORCE)
-    AnotherVale_OfferMeteor();
-  if (round < ROUND_FORCE)
-    return 0;
-  actions[0].unitId = JENNA;
-  actions[0].command = COMMAND_SUMMON;
-  actions[0].parameter = SUMMON_METEOR_INDEX;
-  actions[0].target = 0x80;
-  actions[0].range = Ability_Get(ABILITY_METEOR)->range;
-  return 1;
+/// Move the intact figure and its shell together with a bounded impulse.
+/// The native motion update brakes the outward velocity and brings him back
+/// to his original anchor. No wounded pose, white flash or bodily damage.
+static void AnotherVale_Recoil(struct BattleObject *object, s32 breaking) {
+  struct Actor *actor = object->actor;
+  s32 direction = object->anchorX < 0 ? -1 : 1;
+  s32 speed = breaking ? WISE_RECOIL_BREAK_SPEED : WISE_RECOIL_SPEED;
+
+  // Keep the initial position on the outward side of the anchor so native
+  // crossing detection cannot mistake the impulse for a return arrival.
+  if ((actor->x.fixed - object->anchorX) * direction < 0x10000)
+    actor->x.fixed = object->anchorX + direction * 0x10000;
+  actor->velocityX = direction * speed;
+  actor->velocityY = 0;
+  actor->velocityZ = 0;
+  actor->acceleration = WISE_RECOIL_ACCELERATION;
+  actor->speedLimit = speed;
+  actor->bounce = 0;
+  actor->steeringFlags = 0;
+  actor->snapToTarget = 1;
+  Actor_SetMoveTargetFar(actor, object->anchorX, actor->y.fixed, object->anchorZ);
 }
 
-/// Run only the shell layer, not a body pose or a damage flash. Far access
-/// lets the native multi-impact animations use this same actor-bound layer.
+/// The shell reaction and physical recoil share the actual impact callback,
+/// including the individual Vengeance strikes. His body pose is unchanged.
 void AnotherVale_BarrierImpact(s32 unitId, s32 reaction) {
   struct BattleObject *object;
   struct Sprite *body;
@@ -117,9 +110,9 @@ void AnotherVale_BarrierImpact(s32 unitId, s32 reaction) {
   // Each ordinary impact returns to the current damaged idle loop, not the
   // pristine shell. Meteor has its own one-way fragmentation animation.
   if (reaction == WISE_BARRIER_PHYSICAL || reaction == WISE_BARRIER_PSYNERGY) {
-    if (AnotherVale_Round() >= ROUND_OFFER)
+    if (AnotherVale_BarrierPhase() == 2)
       reaction += BARRIER_CRITICAL_REACTION_OFFSET;
-    else if (AnotherVale_Round() >= ROUND_BENDING)
+    else if (AnotherVale_BarrierPhase() == 1)
       reaction += BARRIER_BENDING_REACTION_OFFSET;
   }
   object = GetBattleObjectSlotFar(unitId);
@@ -133,21 +126,43 @@ void AnotherVale_BarrierImpact(s32 unitId, s32 reaction) {
     if (layer != 0 && layer->animationId == SPRITE_WISE_ONE_BARRIER) {
       SpriteAnim_StartFar(layer, reaction);
       body->dirty = 1;
+      AnotherVale_Recoil(object, reaction == WISE_BARRIER_METEOR);
       return;
     }
   }
 }
 
-/// The Wise One's barrier absorbs all ordinary outcomes, including statuses.
-/// A final Meteor reaching the target marks passage without injury or defeat.
+/// Block non-damage effects before the normal native damage calculation.
+/// Attacks, damaging Psynergy and summons use the same formula as other battles.
 s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId) {
+  s32 kind;
   if (!AnotherVale_IsBattle() || targetId != FIRST_ENEMY_UNIT)
     return 0;
-  if (plan->unitId == JENNA && plan->command == COMMAND_SUMMON &&
-      plan->abilityId == ABILITY_METEOR && AnotherVale_Round() >= ROUND_OFFER) {
-    gBattleWork->unusedAfterEscapes |= FINAL_SUMMON_PASSED;
+  if (plan->unitId != JENNA)
+    return 1;
+  kind = Ability_Get(plan->abilityId)->flags & ABILITY_FORMULA_MASK;
+  return kind != ABILITY_FORMULA_ATTACK &&
+         kind != ABILITY_FORMULA_ATTACK_MULTIPLIED &&
+         kind != ABILITY_FORMULA_DAMAGE &&
+         kind != ABILITY_FORMULA_ENEMY_DAMAGE &&
+         kind != ABILITY_FORMULA_SUMMON;
+}
+
+/// Redirect actual calculated damage into the barrier, before normal HP,
+/// status and reward processing. Any damaging action can break the shell.
+s32 AnotherVale_AbsorbDamage(const struct BattleTurn *plan, s32 targetId, s32 amount) {
+  s32 hp;
+  if (!AnotherVale_IsBattle() || targetId != FIRST_ENEMY_UNIT)
+    return 0;
+  if (amount <= 0)
+    return 1;
+  hp = Unit_GetFar(targetId)->hp;
+  if (amount >= hp) {
+    Unit_AddHpFar(targetId, 1 - hp);
+    gBattleWork->unusedAfterEscapes |= BARRIER_BROKEN;
     AnotherVale_BarrierImpact(targetId, WISE_BARRIER_METEOR);
   } else {
+    Unit_AddHpFar(targetId, -amount);
     AnotherVale_BarrierImpact(targetId, plan->command == COMMAND_ATTACK &&
         plan->abilityId != ABILITY_VENGEANCE ? WISE_BARRIER_PHYSICAL : WISE_BARRIER_PSYNERGY);
   }
@@ -158,30 +173,10 @@ s32 AnotherVale_AbsorbTarget(const struct BattleTurn *plan, s32 targetId) {
 s32 AnotherVale_Finished(void) {
   if (!AnotherVale_IsBattle())
     return 0;
-  if (gBattleWork->unusedAfterEscapes & FINAL_SUMMON_PASSED) {
-    // End the music with his eye closure, after Meteor staging.
-    struct BattleObject *object = BattleObject_Get(FIRST_ENEMY_UNIT);
-    struct Actor *actor = object == NULL ? NULL : object->actor;
+  if (gBattleWork->unusedAfterEscapes & BARRIER_BROKEN) {
+    // The music ends when the shell breaks. He leaves over the village, in the shot that
+    // follows (FILM_FIRES), not here.
     Sound_PlaySongFar(MUS_SILENCE);
-    if (actor != NULL) {
-      s32 i;
-      s32 startHeight;
-      Actor_SelectAnimationFar(actor, WISE_ONE_POSE_EYE_CLOSES);
-      WaitFrames(DEPARTURE_HOLD_FRAMES);
-      // Voluntary ascent, not a damage flash or defeated-enemy dissolve.
-      actor->frozen = 1;
-      actor->velocityX = actor->velocityY = actor->velocityZ = 0;
-      startHeight = actor->y.fixed;
-      for (i = 0; i < DEPARTURE_RISE_FRAMES; i++) {
-        // Begin gently, then accelerate continuously. The summed displacement
-        // remains exactly 160 pixels over the original 80 frames.
-        actor->y.fixed = startHeight + (i + 1) * DEPARTURE_START_SPEED +
-            i * (i + 1) * (DEPARTURE_SPEED_GAIN / 2) /
-                (DEPARTURE_RISE_FRAMES - 1);
-        WaitFrames(1);
-      }
-      Actor_SetSpriteColorFar(actor, SPRITE_COLOR_HIDDEN);
-    }
     WaitFrames(24);
     return 1;
   }
@@ -289,31 +284,15 @@ static void AnotherVale_RoofCollapse(void) {
 /// as eye-pose selectors, not physical damage. Never take that proxy to zero.
 void AnotherVale_RunRoundEnd(void) {
   struct Unit *jenna;
-  struct Unit *wiseOne;
   s32 damage;
 
   if (!AnotherVale_IsBattle())
     return;
   jenna = Unit_GetFar(JENNA);
-  wiseOne = Unit_GetFar(FIRST_ENEMY_UNIT);
-  gBattleWork->unusedAfterEscapes++;
-
-  if (AnotherVale_Round() >= ROUND_BENDING &&
-      wiseOne->hp * 3 >= wiseOne->hpMax * 2)
-    Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 2 - wiseOne->hp);
-  if (AnotherVale_Round() >= ROUND_OFFER &&
-      wiseOne->hp * 3 >= wiseOne->hpMax)
-    Unit_AddHpFar(FIRST_ENEMY_UNIT, wiseOne->hpMax / 3 - 1 - wiseOne->hp);
+  if ((gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) < ROUND_COUNT_MASK)
+    gBattleWork->unusedAfterEscapes++;
   BattleObject_UpdatePose(FIRST_ENEMY_UNIT);
-  // Reuse the native shell's existing reaction pulses at the two phase
-  // boundaries. This does not injure the Wise One or break the barrier.
-  if (AnotherVale_Round() == ROUND_BENDING || AnotherVale_Round() == ROUND_OFFER) {
-    AnotherVale_BarrierImpact(FIRST_ENEMY_UNIT,
-        AnotherVale_Round() == ROUND_BENDING ? WISE_BARRIER_PHYSICAL : WISE_BARRIER_PSYNERGY);
-    WaitFrames(24);
-  }
-
-  if (gBattleWork->unusedAfterEscapes < ROUND_BENDING)
+  if ((gBattleWork->unusedAfterEscapes & ROUND_COUNT_MASK) < ROUND_HAZARD_START)
     return;
   damage = jenna->hpMax * ROOF_DAMAGE_PERCENT / 100;
   if (damage > jenna->hp)
@@ -360,11 +339,10 @@ void AnotherVale_PrepareParty(void) {
   Unit_LearnPsynergyFar(JENNA, ABILITY_COOL_AURA);
   jenna->hp = jenna->hpMax;
   jenna->pp = jenna->ppMax;
-  // The prologue never names her: "The girl casts Flare!". The player's name for
-  // Jenna waits in the unused last unit, where AnotherVale_RestoreNewGame
-  // finds it.
+  // Name the alternate-world protagonist only during this prologue. The player's
+  // name for Jenna waits in the unused last unit, then is restored unchanged.
   for (i = 0; i < 15; i++) {
-    static const u8 she[] = "The girl";
+    static const u8 she[] = "???";
 
     ((struct Unit *)Unit_GetFar(UNIT_NAME_KEPT_IN))->name[i] = jenna->name[i];
     jenna->name[i] = i < sizeof(she) ? she[i] : 0;

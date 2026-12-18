@@ -654,16 +654,17 @@ static void Lalivero_TalkToAshJenna(void) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgDarkLaliveroAshOwnPath);
   Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
-  Event_SetMessageId(MsgDarkLaliveroIsaacProof);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   if (GameFlag_Get(FLAG_JEZERA_ASH_TOLBI_MET)) {
+    Event_SetMessageId(MsgDarkLaliveroIsaacProof);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
     Event_SetMessageId(MsgJezeraAshRecall);
-  } else {
-    Event_SetMessageId(MsgDarkLaliveroAshFarewell);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   }
-  Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+  // Eventforge: docs/ash_jenna/lalivero-choice-reveal-ending.json.
   Event_SetMessageId(MsgDarkLaliveroIsaacPromise);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgDarkLaliveroAshFarewell);
+  Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_LALIVERO_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LALIVERO_ASH_JENNA);
@@ -1756,6 +1757,13 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRescueSarahReply);
     GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
   }
+  /* A missed Kalay contact must not close the earned escort investigation. */
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgSarahEscortIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahEscortLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
+  }
   if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahMournhollowIsaac);
@@ -2109,11 +2117,14 @@ static void Lalivero_TalkToKegare(void) {
   } else {
     GameFlag_Set(FLAG_DARK_KEGARE_MET);
     if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
-        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON)) {
-      Event_SetMessageId(MsgKegareRoadOpening);
+    if (GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON)) {
+      // Older saves record the forest meeting, not necessarily a victory.
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ?
+          MsgKegareRoadOpening : MsgKegareAltinOnlyOpening);
       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
-      Event_SetMessageId(MsgKegareRoadMia);
+      Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+          GameFlag_Get(FLAG_KEGARE_MOGALL_WON)) ?
+          MsgKegareRoadMia : MsgKegareAltinOnlyMia);
       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
       Event_SetMessageId(MsgWeyardKegareReunionOpening);
@@ -2139,6 +2150,7 @@ static void Lalivero_TalkToKegare(void) {
     }
     // The earlier disguise was witnessed, but her real name was not.
     Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) ||
         GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
         MsgWeyardKegareReunionName : MsgDarkKegareName);
     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
@@ -2198,10 +2210,12 @@ static void Lalivero_TalkToKegare(void) {
       Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     }
     Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) ||
         GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
         MsgWeyardKegareReunionMia : MsgDarkKegareMiaRefutes);
     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     Event_SetMessageId((GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
+        GameFlag_Get(FLAG_KEGARE_ALTIN_GATE_WON) ||
         GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) ?
         MsgWeyardKegareReunionThreat : MsgDarkKegareThreatens);
     Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);

@@ -1,0 +1,30 @@
+{
+  "name": "R648_Kegare_two_wins",
+  "doc": "Scoped dialogue branch; runtime retains existing staging, condition selection and battle dispatch.",
+  "scene": "SceneId_Lalivero",
+  "map": "Field_Map159",
+  "actors": [
+    "ACTOR_KEGARE_BEFORE_VENUS",
+    "ACTOR_MIA"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_KEGARE_BEFORE_VENUS",
+      "msg": "MsgKegareRoadOpening",
+      "window": "bottom",
+      "portrait": "left"
+    },
+    {
+      "say": "ACTOR_MIA",
+      "msg": "MsgKegareRoadMia",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_KEGARE_BEFORE_VENUS",
+      "msg": "MsgWeyardKegareReunionName",
+      "window": "bottom",
+      "portrait": "left"
+    }
+  ]
+}

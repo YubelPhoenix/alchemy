@@ -1,0 +1,48 @@
+{
+  "name": "R654 east-after",
+  "map": "Field_FabRiftFractured",
+  "start": {
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      584,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "east-void",
+      "from": [
+        36,
+        13
+      ],
+      "dir": "E",
+      "expect": "blocked"
+    },
+    {
+      "name": "diagonal-void",
+      "from": [
+        36,
+        13
+      ],
+      "dir": "NE",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

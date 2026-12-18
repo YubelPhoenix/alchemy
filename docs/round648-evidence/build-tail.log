@@ -1,0 +1,12 @@
+OK       resource_390.elf     used= 2404 free=30364 growth=+0 B
+OK       resource_36f.elf     used= 1932 free=30836 growth=+20 B
+OK       resource_397.elf     used= 1560 free=31208 growth=+0 B
+OK       resource_384.elf     used= 1232 free=31536 growth=+0 B
+OK       resource_3cc.elf     used=  672 free=32096 growth=+0 B
+OK       resource_388.elf     used=  500 free=32268 growth=+0 B
+OK       resource_37e.elf     used=  420 free=32348 growth=-112 B
+OK       resource_37d.elf     used=  376 free=32392 growth=+0 B
+OK       resource_37c.elf     used=  344 free=32424 growth=+0 B
+arm-none-eabi-objcopy -O binary --pad-to 0x08800000 out/tbs-en/tbs-en.elf out/tbs-en/tbs-en.gba
+tools/out/ags-header out/tbs-en/tbs-en.gba --silent
+4ae36d11f5665f9b925cf1ef32abd862a4ca5bc2c19ee7134f78ae95b32108d5  out/tbs-en/tbs-en.gba

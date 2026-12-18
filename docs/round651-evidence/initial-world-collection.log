@@ -1,0 +1,37 @@
+tools/ashfall_devkit/worldforge/test_geography.py::test_angara_vocabulary_is_complete_and_excludes_placeholders
+tools/ashfall_devkit/worldforge/test_geography.py::test_angara_classes_are_geographic
+tools/ashfall_devkit/worldforge/test_geography.py::test_synthesis_is_reproducible_and_coherent
+tools/ashfall_devkit/worldforge/test_geography.py::test_mountains_form_ranges_not_one_mass
+tools/ashfall_devkit/worldforge/test_geography.py::test_rivers_reach_the_sea_and_avoid_mountains
+tools/ashfall_devkit/worldforge/test_geography.py::test_beaches_have_depth
+tools/ashfall_devkit/worldforge/test_geography.py::test_quilting_copies_native_patches
+tools/ashfall_devkit/worldforge/test_geography.py::test_repair_and_passes_make_one_walkable_continent
+tools/ashfall_devkit/worldforge/test_geography.py::test_varethia_candidate_keeps_coast_and_registered_points
+tools/ashfall_devkit/worldforge/test_region_review.py::test_trigger_avoiding_routes_connected
+tools/ashfall_devkit/worldforge/test_region_review.py::test_routes_reject_return_inside_other_trigger
+tools/ashfall_devkit/worldforge/test_region_review.py::test_overlapping_contact_zones
+tools/ashfall_devkit/worldforge/test_region_review.py::test_triggers_can_block_otherwise_connected_corridor
+tools/ashfall_devkit/worldforge/test_region_review.py::test_unaligned_point_fails
+tools/ashfall_devkit/worldforge/test_region_review.py::test_visual_identity_ignores_png_metadata_and_invisible_colors
+tools/ashfall_devkit/worldforge/test_region_review.py::test_unknown_condition_fails_closed
+tools/ashfall_devkit/worldforge/test_region_review.py::test_switches_select_one_branch
+tools/ashfall_devkit/worldforge/test_region_review.py::test_source_reciprocal_and_capacity
+tools/ashfall_devkit/worldforge/test_region_review.py::test_uninstalled_scene_is_not_reciprocal
+tools/ashfall_devkit/worldforge/test_region_review.py::test_map_row_mismatch
+tools/ashfall_devkit/worldforge/test_region_review.py::test_real_source_inventory
+tools/ashfall_devkit/worldforge/test_site_review.py::test_geography_rejects_unaligned_origin
+tools/ashfall_devkit/worldforge/test_site_review.py::test_stale_site_table_rejected_before_raster
+tools/ashfall_devkit/worldforge/test_site_review.py::test_site_requires_connected_return_and_unique_current_icon
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tools/ashfall_devkit/worldforge/test_worldforge.py ______
+tools/ashfall_devkit/worldforge/test_worldforge.py:16: in <module>
+    REFERENCE = stock_reference()   # stock table: env override, this checkout, or main from Git
+                ^^^^^^^^^^^^^^^^^
+tools/ashfall_devkit/worldforge/reference.py:61: in stock_reference
+    raise RuntimeError('Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit '
+E   RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)
+=========================== short test summary info ============================
+ERROR tools/ashfall_devkit/worldforge/test_worldforge.py - RuntimeError: Worldforge needs the stock world table: set ASHFALL_WORLDFORGE_REFERENCE or restore the pinned stock commit (5508cb3c1c23a34a50cf2d2029034721611e309d: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', '5508cb3c1c23a34a50cf2d2029034721611e309d^{commit}']' returned non-zero exit status 128.; origin/main: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', 'origin/main^{commit}']' returned non-zero exit status 128.; main: Command '['git', '-C', '/mnt/data/ashfall', 'rev-parse', '--verify', 'main^{commit}']' returned non-zero exit status 128.)
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+24 tests collected, 1 error in 0.96s

@@ -155,7 +155,9 @@ s32 Message_ShowLocalizedAndWait(void) {
   }
   /* Optional Aqueduct guardian: the author approved retreat and retry.
      Keep the scripted entry (no surprise roll) and every other battle rule. */
-  if (mode == BATTLE_TYPE_SCRIPTED && battle->formation == FORMATION_CISTERN_BEAST)
+  if (mode == BATTLE_TYPE_SCRIPTED &&
+      (battle->formation == FORMATION_CISTERN_BEAST ||
+       battle->formation == FORMATION_ROYAL_SENTINEL))
     result = 0;
   if (result == 0) {
     if ((s8)battle->challengeFlag != 0) {

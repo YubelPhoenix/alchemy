@@ -58,4 +58,5 @@ def test_doom_track_events_unchanged():
     assert source.tracks[0][0].text.replace('header sound_054 ', 'header mus_another_vale_doom ').replace('tone_bank=Sound_BgmVoices', 'tone_bank=AnotherVale_DoomVoices') == port.tracks[0][0].text
     assert 'gSaveBlock.battleMusic = MUS_ANOTHER_VALE_DOOM;' in (TBS / 'src/scene/another_vale.c').read_text()
     end = (TBS / 'src/battle/another_vale_battle.c').read_text().split('s32 AnotherVale_Finished(void)')[1].split('void AnotherVale_RunRoundEnd')[0]
-    assert end.index('Sound_PlaySongFar(MUS_SILENCE);') < end.index('WISE_ONE_POSE_EYE_CLOSES')
+    # The music ends with Meteor. He closes his eye over the village, in the shot after it (FILM_FIRES).
+    assert 'Sound_PlaySongFar(MUS_SILENCE);' in end and 'WISE_ONE_POSE_EYE_CLOSES' not in end

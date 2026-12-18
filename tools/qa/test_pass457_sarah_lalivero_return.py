@@ -16,22 +16,25 @@ enum{ACTOR_PARTY_LEADER,ACTOR_LALIVERO_SARAH,SceneId_Lalivero};
 static int f[FLAG_COUNT],seen[MSG_COUNT],answer,battles,depth,offers,current;
 static int GameFlag_Get(int flag){return f[flag];}
 static void GameFlag_Set(int flag){f[flag]=1;}
+static void GameFlag_Clear(int flag){f[flag]=0;}
 static void Event_Start(void){depth++;}
 static void Event_End(void){depth--;}
 static void Actor_FaceActor(int a,int b,int frames){assert(a==ACTOR_LALIVERO_SARAH&&b==ACTOR_PARTY_LEADER&&frames==0);}
 static void Event_WaitFrames(int frames){assert(frames==8);}
 #define SARAH_SCENE_FRAME() ((void)0)
 #define SPEAKER_WINDOW_BOTTOM_BAND 0x300
+#define SPEAKER_PORTRAIT_RIGHT 0x400
 #define SARAH_SAYS(a,m) (assert((a)==ACTOR_LALIVERO_SARAH),seen[m]++)
 #define SARAH_ISAAC_SAYS(m) (seen[m]++)
 #define SARAH_START_BATTLE(stage,scene) (assert((stage)==3&&(scene)==SceneId_Lalivero),battles++)
 static void Event_SetMessageId(int m){current=m;}
+static void Event_ShowMessageAndWait(int a,int x){assert(depth==1&&!x);assert(a==(ACTOR_PARTY_LEADER|SPEAKER_WINDOW_BOTTOM_BAND)||a==(ACTOR_LALIVERO_SARAH|SPEAKER_WINDOW_BOTTOM_BAND|SPEAKER_PORTRAIT_RIGHT));seen[current]++;}
 static void FieldMessage_ShowAtActor(int a,int x){assert(a==(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND)&&current==MsgWeyardSarahSparChoice);}
 static int Event_AskYesNoWithActorAnimation(int a,int x){assert(a==ACTOR_PARTY_LEADER);offers++;return answer;}
 '''+body+'''
 static void clear(void){memset(seen,0,sizeof(seen));}
 int main(void){
-for(int initial=0;initial<2;initial++)for(int late=0;late<8;late++){
+for(int initial=0;initial<2;initial++)for(int late=0;late<16;late++){
  memset(f,0,sizeof(f));clear();offers=battles=0;answer=1;
  f[FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED]=1;
  f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]=initial;
@@ -44,15 +47,18 @@ for(int initial=0;initial<2;initial++)for(int late=0;late<8;late++){
  assert(seen[MsgWeyardSarahLaliveroDefer]==1);
  f[FLAG_GAOL_REPORT_SHARED]=late&1;f[FLAG_WEYARD_MOGALL_RECORD_READ]=(late>>1)&1;f[FLAG_WEYARD_MOGALL_RESCUE_DONE]=(late>>1)&1;
  f[FLAG_WEYARD_SARAH_TRAVELER_REUNITED]=(late>>2)&1;
+ f[FLAG_WEYARD_MOGALL_ESCORT_DONE]=(late>>3)&1;
  clear();Lalivero_TalkToSarah();assert(!depth&&offers==2&&!battles);
  assert(!seen[MsgDarkSarahLaliveroGreet]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahSearchBoats]);
  assert(seen[MsgWeyardSarahLaliveroRetrySpar]&&seen[MsgWeyardSarahLaliveroReturn]);
  assert(seen[MsgWeyardSarahGaolReportIsaac]==!!(late&1));
  assert(seen[MsgWeyardMogallRescueSarahIsaac]==!!(late&2));
  assert(seen[MsgWeyardSarahReunionReportIsaac]==!!(late&4));
+ assert(seen[MsgSarahEscortIsaac]==!!(late&8)&&seen[MsgSarahEscortLateReply]==!!(late&8));
+ assert(f[FLAG_WEYARD_SARAH_ESCORT_SHARED]==!!(late&8));
  assert(f[FLAG_WEYARD_SARAH_GAOL_SHARED]==!!(late&1)&&f[FLAG_WEYARD_SARAH_RESCUE_SHARED]==!!(late&2)&&f[FLAG_WEYARD_SARAH_REUNION_REPORTED]==!!(late&4));
  clear();answer=0;Lalivero_TalkToSarah();assert(!depth&&offers==3&&battles==1);
- assert(!seen[MsgWeyardSarahGaolReportIsaac]&&!seen[MsgWeyardMogallRescueSarahIsaac]&&!seen[MsgWeyardSarahReunionReportIsaac]);
+ assert(!seen[MsgWeyardSarahGaolReportIsaac]&&!seen[MsgWeyardMogallRescueSarahIsaac]&&!seen[MsgWeyardSarahReunionReportIsaac]&&!seen[MsgSarahEscortIsaac]&&!seen[MsgSarahEscortLateReply]);
 }
 memset(f,0,sizeof(f));clear();answer=1;Lalivero_TalkToSarah();assert(!f[FLAG_WEYARD_SARAH_VENUS_FALL_SHARED]&&!seen[MsgWeyardSarahFelixWitness]&&!seen[MsgWeyardSarahVenusFallReport]);
 for(int earned=0;earned<2;earned++)for(int relayed=0;relayed<2;relayed++)for(int returning=0;returning<2;returning++){

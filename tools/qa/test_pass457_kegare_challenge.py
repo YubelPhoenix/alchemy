@@ -47,12 +47,12 @@ if(decision){SAY(MsgWeyardKegareChallengeDefer);SAY(MsgWeyardKegareMiaDefer);}
 else{
  if(met){SAY(MsgWeyardKegareChallengeReturn);}
  else{
-  if(HAS(FLAG_WEYARD_KEGARE_EARLY)&&HAS(FLAG_KEGARE_ALTIN_GATE_WON)){SAY(MsgKegareRoadOpening);SAY(MsgKegareRoadMia);}
+  if(HAS(FLAG_KEGARE_ALTIN_GATE_WON)){SAY(HAS(FLAG_WEYARD_KEGARE_EARLY)?MsgKegareRoadOpening:MsgKegareAltinOnlyOpening);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)&&HAS(FLAG_KEGARE_MOGALL_WON))?MsgKegareRoadMia:MsgKegareAltinOnlyMia);}
   else if(HAS(FLAG_WEYARD_KEGARE_EARLY)){SAY(MsgWeyardKegareReunionOpening);SAY(MsgWeyardKegareReunionForest);}
   else if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)){SAY(MsgWeyardKegareTrustBattle);}
   else{SAY(MsgDarkKegareRise);SAY(MsgDarkKegareIsaac);}
   if(HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)&&HAS(FLAG_JEZERA_KEGARE_LALIVERO_MET)){SAY(MsgJezeraKegareChallengeMia);SAY(MsgJezeraKegareChallengeKegare);}
-  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionName:MsgDarkKegareName);
+  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionName:MsgDarkKegareName);
   if(HAS(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)){SAY(MsgWeyardKegareLaliveroRecall);}
   if(HAS(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)){SAY(MsgWeyardKegareRouteMia);SAY(MsgWeyardKegareRouteAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)){SAY(MsgWeyardKegareAltinMia);SAY(MsgWeyardKegareAltinAnswer);}
@@ -66,7 +66,7 @@ else{
    if(HAS(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)){SAY(HAS(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed);SAY(MsgWeyardKegareManifestAnswer);}
    else{SAY(MsgWeyardKegareManifestUnrecorded);SAY(MsgWeyardKegareManifestUnrecordedAnswer);}
   }
-  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionMia:MsgDarkKegareMiaRefutes);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionThreat:MsgDarkKegareThreatens);
+  SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionMia:MsgDarkKegareMiaRefutes);SAY((HAS(FLAG_WEYARD_KEGARE_EARLY)||HAS(FLAG_KEGARE_ALTIN_GATE_WON)||HAS(FLAG_WEYARD_KEGARE_LALIVERO_TRUST))?MsgWeyardKegareReunionThreat:MsgDarkKegareThreatens);
  }
  SAY(MsgDarkKegareMiaResolves);SAY(MsgDarkKegareIsaacReady);
 }

@@ -1,0 +1,10 @@
+   0.0s  face ACTOR_CAER_WITNESS toward=ACTOR_CAER_REGISTRAR
+   0.0s  face ACTOR_CAER_REGISTRAR toward=ACTOR_CAER_WITNESS
+   0.0s  face ACTOR_PARTY_LEADER toward=ACTOR_CAER_WITNESS
+   0.0s  ACTOR_CAER_WITNESS says MsgCaerTestimonyTestimony
+   2.5s  face ACTOR_PARTY_LEADER toward=ACTOR_CAER_REGISTRAR
+   2.5s  ACTOR_PARTY_LEADER says MsgCaerTestimonyReply
+   5.0s  ACTOR_CAER_REGISTRAR says MsgCaerTestimonyRegistrar
+   7.5s  face ACTOR_CAER_REGISTRAR dir=SOUTH
+   7.5s  face ACTOR_CAER_WITNESS toward=ACTOR_PARTY_LEADER
+about 7.5 s; ok

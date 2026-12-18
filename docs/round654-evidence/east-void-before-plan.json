@@ -1,0 +1,39 @@
+{
+  "name": "R654 Kalay void edge baseline",
+  "map": "Field_FabRiftFractured",
+  "start": {
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      584,
+      216
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "east-void",
+      "from": [
+        36,
+        13
+      ],
+      "dir": "E",
+      "expect": "pass"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

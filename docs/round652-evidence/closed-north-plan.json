@@ -1,0 +1,40 @@
+{
+  "name": "R652 closed-north",
+  "map": "Field_FabGaolDetention",
+  "start": {
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      600,
+      344
+    ],
+    "flags": [
+      "0xbb9",
+      "0xbd2"
+    ],
+    "clear": [
+      "0xbd0",
+      "0xbd1",
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "closed-north",
+      "from": [
+        37,
+        21
+      ],
+      "dir": "S",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

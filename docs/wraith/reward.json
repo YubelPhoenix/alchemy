@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "Ritual reward and prior blade comparison",
+  "budgets": [
+    {
+      "name": "One Wraith, isolated gain",
+      "party": {
+        "Isaac": 0,
+        "Garet": 0,
+        "Ivan": 0,
+        "Mia": 0
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 166,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "character": "Isaac",
+      "old": 24,
+      "new": 25
+    }
+  ]
+}

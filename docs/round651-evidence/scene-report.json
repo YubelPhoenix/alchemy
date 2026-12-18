@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "SDK and collision host tests; not full CI or native gameplay",
+  "status": "unverified",
+  "complete_scope": false,
+  "source_before": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "source_after": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "rows": [
+    {
+      "name": "scene",
+      "paths": [
+        "tools/ashfall_devkit/scene"
+      ],
+      "collection": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--collect-only",
+          "tools/ashfall_devkit/scene"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 2.527,
+        "log": "scene-collect.log",
+        "sha256": "f93c0bcb15a6b1ea00449e5daa9cbfc5b522bdc34f6f0385ee2f93281f15210e"
+      },
+      "execution": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=/mnt/data/r651-final-scene/scene.xml",
+          "tools/ashfall_devkit/scene"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 32.967,
+        "log": "scene.log",
+        "sha256": "005e01243a6833a1c05f6dfcb6abdde5fe712c037f8230d8b103c465861fa0fd"
+      },
+      "collected": 124,
+      "passed": 124,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "recorded": 124,
+      "status": "pass",
+      "receipt_sha256": "533a1ae2191cb6ed9ab2ce17a7413371b1e9615d4919e6a055acd2c99e2401d0"
+    }
+  ],
+  "fixture_before": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "fixture_after": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "worldforge_reference": null
+}

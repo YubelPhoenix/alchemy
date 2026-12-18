@@ -1,0 +1,27 @@
+{
+  "name": "Lalivero_AshJennaChoiceRevealEnding",
+  "doc": "Existing caller owns wrapper and earned Jezera recall. Isaac commits to finding his friends; Ash Jenna closes with her threat before the established departure. Preserve lower-band speaker window.",
+  "actors": [
+    "ACTOR_LALIVERO_ASH_JENNA",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgDarkLaliveroIsaacPromise"
+    },
+    {
+      "say": "ACTOR_LALIVERO_ASH_JENNA",
+      "msg": "MsgDarkLaliveroAshFarewell",
+      "window": "bottom"
+    },
+    {
+      "face": "ACTOR_LALIVERO_ASH_JENNA",
+      "dir": "EAST",
+      "frames": 0
+    },
+    {
+      "wait": 20
+    }
+  ]
+}

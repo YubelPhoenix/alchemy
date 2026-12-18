@@ -1,4 +1,4 @@
-"""Pack native TLA Vengeance sprites for TBS's double-width affine canvas."""
+"""Pack native TLA Vengeance sprites for the original one-pixel tiled canvas."""
 import argparse
 import struct
 from pathlib import Path
@@ -19,7 +19,7 @@ def pack():
     for im in images:
         assert im.mode == 'P' and im.getpalette()[:192] == palette
         assert im.getextrema()[1] < 64
-        result += im.resize(((im.width+1)//2, im.height), Image.Resampling.NEAREST).tobytes()
+        result += im.tobytes()
     return result
 
 

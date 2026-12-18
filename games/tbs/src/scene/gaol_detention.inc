@@ -13,6 +13,13 @@ static void GaolDetention_OpenRescue(void) {
  MapGrid_CopyMetatileCellsRect(58,40,2,1,53,5);
  MapGrid_CopyMetatileCellsRect(60,40,2,1,9,45);
 }
+/* The return passage is only available after the prisoner has reached treatment.
+ * Restore the same packed cells on older completed-rescue saves. */
+static void GaolDetention_OpenReturn(void) {
+ MapGrid_CopyMetatileCellsRect(62,40,2,1,36,22);
+ MapGrid_CopyMetatileCellsRect(64,40,2,1,80,22);
+ MapGrid_CopyMetatileCellsRect(66,40,2,1,36,62);
+}
 static void GaolDetention_Ledger(void) {Read(FLAG_GAOL_DETENTION_LEDGER,MsgGaolDetentionLedger);}
 static void GaolDetention_Roster(void) {Read(FLAG_GAOL_DETENTION_ROSTER,MsgGaolDetentionRoster);}
 /* Scripted battle return is the only new path which earns the latch.
@@ -104,7 +111,10 @@ static void GaolDetention_RescueScene(void) {
   Actor_WalkToAndWait(DETENTION_PRISONER, 584, 152);
   Actor_FaceDirection(DETENTION_PRISONER, FACING_SOUTH, 0);
   prisoner->snapToTarget=snap;
-  if(prisoner->x.part.pixel==584 && prisoner->z.part.pixel==152) GameFlag_Set(FLAG_GAOL_DETENTION_RESCUE);
+  if(prisoner->x.part.pixel==584 && prisoner->z.part.pixel==152) {
+    GameFlag_Set(FLAG_GAOL_DETENTION_RESCUE);
+    GaolDetention_OpenReturn();
+  }
   else Actor_SetPosition(DETENTION_PRISONER,PIXELS(152),PIXELS(168));
   Event_End();      // control and the camera return to the leader
 }

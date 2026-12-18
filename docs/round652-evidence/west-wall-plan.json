@@ -1,0 +1,40 @@
+{
+  "name": "R652 west-wall",
+  "map": "Field_FabGaolDetention",
+  "start": {
+    "scene": "SceneId_GaolDetention",
+    "entrance": 1,
+    "xz": [
+      584,
+      328
+    ],
+    "flags": [
+      "0xbb9"
+    ],
+    "clear": [
+      "0xbd0",
+      "0xbd1",
+      "0xbd2",
+      "0xbd3",
+      "0xbd4",
+      "0xbd6"
+    ]
+  },
+  "base_save": "/mnt/data/recovery/r463/build-kit/qa/pass247/original.sav",
+  "probes": [
+    {
+      "name": "west-wall",
+      "from": [
+        36,
+        20
+      ],
+      "dir": "W",
+      "expect": "blocked"
+    }
+  ],
+  "limits": {
+    "total_s": 25,
+    "probe_s": 15,
+    "presses": 8
+  }
+}

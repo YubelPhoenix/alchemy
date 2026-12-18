@@ -1,0 +1,363 @@
+{
+  "name": "wraith-maze-to-blade",
+  "note": "Diagnostic Maze start. Requires a combat-ready party with a free item slot. Earn the spoken witness and victory by input. Keep the same inventory baseline through both Ritual reloads.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMaze",
+    "entrance": 0,
+    "xz": [
+      392,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb43",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb44",
+      "0x919",
+      "0x918",
+      "0x8f8",
+      "0x8f9"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "actor_xz": {
+          "10": [
+            440,
+            280
+          ]
+        },
+        "flags": {
+          "0xb44": 0,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "maze-silhouette"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.25,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb44": 0
+        }
+      }
+    },
+    {
+      "shot": "wraith-addresses-ivan"
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 1.2
+    },
+    {
+      "shot": "ivan-replies"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 1,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "wraith-vanished"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb43",
+          "0xb44",
+          "0x919"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 1,
+          "0x919": 0
+        },
+        "actor_present": {
+          "10": false
+        }
+      }
+    },
+    {
+      "shot": "continued-after-sighting"
+    },
+    {
+      "walk_to": [
+        424,
+        280
+      ],
+      "tol": 3,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralMaze"
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x918": 0,
+          "0x919": 0,
+          "0x8f8": 0,
+          "0x8f9": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0x18",
+        "0x19"
+      ]
+    },
+    {
+      "shot": "ritual-arrival"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 1.2
+    },
+    {
+      "shot": "wraith-intro"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 30,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 390,
+        "sequence_result": 0,
+        "flags": {
+          "0x918": 1,
+          "0x919": 0,
+          "0x8f9": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "wraith-battle-start"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 45,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x918": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "victory-aftermath"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 0
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb44",
+          "0x919",
+          "0x8f8",
+          "0x8f9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 0
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 0
+        }
+      }
+    },
+    {
+      "shot": "unclaimed-after-continue"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach-chest"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 20,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "shot": "claimed-once"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb44",
+          "0x919",
+          "0x8f8",
+          "0x8f9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "shot": "claimed-after-continue"
+    },
+    {
+      "walk_to": [
+        136,
+        72
+      ],
+      "tol": 3,
+      "budget": 45,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 0.4
+    },
+    {
+      "shot": "recheck-open-chest"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 20,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0xb44": 1,
+          "0x919": 1,
+          "0x8f8": 1,
+          "0x8f9": 1
+        },
+        "item_delta": {
+          "0x18": 0,
+          "0x19": 1
+        }
+      }
+    },
+    {
+      "shot": "no-second-blade"
+    }
+  ]
+}

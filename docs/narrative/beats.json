@@ -418,6 +418,52 @@
             "tools/qa/test_round359_sarah_altin.py"
           ],
           "regressions": []
+        },
+        {
+          "id": "sarah-escort-report-tolbi",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earned Mogall traveler escort; report not already shared in another town; optional Sarah talk before her departure.",
+          "summary": "Isaac reports the safely escorted traveler. Sarah intends to return to Xian and assist other travelers; existing Xian road-watch gate becomes available.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "tolbi.c",
+            "flag": "0xb28"
+          },
+          "messages": [
+            12659,
+            13954
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-r654-independent-sarah-escort.md",
+            "tools/qa/test_pass366_parish_homes.py"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "sarah-escort-report-lalivero",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Earned Mogall traveler escort; report not already shared in another town; optional Sarah talk before her departure.",
+          "summary": "Isaac reports the safely escorted traveler. Sarah intends to return to Xian and assist other travelers; existing Xian road-watch gate becomes available.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xb28"
+          },
+          "messages": [
+            12659,
+            13954
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-r654-independent-sarah-escort.md",
+            "tools/qa/test_pass366_parish_homes.py"
+          ],
+          "regressions": []
         }
       ]
     },
@@ -2232,6 +2278,98 @@
           "must_precede": [],
           "evidence": [
             "docs/ashfall-round371-sarah-empyror.md"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "ash-lalivero-choice",
+      "name": "Ash Jenna accepts responsibility",
+      "beats": [
+        {
+          "id": "ash-lalivero-choice-reveal",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing optional Lalivero coda: returned from Venus, Tolbi Ash confrontation recorded, coda not completed; player talks to Ash Jenna.",
+          "summary": "She voluntarily abandoned her former ideals after loss; Isaac rejects her justification. She wishes him the helplessness she experienced. No objective explanation of the destruction or physical transformation.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "lalivero.c",
+            "flag": "0xa0a"
+          },
+          "messages": [
+            10897,
+            10898,
+            10899,
+            10900,
+            10901,
+            10904,
+            10905,
+            10907,
+            10906
+          ],
+          "requires": [],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-r654-independent-ash-choice.md",
+            "docs/ash_jenna/lalivero-choice-reveal-ending.json",
+            "tools/qa/test_round212_ash_coda_live.py"
+          ],
+          "regressions": []
+        }
+      ]
+    },
+    {
+      "id": "varethia-steward-record",
+      "name": "Optional royal trial and corroborating evidence",
+      "beats": [
+        {
+          "id": "sepulcher-steward-order",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Existing hearing, Dunrath records, Hollow Crown proof, oath, both sockets, guardian victory; talk at western seal.",
+          "summary": "The record describes the steward ordering the threshold opened after the first king died, and a living counterpart crossing. Isaac asks to take the clue to court.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "northroad.c",
+            "flag": "0xbf5"
+          },
+          "messages": [
+            13947,
+            13948
+          ],
+          "requires": [],
+          "must_precede": [
+            "caer-steward-order-filed"
+          ],
+          "evidence": [
+            "docs/ashfall-r654-independent-sepulcher-record.md"
+          ],
+          "regressions": []
+        },
+        {
+          "id": "caer-steward-order-filed",
+          "status": "implemented",
+          "route": "conditional",
+          "condition": "Read the optional order and complete the original royal-proof return report; talk to registrar.",
+          "summary": "The registrar corroborates the order against the existing testimony and tombs. No final legal ruling and no identity of the source world.",
+          "reveals": [],
+          "fires_on": {
+            "scene": "northroad.c",
+            "flag": "0xbf6"
+          },
+          "messages": [
+            13949,
+            13950,
+            13951
+          ],
+          "requires": [
+            "sepulcher-steward-order"
+          ],
+          "must_precede": [],
+          "evidence": [
+            "docs/ashfall-r654-independent-sepulcher-record.md"
           ],
           "regressions": []
         }

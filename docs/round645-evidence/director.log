@@ -1,0 +1,5 @@
+fatal: path 'games' exists on disk, but not in 'c22cd4ba3be93346a66936657c9ce1189edefa69'
+usage: forge_director.py [-h] --out OUT [--artifacts ARTIFACTS]
+                         [--timeout TIMEOUT]
+                         manifest
+forge_director.py: error: Command '['git', 'rev-parse', 'c22cd4ba3be93346a66936657c9ce1189edefa69:games']' returned non-zero exit status 128.

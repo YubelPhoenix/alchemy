@@ -1605,7 +1605,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolDetention)) {
   GaolDetention_BattleReturn();
   if(GameFlag_Get(FLAG_GAOL_DETENTION_LATCH)) GaolDetention_OpenGate();
-  if(GameFlag_Get(FLAG_GAOL_DETENTION_RESCUE)) {GaolDetention_OpenRescue(); Actor_SetPosition(DETENTION_PRISONER,PIXELS(584),PIXELS(152));}
+  if(GameFlag_Get(FLAG_GAOL_DETENTION_RESCUE)) {GaolDetention_OpenRescue(); GaolDetention_OpenReturn(); Actor_SetPosition(DETENTION_PRISONER,PIXELS(584),PIXELS(152));}
  }
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_SERVICE_WEIGHT))GaolService_OpenGate();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_OPEN))GaolService_OpenInfirmary();

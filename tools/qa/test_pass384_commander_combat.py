@@ -30,7 +30,7 @@ int main(void){
  state.isLink=0;state.joinBrink=BRINK_STRIKING;state.joinStage=JOIN_ALONE;mystery=4;
  assert(PartyJoin_ClampDamage(0,100,1)==99);assert(PartyJoin_ClampDamage(4,100,1)==1);
  for(int stage=0;stage<4;stage++){state.joinStage=stage;assert(PartyJoin_ActionCount(&leader)==(stage==JOIN_IVAN?2:1));assert(PartyJoin_ActionCount(&other)==1);}
- struct Unit wiseOne={8+190,1};for(int stage=0;stage<4;stage++){state.joinStage=stage;assert(PartyJoin_ActionCount(&wiseOne)==0);}
+ struct Unit wiseOne={8+190,1};for(int stage=0;stage<4;stage++){state.joinStage=stage;assert(PartyJoin_ActionCount(&wiseOne)==1);}
  return 0;
 }
 ''')

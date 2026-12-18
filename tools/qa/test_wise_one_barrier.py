@@ -32,12 +32,18 @@ def test_shell_animation_and_registration():
     assert (art/'layout.tsv').read_text().count('SPR_514')==1
 
 
-def test_scope_and_meteor_only():
+def test_scope_and_player_driven_breakage():
     src=(TBS/'battle/another_vale_battle.c').read_text()
     assert 'if (!AnotherVale_IsBattle() || unitId != FIRST_ENEMY_UNIT)' in src
-    assert re.search(r'plan->command == COMMAND_SUMMON &&\s*plan->abilityId == ABILITY_METEOR && AnotherVale_Round\(\) >= ROUND_OFFER',src)
+    assert 'AnotherVale_PrepareRound' not in src
+    assert 'ROUND_FORCE' not in src and 'ROUND_OFFER' not in src
+    assert 'if (amount >= hp)' in src
+    assert 'Unit_AddHpFar(targetId, 1 - hp);' in src
+    assert 'Unit_AddHpFar(targetId, -amount);' in src
     assert 'AnotherVale_BarrierImpact(targetId, WISE_BARRIER_METEOR)' in src
-    assert 'return 1;' in src.split('s32 AnotherVale_AbsorbTarget',1)[1].split('s32 AnotherVale_Finished',1)[0]
+    target = (TBS/'battle/battle/target_exec.c').read_text()
+    assert target.count('AnotherVale_AbsorbDamage(plan, targetId, multiplier > 0 ? amount : 0)') == 2
+    assert 'AnotherVale_PrepareRound' not in (TBS/'battle/battle/encounter.c').read_text()
     assert 'Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE' in (TBS/'battle/battle/motion.c').read_text()
     assert 'Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE' in (TBS/'battle_anim/parts/dispatch.c').read_text()
 
@@ -52,3 +58,14 @@ def test_persistent_shell_preserves_body_and_formation_scope():
         intact, bending, critical = (im.crop((0,i*64,64,(i+1)*64)) for i in (0,13,16))
         assert len({c.tobytes() for c in (intact,bending,critical)})==3
     assert 'frame 5' in (art/'spr_512.tsv').read_text().splitlines()[0]
+
+
+def test_recoil_is_attached_to_shell_impact_without_body_damage():
+    src=(TBS/'battle/another_vale_battle.c').read_text()
+    recoil=src.split('static void AnotherVale_Recoil(',1)[1].split('void AnotherVale_BarrierImpact',1)[0]
+    assert 'actor->velocityX = direction * speed' in recoil
+    assert 'actor->velocityY = 0' in recoil
+    assert 'actor->snapToTarget = 1' in recoil
+    assert 'Actor_SetMoveTargetFar(actor, object->anchorX, actor->y.fixed, object->anchorZ)' in recoil
+    assert 'Actor_SelectAnimation' not in recoil and 'Unit_AddHp' not in recoil
+    assert 'AnotherVale_Recoil(object, reaction == WISE_BARRIER_METEOR)' in src

@@ -1,0 +1,94 @@
+{
+  "base": "54a1ed8cc1d5d044438b372c67623b0edeb71511",
+  "rom_sha256": "5d5a955adfdfb9d3e133cde41f80e58d3d070e49eec1e8649ae069b4f5820d50",
+  "full_new_game": [
+    "scene 408 (313, 1)",
+    "scene 1676 (313, 3)",
+    "scene 3344 (313, 5)",
+    "scene 4064 (510, 428)",
+    "scene 5450 (313, 2)",
+    "scene 6074 (313, 7)",
+    "scene 8710 (0, 0)",
+    "scene 8734 (8, 20)",
+    "FINAL (8, 20)"
+  ],
+  "skip_accept": {
+    "mode": "yes",
+    "pressed_frame": 912,
+    "saw_skip_entrance": true,
+    "scene_trace": [
+      [
+        1138,
+        313,
+        4
+      ],
+      [
+        1150,
+        0,
+        0
+      ],
+      [
+        1174,
+        0,
+        20
+      ],
+      [
+        1822,
+        8,
+        20
+      ]
+    ],
+    "final_scene": [
+      8,
+      20
+    ],
+    "rom_sha256": "5d5a955adfdfb9d3e133cde41f80e58d3d070e49eec1e8649ae069b4f5820d50"
+  },
+  "skip_cancel": {
+    "mode": "cancel",
+    "pressed_frame": 1320,
+    "saw_skip_entrance": true,
+    "scene_trace": [
+      [
+        1563,
+        313,
+        4
+      ],
+      [
+        3231,
+        313,
+        5
+      ],
+      [
+        3951,
+        510,
+        428
+      ],
+      [
+        5337,
+        313,
+        2
+      ],
+      [
+        5961,
+        313,
+        7
+      ],
+      [
+        8601,
+        8,
+        20
+      ]
+    ],
+    "final_scene": [
+      8,
+      20
+    ],
+    "rom_sha256": "5d5a955adfdfb9d3e133cde41f80e58d3d070e49eec1e8649ae069b4f5820d50"
+  },
+  "sampled_frame_interval": 4,
+  "host_tests": 42,
+  "audio_recorded": false,
+  "visual_acceptance": false,
+  "baseline_heart_gate": "Earlier broader suite raised protected heart_canon_pass14.json review; file unchanged in R628."
+}

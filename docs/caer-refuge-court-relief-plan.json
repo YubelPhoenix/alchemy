@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "selected": [
+    "caer_testimony",
+    "caer_refuge"
+  ],
+  "external_flags": [
+    "FLAG_VARETHIA_HEARING_ADMITTED",
+    "FLAG_VARETHIA_RETURN_REPORTED",
+    "FLAG_ELDERMERE_LEVY_NAMED"
+  ],
+  "progression_review": {
+    "cases": [
+      {
+        "name": "named-no-coins",
+        "coins": 0,
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_VARETHIA_RETURN_REPORTED",
+          "FLAG_ELDERMERE_LEVY_NAMED"
+        ]
+      },
+      {
+        "name": "sealed-no-coins",
+        "coins": 0,
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_VARETHIA_RETURN_REPORTED"
+        ]
+      },
+      {
+        "name": "early-donation",
+        "coins": 30,
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED"
+        ]
+      },
+      {
+        "name": "early-poor",
+        "coins": 0,
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED"
+        ]
+      },
+      {
+        "name": "no-writ",
+        "coins": 30,
+        "external_flags": []
+      }
+    ],
+    "goals": {
+      "court-funded-named": {
+        "all": [
+          {
+            "flag": "caer_testimony__heard"
+          },
+          {
+            "flag": "caer_refuge__sheltered"
+          },
+          {
+            "flag": "FLAG_ELDERMERE_LEVY_NAMED"
+          }
+        ]
+      },
+      "court-funded-sealed": {
+        "all": [
+          {
+            "flag": "caer_testimony__heard"
+          },
+          {
+            "flag": "caer_refuge__sheltered"
+          },
+          {
+            "not_flag": "FLAG_ELDERMERE_LEVY_NAMED"
+          }
+        ]
+      },
+      "early-donation": {
+        "all": [
+          {
+            "flag": "caer_refuge__sheltered"
+          },
+          {
+            "not_flag": "FLAG_VARETHIA_RETURN_REPORTED"
+          }
+        ]
+      },
+      "early-poor-waits": {
+        "all": [
+          {
+            "not_flag": "caer_refuge__sheltered"
+          },
+          {
+            "not_flag": "FLAG_VARETHIA_RETURN_REPORTED"
+          },
+          {
+            "coins_at_least": 0
+          }
+        ]
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "caer_testimony__heard"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "caer_testimony__attending"
+            },
+            {
+              "flag": "FLAG_VARETHIA_RETURN_REPORTED"
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "flag": "caer_refuge__sheltered"
+        },
+        "requires": {
+          "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 0
+    },
+    "max_states": 128
+  }
+}

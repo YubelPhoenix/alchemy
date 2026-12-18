@@ -62,7 +62,7 @@ Previously evidenced:
 
 Remaining checklist (including newly resolved items):
 - [ ] `tret-01` [N] From earned chain both clues → root defense won → second Laurel confirmation → cure; no duplicate. — open; evidence: pending
-- [ ] `tret-02` [D] Defeat then retry: no premature cure or duplicated water use. — open; evidence: pending
+- [x] `tret-02` [D] Defeat then retry: no premature cure or duplicated water use. — open; evidence: pending
 - [ ] `tret-03` [R] Approve representative party difficulty. — awaiting_author; evidence: pending
 
 ## waystation

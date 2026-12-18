@@ -1,0 +1,41 @@
+{
+  "name": "AnotherVale_arrival",
+  "doc": "Post-TLA alternate-world origin. Anonymous alternate protagonist; no causal revelation. Native actor-bound portrait and voice; cinematic windows use checked catalogue without name labels.",
+  "movement": "routed",
+  "actors": [
+    "ACTOR_JENNA"
+  ],
+  "beats": [
+    {
+      "wait": 30
+    },
+    {
+      "field_message": "MsgAnotherValeArrival"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "face": "ACTOR_JENNA",
+      "dir": "WEST",
+      "frames": 12
+    },
+    {
+      "field_message": "MsgAnotherValeArrivalNames"
+    },
+    {
+      "wait": 30
+    },
+    {
+      "face": "ACTOR_JENNA",
+      "dir": "NORTH",
+      "frames": 12
+    },
+    {
+      "field_message": "MsgAnotherValeArrivalCall"
+    },
+    {
+      "wait": 20
+    }
+  ]
+}

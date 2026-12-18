@@ -22,11 +22,12 @@ ROOT = Path(__file__).resolve().parents[2]
 FREEZE_BASE = 'c22cd4ba3be93346a66936657c9ce1189edefa69'
 
 
-def identity(root):
+def identity(root, baseline=FREEZE_BASE):
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
     return dict(head=git('rev-parse', 'HEAD'), games=git('rev-parse', 'HEAD:games'),
-                frozen_games=git('rev-parse', FREEZE_BASE + ':games'),
+                baseline=baseline,
+                frozen_games=git('rev-parse', baseline + ':games'),
                 dirty=git('status', '--porcelain', '--untracked-files=normal'))
 
 
@@ -131,10 +132,23 @@ def classify(collected, collect, run, xml, node_ids=None):
     return dict(result, status='pass')
 
 
-def sweep(root, out, timeout, selected, fixture=None):
-    before = identity(root)
+def baseline_identity(root, checkpoint=None):
+    """Keep the old freeze default; active work requires an exact clean HEAD."""
+    if checkpoint is not None and not re.fullmatch(r'[0-9a-f]{40}', checkpoint):
+        raise ValueError('active checkpoint must be a full lowercase commit ID')
+    try:
+        before = identity(root, checkpoint or FREEZE_BASE)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError('baseline gameplay tree unavailable; supply the verified active --checkpoint') from exc
     if before['dirty'] or before['games'] != before['frozen_games']:
-        raise ValueError('clean checkout with frozen gameplay tree required')
+        raise ValueError('clean checkout with matching baseline gameplay tree required')
+    if checkpoint is not None and before['head'] != checkpoint:
+        raise ValueError('active checkpoint must match HEAD exactly')
+    return before
+
+
+def sweep(root, out, timeout, selected, fixture=None, checkpoint=None):
+    before = baseline_identity(root, checkpoint)
     # Make the documented current-checkout fixture opt-in, and pin its Git
     # identity. A missing historical fixture stays explicitly unverified.
     env = os.environ.copy()
@@ -170,7 +184,7 @@ def sweep(root, out, timeout, selected, fixture=None):
             row['receipt_sha256'] = hashlib.sha256(xml.read_bytes()).hexdigest()
         rows.append(row)
         print(name, row['status'], row['passed'], '/', row['collected'], flush=True)
-    after = identity(root)
+    after = identity(root, before['baseline'])
     try:
         fixture_after = fixture_identity(fixture_path)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
@@ -192,6 +206,7 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--timeout', type=int, default=180)
     p.add_argument('--shard', action='append', default=[])
+    p.add_argument('--checkpoint', help='full verified active HEAD; default preserves historical freeze gate')
     p.add_argument('--fixture-tree', type=Path, help='clean checkout for legacy scene/quest fixtures (e.g. current source)')
     a = p.parse_args()
     out = a.out.resolve()
@@ -199,7 +214,7 @@ def main():
         p.error('positive timeout and new external output directory required')
     try:
         out.mkdir(parents=True, exist_ok=False)
-        status = sweep(ROOT, out, a.timeout, a.shard, a.fixture_tree)
+        status = sweep(ROOT, out, a.timeout, a.shard, a.fixture_tree, a.checkpoint)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         p.exit(2, str(exc)+'\n')
     return {'pass': 0, 'failed': 1, 'unverified': 2}[status]

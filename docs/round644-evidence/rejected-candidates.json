@@ -1,0 +1,180 @@
+{
+  "unsigned_scroll": {
+    "flames_in_50_held_samples": 0,
+    "fix": "keep signed picture scroll for all roof anchors and sparks"
+  },
+  "early_prox_music": {
+    "review": {
+      "status": "unresolved",
+      "frames": 562,
+      "unique_shot_frames": 540,
+      "gaps": [],
+      "discontinuities": [
+        [
+          1238,
+          1239
+        ],
+        [
+          1242,
+          1243
+        ],
+        [
+          1244,
+          1245
+        ],
+        [
+          1246,
+          1247
+        ],
+        [
+          1248,
+          1249
+        ],
+        [
+          1250,
+          1251
+        ],
+        [
+          1252,
+          1253
+        ],
+        [
+          1255,
+          1256
+        ],
+        [
+          1256,
+          1257
+        ],
+        [
+          1259,
+          1260
+        ],
+        [
+          1263,
+          1264
+        ],
+        [
+          1266,
+          1267
+        ],
+        [
+          1269,
+          1270
+        ],
+        [
+          1271,
+          1272
+        ],
+        [
+          1275,
+          1276
+        ],
+        [
+          1277,
+          1278
+        ],
+        [
+          1279,
+          1280
+        ],
+        [
+          1281,
+          1282
+        ],
+        [
+          1285,
+          1286
+        ],
+        [
+          1291,
+          1292
+        ],
+        [
+          1293,
+          1294
+        ],
+        [
+          1295,
+          1296
+        ]
+      ],
+      "rgb_delta_p95": 4.357,
+      "largest_rgb_jumps": [
+        {
+          "frame": 1763,
+          "delta": 9.691
+        },
+        {
+          "frame": 1298,
+          "delta": 9.606
+        },
+        {
+          "frame": 1290,
+          "delta": 6.027
+        },
+        {
+          "frame": 1268,
+          "delta": 5.883
+        },
+        {
+          "frame": 1284,
+          "delta": 5.834
+        }
+      ],
+      "identities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "fix": "fade in at village landing, not before aerial flight",
+    "final_review": {
+      "status": "continuous",
+      "frames": 540,
+      "unique_shot_frames": 540,
+      "gaps": [],
+      "discontinuities": [],
+      "rgb_delta_p95": 4.421,
+      "largest_rgb_jumps": [
+        {
+          "frame": 1743,
+          "delta": 9.691
+        },
+        {
+          "frame": 1278,
+          "delta": 9.606
+        },
+        {
+          "frame": 1273,
+          "delta": 6.027
+        },
+        {
+          "frame": 1258,
+          "delta": 5.883
+        },
+        {
+          "frame": 1268,
+          "delta": 5.834
+        }
+      ],
+      "identities": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "atmosphereforge_broad_suite": {
+    "passed": 114,
+    "setup_errors": 5,
+    "reason": "old fixture git commit accb56ad504f0366ffe408a448cbd379661a8497 absent in shallow recovery; not counted as passed"
+  },
+  "scene_rule_bank": "first late-music candidate exceeded fixed section by 16 bytes; reduced rules to two explicit Watch entries and silence fallback; final link successful"
+}

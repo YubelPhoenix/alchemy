@@ -1,0 +1,14 @@
+Field_FabRiftFractured: 13 finding(s) | evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance
+  [probable ] H6_blocked_but_art_matches_open_neighbour    cell=(25,16)  blocked cell art matches an adjacent walkable cell (93%); 2 walkable neighbours
+  [probable ] H1_blocked_but_same_art_walkable             cell=(10,10)  metatile 60 is walkable in 5/7 placements but blocked here
+  [probable ] H1_blocked_but_same_art_walkable             cell=(27,12)  metatile 204 is walkable in 10/11 placements but blocked here
+  [probable ] H1_blocked_but_same_art_walkable             cell=(28,14)  metatile 206 is walkable in 3/5 placements but blocked here
+  [probable ] H1_blocked_but_same_art_walkable             cell=(13,34)  metatile 60 is walkable in 16/18 placements but blocked here
+  [probable ] H1_blocked_but_same_art_walkable             cell=(14,34)  metatile 59 is walkable in 16/17 placements but blocked here
+  [probable ] H1_blocked_but_same_art_walkable             cell=(15,34)  metatile 60 is walkable in 16/18 placements but blocked here
+  [heuristic] H6_blocked_but_art_matches_open_neighbour    cell=(30,16)  blocked cell art matches an adjacent walkable cell (73%); 2 walkable neighbours
+  [heuristic] H7_barrier_continuation                      cell=(26,16)  blocked cell collinear with flagged cell (25,16); art 53% like an open neighbour
+  [heuristic] H7_barrier_continuation                      cell=(28,13)  blocked cell collinear with flagged cell (28,14); art 50% like an open neighbour
+  [heuristic] H7_barrier_continuation                      cell=(31,16)  blocked cell collinear with flagged cell (30,16); art 50% like an open neighbour
+  [heuristic] H7_barrier_continuation                      cell=(10,9)  blocked cell collinear with flagged cell (10,10); art 30% like an open neighbour
+  [heuristic] H5_isolated_walkable_island                  cell=(34,10)  1-cell walkable pocket not connected to the main walkable region (may be intentional / outside play area)

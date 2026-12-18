@@ -1,0 +1,13 @@
+{
+  "name": "Observatory_Bearing",
+  "scene": "SceneId_ObservatoryAscent",
+  "map": "Field_FabObservatoryAscent",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "field_message": "MsgObservatoryBearing"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xbf2": {
+   "name": "FLAG_KEGARE_MOGALL_WON",
+   "owner": "GPT",
+   "state": "registered"
+  },
   "0xb91": {
    "name": "FLAG_WEYARD_AJA_XIAN_BARGAIN",
    "owner": "gpt",

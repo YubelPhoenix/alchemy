@@ -312,7 +312,7 @@ u32 BattlePlayback_Push(u32 opcode, u32 operand) {
   struct BattlePlaybackQueue *queue = &gBattleWork->playback.queue;
   u32 index = queue->count;
 
-  // The prologue says nothing about the Wise One.
+  // Preserve the distinction between shell integrity and bodily damage.
   if ((opcode == PLAYBACK_MESSAGE || opcode == PLAYBACK_MESSAGE_NO_WAIT) &&
       AnotherVale_HidesMessage(queue, operand))
     opcode = PLAYBACK_CLEAR_ARGUMENTS;

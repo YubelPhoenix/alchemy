@@ -1819,6 +1819,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 429: Royal Sentinel, scripted Sepulcher trial only.
+    [FORMATION_ROYAL_SENTINEL] = {
+        .memberIds = {ENEMY_ROW_ROYAL_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

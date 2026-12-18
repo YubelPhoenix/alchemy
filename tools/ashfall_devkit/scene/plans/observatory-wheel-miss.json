@@ -1,0 +1,25 @@
+{
+  "name": "Observatory_Miss",
+  "scene": "SceneId_ObservatoryAscent",
+  "map": "Field_FabObservatoryAscent",
+  "actors": [
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "camera": [
+        392,
+        248
+      ]
+    },
+    {
+      "wait": 8
+    },
+    {
+      "camera": "leader"
+    },
+    {
+      "field_message": "MsgObservatoryMiss"
+    }
+  ]
+}

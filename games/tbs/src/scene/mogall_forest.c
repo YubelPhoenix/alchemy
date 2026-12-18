@@ -506,6 +506,7 @@ static void MogallForest_MeetKegare(void) {
     Event_WaitFrames(12);
     Event_SetMessageId(MsgKegareMogallIsaacAfter);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+    GameFlag_Set(FLAG_KEGARE_MOGALL_WON);
     GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
     MogallForest_FinishKegare();
     Event_End();

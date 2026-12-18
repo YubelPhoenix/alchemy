@@ -7,6 +7,7 @@ import mapfab as m
 
 BENCH={(x,y) for x in (20,21,27,28) for y in (12,13)}
 INSPECT=(21,13)
+CONTROLS={INSPECT:55,(27,13):56,(28,13):57}
 
 def furnish(out,layers,w,h):
     mt,shapes=m.read_tables(out);mt=[tuple(t) for t in mt]
@@ -82,6 +83,18 @@ def furnish(out,layers,w,h):
             i=y*w+x;p,b,z=state[0][i];assert (b,z)==(0,0)
             # Raised instrument at the examine face: elevation blocks entry,
             # other feet use native MB_WALL. No fake invisible collision.
-            state[0][i]=(p,55,1) if (x,y)==INSPECT else (p,255,0)
+            state[0][i]=(p,CONTROLS[x,y],1) if (x,y) in CONTROLS else (p,255,0)
+    # Append a projected route over the existing bronze dial. Reuse all
+    # unchanged indexed tiles and the instrument palette.
+    projection=copy.deepcopy(powered)
+    image=chart(True)
+    pen=ImageDraw.Draw(image)
+    path=[(9,22),(16,18),(24,16),(31,12),(39,9)]
+    pen.line(path,fill=11,width=3)
+    pen.line(path,fill=15)
+    for x,y in (path[0],path[-1]):
+        pen.polygon([(x,y-3),(x+3,y),(x,y+3),(x-3,y)],fill=14)
+        pen.point((x,y),fill=15)
+    place(projection,image,23,2)
     (out/'metatiles.tsv').write_text(m.table_text((out/'metatiles.tsv').read_text().splitlines()[0],mt,True));sheet.save(out/'tiles_a.png')
-    return powered,dict(art_cells=sorted(changed),solid_footprint=sorted(BENCH),examine=list(INSPECT),new_tiles=next_tile-start,metatiles=len(mt),palette_rows_added=0)
+    return powered,projection,dict(art_cells=sorted(changed),solid_footprint=sorted(BENCH),examine=list(INSPECT),new_tiles=next_tile-start,metatiles=len(mt),palette_rows_added=0)

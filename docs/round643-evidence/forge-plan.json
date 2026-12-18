@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "R643 scoped opening checks",
+  "checks": [
+    {
+      "id": "arrival",
+      "kind": "event",
+      "plan": "tools/ashfall_devkit/scene/plans/another_vale_arrival.json"
+    },
+    {
+      "id": "watch",
+      "kind": "event",
+      "plan": "tools/ashfall_devkit/scene/plans/another_vale_watch.json"
+    },
+    {
+      "id": "aftermath",
+      "kind": "event",
+      "plan": "tools/ashfall_devkit/scene/plans/another_vale_aftermath.json"
+    },
+    {
+      "id": "battle-allocation",
+      "kind": "battle"
+    },
+    {
+      "id": "protected-cinematic-frames",
+      "kind": "visual_pixels",
+      "plan": "docs/round643-evidence/visual-contract.json"
+    }
+  ]
+}

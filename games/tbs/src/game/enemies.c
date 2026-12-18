@@ -3733,13 +3733,13 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 900,
         .experience = 350,
     },
-    // Row 190: the prologue's Wise One. He never acts
-    // (battle/another_vale_battle.c). No coins, no experience.
+    // Row 190: the prologue's Wise One. Restrained native Venus Psynergy,
+    // never a bodily attack. No coins, no experience.
     {
         .name = "              ",
         .level = 30,
         .hp = 1200,
-        .pp = 0,
+        .pp = 150,
         .atk = 1,
         .def = 60,
         .agi = 1,
@@ -3748,8 +3748,28 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .elementPreset = 24,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK,
-                      ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK},
+        .abilities = {ABILITY_QUAKE, ABILITY_EARTHQUAKE, ABILITY_GAIA, ABILITY_QUAKE,
+                      ABILITY_EARTHQUAKE, ABILITY_GAIA, ABILITY_QUAKE, ABILITY_EARTHQUAKE},
+    },
+    // Row 191: Royal Sentinel, optional Sepulcher trial. Provisional balance.
+    // Guard + attack, quake + attack, Break + Rockfall, attack + quake.
+    {
+        .name = "              ",
+        .level = 32,
+        .hp = 4400,
+        .pp = 180,
+        .atk = 320,
+        .def = 162,
+        .agi = 135,
+        .luck = 22,
+        .turns = 2,
+        .elementPreset = 23,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {106, ABILITY_ATTACK, 5, ABILITY_ATTACK, 127, 164, ABILITY_ATTACK, 4},
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN, ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 1800,
+        .experience = 1200,
     },
     {
         .name = "\xff",

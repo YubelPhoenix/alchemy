@@ -14,6 +14,17 @@ planArenaCopies(const Buffer *data, const Buffer *arena, size_t low,
 				size_t *lengths, size_t *sources, size_t *steps)
 {
 	size_t n = data->len;
+	/* Every source, listed by its first two bytes and nearest the start first,
+	 * so that the first of the longest copies is still the one chosen. */
+	size_t *first = allocate(65536, sizeof(size_t)),
+		   *after = allocate(arena->len + 1, sizeof(size_t));
+	for (size_t start = arena->len; start-- > low;)
+		if (start + 1 < arena->len)
+		{
+			unsigned pair = read16(arena->data + start);
+			after[start] = first[pair];
+			first[pair] = start + 1;
+		}
 	for (size_t at = 0; at < n; at++)
 	{
 		steps[at] = 1;
@@ -25,10 +36,10 @@ planArenaCopies(const Buffer *data, const Buffer *arena, size_t low,
 			limit = available;
 		if (limit < 3)
 			continue;
-		for (size_t start = low; start + 1 < arena->len; start++)
+		for (size_t link = first[read16(data->data + at)]; link;
+			 link = after[link - 1])
 		{
-			if (read16(arena->data + start) != read16(data->data + at))
-				continue;
+			size_t start = link - 1;
 			size_t count = 2;
 			while (count < limit && start + count < arena->len &&
 				   arena->data[start + count] == data->data[at + count])
@@ -42,6 +53,8 @@ planArenaCopies(const Buffer *data, const Buffer *arena, size_t low,
 		if (lengths[at] < 3)
 			lengths[at] = 0;
 	}
+	free(first);
+	free(after);
 	for (size_t i = n; i; i--)
 	{
 		size_t at = i - 1, own = lengths[at];

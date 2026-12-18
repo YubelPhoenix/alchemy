@@ -1,0 +1,56 @@
+{
+  "base": "5f3328a932",
+  "rom_sha256": "0debdfcec7ce2d7bd990bf6676e122dca9a4d699c03ff8808fb46dc6bbb8c20d",
+  "native_emulator": "mGBA 0.10.5 headless",
+  "route": "Fresh cartridge; controller input; exploration timeout; ordinary attack selections; no RAM writes; scene 7 captured every four frames",
+  "scenes": [
+    {
+      "frame": 408,
+      "scene": 313,
+      "entrance": 1
+    },
+    {
+      "frame": 1680,
+      "scene": 313,
+      "entrance": 3
+    },
+    {
+      "frame": 3348,
+      "scene": 313,
+      "entrance": 5
+    },
+    {
+      "frame": 4068,
+      "scene": 510,
+      "entrance": 428
+    },
+    {
+      "frame": 5454,
+      "scene": 313,
+      "entrance": 2
+    },
+    {
+      "frame": 6078,
+      "scene": 313,
+      "entrance": 7
+    },
+    {
+      "frame": 8714,
+      "scene": 0,
+      "entrance": 0
+    },
+    {
+      "frame": 8738,
+      "scene": 8,
+      "entrance": 20
+    }
+  ],
+  "bedroom_reached": true,
+  "host_tests_passed": 50,
+  "limitations": [
+    "Silent footage, excerpt only; no audible audio verification",
+    "One full route only; battle variants, skip/cancel and save isolation remain open",
+    "No real console, non-English or per-frame CPU verification",
+    "Visual candidate, not author acceptance"
+  ]
+}

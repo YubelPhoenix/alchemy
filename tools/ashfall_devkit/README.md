@@ -295,3 +295,7 @@ python tools/ashfall_devkit/atmosphereforge.py compile "$p" --out /tmp/capital-c
 ```
 
 Open `Editor.html` beside `Map.png` for local placement editing; exported JSON must pass CLI validation. `govern` supports `--flag`, `--event`, `--trigger`, `--owner`. `compile` exports detached C89 descriptor and governor headers, not runtime registration. `native-gate` checks actual exact-build native receipts (`--rom-hash`, `--elf-hash`) and required scenario coverage, never visual acceptance. No fake measured budget: the incremental work model and symbolic previews cannot certify GBA performance, sprite priority, save compatibility or art. See `docs/ashfall-round383-forge-upgrades.md` and prior R348 detached runtime blockers before integration.
+
+### Active development regression sweep (R651)
+
+Use `python tools/ashfall_devkit/regression_sweep.py --checkpoint FULL_VERIFIED_HEAD --fixture-tree "$PWD" --out /tmp/ashfall-sdk-active --timeout 100` on a clean verified checkout. The explicit full hash must match HEAD exactly. Source/game and fixture identity must remain stable; selected shards do not certify the full suite. Without `--checkpoint` the original historical freeze gate remains. Recover pinned Worldforge/legacy references rather than substituting modified source. See `docs/ashfall-round651-forge-initiative.md`.

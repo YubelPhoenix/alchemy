@@ -842,5 +842,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 19,
         .enemies = {FORMATION_CISTERN_BEAST},
     },
+    // 129: Sepulcher royal trial, no random weights.
+    {
+        .level = 32,
+        .enemies = {FORMATION_ROYAL_SENTINEL},
+    },
 };
 // clang-format on

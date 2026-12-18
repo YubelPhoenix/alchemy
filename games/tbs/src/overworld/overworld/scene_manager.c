@@ -4,6 +4,7 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "another_vale.h"
 #include "ashfall_naval_pilot.h"
 #include "ashfall_extended_world.h"
 #include "ashfall_lower_world.h"
@@ -378,6 +379,11 @@ s32 SceneManager_Run(s32 entrance) {
           }
           work->aButton = 0;
         } else if (work->fieldMenu != 0) {
+          // SELECT and an empty A press have no menu in the prologue.
+          if ((s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale) {
+            work->fieldMenu = 0;
+            continue;
+          }
           // The File Screen (B + Select in debug mode opens the debug menu).
           AreaNameWindow_HideFar();
           Leader_StopMoving();
@@ -437,7 +443,9 @@ s32 SceneManager_Run(s32 entrance) {
             PaletteEditor_Run();
           } else if (GameFlag_GetFar(FLAG_MENUS_RAISE_TRIGGER) != 0) {
             // As for the File Screen above.
-            work->raisedTrigger = FIELD_RAISED_TRIGGER_MENUS;
+            work->raisedTrigger = (s16)gSaveBlock.sceneId == (s32)&SceneId_AnotherVale
+                                      ? ANOTHER_VALE_SKIP_REQUEST
+                                      : FIELD_RAISED_TRIGGER_MENUS;
           } else {
             Field_EndBusyAndReveal();
             AreaNameWindow_HideFar();

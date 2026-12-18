@@ -311,9 +311,7 @@ s32 Battle_Run(s32 enemyGroup) {
     // Every unit's action for the round, in turn order.
     Iwram_ClearWords(battle->actions, sizeof(battle->actions));
     VramCache_FreeEntry(battle->arrowTiles);
-    if (AnotherVale_PrepareRound(battle->actions)) {
-      actionCount = 1;
-    } else if (GameFlag_GetFar(FLAG_AUTO_BATTLE) == 0) {
+    if (GameFlag_GetFar(FLAG_AUTO_BATTLE) == 0) {
       // The free-memory reads around the command menu change nothing: each
       // only subtracts, and its result is dropped.
       // XXX (no evidence): who read them; a debug build might have shown the

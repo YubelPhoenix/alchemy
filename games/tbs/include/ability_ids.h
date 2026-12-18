@@ -8,6 +8,9 @@
 /// number, as abilities.c's last column gives it.
 enum AbilityId {
   ABILITY_ATTACK = 0x01,
+  ABILITY_QUAKE = 0x03,
+  ABILITY_EARTHQUAKE = 0x04,
+  ABILITY_GAIA = 0x09,
   ABILITY_GROWTH = 0x0c,
   ABILITY_FROST = 0x18,
   ABILITY_DOUSE = 0x21,

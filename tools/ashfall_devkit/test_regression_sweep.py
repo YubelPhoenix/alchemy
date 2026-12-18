@@ -83,3 +83,35 @@ def test_fixture_identity_refuses_nonroot_dirty_and_missing_resources(tmp_path):
     (tmp_path / 'games/tbs/src/field/scenes.s').write_text('modified')
     with pytest.raises(ValueError, match='clean'):
         fixture_identity(tmp_path)
+
+
+def test_active_baseline_requires_exact_clean_checkpoint(tmp_path):
+    from regression_sweep import baseline_identity
+    import subprocess
+
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(tmp_path), *args], text=True).strip()
+
+    git('init', '-q')
+    git('config', 'user.name', 'Test')
+    git('config', 'user.email', 'test@example.invalid')
+    game = tmp_path / 'games' / 'source.c'
+    game.parent.mkdir()
+    game.write_text('fixture')
+    git('add', '.')
+    git('commit', '-qm', 'game')
+    first = git('rev-parse', 'HEAD')
+    git('commit', '--allow-empty', '-qm', 'tools')
+    head = git('rev-parse', 'HEAD')
+    with pytest.raises(ValueError, match='baseline gameplay tree unavailable'):
+        baseline_identity(tmp_path)
+    with pytest.raises(ValueError, match='full lowercase'):
+        baseline_identity(tmp_path, head[:8])
+    with pytest.raises(ValueError, match='match HEAD exactly'):
+        baseline_identity(tmp_path, first)
+    checked = baseline_identity(tmp_path, head)
+    assert checked['head'] == checked['baseline'] == head
+    assert checked['games'] == checked['frozen_games']
+    game.write_text('dirty')
+    with pytest.raises(ValueError, match='clean checkout'):
+        baseline_identity(tmp_path, head)

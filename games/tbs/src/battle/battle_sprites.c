@@ -1161,5 +1161,11 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 1,
         .effectHeight = 42,
     },
+    // Enemy id 199: Royal Sentinel; existing native stone golem artwork.
+    {
+        .animation = 403,
+        .palette = 0,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

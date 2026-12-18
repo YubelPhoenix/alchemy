@@ -8,6 +8,17 @@ static void QuestCaerRefuge_TalkKeeper(s32 actor) {
         Event_End();
         return;
     }
+    /* After civilian testimony the court, not the party, funds the refuge.
+     * Existing paid shelter wins above; no second payment or refund. */
+    if (GameFlag_Get(FLAG_CAER_TESTIMONY_HEARD) &&
+        GameFlag_Get(FLAG_VARETHIA_RETURN_REPORTED) &&
+        GameFlag_Get(FLAG_VARETHIA_HEARING_ADMITTED)) {
+        Event_Start();
+        GameFlag_Set(FLAG_CAER_REFUGE_SHELTERED);
+        QuestCaerRefuge_Say(actor, MsgCaerRefugeCourtGrain);
+        Event_End();
+        return;
+    }
     if (GameFlag_Get(FLAG_VARETHIA_HEARING_ADMITTED)) {
         Event_Start();
         QuestCaerRefuge_Say(actor, MsgCaerRefugeNeed);

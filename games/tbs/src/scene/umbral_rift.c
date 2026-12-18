@@ -479,6 +479,35 @@ static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
     MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
 }
 
+// Each memory leaves a trail to the old court. Use intact local floor
+// cells outside the animated bridges. The inscription at (33,35) stays put.
+static const struct RiftStrip sValeCourtFloor[] = {
+  {10, 36, 4, 16, 36},
+  {10, 37, 6, 16, 37},
+  {10, 37, 6, 22, 37},
+  {10, 37, 5, 28, 37},
+  {12, 38, 3, 21, 38},
+  {12, 38, 2, 29, 38},
+  {12, 36, 2, 31, 36},
+  {-1, 0, 0, 0, 0}
+};
+static const struct RiftStrip sKalayCourtFloor[] = {
+  {31, 12, 2, 35, 32},
+  {32, 12, 2, 34, 33},
+  {31, 12, 3, 34, 34},
+  {32, 12, 2, 34, 35},
+  {31, 12, 2, 33, 36},
+  {33, 12, 1, 33, 37},
+  {-1, 0, 0, 0, 0}
+};
+
+static void UmbralRift_RestoreCourtFloor(void) {
+  if (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE))
+    UmbralRift_ApplyFracturedBridge(sValeCourtFloor);
+  if (GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))
+    UmbralRift_ApplyFracturedBridge(sKalayCourtFloor);
+}
+
 // The two fragments meet only after both anchors are charged. Rebuild the
 // joint path on Continue from the same two flags, without a new save bit.
 static void UmbralRift_ApplyNexusConvergence(void) {
@@ -527,6 +556,34 @@ static void UmbralRift_OpenRitualAnnex(void) {
 }
 
 #include "rift_refraction.inc"
+
+// R654 seals empty fragment edges and the exposed eastern wall, and adds
+// three solid furnishing bases. A cartridge saved on one of those cells must resume
+// on a nearby intact floor, without granting a discovery or moving other saves.
+static void UmbralRift_SettleFracturedPosition(void) {
+  struct Actor *leader;
+  s32 x, z, safeX, safeZ;
+  if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return;
+  leader = Actor_Get(ACTOR_PARTY_LEADER);
+  if (leader == NULL) return;
+  x = leader->x.part.pixel / 16;
+  z = leader->z.part.pixel / 16;
+  if (x >= 36 && x <= 37 && z >= 7 && z <= 17) {
+    safeX = 520;
+    safeZ = 280;
+  } else if (x == 25 && z >= 16 && z <= 17) {
+    safeX = 392;
+    safeZ = 264;
+  } else if (x >= 4 && x <= 5 && z == 17) {
+    safeX = 120;
+    safeZ = 280;
+  } else if (x >= 13 && x <= 15 && z == 34) {
+    safeX = 200;
+    safeZ = 568;
+  } else return;
+  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(safeX), PIXELS(safeZ));
+  MapGrid_CenterOnFollowedPoint();
+}
 
 s32 UmbralRift_Initialize(void) {
   if (UMBRAL_SCENE_IS(UmbralNexus)) {
@@ -582,6 +639,8 @@ s32 UmbralRift_Initialize(void) {
       UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
     if (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE) && GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))
       UmbralRift_ApplyFracturedBridge(sFracturedAncientJoin);
+    UmbralRift_RestoreCourtFloor();
+    UmbralRift_SettleFracturedPosition();
   }
   // The anchors and gate sockets remember each independently charged light.
   if (UMBRAL_SCENE_IS(UmbralNexus)) {
@@ -1492,9 +1551,12 @@ static void UmbralRift_KarisAftermath(void) {
   GameFlag_Set(FLAG_DARK_RIFT_KARIS_BEATEN);
   UmbralRift_Say(MsgDarkRiftKaris005, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris017, ACTOR_GARET);
-  UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ||
-                 GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ?
-                 MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);
+  // Only the spoken Maze encounter gives Ivan her exact words.
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED))
+    UmbralRift_Say(MsgRiftWraithIvanAge, ACTOR_IVAN);
+  else
+    UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ?
+                   MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris019, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftKaris020, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris021, ACTOR_PARTY_LEADER);
@@ -1850,6 +1912,7 @@ static void UmbralRift_FracturedRemember(s32 flag, s32 message) {
       Sound_PlaySong(SE_WARP);
       UmbralRift_AnimateFracturedBridge(sFracturedEastBridge, 1);
     }
+    UmbralRift_RestoreCourtFloor();
     Event_WaitFrames(48);
     // The ancient court is already accessible by the southern path. Only
     // when both memories agree does its stone physically meet Kalay's floor.
@@ -1915,9 +1978,17 @@ static struct ActorTemplate sUmbralFracturedActors[] = {
 };
 // A third fragment is optional: it cannot unlock or alter the two bridges.
 static void UmbralRift_FracturedAncientMemory(void) {
+  s32 vale = GameFlag_Get(FLAG_RIFT_FRACTURED_VALE);
+  s32 kalay = GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY);
   Event_Start();
-  FieldMessage_Show(GameFlag_Get(FLAG_RIFT_FRACTURED_VALE) && GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY) ?
-      MsgRiftAncientJoined : MsgRiftFracturedAncientMemory, 1);
+  if (vale && kalay)
+    FieldMessage_Show(MsgRiftAncientJoined, 1);
+  else if (vale)
+    FieldMessage_Show(MsgRiftCourtVale, 1);
+  else if (kalay)
+    FieldMessage_Show(MsgRiftCourtKalay, 1);
+  else
+    FieldMessage_Show(MsgRiftFracturedAncientMemory, 1);
   Event_End();
 }
 static struct Trigger sUmbralFracturedTriggers[] = {

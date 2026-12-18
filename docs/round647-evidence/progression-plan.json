@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "R647 Royal Sentinel level 30 diagnostic reward",
+  "budgets": [
+    {
+      "name": "one victory",
+      "party": {
+        "Isaac": 122732,
+        "Garet": 127824,
+        "Ivan": 133619,
+        "Mia": 133048
+      },
+      "coins": 0,
+      "steps": [
+        {
+          "enemy": 191,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "equipment": []
+}

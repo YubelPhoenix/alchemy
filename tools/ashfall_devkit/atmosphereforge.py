@@ -209,6 +209,9 @@ if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='routines':
         from atmosphere.routines import main
         raise SystemExit(main(sys.argv[2:]))
+    if len(sys.argv)>1 and sys.argv[1]=='cinematic-fire':
+        from atmosphere.cinematic_fire import main
+        raise SystemExit(main(sys.argv[2:]))
     if len(sys.argv)>1 and sys.argv[1]=='soundscape':
         from atmosphere.soundscape import main
         raise SystemExit(main(sys.argv[2:]))

@@ -1,0 +1,297 @@
+{
+  "id": "sepulcher_record",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "quest_caer_testimony.inc",
+  "flags": [
+    "read",
+    "filed"
+  ],
+  "messages": {
+    "order": "The first king is dead.\\nBy the steward's order,\\nopen the threshold.{page_break}The man who crossed\\nwears our king's face.\\nHe is not our king.",
+    "isaac": "A living man came through.\\nWe should show this\\nto the registrar.",
+    "court_isaac": "The western seal holds\\nan order to open the\\nthreshold.",
+    "court_findings": "This names the steward.\\nThe captain's account\\nand the tombs support it.{page_break}The second king was\\nanother living man.\\nNot the dead returned.{page_break}The court must hear\\nthe steward himself.\\nThis is not a verdict.",
+    "court_again": "The order is recorded.\\nWe must protect those\\nwho can testify."
+  },
+  "npcs": [
+    {
+      "name": "western_seal",
+      "table": "sNorthroadSepulcherF2Triggers",
+      "actor": 10,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              },
+              {
+                "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+              },
+              {
+                "flag": "FLAG_HOLLOW_CROWN_PROOF"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_PROOF"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_WEST_SOCKET"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_EAST_SOCKET"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_GUARD_WON"
+              },
+              {
+                "not_flag": "read"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "order"
+            },
+            {
+              "say_leader": "isaac"
+            },
+            {
+              "set": "read"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "registrar",
+      "table": "sNorthroadCaerVarethIn08Triggers",
+      "actor": 8,
+      "when": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "read"
+              },
+              {
+                "flag": "filed"
+              },
+              {
+                "flag": "FLAG_VARETHIA_RETURN_REPORTED"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say": "court_again"
+            }
+          ]
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "read"
+              },
+              {
+                "flag": "FLAG_VARETHIA_RETURN_REPORTED"
+              },
+              {
+                "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+              },
+              {
+                "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+              },
+              {
+                "flag": "FLAG_HOLLOW_CROWN_PROOF"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_PROOF"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_WEST_SOCKET"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_EAST_SOCKET"
+              },
+              {
+                "flag": "FLAG_SEPULCHER_GUARD_WON"
+              }
+            ]
+          },
+          "script": [
+            {
+              "say_leader": "court_isaac"
+            },
+            {
+              "say": "court_findings"
+            },
+            {
+              "set": "filed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression_review": {
+    "cases": [
+      {
+        "name": "all-proof-and-trial",
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_DUNRATH_RECORDS_RECORD",
+          "FLAG_HOLLOW_CROWN_PROOF",
+          "FLAG_SEPULCHER_PROOF",
+          "FLAG_SEPULCHER_WEST_SOCKET",
+          "FLAG_SEPULCHER_EAST_SOCKET",
+          "FLAG_SEPULCHER_GUARD_WON",
+          "FLAG_VARETHIA_RETURN_REPORTED"
+        ]
+      },
+      {
+        "name": "record-before-court",
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_DUNRATH_RECORDS_RECORD",
+          "FLAG_HOLLOW_CROWN_PROOF",
+          "FLAG_SEPULCHER_PROOF",
+          "FLAG_SEPULCHER_WEST_SOCKET",
+          "FLAG_SEPULCHER_EAST_SOCKET",
+          "FLAG_SEPULCHER_GUARD_WON"
+        ]
+      },
+      {
+        "name": "no-guardian",
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_DUNRATH_RECORDS_RECORD",
+          "FLAG_HOLLOW_CROWN_PROOF",
+          "FLAG_SEPULCHER_PROOF",
+          "FLAG_SEPULCHER_WEST_SOCKET",
+          "FLAG_SEPULCHER_EAST_SOCKET",
+          "FLAG_VARETHIA_RETURN_REPORTED"
+        ]
+      },
+      {
+        "name": "missing-dunrath",
+        "external_flags": [
+          "FLAG_VARETHIA_HEARING_ADMITTED",
+          "FLAG_HOLLOW_CROWN_PROOF",
+          "FLAG_SEPULCHER_PROOF",
+          "FLAG_SEPULCHER_WEST_SOCKET",
+          "FLAG_SEPULCHER_EAST_SOCKET",
+          "FLAG_SEPULCHER_GUARD_WON",
+          "FLAG_VARETHIA_RETURN_REPORTED"
+        ]
+      }
+    ],
+    "goals": {
+      "filed": {
+        "flag": "filed"
+      },
+      "read-but-not-reported": {
+        "all": [
+          {
+            "flag": "read"
+          },
+          {
+            "not_flag": "FLAG_VARETHIA_RETURN_REPORTED"
+          }
+        ]
+      },
+      "locked-without-victory": {
+        "all": [
+          {
+            "not_flag": "FLAG_SEPULCHER_GUARD_WON"
+          },
+          {
+            "not_flag": "read"
+          }
+        ]
+      },
+      "locked-without-records": {
+        "all": [
+          {
+            "not_flag": "FLAG_DUNRATH_RECORDS_RECORD"
+          },
+          {
+            "not_flag": "read"
+          }
+        ]
+      }
+    },
+    "invariants": [
+      {
+        "if": {
+          "flag": "read"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+            },
+            {
+              "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+            },
+            {
+              "flag": "FLAG_HOLLOW_CROWN_PROOF"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_PROOF"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_WEST_SOCKET"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_EAST_SOCKET"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_GUARD_WON"
+            }
+          ]
+        }
+      },
+      {
+        "if": {
+          "flag": "filed"
+        },
+        "requires": {
+          "all": [
+            {
+              "flag": "read"
+            },
+            {
+              "flag": "FLAG_VARETHIA_RETURN_REPORTED"
+            },
+            {
+              "flag": "FLAG_VARETHIA_HEARING_ADMITTED"
+            },
+            {
+              "flag": "FLAG_DUNRATH_RECORDS_RECORD"
+            },
+            {
+              "flag": "FLAG_HOLLOW_CROWN_PROOF"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_PROOF"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_WEST_SOCKET"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_EAST_SOCKET"
+            },
+            {
+              "flag": "FLAG_SEPULCHER_GUARD_WON"
+            }
+          ]
+        }
+      }
+    ],
+    "award_limits": {
+      "coins": 0
+    },
+    "max_states": 128
+  }
+}

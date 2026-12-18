@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "R643 protected cinematic frames",
+  "comparisons": [
+    {
+      "id": "flight",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 1509",
+      "baseline": {
+        "path": "frames/flight-baseline.png",
+        "sha256": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26"
+      },
+      "candidate": {
+        "path": "frames/flight-candidate.png",
+        "sha256": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "departure-stone",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 7530",
+      "baseline": {
+        "path": "frames/departure-stone-baseline.png",
+        "sha256": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97"
+      },
+      "candidate": {
+        "path": "frames/departure-stone-candidate.png",
+        "sha256": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "Phase-aligned R642 candidate and R643 frame 11508",
+      "baseline": {
+        "path": "frames/title-baseline.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "candidate": {
+        "path": "frames/title-candidate.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    }
+  ]
+}

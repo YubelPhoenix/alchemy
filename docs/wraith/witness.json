@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "Wraith spoken Maze callback",
+  "scenes": [
+    "umbral_rift.c"
+  ],
+  "contracts": [
+    {
+      "encounter": "wraith-maze-spoken",
+      "witness_flag": "FLAG_RIFT_WRAITH_APPROACHED",
+      "callbacks": [
+        "MsgRiftWraithIvanAge"
+      ],
+      "speaker_bindings": {
+        "MsgRiftWraithIvanAge": [
+          "umbral_rift.c:ACTOR_IVAN"
+        ]
+      }
+    }
+  ]
+}

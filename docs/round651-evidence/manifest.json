@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "R651 live Gaol readiness and allocation",
+  "stages": [
+    {
+      "id": "quest",
+      "depends_on": [],
+      "check": {
+        "kind": "quest",
+        "plan": "/mnt/data/r651-director-input/gaol-quest.json"
+      }
+    },
+    {
+      "id": "event",
+      "depends_on": [],
+      "check": {
+        "kind": "event",
+        "plan": "docs/round495-evidence/challenge.json"
+      }
+    },
+    {
+      "id": "collision",
+      "depends_on": [],
+      "check": {
+        "kind": "collision",
+        "map": "Field_FabGaolDetention"
+      }
+    },
+    {
+      "id": "battle",
+      "depends_on": [],
+      "check": {
+        "kind": "battle"
+      }
+    },
+    {
+      "id": "progression",
+      "depends_on": [],
+      "check": {
+        "kind": "progression",
+        "plan": "docs/round495-evidence/progression-plan.json"
+      }
+    }
+  ]
+}

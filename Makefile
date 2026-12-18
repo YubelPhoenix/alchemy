@@ -86,6 +86,16 @@ NM      := $(PREFIX)nm
 LIBGCC  := tools/out/compiler-runtime/libgcc.a
 
 AGSGFX  := $(TOOLS)/ags-graphics
+# What the assets depend on: the encoder's contents, not the time it was
+# linked, so a tool built again to the same bytes builds no asset again. Set
+# as each edition's make is read: the tools are built by then.
+AGSGFX_ID := $(TOOLS)/ags-graphics.id
+ifdef EDITION
+AGSGFX_SYNC := $(shell cksum < $(AGSGFX) > $(AGSGFX_ID).new && \
+  if cmp -s $(AGSGFX_ID).new $(AGSGFX_ID); then rm -f $(AGSGFX_ID).new; \
+  elif [ -e $(AGSGFX_ID) ]; then mv $(AGSGFX_ID).new $(AGSGFX_ID); \
+  else mv $(AGSGFX_ID).new $(AGSGFX_ID) && touch -r $(AGSGFX) $(AGSGFX_ID); fi)
+endif
 WAV2AGS := $(TOOLS)/ags-audio
 MID2AGS := $(TOOLS)/ags-music
 PO2AGS  := $(TOOLS)/ags-text
@@ -114,25 +124,25 @@ ASSET_SUFFIXES := $(FORMS) $(foreach form,$(FORMS),$(addprefix $(form).,$(CODECS
 .SECONDEXPANSION:
 PATCH := $$$$(wildcard $$$$(basename $$$$(basename $$$$@))_patch.tsv)
 
-$(foreach form,$(PICTURE_FORMS),$(eval %.$(form): %.png $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
-$(foreach form,$(PICTURE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.png $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@)))
-$(foreach form,$(TABLE_FORMS),$(eval %.$(form): %.tsv $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
-$(foreach form,$(TABLE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.tsv $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@)))
+$(foreach form,$(PICTURE_FORMS),$(eval %.$(form): %.png $$(AGSGFX_ID) ; $$(AGSGFX) $$< $$@))
+$(foreach form,$(PICTURE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.png $(PATCH) $$(AGSGFX_ID) ; $$(AGSGFX) $$< $$@)))
+$(foreach form,$(TABLE_FORMS),$(eval %.$(form): %.tsv $$(AGSGFX_ID) ; $$(AGSGFX) $$< $$@))
+$(foreach form,$(TABLE_FORMS),$(foreach codec,$(CODECS),$(eval %.$(form).$(codec): %.tsv $(PATCH) $$(AGSGFX_ID) ; $$(AGSGFX) $$< $$@)))
 
 # An animation whose frames differ in size, so that no one sheet holds them:
 # NAME.bitmaps.CODEC from NAME_00.png, NAME_01.png and on, each frame's
 # pixels in turn.
 FRAME_RUN := $$$$(wildcard $$$$(basename $$$$(basename $$$$@))_[0-9][0-9].png)
-$(foreach codec,$(CODECS),$(eval %.bitmaps.$(codec): %_00.png $(FRAME_RUN) $(PATCH) $$(AGSGFX) ; $$(AGSGFX) $$< $$@))
+$(foreach codec,$(CODECS),$(eval %.bitmaps.$(codec): %_00.png $(FRAME_RUN) $(PATCH) $$(AGSGFX_ID) ; $$(AGSGFX) $$< $$@))
 
 # A map's grid: map.txt, one cell per square, builds the three planes the
 # game reads.
-%.grid.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
+%.grid.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX_ID) ; $(AGSGFX) $< $@
 
 # A background's tile map as the screen shows it, and the world map's
 # collision tiles as the game reads them: text grids, like map.txt.
-%.tilemap.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
-%.collision.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX) ; $(AGSGFX) $< $@
+%.tilemap.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX_ID) ; $(AGSGFX) $< $@
+%.collision.lz: %.txt $$(wildcard $$(basename $$(basename $$@))_patch.tsv) $(AGSGFX_ID) ; $(AGSGFX) $< $@
 
 # Sound samples: NAME.pcm8.bin from NAME.pcm8.wav, NAME.bin from NAME.pcm4.
 %.pcm8.bin: %.pcm8.wav $(WAV2AGS) ; $(WAV2AGS) $< $@
@@ -232,8 +242,14 @@ $(UMBRAL_MIDI): tools/music/compose_umbral_rift.py tools/music/install_umbral_ri
 $(BUILD)/deps.mk: $(UMBRAL_MIDI)
 endif
 
-$(BUILD)/deps.mk: $(BUILD)/objects.mk $(SCANINC) $(SRCS)
+# sprites.s includes one sprite bank, by edition, but the scan reads every
+# .include: the banks this edition leaves out are dropped from what it needs.
+SPRITE_BANKS := sprites spriteit spriteja
+SPRITE_BANK  := $(if $(filter %-ja,$(EDITION)),spriteja,$(if $(filter %-it,$(EDITION)),spriteit,sprites))
+
+$(BUILD)/deps.mk: $(BUILD)/objects.mk $(SCANINC) $(SRCS) Makefile
 	$(SCANINC) $@ $(BUILD) $(BUILD)/obj $(INCLUDES) -I$(BUILD) -G text/ -G overlays/ -G baserom.gba -- $(SRCS)
+	sed $(foreach bank,$(filter-out $(SPRITE_BANK),$(SPRITE_BANKS)),-e 's@ games/tbs/src/graphics/sprite/$(bank)\.spriteblocks@@g') $@ > $@.new && mv $@.new $@
 # Read once the object list is: the scan needs its sources.
 ifneq ($(wildcard $(BUILD)/objects.mk),)
 include $(BUILD)/deps.mk

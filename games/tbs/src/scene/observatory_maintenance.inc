@@ -12,3 +12,28 @@ static void Observatory_OpenMaintenance(void) {
   MapGrid_CopyCells(83,0,5,1,22,35);
   MapGrid_CopyCells(88,0,3,1,23,36);
 }
+
+/* Replay only the conduit light; the relay and reward never change. */
+#define OBS_MAINTENANCE_PULSE_FRAMES 6
+static void Observatory_PulseMaintenance(void) {
+  MapGrid_CopyCells(91,0,3,1,23,34);
+  MapGrid_CopyCells(94,0,5,1,22,35);
+  MapGrid_CopyCells(99,0,3,1,23,36);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+  MapGrid_CopyCells(102,0,1,1,22,35);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+  MapGrid_CopyCells(103,0,1,1,23,34);
+  MapGrid_CopyCells(104,0,1,1,23,35);
+  MapGrid_CopyCells(105,0,1,1,23,36);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+  MapGrid_CopyCells(106,0,1,1,24,34);
+  MapGrid_CopyCells(107,0,1,1,24,35);
+  MapGrid_CopyCells(108,0,1,1,24,36);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+  MapGrid_CopyCells(109,0,1,1,25,34);
+  MapGrid_CopyCells(110,0,1,1,25,35);
+  MapGrid_CopyCells(111,0,1,1,25,36);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+  MapGrid_CopyCells(112,0,1,1,26,35);
+  Event_WaitFrames(OBS_MAINTENANCE_PULSE_FRAMES);
+}

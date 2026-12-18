@@ -133,5 +133,3 @@
 #include "parts/thrash.c"
 #include "parts/undead_sword.c"
 #include "parts/blitter.c"
-
-#include "parts/vengeance.c"

@@ -22,6 +22,8 @@ gSaveBlock.entrance=e;assert(!!MogallForest_ShouldMeetKegare()==((e==0||e==10)&&
 def test_victory_only_completion_and_concealed_identity():
     scene = section('mogall_forest.c', 'static void MogallForest_MeetKegare(void)', '// Optional witness, never a gate')
     assert scene.count('GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY)') == 1
+    assert scene.count('GameFlag_Set(FLAG_KEGARE_MOGALL_WON)') == 1
+    assert scene.index('gSaveBlock.sequenceResult == 1') < scene.index('GameFlag_Set(FLAG_KEGARE_MOGALL_WON)') < scene.index('GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY)')
     assert scene.index('gSaveBlock.sequenceResult == 1') < scene.index('GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY)') < scene.index('Field_RequestBattleFromEncounterTable')
     assert 'Battle_SetType(BATTLE_TYPE_SCRIPTED)' in scene
     assert 'Event_SetDefeatDestination(-1, -1)' in scene

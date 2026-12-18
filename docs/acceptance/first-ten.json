@@ -256,8 +256,14 @@
           "id": "tret-02",
           "kind": "D",
           "requirement": "Defeat then retry: no premature cure or duplicated water use.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            "docs/ashfall-round653-tret-retry.md",
+            "docs/round653-evidence/summary.json",
+            "docs/round653-evidence/report.json.gz",
+            "docs/round653-evidence/native-review.png",
+            "docs/round543-evidence/summary.json"
+          ]
         },
         {
           "id": "tret-03",

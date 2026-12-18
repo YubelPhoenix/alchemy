@@ -1,0 +1,27 @@
+{
+ "quest": "caer_testimony",
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/src/scene/northroad.c",
+  "games/tbs/src/scene/northroad_scene_tables.inc",
+  "games/tbs/src/scene/quest_caer_testimony.inc",
+  "games/tbs/text/en.po"
+ ],
+ "flags": {
+  "attending": "0xbf3",
+  "heard": "0xbf4"
+ },
+ "messages": {
+  "home": 13938,
+  "isaac": 13939,
+  "leave": 13940,
+  "waiting": 13941,
+  "testimony": 13942,
+  "reply": 13943,
+  "heard": 13944,
+  "registrar": 13945
+ },
+ "errors": [],
+ "warnings": [],
+ "ok": true
+}

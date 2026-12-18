@@ -1,0 +1,11 @@
+# Dunrath F3 service passage • R654 independent 08
+
+The post now clears the cell foreground with its collision. After the rescued prisoner reaches (408,680), the north passage opens with a stone rumble. The post describes the route. Restoration uses the three existing flags without replaying the sound. No changes to reward, writ or departure prerequisites.
+
+- Map Factory and Ashcol, tools/qa/test_dunrath_service_passage.py — locked cell and closed north wall checked. Opening changes ten ground cells. Six 112-pixel sweeps pass across three lanes in both directions. Static cardinal distance (37,30) to (32,21) falls from 24 to 14. Reapplying both copies leaves identical cells. Inspected static before/after renders.
+- Eventforge check --require-scene-binding and c passed on docs/dunrath-service-passage.json and round498-dunrath-departure.json. Inline the generated field message in the existing post interaction to preserve its event boundaries. The departure inserts map changes only after the existing final position check.
+- ags-text generated the header and ARM Thumb compilation and assembly passed for northroad.c with existing ignored noinline warnings. Host C and an isolated mGBA ARM probe of Restore passed eight flag combinations with mocked engine calls (120 frames, 0x600dCAFE). Continuity check and Heart dialogue guard passed.
+- Targeted tests passed for release/admission, supplies retry, departure prerequisites, routed waypoints and persistence logic. R344 historical diff test unavailable because base 64b1882ee7 is absent.
+- Host C departure test with mocked movement and engine calls passed for missing prisoner, one pixel short on either axis, exact arrival on retry and duplicate invocation. Checked camera target, event completion and single release, passage copy sequence and rumble.
+- Fresh-map restoration model checked F3 initialization and 100 positions at four-pixel spacing inside the passage. All 200 north and south walks reached their targets. This excludes save serialization and live actors.
+- Open pending a linked game run. Inspect cell bars, service walls, sound, both approaches, interrupted departure, post hint and Save/Continue inside the passage. No new integrated playthrough or author acceptance.

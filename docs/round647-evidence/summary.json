@@ -1,0 +1,201 @@
+{
+  "round": 647,
+  "base": "78d7cb3c99f3557ea044b86eccd9cd3f2a17e1ff",
+  "rom_sha256": "10257ba9073229350592b3d6825fd4bfe3e0626692c89fb43a57daedea2ca445",
+  "classification": "seeded diagnostic; no production change or natural acceptance",
+  "runs": {
+    "l30": {
+      "ok": false,
+      "steps": 14,
+      "ending": "timeout",
+      "rounds": 0,
+      "game_seconds": 300.817,
+      "party": [
+        {
+          "hp_max": 497,
+          "pp_max": 98,
+          "hp": 130,
+          "pp": 98,
+          "unit": 0
+        },
+        {
+          "hp_max": 453,
+          "pp_max": 123,
+          "hp": 0,
+          "pp": 123,
+          "unit": 1
+        },
+        {
+          "hp_max": 259,
+          "pp_max": 246,
+          "hp": 0,
+          "pp": 246,
+          "unit": 2
+        },
+        {
+          "hp_max": 358,
+          "pp_max": 226,
+          "hp": 163,
+          "pp": 226,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 4400,
+          "pp_max": 180,
+          "hp": 1968,
+          "pp": 75,
+          "unit": 0
+        }
+      ],
+      "save_receipts": []
+    },
+    "l30-tactical": {
+      "ok": true,
+      "steps": 20,
+      "ending": "victory",
+      "rounds": 12,
+      "game_seconds": 370.8,
+      "party": [
+        {
+          "hp_max": 497,
+          "pp_max": 98,
+          "hp": 497,
+          "pp": 98,
+          "unit": 0
+        },
+        {
+          "hp_max": 453,
+          "pp_max": 123,
+          "hp": 422,
+          "pp": 123,
+          "unit": 1
+        },
+        {
+          "hp_max": 259,
+          "pp_max": 246,
+          "hp": 223,
+          "pp": 81,
+          "unit": 2
+        },
+        {
+          "hp_max": 358,
+          "pp_max": 226,
+          "hp": 338,
+          "pp": 12,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 4400,
+          "pp_max": 180,
+          "hp": 0,
+          "pp": 85,
+          "unit": 0
+        }
+      ],
+      "save_receipts": [
+        {
+          "scene": 311,
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 1,
+            "0xbac": 1,
+            "0xbad": 1,
+            "0xbed": 1,
+            "0xbee": 1,
+            "0xbef": 1,
+            "0xbf0": 0,
+            "0xbf1": 1
+          },
+          "coins": 1800
+        }
+      ]
+    },
+    "l35-retry2": {
+      "ok": true,
+      "steps": 32,
+      "ending": "victory",
+      "rounds": 10,
+      "game_seconds": 323.55,
+      "party": [
+        {
+          "hp_max": 580,
+          "pp_max": 107,
+          "hp": 529,
+          "pp": 107,
+          "unit": 0
+        },
+        {
+          "hp_max": 533,
+          "pp_max": 136,
+          "hp": 459,
+          "pp": 136,
+          "unit": 1
+        },
+        {
+          "hp_max": 297,
+          "pp_max": 278,
+          "hp": 297,
+          "pp": 143,
+          "unit": 2
+        },
+        {
+          "hp_max": 410,
+          "pp_max": 253,
+          "hp": 410,
+          "pp": 18,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 4400,
+          "pp_max": 180,
+          "hp": 0,
+          "pp": 110,
+          "unit": 0
+        }
+      ],
+      "save_receipts": [
+        {
+          "scene": 311,
+          "flags": {
+            "0xba8": 1,
+            "0xba9": 1,
+            "0xbaa": 1,
+            "0xbab": 1,
+            "0xbac": 1,
+            "0xbad": 1,
+            "0xbed": 1,
+            "0xbee": 1,
+            "0xbef": 1,
+            "0xbf0": 0,
+            "0xbf1": 1
+          },
+          "coins": 1800
+        }
+      ]
+    }
+  },
+  "escape": {
+    "ending": "fled",
+    "attempts": 3,
+    "sequence_result": 999,
+    "coins": 0,
+    "pending": 0,
+    "won": 0,
+    "same_save": true
+  },
+  "limitations": [
+    "Level30 attack-only timeout, not defeat",
+    "Two preliminary escape harness attempts failed, superseded by connected replay",
+    "Strict alignment produced no matched formation; no alignment acceptance",
+    "Only two focused tests run; legacy pre-opening comparison deselected",
+    "Natural progression, defeat/rematch, court consequence, full enemy action cycle, art and release remain open"
+  ]
+}

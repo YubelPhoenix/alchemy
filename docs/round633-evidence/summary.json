@@ -1,0 +1,677 @@
+{
+  "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb",
+  "method": "fresh cartridge ordinary controller routes; framebuffer SHA256 equality after modal cancel; compare actual map 7, storm flag then 30 frames",
+  "cases": {
+    "0-control": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8755,
+      "sampled_frame": 8785,
+      "scenes": [
+        [
+          8700,
+          313,
+          7
+        ],
+        [
+          8715,
+          0,
+          0
+        ],
+        [
+          8720,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524
+    },
+    "1400-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 1400,
+      "matched_frames": [
+        [
+          1463,
+          1402
+        ],
+        [
+          1464,
+          1403
+        ],
+        [
+          1465,
+          1404
+        ],
+        [
+          1466,
+          1405
+        ],
+        [
+          1467,
+          1406
+        ],
+        [
+          1468,
+          1407
+        ],
+        [
+          1469,
+          1408
+        ],
+        [
+          1470,
+          1409
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "1400-yes": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 2314,
+      "sampled_frame": 2344,
+      "scenes": [
+        [
+          1469,
+          313,
+          1
+        ],
+        [
+          1474,
+          313,
+          4
+        ],
+        [
+          1559,
+          0,
+          20
+        ],
+        [
+          2209,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 3852055717,
+      "mode": "yes",
+      "target": 1400,
+      "matched_frames": [],
+      "offset": null,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "3700-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 3700,
+      "matched_frames": [
+        [
+          3763,
+          3702
+        ],
+        [
+          3764,
+          3703
+        ],
+        [
+          3765,
+          3704
+        ],
+        [
+          3766,
+          3705
+        ],
+        [
+          3767,
+          3706
+        ],
+        [
+          3768,
+          3707
+        ],
+        [
+          3769,
+          3708
+        ],
+        [
+          3770,
+          3709
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "3700-yes": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 4598,
+      "sampled_frame": 4628,
+      "scenes": [
+        [
+          3769,
+          313,
+          5
+        ],
+        [
+          3774,
+          313,
+          6
+        ],
+        [
+          3839,
+          0,
+          0
+        ],
+        [
+          3844,
+          0,
+          20
+        ],
+        [
+          4494,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 3852055717,
+      "mode": "yes",
+      "target": 3700,
+      "matched_frames": [],
+      "offset": null,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "5800-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 5800,
+      "matched_frames": [
+        [
+          5863,
+          5802
+        ],
+        [
+          5864,
+          5803
+        ],
+        [
+          5865,
+          5804
+        ],
+        [
+          5866,
+          5805
+        ],
+        [
+          5867,
+          5806
+        ],
+        [
+          5868,
+          5807
+        ],
+        [
+          5869,
+          5808
+        ],
+        [
+          5870,
+          5809
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "5800-yes": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 6698,
+      "sampled_frame": 6728,
+      "scenes": [
+        [
+          5869,
+          313,
+          2
+        ],
+        [
+          5874,
+          313,
+          8
+        ],
+        [
+          5939,
+          0,
+          0
+        ],
+        [
+          5944,
+          0,
+          20
+        ],
+        [
+          6594,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 3852055717,
+      "mode": "yes",
+      "target": 5800,
+      "matched_frames": [],
+      "offset": null,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "7800-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 7800,
+      "matched_frames": [
+        [
+          7863,
+          7802
+        ],
+        [
+          7864,
+          7803
+        ],
+        [
+          7865,
+          7804
+        ],
+        [
+          7866,
+          7805
+        ],
+        [
+          7867,
+          7806
+        ],
+        [
+          7868,
+          7807
+        ],
+        [
+          7869,
+          7808
+        ],
+        [
+          7870,
+          7809
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "8060-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 8060,
+      "matched_frames": [
+        [
+          8123,
+          8062
+        ],
+        [
+          8124,
+          8063
+        ],
+        [
+          8125,
+          8064
+        ],
+        [
+          8126,
+          8065
+        ],
+        [
+          8127,
+          8066
+        ],
+        [
+          8128,
+          8067
+        ],
+        [
+          8129,
+          8068
+        ],
+        [
+          8130,
+          8069
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "8060-yes": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8233,
+      "sampled_frame": 8263,
+      "scenes": [
+        [
+          8129,
+          313,
+          7
+        ],
+        [
+          8194,
+          0,
+          0
+        ],
+        [
+          8199,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "yes",
+      "target": 8060,
+      "matched_frames": [],
+      "offset": null,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "8420-back": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "back",
+      "target": 8420,
+      "matched_frames": [
+        [
+          8483,
+          8422
+        ],
+        [
+          8484,
+          8423
+        ],
+        [
+          8485,
+          8424
+        ],
+        [
+          8486,
+          8425
+        ],
+        [
+          8487,
+          8426
+        ],
+        [
+          8488,
+          8427
+        ],
+        [
+          8489,
+          8428
+        ],
+        [
+          8490,
+          8429
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    },
+    "950-cancel": {
+      "final_scene": [
+        8,
+        20
+      ],
+      "bedroom_init_frame": 8816,
+      "sampled_frame": 8846,
+      "scenes": [
+        [
+          8759,
+          313,
+          7
+        ],
+        [
+          8779,
+          0,
+          0
+        ],
+        [
+          8784,
+          8,
+          20
+        ]
+      ],
+      "save_hash": "48cc68de90d091c254d76a61dd35708459970237cc3a85a3a94cf3f41086e98d",
+      "flags_hash": "7ac455c9d162f7b0f25526a71a145fe68ee834e7378769ef5ece4e95a08ac8a3",
+      "snapshot_hash": "0a75017efab6ca300eaddc237a451f78096f1494d6d54fa7ae44cef0cfee375d",
+      "flash_hash": "71189f7fb6aed638640078fba3a35fda6c39c8962e74dcc75935aac948da9063",
+      "rng": 2620154524,
+      "mode": "cancel",
+      "target": 950,
+      "matched_frames": [
+        [
+          1013,
+          952
+        ],
+        [
+          1014,
+          953
+        ],
+        [
+          1015,
+          954
+        ],
+        [
+          1016,
+          955
+        ],
+        [
+          1017,
+          956
+        ],
+        [
+          1018,
+          957
+        ],
+        [
+          1019,
+          958
+        ],
+        [
+          1020,
+          959
+        ]
+      ],
+      "offset": 61,
+      "rom_sha256": "db1c4bba91292c18bb118c2a314df45995224c679b7dc92ba9cefcdf6da8d8fb"
+    }
+  }
+}

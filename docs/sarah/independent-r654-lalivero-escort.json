@@ -1,0 +1,24 @@
+{
+  "name": "Lalivero_SarahEscortLate",
+  "doc": "Independent earned escort callback inside existing Sarah talk; caller handles event and presentation.",
+  "scene": "SceneId_Lalivero",
+  "map": "Field_Map159",
+  "actors": [
+    "ACTOR_PARTY_LEADER",
+    "ACTOR_LALIVERO_SARAH"
+  ],
+  "beats": [
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSarahEscortIsaac",
+      "window": "bottom",
+      "portrait": "right"
+    },
+    {
+      "say": "ACTOR_LALIVERO_SARAH",
+      "msg": "MsgSarahEscortLateReply",
+      "window": "bottom",
+      "portrait": "right"
+    }
+  ]
+}

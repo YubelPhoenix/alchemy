@@ -60811,36 +60811,23 @@ msgstr ""
 
 msgctxt "MsgDarkLaliveroAshBelief"
 msgid "10897"
-msgstr ""
-"In my world,\n"
-"the beacons burned.\n"
-"Then it was all gone.{page_break}I watched it happen.\n"
-"The Wise One did nothing.{end_wait}"
+msgstr "In my world,\nthe beacons burned.\nThen it was all gone.{page_break}I called for them.\nI kept calling.\nNo one answered.{page_break}The Wise One did nothing.{end_wait}"
 
 msgctxt "MsgDarkLaliveroIsaacEvidence"
 msgid "10898"
-msgstr ""
-"You don't know\n"
-"what caused it.\n"
-"Why blame him?{end_wait}"
+msgstr "You don't know why\nit happened. Who made\nyou hurt those soldiers?{end_wait}"
 
 msgctxt "MsgDarkLaliveroAshBurden"
 msgid "10899"
-msgstr ""
-"I don't need proof\n"
-"to want him to suffer.{page_break}And I won't spare anyone\n"
-"who stands in my way.{end_wait}"
+msgstr "No one made me.\nI chose this.{page_break}I used to think saving\npeople meant something.\nLook where it got me.{end_wait}"
 
 msgctxt "MsgDarkLaliveroIsaacInnocents"
 msgid "10900"
-msgstr ""
-"These people had\n"
-"nothing to do with\n"
-"your world.{end_wait}"
+msgstr "You lost your world.\nThat doesn't mean you\ncan destroy ours.{end_wait}"
 
 msgctxt "MsgDarkLaliveroAshStrangers"
 msgid "10901"
-msgstr "They aren't my people.\nWhy should I care\nwhat becomes of them?{end_wait}"
+msgstr "I know what I'm doing.\nI don't want your pity.{end_wait}"
 
 msgctxt "MsgDarkLaliveroAshJenna"
 msgid "10902"
@@ -60858,26 +60845,15 @@ msgstr ""
 
 msgctxt "MsgDarkLaliveroAshOwnPath"
 msgid "10904"
-msgstr ""
-"You keep counting\n"
-"everyone you might lose.{page_break}What will you do\n"
-"when you can't\n"
-"save them all?{end_wait}"
+msgstr "You still have people\nwho'll come when you call.\nI hate that about you.{end_wait}"
 
 msgctxt "MsgDarkLaliveroIsaacProof"
 msgid "10905"
-msgstr ""
-"Whatever happens,\n"
-"you won't decide\n"
-"who matters to me.{end_wait}"
+msgstr "Then you know why\nI won't give up on them.{end_wait}"
 
 msgctxt "MsgDarkLaliveroAshFarewell"
 msgid "10906"
-msgstr ""
-"Keep saying that,\n"
-"{actor_name:1}.{page_break}One day someone\n"
-"will walk away.\n"
-"Then we'll see.{end_wait}"
+msgstr "I want you to call out\nto someone you love...{page_break}And hear nothing.{end_wait}"
 
 msgctxt "MsgDarkLaliveroIsaacPromise"
 msgid "10907"
@@ -72680,7 +72656,7 @@ msgstr "Someone came back?\nI thought they'd\nleft us all here.{end_wait}"
 
 msgctxt "MsgGaolDetentionPrisonerRoute"
 msgid "13679"
-msgstr "The north passage\nleads to the treatment\nroom. I'll go that way.{end_wait}"
+msgstr "The north passage\nleads to the treatment\nroom. I'll go that way.{page_break}I can open the east gate\nfrom the treatment room.\nThat will get you back.{end_wait}"
 
 msgctxt "MsgGaolDetentionPrisonerSafe"
 msgid "13680"
@@ -72704,7 +72680,7 @@ msgstr "The stair is barred.\nThe eastern support\nmust be cleared first.{end_wa
 
 msgctxt "MsgObservatoryMaintenanceLens"
 msgid "13685"
-msgstr "The glass is warm. Light\nfrom the relay passes\nthrough this lens.{end_wait}"
+msgstr "The glass is warm. Light\nfrom the relay passes\nthrough this lens.{page_break}Etched on the rim...\nUse Reveal by the chart\nabove the ladder.{end_wait}"
 
 msgctxt "MsgGaolDetentionChallenge"
 msgid "13686"
@@ -73345,11 +73321,11 @@ msgstr "Skip the prologue?{end_now}"
 
 msgctxt "MsgAnotherValeComeOut"
 msgid "13840"
-msgstr "It's over.\nYou can come out now.{end_wait}"
+msgstr "It's over now.\nYou can come out.{end_wait}"
 
 msgctxt "MsgAnotherValeNames"
 msgid "13841"
-msgstr "{actor_name:2}?\n{actor_name:1}?{end_wait}"
+msgstr "{actor_name:5}?\n{actor_name:1}?{end_wait}"
 
 msgctxt "MsgAnotherValeQuiet"
 msgid "13842"
@@ -73630,3 +73606,204 @@ msgstr "Mother is inside.\nPlease talk to her.{end_wait}"
 msgctxt "MsgMournhollowReunionTamMind"
 msgid "13911"
 msgstr "I promised I'd come back.\nWhat if they don't know me?{end_wait}"
+
+msgctxt "MsgSepulcherSocketHint"
+msgid "13912"
+msgstr "Two seals mark the floor.\nSet a statue upon each.{end_wait}"
+
+msgctxt "MsgSepulcherOfferingOpen"
+msgid "13913"
+msgstr "A small offering lies\nin the opened pedestal.{end_wait}"
+
+msgctxt "MsgSepulcherOfferingTaken"
+msgid "13914"
+msgstr "The pedestal is empty.{end_wait}"
+
+msgctxt "MsgSepulcherOfferingFull"
+msgid "13915"
+msgstr "There is no room\nin our packs.{end_wait}"
+
+msgctxt "MsgEnemyRoyalSentinel"
+msgid "13916"
+msgstr "Royal Sentinel"
+
+msgctxt "MsgSepulcherGuardLocked"
+msgid "13917"
+msgstr "The figure bears two seals.\nIt stands motionless.{end_wait}"
+
+msgctxt "MsgSepulcherGuardChoice"
+msgid "13918"
+msgstr "The western seal may\nhold more than an offering.\nChallenge the guardian?"
+
+msgctxt "MsgAnotherValeEnemyCasts"
+msgid "13919"
+msgstr "The Wise One casts {argument_ability_name}!"
+
+msgctxt "MsgAnotherValeArrival"
+msgid "13920"
+msgstr "What... happened here?{end_wait}"
+
+msgctxt "MsgAnotherValeArrivalNames"
+msgid "13921"
+msgstr "{actor_name:5}?!\n{actor_name:1}?!{end_wait}"
+
+msgctxt "MsgAnotherValeArrivalCall"
+msgid "13922"
+msgstr "Please!\nSomebody answer me!{end_wait}"
+
+msgctxt "MsgAnotherValeWatchQuestion"
+msgid "13923"
+msgstr "You...\nWhere is everyone?{end_wait}"
+
+msgctxt "MsgAnotherValeWatchReply"
+msgid "13924"
+msgstr "There is nothing left\nfor you here.{end_wait}"
+
+msgctxt "MsgAnotherValeWatchDenial"
+msgid "13925"
+msgstr "No... You're lying.{end_wait}"
+
+msgctxt "MsgAnotherValeWatchDemand"
+msgid "13926"
+msgstr "You know something,\ndon't you?!{end_wait}"
+
+msgctxt "MsgAnotherValeWatchAnswer"
+msgid "13927"
+msgstr "ANSWER ME!{end_wait}"
+
+msgctxt "MsgAnotherValeLeavePlea"
+msgid "13928"
+msgstr "Wait!\nWhere are you going?!{end_wait}"
+
+msgctxt "MsgAnotherValeLeaveAnger"
+msgid "13929"
+msgstr "I'm not finished with you!{end_wait}"
+
+msgctxt "MsgAnotherValeComeOutAgain"
+msgid "13930"
+msgstr "Please... This isn't\nfunny anymore.{end_wait}"
+
+msgctxt "MsgAnotherValeAbandoned"
+msgid "13931"
+msgstr "Why did you leave me?{end_wait}"
+
+msgctxt "MsgAnotherValeDirection"
+msgid "13932"
+msgstr "What am I supposed\nto do now?{end_wait}"
+
+msgctxt "MsgAnotherValeAlone"
+msgid "13933"
+msgstr "I don't want to be alone...{end_wait}"
+
+msgctxt "MsgAnotherValeResentment"
+msgid "13934"
+msgstr "Why am I the one\nwho has to suffer?{end_wait}"
+
+
+msgctxt "MsgEnemyWiseOnePrologue"
+msgid "13935"
+msgstr "The Wise One"
+
+msgctxt "MsgKegareAltinOnlyOpening"
+msgid "13936"
+msgstr "I gave them a choice.\nThey still chose you.{end_wait}"
+
+msgctxt "MsgKegareAltinOnlyMia"
+msgid "13937"
+msgstr "We fought at Altin.\nI still don't know your\nname.{end_wait}"
+
+msgctxt "MsgCaerTestimonyHome"
+msgid "13938"
+msgstr "The court will hear me\nnow? I still have his\ncoat. I'll take it with me.{end_wait}"
+
+msgctxt "MsgCaerTestimonyIsaac"
+msgid "13939"
+msgstr "You won't have to speak\nfor everyone. Just tell\nthem about your son.{end_wait}"
+
+msgctxt "MsgCaerTestimonyLeave"
+msgid "13940"
+msgstr "Then I'll go. Meet me\nat the court, please.{end_wait}"
+
+msgctxt "MsgCaerTestimonyWaiting"
+msgid "13941"
+msgstr "I'll meet you at the court.{end_wait}"
+
+msgctxt "MsgCaerTestimonyTestimony"
+msgid "13942"
+msgstr "He promised he'd be home\nfor supper. I kept his\nbowl warm until morning.{end_wait}"
+
+msgctxt "MsgCaerTestimonyReply"
+msgid "13943"
+msgstr "They need to hear\nthat. He isn't just\nanother missing name.{end_wait}"
+
+msgctxt "MsgCaerTestimonyHeard"
+msgid "13944"
+msgstr "They listened this time.\nI don't know where he is,\nbut I'll keep looking.{end_wait}"
+
+msgctxt "MsgCaerTestimonyRegistrar"
+msgid "13945"
+msgstr "Whatever becomes of\nthe crown, we owe these\nfamilies an answer.{page_break}I will release grain\nto the refuge. No one\nshould go hungry for this.{end_wait}"
+
+msgctxt "MsgCaerRefugeCourtGrain"
+msgid "13946"
+msgstr "The court sent grain.\nI can take her in now.{page_break}Come back after I\nhave fetched her.{end_wait}"
+
+msgctxt "MsgSepulcherRecordOrder"
+msgid "13947"
+msgstr "The first king is dead.\nBy the steward's order,\nopen the threshold.{page_break}The man who crossed\nwears our king's face.\nHe is not our king.{end_wait}"
+
+msgctxt "MsgSepulcherRecordIsaac"
+msgid "13948"
+msgstr "A living man came through.\nWe should show this\nto the registrar.{end_wait}"
+
+msgctxt "MsgSepulcherRecordCourtIsaac"
+msgid "13949"
+msgstr "The western seal holds\nan order to open the\nthreshold.{end_wait}"
+
+msgctxt "MsgSepulcherRecordCourtFindings"
+msgid "13950"
+msgstr "This names the steward.\nThe captain's account\nand the tombs support it.{page_break}The second king was\nanother living man.\nNot the dead returned.{page_break}The court must hear\nthe steward himself.\nThis is not a verdict.{end_wait}"
+
+msgctxt "MsgSepulcherRecordCourtAgain"
+msgid "13951"
+msgstr "The order is recorded.\nWe must protect those\nwho can testify.{end_wait}"
+
+msgctxt "MsgSepulcherOfferingReceived"
+msgid "13952"
+msgstr "The party received\nWater of Life.{end_wait}"
+
+msgctxt "MsgSepulcherMemorialReceived"
+msgid "13953"
+msgstr "The party received\na Psy Crystal.{end_wait}"
+
+msgctxt "MsgSarahEscortLateReply"
+msgid "13954"
+msgstr "I'll go back to Xian.\nHe found safety. I want\nto help others find it.{end_wait}"
+
+msgctxt "MsgDunrathServicePassage"
+msgid "13955"
+msgstr "Beyond the empty cell,\na passage leads north\nto the guard corridor.{end_wait}"
+
+msgctxt "MsgRiftCourtVale"
+msgid "13956"
+msgstr "The boards creak.\nA sound answers from\nthe north.{page_break}A footstep on stone.\nThen another.{end_wait}"
+
+msgctxt "MsgRiftCourtKalay"
+msgid "13957"
+msgstr "The blue stone ends here.\nA floorboard creaks\nfar to the northwest.{end_wait}"
+
+msgctxt "MsgRiftWraithIvanAge"
+msgid "13958"
+msgstr "No. Back in the maze,\nshe said I looked\nso young...{page_break}Garet, how old was I\nwhen she knew me?{end_wait}"
+
+msgctxt "MsgObservatoryBearing"
+msgid "13959"
+msgstr "Two wheels appear on the\nchart. The left one turns\nagainst the light.{page_break}A line runs back from it\nto the lens below.{end_wait}"
+
+msgctxt "MsgObservatoryMiss"
+msgid "13960"
+msgstr "The light runs east and\nfades. A mark on the dial\npoints up the ladder.{end_wait}"
+
+msgctxt "MsgObservatoryTrace"
+msgid "13961"
+msgstr "A line of light joins\ntwo distant points\non the chart.{page_break}Someone scratched it out\non the bronze. The glass\nstill holds its image.{end_wait}"

@@ -1,0 +1,23 @@
+{
+  "name": "SepulcherRecord_WesternSeal",
+  "doc": "Quest Factory owns eligibility, one-time flags and original trigger fallback; preserve existing actor positions and bottom-band framing.",
+  "scene": "SceneId_NorthroadSepulcherF2",
+  "map": "Field_FabSepulcherF2",
+  "actors": [
+    "SEPULCHER_WEST_STATUE",
+    "ACTOR_PARTY_LEADER"
+  ],
+  "beats": [
+    {
+      "say": "SEPULCHER_WEST_STATUE",
+      "msg": "MsgSepulcherRecordOrder",
+      "window": "bottom"
+    },
+    {
+      "say": "ACTOR_PARTY_LEADER",
+      "msg": "MsgSepulcherRecordIsaac",
+      "window": "bottom",
+      "portrait": "left"
+    }
+  ]
+}

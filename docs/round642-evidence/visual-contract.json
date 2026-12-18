@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "name": "R642 native opening corrections",
+  "comparisons": [
+    {
+      "id": "arrival-names",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 2067; protected",
+      "baseline": {
+        "path": "frames/arrival-names-baseline.png",
+        "sha256": "b03cd987255e5a97955baa689857cf29629117d1ef54680a00d2b166b9d0520c"
+      },
+      "candidate": {
+        "path": "frames/arrival-names-candidate.png",
+        "sha256": "b03cd987255e5a97955baa689857cf29629117d1ef54680a00d2b166b9d0520c"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "aftermath-names",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 8349; protected",
+      "baseline": {
+        "path": "frames/aftermath-names-baseline.png",
+        "sha256": "bb87f303f123bc858b3d29d52756abb2cb17155263a199999c6dd7bccb3a5795"
+      },
+      "candidate": {
+        "path": "frames/aftermath-names-candidate.png",
+        "sha256": "bb87f303f123bc858b3d29d52756abb2cb17155263a199999c6dd7bccb3a5795"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "battle",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 5400; protected",
+      "baseline": {
+        "path": "frames/battle-baseline.png",
+        "sha256": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099"
+      },
+      "candidate": {
+        "path": "frames/battle-candidate.png",
+        "sha256": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "loneliness",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 9495; protected",
+      "baseline": {
+        "path": "frames/loneliness-baseline.png",
+        "sha256": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462"
+      },
+      "candidate": {
+        "path": "frames/loneliness-candidate.png",
+        "sha256": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 11400; protected",
+      "baseline": {
+        "path": "frames/title-baseline.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "candidate": {
+        "path": "frames/title-candidate.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "flight",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 1500; protected",
+      "baseline": {
+        "path": "frames/flight-baseline.png",
+        "sha256": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26"
+      },
+      "candidate": {
+        "path": "frames/flight-candidate.png",
+        "sha256": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "watch-window",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 4446; intentional change",
+      "baseline": {
+        "path": "frames/watch-window-baseline.png",
+        "sha256": "8c034d89e8474edb1c05d1e37f866e5e66a4bee3f47d1c52e10054cbfb29cc4d"
+      },
+      "candidate": {
+        "path": "frames/watch-window-candidate.png",
+        "sha256": "ce6764e531f1bf4271bf2e9b641beeba38fd4bbb6a673467c1d1a2d9ad018c26"
+      },
+      "limits": {
+        "max_changed_pixels": 38400,
+        "max_channel_delta": 255
+      }
+    },
+    {
+      "id": "departure-stone",
+      "kind": "native_frame",
+      "context": "Identical controller timeline frame 7500; intentional change",
+      "baseline": {
+        "path": "frames/departure-stone-baseline.png",
+        "sha256": "c732e59ca54ec53481e7a16bfdb5c80cc08fef4beadae1342014f7a0e69119f5"
+      },
+      "candidate": {
+        "path": "frames/departure-stone-candidate.png",
+        "sha256": "f5a41d8c7ccc575bfa9a0782afdfe1516c85ff43fd2007c2fa562ac549188a97"
+      },
+      "limits": {
+        "max_changed_pixels": 38400,
+        "max_channel_delta": 255
+      }
+    }
+  ]
+}

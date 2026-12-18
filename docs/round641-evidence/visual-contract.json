@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "R641 sky candidate review",
+  "comparisons": [
+    {
+      "id": "vengeance",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 5400; protected, must be identical",
+      "baseline": {
+        "path": "frames/vengeance-baseline.png",
+        "sha256": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099"
+      },
+      "candidate": {
+        "path": "frames/vengeance-candidate.png",
+        "sha256": "a4ccfdd3febbf25aa7a2cc81aadd75b11dc2c7744ce32d46be3b500088584099"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "alone-dialogue",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 9495; protected, must be identical",
+      "baseline": {
+        "path": "frames/alone-dialogue-baseline.png",
+        "sha256": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462"
+      },
+      "candidate": {
+        "path": "frames/alone-dialogue-candidate.png",
+        "sha256": "59b42247e977e8f7843ee81f09d9775103edb99f7dc309794a7a0009988c4462"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "title",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 11400; protected, must be identical",
+      "baseline": {
+        "path": "frames/title-baseline.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "candidate": {
+        "path": "frames/title-candidate.png",
+        "sha256": "b3b5660fb2177b2564af35aa031e26fad9545cdf6cedd88c1dc21c01ab6ca1fd"
+      },
+      "limits": {
+        "max_changed_pixels": 0,
+        "max_channel_delta": 0
+      }
+    },
+    {
+      "id": "burning-flight",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 1500; intentional sky change, delta recorded for visual review",
+      "baseline": {
+        "path": "frames/burning-flight-baseline.png",
+        "sha256": "c8bff74addaac6fabc78184ef5c4bc1cf90faae28a6d2c2e874eaebdb59daf4a"
+      },
+      "candidate": {
+        "path": "frames/burning-flight-candidate.png",
+        "sha256": "de8fc32c30539763b7c6dd9e4cb1485567a3f892d7fb40f1d0e979d6e5cd8a26"
+      },
+      "limits": {
+        "max_changed_pixels": 38400,
+        "max_channel_delta": 255
+      }
+    },
+    {
+      "id": "ascent",
+      "kind": "native_frame",
+      "context": "R640 and R641 exact controller replay frame 10800; intentional sky change, delta recorded for visual review",
+      "baseline": {
+        "path": "frames/ascent-baseline.png",
+        "sha256": "74b8181af462ab31687db1c0034b651fc3195cf6d3b14932eee9f782c556eddf"
+      },
+      "candidate": {
+        "path": "frames/ascent-candidate.png",
+        "sha256": "4a70b60db2756429d3a8357e80bfda6f107f88005fdc42aa80ee65808ca21a70"
+      },
+      "limits": {
+        "max_changed_pixels": 38400,
+        "max_channel_delta": 255
+      }
+    }
+  ]
+}

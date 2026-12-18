@@ -1,0 +1,54 @@
+{
+  "base": "34961cea10382e6a78714121bc107c6edf01b969",
+  "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+  "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726",
+  "native_scenarios": 5,
+  "native_steps": 264,
+  "native_save_reloads": 8,
+  "cases": {
+    "original": {
+      "steps": 89,
+      "native_saves": 2,
+      "native_reloads": 2,
+      "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+      "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726"
+    },
+    "legacy": {
+      "steps": 7,
+      "native_saves": 0,
+      "native_reloads": 0,
+      "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+      "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726"
+    },
+    "west-first": {
+      "steps": 55,
+      "native_saves": 2,
+      "native_reloads": 2,
+      "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+      "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726"
+    },
+    "east-first": {
+      "steps": 58,
+      "native_saves": 2,
+      "native_reloads": 2,
+      "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+      "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726"
+    },
+    "full": {
+      "steps": 55,
+      "native_saves": 2,
+      "native_reloads": 2,
+      "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6",
+      "elf_sha256": "227b025726318bad3db1be13f6df73f8039e222f405640e3e6da39ef79d89726"
+    }
+  },
+  "focused_host_tests": 10,
+  "host_reward_states": 32,
+  "film": {
+    "samples": 101,
+    "rgb_exact": 2,
+    "stride": 8,
+    "rom_sha256": "4fdf7bb6af4069a7d26df2c948aef0f0af93f20be0eab37574b1616bee417cd6"
+  },
+  "scope": "Optional paired Move sockets and one Water of Life; old royal proof and map geometry unchanged. Native legacy rescue from old actor footprint; both socket orders and full inventory refusal/reload tested. Native freed-slot retry, guardian, natural progression, visual acceptance and broader regression remain open. No Claude-owned files or prologue edits."
+}

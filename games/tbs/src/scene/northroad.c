@@ -30,8 +30,16 @@
 #include "quest_caer_refuge.inc"
 #include "quest_dunrath_records.inc"
 #include "quest_hollow_crown.inc"
+#include "heart_campaign.h"
+#include "field.h"
+#include "resource_ids.h"
 #include "quest_sepulcher.inc"
 #include "quest_varethia_return.inc"
+#define ACTOR_CAER_REGISTRAR 8
+#define ACTOR_CAER_WITNESS 9
+#include "caer_testimony_hearing.inc"
+#include "quest_caer_testimony.inc"
+#include "quest_sepulcher_record.inc"
 #include "unit/shop/shop.h"
 #include "songs.h"
 #include "heart_campaign.h"
@@ -48,8 +56,26 @@ static s32 Northroad_IsBelow(void);
 /* Optional detention rescue; the original writ/record route stays independent. */
 static void Northroad_DunrathOpenCell(void) {
     MapGrid_CopyCells(36, 30, 1, 2, 35, 30);
+    /* Clear the bars in the foreground window as well as the collision. */
+    MapGrid_CopyCells(36, 74, 1, 2, 35, 74);
     Actor_SetPositionAndReset(ACTOR_DUNRATH_POST, 584, 520);
 }
+/* The warder unbars the service passage once the prisoner is clear.
+ * Reuse the parallel east corridor and the cell's west masonry.
+ * F3 stores foreground cells 44 rows below the physical plane. */
+static s32 Northroad_DunrathPassageReady(void) {
+    return GameFlag_Get(FLAG_DUNRATH_CELL_RELEASED) &&
+           GameFlag_Get(FLAG_DUNRATH_PRISONER_RESCUED) &&
+           GameFlag_Get(FLAG_DUNRATH_PRISONER_DEPARTED);
+}
+
+static void Northroad_DunrathOpenPassage(void) {
+    MapGrid_CopyCells(40, 22, 2, 5, 32, 22);
+    MapGrid_CopyCells(40, 66, 2, 5, 32, 66);
+    MapGrid_CopyCells(29, 71, 1, 5, 31, 66);
+    MapGrid_CopyCells(29, 71, 1, 5, 34, 66);
+}
+
 static void Northroad_DunrathSay(s32 actor, s32 msg) {
     Event_SetMessageId(msg);
     Event_ShowMessageAndWait(actor | SPEAKER_WINDOW_ABOVE, 0);
@@ -73,7 +99,10 @@ static void Northroad_DunrathForce(void) {
 }
 static void Northroad_DunrathTalkPost(s32 actor) {
     Event_Start();
-    FieldMessage_Show(GameFlag_Get(FLAG_DUNRATH_CELL_RELEASED) ? MsgDunrathRescueOpen : MsgDunrathRescueHint,1);
+    if (Northroad_DunrathPassageReady())
+        FieldMessage_Show(MsgDunrathServicePassage, 1);
+    else
+        FieldMessage_Show(GameFlag_Get(FLAG_DUNRATH_CELL_RELEASED) ? MsgDunrathRescueOpen : MsgDunrathRescueHint, 1);
     Event_End();
 }
 static void Northroad_DunrathTalkWarder(s32 actor) {
@@ -159,6 +188,10 @@ static void Northroad_DunrathDeparture(void) {
     if (prisoner && prisoner->x.part.pixel == 408 && prisoner->z.part.pixel == 680) {
       GameFlag_Set(FLAG_DUNRATH_PRISONER_DEPARTED);
       Actor_ReleaseById(ACTOR_DUNRATH_PRISONER);
+      if (Northroad_DunrathPassageReady()) {
+        Northroad_DunrathOpenPassage();
+        Sound_PlaySong(SE_STONE_RUMBLE);
+      }
     }
   }
   Event_End();      // control and the camera return to the leader
@@ -180,6 +213,8 @@ static void Northroad_DunrathTalkPrisoner(s32 actor) {
 static void Northroad_DunrathRestore(void) {
     struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
     if (GameFlag_Get(FLAG_DUNRATH_CELL_RELEASED)) Northroad_DunrathOpenCell();
+    if (Northroad_DunrathPassageReady())
+        Northroad_DunrathOpenPassage();
     if (GameFlag_Get(FLAG_DUNRATH_PRISONER_DEPARTED)) {
         Actor_ReleaseById(ACTOR_DUNRATH_PRISONER);
     } else if (GameFlag_Get(FLAG_DUNRATH_PRISONER_RESCUED)) {

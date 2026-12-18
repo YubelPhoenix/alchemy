@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "SDK and collision host tests; not full CI or native gameplay",
+  "status": "unverified",
+  "complete_scope": false,
+  "source_before": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "source_after": {
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "baseline": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "frozen_games": "69fe18e1d43d821b7aa0aad1cc0041dca43bd16c",
+    "dirty": ""
+  },
+  "rows": [
+    {
+      "name": "battleforge",
+      "paths": [
+        "tools/ashfall_devkit/battleforge"
+      ],
+      "collection": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--collect-only",
+          "tools/ashfall_devkit/battleforge"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 2.621,
+        "log": "battleforge-collect.log",
+        "sha256": "6c4653e6a11d2ef6450fd9c7e43cd89d64077523d00f93095128d17cd07ebf44"
+      },
+      "execution": {
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--junitxml=/mnt/data/r651-final-battleforge/battleforge.xml",
+          "tools/ashfall_devkit/battleforge"
+        ],
+        "exit": 0,
+        "timeout": false,
+        "seconds": 34.339,
+        "log": "battleforge.log",
+        "sha256": "2bfaa553957f17041ab2d2925b13ed95642637a91248b57b2bda16d666ab6445"
+      },
+      "collected": 148,
+      "passed": 148,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "recorded": 148,
+      "status": "pass",
+      "receipt_sha256": "ed0ec978a345ce4fc2f95e139849cf6d0f377107e565754f581a2cb156828aca"
+    }
+  ],
+  "fixture_before": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "fixture_after": {
+    "path": "/mnt/data/ashfall",
+    "head": "21c171fe32808b61d5967d7571eea30b89c2a2b8",
+    "tree": "5b5fd7fd79918cbb9f3874bfec2188844eb239d3"
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "worldforge_reference": null
+}

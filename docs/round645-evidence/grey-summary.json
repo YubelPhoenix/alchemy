@@ -1,0 +1,70 @@
+{
+  "rom_sha256": "10257ba9073229350592b3d6825fd4bfe3e0626692c89fb43a57daedea2ca445",
+  "host_sha256": "4f5b5ea8d5ecefcc1f95dd39080041d90bd8473f292fed4c3750451d37546e56",
+  "route_sha256": "cef3471a711ac42dac3d8e7e7d41bc52a85128c5552a4ffdef74a73ea8f6073b",
+  "shot": "grey",
+  "source_sha256": {
+    "games/tbs/src/graphics/another_vale_film/items.gfx": "bcf3074aaac2a9be3ff9b7de2104db949745f56f554368cd8a08736b254e5e9f",
+    "games/tbs/src/graphics/another_vale_film/camE.gfx": "f2ef6ff97e55363b9d2524f5f81f449bdf337c0693115edc5e12796cedbe2e3a",
+    "games/tbs/src/field/another_vale_film.c": "2abcc7c77865357a918dc6a841759d72faf6c689f6075870b3c60c882ba3a748"
+  },
+  "review": {
+    "status": "continuous",
+    "frames": 600,
+    "unique_shot_frames": 600,
+    "gaps": [],
+    "failures": [],
+    "fully_faded_missing": [
+      {
+        "frame": 11985,
+        "shot_frame": 0,
+        "expected": [
+          0,
+          1
+        ],
+        "actual": [
+          0
+        ],
+        "unknown": [],
+        "missing": [
+          1
+        ],
+        "fully_faded": true,
+        "unexpected_blank": false,
+        "pixel_sha256": "232b3c7c123b8981abf423a8b3b87bf44264694b88002b5402f18d29601dba47",
+        "rgb_delta": null
+      }
+    ],
+    "discontinuities": [],
+    "rgb_delta_p95": 4.154,
+    "largest_rgb_jumps": [
+      {
+        "frame": 12006,
+        "delta": 8.688
+      },
+      {
+        "frame": 12000,
+        "delta": 8.324
+      },
+      {
+        "frame": 12003,
+        "delta": 8.287
+      },
+      {
+        "frame": 11994,
+        "delta": 8.177
+      },
+      {
+        "frame": 11986,
+        "delta": 8.0
+      }
+    ],
+    "identities": [
+      0,
+      1,
+      2
+    ]
+  },
+  "unresolved_samples": [],
+  "sample_count": 600
+}
