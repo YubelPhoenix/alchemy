@@ -245,7 +245,9 @@ jobs:
           PY
 
       - name: Check Ashfall story character, choice, and optional-encounter contracts
-        run: python3 tools/dark_story/check_story_contract.py
+        run: |
+          python3 -m pip install --break-system-packages Pillow   # the contract reads pictures
+          python3 tools/dark_story/check_story_contract.py
 
       - name: Restore Heart battle artwork without distortion
         run: |
